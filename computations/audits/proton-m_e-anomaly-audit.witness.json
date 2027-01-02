@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T07:04:38.307222+00:00",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T01:53:23.708809+00:00",
+  "commitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "assertions": [
     {
       "name": "predicted_matches_m_p_minus_m_e_within_1000_ppb",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 4,
   "computation": "proton-m_e-anomaly-audit",
   "scriptFile": "proton_m_e_anomaly_audit.py",
-  "scriptHash": "727e38609ecb",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "d9f6f86c73d1",
+  "scriptCommitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,12 +31,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -70,5 +73,7 @@
       "D_recommended_A_then_B": "Two-PR sequence: relabel first, then derive",
       "E_defer": "Treat 544k ppb as known-floor; focus 1ppb work on T1 / binding-energy chains that don't consume these literals"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "diagnostic audit of legacy derivation_chain placeholder literals vs CODATA m_p/m_e, independent of live q0"
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/OddModulus.lean",
+  "verdicts": {
+    "abs_pow_sub_pow_le": {
+      "hash": "b229474caee2",
+      "reuse": {
+        "result": "yes",
+        "route": "abs_pow_sub_pow_le, then bound max |a| |b| by Y (Mathlib/Algebra/Order/Ring/Abs.lean:182)",
+        "checked": "read",
+        "evidence": "Local statement `theorem abs_pow_sub_pow_le {a b Y : ℚ} (ha : |a| ≤ Y) (hb : |b| ≤ Y) (m : ℕ) : |a ^ m - b ^ m| ≤ m * Y ^ (m - 1) * |a - b|` is Mathlib `abs_pow_sub_pow_le` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

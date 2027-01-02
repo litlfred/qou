@@ -295,7 +295,13 @@ def main() -> int:
             source=("independent exact engine passes the (q;q)_m positive control; S(m) sweep "
                     "to order 4 / q-window ±3 / X<=3 / m<=13 yields zero held-out survivors; "
                     "Stage-7 D(6..9) invariants reproduced. Stage 3-6 (a)-verdict confirmed."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic q-holonomic recurrence search over Q(q) on "
+                "Stage-7 D(n) invariants; never evaluates numerical q0"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

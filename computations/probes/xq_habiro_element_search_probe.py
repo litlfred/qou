@@ -159,7 +159,7 @@ def main() -> int:
     print()
     print(f"required f at q_p: {fmt(f_p)[:30]} (f_p - 1 = {fmt(f_p - 1)[:30]})")
     print(f"required f at q_m: {fmt(f_m)[:30]} (f_m - 1 = {fmt(f_m - 1)[:30]})")
-    print(f"|f_p - f_m|: {float(abs(f_p - f_m)):.3e}")
+    print(f"|f_p - f_m|: {fmt(abs(f_p - f_m))[:12]}")
     print()
 
     candidates_p = _candidates_at(q_p)
@@ -190,7 +190,7 @@ def main() -> int:
             else:
                 tier = "TIER 3 (refuted)"
             print(f"  {name_p:<43} {fmt(alpha_star)[:17]:>18} "
-                  f"{float(H_m_val):>18.10f} {float(ppb_m):>14.2f}  {tier}")
+                  f"{fmt(H_m_val)[:14]:>18} {fmt(ppb_m)[:12]:>14}  {tier}")
             results.append({
                 "name": name_p,
                 "structural_note": note,

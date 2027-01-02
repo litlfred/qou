@@ -130,7 +130,7 @@
       ],
       "lean": "QOU.BraidsAndKnots.BorromeanCanonicalTraceDerivation.trC_borromean_derived",
       "forcing_status": "pinned-by-definition",
-      "forcing_note": "z is written down, not derived: rem:markov-axioms-primitive (folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md line 5) states axioms 1-3 with z = 1/(q^{1/2}+q^{-1/2}) as a given. No free parameter and no derivation of that value.",
+      "forcing_note": "z is written down, not derived: rem:markov-axioms-primitive (folio/meqou-foundations/braids-and-knots/markov-axioms-primitive.md line 5) states axioms 1-3 with z = 1/(q^{1/2}+q^{-1/2}) as a given. No free parameter and no derivation of that value.",
       "verify": "probe_writhe0",
       "source": "docs/audits/2026-06-09-binding-trace-convention-split.md; docs/audits/2026-08-08-borromean-trace-convention-forcing.md",
       "implementations_note": "REWRITTEN 2026-08-09 (bean qou-wgta). C has NO live production implementation. The four previously listed here -- markov_trace_canonical::tr_M_element, closed_form_tau_M::markov_z + y_lambda_wenzl_bridge_numeric, binding_canonical.py, wedderburn_jones_markov::y_lambda_at -- are all convention D now. The first two entries above are DELIBERATELY PRESERVED C, so that an excised convention stays quotable by the D-vs-C comparison in y_lambda_su_n.main(); before they existed, wedderburn_jones_markov::_y_lambda_at_convention_C_HISTORICAL was only C by DELEGATION to an unswitched file, and silently became D when that file moved. The third is a blocked migration, not history."
@@ -338,7 +338,7 @@
   ],
   "doc_claims": [
     {
-      "file": "folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md",
+      "file": "folio/meqou-standard-model/mass-theory/h3-markov-wenzl-weights-context.md",
       "quote": "the production mass channel uses convention D",
       "about_channel": "mass",
       "layer": "production",
@@ -346,7 +346,7 @@
       "note": "corrected 2026-08-08 (bean qou-n1dj). The prior wording claimed the mass computations use the full-Hecke Ocneanu trace (C) and that the two traces coincide on writhe-0 pi=id braids; both were false. See regression_cases below."
     },
     {
-      "file": "folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md",
+      "file": "folio/meqou-standard-model/mass-theory/h3-markov-wenzl-weights-context.md",
       "quote": "binding channel uses convention D",
       "about_channel": "binding",
       "layer": "production",
@@ -354,7 +354,7 @@
       "note": "switched C -> D by owner ruling 2026-08-09 together with the mass definitional layer; binding_canonical.py -> closed_form_tau_M::markov_z now returns q^3/(q^2+1)"
     },
     {
-      "file": "folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md",
+      "file": "folio/meqou-foundations/braids-and-knots/markov-axioms-primitive.md",
       "quote": "z = q^3/(q^2+1)",
       "about_channel": "mass",
       "layer": "definition",
@@ -424,7 +424,7 @@
       "id": "RC1",
       "description": "the historical defect: a doc naming convention C for a channel whose production code supplies D",
       "doc_claim": {
-        "file": "folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md",
+        "file": "folio/meqou-standard-model/mass-theory/h3-markov-wenzl-weights-context.md",
         "quote": "",
         "about_channel": "mass",
         "layer": "production",

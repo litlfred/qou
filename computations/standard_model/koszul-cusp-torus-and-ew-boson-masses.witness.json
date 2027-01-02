@@ -1,0 +1,315 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T17:44:11.858369+00:00",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic pillars of KoszulCuspTorusAndElectroweakBosonMassBridge.lean"
+    },
+    {
+      "name": "habiro_first_term_exact_identity",
+      "computed": "5.948301181208552867e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "H_1(q_0) + q_0 * hbar_q^2 = 0 exact ring identity"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.7355363422612700143e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Max relative discrepancy across all 50 pure derived quantities (120-dps Arb vs 115-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "1.5245715218838256742e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Max certified relative FLINT Arb ball radius across all 50 pure derived quantities"
+    },
+    {
+      "name": "pure_mathematical_obstruction_and_scheme_ordering_certificates",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Fock blow-up > 1e8, Habiro sign alternation & n>=10 divergence, mapping-cone parity ordering, Plancherel m_Pl > v/2, O(drho^2) scheme ordering"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "koszul-cusp-torus-and-ew-boson-masses",
+  "scriptFile": "koszul_cusp_torus_and_ew_boson_masses_probe.py",
+  "scriptHash": "d21361434ee4",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/koszul_cusp_torus_and_ew_boson_masses_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/koszul_cusp_torus_and_ew_boson_masses_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.KoszulCuspTorusAndElectroweakBosonMassBridge: Koszul-Fock decomposition & blow-up obstruction, Habiro real-q divergence obstruction, coupled Koszul mapping-cone cancellation & parity dichotomy (qou-d0g5), and strict Tier-1 vs Tier-2 electroweak boson mass audit (M_W, M_Z, M_W/M_Z, m_H) combining #21747 and #21767 (0 measurement-based gates, selected='none', fake_retirements=0).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85
+    },
+    "sympy_certifications": {
+      "pillar1_koszul_fock_and_habiro_defects": 0,
+      "pillar2_uniqueness_and_mapping_cone_defects": 0,
+      "pillar3_sirlin_rho_plancherel_defects": 0
+    },
+    "pillar1_and_2_koszul_fock_habiro_mapping_cone": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "P1_q0_inv_85dps": "0.000001109398954464650874097099093628966962478829828666989147945645379050629086328672359957",
+      "P_ge2_tail_85dps": "0.00001119680803639994343501611184158412388920064921234932113333563043259610938875589010691",
+      "fock_replacement_amplification_85dps": "7976484672.051012203148784800742792901145919006940091912810788034508808734757715714052",
+      "eta_q0_inv_85dps": "0.000001104586278420520842342530623614693996517667251496097473390012528152015204380269416167",
+      "E_hbar_unique_dressing_85dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+      "r_mu_bare_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "r_mu_even_cone_screened_85dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736",
+      "r_mu_odd_cone_antiscreened_85dps": "206.7683699559955734978517730679258914996308525768136315595007864936643560349175544661",
+      "habiro_J41_real_q0_terms": {
+        "H_1": "-0.010896866707122299752",
+        "H_2": "0.00047626072865258345155",
+        "H_3": "-0.000047047675404302199409",
+        "H_5": "-2.3149235415760743608e-6",
+        "H_9": "-3.65970955964595718e-7",
+        "H_10": "4.3591737884274421526e-7",
+        "H_12": "1.1416811776784168831e-6",
+        "H_15": "-0.000018577951545001632636"
+      }
+    },
+    "pillar3_ew_boson_masses_85dps": {
+      "tier1_v_weak_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "tier1_mH_Plancherel_tree_GeV_85dps": "124.9033763143389650273011690892112902729368439634445604127210931448851850860055951496",
+      "tier1_mH_BringGoldstone_1L_GeV_85dps": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "stale_MZ_weinberg_two_stage_GeV_85dps": "91.05654180178665846861196963318058673347073822492596385400382811264516044916608178964",
+      "stale_MW_n12_repro_GeV_85dps": "80.202261632817527863491054684893187027385315255938637447553311920966863691480764749",
+      "self_consistent_zero_PDG_arms_85dps": {
+        "F5_DGG__linear_1_plus_drho": {
+          "MW_85dps": "80.37103404021932141956437370037326370104907807479594129679698485656256783785939699357",
+          "MZ_85dps": "91.19200799280062397975925959942103982334083375693754548257364360455898429964131614489",
+          "dr_85dps": "0.03620436657240010695683986346057716837074108543508607498871399678444650056818737935858",
+          "drho_85dps": "0.010416117968359599202084156696639441788786756594410573824721005064226965902796350678",
+          "s2_os_85dps": "0.223242322702801737759629831496948929307842148541198753164881205909031481944053849886",
+          "ratio_85dps": "0.8813385713204649380638943986344354590230523731386181782841244579989344477744818199553"
+        },
+        "F5_DGG__resummed_inv_1_minus_drho": {
+          "MW_85dps": "80.38551240723415585186066334221420027570006057515200129992802392074268794142045491103",
+          "MZ_85dps": "91.20350813120110366582944727160606633092342080591572005748874277681076685178989503288",
+          "dr_85dps": "0.03618913777802242114525607389439030795660585880680703799596325428076617846406159163476",
+          "drho_85dps": "0.01041567475375395509930451325096466618713711177813908851724444711912206076516094735731",
+          "s2_os_85dps": "0.2231583867669392418524154006237340087174096591231188087720540734932470406196402852431",
+          "ratio_85dps": "0.8813861884741902161069083137962388755113396266345210844940737281547343574043436211402"
+        },
+        "LR_Bidoublet_kH5_21767__linear_1_plus_drho": {
+          "MW_85dps": "80.37237315541630548853522783891786510161785697788220849852310146342674736319012345405",
+          "MZ_85dps": "91.19307157935860626501130883943124581547086350054117705916365572415472680428191175728",
+          "dr_85dps": "0.03620295824127307013609934576345393878041741947235197953612913282028457229942724417172",
+          "drho_85dps": "0.01041607695343505292434331374102350494691149699419887115717871290213877695745451145016",
+          "s2_os_85dps": "0.2232345575134311755839876828150782523840222113937336642069496070267775981037411846866",
+          "ratio_85dps": "0.8813429766478932033811583438530874148433627343242852738462139359962356952504528883463"
+        },
+        "LR_Bidoublet_kH5_21767__resummed_inv_1_minus_drho": {
+          "MW_85dps": "80.38685227490410770245322286078962932134994169304098521060222591573940954504567150035",
+          "MZ_85dps": "91.20457246975225385133199707424945829074561349544855895953260496264481419291732431272",
+          "dr_85dps": "0.03618772823287415925818776151171318613713669983792684074756065159987340595746701601189",
+          "drho_85dps": "0.01041563376355155779249981006550655747124456020431658439037205123628976858290134393733",
+          "s2_os_85dps": "0.2231506213828814928992948329853393953588349878833245084773843470826826664120492036027",
+          "ratio_85dps": "0.88139059367406372786550903079057118368766093278807488343810918597847987839247739152"
+        },
+        "LR_Doublet_kH15_21767__linear_1_plus_drho": {
+          "MW_85dps": "80.36577917833252619725104169944859923536222556960671404001554070081710308873061521301",
+          "MZ_85dps": "91.1878344789859512759336874706797114122455857136692945457279772187743041298941697525",
+          "dr_85dps": "0.03620989266912379452246458964008308878072583873301657120283041192811164025531681243124",
+          "drho_85dps": "0.01041627895894555038120015694798621138264159353667801273208866908417427084501356870683",
+          "s2_os_85dps": "0.2232727980386793765109638153509440395859357542164848780525887983016135545160211694637",
+          "ratio_85dps": "0.8813212819178489709285650684375282186480537225317618615936925729507169342872083156368"
+        },
+        "LR_Doublet_kH15_21767__resummed_inv_1_minus_drho": {
+          "MW_85dps": "80.38025459283789326089917548109591091568171040236858388677777845749487403937810343411",
+          "MZ_85dps": "91.19933166672773345346617332941935735856072113009880647792984105471770560872906585853",
+          "dr_85dps": "0.0361946686379885995151936746266910596104348609211643071643522190249836250045445450318",
+          "drho_85dps": "0.01041583564730956459476952737512841334958092208594922107541037110220034129300236250658",
+          "s2_os_85dps": "0.2231888628666190521043992007281511800155785356407716059416408051300923616603759600928",
+          "ratio_85dps": "0.8813688995723532721160907058338650575105782716261514616967588324056687707328816030536"
+        }
+      }
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 50,
+      "max_rel_diff_flint_vs_mpmath": "1.73553634226e-114",
+      "max_flint_arb_rel_radius": "1.52457152188e-117"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: CODATA 2022 and PDG 2024 published lepton and electroweak boson masses enter strictly as post-derivation comparison targets; zero measured literals enter any algebraic proof, model selection, or pass/fail assertion.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046"
+        },
+        "PDG_2024": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "M_Z_GeV": "91.1880",
+          "M_Z_GeV_unc": "0.0020",
+          "M_W_GeV": "80.3692",
+          "M_W_GeV_unc": "0.0133",
+          "M_W_exCDF_GeV": "80.360",
+          "M_W_exCDF_GeV_unc": "0.016",
+          "m_H_GeV": "125.20",
+          "m_H_GeV_unc": "0.11",
+          "v_weak_GeV": "246.2196508",
+          "v_weak_GeV_unc": "0.0000633",
+          "alpha_MSbar_inv_MZ": "127.951",
+          "alpha_MSbar_inv_MZ_unc": "0.009"
+        },
+        "literature_ew_and_knot": {
+          "sirlin_1980": "A. Sirlin, Phys. Rev. D 22, 971 (1980)",
+          "degrassi_fanchiotti_sirlin_1991": "G. Degrassi, S. Fanchiotti, A. Sirlin, Nucl. Phys. B 351, 49 (1991)",
+          "habiro_2002": "K. Habiro, Geom. Topol. Monogr. 4 (2002) 55-68 [arXiv:math/0202200]"
+        }
+      },
+      "diagnostic_muon_mapping_cone_parity_vs_CODATA2022": {
+        "bare_pull_sigma": "9.4936248",
+        "even_cone_screening_pull_sigma": "0.018558822",
+        "odd_cone_antiscreening_pull_sigma": "18.968695"
+      },
+      "diagnostic_stale_MZ_bug_isolation": {
+        "stale_MZ_diff_vs_PDG_MeV": "-131.4582",
+        "stale_MZ_pull_PDG_sigma": "-65.729099",
+        "exact_Sirlin_dMW_dMZ": "1.236729378",
+        "stale_MZ_induced_MW_shift_MeV": "-162.57822",
+        "MW_at_stale_MZ_diff_MeV": "-166.93837",
+        "MW_at_stale_MZ_pull_sigma": "-12.5518",
+        "MW_at_PDG_MZ_with_21767B_GeV": "80.3659875907",
+        "MW_at_PDG_MZ_with_21767B_diff_MeV": "-3.2124093",
+        "MW_at_PDG_MZ_with_21767B_pull_PDG_sigma": "-0.241535",
+        "MW_at_PDG_MZ_with_21767B_pull_exCDF_sigma": "0.374224"
+      },
+      "diagnostic_zero_PDG_self_consistent_MW_MZ_table": {
+        "F5_DGG__linear_1_plus_drho": {
+          "M_W_GeV": "80.3710340402",
+          "M_W_diff_PDG_MeV": "1.8340402",
+          "M_W_pull_PDG_sigma": "0.137898",
+          "M_W_pull_exCDF_sigma": "0.689628",
+          "M_Z_GeV": "91.1920079928",
+          "M_Z_diff_PDG_MeV": "4.0079928",
+          "M_Z_pull_PDG_sigma": "2.004",
+          "M_W_over_M_Z": "0.8813385713",
+          "M_W_over_M_Z_pull_sigma": "-0.127696",
+          "dr": "0.03620436657",
+          "drho_hat": "0.01041611797"
+        },
+        "F5_DGG__resummed_inv_1_minus_drho": {
+          "M_W_GeV": "80.3855124072",
+          "M_W_diff_PDG_MeV": "16.312407",
+          "M_W_pull_PDG_sigma": "1.2265",
+          "M_W_pull_exCDF_sigma": "1.59453",
+          "M_Z_GeV": "91.2035081312",
+          "M_Z_diff_PDG_MeV": "15.508131",
+          "M_Z_pull_PDG_sigma": "7.75407",
+          "M_W_over_M_Z": "0.8813861885",
+          "M_W_over_M_Z_pull_sigma": "0.198779",
+          "dr": "0.03618913778",
+          "drho_hat": "0.01041567475"
+        },
+        "LR_Bidoublet_kH5_21767__linear_1_plus_drho": {
+          "M_W_GeV": "80.3723731554",
+          "M_W_diff_PDG_MeV": "3.1731554",
+          "M_W_pull_PDG_sigma": "0.238583",
+          "M_W_pull_exCDF_sigma": "0.773322",
+          "M_Z_GeV": "91.1930715794",
+          "M_Z_diff_PDG_MeV": "5.0715794",
+          "M_Z_pull_PDG_sigma": "2.53579",
+          "M_W_over_M_Z": "0.8813429766",
+          "M_W_over_M_Z_pull_sigma": "-0.0974921",
+          "dr": "0.03620295824",
+          "drho_hat": "0.01041607695"
+        },
+        "LR_Bidoublet_kH5_21767__resummed_inv_1_minus_drho": {
+          "M_W_GeV": "80.3868522749",
+          "M_W_diff_PDG_MeV": "17.652275",
+          "M_W_pull_PDG_sigma": "1.32724",
+          "M_W_pull_exCDF_sigma": "1.67827",
+          "M_Z_GeV": "91.2045724698",
+          "M_Z_diff_PDG_MeV": "16.57247",
+          "M_Z_pull_PDG_sigma": "8.28623",
+          "M_W_over_M_Z": "0.8813905937",
+          "M_W_over_M_Z_pull_sigma": "0.228982",
+          "dr": "0.03618772823",
+          "drho_hat": "0.01041563376"
+        },
+        "LR_Doublet_kH15_21767__linear_1_plus_drho": {
+          "M_W_GeV": "80.3657791783",
+          "M_W_diff_PDG_MeV": "-3.4208217",
+          "M_W_pull_PDG_sigma": "-0.257205",
+          "M_W_pull_exCDF_sigma": "0.361199",
+          "M_Z_GeV": "91.187834479",
+          "M_Z_diff_PDG_MeV": "-0.16552101",
+          "M_Z_pull_PDG_sigma": "-0.0827605",
+          "M_W_over_M_Z": "0.8813212819",
+          "M_W_over_M_Z_pull_sigma": "-0.246236",
+          "dr": "0.03620989267",
+          "drho_hat": "0.01041627896"
+        },
+        "LR_Doublet_kH15_21767__resummed_inv_1_minus_drho": {
+          "M_W_GeV": "80.3802545928",
+          "M_W_diff_PDG_MeV": "11.054593",
+          "M_W_pull_PDG_sigma": "0.831172",
+          "M_W_pull_exCDF_sigma": "1.26591",
+          "M_Z_GeV": "91.1993316667",
+          "M_Z_diff_PDG_MeV": "11.331667",
+          "M_Z_pull_PDG_sigma": "5.66583",
+          "M_W_over_M_Z": "0.8813688996",
+          "M_W_over_M_Z_pull_sigma": "0.0802417",
+          "dr": "0.03619466864",
+          "drho_hat": "0.01041583565"
+        }
+      },
+      "diagnostic_higgs_mass_vs_PDG2024": {
+        "mH_tree_Plancherel_pull_sigma": "-2.69658",
+        "mH_BringGoldstone_1L_pull_sigma": "-0.0637448"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
+}

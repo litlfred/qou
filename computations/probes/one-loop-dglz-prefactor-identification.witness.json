@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:10:10.962746+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T15:40:40.216931+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "consistency_relation_holds_on_independent_manifolds",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 6,
   "computation": "one-loop-dglz-prefactor-identification",
   "scriptFile": "one_loop_dglz_prefactor_identification_probe.py",
-  "scriptHash": "51e2afddd2b6",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "91ee322e7d76",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -146,11 +146,11 @@
     "upstream_witness_hashes": [
       {
         "path": "one-loop-c-sigma-percusp-dissolution.witness.json",
-        "sha256": "9a148a00706c1b3b38e6dd398eee4adad241da8740231a7c2eb0447523ea94e8",
-        "size_bytes": 4345,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": null
+        "sha256": "4d25b2ad973377310cb63c7d374d9ea480934152dc033493f07fddca03f76fc0",
+        "size_bytes": 4819,
+        "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+        "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+        "computedAt": "2026-12-22T18:54:55.606880+00:00"
       },
       {
         "path": "one-loop-ohtsuki-5-2-crosscheck.witness.json",
@@ -161,5 +161,7 @@
         "computedAt": "2026-12-04T19:30:37.452865+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure hyperbolic 1-loop DGLZ asymptotic prefactor identification; reads no value of q0."
 }

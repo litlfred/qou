@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-crossing-energy-trefoil",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:crossing-energy-trefoil",
+  "kind": "example",
+  "title": "Crossing energy and binding in the trefoil",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-standard-model/blocks/ex-topological-mass-trefoil",
+    "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-standard-model/blocks/def-hadron",
+    "papers/meqou-standard-model/blocks/prop-hadron-exists"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-crossing-energy",
+  "tags": [
+    "crossing-energy",
+    "trefoil",
+    "example"
+  ],
+  "text": "crossing-energy-trefoil.md",
+  "provenance": "authored"
+}

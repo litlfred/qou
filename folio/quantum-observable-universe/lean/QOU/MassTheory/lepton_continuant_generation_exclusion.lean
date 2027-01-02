@@ -13,7 +13,7 @@ bean `qou-x4qm`).
 
 Two corpus statements bracket the lepton ladder:
 
-* `torus-embeddable-complete-proof` **proves** the embeddability bound
+* `torus-knot-generators-proof` **proves** the embeddability bound
   `g(T(2,n)) = (n-1)/2 ≤ g(Σ₄) = 4`, so for `m = 2` the odd coprime
   windings are `n ∈ {3, 5, 7, 9}` — **four** admissible knots.
 * `lepton-continuant-recurrence` assigns `T(2,n)` for `n = 3, 5, 7` to

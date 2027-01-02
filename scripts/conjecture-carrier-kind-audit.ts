@@ -25,17 +25,34 @@
  *
  * Usage: bun run scripts/conjecture-carrier-kind-audit.ts
  */
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
-const REPO = "/home/user/qou";
-const PAPER = join(REPO, "folio/quantum-observable-universe");
+const REPO = resolve(import.meta.dir, "..");
+const folioDir = join(REPO, "folio");
+const PAPER_ROOTS = [
+  join(REPO, "folio/quantum-observable-universe"),
+  ...(existsSync(folioDir)
+    ? readdirSync(folioDir)
+        .filter((d) => d.startsWith("meqou-") && statSync(join(folioDir, d)).isDirectory())
+        .sort()
+        .map((d) => join(folioDir, d))
+    : []),
+];
 const LAKE_ROOTS: Record<string, string> = {
   qou: "folio/quantum-observable-universe/lean",
   ugb: "folio/unital-groebner-bases/lean",
   leitner2005: "folio/leitner2005-formal-groups/lean",
 };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const declModProc = Bun.spawnSync(["python3", "-I", join(REPO, "scripts/lean-decl-modules.py")], { cwd: REPO });
+const DECL_INDEX: { decls: Record<string, string>; modules: string[]; aliases: Record<string, string> } =
+  declModProc.exitCode === 0
+    ? JSON.parse(declModProc.stdout.toString())
+    : { decls: {}, modules: [], aliases: {} };
+const MODULE_SET = new Set(DECL_INDEX.modules);
 
 const cache = new Map<string, string[]>();
 async function filesUnder(root: string, ext: string): Promise<string[]> {
@@ -94,7 +111,29 @@ const rows: Row[] = [];
 const noRef: string[] = [];
 const unresolved: { label: string; ref: string }[] = [];
 
-for (const ts of await filesUnder(PAPER, ".ts")) {
+const allTsFiles: string[] = [];
+for (const root of PAPER_ROOTS) {
+  for (const ts of await filesUnder(root, ".ts")) {
+    if (ts.includes("/lean/")) continue;
+    allTsFiles.push(ts);
+  }
+}
+
+function candidateFiles(ts: string, lakeRoot: string, declPath: string): string[] {
+  const out: string[] = [ts.replace(/\.ts$/, ".lean")];
+  const mod = MODULE_SET.has(declPath)
+    ? declPath
+    : DECL_INDEX.decls[declPath] ?? DECL_INDEX.decls[DECL_INDEX.aliases[declPath] ?? ""];
+  if (mod) out.push(join(REPO, lakeRoot, mod.replace(/\./g, "/") + ".lean"));
+  const parts = declPath.split(".");
+  for (let k = parts.length; k >= 1; k--) {
+    const p = join(REPO, lakeRoot, parts.slice(0, k).join("/") + ".lean");
+    if (!out.includes(p)) out.push(p);
+  }
+  return out;
+}
+
+for (const ts of allTsFiles) {
   const t = await readFile(ts, "utf8").catch(() => "");
   if (!/^\s*export default conjecture\(/m.test(t)) continue;
   const lm = t.match(/label:\s*"([^"]+)"/);
@@ -108,11 +147,7 @@ for (const ts of await filesUnder(PAPER, ".ts")) {
   const re = new RegExp(
     String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
     `(${KW})` + String.raw`\s+` + esc(name) + String.raw`\b`, "m");
-  const cands = [
-    ts.replace(/\.ts$/, ".lean"),
-    join(REPO, lakeRoot, declPath.replace(/\./g, "/") + ".lean"),
-    ...(await filesUnder(join(REPO, lakeRoot), ".lean")),
-  ];
+  const cands = candidateFiles(ts, lakeRoot, declPath);
   let found = false;
   for (const f of cands) {
     let raw: string;

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T15:48:26.537972+00:00",
-  "commitSha": "2f00c11b8fcbbe155d75d15ab97810a14b8c5d3b",
+  "computedAt": "2027-01-01T20:10:58.508125+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "hopf_bond_wplane_annihilated",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 22,
   "computation": "pion-radius-and-cusp-volume-gaps",
   "scriptFile": "pion_radius_and_cusp_volume_gap_probe.py",
-  "scriptHash": "b65ec4e4a070",
-  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "scriptHash": "0c46be457415",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -98,15 +98,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -198,5 +198,8 @@
       "whole_B3_V6": "1.12725165178682661662260089857653340539469236754312544184212",
       "required_V_for_coeff_1": "4.37974721804964178108047476745764359102314278691185267624393"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates pion packing radius and cusp-volume gaps at proton-pinned substrate q0",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

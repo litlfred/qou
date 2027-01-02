@@ -36,6 +36,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 import sys
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
 
@@ -82,7 +83,7 @@ from codata_constants import (
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 M_E = mp.mpf(str(_M_E_MEV))  # CODATA-2022 m_e (full precision; prior literal was 8 sig figs)
 # AME2020 total binding (MeV), Z, A
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (float(AME_B_TRITIUM_MEV_VALIDATION), 1, 3), "3He": (float(AME_B_HE3_MEV_VALIDATION), 2, 3),
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (AME_B_TRITIUM_MEV_VALIDATION, 1, 3), "3He": (AME_B_HE3_MEV_VALIDATION, 2, 3),
        "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (_NI.AME2020_B_Li6_MEV, 3, 6), "7Li": (_NI.AME2020_B_Li7_MEV, 3, 7),
        "9Be": (_NI.AME2020_B_Be9_MEV, 4, 9), "12C": (_NI.AME2020_B_C12_MEV, 6, 12)}
 
@@ -153,7 +154,7 @@ def main() -> int:
         def raw(A):
             return M_E * mp.fsum(a_D(n) * wf(n) for n in range(2, A + 1))
         s = b_strong(*ISO["4He"]) / raw(4)
-        print(f"weight w_n = {wname}  (single scale s={float(s):.4g} fit to 4He):")
+        print(f"weight w_n = {wname}  (single scale s={Decimal(mp.nstr(s, 20)):.4g} fit to 4He):")
         print(f"  {'iso':<5}{'A':>3}{'B_strong':>10}{'B_pred':>15}{'err%':>13}")
         mx = mp.mpf(0)
         for K, (B, Z, A) in ISO.items():
@@ -163,12 +164,12 @@ def main() -> int:
             mx = max(mx, abs(err))
             if A >= 5:
                 heavy_err[(wname, K)] = err
-            print(f"  {K:<5}{A:>3}{float(bs):>10.2f}{float(bp):>15.2f}{float(err) * 100:>12.1f}%")
+            print(f"  {K:<5}{A:>3}{Decimal(mp.nstr(bs, 20)):>10.2f}{Decimal(mp.nstr(bp, 20)):>15.2f}{Decimal(mp.nstr(err * 100, 20)):>12.1f}%")
         worst[wname] = mx * 100
         print()
 
     print("VERDICT: REFUTED (scope-a). Full-tower sum-to-A overshoots for A≥5 "
-          f"(worst |err|: {', '.join(f'{k}={float(v):.0f}%' for k, v in worst.items())}).")
+          f"(worst |err|: {', '.join(f'{k}={Decimal(mp.nstr(v, 20)):.0f}%' for k, v in worst.items())}).")
     print("  Structural: a_D^(n) super-exp vs B/A→const ⇒ bounded/amplifying body-order")
     print("  weight cannot be summed to A. ⇒ few-body truncation, not the full jet tower.")
 
@@ -193,7 +194,7 @@ def main() -> int:
         # undershoots or merely overshoots mildly.
         FLOOR = mp.mpf(9)                    # +900 %, the ⁶Li figure the source quotes
         cleared = [k for k, e in heavy_err.items() if e > FLOOR]
-        margins = ", ".join(f"{w}/{K} {float(e) * 100:+.0f}%"
+        margins = ", ".join(f"{w}/{K} {Decimal(mp.nstr(e * 100, 20)):+.0f}%"
                             for (w, K), e in heavy_err.items())
         wb.add_assertion(
             name="full_tower_overshoots_A_ge_5",
@@ -203,7 +204,10 @@ def main() -> int:
                     ">900% at ⁶Li for every bounded/amplifying body-order weight; "
                     f"measured: {margins}. Structural (super-exp vs extensive). "
                     "Few-body truncation required."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates full na-Stokes jet tower periods a_D^(n) at proton-anchored Q_MP from q_parameter",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abel1826-mechanik",
+  "type": "article-journal",
+  "title": "Auflösung einer mechanischen Aufgabe",
+  "author": [
+    {
+      "family": "Abel",
+      "given": "Niels Henrik"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "1",
+  "page": "153-157",
+  "issued": {
+    "date-parts": [
+      [
+        1826
+      ]
+    ]
+  },
+  "DOI": "10.1515/crll.1826.1.153",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex). German version of the problem solved in abel1823."
+}

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/fig-bring-plane-to-sphere",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:bring-plane-to-sphere",
+  "kind": "diagram",
+  "title": "Bring's pentagons over the icosahedron",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "icosahedral",
+    "branched-cover",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "bring-plane-to-sphere-figure.md",
+  "meta": {
+    "file": "figures/bring-plane-to-sphere.pdf",
+    "altFile": "figures/bring-plane-to-sphere.svg",
+    "generator": "computations/figures/bring_covers/bring_covers.py",
+    "provenance": "figures/bring-plane-to-sphere.provenance.json",
+    "lean": [
+      "qou:QOU.BringsSurface.BringPentagonsFiveCycles.proj_fibre",
+      "qou:QOU.BringsSurface.BringPentagonsFiveCycles.label_proj"
+    ]
+  },
+  "provenance": "authored"
+}

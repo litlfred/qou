@@ -19,7 +19,7 @@ relation, so it holds for any two elements, and for every power of the vertex
 
 Contrast (single letter): `ι(s) = −s⁻¹ ≠ s⁻¹` in general, which is `flip_ne_swap`.
 
-Base ring (§7c): generic `[Field K]`, `[Ring A] [Algebra K A]`. No `ℝ`.
+Base ring (§7c): generic `[CommRing K]`, `[Ring A] [Algebra K A]`. No `ℝ`.
 
 -- Ref: [kazhdan-lusztig1979] https://doi.org/10.1007/BF01390031
 -/
@@ -27,7 +27,7 @@ import QOU.Confinement.HelicityCommonSource
 
 namespace QOU.QuarkState.Helicity
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- The γγ vertex `V = s · t⁻¹`. -/
 noncomputable def vertex (q : K) (s t : A) : A := s * flip q t

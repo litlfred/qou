@@ -1,0 +1,19 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.216Z\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/meqou-standard-model.ts:18
+msgctxt "abstract"
+msgid "Volume 2: The Standard Model and Matter of *Models and Empirics of Quantum Observable Universes*. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes."
+msgstr ""
+
+#: folio/meqou-standard-model/meqou-standard-model.ts:13
+msgctxt "title"
+msgid "Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter"
+msgstr ""

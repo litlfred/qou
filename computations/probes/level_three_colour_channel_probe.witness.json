@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T00:42:07.238204+00:00",
-  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:37:58.469829+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "A1_level_family_and_z3_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 6,
   "computation": "level_three_colour_channel_probe",
   "scriptFile": "level_three_colour_channel_probe.py",
-  "scriptHash": "6db2856334d8",
-  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "scriptHash": "c27782489b4f",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,12 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-single-generator-polynomial-reduction",
+  "kind": "proposition",
+  "title": "Division-free Cayley--Hamilton reduction of single-generator Hecke products",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-single-generator-polynomial-reduction"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "cayley-hamilton",
+    "polynomial-reduction"
+  ],
+  "leanRef": "qou:QOU.Braiding.hecke_gen_poly_reduction",
+  "text": "hecke-single-generator-polynomial-reduction.md",
+  "provenance": "authored"
+}

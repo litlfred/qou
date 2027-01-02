@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-quaternion-so3-motivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quaternion-so3-motivation",
+  "kind": "remark",
+  "title": "From $\\mathrm{SU}(2)$ to quaternions via $\\mathrm{SO}(3)$",
+  "interprets": "papers/meqou-foundations/blocks/def-su2-generators",
+  "text": "quaternion-so3-motivation.md",
+  "provenance": "authored"
+}

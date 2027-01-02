@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/vacuum-ring",
+    "path": "folio/meqou-foundations/quantum-universes/vacuum-ring"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c7540342c699",
+          "ts": "6578fe7425db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:25.445Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Narrative: preadditive C with ⊗ additive in each variable (MonoidalPreadditive); End(1) a commutative ring; action additive in s and in f. Lean vacuum_ring_and_hom_action: a*b = b*a in End(𝟙_), scalarSMul (s+t) f = …, scalarSMul s (f+g) = …, 0-laws. Module structure then follows with the vacuum-monoid action laws, as the narrative says."
+      },
+      {
+        "field_hash": {
+          "md": "e4d5a1a74d81",
+          "ts": "6578fe7425db",
+          "lean": "d984c6f7c2fa",
+          "lean_statement": "cdc0397d1cf5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-10b at 2026-12-10T23:51:25.445Z (md 08c8990bf284) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c7540342c699",
+          "ts": "6578fe7425db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:28.301Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Genuine categorical identities proved from Mathlib monoidal/rigid API; no True/sorry/axiom; compiled v4.24.0 single-threaded, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  }
+}

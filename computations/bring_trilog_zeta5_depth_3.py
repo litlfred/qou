@@ -233,7 +233,10 @@ def main() -> None:
             "root set or a wrong branch of Li_3"
         ),
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "depth-3 trilog Li_3(zeta_5^k) primitive 5th-root orbit sum vs -(24/25)*zeta(3); never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

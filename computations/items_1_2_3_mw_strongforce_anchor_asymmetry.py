@@ -9,6 +9,9 @@ Per user correction: distinguish DERIVATION from EMPIRICAL match.
 Status: EXPLORATORY (probes that EITHER derive structurally OR
 report negative findings honestly).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -46,7 +49,7 @@ VOL_B3 = 8 * G_CATALAN
 from codata_constants import M_E_MEV  # noqa: E402
 M_W_GEV = mpf("80.379")
 M_W_MEV = M_W_GEV * 1000
-M_Z_GEV = mpf("91.1876")
+M_Z_GEV = mpf(_NI.str("M_Z_GEV_PDG2024"))
 M_Z_MEV = M_Z_GEV * 1000
 M_H_GEV = mpf("125.10")
 

@@ -46,6 +46,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -64,6 +65,15 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
+
+
+def _r3(x) -> str:
+    s = f"{_d(x):.3f}".rstrip("0")
+    return s + "0" if s.endswith(".") else s
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Canonical substrate q0 — muon-anchored computations-layer value carried by
@@ -179,7 +189,7 @@ def main() -> int:
     # 1. A=2 (single bond) -> connected part must vanish.
     all_ok &= rec("A2_single_bond_connected_zero",
                   abs(rows["2H"]["C_std"]) < mp.mpf("1e-30"),
-                  f"2H C_std={float(rows['2H']['C_std']):.2e} (one bond: nothing to connect)")
+                  f"2H C_std={_d(rows['2H']['C_std']):.2e} (one bond: nothing to connect)")
 
     # 2. A>=3 -> connected channel is NON-EMPTY. It is NOT monotone in bond count,
     #    and the per-bond value SHRINKS for heavy nuclei — the honest finding: the
@@ -192,10 +202,10 @@ def main() -> int:
     monotone = (a3plus["3He"] < a3plus["4He"] < a3plus["6Li"] < a3plus["12C"])
     all_ok &= rec("connected_channel_nonempty_A3plus",
                   all(v > mp.mpf("1e-6") for v in a3plus.values()),
-                  f"|C_std|>0 for all A>=3 {[round(float(v),3) for v in a3plus.values()]} "
+                  f"|C_std|>0 for all A>=3 [{', '.join(_r3(v) for v in a3plus.values())}] "
                   f"(extensive channel NON-EMPTY, localized to std (2,1) rep)")
     print(f"  [OBS ] non_monotone_and_per_bond_shrink: monotone_in_bonds={monotone}; "
-          f"per-bond C_std {[(k, round(float(per_bond[k]),4)) for k in per_bond]} — shrinks "
+          f"per-bond C_std {[(k, f'{_d(per_bond[k]):.4f}') for k in per_bond]} — shrinks "
           f"for heavy nuclei (fixed-H_3 braid does NOT sustain extensivity; consistent "
           f"with r18k det non-monotonicity + light-nuclei breakdown)")
 
@@ -207,8 +217,8 @@ def main() -> int:
     conn_std = W[(2, 1)] * he4["C_std"]
     all_ok &= rec("extensive_piece_in_nonabelian_std_channel",
                   abs(conn_std) > mp.mpf("1e-6"),
-                  f"4He: W_(2,1)*C_std={float(conn_std):.5f} (connected, non-abelian) vs "
-                  f"1-dim factorized parts {float(disc_1dim):.5f} — extensive binding is the std connected part")
+                  f"4He: W_(2,1)*C_std={_d(conn_std):.5f} (connected, non-abelian) vs "
+                  f"1-dim factorized parts {_d(disc_1dim):.5f} — extensive binding is the std connected part")
 
     verdict = ("MECHANISM LOCALIZED (no closure): the extensive/connected binding "
                "channel is the STANDARD (2,1) rep — the non-abelian transfer-matrix "

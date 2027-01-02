@@ -10,7 +10,7 @@
     }
   ],
   "container-title": "Annals of Mathematics (2)",
-  "volume": "133",
+  "volume": "134",
   "issued": {
     "date-parts": [
       [
@@ -18,5 +18,9 @@
       ]
     ]
   },
-  "note": "Geometric Γ-function Γ(z) = z^{-1} ∏_{a monic}(1+z/a)^{-1} and its reflection and multiplication formulas. Finite-level versions proved in MathlibExt/FunctionField/ThakurGammaFinite.lean. Survey: https://www.sas.rochester.edu/mth/sites/dinesh-thakur/Gamma.pdf (checked 2026-12-04); page range not checked."
+  "note": "Ann. of Math. (2) 134(1) (1991), 25-64, DOI 10.2307/2944332 (volume corrected from 133 to 134 and pages/DOI verified 2026-12-30 against Annals of Mathematics record). Geometric Γ-function Γ(z) = z^{-1} ∏_{a monic}(1+z/a)^{-1} and its reflection and multiplication formulas. Finite-level versions proved in MathlibExt/FunctionField/ThakurGammaFinite.lean.",
+  "issue": "1",
+  "page": "25-64",
+  "DOI": "10.2307/2944332",
+  "URL": "https://doi.org/10.2307/2944332"
 }

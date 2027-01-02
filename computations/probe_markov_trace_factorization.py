@@ -2,7 +2,7 @@
 """Probe — `thm:markov-trace-factorization` (I1: proved-in-Lean, no probe).
 
 Claim (content block
-`folio/quantum-observable-universe/mass-theory/markov-trace-factorization.md`,
+`folio/meqou-standard-model/mass-theory/markov-trace-factorization.md`,
 Lean `qou:QOU.Archimedean.markov_trace_factorization` + siblings):
 
 The Markov trace of the nuclear braid word factors exactly as a product of
@@ -189,7 +189,7 @@ def _main() -> int:
         "fold(c1++c2) == fold(c1)*fold(c2) at q0 (<=1e-25)",
         computed=mp.nstr(mul_resid, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source="numerical at substrate q0",
     )
 
@@ -204,14 +204,14 @@ def _main() -> int:
         "asymptotic ratio 1/(1-1/q0) at full substrate q0 (~10.0927)",
         computed=mp.nstr(asymptotic, 8),
         expected="10.092678",
-        tolerance=1e-5,
+        tolerance="1e-05",
         source="1/hbar_q at full-precision q0",
     )
     w.add_assertion(
         "Lean asymptoticRatio_at_q literal q=1.1097 reproduces ~10.116 (tol 0.01)",
         computed=mp.nstr(asymptotic_rounded, 8),
         expected="10.116",
-        tolerance=0.01,
+        tolerance="0.01",
         source="1/hbar_q at the rounded Lean literal q=1.1097",
     )
 

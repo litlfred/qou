@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion-accuracy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:rho-k-graded-expansion-accuracy",
+  "kind": "remark",
+  "title": "Accuracy of the truncated graded $\\rho_K$ expansion against measured masses",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion",
+    "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
+    "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion",
+  "tags": [
+    "rho-k",
+    "accuracy",
+    "codata-comparison",
+    "production-wiring"
+  ],
+  "text": "rho-k-graded-expansion-accuracy.md",
+  "provenance": "authored"
+}

@@ -1,13 +1,13 @@
 {
   "engine": "topology+β-chain-audit",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:44:15.639177+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 95,
+  "computedAt": "2027-01-01T23:00:40.713079+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
+  "durationMs": 361,
   "computation": "c-alpha-from-Q-beta-trace",
   "scriptFile": "c_alpha_from_Q_beta_trace.py",
-  "scriptHash": "a709f1efe5d0",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "4f422b8f636a",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

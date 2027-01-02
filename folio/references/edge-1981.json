@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "edge-1981",
+  "type": "article-journal",
+  "title": "Tritangent Planes of Bring's Curve",
+  "author": [
+    {
+      "family": "Edge",
+      "given": "W. L."
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society",
+  "volume": "s2-23",
+  "issue": "2",
+  "page": "215-222",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1112/jlms/s2-23.2.215",
+  "note": "Checked against Crossref (doi:10.1112/jlms/s2-23.2.215) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

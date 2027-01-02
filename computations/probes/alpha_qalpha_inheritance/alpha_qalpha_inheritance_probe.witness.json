@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:43:55.929397+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2027-01-01T20:52:55.195454+00:00",
+  "commitSha": "bac0f884826af67117b31fd64d712fe706860015",
   "assertions": [
     {
       "name": "n_emitters_matches_scorecard",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 41,
   "computation": "alpha_qalpha_inheritance_probe",
   "scriptFile": "alpha_qalpha_inheritance_probe.py",
   "scriptHash": "c27f17899026",
-  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
+  "scriptCommitSha": "8d6d9e433f29ccbea6a5a5ccfb0a02179b64d295",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -75,10 +75,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-adjoint-trace",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:adjoint-trace",
+  "kind": "remark",
+  "title": "Adjoint trace and the categorical inner product",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fiber-adjoint-involution",
+    "papers/meqou-foundations/blocks/prop-spin-labels",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
+    "papers/meqou-standard-model/blocks/prop-wedderburn-bratteli-recursion"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "tags": [
+    "adjoint",
+    "trace",
+    "inner-product",
+    "frobenius"
+  ],
+  "leanRef": "qou:QOU.Information.AdjointTraceSpinOne.trM_split",
+  "text": "adjoint-trace.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,39 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.802Z\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:37
+msgctxt "title"
+msgid "Further reading"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:32
+msgctxt "title"
+msgid "In this paper"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:27
+msgctxt "title"
+msgid "One vertex"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:4
+msgctxt "title"
+msgid "QED"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:17
+msgctxt "title"
+msgid "Reading guide"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qed/sm-qed.ts:22
+msgctxt "title"
+msgid "The photon"
+msgstr ""

@@ -1,0 +1,190 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:06:21.600572+00:00",
+  "commitSha": "f1e3b037fcaf71dd1812853339f205a8f049ff13",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_lpi_shapiro_xka_brans_dicke_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "7.29158613571e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "cassini_x_ka_dual_band_plasma_cancellation_exact",
+      "computed": "6.84126997985e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "lpi_gravitational_redshift_signal_and_bound_ladder_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "cassini_brans_dicke_omega_BD_exceeds_4e4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "qou_a4star_exterior_planck_suppression_below_1e_84",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "gravitational-redshift-and-shapiro-delay",
+  "scriptFile": "standard_model/gravitational_redshift_and_shapiro_delay_probe.py",
+  "scriptHash": "3de7ab4b02d7",
+  "scriptCommitSha": "f1e3b037fcaf71dd1812853339f205a8f049ff13",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gravitational_redshift_and_shapiro_delay_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gravitational_redshift_and_shapiro_delay_probe.py"
+  },
+  "description": "120-dps dual-engine (FLINT arb + mpmath + SymPy) zero-fit certification of LPI gravitational redshift (Pound-Rebka-Snider, Gravity Probe A, Galileo 5-6 eccentric atomic clocks), Shapiro radar delay & Cassini dual-band X/Ka solar-corona plasma cancellation, Brans-Dicke omega_BD > 4e4 transfer, and QOU A_4^* exterior vacuum lock.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "LPI gravitational redshift, eccentric-orbit modulation, Shapiro radar delay, dual-band X/Ka plasma cancellation, and Brans-Dicke omega_BD transfer are exact metric-gravity identities independent of q_0; QOU exterior vacuum lock sets xi_q^LPI = 0 (alpha_LPI = 0, gamma_PPN = 1) outside the GP healing layer.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.GravitationalRedshiftShapiroBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean certifies pure [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] LPI redshift, Shapiro/X-Ka plasma cancellation, and Brans-Dicke bounds. Identifying the vacuum exterior metric of QOU's 4D A_4^* substrate with PPN (alpha_LPI = 0, gamma_PPN = 1) outside the healing layer (r >> 141.4 xi_GP) is an explicit Tier-2 continuum bridge premise.",
+  "symbolic_stage_t2_verification": {
+    "all_identities_exact": true,
+    "identities_detail": {
+      "eccentric_apsidal_diff_and_prod_exact": true,
+      "eccentric_redshift_modulation_exact": true,
+      "shapiro_doppler_b_derivative_exact": true,
+      "cassini_x_ka_plasma_free_y_gr_exact": true,
+      "cassini_x_ka_corona_K_pl_exact": true,
+      "brans_dicke_cleared_identity_exact": true
+    }
+  },
+  "pillar1_lpi_gravitational_redshift_ladder": {
+    "Pound_Rebka_Snider_22p5m": {
+      "one_way_delta_nu_over_nu": "2.454394758648676899532825053458225240487055797208319501835067520792530977873260603631e-15",
+      "two_way_delta_nu_over_nu": "4.908789517297353799065650106916450480974111594416639003670135041585061955746521207261e-15",
+      "empirical_alpha_LPI_bound": "0.01000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "Gravity_Probe_A_10000km": {
+      "apogee_radius_m": "16378137.00000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "delta_nu_over_nu": "4.245589756638916543570704786448055465838199299779662380477345990316108300562645162444e-10",
+      "empirical_alpha_LPI_bound_1sigma": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-5"
+    },
+    "Galileo_5_6_eccentric_orbit": {
+      "semi_major_axis_m": "27977600.00000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "eccentricity": "0.1620000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "perigee_radius_m": "23445228.80000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "apogee_radius_m": "32509971.20000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "apsidal_span_dr_m": "9064742.400000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "grav_redshift_peak_to_peak": "5.274493684856758558967191962092786715303261169724183633805269707832546241239782640692e-11",
+      "grav_redshift_half_amplitude": "2.637246842428379279483595981046393357651630584862091816902634853916273120619891320346e-11",
+      "vis_viva_total_clock_peak_to_peak": "1.054898736971351711793438392418557343060652233944836726761053941566509248247956528138e-10",
+      "periodic_proper_time_amplitude_ns": "380.6954800919125672206306488588758172989287937977302629626091841934505281268854541859",
+      "empirical_alpha_LPI_bound_1sigma": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000e-5"
+    }
+  },
+  "pillar2_shapiro_delay_cassini_x_ka_and_brans_dicke": {
+    "solar_grav_time_GM_over_c3_s": "4.925490947641266978197229498498379006272904695898399673003372502378850819913513828070e-6",
+    "Viking_Mars_conjunction_two_way_delay_s": "0.0002472440411195840144159082749175191610603273858184513003459990744650696859948435430320",
+    "Cassini_2002_conjunction": {
+      "impact_parameter_b_m": "1113120000.000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "log_factor_ln_4rErR_over_b2": "13.20926146692008543952242208303743025422732838227001627767123889217947571119007939417",
+      "one_way_shapiro_delay_s": "0.0001301241955606829679798863042909454020252144252010387405747520414313228437930549507988",
+      "two_way_shapiro_delay_s": "0.0002602483911213659359597726085818908040504288504020774811495040828626456875861099015975",
+      "one_way_delay_rate_abs_ddt_dt": "5.271875372843723477993548965530193283809058012337711451071059723420801770559293135298e-10",
+      "two_way_doppler_shift_peak": "1.054375074568744695598709793106038656761811602467542290214211944684160354111858627060e-9",
+      "X_band_freq_GHz": "8.430000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Ka_band_freq_GHz": "32.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dual_band_weight_Ka": "1.074574753306914605202389963387852960815484706146305241563669970809134850841363698325",
+      "dual_band_weight_X": "0.07457475330691460520238996338785296081548470614630524156366997080913485084136369832531",
+      "synthetic_10x_corona_cancellation_rel_err": "6.84126997985e-121"
+    },
+    "Brans_Dicke_bounds_from_Cassini": {
+      "omega_BD_lower_1sigma_2p3e_5": "43476.26086956521739130434782608695652173913043478260869565217391304347826086956521739",
+      "omega_BD_lower_2sigma_2p5e_5": "39998.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "pillar3_qou_a4star_exterior_lock_and_q0_clock_bounds": {
+    "planck_length_l_Pl_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
+    "D4Q31_healing_length_sqrt6_l_Pl_m": "3.959000104047641097143000346298747666404261207829238896220795686109570617942960888682e-35",
+    "exterior_141p4_xi_GP_radius_m": "5.598871640580668470713735935091741171765559223190447907226282366089231186969578545883e-33",
+    "healing_layer_inverse_sq_at_141p4_xi_GP": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-5",
+    "planck_suppression_l_Pl_over_b_Cassini_sq": "2.108316482020810524137082909311605524995280343701758934890358236256273257449756130692e-88",
+    "planck_suppression_l_Pl_over_rp_Galileo_sq": "4.752376342392592627778990402841484814251474545812261114863917144645503151629354297392e-85",
+    "planck_suppression_l_Pl_over_Re_GPA_sq": "6.421434972429569737768335647323510430335275283997262320364264063380471114296300962437e-84",
+    "q0_clock_coupling_bounds_xi_q_LPI": {
+      "Pound_Rebka_unit_Kq": "0.01000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Gravity_Probe_A_unit_Kq": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-5",
+      "Galileo_5_6_unit_Kq": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000e-5",
+      "Galileo_5_6_Rb_Hmaser_hyperfine_Kq_2p34": "1.068376068376068376068376068376068376068376068376068376068376068376068376068376068376e-5",
+      "Th229_nuclear_clock_projected_Kq_5900": "4.237288135593220338983050847457627118644067796610169491525423728813559322033898305085e-9"
+    }
+  },
+  "dual_engine_parity_summary": {
+    "quantities_checked": 33,
+    "max_rel_diff": "7.29158613571e-120",
+    "worst_quantity": "dt_gal_rel_amp_ns",
+    "x_ka_plasma_cancellation_rel_err": "6.84126997985e-121"
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical solar-system and cross-mission benchmarks ONLY. Never used to fit parameters, select arms (selected = none), or gate mathematical assertions.",
+    "Pound_Rebka_1960_and_Pound_Snider_1965": {
+      "measured_ratio_to_GR": "0.9990 +/- 0.0076 (~1% LPI test at h = 22.5 m)"
+    },
+    "Gravity_Probe_A_Vessot_1980_PRL": {
+      "alpha_LPI_bound": "|alpha_LPI| < 7.0e-5 (1-sigma; 1.4e-4 at 2-sigma, h = 10,000 km)"
+    },
+    "Galileo_5_6_Delva_Herrmann_2018_PRL": {
+      "Delva_2018": "alpha_LPI = (0.19 +/- 2.48) x 10^-5 (|alpha_LPI| <= 2.5e-5)",
+      "Herrmann_2018": "alpha_LPI = (4.5 +/- 3.1) x 10^-5"
+    },
+    "Cassini_Bertotti_2003_Nature": {
+      "gamma_PPN_minus_1": "(2.1 +/- 2.3) x 10^-5 (omega_BD > 40,000 at 2-sigma)"
+    },
+    "cross_mission_honest_comparison": {
+      "MICROSCOPE_2022_WEP_PR21943": "|eta_EP| < 1.5e-15 (composition-dependent WEP vs solar-system LPI 2.5e-5)",
+      "Th229_nuclear_optical_clock_PR21889": "|K_alpha| ~ 5900 amplifies future space-clock xi_q^LPI sensitivity to ~4e-9",
+      "EHT_and_Double_Pulsar_PR21909_PR21897_PR21924": "Strong-field photon-ring & 0.0063% quadrupole-decay locks complement weak-field solar-system Shapiro & LPI tests"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl": "OPEN",
+    "fake_retirements": 0,
+    "reason": "GM_earth, GM_sun, and l_Pl enter as continuum inputs. LPI gravitational redshift and Cassini Shapiro tests confirm metric universality (alpha_LPI = 0, gamma_PPN = 1) and exclude light Brans-Dicke scalars (omega_BD > 4e4) without fixing G_N from first principles."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2027-01-01T20:39:53.210493+00:00",
+  "commitSha": "a024b4a0de84ce691c04fca620a733a8953cb387",
+  "assertions": [
+    {
+      "name": "P1_tfsd_reproduces_committed_production",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "relative difference 0.0"
+    },
+    {
+      "name": "P2_removing_term_raises_two_mass_median",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median(off) - median(tfsd) = 0.16461037 percentage points"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "atomic-electron-binding-qbeta-ablation",
+  "scriptFile": "atomic_electron_binding_qbeta_ablation_probe.py",
+  "scriptHash": "501d254328c4",
+  "scriptCommitSha": "8d6d9e433f29ccbea6a5a5ccfb0a02179b64d295",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/atomic_electron_binding_qbeta_ablation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/atomic_electron_binding_qbeta_ablation_probe.py"
+  },
+  "description": "Ablation of the atomic electron-binding term B_el(Z+1)-B_el(Z) in the production composite beta-minus Q (arm_4 of lipkin_nogami_shared_core_qbeta_qalpha_probe.py): production TFSD vs off vs the Lunney-Pearson-Thibault (AME) formula. Comparison boundary only; preregistered.",
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "preregistration": "PREREGISTRATION_atomic_electron_binding_qbeta_ablation.md",
+      "note": "LPT is an empirical fit (Rev. Mod. Phys. 75 (2003) 1021 eq. A4); comparison arm only."
+    },
+    "production_arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+    "arms": {
+      "tfsd": {
+        "qbeta_1009_two_mass_subtraction_median_pct": "11.97066527310568741877522599716493071147312473261184599097052997398306227866947249976",
+        "qbeta_1009_two_mass_subtraction_median_abs_keV": "528.1526010011513715447870413311175603041806098237799331108516329822444080008177315032",
+        "qbeta_1009_canonical_median_pct": "9.636952664337949376402945001988482280845362698264187188765965049385546859364605119632",
+        "qbeta_1009_canonical_median_abs_keV": "436.1621709669830007203581272453715587396613359525340704656883573558465820068788633290",
+        "qbeta_1013_unified_median_pct": "9.752993955942376878647676061798942273883240600409907857815950976342062942871163292646",
+        "qbeta_1009_ee_to_oo_median_pct": "11.18006267858872194407364258109392629564263625091421574225548078193881812346270868235",
+        "qbeta_1009_oo_to_ee_median_pct": "9.059195608319314780322640104663593064656643684157034118182792307372655012365872478021",
+        "qalpha_1051_median_pct": "17.88623601902906948137342152513524858794911697502566209804494672453698626083311217910",
+        "qalpha_heavy_A_ge_150_median_pct": "15.51572795419972062698877813230277930364868221574958176210824551264809129431859526952"
+      },
+      "off": {
+        "qbeta_1009_two_mass_subtraction_median_pct": "12.13527564774000701042504050092381404210104253879175624088893867304156005526558046395",
+        "qbeta_1009_two_mass_subtraction_median_abs_keV": "532.7334998523884330336293769051676259504927356485032016509323048016976835525584997456",
+        "qbeta_1009_canonical_median_pct": "9.758096280646758573416747395572442234110632661211655597412051762531321227598953893726",
+        "qbeta_1009_canonical_median_abs_keV": "438.7882967126296383936818003452505844209385020815330978003070348500866495245370289561",
+        "qbeta_1013_unified_median_pct": "9.787609202626617661041759260199056991382316718732831569767830372859157484163279341034",
+        "qbeta_1009_ee_to_oo_median_pct": "11.29466889673570558145300674157006200699444983308368537119683187215862199689037148569",
+        "qbeta_1009_oo_to_ee_median_pct": "9.083900903630854198437313493852348631903113308761225981128168083343071888933041194356",
+        "qalpha_1051_median_pct": "17.37221779620003358276954638706758409938171807461637531637425194214664004389651728617",
+        "qalpha_heavy_A_ge_150_median_pct": "15.20735064991902387872890247270693306759043906562166981209418338936828027686566698473"
+      },
+      "lpt": {
+        "qbeta_1009_two_mass_subtraction_median_pct": "12.02617939133352061025726577155876194807321298843053181382626601968787840408303404163",
+        "qbeta_1009_two_mass_subtraction_median_abs_keV": "528.7149251512551682538556837972050740739797628924792009781023886248844831744793793444",
+        "qbeta_1009_canonical_median_pct": "9.627494651413350794501663955228934372258703737059818016620542355520729389617371063232",
+        "qbeta_1009_canonical_median_abs_keV": "438.0633475813776708811423629798250636965750190738648013703239837877452527287677672342",
+        "qbeta_1013_unified_median_pct": "9.746184156413302605136604389387114790215062017328569953168249900879621196485953038563",
+        "qbeta_1009_ee_to_oo_median_pct": "11.17502167246375623227529385584630178392239484166532066963898682357621550949822340794",
+        "qbeta_1009_oo_to_ee_median_pct": "9.116007551258766379105432992261578981692492796575776660169597297450396183130288228316",
+        "qalpha_1051_median_pct": "17.94040247586952562841834317209908864692423522975918101507890418404533427175838381181",
+        "qalpha_heavy_A_ge_150_median_pct": "15.57668533870857612515932744668753628361402044910056192125190640389064500549823248707"
+      }
+    },
+    "median_deltas_percentage_points": {
+      "qbeta_1009_two_mass_subtraction_median_pct": {
+        "off_minus_tfsd_pp": "0.164610374634319591649814503759",
+        "lpt_minus_tfsd_pp": "0.0555141182278331914820397743938"
+      },
+      "qbeta_1009_canonical_median_pct": {
+        "off_minus_tfsd_pp": "0.121143616308809197013802393584",
+        "lpt_minus_tfsd_pp": "-0.00945801292459858190128104675955"
+      },
+      "qbeta_1013_unified_median_pct": {
+        "off_minus_tfsd_pp": "0.0346152466842407823940831984001",
+        "lpt_minus_tfsd_pp": "-0.00680979952907427351107167241183"
+      },
+      "qbeta_1009_ee_to_oo_median_pct": {
+        "off_minus_tfsd_pp": "0.114606218146983637379364160476",
+        "lpt_minus_tfsd_pp": "-0.00504100612496571179834872524762"
+      },
+      "qbeta_1009_oo_to_ee_median_pct": {
+        "off_minus_tfsd_pp": "0.0247052953115394181146733891888",
+        "lpt_minus_tfsd_pp": "0.056811942939451598782792887598"
+      },
+      "qalpha_1051_median_pct": {
+        "off_minus_tfsd_pp": "-0.514018222829035898603875138068",
+        "lpt_minus_tfsd_pp": "0.0541664568404561470449216469638"
+      },
+      "qalpha_heavy_A_ge_150_median_pct": {
+        "off_minus_tfsd_pp": "-0.308377304280696748259875659596",
+        "lpt_minus_tfsd_pp": "0.0609573845088554981705493143848"
+      }
+    },
+    "per_Z_form_check": [
+      {
+        "Z": 10,
+        "dBel_tfsd_eV": "878.328068928",
+        "dBel_lpt_eV": "906.903178493",
+        "rel_diff_tfsd_vs_lpt": "-0.0315084457123",
+        "power_law_34p3_Z1p39_eV": "841.96515808"
+      },
+      {
+        "Z": 20,
+        "dBel_tfsd_eV": "2230.25953281",
+        "dBel_lpt_eV": "2301.80613935",
+        "rel_diff_tfsd_vs_lpt": "-0.0310828115885",
+        "power_law_34p3_Z1p39_eV": "2206.61117885"
+      },
+      {
+        "Z": 30,
+        "dBel_tfsd_eV": "3868.87465932",
+        "dBel_lpt_eV": "4014.94666769",
+        "rel_diff_tfsd_vs_lpt": "-0.036382054472",
+        "power_law_34p3_Z1p39_eV": "3876.97199657"
+      },
+      {
+        "Z": 40,
+        "dBel_tfsd_eV": "5725.51566496",
+        "dBel_lpt_eV": "6001.15085301",
+        "rel_diff_tfsd_vs_lpt": "-0.0459303881548",
+        "power_law_34p3_Z1p39_eV": "5783.0574673"
+      },
+      {
+        "Z": 50,
+        "dBel_tfsd_eV": "7762.24560498",
+        "dBel_lpt_eV": "8257.78189161",
+        "rel_diff_tfsd_vs_lpt": "-0.0600084009404",
+        "power_law_34p3_Z1p39_eV": "7886.10265493"
+      },
+      {
+        "Z": 60,
+        "dBel_tfsd_eV": "9954.3461588",
+        "dBel_lpt_eV": "10809.2082533",
+        "rel_diff_tfsd_vs_lpt": "-0.0790864672483",
+        "power_law_34p3_Z1p39_eV": "10160.7170625"
+      },
+      {
+        "Z": 70,
+        "dBel_tfsd_eV": "12284.183115",
+        "dBel_lpt_eV": "13701.9743965",
+        "rel_diff_tfsd_vs_lpt": "-0.103473502467",
+        "power_law_34p3_Z1p39_eV": "12588.6858436"
+      },
+      {
+        "Z": 80,
+        "dBel_tfsd_eV": "14738.4213085",
+        "dBel_lpt_eV": "17003.0676911",
+        "rel_diff_tfsd_vs_lpt": "-0.133190458555",
+        "power_law_34p3_Z1p39_eV": "15156.1607186"
+      },
+      {
+        "Z": 90,
+        "dBel_tfsd_eV": "17306.5562469",
+        "dBel_lpt_eV": "20799.3626832",
+        "rel_diff_tfsd_vs_lpt": "-0.167928531727",
+        "power_law_34p3_Z1p39_eV": "17852.1779886"
+      },
+      {
+        "Z": 100,
+        "dBel_tfsd_eV": "19980.0587605",
+        "dBel_lpt_eV": "25197.5853377",
+        "rel_diff_tfsd_vs_lpt": "-0.207064546354",
+        "power_law_34p3_Z1p39_eV": "20667.7938024"
+      }
+    ],
+    "decision": "formula choice material: owner choice"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

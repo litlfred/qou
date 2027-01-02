@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-reeb-flow-bridge",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-flow-bridge",
+  "kind": "remark",
+  "title": "From classical arithmetic time to the $q$-deformed Reeb flow",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+    "papers/meqou-foundations/blocks/def-reeb-time-loop",
+    "papers/meqou-foundations/blocks/def-brings-coordinate-ring"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+  "tags": [
+    "exposition",
+    "reeb-flow",
+    "prime-orbits",
+    "vortex-filaments",
+    "classical-limit"
+  ],
+  "text": "reeb-flow-bridge.md",
+  "provenance": "authored"
+}

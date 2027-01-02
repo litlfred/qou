@@ -49,11 +49,11 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/appendix-surreals/unitarity-does-not-fix-frobenius-positivity.md"
+      "ref": "folio/meqou-annexes/appendix-surreals/unitarity-does-not-fix-frobenius-positivity.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation.lean"
+      "ref": "folio/meqou-standard-model/mass-theory/sigma-shell-from-beta-chain-derivation.lean"
     }
   ],
   "decidedAt": "2026-12-22",

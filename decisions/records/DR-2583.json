@@ -48,15 +48,15 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-involution-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/descent-involution-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-lemma-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/descent-lemma-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/descent-eigenspaces-su2.md"
     }
   ],
   "decidedAt": "2026-12-24",

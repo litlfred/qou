@@ -264,7 +264,7 @@ theorem pentagon_inter_level_on_transient
       (IL.liftOperator n k x) =
     q • ((IL.liftOperator n k x) *
           ((IL.liftOperator n i x) * (IL.liftOperator n j x))) := by
-  -- Ref: [conj:pentagon-uv-commutation], §"Step 4 — Quantum-torus
+  -- Ref: [prop:pentagon-uv-commutation], §"Step 4 — Quantum-torus
   --   relation on the transient block".
   -- Ref: [leitner2026] docs/audits/2026-05-02-r7-pentagon-trace-vs-operator.md
   obtain ⟨R_q, h_desc, h_eq⟩ := IL.q_graded_commutation n i j k x

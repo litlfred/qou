@@ -1,0 +1,786 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/jones-mobius-diagonal",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/jones-mobius-diagonal"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62a46c177e54",
+          "ts": "b895c54243d5",
+          "lean": "7bb05a9c0cab",
+          "lean_statement": "6617011098f4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "039e8cf6bbde7a33b299cd715d81b5a3fba5aefb",
+        "evidence": "Lean proves only tr_M = T_reg − E_cat (additive); J_K normalisation and \"converse loses fusion content\" not in Lean",
+        "notes": "Minimal fix (statement reword): conclude tr_M = T_reg − E_cat; J_K form as remark citing thm:jones-markov-trace; strictness sentence to a remark. Fresh referee pass 2026-12-25 (PR #19427); source: main-health-2026-12-25/result-completeness-reviews.md."
+      },
+      {
+        "field_hash": {
+          "md": "da3713ee2839",
+          "ts": "df66ca3b68e5",
+          "lean": "4bfe0f876d23",
+          "lean_statement": "ac56f79c4ad5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
+        "evidence": "BraidKnotOctonion/JonesMobiusDiagonal.lean:69 jones_eq_mobius_contact (compiled in private overlay, 252 stale cone modules rebuilt; axioms propext/Classical.choice/Quot.sound). Hypotheses are explicit arguments, no context class: R comm ring, q unit, q+q⁻¹ unit (h2), q−q⁻¹ non-zero-divisor (hu) — exactly the ring hypotheses the statement now names; S any Markov trace family at z=q³/(q²+1) (uniqueness makes it 'the' fundamental trace); V with IsJones = J_K; contact_is_markov (C = tr_M) and renormalization (E_cat = T_reg − C) = the statement's contact hypothesis and Hadamard decomposition. Conclusion V(ŵ) = [2]^m q^{−2e}(T_reg − E_cat), m+1 = n strands, e = signedLength = exponent sum: matches. The contact hypothesis is not the conclusion (the normalisation comes from jones_markov_trace_commRing). Not vacuous."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T01:05:41.000Z",
+        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "5bd11af1420d",
+          "ts": "faffaea52f37",
+          "lean": "43eb119740f3",
+          "lean_statement": "6617011098f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:05:40.408Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md/-proof.md; Lean lean/BraidKnotOctonion/JonesMobiusDiagonal.lean (exit 0 sorry-free). markov_eq_mobius_contact derives markovTrace = twoPointReg - mobiusEnergy from class fields contact_is_markov (statement's contact hypothesis) and renormalization (statement's decomposition); proof names both as fields of an instance-less class. Markov trace = J_K cited to thm:jones-markov-trace; strictness disclosed as not formalised. Conditional reading and isotopy remark are correct."
+      },
+      {
+        "field_hash": {
+          "md": "365e64724dc6",
+          "ts": "b895c54243d5",
+          "lean": "43eb119740f3",
+          "lean_statement": "6617011098f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:20.505Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "62a46c177e54",
+          "ts": "b895c54243d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:37.046588Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "lean/BraidKnotOctonion/JonesMobiusDiagonal.lean compiles (exit 0, no sorry); markov_eq_mobius_contact proves only trM = twoPointReg - mobiusEnergy from class fields contact_is_markov+renormalization (rearrangement). Statement .md last para asserts strictness ('converse map loses the off-diagonal fusion content') which is neither in the Lean nor proved in -proof.md (only an informal 'does not determine' remark). J_K normalisation is cited to thm:jones-markov-trace (ok). Needs case (3): move strictness sentence to a remark. Prior fail (fresh-referee-2026-12-25) stands."
+      },
+      {
+        "field_hash": {
+          "md": "62a46c177e54",
+          "ts": "b895c54243d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.637263Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Re-confirming with overlay compile: JonesMobiusDiagonal.lean exit 0, verdict unchanged (strictness clause unproved; see previous entry)."
+      },
+      {
+        "field_hash": {
+          "md": "e26d70bcda56",
+          "ts": "b895c54243d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.418972Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/BraidKnotOctonion/JonesMobiusDiagonal.lean:83 markov_eq_mobius_contact recompiled (exit 0), axioms [propext]. Statement jones-mobius-diagonal.md:25 now ends at the self-energy sentence; the strictness clause (r3 fail) is gone from statement and proof and lives in rem:jones-mobius-diagonal-strictness, which says it is not proved. Lean proves tr_M = T_reg - E_cat from the contact hypothesis (contact_is_markov) and the finite-part decomposition (renormalization), both stated as assumptions in the md; the J_K form is that identity times the normalisation of thm:jones-markov-trace, which the statement cites explicitly (md:19-21). Proof is explanatory. Follow-up (non-blocking, Lean docstring only): JonesMobiusDiagonal.lean:71-74 docstring still repeats 'the converse map loses the off-diagonal fusion content'; drop it to match the md."
+      },
+      {
+        "field_hash": {
+          "md": "ffe5e5ae7ded",
+          "ts": "df66ca3b68e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-referee-jmd-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:37:47.519194Z",
+        "reviewed_sha": "cc1e90d885197bd0a2e95fdcc8b7b27104e93183",
+        "evidence": "Statement matches JonesMobiusDiagonal.lean:64-74 jones_eq_mobius_contact: ring R commutative, q unit, [2]_q unit (h2, l.65), q-q^-1 non-zero-divisor (hu, l.66) all stated; contact hypothesis C=tr_M(rho(beta_K)) (l.71) and E_cat=T_reg-C (l.72) are explicit hypotheses as in the .md; conclusion V(bc w)=[2]^m q^(-2 signedLength w)(T_reg-E_cat) (l.73-74) = statement's J_K=q^(-2e)[2]^(n-1)(T_reg-E_cat) with n=m+1, e=exponent sum; V is any IsJones invariant (stronger than J_K), S any Markov family at z=q^3/(q^2+1) reconciled by uniqueness (l.75-76). Not vacuous: hypotheses on contact/energy are free equalities, S exists via jones_markov_trace_commRing. Narrative proof explains rearrangement (markov_eq_mobius_contact l.51-56, sub_sub_cancel) and the two Jones-Markov parts used (uniqueness, closure formula), says the contact hypothesis is not computed; isotopy remark is a stated consequence, Scope paragraph claims nothing beyond N=2. Strictness claim removed from statement and proof; jones-mobius-diagonal-strictness.md explicitly says 'This strictness is not proved here' and names what a proof would need. Lean file unchanged from main (not rebuilt)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b",
+          "lean": "a9ff699e0172"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b",
+          "lean": "a9ff699e0172"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote climax-volume-mass_seq0.md. Simplified convoluted passive constructions. Clarified the relationship between the classical and categorical quantities.",
+        "reviewed_at": "2026-07-07T14:26:57.054071Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.054071Z"
+        },
+        "field_hash": {
+          "md": "6c307fd54d98",
+          "ts": "e83d16af3a0b"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact identification of the fundamental Jones trace as the contact term in the Mobius renormalization.",
+        "reviewed_at": "2026-07-08T13:11:38.000Z",
+        "reviewed_sha": "78329b8ec06eeb7cfaa7f391b18317e3fc624121",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Clean. No branch/audit working labels, bean ids, PR or branch names, AGENTS.md / skill-file or audit-memo pointers, dated status notes, or first-person work narration found in the .md body or the published .ts title.",
+        "reviewed_at": "2026-08-08T00:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.615Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-negation-contrast construction present."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.657Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-rhetorical-pivot construction present."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.699Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-em-dash construction present."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.740Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-compulsive-triple construction present."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.782Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-closing-aphorism construction present."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.824Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-meta-commentary construction present."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.865Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-thesis-restatement construction present."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.908Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-performed-warmth construction present."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:48.950Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-superlative-inflation construction present."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "10970bbdb923",
+          "ts": "e83d16af3a0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:49.002Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Statement parses; noun density normal for a lemma.",
+        "notes": "Note: 'excising the (singular) diagonal' appears twice around the finite-part display — likely editing residue; flagged in batch summary, not a trap category."
+      }
+    ]
+  }
+}

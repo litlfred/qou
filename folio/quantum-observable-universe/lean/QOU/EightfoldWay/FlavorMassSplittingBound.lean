@@ -32,66 +32,39 @@ open Flavor
 
 /-- The substrate ratio `(q − 1)²(1 − q⁻⁴)/3` over the bound
     factor `ℏ_q² · h_q · [2]_q` equals exactly `1/3` for any
-    non-zero `q`.  This algebraic identity is the engine of the
-    upper bound; stated over a generic `Field R` per the
-    repository's base-ring convention (AGENTS.md §7c) — the
-    identity is a rational-function fact with no archimedean
-    content.  The downstream inequality `flavor_mass_splitting_bound`
-    keeps its `ℝ` specialisation because it uses ordering.
-
-    The hypothesis `(3 : R) ≠ 0` rules out characteristic 3, where
-    `1/3` itself is undefined; in `ℝ`, `ℚ`, or any char-0 field this
-    is automatic. -/
+    unit `q` with `q - 1`, `q² - 1`, `q² + 1`, and `3` units.
+    This algebraic identity is the engine of the upper bound; stated
+    over a generic `[CommRing R]` per the repository's base-ring
+    convention (AGENTS.md §7c) — the identity is a rational-function
+    fact with no archimedean content.  The downstream inequality
+    `flavor_mass_splitting_bound` keeps its `ℝ` specialisation because
+    it uses ordering. -/
 -- Ref: [leitner2026] braids-and-knots/flavor-mass-splitting-bound
-theorem substrate_to_bound_ratio {R : Type*} [Field R]
-    (q : R) (hq : q ≠ 0) (hq4 : q^4 ≠ 1) (h3 : (3 : R) ≠ 0) :
-    ((q - 1)^2 * (1 - q^(-4 : ℤ)) / 3)
-    / (((q - 1)/q)^2 * (q - q⁻¹) * (q + q⁻¹))
-      = 1 / 3 := by
-  -- Derive the auxiliary nonzero facts.  In a field, `(q^4 - 1) ≠ 0`
-  -- factors as `(q - 1)(q + 1)(q^2 + 1) ≠ 0`, so each factor is nonzero.
-  have hq4_sub : q^4 - 1 ≠ 0 := sub_ne_zero.mpr hq4
-  have hq2 : q^2 ≠ 0 := pow_ne_zero _ hq
-  have hq4_pow : q^4 ≠ 0 := pow_ne_zero _ hq
-  have hqsub1 : q - 1 ≠ 0 := by
-    intro h
-    apply hq4
-    have hq1 : q = 1 := by linear_combination h
-    rw [hq1]; norm_num
-  have hq2_sub : q^2 - 1 ≠ 0 := by
-    intro h
-    apply hq4_sub
-    have : q^4 - 1 = (q^2 - 1) * (q^2 + 1) := by ring
-    rw [this, h, zero_mul]
-  have hq2_add : q^2 + 1 ≠ 0 := by
-    intro h
-    apply hq4_sub
-    have : q^4 - 1 = (q^2 - 1) * (q^2 + 1) := by ring
-    rw [this, h, mul_zero]
-  -- Replace the negative integer power by `(q^4)⁻¹` so that only
-  -- inverses of polynomials remain.
-  have h_neg4 : (q : R)^(-4 : ℤ) = (q^4)⁻¹ := by
-    rw [show (-4 : ℤ) = -((4 : ℕ) : ℤ) from rfl, zpow_neg, zpow_natCast]
-  rw [h_neg4]
-  -- (q - q⁻¹) = (q^2 - 1)/q  and  (q + q⁻¹) = (q^2 + 1)/q;  rewriting
-  -- these makes the denominator a clean rational expression.
-  have h_qm : q - q⁻¹ = (q^2 - 1) / q := by
-    rw [eq_div_iff hq]; linear_combination (-1 : R) * mul_inv_cancel₀ hq
-  have h_qp : q + q⁻¹ = (q^2 + 1) / q := by
-    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
-  rw [h_qm, h_qp]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^4*q⁻¹^4*3⁻¹*(q^6*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 2*q^5*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^4*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 2*q*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - (q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ h3) + (-3⁻¹*(q*q⁻¹ + 1)*(q^2*q⁻¹^2
-      + 1)*(q^6*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^5*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ + q^4*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hq4_pow))
-      + (3*q^4*q⁻¹^4*3⁻¹^2*(q*(q - 1)⁻¹ - (q - 1)⁻¹ + 1)) * (mul_inv_cancel₀ hqsub1)
-      + (3*q^4*q⁻¹^4*3⁻¹^2*(q - 1)⁻¹^2*(q - 1)^2) * (mul_inv_cancel₀ hq2_sub)
-      + (3*q^4*q⁻¹^4*3⁻¹^2*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q - 1)^3*(q + 1)) * (mul_inv_cancel₀ hq2_add)
+theorem substrate_to_bound_ratio {R : Type*} [CommRing R]
+    (q : R) (hq : IsUnit q) (hqsub1 : IsUnit (q - 1))
+    (hq2sub : IsUnit (q ^ 2 - 1)) (hq2add : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (3 : R)) :
+    ((q - 1) ^ 2 * (1 - Ring.inverse (q ^ 4)) * Ring.inverse 3)
+    * Ring.inverse (((q - 1) * Ring.inverse q) ^ 2 * (q - Ring.inverse q) * (q + Ring.inverse q))
+      = Ring.inverse 3 := by
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have eq1 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hqsub1
+  have eq2m : (q ^ 2 - 1) * Ring.inverse (q ^ 2 - 1) = 1 := Ring.mul_inverse_cancel _ hq2sub
+  have eq2p : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2add
+  have hinv_inv : Ring.inverse (Ring.inverse q) = q := by
+    calc Ring.inverse (Ring.inverse q)
+        = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
+            rw [Ring.inverse_mul_cancel _ hq, mul_one]
+      _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hq.ringInverse, one_mul]
+  have h_qm : q - Ring.inverse q = (q ^ 2 - 1) * Ring.inverse q := by grind
+  have h_qp : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by grind
+  have h4 : 1 - Ring.inverse (q ^ 4) = (q ^ 2 - 1) * (q ^ 2 + 1) * Ring.inverse q ^ 4 := by
+    rw [← Ring.inverse_pow]
+    grind
+  rw [h_qm, h_qp, h4]
+  simp only [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_inv]
+  have _ := Ring.mul_inverse_cancel (3 : R) h3
+  grind
 
 /-! ### Positivity and inequality helpers (at `q > 1`) -/
 
@@ -173,8 +146,16 @@ theorem flavor_mass_splitting_bound_of_split
   -- Apply `substrate_to_bound_ratio` at `R := ℝ`.
   have h_ratio :
       ((q - 1) ^ 2 * (1 - q ^ (-4 : ℤ)) / 3)
-        / (((q - 1) / q) ^ 2 * (q - q⁻¹) * (q + q⁻¹)) = (1 / 3 : ℝ) :=
-    substrate_to_bound_ratio q hq_ne hq4_ne (by norm_num)
+        / (((q - 1) / q) ^ 2 * (q - q⁻¹) * (q + q⁻¹)) = (1 / 3 : ℝ) := by
+    have h_neg4 : (q : ℝ) ^ (-4 : ℤ) = (q ^ 4)⁻¹ := by
+      rw [show (-4 : ℤ) = -((4 : ℕ) : ℤ) from rfl, zpow_neg, zpow_natCast]
+    have hsub1 : IsUnit (q - 1 : ℝ) := (show q - 1 ≠ 0 by linarith).isUnit
+    have h2sub : IsUnit (q ^ 2 - 1 : ℝ) := (show q ^ 2 - 1 ≠ 0 by nlinarith).isUnit
+    have h2add : IsUnit (q ^ 2 + 1 : ℝ) := (show q ^ 2 + 1 ≠ 0 by positivity).isUnit
+    have h3u : IsUnit (3 : ℝ) := (by norm_num : (3 : ℝ) ≠ 0).isUnit
+    have hsr := substrate_to_bound_ratio q hq_ne.isUnit hsub1 h2sub h2add h3u
+    rw [h_neg4]
+    simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using hsr
   have hdenom_ne :
       ((q - 1) / q) ^ 2 * (q - q⁻¹) * (q + q⁻¹) ≠ 0 :=
     ne_of_gt (mul_pos (mul_pos h_sub_div_sq_pos h_qmqinv_pos) h_qpqinv_pos)

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T21:08:39.698463+00:00",
-  "commitSha": "81deecf7aadf89d43e20b121b4d40780b89f482d",
+  "computedAt": "2027-01-01T12:32:04.737998+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "qdeformed_weights_normalised",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 15,
   "computation": "atom-mass-full-hecke",
   "scriptFile": "atom_mass_full_hecke_qdeformed.py",
-  "scriptHash": "70f8b9dacc50",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "fbf1191a30b7",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -146,5 +146,7 @@
         "tr_full_qdeformed": "1.02660113263904517779876985841882476226335535248477292000000"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Evaluates Hecke traces at exact rational q = 111/100 rather than substrate q_0."
 }

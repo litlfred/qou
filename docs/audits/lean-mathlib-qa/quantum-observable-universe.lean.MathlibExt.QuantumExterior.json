@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/QuantumExterior.lean",
+  "verdicts": {
+    "inv_eq_zero": {
+      "hash": "2c0057580edf",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `inv_eq_zero` (Mathlib/Algebra/GroupWithZero/Basic.lean:366); the statements differ: local `theorem inv_eq_zero {S T : Finset ι} (h : ∀ s ∈ S, ∀ t ∈ T, s < t) : inv S T = 0`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

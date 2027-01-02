@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:29:49.596377+00:00",
-  "commitSha": "be0795b0c101cbaab51379ce1d07aa3c2dee6815",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:05:54.007721+00:00",
+  "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "assertions": [
     {
       "name": "genus1_curvature_form_coefficient",
@@ -56,11 +56,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1257,
+  "durationMs": 4807,
   "computation": "alpha-em-r2-quillen-curvature-probe",
   "scriptFile": "alpha_em_r2_quillen_curvature_probe.py",
-  "scriptHash": "92f6bcae1736",
-  "scriptCommitSha": "8a7bf94489a6f7d1a4a0eec2880ef212c71e4b88",
+  "scriptHash": "19a3aa445d3d",
+  "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -68,14 +68,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -209,5 +210,7 @@
         "below (4.32)": "total obstruction ∝ Σᵢ[3(nᵢ+1)²−1]; S_L and U_WP make no reference to the spin structure"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "verifies Quillen metric curvature on Bring modular curve at tau_0 = -0.5 + 0.186676i; never evaluates physical q0"
 }

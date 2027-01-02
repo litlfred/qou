@@ -25,8 +25,18 @@ the 1.58× residual from v7 with a STRUCTURAL substrate observable.
 Output: option-e-v8-hecke-involution-isospin-mirror.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,7 +77,7 @@ AME_MeV = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
 def dim_sn(lam):
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -124,11 +134,11 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
 
     print(f"=== Scales ===")
-    print(f"  m_e   = {float(M_E_MEV):.6f}")
-    print(f"  μ₀    = {float(MU_0):.6f}")
-    print(f"  m_π   = {float(M_PI_MEV):.6f}")
-    print(f"  ℏ_q   = {float(H_Q):.6f}")
-    print(f"  q_0   = {float(Q_0):.6f}\n")
+    print(f"  m_e   = {_df(M_E_MEV):.6f}")
+    print(f"  μ₀    = {_df(MU_0):.6f}")
+    print(f"  m_π   = {_df(M_PI_MEV):.6f}")
+    print(f"  ℏ_q   = {_df(H_Q):.6f}")
+    print(f"  q_0   = {_df(Q_0):.6f}\n")
 
     cf_T, ca_T = load_chi(repo_root, "T")
     cf_He3, ca_He3 = load_chi(repo_root, "3He")
@@ -174,13 +184,13 @@ def main() -> int:
         isomirror_residual_atom += fabs(diff_atom)
         isomirror_residual_free += fabs(diff_free)
 
-    print(f"Total isospin-mirror residual (atom-side): Σ |χ_T(λ) - χ_He3(λᵀ)| = {float(isomirror_residual_atom):.6f}")
-    print(f"Total isospin-mirror residual (free-side): {float(isomirror_residual_free):.6f}\n")
+    print(f"Total isospin-mirror residual (atom-side): Σ |χ_T(λ) - χ_He3(λᵀ)| = {_df(isomirror_residual_atom):.6f}")
+    print(f"Total isospin-mirror residual (free-side): {_df(isomirror_residual_free):.6f}\n")
     print(f"Per-pair examples (first 5):")
     for p in pairs_data[:5]:
-        chi_T = float(mpf(p["chi_T_lambda_atom"]))
-        chi_He3 = float(mpf(p["chi_He3_lambdaT_atom"]))
-        diff = float(mpf(p["diff_atom"]))
+        chi_T = _df(mpf(p["chi_T_lambda_atom"]))
+        chi_He3 = _df(mpf(p["chi_He3_lambdaT_atom"]))
+        diff = _df(mpf(p["diff_atom"]))
         print(f"  λ={p['lambda']:20s} λᵀ={p['lambda_T']:20s}  χ_T(λ)={chi_T:+8.4f}  χ_He3(λᵀ)={chi_He3:+8.4f}  diff={diff:+8.4f}")
     print()
 
@@ -207,18 +217,18 @@ def main() -> int:
         sum_y_M_sym_free += y_p * M_sym_free
         sum_y_M_asym_free += y_p * M_asym_free
 
-    print(f"Σ y_λ · M_sym  (atom): {float(sum_y_M_sym):+.6f}")
-    print(f"Σ y_λ · M_asym (atom): {float(sum_y_M_asym):+.6f}")
-    print(f"Σ y_λ · M_sym  (free): {float(sum_y_M_sym_free):+.6f}")
-    print(f"Σ y_λ · M_asym (free): {float(sum_y_M_asym_free):+.6f}")
+    print(f"Σ y_λ · M_sym  (atom): {_df(sum_y_M_sym):+.6f}")
+    print(f"Σ y_λ · M_asym (atom): {_df(sum_y_M_asym):+.6f}")
+    print(f"Σ y_λ · M_sym  (free): {_df(sum_y_M_sym_free):+.6f}")
+    print(f"Σ y_λ · M_asym (free): {_df(sum_y_M_asym_free):+.6f}")
     diff_sym = sum_y_M_sym - sum_y_M_sym_free
     diff_asym = sum_y_M_asym - sum_y_M_asym_free
-    print(f"diff atom-free (sym):  {float(diff_sym):+.6f}")
-    print(f"diff atom-free (asym): {float(diff_asym):+.6f}\n")
+    print(f"diff atom-free (sym):  {_df(diff_sym):+.6f}")
+    print(f"diff atom-free (asym): {_df(diff_asym):+.6f}\n")
 
     # Test C: Try scale × combination → mirror pair target
     diff_target = AME_MeV["T"] - AME_MeV["3He"]  # +0.7637 MeV
-    print(f"=== Test C: Mirror pair target = {float(diff_target):.4f} MeV ===\n")
+    print(f"=== Test C: Mirror pair target = {_df(diff_target):.4f} MeV ===\n")
 
     scales = [
         ("m_e", M_E_MEV),
@@ -239,9 +249,9 @@ def main() -> int:
     for sname, scale in scales:
         for ikey, ivalue in inputs.items():
             value = scale * ivalue
-            err = float((value - diff_target) / diff_target * 100)
+            err = float((value - diff_target) / diff_target * 100)  # float64-ok: frozen witness JSON float field
             results[f"{sname} · {ikey}"] = {
-                "value_MeV": float(value),
+                "value_MeV": float(value),  # float64-ok: frozen witness JSON float field
                 "rel_err_pct": err,
                 "closes_2pct": abs(err) <= 2,
                 "closes_10pct": abs(err) <= 10,

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-h3-cocenter-length-filtration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-h3-cocenter-length-filtration",
+  "kind": "proposition",
+  "title": "Explicit length-filtration pages and cocenter basis of $H_3(R, q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hochschild-cocenter-cyclic-trace-factorisation",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-h3-cocenter-length-filtration"
+  ],
+  "tags": [
+    "spectral-sequence",
+    "cocenter",
+    "hecke-h3",
+    "length-filtration"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.h3_trace_standard_basis",
+  "text": "hecke-h3-cocenter-length-filtration.md",
+  "provenance": "authored"
+}

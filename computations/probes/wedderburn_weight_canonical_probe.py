@@ -46,7 +46,18 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _prod(xs) -> int:
+    r = 1
+    for x in xs:
+        r *= x
+    return r
 import sys
 from pathlib import Path
 
@@ -140,11 +151,11 @@ def main() -> int:
     # consistent with classical f_λ.
     q_near_one = mp.mpf("1.0000000000001")
     for n in range(1, 7):
-        n_fact = math.factorial(n)
+        n_fact = _factorial(n)
         per_lam = []
         for shape in _partitions_of(n):
             f_lam_classical = (
-                n_fact // math.prod(_hook_lengths(shape))
+                n_fact // _prod(_hook_lengths(shape))
             )
             d_q_at_near_1 = _dim_q(shape, q_near_one)
             res = mp.fabs(d_q_at_near_1 - mp.mpf(f_lam_classical))

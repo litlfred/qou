@@ -7,8 +7,8 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "quantum-observable-universe:def:categorical-reeb-derivation",
-    "quantum-observable-universe:def:local-cohomology-group",
+    "meqou-foundations:def:categorical-reeb-derivation",
+    "meqou-geometry-and-mass:def:local-cohomology-group",
   ],
   tags: [
     "tannaka-krein",

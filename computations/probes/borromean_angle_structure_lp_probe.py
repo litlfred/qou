@@ -499,7 +499,7 @@ def main() -> int:
     log("stage 2: L6a4 angle-structure LP (GA eq (2.7), pi-units, exact)")
     M, N, r, edge_rows, cusp_rows = gluing(snappy, "L6a4")
     log(f"  L6a4: {N} tets, {r} cusps, solution '{M.solution_type()}', "
-        f"volume {float(M.volume()):.9f}")
+        f"volume {str(M.volume())[:11]}")
     A_eq, b_eq = ga_equalities(N, edge_rows)
     x0, basis, rank = ga_general_solution(A_eq, b_eq)
     dim = 3 * N - rank
@@ -524,18 +524,18 @@ def main() -> int:
 
     # geometric octahedral structure: from SnapPy shapes (all z = i for the
     # 2-octahedron decomposition), angles are quarter-integers; build exactly
-    import math
+    import mpmath as _mp
     shapes = M.tetrahedra_shapes("rect")
     geo = []
     geo_exact = True
     for zz in shapes:
-        zc = complex(zz)
+        zc = _mp.mpc(str(zz.real()), str(zz.imag()))
         w1 = 1 / (1 - zc)
         w2 = 1 - 1 / zc
         for val in (zc, w1, w2):
-            a = math.atan2(val.imag, val.real) / math.pi
-            q4 = Fraction(round(4 * a), 4)
-            if abs(a - float(q4)) > 1e-9:
+            a = _mp.atan2(val.imag, val.real) / _mp.pi
+            q4 = Fraction(int(_mp.nint(4 * a)), 4)
+            if abs(a - _mp.mpf(q4.numerator) / q4.denominator) > _mp.mpf("1e-9"):
                 geo_exact = False
             geo.append(q4)
     geo_feasible = geo_exact and \
@@ -834,46 +834,49 @@ def main() -> int:
     })
     wb.add_data("comparison_table", comparison)
 
-    wb.add_assertion("embedded_solver_preflight", computed=float(pf_ok),
+    wb.add_assertion("embedded_solver_preflight", computed=1.0 if pf_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="unit tests: infeasibility detection + certified duality")
     wb.add_assertion("m004_convention_pinned_uniquely",
-                     computed=float(m004["conv_ok"]), expected=1.0, tolerance=0.5,
+                     computed=1.0 if m004["conv_ok"] else 0.0, expected=1.0, tolerance=0.5,
                      source="exactly one (sigma, eps) of 12 reproduces "
                             "alpha-independent chi on all 4 m004 vertex surfaces")
-    wb.add_assertion("m004_chi_matches_ghhr", computed=float(m004["chi_ok"]),
+    wb.add_assertion("m004_chi_matches_ghhr", computed=1.0 if m004["chi_ok"] else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="GHHR Ex 10.23/A.10: 4 once-punctured Klein bottles, "
                             "chi = -1")
     wb.add_assertion("l6a4_strict_angle_structure_exists",
-                     computed=float(s_star), expected=0.25, tolerance=1e-12,
+                     computed=s_star.numerator / s_star.denominator, expected=0.25, tolerance="1e-12",
                      source="max-min angle s* = 1/4 exactly (> 0 = strict; GHRS "
                             "Rmk 1.10 guarantees existence for link complements)")
     wb.add_assertion("l6a4_lp_duality_gap_zero", computed=all(_ok), expected=True,
-                     tolerance=1e-30,
+                     tolerance="1e-30",
                      source="rational arithmetic; strong duality verified exactly "
                             "(prop:operator-selection-lp contract)")
     wb.add_assertion("l6a4_ga_dim_equals_N_plus_r",
-                     computed=float(dim), expected=float(N + r), tolerance=0.5,
+                     computed=dim * 1.0, expected=(N + r) * 1.0, tolerance=0.5,
                      source="Neumann: dim of generalized angle structures = N + r")
     wb.add_assertion("prop_a3_alpha_independent_all_surfaces",
-                     computed=float(all_indep), expected=1.0, tolerance=0.5,
+                     computed=1.0 if all_indep else 0.0, expected=1.0, tolerance=0.5,
                      source=f"GHHR Prop A.3 pairing constant over {len(alphas)} "
                             "generalized angle structures for all 52 surfaces")
     wb.add_assertion("prop_a3_chi_integral_all_surfaces",
-                     computed=float(all_int), expected=1.0, tolerance=0.5,
+                     computed=1.0 if all_int else 0.0, expected=1.0, tolerance=0.5,
                      source="chi in Z for all 52 vertex classes (values -1, -2)")
     wb.add_assertion("all_vertex_chi_negative",
-                     computed=float(all(t["chi"] < 0 for t in table)),
+                     computed=1.0 if all(t["chi"] < 0 for t in table) else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="no chi >= 0 vertex class — Farkas-consistent with the "
                             "strict angle structure (GHHR Thm A.11)")
     wb.add_assertion("dual_certificate_decomposes_mod_trivial",
-                     computed=float(decomposable_mod_trivial), expected=1.0,
+                     computed=1.0 if decomposable_mod_trivial else 0.0, expected=1.0,
                      tolerance=0.5,
                      source="LP dual optimum = nonneg combination of 3 vertex "
                             "surfaces + free tetrahedral classes (exact)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure SnapPy/rational angle-structure LP on Borromean complement L6a4 and m004; independent of substrate q_0.",
+    })
     log("witness saved")
 
     print()

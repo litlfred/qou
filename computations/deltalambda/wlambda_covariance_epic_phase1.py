@@ -41,10 +41,16 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -74,7 +80,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _fact(n) // d
 
 
 def C2(l):
@@ -191,7 +197,9 @@ def main() -> int:
     print(f"   E_β[C₂] monotone-decreasing for β=1..5 (all k): {mono_all}"
           + ("" if mono_all else f"  → RULED OUT; β=4→5 increases at k={[v[0] for v in viol]}"))
     for (k, e4, e5) in viol[:3]:
-        print(f"     k={k}: E_4={float(e4):.4f} < E_5={float(e5):.4f} (non-monotone)")
+        e4_s = f"{e4.numerator // e4.denominator}.{((e4.numerator * 10000) // e4.denominator) % 10000:04d}"
+        e5_s = f"{e5.numerator // e5.denominator}.{((e5.numerator * 10000) // e5.denominator) % 10000:04d}"
+        print(f"     k={k}: E_4={e4_s} < E_5={e5_s} (non-monotone)")
 
     route1_out = not holo
     route2_out = (not mono_all) and kernel_all
@@ -238,7 +246,14 @@ def main() -> int:
             source=("Route 1 (holonomic recurrence) ruled out: no P-recursion order≤4/deg≤5, k=3..28. "
                     "Route 2 (β-monotonicity) ruled out: E_β[C₂] non-monotone (4→5 increases) while the "
                     "kernel E_2≥E_3 holds. Focuses the epic on Śniady genus expansion. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact S_k Plancherel covariance-kernel holonomic and beta-monotonicity elimination; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

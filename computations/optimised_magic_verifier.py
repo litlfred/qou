@@ -317,7 +317,10 @@ def main(argv: List[str]) -> int:
         expected=len(results),
         tolerance=0,
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure algebraic Bring-basis magic-shell structural verifier; reads no value of q0.",
+    })
     return 0
 
 

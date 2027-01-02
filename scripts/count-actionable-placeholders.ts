@@ -166,9 +166,19 @@ function main(): void {
   const args = process.argv.slice(2);
   const list = args.includes("--list");
   const dirs = args.filter((a) => !a.startsWith("--"));
+  const defaultPaperScopes = (): string[] => {
+    const folioDir = resolve(REPO_ROOT, "folio");
+    const meqou = existsSync(folioDir)
+      ? readdirSync(folioDir)
+          .filter((d) => d.startsWith("meqou-") && statSync(join(folioDir, d)).isDirectory())
+          .sort()
+          .map((d) => join(folioDir, d))
+      : [];
+    return [resolve(REPO_ROOT, "folio/quantum-observable-universe"), ...meqou];
+  };
   const scopes = dirs.length
     ? dirs.map((d) => resolve(REPO_ROOT, d))
-    : [resolve(REPO_ROOT, "folio/quantum-observable-universe")];
+    : defaultPaperScopes();
 
   let grandSorry = 0;
   let grandTodo = 0;

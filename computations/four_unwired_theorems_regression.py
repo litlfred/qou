@@ -40,7 +40,16 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
-from math import comb
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 import mpmath as mp
 
@@ -86,7 +95,7 @@ def main() -> int:
         name="skein_bar_antisymmetry_bar_h_eq_neg_h",
         computed=str(skein_bar_violation),
         expected="0",
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem skein_bar_antisymmetry (bar(q-q⁻¹) = -(q-q⁻¹))",
     )
 
@@ -121,7 +130,7 @@ def main() -> int:
         name="lusztig_q_0_imaginary_part_zero",
         computed=str(lusztig_im_q_0),
         expected="0",
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem lusztig_eq_hermitian_on_real (q ∈ ℝ precondition)",
     )
 
@@ -141,7 +150,7 @@ def main() -> int:
         name="polynomial_bar_involutive",
         computed=str(bar_involution_violation),
         expected="0",
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem barPoly_involutive (barPoly ∘ barPoly = id)",
     )
 
@@ -151,7 +160,7 @@ def main() -> int:
         name="polynomial_bar_X_squared_invariant",
         computed=str(bar_x_squared_violation),
         expected="0",
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem barPoly_X_pow_two (barPoly X² = X²)",
     )
 
@@ -162,7 +171,7 @@ def main() -> int:
         name="polynomial_bar_X_eq_neg_X",
         computed=str(bar_x_neg_x_violation),
         expected="0",
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem barPoly_X (barPoly X = -X)",
     )
 

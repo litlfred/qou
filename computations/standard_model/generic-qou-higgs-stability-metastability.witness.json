@@ -1,0 +1,244 @@
+{
+  "engine": "python-flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:49:51.378759+00:00",
+  "commitSha": "8b49ee5bc8181a8ba362a26d4c4cd89d6ba08c4b",
+  "assertions": [
+    {
+      "name": "sympy_all_9_exact_generic_rV_rge_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.generic_rV_higgs_quartic_beta_destabilization_monotonicity"
+    },
+    {
+      "name": "generic_rV_higgs_quartic_destabilization_monotone_in_rV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.generic_rV_higgs_quartic_beta_destabilization_monotonicity"
+    },
+    {
+      "name": "rk4_300_vs_600_step_refinement_converged_below_1e8",
+      "computed": "2.572488822e-9",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.vacuum_phase_safe_metastability_certificate"
+    },
+    {
+      "name": "qou_and_pdg2024_safely_metastable_SE_gt_560_and_tau_gt_1e500",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.metastability_lifetime_safety_margin_theorem"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_parity_below_1e120",
+      "computed": "4.370434201e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.generic_higgs_stability_metastability_model_witness"
+    },
+    {
+      "name": "flint_arb_rel_radius_below_1e120",
+      "computed": "9.425420312e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge.generic_higgs_stability_metastability_model_witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "generic-qou-higgs-stability-metastability",
+  "scriptFile": "generic_qou_higgs_stability_metastability_probe.py",
+  "scriptHash": "03d1969c3682",
+  "scriptCommitSha": "8b49ee5bc8181a8ba362a26d4c4cd89d6ba08c4b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_higgs_stability_metastability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_higgs_stability_metastability_probe.py"
+  },
+  "description": "Zero-fit dual-engine 134/130-dps certification of generic-(r_V, N_g) Higgs quartic stability-triviality window, Coleman/Lee-Weinberg bounce lifetime safety margins, and 2-loop SM RG metastability & QOU F4 near-criticality audit.",
+  "data": {
+    "policy": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "lean_module": "QOU.StandardModel.GenericQOUHiggsVacuumStabilityTrivialityAndMetastabilityBridge",
+      "quadrature_calls": 0,
+      "rootfinder_calls": 0
+    },
+    "sympy_exact_verification": {
+      "all_zero": true,
+      "defects": {
+        "higgs_beta_rV_derivative_defect": "0",
+        "top_yukawa_u1_generic_rV_form_defect": "0",
+        "top_yukawa_u1_sm_17_over_12_defect": "0",
+        "top_yukawa_su3_sm_8_defect": "0",
+        "top_yukawa_cleared_sm_recovery_defect": "0",
+        "gauge_b1_sm_41_over_6_defect": "0",
+        "gauge_b2_sm_neg19_over_6_defect": "0",
+        "gauge_b3_sm_neg7_defect": "0",
+        "triviality_1loop_ode_defect": "0"
+      }
+    },
+    "pillar1_generic_rV_stability_triviality_window_85dps": {
+      "triviality_landau_pole_ceilings": [
+        {
+          "cutoff": "Lambda_1e10_GeV",
+          "ln_Lambda_over_mt_short": "17.8753752102",
+          "lambda_triviality_max_85dps": "0.3680894073559117192490658762314862859668233166289875564620592082062898086062636885802",
+          "lambda_triviality_max_short": "0.368089407356",
+          "mH_triviality_max_GeV_short": "211.258579881"
+        },
+        {
+          "cutoff": "Lambda_GUT_1e16_GeV",
+          "ln_Lambda_over_mt_short": "31.6908857682",
+          "lambda_triviality_max_85dps": "0.2076223528595538522406694617507875423339034185145406522623563523282547324887499786249",
+          "lambda_triviality_max_short": "0.207622352860",
+          "mH_triviality_max_GeV_short": "158.662667059"
+        },
+        {
+          "cutoff": "Lambda_MPl_1p22e19_GeV",
+          "ln_Lambda_over_mt_short": "38.7982211481",
+          "lambda_triviality_max_85dps": "0.1695886067113656199862733662513854774252092537380155373504443130625290634405072066844",
+          "lambda_triviality_max_short": "0.169588606711",
+          "mH_triviality_max_GeV_short": "143.395668267"
+        }
+      ],
+      "generic_rV_1loop_destabilization_scan": [
+        {
+          "r_V": 2,
+          "beta_lam_1L_at_mt_85dps": "-0.01295660828087050992473086399060544200549718070117023566546665166727296836282646114347",
+          "beta_lam_1L_at_mt_short": "-0.0129566082809",
+          "log10_mu_inst_1L_GeV_short": "9.50134006126",
+          "lam_min_1L_short": "-0.0393625044881",
+          "lam_MPl_1L_short": "-0.0393625044881"
+        },
+        {
+          "r_V": 3,
+          "beta_lam_1L_at_mt_85dps": "-0.01975686161060511756667322768977900693266220427957971519240446351097637291108781095998",
+          "beta_lam_1L_at_mt_short": "-0.0197568616106",
+          "log10_mu_inst_1L_GeV_short": "8.37803227755",
+          "lam_min_1L_short": "-0.0294527367576",
+          "lam_MPl_1L_short": "-0.0291645339005"
+        },
+        {
+          "r_V": 5,
+          "beta_lam_1L_at_mt_85dps": "-0.03335736827007433285055795508812613678699225143639867424628008719838318200761051059300",
+          "beta_lam_1L_at_mt_short": "-0.0333573682701",
+          "log10_mu_inst_1L_GeV_short": "5.99877786625",
+          "lam_min_1L_short": "-0.0423805955384",
+          "lam_MPl_1L_short": "-0.0344119004712"
+        },
+        {
+          "r_V": 7,
+          "beta_lam_1L_at_mt_85dps": "-0.04695787492954354813444268248647326664132229859321763330015571088578999110413321022602",
+          "beta_lam_1L_at_mt_short": "-0.0469578749295",
+          "log10_mu_inst_1L_GeV_short": "4.82819362659",
+          "lam_min_1L_short": "-0.0589210215604",
+          "lam_MPl_1L_short": "-0.0275300938598"
+        }
+      ],
+      "beta_lam_monotone_destabilizing_rV_2_3_5_7": true,
+      "mu_inst_monotone_dropping_rV_3_5_7": true
+    },
+    "pillar2_bounce_action_safety_margins_85dps": {
+      "S_E_formula": "8 * pi^2 / (3 * |lambda|)",
+      "horizon_action_4_ln_MPl_over_H0_short": "561.178852666",
+      "abs_lambda_ceiling_SE_400_85dps": "0.06579736267392905745889660666584100756875799604827193750942232917480029881612803495335",
+      "abs_lambda_ceiling_SE_400_short": "0.0657973626739",
+      "abs_lambda_ceiling_SE_560_85dps": "0.04699811619566361247064043333274357683482714003447995536387309226771449915437716782382",
+      "abs_lambda_ceiling_SE_560_short": "0.0469981161957"
+    },
+    "pillar3_2loop_sm_rg_metastability_and_near_criticality_85dps": {
+      "rk4_300_vs_600_step_refinement_log10_mu_inst_diff": "2.572488822e-9",
+      "armA_QOU_native_zero_fit": {
+        "arm": "QOU_native_600steps",
+        "rk4_steps": 600,
+        "log10_mu_inst_2L_GeV_85dps": "10.54896872896542011799621141043174492584772364962007652647733775773073839892244031320",
+        "log10_mu_inst_2L_GeV_short": "10.5489687290",
+        "log10_mu_min_2L_GeV_short": "17.5517837208",
+        "lam_min_2L_85dps": "-0.01107099628431710325552424715676448541855495946580442974524957103235967210782256030170",
+        "lam_min_2L_short": "-0.0110709962843",
+        "lam_MPl_2L_85dps": "-0.01076253470474807256128718936645635882557328508472041698925536324242768997277211484504",
+        "lam_MPl_2L_short": "-0.0107625347047",
+        "beta_lam_MPl_2L_short": "0.000167757446041",
+        "bounce_action_SE_at_min_85dps": "2377.287860429903949166391755522450112811530651307801909525056626088153526555583616123",
+        "bounce_action_SE_at_min_short": "2377.28786043",
+        "bounce_action_SE_at_MPl_short": "2445.42255069",
+        "log10_tau_vac_over_tau_universe_85dps": "794.8656918697510632564006114120309953350605065155880624219700418110972508498551831633",
+        "log10_tau_vac_over_tau_universe_short": "794.865691870",
+        "safely_metastable_SE_gt_560": true
+      },
+      "armB_PDG2024_comparison_boundary": {
+        "arm": "PDG2024_comparison_400steps",
+        "rk4_steps": 400,
+        "log10_mu_inst_2L_GeV_85dps": "10.50014791251558716429376857541978758723410482049507657387977617047357175985504374981",
+        "log10_mu_inst_2L_GeV_short": "10.5001479125",
+        "log10_mu_min_2L_GeV_short": "17.5555182685",
+        "lam_min_2L_85dps": "-0.01129439801296454453391295661101828629198380312576306154177698829442680767851812183783",
+        "lam_min_2L_short": "-0.0112943980130",
+        "lam_MPl_2L_85dps": "-0.01098735254299275729016922403582658437435423365769581040751041992035218477225381633981",
+        "lam_MPl_2L_short": "-0.0109873525430",
+        "beta_lam_MPl_2L_short": "0.000167391375981",
+        "bounce_action_SE_at_min_85dps": "2330.265414709203026024409231436554311491800312237120664777483563264639832932094710643",
+        "bounce_action_SE_at_min_short": "2330.26541471",
+        "bounce_action_SE_at_MPl_short": "2395.38550953",
+        "log10_tau_vac_over_tau_universe_85dps": "774.4291649767697624289094954750610199261639491675198149719231139490432781021370291961",
+        "log10_tau_vac_over_tau_universe_short": "774.429164977",
+        "safely_metastable_SE_gt_560": true
+      },
+      "honest_near_criticality_F4_verdict": "SAFELY_METASTABLE_NEAR_CRITICAL_WITH_TIER2_QUARANTINE: Under 2-loop SM RG with Buttazzo 2-loop threshold matching, QOU's zero-fit masses place the electroweak vacuum squarely in the safely metastable near-critical band (lambda(M_Pl) ~ -0.0108, beta_lam(M_Pl) ~ +1.68e-4, S_E = 2377 >> 560, tau_vac/tau_univ ~ 10^795), tracking PDG 2024 closely. Full 3-loop threshold matching (~+0.25 dex upward shift on mu_inst), 1-loop bounce fluctuation determinant, and UV F4 Planck-boundary completion remain honestly quarantined at Tier-2 (fake_retirements = 0)."
+    },
+    "precision_audit": {
+      "work_dps": 130,
+      "flint_dps": 134,
+      "output_dps": 85,
+      "dual_engine_quantity_count": 55,
+      "max_flint_vs_mpmath_rel_diff": "4.370434201e-129",
+      "max_arb_rel_radius": "9.425420312e-130",
+      "quadrature_calls": 0,
+      "rootfinder_calls": 0
+    },
+    "comparison_boundary_experimental": {
+      "policy": "PDG 2024 masses and cosmological Hubble scale H_0 appear strictly as comparison targets.",
+      "PDG2024_mH_GeV": "125.20 +/- 0.11 (PDG 2024, PRD 110, 030001)",
+      "PDG2024_mt_GeV": "172.57 +/- 0.29 (PDG 2024, PRD 110, 030001)",
+      "PDG2024_alpha_s_MZ": "0.1180 +/- 0.0009 (PDG 2024, PRD 110, 030001)",
+      "CMPP1979_ref": "N. Cabibbo, L. Maiani, G. Parisi, and R. Petronzio, Nucl. Phys. B 158, 295 (1979)",
+      "Coleman1977_ref": "S. Coleman, Phys. Rev. D 15, 2929 (1977)",
+      "LW1986_ref": "K. Lee and E. J. Weinberg, Nucl. Phys. B 267, 181 (1986)",
+      "Sher1989_ref": "M. Sher, Phys. Rept. 179, 273 (1989)",
+      "Degrassi2012_ref": "G. Degrassi et al., JHEP 08 (2012) 098 (arXiv:1205.6497)",
+      "Buttazzo2013_ref": "D. Buttazzo et al., JHEP 12 (2013) 089 (arXiv:1307.3536)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Standard QOU proton-mass-ratio anchor m_p/m_e (CODATA 2022) loaded from upstream merged witnesses.",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

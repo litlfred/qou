@@ -1,0 +1,5 @@
+V1 inverse pairs: 35 spaces; V2 braid relation: 35 spaces
+V4 Hopf (a,b) <= 5 checked
+V5 b = 0 unknot checked
+V3 diagonal vs F12f, k <= 8, six words and two controls checked
+ALL PASS

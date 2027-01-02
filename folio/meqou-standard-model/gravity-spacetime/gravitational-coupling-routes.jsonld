@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-gravitational-coupling-routes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gravitational-coupling-routes",
+  "kind": "remark",
+  "title": "Routes to a gravitational coupling",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-gravitational-coupling-fefferman",
+    "papers/meqou-standard-model/blocks/thm-generic-gravity-planck-and-koszul-supertrace-pullback",
+    "papers/meqou-foundations/blocks/def-q-yang-mills-levi",
+    "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
+    "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
+    "papers/meqou-standard-model/blocks/conj-lqg-entropy-qdim-partition-pole",
+    "papers/meqou-foundations/blocks/rem-archimedean-realisations",
+    "papers/meqou-standard-model/blocks/prose-cr-structure-lorentzian-lift"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-gravitational-coupling-fefferman",
+  "cites": [
+    "references/lee1986",
+    "references/chamseddine-connes-1997",
+    "references/jacobson1995",
+    "references/domagala-lewandowski-2004",
+    "references/meissner2004"
+  ],
+  "tags": [
+    "gravity",
+    "newton-constant",
+    "fefferman-metric",
+    "spectral-action",
+    "horizon-thermodynamics",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.GravitySpacetime.horizontalCurvatureWeight_eq_one_iff",
+  "text": "gravitational-coupling-routes.md",
+  "leanSource": "gravitational-coupling-routes.lean",
+  "provenance": "authored"
+}

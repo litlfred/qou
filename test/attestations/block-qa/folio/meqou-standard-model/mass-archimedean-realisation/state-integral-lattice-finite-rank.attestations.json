@@ -1,0 +1,71 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/state-integral-lattice-finite-rank",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/state-integral-lattice-finite-rank"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "67b3367e18d6",
+          "ts": "c5bbbb5c832a",
+          "lean": "2f4746f6649d",
+          "lean_statement": "a1851311ad0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b8042b61b5fde5408acb2d7dcef05c416b68f8c2",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and complete, and not stronger than the Lean theorems plus the stated inputs (no Lean build run in the review). The recursion relations are a hypothesis in both. It asked for two missing steps in the remarks on sharpness and on negative rows; added by the author, not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "291abcbedd41",
+          "ts": "c5bbbb5c832a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e29cc9e107c6db0c551f9f4b333c66be3aa7968",
+        "evidence": "Compared by the author of the page, not by an independent reviewer, 2027-01-01. Statement and proof unchanged since the last verdict; only a cross-reference sentence was added to the closing remark and a pronoun was replaced."
+      },
+      {
+        "field_hash": {
+          "md": "09c0c8978219",
+          "ts": "c5bbbb5c832a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
+        "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Statement and proof unchanged since the earlier verdict; only a cross-reference sentence was added to the closing remark."
+      },
+      {
+        "field_hash": {
+          "md": "09c0c8978219",
+          "ts": "c5bbbb5c832a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb22018cd491a29a1e896c614b238a11e46f12c",
+        "evidence": "Only the added cross-reference sentence was read by a second reader (a fresh agent), 2027-01-01, and then repaired by the author. Statement and proof are unchanged since the earlier verdict and were not re-examined."
+      }
+    ]
+  }
+}

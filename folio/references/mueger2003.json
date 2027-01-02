@@ -19,6 +19,9 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/math/0111204",
-  "note": "arXiv:math/0111204 [math.CT]. ACCESS: arXiv PDF opened 2026-12-28 (Lemma 3.4 read); light ingest, citation only, nothing placed in library/."
+  "URL": "https://doi.org/10.1016/S0022-4049(02)00247-5",
+  "note": "arXiv:math/0111204 [math.CT]. ACCESS: arXiv PDF opened 2026-12-28 (Lemma 3.4 read); light ingest, citation only, nothing placed in library/.",
+  "DOI": "10.1016/S0022-4049(02)00247-5",
+  "issue": "1-2",
+  "publisher": "Elsevier"
 }

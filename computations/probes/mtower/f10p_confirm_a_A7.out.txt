@@ -1,0 +1,5 @@
+A = 3, b <= 60: nullity 1, support 218 monomials
+A = 7, b <= 80, full degree-7 system on S7: rows 1833, unknowns 448, nullity 1, spare 1385
+support at A = 7 equals the A = 3 support: True
+restricted to the fixed support: rows 1833, unknowns 218, nullity 1
+CONFIRMATION PASSES

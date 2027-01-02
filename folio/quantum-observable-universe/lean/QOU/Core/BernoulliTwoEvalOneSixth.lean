@@ -1,23 +1,9 @@
-import Mathlib.Tactic
-import Mathlib.NumberTheory.Bernoulli
-import Mathlib.NumberTheory.BernoulliPolynomials
+import MathlibContrib.Algebra.Polynomial.BernoulliTwoEvalOneSixth
 
 /-!
-# The second Bernoulli polynomial at `1/6`
+# `QOU.Core.BernoulliTwoEvalOneSixth` (import shim)
 
-Moved out of `QOU.Transcendental.MassTheory.Li2ZetaSixSeries` by the per-theorem strangler
-(name and namespace unchanged): `B₂(1/6) = 1/36`, an exact rational evaluation.
+This module moved to `MathlibContrib.Algebra.Polynomial.BernoulliTwoEvalOneSixth` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.BernoulliTwoEvalOneSixth` lines keep working.
 -/
-
-namespace QOU.Archimedean.Fig8Motive
-
-open Real
-
-theorem bernoulli_two_eval_one_sixth :
-    (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli 2)).eval (1 / 6 : ℝ) = 1 / 36 := by
-  rw [Polynomial.eval_map, Polynomial.bernoulli, Polynomial.eval₂_finset_sum]
-  simp [Finset.sum_range_succ, Polynomial.eval₂_monomial, bernoulli, bernoulli'_one,
-    bernoulli'_two, bernoulli'_zero]
-  norm_num
-
-end QOU.Archimedean.Fig8Motive

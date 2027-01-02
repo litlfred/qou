@@ -2,7 +2,7 @@
 # paper-preflight.sh — the paper's bibliography and cross-reference checks,
 # in minutes and without TeX Live (issue #14147).
 #
-#   scripts/paper-preflight.sh [--paper SLUG] [--out-dir DIR] [--bib-only] [--base REF]
+#   scripts/paper-preflight.sh [--paper SLUG | --composite ID] [--out-dir DIR] [--bib-only] [--base REF]
 #
 # 1. references.bib is what folio/references generates
 #    (scripts/check-references-bib.ts; about 2 s).
@@ -29,19 +29,28 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 . "$ROOT/scripts/lib/paper-env.sh"
 PAPER="$DEFAULT_PAPER"
+COMPOSITE=""
 OUT="$ROOT/build/paper-preflight"
 BIB_ONLY=0
 BASE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --paper)    PAPER="$2"; shift 2 ;;
-    --out-dir)  OUT="$2"; shift 2 ;;
-    --bib-only) BIB_ONLY=1; shift ;;
-    --base)     BASE="$2"; shift 2 ;;
-    -h|--help)  sed -n 2,26p "$0"; exit 0 ;;
+    --paper)     PAPER="$2"; shift 2 ;;
+    --composite) COMPOSITE="$2"; shift 2 ;;
+    --out-dir)   OUT="$2"; shift 2 ;;
+    --bib-only)  BIB_ONLY=1; shift ;;
+    --base)      BASE="$2"; shift 2 ;;
+    -h|--help)   sed -n 2,26p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
+if [ -n "$COMPOSITE" ]; then
+  TARGET_LABEL="composite $COMPOSITE"
+  BUILD_TARGET_ARGS=(--composite "$COMPOSITE")
+else
+  TARGET_LABEL="$PAPER"
+  BUILD_TARGET_ARGS=(--paper "$PAPER")
+fi
 
 worst=0
 note() { [ "$1" -gt "$worst" ] && worst=$1; }
@@ -60,6 +69,15 @@ base_tree() {
 }
 cleanup() { [ -n "$BASE_TREE" ] && git -C "$ROOT" worktree remove --force "$BASE_TREE" 2>/dev/null; }
 trap cleanup EXIT
+
+echo "== 0. folio/**/*.ts string literal escapes (Process_PrecommitContentLint)"
+if [ -n "$BASE" ]; then
+  python3 -I "$ROOT/scripts/check-ts-string-escapes.py" --base "$BASE"; rc=$?
+else
+  python3 -I "$ROOT/scripts/check-ts-string-escapes.py" --all; rc=$?
+fi
+[ $rc -eq 1 ] && echo "   fix: escape LaTeX backslashes as \\\\mathrm, \\\\tau, \\\\frac in folio/**/*.ts string literals (#21695)"
+note $rc
 
 echo "== 1. references.bib matches folio/references"
 bun run "$ROOT/scripts/check-references-bib.ts"; rc=$?
@@ -82,11 +100,11 @@ fi
 note $rc
 
 if [ "$BIB_ONLY" = 0 ]; then
-  echo "== 2. $PAPER: LaTeX sources (no TeX)"
+  echo "== 2. $TARGET_LABEL: LaTeX sources (no TeX)"
   log="$(mktemp)"
-  if bash "$ROOT/scripts/build-paper-pdf.sh" --tex-only --paper "$PAPER" --out-dir "$OUT" >"$log" 2>&1; then
+  if bash "$ROOT/scripts/build-paper-pdf.sh" --tex-only "${BUILD_TARGET_ARGS[@]}" --out-dir "$OUT" >"$log" 2>&1; then
     grep -E '^Issues:|^==> --tex-only' "$log" || true
-    echo "== 3. $PAPER: citation and reference keys"
+    echo "== 3. $TARGET_LABEL: citation and reference keys"
     python3 -I "$ROOT/scripts/paper-key-coverage.py" "$OUT" --json "$OUT/key-coverage.json"; rc=$?
     if [ $rc -eq 1 ] && [ -n "$BASE" ] && base_tree; then
       echo "== 3b. the same scan on the base $BASE, to tell added keys from carried ones"
@@ -94,7 +112,7 @@ if [ "$BIB_ONLY" = 0 ]; then
       # --tex-only, and what is compared is the content, not the script.
       cp "$ROOT/scripts/build-paper-pdf.sh" "$BASE_TREE/scripts/build-paper-pdf.sh"
       rm -f "$OUT/key-coverage-base.json"
-      if bash "$BASE_TREE/scripts/build-paper-pdf.sh" --tex-only --paper "$PAPER" --out-dir "$OUT-base" >/dev/null 2>&1 \
+      if bash "$BASE_TREE/scripts/build-paper-pdf.sh" --tex-only "${BUILD_TARGET_ARGS[@]}" --out-dir "$OUT-base" >/dev/null 2>&1 \
          && python3 -I "$ROOT/scripts/paper-key-coverage.py" "$OUT-base" --json "$OUT/key-coverage-base.json" >/dev/null; [ -f "$OUT/key-coverage-base.json" ]; then
         python3 -I "$ROOT/scripts/paper-key-coverage.py" "$OUT" --baseline "$OUT/key-coverage-base.json"; rc=$?
       else

@@ -26,7 +26,7 @@ full-twist coefficient `K = τ (4C + 1) = τ n²` gives, for every `n ≥ 1`:
    (`2 m τ = ħ²`, `κ = α ħ c`, `ħ` a unit), `2 E_1 = −α² m c²` and `m α c r_1 = ħ`.
 
 `BohrScaleHypotheses` is the formal statement of two of the gaps of the Bohr model in QOU
-(paper block `conj:bohr-model-closure`): it is assumed here, not proved.
+(paper block `rem:bohr-model-closure`): it is assumed here, not proved.
 -/
 
 namespace QOU.Observations.BohrModel
@@ -125,7 +125,7 @@ theorem rydberg_formula_cleared (τ κ : K) (h2 : IsUnit (2 : K)) (hτ : IsUnit 
   linear_combination (n : K) ^ 2 * hm - (m : K) ^ 2 * hn
 
 /-- **The two scale hypotheses of the Bohr model** (gaps (3) and (4) of
-`conj:bohr-model-closure`).  `mass`, `hbar`, `c`, `α` are ring elements; nothing numerical.
+`rem:bohr-model-closure`).  `mass`, `hbar`, `c`, `α` are ring elements; nothing numerical.
 `kinetic`: the kinetic coefficient is `τ = ħ²/(2m)`.  `coulomb`: the Coulomb coupling is
 `κ = α ħ c`. -/
 structure BohrScaleHypotheses (K : Type*) [CommRing K] where

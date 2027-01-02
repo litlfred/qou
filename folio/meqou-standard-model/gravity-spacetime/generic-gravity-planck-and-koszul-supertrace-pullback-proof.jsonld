@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-generic-gravity-planck-and-koszul-supertrace-pullback",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-gravity-planck-and-koszul-supertrace-pullback",
+  "kind": "proof",
+  "title": "Unit-power cancellation, falling-binomial supertrace induction, split augmentation projection, and cleared Friedmann--sphaleron elimination",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-gravity-planck-and-koszul-supertrace-pullback"
+  ],
+  "leanRef": "qou:QOU.Core.GenericGravityPlanckAndCosmologyPullback.generic_gravity_planck_and_koszul_supertrace_package",
+  "leanVerified": true,
+  "text": "generic-gravity-planck-and-koszul-supertrace-pullback-proof.md",
+  "provenance": "authored"
+}

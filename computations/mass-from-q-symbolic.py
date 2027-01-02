@@ -51,7 +51,6 @@ References:
 """
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import sys
 import os
 import json as _json
@@ -370,8 +369,8 @@ print(f"    𝔪(𝔅₃)  ≈ {borromean_mass_ratio:.6f} m_e ± {borromean_mass
 # float() for DISPLAY only: mpf has no __format__ for ".3f", and mp.nstr
 # cannot carry the width/alignment these columns need. The VALUES above are
 # untouched mpf. (qou-9q4h)
-print(f"             ≈ {float(borromean_mass_MeV):.3f} MeV "
-      f"± {float(borromean_mass_MeV_err):.3f}")
+print(f"             ≈ {mp.nstr(borromean_mass_MeV, 8)} MeV "
+      f"± {mp.nstr(borromean_mass_MeV_err, 5)}")
 print()
 print(f"  Figure-eight knot (Higgs field / muon mass mechanism):")
 print(f"    𝔪(4_1)  = Vol(4_1)/ℏ_q² = m_μ/m_e = {mp.nstr(mu_e_from_vol, 12)} (definitional)")
@@ -496,7 +495,7 @@ w.add_assertion(
     "q₀ = 1 / (1 - ℏ_q)",
     computed=Q0_MP,
     expected=1 / (1 - HBAR_Q_MP),
-    tolerance=1e-15,
+    tolerance=mpf("1e-15"),
     source="Definitional (q_parameter.py)",
 )
 
@@ -569,7 +568,7 @@ w.add_assertion(
     "P_proton = ∏ V̂_i (product consistency)",
     computed=P_p_num,
     expected=proton_vol_nums[0] * proton_vol_nums[1],
-    tolerance=1e-12,
+    tolerance=mpf("1e-12"),
     source="Internal consistency check",
 )
 
@@ -577,7 +576,7 @@ w.add_assertion(
     "P_neutron = ∏ V̂_i (product consistency)",
     computed=P_n_num,
     expected=neutron_vol_nums[0] * neutron_vol_nums[1],
-    tolerance=1e-12,
+    tolerance=mpf("1e-12"),
     source="Internal consistency check",
 )
 
@@ -609,7 +608,7 @@ w.add_assertion(
     "𝔪(𝔅₃) ratio vs Vol/(1−1/q)² recomputed from q",
     computed=borromean_mass_ratio,
     expected=VOL_BORROMEAN / _hbar_q_sq_from_q,
-    tolerance=1e-6,
+    tolerance=mpf("1e-6"),
     unit="m_e",
     source="regression guard: HBAR_Q_SQ0 == (1 − 1/q)², not a test of 𝔪(K) = Vol(K)/ℏ_q²",
 )

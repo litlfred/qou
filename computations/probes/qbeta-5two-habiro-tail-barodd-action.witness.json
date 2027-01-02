@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T01:00:37.193314+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-01T17:21:47.480006+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "masbaum_C_n_authoritative",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 75,
   "computation": "qbeta-5two-habiro-tail-barodd-action",
   "scriptFile": "qbeta_5two_habiro_tail_barodd_action_probe.py",
-  "scriptHash": "709b4a6999ec",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "debb442c49c0",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -96,5 +96,7 @@
     "pi2_over_5": "1.97392088",
     "vol52_over_pi": "0.9002192201",
     "verdict": "5₂ BAR-ODD HABIRO-TAIL ACTION IS NOT A π²/5-ANALOG (scope-(a) structural, built on the authoritative Masbaum C_n). The archimedean bar-odd tail S_odd(q) = Σ_n [C_{5₂,n}(q)−C_{5₂,n}(q⁻¹)]/2 · ∏(1−q^j)(1−q⁻ʲ) (∏ bar-symmetric ⇒ the odd datum is entirely the C_n asymmetry, confirming b3ix). Its optimal-truncation action DRIFTS (A_odd ≈ 0.491→0.6441 over t=0.3→0.16), with the minimal term stuck at small n (N*≤3) because the Masbaum C_n carry a GAUSSIAN growth a^{3n²+5n}=q^{(3n²+5n)/2} that dominates the ∏-decay. So there is NO clean golden-dilog constant like 4₁'s π²/5=1.97392; the drift heads toward ~Vol(5₂)/π=0.900219 (the geometric value). CONCLUSION: the chirality (C_n asymmetry) fundamentally changes the bar-odd channel's resummation CLASS — it is not the amphichiral 4₁ π²/5-analog; the bar-odd action is genuinely resurgent/full-Z, consistent with the φ_odd-is-2-loop findings. No bar-odd action value claimed. No fit; no c_k wired; no tier change."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure 5_2 Masbaum cyclotomic / Habiro-tail bar-odd archimedean action; reads no value of q0."
 }

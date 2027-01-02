@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-euler-heisenberg-vacuum-birefringence-and-schwinger-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:euler-heisenberg-vacuum-birefringence-and-schwinger-comparison",
+  "kind": "remark",
+  "title": "85-dps strong-field QED comparison for Euler--Heisenberg vacuum birefringence, light-by-light scattering, and Schwinger critical fields",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-euler-heisenberg-vacuum-birefringence-and-schwinger",
+    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-euler-heisenberg-vacuum-birefringence-and-schwinger",
+  "cites": [
+    "references/schwinger1951",
+    "references/codata2022"
+  ],
+  "tags": [
+    "euler-heisenberg",
+    "vacuum-birefringence",
+    "schwinger-field",
+    "witness",
+    "comparison",
+    "appendix"
+  ],
+  "text": "euler-heisenberg-vacuum-birefringence-and-schwinger-comparison.md",
+  "provenance": "authored"
+}

@@ -29,5 +29,7 @@
   },
   "DOI": "10.1007/s00029-018-0426-y",
   "URL": "https://arxiv.org/abs/1606.04769",
-  "note": "arXiv:1606.04769. Theorem 1.1: every object M of a braided module category over A gives a canonical algebra map (quantum moment map) from the reflection equation algebra F_A, the coend of X^vee tensor X in A, to the internal endomorphism algebra of M; for a progenerator M the module category is the category of its modules; the annulus integral is F_A-modules in A. Theorem 1.6: torus integral of Rep_q G is quantum D-modules on G/G. Theorem 1.7: spherical DAHA (arbitrary q only for GL_2). Verified 2026-12-10 against the arXiv v3 PDF and the Springer page."
+  "note": "arXiv:1606.04769. Theorem 1.1: every object M of a braided module category over A gives a canonical algebra map (quantum moment map) from the reflection equation algebra F_A, the coend of X^vee tensor X in A, to the internal endomorphism algebra of M; for a progenerator M the module category is the category of its modules; the annulus integral is F_A-modules in A. Theorem 1.6: torus integral of Rep_q G is quantum D-modules on G/G. Theorem 1.7: spherical DAHA (arbitrary q only for GL_2). Verified 2026-12-10 against the arXiv v3 PDF and the Springer page.",
+  "issue": "5",
+  "publisher": "Springer"
 }

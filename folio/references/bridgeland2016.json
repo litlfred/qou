@@ -10,21 +10,26 @@
     "sections": 56,
     "arxiv": "1611.03697v5"
   },
-  "type": "article",
-  "title": "RIEMANN-HILBERT PROBLEMS FROM DONALDSON-THOMAS THEORY",
+  "type": "article-journal",
+  "title": "Riemann-Hilbert problems from Donaldson-Thomas theory",
   "author": [
     {
-      "family": "BRIDGELAND",
-      "given": "TOM"
+      "family": "Bridgeland",
+      "given": "Tom"
     }
   ],
   "issued": {
     "date-parts": [
       [
-        2016
+        2019
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1611.03697",
-  "note": "PDF library/arxiv-1611.03697v5/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "PDF library/arxiv-1611.03697v5/ — arXiv:1611.03697v5 (2016), published in Invent. Math. 216(1) (2019), 69-124 (DOI 10.1007/s00222-018-0843-8, verified against Crossref).",
+  "container-title": "Inventiones Mathematicae",
+  "volume": "216",
+  "issue": "1",
+  "page": "69-124",
+  "DOI": "10.1007/s00222-018-0843-8"
 }

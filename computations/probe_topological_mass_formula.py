@@ -150,7 +150,7 @@ def _main() -> int:
         "Vol + Vol*(1/hbar^2 - 1) == Vol/hbar^2 at q0 (all sample knots, <=1e-25)",
         computed=mp.nstr(max_resid, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source=f"{len(vols)} sample hyperbolic-knot volumes",
     )
 
@@ -174,7 +174,7 @@ def _main() -> int:
         "mass_alg == phi1/hbar_sq at q0 (phi1 = Vol(4_1))",
         computed=mp.nstr(recon, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source="algebraic-side numerical check",
     )
 
@@ -224,7 +224,7 @@ def _main() -> int:
         "mass_alg == phi1/hbar_sq at q0 (phi1 = Vol(4_1))",
         computed=mp.nstr(recon, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source="algebraic-side numerical check",
     )
     wa.add_data("symbolic_algebraic_exact", bool(alg_exact))

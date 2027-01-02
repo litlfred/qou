@@ -47,162 +47,150 @@ namespace QOU.MassTheory.SkewHoweProtonSchurNorm
 open QOU.MassTheory.PoincareCentering
 open QOU.MassTheory.ProtonQ3Schur
 
-section GenericField
+section GenericRing
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Generic-field Convention-D Markov parameter `z_D = q³ / (q² + 1)`. -/
-def zDGen (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+local notation "ri" => Ring.inverse
+
+private theorem ri_ri {q : K} (hq : IsUnit q) : ri (ri q) = q :=
+  Ring.inverse_unit ⟨ri q, q, Ring.inverse_mul_cancel _ hq, Ring.mul_inverse_cancel _ hq⟩
+
+/-- Generic-ring Convention-D Markov parameter `z_D = q³ / (q² + 1)`. -/
+noncomputable def zDGen (q : K) : K := q ^ 3 * ri (q ^ 2 + 1)
 
 /-- Tensor-product Higman–Schur factor `c_{(1³)}(q) · c_{(3)}(q)` on the skew-Howe colour-singlet
 slice `(1³)_c ⊗ (3)_f`. -/
-def tensorSchurSingletSym (q : K) : K := schurSign q * schurTriv q
+noncomputable def tensorSchurSingletSym (q : K) : K := schurSignR q * schurTrivR q
 
 /-- Tensor-product Higman–Schur factor `c_{(2,1)}(q) · c_{(2,1)}(q)` on `(2,1)_c ⊗ (2,1)_f`. -/
-def tensorSchurReflRefl (q : K) : K := schurRefl q * schurRefl q
+noncomputable def tensorSchurReflRefl (q : K) : K := schurReflR q * schurReflR q
 
 /-- Convention-D Markov weight `y_{(3)}(q) = (q⁴ + 1) / (q² + 1)²` of the symmetric `(3)` block. -/
-def markovWeightTriv (q : K) : K := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
+noncomputable def markovWeightTriv (q : K) : K := (q ^ 4 + 1) * ri ((q ^ 2 + 1) ^ 2)
 
 /-- Convention-D Markov weight `y_{(2,1)}(q) = q² / (q² + 1)²` of the reflection `(2,1)` block. -/
-def markovWeightRefl (q : K) : K := q ^ 2 / (q ^ 2 + 1) ^ 2
+noncomputable def markovWeightRefl (q : K) : K := q ^ 2 * ri ((q ^ 2 + 1) ^ 2)
 
 /-- **Cancellation of `q^{±3}` in the symmetric skew-Howe Schur product:**
 `c_{(1³)}(q) · c_{(3)}(q) = ([3]_q!)²`. -/
-theorem tensorSchurSingletSym_eq_sq (q : K) (hq : q ≠ 0) :
-    tensorSchurSingletSym q = qFactThreeBalanced q ^ 2 := by
+theorem tensorSchurSingletSym_eq_sq (q : K) (hq : IsUnit q) :
+    tensorSchurSingletSym q = qFactThreeBalancedR q ^ 2 := by
   unfold tensorSchurSingletSym
-  rw [mul_comm, schurTriv_mul_schurSign q hq]
+  rw [mul_comm, schurTriv_mul_schurSignR hq]
 
 /-- **Strict bar-invariance of `c_{(1³)}(q) · c_{(3)}(q)` on `(1³)_c ⊗ (3)_f`.** -/
-theorem tensorSchurSingletSym_bar_invariant (q : K) (hq : q ≠ 0) :
-    tensorSchurSingletSym q⁻¹ = tensorSchurSingletSym q := by
-  rw [tensorSchurSingletSym_eq_sq q⁻¹ (inv_ne_zero hq), tensorSchurSingletSym_eq_sq q hq,
-    ← balanced_is_bar_symmetric q hq]
+theorem tensorSchurSingletSym_bar_invariant (q : K) (hq : IsUnit q) :
+    tensorSchurSingletSym (ri q) = tensorSchurSingletSym q := by
+  rw [tensorSchurSingletSym_eq_sq (ri q) hq.ringInverse, tensorSchurSingletSym_eq_sq q hq,
+    ← balanced_is_bar_symmetricR hq]
 
 /-- `c_{(2,1)}(q) = q² + 1 + q⁻²` is bar-invariant. -/
-theorem schurRefl_bar_invariant (q : K) :
-    schurRefl q⁻¹ = schurRefl q := by
-  unfold schurRefl
-  rw [inv_inv]
+theorem schurRefl_bar_invariant (q : K) (hq : IsUnit q) :
+    schurReflR (ri q) = schurReflR q := by
+  unfold schurReflR
+  rw [ri_ri hq]
   ring
 
 /-- **Strict bar-invariance of `c_{(2,1)}(q)²` on `(2,1)_c ⊗ (2,1)_f`.** -/
-theorem tensorSchurReflRefl_bar_invariant (q : K) :
-    tensorSchurReflRefl q⁻¹ = tensorSchurReflRefl q := by
+theorem tensorSchurReflRefl_bar_invariant (q : K) (hq : IsUnit q) :
+    tensorSchurReflRefl (ri q) = tensorSchurReflRefl q := by
   unfold tensorSchurReflRefl
-  rw [schurRefl_bar_invariant]
+  rw [schurRefl_bar_invariant q hq]
 
 /-- **Convention D kills the `(1³)` Markov weight:** `tr_{z_D}(x₋) = 0`. -/
-theorem trXMinus_zDGen_eq_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trXMinus q (zDGen q) = 0 := by
-  rw [trXMinus_factor q (zDGen q) hq]
+theorem trXMinus_zDGen_eq_zero (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trXMinusR q (zDGen q) = 0 := by
+  rw [trXMinus_factorR q (zDGen q) hq]
   unfold zDGen
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^4*q⁻¹^4*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)*(q^2*(q ^ 2
-      + 1)⁻¹ - 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
-      + (q^8*q⁻¹^8*(q^2*(q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq2)
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  linear_combination q ^ 3 * (q ^ 3 * ri (q ^ 2 + 1) - q) * ri (q ^ 4) * e2
 
 /-- Hence `y_{(1³)}(q) = tr_{z_D}(x₋) / c_{(1³)}(q) = 0`. -/
-theorem markovWeightSign_zD_eq_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trXMinus q (zDGen q) / schurSign q = 0 := by
-  rw [trXMinus_zDGen_eq_zero q hq hq2, zero_div]
+theorem markovWeightSign_zD_eq_zero (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trXMinusR q (zDGen q) * ri (schurSignR q) = 0 := by
+  rw [trXMinus_zDGen_eq_zero q hq hq2, zero_mul]
 
 /-- **Exact closed form of `tr_{z_D}(x₊)`:**
-`tr_{z_D}(x₊) = (q⁴ + q² + 1)(q⁴ + 1)² / ...` — specifically
-`tr_{z_D}(x₊) = (q⁴ + q² + 1)(q⁴ + 1) / (q² + 1)`? Let us prove the exact rational formula
-`tr_{z_D}(x₊) = (q⁴ + q² + 1) * (q⁴ + 1) / (q² + 1)`? Wait: check `q³ z_D + q z_D + 1`:
-`(q³ + q) * q³ / (q² + 1) + 1 = q⁴ + 1`, and `q z_D + 1 = (q⁴ + q² + 1) / (q² + 1)`! -/
-theorem trXPlus_zDGen_eq (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trXPlus q (zDGen q) = (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  rw [trXPlus_factor q (zDGen q) hq]
+`tr_{z_D}(x₊) = (q⁴ + q² + 1) * (q⁴ + 1) / (q² + 1)`. -/
+theorem trXPlus_zDGen_eq (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trXPlusR q (zDGen q) = (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) * ri (q ^ 2 + 1) := by
+  rw [trXPlus_factorR q (zDGen q) hq]
   unfold zDGen
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^8*(q ^ 2 + 1)⁻¹ - 1) * (mul_inv_cancel₀ hq2)
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  linear_combination (q ^ 8 * ri (q ^ 2 + 1) - 1) * e2
 
-/-- **Convention-D Markov weight `y_{(3)}(q) = tr_{z_D}(x₊) / c_{(3)}(q) = (q⁴ + 1)/(q² + 1)²`.**
-Notice that `q³` inside `c_{(3)}(q) = q³ [3]_q!` cancels against `tr_{z_D}(x₊)`, leaving a
-bar-symmetric rational function. -/
-theorem markovWeightTriv_zD_eq (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hP : 1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6 ≠ 0) :
-    trXPlus q (zDGen q) / schurTriv q = markovWeightTriv q := by
+/-- **Convention-D Markov weight `y_{(3)}(q) = tr_{z_D}(x₊) / c_{(3)}(q) = (q⁴ + 1)/(q² + 1)²`.** -/
+theorem markovWeightTriv_zD_eq (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hP : IsUnit (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6)) :
+    trXPlusR q (zDGen q) * ri (schurTrivR q) = markovWeightTriv q := by
   rw [trXPlus_zDGen_eq q hq hq2]
-  unfold schurTriv poincareS3
-  have hfac : (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6 : K) = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
-    ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by
-    intro hz
-    apply hP
-    rw [hfac, hz, mul_zero]
-  rw [hfac, div_div, div_eq_iff (mul_ne_zero hq2 (mul_ne_zero hq2 hq4))]
-  unfold markovWeightTriv
-  have hsq : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q^4 + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hsq))
+  unfold schurTrivR poincareS3R markovWeightTriv
+  rw [← Ring.inverse_pow]
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have eP := Ring.mul_inverse_cancel _ hP
+  generalize ri (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) = uP at eP ⊢
+  generalize ri (q ^ 2 + 1) = u2 at e2 ⊢
+  linear_combination (q ^ 4 + 1) * u2 ^ 2 * eP -
+    (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) * u2 * uP * e2
 
 /-- **`y_{(3)}(q)` is strictly bar-invariant.** -/
-theorem markovWeightTriv_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    markovWeightTriv q⁻¹ = markovWeightTriv q := by
+theorem markovWeightTriv_bar (q : K) (hq : IsUnit q) (_hq2 : IsUnit (q ^ 2 + 1)) :
+    markovWeightTriv (ri q) = markovWeightTriv q := by
   unfold markovWeightTriv
-  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by
-    rw [div_eq_mul_inv]; linear_combination (-(q * q⁻¹ + 1)) * mul_inv_cancel₀ hq
-  rw [e]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
+  have e0 := Ring.mul_inverse_cancel q hq
+  have hinv_den : ri q ^ 2 + 1 = (q ^ 2 + 1) * ri q ^ 2 := by
+    linear_combination -(q * ri q + 1) * e0
+  rw [hinv_den, mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow,
+    ← Ring.inverse_pow, ri_ri hq]
+  linear_combination (ri (q ^ 2 + 1) ^ 2 * (q * ri q + 1) * (q ^ 2 * ri q ^ 2 + 1)) * e0
 
 /-- **`y_{(2,1)}(q) = [2]_q⁻²` and is strictly bar-invariant.** -/
-theorem markovWeightRefl_eq_inv_qd2_sq (q : K) (hq : q ≠ 0) :
-    markovWeightRefl q = 1 / (q + q⁻¹) ^ 2 := by
+theorem markovWeightRefl_eq_inv_qd2_sq (q : K) (hq : IsUnit q) :
+    markovWeightRefl q = ri ((q + ri q) ^ 2) := by
   unfold markovWeightRefl
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
-  rw [e]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  have e0 := Ring.mul_inverse_cancel q hq
+  have hsum : q + ri q = (q ^ 2 + 1) * ri q := by
+    linear_combination (-q) * e0
+  rw [hsum, mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ri_ri hq]
 
-theorem markovWeightRefl_bar (q : K) (hq : q ≠ 0) :
-    markovWeightRefl q⁻¹ = markovWeightRefl q := by
-  rw [markovWeightRefl_eq_inv_qd2_sq q⁻¹ (inv_ne_zero hq), markovWeightRefl_eq_inv_qd2_sq q hq,
-    inv_inv, add_comm q⁻¹ q]
+theorem markovWeightRefl_bar (q : K) (hq : IsUnit q) :
+    markovWeightRefl (ri q) = markovWeightRefl q := by
+  rw [markovWeightRefl_eq_inv_qd2_sq (ri q) hq.ringInverse, markovWeightRefl_eq_inv_qd2_sq q hq,
+    ri_ri hq, add_comm (ri q) q]
 
 /-- **Partition of unity of the Convention-D Markov weights on `H₃(q)`:**
 `1 · y_{(3)}(q) + 2 · y_{(2,1)}(q) + 1 · 0 = 1`. -/
-theorem markovWeight_partition_of_unity (q : K) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem markovWeight_partition_of_unity (q : K) (hq2 : IsUnit (q ^ 2 + 1)) :
     markovWeightTriv q + 2 * markovWeightRefl q = 1 := by
   unfold markovWeightTriv markovWeightRefl
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * (mul_inv_cancel₀ hq2)
+  rw [← Ring.inverse_pow]
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  linear_combination (q ^ 2 * ri (q ^ 2 + 1) + ri (q ^ 2 + 1) + 1) * e2
 
-/-- **Asymmetric colour-Schur × flavour-Markov pairing on `(1³)_c ⊗ (3)_f`:**
-pairing the colour-singlet Frobenius/Schur element `c_{(1³)}(q) = [3]_q!/q³` with the Convention-D
-flavour Markov weight `y_{(3)}(q)` preserves the `/q³` normaliser. -/
-theorem colourSignSchur_mul_flavourMarkovTriv (q : K) (hq : q ≠ 0) :
-    schurSign q * markovWeightTriv q =
-      (qFactThreeBalanced q / q ^ 3) * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) := by
-  rw [fBor_normaliser_eq_schurSign q hq]
+/-- **Asymmetric colour-Schur × flavour-Markov pairing on `(1³)_c ⊗ (3)_f`.** -/
+theorem colourSignSchur_mul_flavourMarkovTriv (q : K) (hq : IsUnit q) :
+    schurSignR q * markovWeightTriv q =
+      (qFactThreeBalancedR q * ri (q ^ 3)) * ((q ^ 4 + 1) * ri ((q ^ 2 + 1) ^ 2)) := by
+  rw [fBor_normaliser_eq_schurSignR hq]
   rfl
 
-/-- **Exact `F_Bor` factorisation via asymmetric colour-Schur × flavour-Markov pairing:**
-- Pairing colour `c_{(1³)}(q)` with flavour `trMBorromean q` yields `fBor q = tr_M · [3]_q! / q³`;
-- Pairing colour `c_{(3)}(q)` with flavour `trMBorromean q` yields `fBor q⁻¹ = q⁶ · fBor q`;
-- Pairing the symmetric skew-Howe Schur product `c_{(1³)}(q) · c_{(3)}(q)` with `trMBorromean q`
-  yields the strictly bar-invariant `([3]_q!)² · tr_M`. -/
-theorem colourSchur_flavourMarkov_dichotomy (q : K) (hq : q ≠ 0) :
-    schurSign q * trMBorromean q = fBor q ∧
-    schurTriv q * trMBorromean q = fBor q⁻¹ ∧
-    tensorSchurSingletSym q * trMBorromean q = qFactThreeBalanced q ^ 2 * trMBorromean q := by
+/-- **Exact `F_Bor` factorisation via asymmetric colour-Schur × flavour-Markov pairing.** -/
+theorem colourSchur_flavourMarkov_dichotomy (q : K) (hq : IsUnit q) :
+    schurSignR q * trMBorromeanR q = fBorR q ∧
+    schurTrivR q * trMBorromeanR q = fBorR (ri q) ∧
+    tensorSchurSingletSym q * trMBorromeanR q = qFactThreeBalancedR q ^ 2 * trMBorromeanR q := by
   refine ⟨?_, ?_, ?_⟩
-  · unfold fBor
-    rw [← fBor_normaliser_eq_schurSign q hq]
+  · unfold fBorR
+    rw [← fBor_normaliser_eq_schurSignR hq]
     ring
-  · rw [fbor_mirror_ratio q hq, schurTriv_eq q hq]
-    unfold fBor
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q^3*(qFactThreeBalanced q)*(trMBorromean q)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)) * (mul_inv_cancel₀ hq)
+  · rw [fbor_mirror_ratioR hq, schurTriv_eqR hq]
+    unfold fBorR
+    rw [← Ring.inverse_pow]
+    linear_combination (-q ^ 3 * qFactThreeBalancedR q * trMBorromeanR q *
+      (q ^ 2 * ri q ^ 2 + q * ri q + 1)) * Ring.mul_inverse_cancel q hq
   · rw [tensorSchurSingletSym_eq_sq q hq]
 
-end GenericField
+end GenericRing
 
 end QOU.MassTheory.SkewHoweProtonSchurNorm

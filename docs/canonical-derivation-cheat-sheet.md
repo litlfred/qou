@@ -2,7 +2,7 @@
 
 **Audience**: math/phys starting grad — a one-page-up map of "where every QOU formula comes from" and "which script computes it". Treats the chain as a cookbook so you don't have to dig through 700+ scripts to find what's canonical.
 
-**Paper-side companion**: [`prose:pre-archimedean-derivation-chain`](../folio/quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.md) (the rendered version that appears in the paper, in the Mass Analysis chapter's "Pre-Archimedean Derivation Chain and Audit" section). This doc adds the **compute-pipeline mapping**, **Phase 5 findings**, and the **migration backlog** that don't belong in the paper but are essential for code review.
+**Paper-side companion**: [`prose:pre-archimedean-derivation-chain`](../folio/meqou-standard-model/mass-theory/pre-archimedean-derivation-chain.md) (the rendered version that appears in the paper, in the Mass Analysis chapter's "Pre-Archimedean Derivation Chain and Audit" section). This doc adds the **compute-pipeline mapping**, **Phase 5 findings**, and the **migration backlog** that don't belong in the paper but are essential for code review.
 
 **Highlight to Claude** — referenced from AGENTS.md so any agent picking up final-stage QOU work has the full canonical chain visible.
 
@@ -137,7 +137,7 @@ per [`vol-usage-audit`](audits/2026-06-02-vol-usage-audit-uniform-vs-per-knot.md
 
 ### 0.1 Notation Disambiguation Table (`qou-6tdg` currency pass, 2026-09-15)
 
-To prevent symbol conflation across §§1–10 (enacted in PR #7426 and #7982; see §10.1 Decisions A–D and [`notation/notation-collisions.md`](../folio/quantum-observable-universe/notation/notation-collisions.md)), the following symbols are strictly separated throughout the corpus:
+To prevent symbol conflation across §§1–10 (enacted in PR #7426 and #7982; see §10.1 Decisions A–D and [`notation/notation-collisions.md`](../folio/meqou-annexes/notation/notation-collisions.md)), the following symbols are strictly separated throughout the corpus:
 
 | Symbol | Name & Domain | Canonical Definition / Value | Where Formalized / Audited |
 |---|---|---|---|
@@ -425,7 +425,7 @@ above is two archimedean views of ONE algebraic object: the AJ
 annihilator $\hat A_K$ of the colored Jones tower, with $\Phi_q$ = the
 root-of-unity saddle regime and $\mathrm{Li}_2^q$ = the real-$q$ saddle
 regime — see
-[`prop:phi-q-aj-machinery-identification`](../folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.md)
+[`prop:phi-q-aj-machinery-identification`](../folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification.md)
 (conditional on the class-axiomatised `QuantumAPolynomial` +
 regulator-identification inputs; no instances fabricated). Per-knot AJ
 status backing it: strong AJ **proved sorry-free in-repo** for $4_1$
@@ -566,7 +566,7 @@ The forward work has shifted from §5 mechanics to scientific closure:
 
 | Need | Look at |
 |---|---|
-| The full chain rendered in the paper | [`pre-archimedean-derivation-chain.md`](../folio/quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.md) |
+| The full chain rendered in the paper | [`pre-archimedean-derivation-chain.md`](../folio/meqou-standard-model/mass-theory/pre-archimedean-derivation-chain.md) |
 | 7 first-principles entry points + trust basis hierarchy | `computations/DERIVATION-CHAIN-METHODOLOGY.md` |
 | Canonical-derivation discipline (production scripts) | `computations/derivation_chain.py` |
 | q_0 50-dps canonical pin | `computations/q_parameter.Q_50_DIGIT_STR` |
@@ -582,7 +582,7 @@ The forward work has shifted from §5 mechanics to scientific closure:
 | Hoefsmit symbolic matrices | `computations/hecke/hecke_character_symbolic.hoefsmit_matrices_symbolic` |
 | Canonical atomic braid construction | `computations/mass_at_3A_proper.atom_braid_word_3A` |
 | LP duality (operator selection) | `computations/lp_dual_solver.py` (`solve_operator_selection_lp`) |
-| Notation register (post-Phase 5n) | [`folio/quantum-observable-universe/notation/notation-register.md`](../folio/quantum-observable-universe/notation/notation-register.md) |
+| Notation register (post-Phase 5n) | [`folio/meqou-annexes/notation/notation-register.md`](../folio/meqou-annexes/notation/notation-register.md) |
 | 1ppb coordination ledger | [`docs/coordination/1ppb-categorical-chain.md`](coordination/1ppb-categorical-chain.md) |
 | Precision dashboards | `computations/onepb-status-dashboard.witness.json` (L1) + `per-observable-100x-status.witness.json` (L2) |
 
@@ -920,7 +920,7 @@ structural bond set), the natural job of the operator-valued combiner (#1698) �
 not a weight-fit. Tracking:
 [`2026-05-28-binding-endomorphism-analogy.md`](audits/2026-05-28-binding-endomorphism-analogy.md),
 Δ_λ gate context [`2026-05-18-delta-lambda-gating-context.md`](audits/2026-05-18-delta-lambda-gating-context.md),
-inter-nucleon bonds [`inter-nucleon-channel-color-tube.md`](../folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.md).
+inter-nucleon bonds [`inter-nucleon-channel-color-tube.md`](../folio/meqou-standard-model/knots-particles-confinement/inter-nucleon-channel-color-tube.md).
 
 **Update (2026-06-03) — the gate dissolves into a many-body series; the 4-body
 term EXISTS.** The pairwise bond-sum has a ceiling: the canonical braid is a
@@ -1258,7 +1258,7 @@ Owner ask (queued 2026-09-15): make this sheet reflect every decision of that da
 
 ## See also
 
-- [`pre-archimedean-derivation-chain.md`](../folio/quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.md) — paper-side rendering of this chain
+- [`pre-archimedean-derivation-chain.md`](../folio/meqou-standard-model/mass-theory/pre-archimedean-derivation-chain.md) — paper-side rendering of this chain
 - [`DERIVATION-CHAIN-METHODOLOGY.md`](../computations/DERIVATION-CHAIN-METHODOLOGY.md) — compute-side discipline
 - [`docs/precision-goals.md`](precision-goals.md) — L1 vs L2 precision targets
 - [`docs/duality-tracker.md`](duality-tracker.md) — coordinate-side classifier of every duality the framework uses or could use (D1-D24); status flags + closure paths; sibling-coordination index

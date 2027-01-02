@@ -1,5 +1,5 @@
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.VecNotation
@@ -8,7 +8,6 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import QOU.Nuclear.SpinReadingSWaveIsospin
 
 /-!
@@ -67,38 +66,57 @@ theorem exchange_split {R : Type*} [CommRing R] (cW cM cB cH : R) :
 /-! ## 3. A coupling to a higher partner lowers the sector, for either sign -/
 
 section Order
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+private lemma ringInverse_pos {x : R} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e := Ring.mul_inverse_cancel x hu
+  by_contra h
+  push_neg at h
+  have : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx.le h
+  linarith
 
 /-- Rayleigh numerator of the trial vector `(1, b)` for `[[E, g], [g, ED]]`. -/
 def trialNum (E ED g b : R) : R := E + 2 * g * b + ED * b ^ 2
 
-/-- **Derived.** With `b = −g/(ED − E)`, the trial numerator is `E (1 + b²) − g²/(ED − E)`. -/
-theorem trialNum_eq (E ED g : R) (hd : E < ED) :
-    trialNum E ED g (-g / (ED - E)) = E * (1 + (-g / (ED - E)) ^ 2) - g ^ 2 / (ED - E) := by
-  have hd' : ED - E ≠ 0 := (sub_pos.2 hd).ne'
+/-- **Derived.** With `b = −g · (ED − E)⁻¹`, the trial numerator is `E (1 + b²) − g² · (ED − E)⁻¹`. -/
+theorem trialNum_eq (E ED g : R) (hu : IsUnit (ED - E)) :
+    trialNum E ED g (-g * Ring.inverse (ED - E)) =
+      E * (1 + (-g * Ring.inverse (ED - E)) ^ 2) - g ^ 2 * Ring.inverse (ED - E) := by
   unfold trialNum
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (g^2*(ED - E)⁻¹) * (mul_inv_cancel₀ hd')
+  linear_combination (g ^ 2 * Ring.inverse (ED - E)) * Ring.mul_inverse_cancel (ED - E) hu
 
-/-- **Derived.** For every `g ≠ 0` (either sign) and partner `ED > E`, the trial Rayleigh quotient
-is strictly below `E`. -/
-theorem trial_rayleigh_lt (E ED g : R) (hd : E < ED) (hg : g ≠ 0) :
-    trialNum E ED g (-g / (ED - E)) / (1 + (-g / (ED - E)) ^ 2) < E := by
+/-- **Derived.** For every `g ≠ 0` (either sign) and partner `ED > E` with `ED − E` and
+`1 + (−g · (ED − E)⁻¹)²` units, the trial Rayleigh quotient is strictly below `E`. -/
+theorem trial_rayleigh_lt (E ED g : R) (hd : E < ED) (hg : g ≠ 0)
+    (hu : IsUnit (ED - E)) (hn : IsUnit (1 + (-g * Ring.inverse (ED - E)) ^ 2)) :
+    trialNum E ED g (-g * Ring.inverse (ED - E)) *
+        Ring.inverse (1 + (-g * Ring.inverse (ED - E)) ^ 2) < E := by
   have hd' : 0 < ED - E := sub_pos.2 hd
+  have hdi : 0 < Ring.inverse (ED - E) := ringInverse_pos hd' hu
   have hg2 : 0 < g ^ 2 := lt_of_le_of_ne (sq_nonneg g) (Ne.symm (pow_ne_zero 2 hg))
-  have hq : 0 < g ^ 2 / (ED - E) := div_pos hg2 hd'
-  have hn : 0 < 1 + (-g / (ED - E)) ^ 2 := by
-    have := sq_nonneg (-g / (ED - E)); linarith
-  rw [div_lt_iff₀ hn, trialNum_eq E ED g hd]
-  linarith
+  have hq : 0 < g ^ 2 * Ring.inverse (ED - E) := mul_pos hg2 hdi
+  have hden : 0 < 1 + (-g * Ring.inverse (ED - E)) ^ 2 := by
+    have := sq_nonneg (-g * Ring.inverse (ED - E)); linarith
+  have hdeni : 0 < Ring.inverse (1 + (-g * Ring.inverse (ED - E)) ^ 2) := ringInverse_pos hden hn
+  have hnum : trialNum E ED g (-g * Ring.inverse (ED - E)) <
+      E * (1 + (-g * Ring.inverse (ED - E)) ^ 2) := by
+    rw [trialNum_eq E ED g hu]; linarith
+  calc trialNum E ED g (-g * Ring.inverse (ED - E)) *
+        Ring.inverse (1 + (-g * Ring.inverse (ED - E)) ^ 2)
+      < E * (1 + (-g * Ring.inverse (ED - E)) ^ 2) *
+          Ring.inverse (1 + (-g * Ring.inverse (ED - E)) ^ 2) :=
+        mul_lt_mul_of_pos_right hnum hdeni
+    _ = E := by rw [mul_assoc, Ring.mul_inverse_cancel _ hn, mul_one]
 
 /-- The lowering of the coupled sector, `E` minus the trial Rayleigh quotient. -/
-def lowering (E ED g : R) : R :=
-  E - trialNum E ED g (-g / (ED - E)) / (1 + (-g / (ED - E)) ^ 2)
+noncomputable def lowering (E ED g : R) : R :=
+  E - trialNum E ED g (-g * Ring.inverse (ED - E)) *
+    Ring.inverse (1 + (-g * Ring.inverse (ED - E)) ^ 2)
 
-theorem lowering_pos (E ED g : R) (hd : E < ED) (hg : g ≠ 0) : 0 < lowering E ED g := by
-  unfold lowering; linarith [trial_rayleigh_lt E ED g hd hg]
+theorem lowering_pos (E ED g : R) (hd : E < ED) (hg : g ≠ 0)
+    (hu : IsUnit (ED - E)) (hn : IsUnit (1 + (-g * Ring.inverse (ED - E)) ^ 2)) :
+    0 < lowering E ED g := by
+  unfold lowering; linarith [trial_rayleigh_lt E ED g hd hg hu hn]
 
 /-! ## 5. The conjecture class and its consequences -/
 
@@ -112,24 +130,29 @@ class SpinSpaceTensorCoupling (R : Type*) [CommRing R] [LinearOrder R] [IsStrict
   ED : R
   g : R
   E0_pos : 0 < E0
+  E0_unit : IsUnit E0
   partner_above : -E0 * w < ED
+  gap_unit : IsUnit (ED - (-E0 * w))
+  norm_unit : IsUnit (1 + (-g * Ring.inverse (ED - (-E0 * w))) ^ 2)
   coupling_ne : g ≠ 0
 
 /-- **Conditional on `SpinSpaceTensorCoupling`.** The effective s-wave weights
-`wS1 = w + Δ/E0 > wS0 = w`, `Δ` the lowering, give the premise of G5. -/
-def toPShellPair [P : SpinSpaceTensorCoupling R] : SpinReadingPShellPair R where
+`wS1 = w + Δ·E0⁻¹ > wS0 = w`, `Δ` the lowering, give the premise of G5. -/
+noncomputable def toPShellPair [P : SpinSpaceTensorCoupling R] : SpinReadingPShellPair R where
   E0 := P.E0
-  wS1 := P.w + lowering (-P.E0 * P.w) P.ED P.g / P.E0
+  wS1 := P.w + lowering (-P.E0 * P.w) P.ED P.g * Ring.inverse P.E0
   wS0 := P.w
   E0_pos := P.E0_pos
   triplet_heavier := by
-    have := div_pos (lowering_pos _ _ _ P.partner_above P.coupling_ne) P.E0_pos
+    have hlow := lowering_pos _ _ _ P.partner_above P.coupling_ne P.gap_unit P.norm_unit
+    have hE0i := ringInverse_pos P.E0_pos P.E0_unit
+    have := mul_pos hlow hE0i
     linarith
 
 /-- **Conditional on `SpinSpaceTensorCoupling`.** The `T = 0` channel lies strictly below `T = 1`
 on the s-wave `T_z = 0` pair (G5's conclusion), whatever the sign of the coupling. -/
 theorem groundIsospin_of_tensor [P : SpinSpaceTensorCoupling R] :
-    -P.E0 * (P.w + lowering (-P.E0 * P.w) P.ED P.g / P.E0) < -P.E0 * P.w :=
+    -P.E0 * (P.w + lowering (-P.E0 * P.w) P.ED P.g * Ring.inverse P.E0) < -P.E0 * P.w :=
   (@groundIsospin_eq_abs_Tz R _ _ _ toPShellPair).1
 
 /-- **Derived.** Under the ruled flavour reading the letter puts `a = w(T=0)` on `(1,0)` and

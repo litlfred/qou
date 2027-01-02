@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-jet-presentation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:vertex-algebra-jet-presentation",
+  "kind": "conjecture",
+  "title": "Presentation of the QOU vertex algebra on the jet bundle",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-presentation",
+    "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-jet-relations",
+    "papers/meqou-foundations/blocks/def-recursive-brane-tower"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "jet-prolongation",
+    "brane-tower",
+    "presentation",
+    "conjecture"
+  ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraJetPresentationClass",
+  "text": "vertex-algebra-jet-presentation.md",
+  "provenance": "authored"
+}

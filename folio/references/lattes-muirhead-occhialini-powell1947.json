@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lattes-muirhead-occhialini-powell1947",
+  "type": "article-journal",
+  "title": "Processes Involving Charged Mesons",
+  "author": [
+    {
+      "family": "Lattes",
+      "given": "C. M. G."
+    },
+    {
+      "family": "Muirhead",
+      "given": "H."
+    },
+    {
+      "family": "Occhialini",
+      "given": "G. P. S."
+    },
+    {
+      "family": "Powell",
+      "given": "C. F."
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "159",
+  "page": "694-697",
+  "DOI": "10.1038/159694a0",
+  "issued": {
+    "date-parts": [
+      [
+        1947
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1038/159694a0",
+  "note": "Bibliographic data checked 2026-12-29 on the publisher's PDF."
+}

@@ -65,15 +65,27 @@ def main():
 
     builder.add_data("t_z", "-2.0")
     builder.add_data("empirical_c3", str(c3_emp))
-    _save_silent_witness(builder)
+    _save_silent_witness(
+        builder,
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": qs.Q_50_DIGIT_STR,
+            "q0AnchorReason": (
+                "evaluates substrate ladder quantities and empirical c_3 "
+                "scaffold at canonical proton pin qou_substrate.constants.Q_50_DIGIT_STR"
+            ),
+        },
+    )
     return 0
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

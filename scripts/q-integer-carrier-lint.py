@@ -12,7 +12,8 @@ definition of each, bridge lemmas from the others, no existing statement changed
   canonical aether ring  `AetherExt K delta` of the same module (coordinate pairs)
   bridges                QOU/StandardModel/VacuumRingCarrierBridges*.lean
 
-This lint keeps the list from growing. It finds, after comments and strings are stripped:
+This lint keeps the list from growing. Its baseline is the file
+`docs/audits/q-integer-carrier-baseline.json` (kept on main: the lint reads it on every run). It finds, after comments and strings are stripped:
 
   recursion   a definition whose body has a clause `| n + 2 => c * f (n + 1) - f n`
               (the three-term recursion with unit determinant), by its name

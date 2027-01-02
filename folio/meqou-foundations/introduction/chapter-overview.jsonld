@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-chapter-overview",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:chapter-overview",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-empirics/blocks/prop-em-coupling-fixed-point",
+    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
+  "text": "chapter-overview.md",
+  "provenance": "authored"
+}

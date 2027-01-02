@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boguta-bodmer1977",
+  "type": "article-journal",
+  "title": "Relativistic calculation of nuclear matter and the nuclear surface",
+  "author": [
+    {
+      "family": "Boguta",
+      "given": "J."
+    },
+    {
+      "family": "Bodmer",
+      "given": "A.R."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "292",
+  "issue": "3",
+  "page": "413-428",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.1016/0375-9474(77)90626-1",
+  "note": "Checked against Crossref (doi:10.1016/0375-9474(77)90626-1) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}
