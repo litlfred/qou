@@ -40,7 +40,7 @@ The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac op
 ## 5. A fourth lead, from the state coupling (not in the coordinator's list)
 
 **CORRECTED after the independent read: the expansion below does not give a second-order term, and its factor ½ should be 1. It is kept for the record; §8 is the computation.** Four problems:
-- **(a) It is not second order near the flat connection.** On a torus, Δ₀ and Δ₂ lose their zero modes only through the holonomies, so their inverses grow as F′F shrinks. The checker reports that τ(Δ₀⁻¹F′Δ₂⁻¹F) stays near 1.85 while Σ(2 − 2 Re H) falls from 3.3 to 0.005. So it is of order zero, not two. I report these numbers from the checker; I did not reproduce them.
+- **(a) It is not second order near the flat connection.** (Checker's set-up: a 3 × 3 square grid on the torus, one fixed random direction of the edge phases, scaled by 0.3, 0.1, 0.03, 0.01.) On a torus, Δ₀ and Δ₂ lose their zero modes only through the holonomies, so their inverses grow as F′F shrinks. The checker reports that τ(Δ₀⁻¹F′Δ₂⁻¹F) stays near 1.85 while Σ(2 − 2 Re H) falls from 3.3 to 0.005. So it is of order zero, not two. I report these numbers from the checker; I did not reproduce them.
 - **(b) The Laplacians depend on the holonomies too.** log det Δ₀ goes from 9.3 to 2.7 over the same range, so the Laplacians' own determinants are part of the response.
 - **(c) With Euler characteristic ≠ 0, det 𝒟 = 0 for every connection.** On the tetrahedron boundary the even part has dimension 8 and the odd part 6, so "Laplacians invertible" cannot apply. A pseudo-determinant is needed, as §8 uses.
 - **(d) The factor.** det 𝒟² = det(even)·det(odd), and the two agree when 𝒟 is invertible. So log|det 𝒟| carries factor 1 on the even part, not ½.
@@ -87,12 +87,12 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 - 𝒟 = d + d†, and W = ½ log det′(𝒟²) = log|det′ 𝒟|, the exterior reading.
 - The second-order kernel is computed by polarization at step t = 10⁻¹².
 
-**Zero modes.** At the flat connection 𝒟 has two zero modes on both complexes. At small flux they stay exactly zero (below 10⁻³⁶ in units of t²); they are not lifted. So W is analytic. With a mass, the m² → 0 limit (m² = 10⁻², 10⁻⁴, 10⁻⁶) converges to the value with the zero modes dropped. **The zero-mode treatment needs no free number on these two complexes.** This is not general: on a torus (χ = 0) the independent read finds zero modes that lift through the holonomies (§5 a, b), and there W is not analytic and a mass or a removal of modes enters.
+**Zero modes.** At the flat connection 𝒟 has two zero modes on both complexes. At small flux they stay zero to 36 digits in units of t²; they are not lifted. They are zero at every connection: on the tetrahedron boundary the count 8 against 6 forces two, and on the double the two 3-cells have opposite rows, so their sum is always in the kernel. So W is analytic. With a mass, the m² → 0 limit (m² = 10⁻², 10⁻⁴, 10⁻⁶) converges to the value with the zero modes dropped. **The zero-mode treatment needs no free number on these two complexes.** This is not general: on a torus (χ = 0) the independent read finds zero modes that lift through the holonomies (§5 a, b), and there W is not analytic and a mass or a removal of modes enters.
 
 **Tetrahedron boundary (S²: 4 vertices, 6 edges, 4 faces).**
-- The second-order kernel in the edge phases is exactly −(1/16)·BᵀB, with B the face–edge incidence (flux θ_f = (Bα)_f); the residual is 4·10⁻²⁶.
+- The second-order kernel in the edge phases is −(1/16)·BᵀB to 25 digits, with B the face–edge incidence (flux θ_f = (Bα)_f); the residual is 4·10⁻²⁶. The **form** is forced: on the three-dimensional space of face fluxes, tetrahedral symmetry leaves only one quadratic form, so only the number 1/16 is numerical. It was confirmed independently with separate code, in random directions, by the checker.
 - So W − W₀ = −(1/16)·Σ_f θ_f² + O(θ³). **It is local, one term per face, with the fixed coefficient 1/16.**
-- The response of the state, S_resp = −log det′ 𝒟 = −W, is then **+(1/16)·Σ_f θ_f²**, which is positive and, at this order, (1/16)·Σ_f(2 − 2 Re H_f): a Wilson-type term.
+- The response of the state, S_resp = −log det′ 𝒟 = −W, is then **+(1/16)·Σ_f θ_f²**, which is positive and, at this order, (1/16)·Σ_f(2 − 2 Re H_f): a Wilson-type term **at second order only**. At finite flux the two differ: the checker finds Σ(2 − 2 Re H) = 5.11 against 16·S_resp = 6.27, and 7.12 against 9.67.
 - Caveat: tetrahedral symmetry forces a local kernel on the fluxes of this complex, so locality here is not evidence for locality in general.
 
 **Cup and cap (S³: two tetrahedra glued along their boundary, two 3-cells added).**
@@ -115,11 +115,11 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 
 1. **Two photons is the order of the coupling.** The response to one photon is tr r, which is 0 on the matter object; to two photons it is tr r², the second variation in the twist. This is correct by definition: the coupling is the second variation (§8).
 2. **On the exterior leg the twist acts by wedge and contraction,** with a∧b + b∧a = 0 and a∧ι_b + ι_b a∧ = ⟨a, b⟩. So two photons enter the square only through the scalar ⟨a, b⟩, a contact term, and there is no a∧a self-coupling. For an abelian phase the curvature is da only. This is consistent with lead C, where the abelian curvature enters through F = d² alone. For W and colour, a∧a survives.
-3. **The full bicomplex S^p ⊗ Λ^q gives no response.** It is exact in positive total degree, so for every n > 0 the alternating sum Σ_q (−1)^q ch(S^{n−q} ⊗ Λ^q) vanishes as a character, and so does every derivative of it, including tr r². The symmetric leg cancels the exterior leg. Correct.
+3. **The full bicomplex S^p ⊗ Λ^q gives no response.** It is exact in positive total degree (for the q-deformed complex this needs the q-integers up to n to be invertible), so for every n > 0 the alternating sum Σ_q (−1)^q ch(S^{n−q} ⊗ Λ^q) vanishes as a character, and so does every derivative of it, including tr r². The symmetric leg cancels the exterior leg. Correct.
 4. **Hence the response comes from one leg only:** the even exterior object of S2, without its symmetric partners. tr r² is then fixed by the charges. What remains free is the complex and the scale, as in §8.
 
 **The coordinator's question: is the exterior determinant minus the log of the symmetric one?**
-- As generating functions in a degree variable t, yes: exactness gives λ₋ₜ(V)·σₜ(V) = 1. For the q-doublet this is (1 − [2]t + t²)·Σ_N [N+1]tᴺ = 1, whose coefficient form is the recursion [n+1] − [2][n] + [n−1] = 0 (`koszul_doublet_recursion`, Lean, over any commutative ring). So log λ₋ₜ = −log σₜ.
+- As generating functions in a degree variable t, yes: exactness gives λ₋ₜ(V)·σₜ(V) = 1. For the q-doublet this is (1 − [2]t + t²)·Σ_N [N+1]tᴺ = 1, whose coefficient form is the recursion [n+1] − [2][n] + [n−1] = 0 (`koszul_doublet_recursion`, Lean, over any commutative ring; it is stated for qⁿ − q⁻ⁿ = (q − q⁻¹)[n], so the form with [n] needs q − q⁻¹ to be cancellable). So log λ₋ₜ = −log σₜ.
 - **Convergence.** The symmetric series Σ_N [N+1]tᴺ = 1/((1 − qt)(1 − q⁻¹t)) converges for |t| < q⁻¹ when q > 1. So q does not regulate the series by itself: a degree weight t with t < q⁻¹ is needed, and choosing t is a further datum. If the book fixes a degree weight (for instance a Planck factor), the response would become a definite function of q. I found no page that does. The book's weighting "𝒟² = r^{N−1}[N]" was not located, so it is not used here.
 
 **Is there a degree weight t in the book with |t| < 1/q? No; searched 2027-01-02.**
