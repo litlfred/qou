@@ -55,3 +55,13 @@ Merged: cut 5 (#22837, discrete symmetries of the atomic braid) and cut 6 (#2286
 Open question kept in `rem:gram-weighted-qvalue` (speculations): is every difference of lengths Delta_k positive in the basis T_w, for every row of nucleons? It holds for all 128 cases with 2 to 5 nucleons at q = 1.1085. In the basis of the inverse crossings the same statement has the opposite sign, so the formula needs a reason for one basis.
 Found on the way, not fixed: the remark on the per-nucleon channels lets a product over pairs of nucleons, an element of H_A, act on 3A strands.
 Next: cut 7, "Derived Light-Atom Normal Forms".
+
+### 2027-01-02, state after seven cuts
+Merged: cut 7 (#22890, derived light-atom normal forms). Helium's two electrons are now in the chapter on molecules.
+For later cuts:
+- `prop:demand-stability` ends with a sentence on demand-free helium-3 and trace-minimal helium-4; the helium-4 value is a three-strand normal form, the helium-3 value is not traced.
+- `rem:periodic-table-demand`, part (ii): noble gas atoms have no negative coefficient. Its own table gives helium-4 the value 0.098, so the table speaks against part (ii).
+- `notation-collisions.md` says the conjecture describes |dem| = 0; it asks for the smallest |dem|.
+- Empirics: `electron-shells-hopf.md` and `noble-gas-ionization-affinity.md` say as facts that the helium pair rejects a third electron. Nothing computes this.
+- `def:derived-atom` gives each electron one strand; the electron word has three.
+Next: cut 8, "Kirchhoff-Tellegen Port Reduction and Few-Body Primordial Binding".
