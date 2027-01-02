@@ -10,6 +10,6 @@ $$
   (q^2 - 1)\,\kappa^2 = 0 \quad \text{in } E .
 $$
 
-So if $E$ is torsion-free over a domain $R$ and $q^2 \ne 1$, then $\kappa = 0$, and the Laplacian has no horizontal part on $F_0$.
+So if $E$ is non-zero and torsion-free over a domain $R$ and $q^2 \ne 1$, then $\kappa = 0$, and the Laplacian has no horizontal part on $F_0$.
 
 **Remark (not part of the statement).** The two terms with $g_1$ and $g_2$ are the horizontal second-order part of a Laplacian that contracts two derivatives with a metric that is linear over functions on the left, in a left-invariant frame. The condition $c_+^2 = 0$ says that the form dual to $X_+$ has length zero, as invariance under the weight circle requires. The result does not concern a contraction that involves the braiding or is linear on the right. The Laplacian on the Podleś sphere \cite{mesland-rennie2024} and the [Casimir](#prop:suq2-weitzenbock) are not of the excluded form.

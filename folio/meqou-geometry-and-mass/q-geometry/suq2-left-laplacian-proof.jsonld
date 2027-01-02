@@ -15,7 +15,8 @@
   "title": "Proof that no left-linear Laplacian works",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-suq2-left-laplacian",
-    "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace"
+    "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-suq2-weitzenbock"
   ],
   "text": "suq2-left-laplacian-proof.md",
   "provenance": "authored"

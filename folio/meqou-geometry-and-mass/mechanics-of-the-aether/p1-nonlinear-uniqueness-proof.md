@@ -22,4 +22,4 @@ This bound still grows with $t$. To remove the growth, restart the clock. For $t
 $$
   Z' \le \Bigl( \nu + \frac{S_F}{\nu}\,(\Omega_u + E_v + \Omega_v) \Bigr) Z .
 $$
-By item 2 the bracket is bounded by a constant $K$ for all time. So $Z(t) \le Z(0)\,e^{Kt} = 0$. $\square$
+The energy $E_v$ decreases, so by item 2 the bracket is bounded by a constant $K$ for all time. So $Z(t) \le Z(0)\,e^{Kt} = 0$. $\square$

@@ -12,7 +12,7 @@
   ],
   "label": "prop:suq2-left-laplacian",
   "kind": "proposition",
-  "title": "On quantum $SU(2)$ no left-linear Laplacian satisfies the Weitzenböck formula",
+  "title": "On quantum $SU(2)$ a left-linear Laplacian in the Weitzenböck formula has no horizontal part",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace"
   ],

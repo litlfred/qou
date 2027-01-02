@@ -5,4 +5,4 @@ $$
   L\,\theta \otimes \theta = 0 .
 $$
 
-**Remark (not part of the statement).** Read $G$ as the Einstein tensor at a point of the circle bundle, $T$ as the stress of the fields pulled back from the base, and $K$ as the fibre direction. If a source $S$ is required only to have the right value on $(K,K)$, it can be chosen so that the field equation is equivalent to any prescribed scalar equation $L = 0$. So a field equation with such a source says nothing until the source is given by fields of its own.
+**Remark (not part of the statement).** Read $G$ as the Einstein tensor at a point of the circle bundle, $T$ as the stress of the fields pulled back from the base, and $K$ as the fibre direction, and suppose $\theta \ne 0$. If a source $S$ is required only to have the right value on $(K,K)$, it can be chosen so that the field equation is equivalent to any prescribed scalar equation $L = 0$. So a field equation with such a source says nothing until the source is given by fields of its own.

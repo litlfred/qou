@@ -6,4 +6,4 @@ For small $s$ the first term alone, $[2]_q\,e^{-s c_{1/2}}$, exceeds $1$, becaus
 
 *Item 2.* The series $\sum_n Z_1(s)^n$ is geometric with a non-negative ratio. For $s > s_\star$ the ratio is less than $Z_1(s_\star) = 1$, so the sum is $(1 - Z_1(s))^{-1}$. For $0 < s \le s_\star$ the ratio is at least $1$, and the series diverges.
 
-*Item 3.* The product of the characters is $z \mapsto z^{w}$ with $w = w_1 + \dots + w_m$. If $w = 0$ this is trivial. If $w \ne 0$, the point $z = e^{i\pi/2w}$ of the circle is sent to $i \ne 1$. $\square$
+*Item 3.* The product of the characters is $z \mapsto z^{w}$ with $w = w_1 + \dots + w_m$. If $w = 0$ this is trivial. If $w \ne 0$, the point $z = e^{i\pi/(2w)}$ of the circle is sent to $i \ne 1$. $\square$

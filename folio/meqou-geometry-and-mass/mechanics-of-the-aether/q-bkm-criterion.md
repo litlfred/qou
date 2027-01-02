@@ -1,4 +1,4 @@
-Let $E$ be a finite-dimensional real inner product space of velocities, $D$ a linear map from $E$ to a normed space (the vorticity map), $\beta(\omega, v) \in E$ a bilinear map, and $L$ a linear operator on $E$ with $\langle Lx, x\rangle \ge 0$. Let $\nu \ge 0$ and $T > 0$, and let $v$ solve
+Let $E$ be a finite-dimensional real inner product space of velocities, $D$ a linear map from $E$ to a normed space (the vorticity map), $\beta(\omega, v) \in E$ a bounded bilinear map, and $L$ a linear operator on $E$ with $\langle Lx, x\rangle \ge 0$. Let $\nu \ge 0$ and $T > 0$, and let $v$ solve
 $$
   v' = \beta(Dv, v) - \nu L v
 $$

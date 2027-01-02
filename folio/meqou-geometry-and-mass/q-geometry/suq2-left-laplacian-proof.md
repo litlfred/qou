@@ -2,7 +2,7 @@ On functions of weight $0$ the two orders of the fields are proportional, $X_+X_
 
 *Step 1: $C = 0$.* Put $x = 1$. The fields kill constants, so the left side is zero and $C = 0$.
 
-*Step 2: a Clifford relation.* On $F_0$ the commutation relation of the fields reads $q^{-2} X_+X_- - X_-X_+ = 0$, because the constant $c_0$ is zero. So the hypothesis becomes
+*Step 2: a Clifford relation.* On functions of a fixed weight the operator $q^{-2} X_+X_- - X_-X_+$ is multiplication by a constant, and for weight $0$ the constant is $0$ ([quantum $SU(2)$ Weitzenböck formula](#prop:suq2-weitzenbock)). So $X_+X_- = q^2\, X_-X_+$ on $F_0$. So the hypothesis becomes
 $$
   X_-X_+x \otimes \bigl( c_-c_+ + q^2 c_+c_- - \kappa \bigr) = 0 \qquad (x \in F_0).
 $$

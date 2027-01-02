@@ -2,6 +2,6 @@ Two straight parallel vortices with circulations $-\Gamma$ and $\Gamma$ meet a t
 
 1. On $[0, T)$ the separation vector $x(t) - y(t)$ is constant.
 2. So the distance $d(t)$, if positive, does not satisfy $d(t) \le c\,\sqrt{T - t}$ on $[0, T)$ for any $c$.
-3. Independently of items 1 and 2, if a function $\omega$ satisfies $\omega(t) \ge c/(T - t)$ on $[0, T)$ with $c > 0$, then $\int_0^T \omega\, dt = \infty$.
+3. Independently of items 1 and 2, if a measurable function $\omega$ satisfies $\omega(t) \ge c/(T - t)$ on $[0, T)$ with $c > 0$, then $\int_0^T \omega\, dt = \infty$.
 
-A collision of an anti-parallel pair therefore needs a disturbance that is not constant along the vortices.
+In this model a collision of an anti-parallel pair therefore needs a disturbance that is not constant along the vortices.

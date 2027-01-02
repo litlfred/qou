@@ -2100,7 +2100,7 @@
 | [prop:critical-exponent](#meqou-geometry-and-mass:prop:critical-exponent) | The enstrophy of the $q$-deformed cascade has exponent $4/3$ | Ch 29 | `QOU.FluidDynamics.CascadeClosure.cascade_enstrophy` |
 | [prop:straight-vortex-pair](#meqou-geometry-and-mass:prop:straight-vortex-pair) | A straight anti-parallel vortex pair does not collide | Ch 29 | `QOU.FluidDynamics.StraightVortexPair.straight_vortex_pair` |
 | [prop:rough-shear-flow](#meqou-geometry-and-mass:prop:rough-shear-flow) | A shear flow with a jump is singular on a surface and survives the limit of zero viscosity | Ch 29 | `QOU.FluidDynamics.RoughShear.rough_shear_flow` |
-| [prop:suq2-left-laplacian](#meqou-geometry-and-mass:prop:suq2-left-laplacian) | On quantum $SU(2)$ no left-linear Laplacian satisfies the Weitzenböck formula | Ch 9 | `QOU.QuantumGroup.SUq2LeftLaplacian.no_left_laplacian` |
+| [prop:suq2-left-laplacian](#meqou-geometry-and-mass:prop:suq2-left-laplacian) | On quantum $SU(2)$ a left-linear Laplacian in the Weitzenböck formula has no horizontal part | Ch 9 | `QOU.QuantumGroup.SUq2LeftLaplacian.no_left_laplacian` |
 | [prop:fibre-source-unconstrained](#meqou-standard-model:prop:fibre-source-unconstrained) | A source fixed only on the fibre direction solves every field equation | Ch 28 | `QOU.GravitySpacetime.FreeFibreSource.exists_source` |
 | [prop:lqg-entropy-qdim-partition-pole](#meqou-standard-model:prop:lqg-entropy-qdim-partition-pole) | Horizon entropy as the $q$-dimension partition-function pole | Ch 28 | `QOU.GravitySpacetime.horizon_entropy_pole` |
 
