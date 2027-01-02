@@ -27,7 +27,8 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL.GeomBraid
 
-open QOU.BraidKnot QOU.LinkCarrier QOU.Knot.BraidClosure QOU.Observations.TorusLinkT2nConway
+open QOU.BraidKnot QOU.Knot.BraidClosure QOU.Observations.TorusLinkT2nConway
+open QOU.LinkCarrier hiding conway
 
 /-- **The surface of a closed positive braid is minimal.** -/
 theorem braidSurface_minimal_of_positive {m : ℕ} (w : List (Fin m)) (hw : ∀ i, i ∈ w) :
