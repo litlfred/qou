@@ -40,7 +40,7 @@ export default remark({
     "meqou-standard-model:prop:lp-dual-stability",
     "meqou-geometry-and-mass:prop:spectral-sequence-collapse",
     "meqou-standard-model:cor:commutative-chirality-vanishes",
-    "conj:bohr-radius-categorical",
+    "rem:bohr-radius-categorical",
   ],
   computation: {
     engine: "sympy",

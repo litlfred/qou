@@ -22,8 +22,8 @@ different types, so the two ideals could not even be compared.
 
 **Measured 2026-09-27: the bridge was already built, and the residual gap is one lemma.**
 
-`QOU.IwahoriHecke.CoxeterCarrier.skeinCoxeterEquiv` — sorry-free, needing only `[Field K]`
-and `q ≠ 0` — is exactly
+`QOU.IwahoriHecke.CoxeterCarrier.skeinCoxeterEquiv` — sorry-free, needing only `[CommRing K]`
+and `q * qi = 1` — is exactly
 
     QOU.SchurWeyl.Hecke K q q⁻¹ n  ≃ₐ[K]  HeckeAlgebra K (q ^ 2) (AMat n)
 
@@ -147,23 +147,23 @@ theorem isTypeADiagram_AMat (n : ℕ) : IsTypeADiagram (AMat n) (adjFin (n := n)
 
 `heckeToTL` composed with `skeinCoxeterEquiv`, so its domain is the algebra carrying
 `wtrace` rather than the Coxeter-presentation algebra. -/
-noncomputable def skeinToTL {K : Type*} [Field K] {q δ : K} (hq : q ≠ 0) (n : ℕ)
+noncomputable def skeinToTL {K : Type*} [CommRing K] {q qi δ : K} (hqi : q * qi = 1) (n : ℕ)
     (hδ : q * δ = q ^ 2 + 1) :
-    QOU.SchurWeyl.Hecke K q q⁻¹ n →ₐ[K] TemperleyLiebAlgebra K δ (adjFin (n := n)) :=
+    QOU.SchurWeyl.Hecke K q qi n →ₐ[K] TemperleyLiebAlgebra K δ (adjFin (n := n)) :=
   (heckeToTL (v := q) (δ := δ) (M := AMat n) (Adj := adjFin) hδ
       (isTypeADiagram_AMat n)).comp
-    (skeinCoxeterEquiv q hq n).toAlgHom
+    (skeinCoxeterEquiv hqi n).toAlgHom
 
 /-- **`tlKernel`, pulled back to the skein carrier — the point of this file.**
 
-Its type is `TwoSidedIdeal (QOU.SchurWeyl.Hecke K q q⁻¹ n)`, which is *the same type as*
-`traceRadicalIdeal (wtrace q hq0 hq2 n) (wtrace_cyclic …)`. That this typechecks is what
+Its type is `TwoSidedIdeal (QOU.SchurWeyl.Hecke K q qi n)`, which is *the same type as*
+`traceRadicalIdeal (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic …)`. That this typechecks is what
 closes bean `qou-jb7k`'s carrier mismatch.
 
 🛑 It does **not** say the two ideals are equal. That is the open problem. -/
-noncomputable def tlKernelPulled {K : Type*} [Field K] {q δ : K} (hq : q ≠ 0) (n : ℕ)
+noncomputable def tlKernelPulled {K : Type*} [CommRing K] {q qi δ : K} (hqi : q * qi = 1) (n : ℕ)
     (hδ : q * δ = q ^ 2 + 1) :
-    TwoSidedIdeal (QOU.SchurWeyl.Hecke K q q⁻¹ n) :=
-  TwoSidedIdeal.ker (skeinToTL hq n hδ).toRingHom
+    TwoSidedIdeal (QOU.SchurWeyl.Hecke K q qi n) :=
+  TwoSidedIdeal.ker (skeinToTL hqi n hδ).toRingHom
 
 end QOU.IwahoriHecke.TLCarrierBridge

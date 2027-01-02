@@ -13,9 +13,9 @@ blocks have an exact formal counterpart.
   (`QuotientAtom.termCount_five_six_laurent`).
 * `NucleusPrefixClosedSupport` (`conj:optimal-normal-form-valley-coefficients`): over `ℚ[q, q⁻¹]` the
   normal form of the nucleus has a prefix-closed support with the empty word and every generator,
-  for `N ≥ Z - 1` and `A ≥ 2`, apart from `(Z, N) = (1, 2)` and `(2, 3)`. Proved: the empty word and
-  the generators occur for `Z = 0`, and for `Z = 1` with `N` odd (`NucleusSupport.neutrons_support`,
-  `NucleusSupport.one_proton_support`).
+  for `N ≥ Z - 1` and `A ≥ 2`, apart from `(Z, N) = (1, 2)` and `(2, 3)`. Proved: the whole
+  statement for `Z = 0` (`NeutronSupport.neutron_normal_form_support`), and that the empty word and
+  the generators occur for `Z = 1` with `N` odd (`NucleusSupport.one_proton_support`).
 -/
 
 set_option autoImplicit false

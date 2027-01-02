@@ -106,6 +106,39 @@
         },
         "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
         "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
+      },
+      {
+        "field_hash": {
+          "md": "039c37273d72",
+          "ts": "125f57703670",
+          "lean": "3ef8dec491fb",
+          "lean_statement": "d34493f7ed08"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vwl3-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T11:45:32.000Z",
+        "reviewed_sha": "d74f7f2bd066b6440934b52babbfe80532ee4996",
+        "evidence": "Items 1 (sums 2, 2, 4), 2 (both sums 0, no function of the sum takes the values 1 and 0) and 3 (the mirror negates the sum and keeps the permutation) are the three conjuncts of linking_does_not_fix_charge, on the same five words; the added link changes none of them. The narrative proof carries out by hand the finite check that Lean does with decide; the lepton charges -1 are not in the Lean and 1, 0 are literals there, which the page covers by saying that charges are assigned. Agreement only: page and Lean both use muon and tau words that differ from def:lepton."
+      },
+      {
+        "field_hash": {
+          "md": "8715347d4f58",
+          "ts": "7839ae6f0dca",
+          "lean": "f7f8bd1d9951"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vwl3-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T11:57:57.000Z",
+        "reviewed_sha": "b76f51e9e4f26012823d412f744ed1c2234b8a70",
+        "evidence": "The page's three items (sums 2, 4, 6; both sums 0, with no function of the sum giving 1 and 0; the mirror negates the sum and keeps the permutation) are the three conjuncts of linking_does_not_fix_charge, on the same five words, and the muon and tau words are those of def:lepton with the generators numbered from 1. The narrative proof does by hand the finite check that Lean does with decide; the lepton charges -1 are not in the Lean and 1, 0 are literals there, which the page covers by saying that charges are assigned, not computed."
       }
     ]
   }

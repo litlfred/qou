@@ -321,6 +321,8 @@ export default chapter({
         "optimal-normal-form-valley",
         "optimal-normal-form-valley-proof",
         "optimal-normal-form-valley-coefficients",
+        "neutron-normal-form-support",
+        "neutron-normal-form-support-proof",
         "shell-closure-normal-form-table5-data",
         "shell-closure-normal-form-interpretation",
         "shell-closure-normal-form-table3-data",

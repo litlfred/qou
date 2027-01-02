@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:21:48.840603+00:00",
-  "commitSha": "d8cdeb5f5d0ee218277c97986eeb4c8f37162ca4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T13:23:25.516057+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "assertions": [
     {
       "name": "prerequisite_extracts_present_and_passing",
@@ -38,26 +38,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 190,
+  "durationMs": 307,
   "computation": "sublemma-2-1-h12-helium-4-framework",
   "scriptFile": "sublemma_2_1_h12_helium_4_framework.py",
-  "scriptHash": "87b73bed4bb1",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "617cf80dd6de",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -134,11 +137,13 @@
     "lean_uniqueness_ref": {
       "nucleus": "helium-4",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },
   "caveats": [
     "The deferred plan states 'Max dim 462 at λ = [4,4,4]' and 'λ = [4,4,4] at dim 462 dominates' the dim_λ² × #crossings cost. f^[4,4,4] = 462 is correct, but [4,4,4] is not the largest block of H_12: the maximum over all 77 partitions is 7700 at λ = [5, 3, 2, 1, 1], and even restricted to at most three rows the maximum is 2673 at [6,4,2]. Since the cost goes as dim_λ², the dominating block is understated by a factor of (7700/462)² ≈ 278, so the '30-60 min via numpy-Hoefsmit' budget for the queued follow-on PR is optimistic by roughly that factor unless the extraction is restricted to a subset of λ the plan does not name. Reported, not silently corrected."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic H_12 Hecke-algebra branching and dimension framework; no numeric q0 calibration pin enters the computation."
 }

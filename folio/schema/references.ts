@@ -987,6 +987,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Aharonov-Jones-Landau 2009: BQP approx of Jones ───────────
   { id: "aharonov2009" },
+  { id: "kuperberg2015-jones-approx" },
+  { id: "aaronson2005-postbqp" },
 
   // ── Geck-Pfeiffer 2000: Schur elements / symmetrizing trace ───
 
@@ -1448,6 +1450,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // multiple authors (e.g. `kazhdan-lusztig1979`).
 
   // ── Conway 1976 (On Numbers and Games / surreal numbers) ──────
+  { id: "conway1970" },
   { id: "conway1976" },
 
   // ── Gonshor 1986 (sign-sequence construction) ────────────────

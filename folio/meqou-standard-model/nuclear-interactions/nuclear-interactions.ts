@@ -670,6 +670,8 @@ export default chapter({
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
         "droplet-isobaric-and-davies-nix-slope-laws-proof",
+        "droplet-skin-ratio-free",
+        "droplet-skin-ratio-free-proof",
         "droplet-isobaric-and-davies-nix-slope",
         "binding-per-nucleon-single-maximum",
         "binding-per-nucleon-single-maximum-proof",

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuperberg2015-jones-approx",
+  "type": "article-journal",
+  "title": "How hard is it to approximate the Jones polynomial?",
+  "author": [
+    {
+      "family": "Kuperberg",
+      "given": "G."
+    }
+  ],
+  "container-title": "Theory of Computing",
+  "volume": 11,
+  "page": "183-219",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.4086/toc.2015.v011a006",
+  "URL": "https://arxiv.org/abs/0908.0512"
+}

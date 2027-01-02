@@ -16,7 +16,7 @@ namespace RiemannRoch
 def bl {R : Type*} [CommRing R] (s : R) (e : Fin 4 → R) (i : Fin 5) : R :=
   s ^ (4 * (i : ℕ)) * e 3 + s ^ (3 * (i : ℕ)) * e 2 - s ^ (2 * (i : ℕ)) * e 1 + s ^ (i : ℕ) * e 0
 
-theorem bringLin_eq {F : Type*} [Field F] (s x t : F) (i : Fin 5) :
+theorem bringLin_eq {F : Type*} [CommRing F] (s x t : F) (i : Fin 5) :
     bringLin s x t i = bl s (eig x t) i := by
   simp only [bringLin, bl, eig, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring

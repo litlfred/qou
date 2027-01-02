@@ -338,9 +338,9 @@ section Ruled
 theorem V3_sectors (q : ℝ) (hq : q ≠ 0) :
     epsP q (borromeanV3A q) = secP q (trace (borromeanV3A q)) ∧
     epsN q (borromeanV3B q) = secN q (trace (borromeanV3A q)) := by
-  refine ⟨by simp [epsP_eq, qd2_eq, secP, d3, div_eq_mul_inv, Ring.inverse_eq_inv'], ?_⟩
+  refine ⟨by simp [epsP, qd2, secP, d3], ?_⟩
   unfold secN d3
-  simp only [epsN_eq, qd2_eq, div_eq_mul_inv, Ring.inverse_eq_inv']
+  simp only [epsN, qd2]
   rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
 
 theorem trace_V3_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) : 0 < trace (borromeanV3A q) := by

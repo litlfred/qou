@@ -2119,6 +2119,7 @@ import MathlibExt.ThreeSymmetricJet
 import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
 import BraidKnotOctonion.ButruilleActionCharts
 import BraidKnotOctonion.CemeteryGroupModules
+import QOU.StandardModel.LambTraceNumerators
 import QOU.Transcendental.Bridges.Periods.Rogers
 import QOU.Transcendental.Bridges.Periods.Rogers.FiveTerm
 import QOU.Transcendental.Bridges.Periods.Rogers.Reflection
@@ -4747,9 +4748,11 @@ import QOU.EightfoldWay.beta4_hook
 import QOU.Electromagnetism.ConfinedFromOutside
 import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
+import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
+import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
@@ -5952,6 +5955,7 @@ import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS
 import QOU.Nuclear.Driver14CharacterVarietyDTMenu
 import QOU.Nuclear.DropletIsobaricAndSlopeLaws
+import QOU.Nuclear.DropletSkinRatioFree
 import QOU.Nuclear.E0MuonUnit
 import QOU.Nuclear.E0WeightOneSided
 import QOU.Nuclear.ECatLPDualRadical
@@ -5963,6 +5967,7 @@ import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
 import QOU.Nuclear.EdgeShareRulesClosedQuartet
+import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -6541,6 +6546,7 @@ import QOU.Observations.RydbergScaleDegrees
 import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.SecondOrderAdditive
 import QOU.Observations.ShellCapacitySelfSquare
+import QOU.Observations.SeifertGramRatio
 import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
@@ -6548,6 +6554,7 @@ import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.QuotientAtomPowerCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
+import QOU.Observations.NeutronSupport
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.ShellFillingEquivalentOrbitals
@@ -7101,6 +7108,8 @@ import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
 import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
+import QOU.Electromagnetism.MatterTermNotIntegerFormula
+import QOU.Electromagnetism.TwoDiracOperators
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -8733,6 +8742,14 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.DualValue
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.Expansion
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.FlipPower
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.TendstoRayRealZero
+import QOU.Transcendental.Observations.HbarSlope.ChordLimit
+import QOU.Transcendental.Observations.HbarSlope.ExactSlope
+import QOU.Transcendental.Observations.HbarSlope.FirstValues
+import QOU.Transcendental.Observations.HbarSlope.NoExactSlope
+import QOU.Transcendental.Probability.QPlancherelLimitShape.Columns
+import QOU.Transcendental.Probability.QPlancherelLimitShape.Concentration
+import QOU.Transcendental.Probability.QPlancherelLimitShape.Rows
+import QOU.Transcendental.Probability.QPlancherelLimitShape.ShapeLaw
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Compare
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ComplexLog
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.RingRogers
@@ -15565,6 +15582,7 @@ import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.CarrierGapIsThree
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.DeltaLIsNotACarrier
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.TwoCosTwoPiDivThree
+import QOU.Transcendental.Nuclear.EigenphaseEveryAngle
 import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EigenphaseQuantization.BraidEigenphaseQuantized
 import QOU.Transcendental.Nuclear.EigenphaseQuantization.CosRungLtOfBaseShortLadder
@@ -15852,6 +15870,7 @@ import QOU.Transcendental.Nuclear.WindingGFTransform.Reindexed
 import QOU.Transcendental.Nuclear.WindingGFTransform.SummableSqDominatedNat
 import QOU.Transcendental.Nuclear.WindingGFTransform.SummableWindingOfSqDominated
 import QOU.Transcendental.Observations.B1TorusKnotRows
+import QOU.Transcendental.Observations.FigureEightHbarSlope
 import QOU.Transcendental.Observations.BetheLogSeries
 import QOU.Transcendental.Observations.BetheLogSeries.BetaPoly
 import QOU.Transcendental.Observations.BetheLogSeries.ContDiff
@@ -16274,6 +16293,7 @@ import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.UqSu2RepCStar
 import QOU.Transcendental.Probability.QPlancherelCharFun
 import QOU.Transcendental.Probability.QPlancherelColumnLimit
+import QOU.Transcendental.Probability.QPlancherelLimitShape
 import QOU.Transcendental.Probability.QPlancherelDefectLimit
 import QOU.Transcendental.Probability.QPlancherelDefectLog
 import QOU.Transcendental.Probability.QPlancherelGaussianMarginals
@@ -17381,6 +17401,17 @@ import QOU.MassTheory.ZHabiroNoDilogarithm
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
 import QOU.Transcendental.SimplexGluing.TwoThreeMoveClass
+import QOU.Transcendental.StandardModel.LambRealStateCut.Channels
+import QOU.Transcendental.StandardModel.LambRealStateCut.EvenPart
+import QOU.Transcendental.StandardModel.LambRealStateCut.Kernel
+import QOU.Transcendental.StandardModel.LambRealStateCut.PairAverage
+import QOU.Transcendental.StandardModel.LambRealStateCut.PairChannel
+import QOU.Transcendental.StandardModel.LambRealStateCut.PairMomentum
+import QOU.Transcendental.StandardModel.LambRealStateCut.PairMomentumDeriv
+import QOU.Transcendental.StandardModel.LambRealStateCut.PhotonChannel
+import QOU.Transcendental.StandardModel.LambRealStateCut.SpanAverage
+import QOU.Transcendental.StandardModel.LambRealStateCut.SpanDeriv
+import QOU.Transcendental.StandardModel.LambRealStateCut.VertexAverage
 import QOU.Transcendental.WhiteheadComplement.BlochClass
 import QOU.Transcendental.WhiteheadComplement.Complement
 import QOU.Transcendental.WhiteheadComplement.CompleteShapes
@@ -17491,6 +17522,7 @@ import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.IsFormB
 import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.KappaOne
 import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.ZeroModePos
 import QOU.Transcendental.StandardModel.KoideQVersionReal
+import QOU.Transcendental.StandardModel.LambRealStateCut
 import QOU.Transcendental.StandardModel.MixingPhase
 import QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint
@@ -18989,3 +19021,16 @@ import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.StandardModel.MixedCableEveryItem
+
+-- Stale Lean Cleanup Train 21 (#20480 + #21540)
+import QOU.BraidsAndKnots.KZ4Order
+import QOU.Confinement.SilverRatioCrossingUnitCircle
+import QOU.Core.FiveTwoLevelSevenOrbit
+import QOU.Core.KZSegment
+import QOU.Core.MulPeriodicZpow
+import QOU.Core.PLScalingPieces
+import QOU.Core.PascalReindex
+import QOU.MassTheory.BringResidueEnergyWeights
+import QOU.MassTheory.ElectronMassChartReading
+import QOU.MathlibExt.LiouvilleThirdLattice
+import QOU.Observations.QCltMarkovJonesVariance

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T00:55:09.254447+00:00",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "computedAt": "2027-01-02T14:12:17.682525+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "assertions": [
     {
       "name": "a_D_4_is_AME_free",
@@ -44,8 +44,8 @@
   "durationMs": 6,
   "computation": "magic-shell-enhancement-derive-or-refute",
   "scriptFile": "magic_shell_enhancement_derive_or_refute.py",
-  "scriptHash": "8b8f8aa384e8",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptHash": "31a24069e42e",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -4,8 +4,8 @@
   "computation": "qbeta-modular-resurgence-stokes",
   "engine": "mpmath",
   "scriptFile": "qbeta_modular_resurgence_stokes_probe.py",
-  "scriptCommitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
-  "computedAt": "2026-12-30T13:30:07.074988+00:00",
+  "scriptCommitSha": "69b168c611fc85c3a51b89337ab8574177b3f169",
+  "computedAt": "2027-01-02T13:56:35.474563+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-07-13-alien-calculus-surreal-integration-review.md",
@@ -114,7 +114,7 @@
     }
   ],
   "scriptHash": "69e3539ca71f",
-  "commitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

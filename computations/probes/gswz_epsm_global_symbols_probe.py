@@ -62,7 +62,6 @@ tee per AGENTS long-compute rules if wall > 5 min.
 """
 
 import json
-import math
 import sys
 import time
 
@@ -475,11 +474,16 @@ witness = {
 # witness directly, so nothing else records which script made
 # it -- and a re-run of an unstamped producer DELETES the
 # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+import pathlib as _pl_qs, sys as _sys_qs
+_qs_py = str(_pl_qs.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _qs_py not in _sys_qs.path:
+    _sys_qs.path.insert(0, _qs_py)
 from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness, script_path=__file__, engine=None, q0_anchor="independent",
+    q0_anchor_reason="Exact symbolic GSWZ eps_m global-symbol check over Q(q); no numeric q0 calibration pin enters the computation.")
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     _HERE_W / "gswz_epsm_global_symbols.witness.json",
