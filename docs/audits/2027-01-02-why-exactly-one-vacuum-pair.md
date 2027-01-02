@@ -34,7 +34,7 @@ So D⁴ gives a clean meaning to "one turn", and no number for α.
 
 ## 3. What the book has
 
-- `prop:qou-canonical-action`: the trace part is tr 𝒟_∇², linear in the curvature. The page says that a term quadratic in the curvature does not occur there, and that the first one is q⁻⁴ tr(X⁴) in tr 𝒟_∇⁴. That power is not in the action. The owner kept it so on 2027-01-02 (Option 2 in `2027-01-02-quartic-canonical-action-proposal.md`).
+- `prop:qou-canonical-action`: the trace part is tr 𝒟_∇², linear in the curvature. The page says that a term quadratic in the curvature does not occur there, and that the first one is q⁻⁴ tr(X⁴) in tr 𝒟_∇⁴. That power is not in the action. According to `2027-01-02-quartic-canonical-action-proposal.md`, section 13, the owner kept it so on 2027-01-02 (Option 2). That note says the decision is in `owner-rulings.md`; I did not find the row there.
 - `q-laplacian-heat-dimension`: for its operator the heat trace has dimension 4 at q = 1 and 0 at every fixed q > 1. The number of modes grows with degree 4 in the logarithm. The page says that which of these gives the dimension of the gauge field is not decided, and remains a choice.
 - Named choice N64: a space of dimension four is assumed for the long-wavelength action.
 - `curved-hodge-dirac-square`: the Hodge–Dirac operator D = d + d′ of cells. Everything below is about this one. **No page identifies it with 𝒟_∇.**
