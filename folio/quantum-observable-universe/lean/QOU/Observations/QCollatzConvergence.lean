@@ -1,6 +1,6 @@
-import QOU.Transcendental.Observations.QCollatzConvergence.Degree
+import QOU.Transcendental.Observations.QCollatzConvergence.CurveBound
+import QOU.Transcendental.Observations.QCollatzConvergence.DegreeBound
 import MathlibContrib.Algebra.Polynomial.CollatzBoundedWindow
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # The `q`-Collatz theorem on `ℤ[q^{±1}]`
@@ -16,13 +16,13 @@ degree (`degree_bound`). So the support stays in a fixed window, and the bounded
 The theorem says nothing about integers without a domain-stable lift, so it does not decide the
 classical Collatz conjecture.
 
-Archimedean step: T3 `q_collatz_theorem`. Axioms: the standard three.
+The analytic steps are in `QOU/Transcendental/Observations/QCollatzConvergence/`. Axioms: the standard three.
 -/
 
 open Polynomial LaurentPolynomial
 open QOU.AppendixSurreals.CollatzSyracuseLift QOU.AppendixSurreals.CollatzBoundedWindow
 
-namespace QOU.Transcendental.Observations.QCollatz
+namespace QOU.Observations.QCollatz
 
 /-- Clearing the denominator of the starting point clears it along the whole orbit. -/
 lemma clear_next {N : ℕ} {b : Bool} {P P' : LaurentPolynomial ℤ} {f : ℤ[X]}
@@ -61,23 +61,15 @@ theorem boundedWindow (P : ℕ → LaurentPolynomial ℤ) (hP : DomainStableOrbi
     | zero => exact ⟨f0, hf0⟩
     | succ j ih => obtain ⟨f, hf⟩ := ih; exact clear_next hf (hw j)
   choose f hf using hall
-  have hrel : ∀ j (q : ℂ), if w j then
-      (q + 1) * aeval q (f (j + 1)) = (q ^ 2 + q + 1) * aeval q (f j) + q ^ N
-      else (q + 1) * aeval q (f (j + 1)) = aeval q (f j) := by
-    intro j q
-    have := poly_step (hf j) (hf (j + 1)) (hw j)
-    cases hb : w j <;> simp only [hb, ite_true, ite_false, Bool.false_eq_true] at this ⊢
-    · simpa using congrArg (aeval q) this
-    · simpa using congrArg (aeval q) this
-  obtain ⟨C, hC⟩ := curve_bound (fun j q => aeval q (f j))
-    (fun j => (f j).differentiable_aeval) w N hrel
+  obtain ⟨C, hC⟩ := QOU.Transcendental.Observations.QCollatz.curve_bound f w N
+    fun j => poly_step (hf j) (hf (j + 1)) (hw j)
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt C (by norm_num : (1 : ℝ) < 21 / 20)
   refine ⟨N, m, f, fun j => ⟨hf j, ?_⟩⟩
   by_cases h0 : f j = 0
   · simp [h0]
   by_contra hlt
   push Not at hlt
-  have h1 := degree_bound (f j) h0 C (hC j)
+  have h1 := QOU.Transcendental.Observations.QCollatz.degree_bound (f j) h0 C (hC j)
   have h2 := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 21 / 20) hlt.le
   linarith
 
@@ -112,4 +104,4 @@ theorem q_collatz_theorem :
         syracuse^[N] (evalOne (P 0)) = 1 ∨ syracuse^[N] (evalOne (P 0)) = 2 :=
   ⟨q_collatz_convergence, syracuse_of_lift⟩
 
-end QOU.Transcendental.Observations.QCollatz
+end QOU.Observations.QCollatz

@@ -1,4 +1,6 @@
-import QOU.Transcendental.Observations.QCollatzConvergence.Curve
+import QOU.Transcendental.Observations.QCollatzConvergence.CurvePoint
+import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.Algebra.Polynomial.AlgebraMap
 
 /-!
 # An integer polynomial that is bounded on the curve has bounded degree
@@ -17,7 +19,7 @@ namespace QOU.Transcendental.Observations.QCollatz
 
 /-- A nonzero integer polynomial that is bounded on the curve has bounded degree: the curve has
 outer coefficient `21/20 > 1`. -/
-lemma degree_bound (p : Polynomial ℤ) (hp : p ≠ 0) (C : ℝ)
+theorem degree_bound (p : Polynomial ℤ) (hp : p ≠ 0) (C : ℝ)
     (h : ∀ v : ℂ, ‖v‖ = 1 → ‖wt v‖ * ‖Polynomial.aeval (phi v / v - 1) p‖ ≤ C) :
     (21 / 20 : ℝ) ^ p.natDegree ≤ C := by
   let H : ℂ → ℂ := fun v => (∑ k ∈ Finset.range (p.natDegree + 1),
