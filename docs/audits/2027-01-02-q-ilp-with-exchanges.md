@@ -1,8 +1,9 @@
-# The q-ILP with exchanges between nucleons: a proposal (2027-01-02)
+# The q-ILP with exchanges between nucleons (2027-01-02)
 
 Bean qou-6ldx. Follows [neutral bonds from the fewest crossings](2027-01-02-neutral-bonds-from-least-action.md) and
 [the q-ILP with a fixed number of strands](2026-12-27-q-ilp-with-a-fixed-number-of-strands.md). No measured value is used.
-**Nothing in the paper changes.** `def:fixed-strand-q-ilp` is a core definition, so the new wording waits for the owner.
+The owner accepted the new wording of `def:fixed-strand-q-ilp` (card tap 15:48:20Z, "Yes, change it and open"). Below, "today" means
+the definition before this change, and "proposed" the definition now. No number changes.
 
 Status words: **Lean** = proved in `QOU/Nuclear/ExchangeQILP.lean`; **exact** = exact rational arithmetic at the values of q
 named, so not a proof for every q; **by hand** = a short argument here.
@@ -103,8 +104,8 @@ same active pairs. The theorem holds for any set of kept constraints.
 |---|---|
 | `prop:active-pair-crossings`, `prop:active-pair-emission-test`, `prop:active-pair-order`, `rem:` on their order, `prop:pair-activation` | none: one nucleon |
 | `def:gluon`, `def:beta-decay-skein`, its separation page, the electron-linking page | none: they use the count of strands and the inactive pairs |
-| Remark on super-time (crossings first, action second) | "a further meeting never lowers the action" at the price q would have to say "a further meeting of the same two strands", as the proposition it cites does (section 4) |
-| `prop:neutral-bonds-least-action` | its caveat that the problem excludes all exchanges would have to be rewritten |
+| Remark on super-time (crossings first, action second) | "a further meeting never lowers the action" at the price q now says "a further meeting of the same two strands", as the proposition it cites does (section 4) |
+| `prop:neutral-bonds-least-action` | its caveat that the problem excludes all exchanges is rewritten |
 | The intro on active pairs, the note on the neutrino knot; Lean `FixedStrandQILP`, `WickStepPressure`, `Particles.Words` | none: no constraint is used there |
 | Audit of 27 December: two nucleons cost 12 apart | unchanged. Its 16 for a joined state is for zero linking. New states that pass positivity start at 14 crossings, checked at q = 1.01 and 1.11 |
 | Audit of 27 December on the order of the cost | "crossings first" is unaffected; its "action first" part was computed on placements of bonds, which the clause does not touch |
