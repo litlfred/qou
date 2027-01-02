@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: "2027-01-02T06:50:00Z"
+updated_at: "2027-01-02T07:05:00Z"
 ---
 
 ## Role & Peer Coordination
@@ -721,3 +721,5 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
 - **2027-01-02 06:35Z heartbeat (iter 69, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Notation index sync` (`53259423429`), `Publish health` (`53259628184`), `Preview index` (`53259628198`), `pages-build-deployment` (`53259929809`), and `Paper PDF` (`53256137938`, 9 straight green) all green; live site `HTTP 200` (pre-100MB `gh-pages` commit). `Site publish` `53259610816` was a no-op (`publish: skipped`); `53253083936` is still running `publish / publish` (started `05:34Z`, 61m elapsed; expected `GH001` `assets/js/search-data.json` `100.42 MB` block). No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.88 / 3.68 / 3.77`.
 
 - **2027-01-02 06:50Z heartbeat (iter 70, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Paper PDF` (`53262173374`, **10th straight green!**), `README sync` (`53262195005`), and `Publish health` (`53262194839`, immediately recovered after transient `53261680893` failure) all green; live site `HTTP 200` (pre-100MB `gh-pages` commit). `Site publish` (`53253083936`) still `in_progress` (~76m, expected `GH001` `assets/js/search-data.json` `100.42 MB` block). No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.31 / 3.40 / 3.64`.
+
+- **2027-01-02 07:05Z heartbeat (iter 71, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Site publish` (`53253083936`, `426d0cd4fe`) finished `completed/failure` as expected (5th consecutive real publish blocked by `GH001` `assets/js/search-data.json` `100.42 MB` > `100 MB`). `Preview index` (`53262611100`), `Publish health` (`53262611116`), `pages-build-deployment` (`53262891554`), `Paper PDF` (`53262173374`, 10 straight green), and live site (`HTTP 200`, pre-100MB `gh-pages` commit) all green. No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.60 / 3.53 / 3.63`.
