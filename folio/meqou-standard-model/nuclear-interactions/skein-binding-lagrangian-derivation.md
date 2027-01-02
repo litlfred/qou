@@ -10,8 +10,8 @@ $$
 where $\alpha = \mathfrak{m}_e / (q_0(q_0-1))$ is the :refterm[aether]{#meqou-annexes:aether} scale, fixed by the :refterm[electron]{#electron-knot} mass and the unified :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0 \approx 1.1100$; it is not derived, since the map from categorical energy to MeV is still open. The $V_i$ represent the Markov traces of the two-nucleon sub-braids. The proxy uses no empirical Bethe-Weizsäcker parameters ($a_V, a_S, a_A, a_P$); its inputs are the Hecke channel traces, the ansatz and the scale $\alpha$.
 
 **2. Coulomb repulsion term.**
-The Coulomb term is modelled by the $q$-deformed wedge product $\wedge_q$ in the gauge sector of $\mathfrak{S}_q$:
+The Coulomb term is modelled by the $q$-deformed wedge product $\wedge_q$:
 $$
   \int_A \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)
 $$
-The $q$-deformed product assigns distinct coefficients to same-chirality crossings (proton--proton, coefficient $q$) and mixed crossings (coefficient $(q + q^{-1})/2$), encoding an electrostatic repulsion term in the gauge sector. The :refterm[mass identity]{#meqou-geometry-and-mass:mass-identity} then evaluates $\|\mathrm{tr}(\cdots)\|$ to obtain the corresponding electrostatic energy scale in terms of the same deformation parameter $q$.
+The $q$-deformed product assigns distinct coefficients to same-chirality crossings (proton--proton, coefficient $q$) and mixed crossings (coefficient $(q + q^{-1})/2$), encoding an electrostatic repulsion term. This term is not a summand of $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$, which has no term quadratic in the curvature; a term of this type appears in the spectral action of the finite spectral triple ([completeness theorem](#meqou-foundations:thm:generic-qou-completeness), item 5). The :refterm[mass identity]{#meqou-geometry-and-mass:mass-identity} then evaluates $\|\mathrm{tr}(\cdots)\|$ to obtain the corresponding electrostatic energy scale in terms of the same deformation parameter $q$.
