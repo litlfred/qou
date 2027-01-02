@@ -2,16 +2,17 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:confinement-phase-stratification",
+  renamedFrom: ["meqou-standard-model:prop:confinement-phase-stratification"],
   title:
     "The confinement locus is open, and the active support is constant on a strictly complementary phase",
   lean: { ref: "qou:QOU.BraidKnot.ConfinementPhaseStratification",
     validation: "not_checked",
   },
   uses: [
-    "def:confined-particle",
-    "prop:confinement-sdp",
-    "prop:confinement-topological",
-    "def:confinement-category",
+    "meqou-standard-model:def:confined-particle",
+    "meqou-standard-model:prop:confinement-sdp",
+    "meqou-standard-model:prop:confinement-topological",
+    "meqou-standard-model:def:confinement-category",
   ],
   tags: [
     "phase",

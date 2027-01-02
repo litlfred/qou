@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/nuclear-interactions/confinement-phase-stratification",
-    "path": "folio/meqou-standard-model/nuclear-interactions/confinement-phase-stratification"
+    "id": "folio/speculative-open-problems/confinement-phases/confinement-phase-stratification",
+    "path": "folio/speculative-open-problems/confinement-phases/confinement-phase-stratification"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -797,6 +797,22 @@
         "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
         "evidence": "Cold 3-RT check against QOU.BraidKnot.ConfinementPhaseStratification: openness of finite continuous strict-inequality feasibility locus Omega(P) and local constancy of active support S^*(P,q) and multiplicity mu(P,q) on connected components under continuous strict complementarity.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
+      },
+      {
+        "field_hash": {
+          "md": "bcd677b68753",
+          "ts": "738ef14296f1",
+          "lean": "cf34616e1f59"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "e2eee2f4b7bd129687473dfc478ec5e13f2d1e1c",
+        "evidence": "ConfinementPhaseStratification has both parts of the page under its hypotheses: the locus of a finite system of strict inequalities is open, and on a connected subset where dual variables and slacks are complementary and strictly complementary the active support and its size are constant. The library theorem assumes open positivity sets; ConfinementPhaseStratification_of_continuous derives them from continuity, as the page assumes. The proof on the page takes the same steps: projection of an open set, and two open sets that cover a connected set. Writing the SDP as such a system (Sylvester) is the page's model and not in Lean. Lean works on any topological parameter space, the page on q > 1.",
+        "notes": "Read by a session that wrote neither page nor Lean (#22744). Statement, proof and Lean source read whole; nothing compiled. Since the last reading the page moved and only its links changed."
       }
     ],
     "proof-rater-strategy-clarity": [

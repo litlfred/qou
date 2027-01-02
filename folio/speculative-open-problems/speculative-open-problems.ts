@@ -59,6 +59,7 @@ export default paper({
     chapterRef({ dir: "exceptional-divisor-framing" }),
     chapterRef({ dir: "yang-mills-framing" }),
     chapterRef({ dir: "solitons-framing" }),
+    chapterRef({ dir: "confinement-phases" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

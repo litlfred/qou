@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-confinement-phase-stratification",
+  "@id": "papers/speculative-open-problems/blocks/prop-confinement-phase-stratification",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"

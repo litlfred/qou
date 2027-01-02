@@ -2,6 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:confinement-phase-stratification",
+  renamedFrom: ["meqou-standard-model:prf:confinement-phase-stratification"],
   title: "Proof of the confinement locus is open, and the active support is constant on a strictly complementary phase",
   uses: ["prop:confinement-phase-stratification"],
   authorNotes: [
