@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-alpha-cluster-dumbbell-and-halo-geometry"
+    "papers/meqou-standard-model/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-lithium-six-halo-binds-less"

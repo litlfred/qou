@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:joint-tower-sdp-confinement",
+export default definition({
+  label: "def:joint-tower-sdp-confinement",
+  renamedFrom: ["conj:joint-tower-sdp-confinement"],
   title:
     "Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking",
   lean: {
@@ -26,6 +27,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled conj:joint-tower-sdp-confinement -> def:joint-tower-sdp-confinement under the owner's one-rule card of 2027-01-01 (relayed by swarm manager #2, verbatim option: \"A Yes, one rule (Recommended)\"); `renamedFrom` kept; the earlier text is in the Recycle Bin at fsh-guts/retired-readings/conjecture-relabel-2027-01-01/. The block states an optimisation programme, which asserts nothing; feasibility of the programme is not claimed here. Bean qou-cjl3; evidence docs/audits/2027-01-01-conjecture-lot-ntable-worker.md." },
     {
       kind: "note",
       date: "2026-11-28",

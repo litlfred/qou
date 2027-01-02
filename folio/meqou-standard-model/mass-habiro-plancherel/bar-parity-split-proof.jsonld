@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-bar-parity-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bar-parity-split",
+  "kind": "proof",
+  "title": "The even part of any element is fixed and the odd part is negated",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-bar-parity-split"
+  ],
+  "leanRef": "qou:QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff",
+  "leanVerified": true,
+  "text": "bar-parity-split-proof.md",
+  "provenance": "authored"
+}

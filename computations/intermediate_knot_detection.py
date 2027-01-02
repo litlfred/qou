@@ -41,8 +41,7 @@ def _save_silent_witness(_wb, extra=None):
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
-import math
-import numpy as np
+import numpy as np  # float64-ok: 53-bit numpy diagnostic kernel (recorded via f64_repr_strings)
 from qou_substrate.precision import f64_repr_strings
 from pathlib import Path
 
@@ -157,7 +156,7 @@ def best_knot_match(nf_test):
     margin = top - second
     if not margin.a > 0:
         raise ValueError(f"best knot match not certified: margin {margin}")
-    t = float(top.mid)
+    t = float(top.mid)  # float64-ok: 53-bit cosine diagnostic from certified interval midpoint
     cos = (abs(t) ** 0.5) * (1 if t >= 0 else -1)
     return best, cos, margin.a
 
@@ -210,18 +209,18 @@ def detect_intermediates(Z, N):
         Z_k = sum(1 for x in ordering[:k + 1] if x == 'p')
         N_k = k + 1 - Z_k
         knot_match, cos_sim, margin = best_knot_match(nf)
-        x = np.array([float(v.mid) for v in nf])
+        x = np.array([float(v.mid) for v in nf])  # float64-ok: 53-bit numpy diagnostic kernel
         Gx = G @ x
-        frob = float(x @ Gx)
-        min_gx = float(min(Gx))
+        frob = float(x @ Gx)  # float64-ok: 53-bit numpy diagnostic scalar
+        min_gx = float(min(Gx))  # float64-ok: 53-bit numpy diagnostic scalar
         tight_idx = int(np.argmin(Gx))
-        tr_m = float(x @ tr_basis)
-        stable = all(float(g) >= -1e-10 for g in Gx)
+        tr_m = float(x @ tr_basis)  # float64-ok: 53-bit numpy diagnostic scalar
+        stable = all(float(g) >= -1e-10 for g in Gx)  # float64-ok: 53-bit numpy diagnostic check
 
         steps.append({
             'A': k + 1, 'Z': Z_k, 'N': N_k, 'nuc': nuc,
             'knot': knot_match, 'cos_sim': round(cos_sim, 4),
-            'match_margin_signed_cos2': f"{float(margin):.6e}",
+            'match_margin_signed_cos2': f"{float(margin):.6e}",  # float64-ok: frozen witness diagnostic format
             'frob': round(frob, 4), 'min_Gx': round(min_gx, 4),
             'tight': NF_NAMES[tight_idx], 'tr_M': round(tr_m, 6),
             'stable': stable,
@@ -232,17 +231,17 @@ def detect_intermediates(Z, N):
         nf = hm(nf, 1, -h_val, 1)
 
     knot_f, cos_f, margin_f = best_knot_match(nf)
-    x = np.array([float(v.mid) for v in nf])
+    x = np.array([float(v.mid) for v in nf])  # float64-ok: 53-bit numpy diagnostic kernel
     Gx = G @ x
     steps.append({
         'A': A, 'Z': Z, 'N': N, 'nuc': 'e⁻',
         'knot': knot_f, 'cos_sim': round(cos_f, 4),
-        'match_margin_signed_cos2': f"{float(margin_f):.6e}",
-        'frob': round(float(x @ Gx), 4),
-        'min_Gx': round(float(min(Gx)), 4),
+        'match_margin_signed_cos2': f"{float(margin_f):.6e}",  # float64-ok: frozen witness diagnostic format
+        'frob': round(float(x @ Gx), 4),  # float64-ok: 53-bit numpy diagnostic scalar
+        'min_Gx': round(float(min(Gx)), 4),  # float64-ok: 53-bit numpy diagnostic scalar
         'tight': NF_NAMES[int(np.argmin(Gx))],
-        'tr_M': round(float(x @ tr_basis), 6),
-        'stable': all(float(g) >= -1e-10 for g in Gx),
+        'tr_M': round(float(x @ tr_basis), 6),  # float64-ok: 53-bit numpy diagnostic scalar
+        'stable': all(float(g) >= -1e-10 for g in Gx),  # float64-ok: 53-bit numpy diagnostic check
     })
 
     return steps
@@ -272,6 +271,8 @@ for name, Z, N in ATOMS:
     print()
 
 # Witness
+from _precision import set_compute_dps
+set_compute_dps(70)
 w = WitnessBuilder("intermediate-knot-detection", engine="python")
 w.set_description(
     "Intermediate knot detection during atom NF construction. "
