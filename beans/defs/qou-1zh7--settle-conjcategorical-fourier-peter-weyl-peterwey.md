@@ -2,14 +2,14 @@
 # qou-1zh7
 $schema: bean/1.0.0
 title: 'Settle conj:categorical-fourier-peter-weyl: Peter–Weyl description of the categorical Fourier transform'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:43Z
-updated_at: 2027-01-02T11:52:00Z
+updated_at: 2027-01-02T15:00:21Z
 parent: b9cj
 ---
 
@@ -25,3 +25,5 @@ Main: conj:categorical-fourier-peter-weyl depends on conj:categorical-fourier-ex
 Claimed by session_01Qmmkt8gPmgevR6mdNNhScP.
 
 2027-01-02: Proved for O_q(SU(2)) with only the quantum integers inverted (prop:quantum-integer-peter-weyl). Open for a universe given only by axioms. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).
+
+2027-01-02: Settled: the statement for a general universe is false (functions on the group of two elements over F_2(q)). With a Schur family and invertible weights it holds over any commutative ring, in Lean; the block is now prop:categorical-fourier-peter-weyl. PR #22889, merged 2027-01-02T14:55:05Z (audit docs/audits/2027-01-02-foundations-open-parts.md).
