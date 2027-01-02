@@ -32,6 +32,38 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3bc936a0de10",
+          "ts": "da7d8874dbf3",
+          "lean": "c904767a4f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-worker-conjecture-lot",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T13:20:52.000Z",
+        "reviewed_sha": "c960c6e59f747f7909a4f4adfab736a1fe15e29f",
+        "notes": "Scoped pass for the new proposition (was conj:, owner card 2027-01-01 'A Yes, one rule (Recommended)'). The parity claims (pentad and trefoil even, pair-coordinate exchange odd) are exactly Lean klein_bring_S5_parity_and_A5_closure, the lean.ref. The action, quotient S^2(2,3,5) and stabilisers 5, 3, 2 are thm:klein-icosahedral-quotient, proved in Lean (KleinIcosahedral.klein_icosahedral) and cited. Not in Lean, and cited in the proof instead: that S5 has no faithful Moebius action (finite subgroups of PGL2(C), Klein) and the Seifert base of S^3/2I. That the pentad and trefoil generate A5 is a computation and was moved to the reading remark."
+      },
+      {
+        "field_hash": {
+          "md": "3bc936a0de10",
+          "ts": "da7d8874dbf3",
+          "lean": "11cca5845ba0",
+          "lean_statement": "bccd92dae256"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "783adf22b40ec0cb6319a565d269bd4ee0b0f450",
+        "evidence": "Train 10 salvage of #22392 verified cold on Lean v4.35.0: QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge compiles EXIT 0 (0 warnings; 73 decls, Lean.collectAxioms bad=0, only propext/Classical.choice/Quot.sound). Only §2 retired-tetraplectic docstring comment was reverted for main consistency; §1 Klein theorems and prose/ts are byte-identical to #22392."
       }
     ],
     "milnor-amalgamated-flow": [

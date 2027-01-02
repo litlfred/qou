@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:calibration-cohomology-alignment",
-  proofs: ["prf:calibration-cohomology-alignment-sketch"],
-  title: "$\\mathrm{Cal}_e$ and $\\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\\mathrm{Bring})$",
+export default remark({
+  label: "rem:calibration-cohomology-alignment",
+  renamedFrom: ["conj:calibration-cohomology-alignment"],
+  interprets: "thm:equivariant-hodge-moduli-three-parameters",
+  title: "Reading $\\mathrm{Cal}_e$ and $\\mathrm{Cal}_q$ as the scale and period of the Hodge data on $H^1(\\mathrm{Bring})$",
   uses: [
     "thm:equivariant-hodge-moduli-three-parameters",
     "def:equivariant-polarised-hodge-datum",
@@ -11,6 +12,7 @@ export default conjecture({
     "prop:electron-period-base",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Made a reading by owner card (relayed by swarm manager #2), verbatim option \"A Make it a reading (Recommended)\" (\"It becomes a remark beside the proved three-parameter theorem, and the N_cal = 3 paragraph is removed.\"). Was conj:calibration-cohomology-alignment. It refines the delegated choice of 2026-11-29 (docs/coordination/owner-rulings.md: \"conj:calibration-cohomology-alignment keeps its label and now conjectures only CAL-1 = scale and CAL-2 = period; CAL-3 is recorded as not an H¹ datum\"): the identification stays, as a reading, not as a conjecture. The N_cal paragraph was removed: N_cal is a count defined to come out at 3, with k_conf and m_irr fixed by the answer. The proof sketch prf:calibration-cohomology-alignment-sketch argued for the identification and went to the Recycle Bin." },
     {
       kind: "note",
       date: "2026-12-30",
