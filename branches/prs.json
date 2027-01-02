@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:35:06Z",
- "generatedBy": "preview-index.yml run 53291213047",
+ "generatedAt": "2027-01-02T11:37:55Z",
+ "generatedBy": "preview-index.yml run 53291848482",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,78 @@
  },
  "prs": [
   {
+   "number": 22828,
+   "title": "Notes: where the number 9 in the fine-structure formula could come from",
+   "stage": "draft",
+   "labels": [],
+   "head": "508a55df7eda24b6a8fdcb20dad4559b18f4cee4",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T11:36:38Z",
+   "createdAt": "2027-01-02T10:47:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22813,
+   "title": "Mark seven Habiro and mass-theory conjectures as readings",
+   "stage": "ready",
+   "labels": [],
+   "head": "393a5f27cccf69c59bab785b6144816beb5464c1",
+   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
+   "updatedAt": "2027-01-02T11:36:15Z",
+   "createdAt": "2027-01-02T10:32:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
+   "number": 22850,
+   "title": "Paper page: positive Markov traces at roots of unity (bean qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "899c61e3d7491adb8050e7c4fe8f8ec30e801fbe",
+   "branch": "claude/braids-knots-kg-backfill-7-2027-01-02",
+   "updatedAt": "2027-01-02T11:35:33Z",
+   "createdAt": "2027-01-02T11:35:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22848,
+   "title": "Lean for the cases of the thirty-strand argument on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "76c8fb4c5af87e47a239435cec9245cb4d606ebd",
+   "branch": "claude/bring-thirty-strands-lean-2027-01-02",
+   "updatedAt": "2027-01-02T11:35:20Z",
+   "createdAt": "2027-01-02T11:33:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22816,
+   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "78d62f3a93345b8e369ba06fc39e0382a052bf92",
+   "branch": "claude/foundations-bring-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T11:35:14Z",
+   "createdAt": "2027-01-02T10:33:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
    "number": 22849,
    "title": "Lean: Langlands duality on unequal-parameter Hecke algebras (item 3)",
    "stage": "ready",
@@ -84,21 +156,6 @@
    "thread": {}
   },
   {
-   "number": 22848,
-   "title": "Lean for the cases of the thirty-strand argument on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "8ce719fa9b89aef5ac43ad1d9bc6a3e2e6a0e692",
-   "branch": "claude/bring-thirty-strands-lean-2027-01-02",
-   "updatedAt": "2027-01-02T11:34:00Z",
-   "createdAt": "2027-01-02T11:33:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
-  },
-  {
    "number": 22847,
    "title": "Paper pages: Markov traces for the solid torus and for framed braids (bean qou-5dio)",
    "stage": "ready",
@@ -109,21 +166,6 @@
    "createdAt": "2027-01-02T11:33:18Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22818,
-   "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
-   "stage": "ready",
-   "labels": [],
-   "head": "830000de3ca8496786f597750da95f733a556f47",
-   "branch": "claude/bring-twisted-averages-2027-01-02",
-   "updatedAt": "2027-01-02T11:33:14Z",
-   "createdAt": "2027-01-02T10:36:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22837,
@@ -204,21 +246,6 @@
    "thread": {}
   },
   {
-   "number": 22828,
-   "title": "Notes: where the number 9 in the fine-structure formula could come from",
-   "stage": "draft",
-   "labels": [],
-   "head": "cbba75f79269b942646e15c8048cd3cf47e2cc53",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T11:29:29Z",
-   "createdAt": "2027-01-02T10:47:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
    "number": 22841,
    "title": "Paper pages: kernel of the BMW action, and quantum skew Howe duality (bean qou-5dio)",
    "stage": "ready",
@@ -229,21 +256,6 @@
    "createdAt": "2027-01-02T11:28:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22816,
-   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "aa5969a56b10c7d44dd4472a597433b7c8585547",
-   "branch": "claude/foundations-bring-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T11:27:27Z",
-   "createdAt": "2027-01-02T10:33:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
   },
   {
    "number": 21538,
@@ -344,21 +356,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
-  },
-  {
-   "number": 22813,
-   "title": "Mark seven Habiro and mass-theory conjectures as readings",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e96dbb1e1100fea6ad0f160cc57a9dd84ec5136",
-   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
-   "updatedAt": "2027-01-02T10:40:58Z",
-   "createdAt": "2027-01-02T10:32:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
    }
   },
   {
