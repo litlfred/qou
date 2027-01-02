@@ -115,7 +115,7 @@ Pull request #21378 does this for the photon and is the pattern to copy. A defin
 
 ## 8. Stability depends on the word, not only on the closed braid
 
-[Stability](../../folio/quantum-observable-universe/particles-defined/stable-atom.md)
+[Stability](../../folio/meqou-standard-model/particles-defined/stable-atom.md)
 asks that every coordinate of `G x` be non-negative. No basis is needed to say this. The
 coordinate at `v` is the trace `tr(T_v x)`, and the elements `T_v` are the images of the
 permutation braids, which the positive half-twist singles out in the braid group
@@ -133,7 +133,7 @@ change when `x` is conjugated; the other pairings do. For the proton's word
 
 So stability, as defined, is a property of the chosen word at `q`. Two words with the
 same closed braid can disagree. This does not contradict
-[the proton result](../../folio/quantum-observable-universe/particles-defined/categorical-proton-exists.md),
+[the proton result](../../folio/meqou-standard-model/particles-defined/categorical-proton-exists.md),
 which is about `B` itself; the check reproduces its threshold between 31/20 and 311/200.
 
 A test that depends only on the closed braid is the sign of each block character of positive
@@ -144,9 +144,9 @@ each `q > 1`; that was not examined.
 
 **Decided 2026-12-28 22:26:50Z: stable by the word, same test.** The three definitions now state
 the trace condition without a basis. The matrix form is
-[a proposition](../../folio/quantum-observable-universe/particles-defined/stability-matrix-form.md),
+[a proposition](../../folio/meqou-standard-model/particles-defined/stability-matrix-form.md),
 and the row `q = 13/10` of the table is
-[another](../../folio/quantum-observable-universe/particles-defined/stability-depends-on-word.md).
+[another](../../folio/meqou-standard-model/particles-defined/stability-depends-on-word.md).
 Both are proved in Lean, in
 [`WordStability.lean`](../../folio/quantum-observable-universe/lean/QOU/Confinement/WordStability.lean).
 The three verdicts in the audit of section 6 change from "depends" to "sound".

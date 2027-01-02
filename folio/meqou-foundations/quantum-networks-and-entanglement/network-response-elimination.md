@@ -7,3 +7,5 @@ R(a,b) = T_r^{-1}\,(A_{aa} - A_{ab} - A_{ba} + A_{bb}),
 $$
 where $A$ is the adjugate of $L^{(r)}$, with $A_{xy} = 0$ when $x = r$ or $y = r$.
 3. *The ground vertex does not matter.* If $T_r$ and $T_{r'}$ are both units, the two matrices give the same value.
+
+<!-- chart-declaration: this statement says what a chart computes: the grounded matrix is one chart of the coordinate-free response, and item 3 proves that the chart does not matter -->

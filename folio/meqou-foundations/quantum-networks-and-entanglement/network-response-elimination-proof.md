@@ -5,3 +5,5 @@ The response is defined by potentials on the whole of $V$. Eliminating a vertex 
 *Item 2.* Put $\varphi(x) = T_r^{-1}(A_{xa} - A_{xb})$. Away from $r$, the identity $L^{(r)} A = T_r$ for the adjugate gives $\Delta\varphi = \mathbf 1_a - \mathbf 1_b$. At $r$ it follows from the current law: the net currents of $\varphi$ sum to zero over $V$, and so do the values of $\mathbf 1_a - \mathbf 1_b$. So $\varphi$ is a potential for the unit current from $a$ to $b$, and its drop $\varphi(a) - \varphi(b)$, which is the expression displayed, is $R(a,b)$ by definition.
 
 *Item 3.* By item 2 both matrices compute $R(a,b)$. The [definition](#def:electrical-network) of $R(a,b)$ names no ground vertex, because two potentials for the same unit current have the same drop.
+
+<!-- chart-declaration: proof that the grounded-matrix chart computes the coordinate-free response -->
