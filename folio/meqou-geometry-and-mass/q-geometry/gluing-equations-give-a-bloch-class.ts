@@ -5,7 +5,7 @@ export default proposition({
   title: "Gluing equations with symmetric $AB^{\\mathsf T}$ give an element of the Bloch group",
   lean: { ref: "qou:QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup" },
   proofs: ["prf:gluing-equations-give-a-bloch-class"],
-  uses: ["meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class", "cor:figure-eight-bloch-class"],
+  uses: ["prop:charge-form-gives-a-bloch-class", "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class", "cor:figure-eight-bloch-class"],
   cites: ["neumann-zagier1985"],
   tags: ["bloch-group", "gluing-equations", "ideal-tetrahedron", "hyperbolic-volume"],
   authorNotes: [

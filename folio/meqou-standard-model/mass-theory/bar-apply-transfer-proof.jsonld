@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-bar-apply-transfer",
-    "papers/meqou-standard-model/blocks/prop-bar-t-duality-aether"
+    "papers/meqou-standard-model/blocks/prop-bar-apply-transfer"
   ],
   "text": "bar-apply-transfer-proof.md",
   "provenance": "authored"

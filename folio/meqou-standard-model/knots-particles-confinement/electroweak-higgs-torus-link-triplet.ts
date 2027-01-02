@@ -15,7 +15,7 @@ export default identification({
     "prop:higgs-doublet-one-strand",
     "def:spin-involution",
     "prop:force-carrier-bring-uniqueness",
-    "prop:torus-knot-genus-four-unique",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-foundations:def:hecke-normal-form",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
     "meqou-foundations:def:writhe-character",

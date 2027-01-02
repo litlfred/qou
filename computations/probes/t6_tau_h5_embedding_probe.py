@@ -25,6 +25,12 @@ This probe applies per_generator_V_hat_general with n_strands=5
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
 # working from the `probes/` cluster subdirectory. The bridge
@@ -78,7 +84,7 @@ def main() -> int:
     z = q0**3 / (q0**2 + 1)
 
     print(f"=== Substrate ===")
-    print(f"  q_0 = {float(q0):.10f}, h = {float(h):.6f}, z = {float(z):.6f}")
+    print(f"  q_0 = {_df(q0):.10f}, h = {_df(h):.6f}, z = {_df(z):.6f}")
     print()
 
     # Test tau braid σ_1^7 at H_2, H_3, H_5
@@ -115,7 +121,7 @@ def main() -> int:
     V_e_h3 = W_SYM_h3 * q0**3 + W_STD_h3 * (z * a3 + b3) + W_ALT_h3 * (-(1/q0))**3
     m_e_dim_li2q = -li2q_mpmath(-mp.fabs(V_e_h3), q0)
 
-    print(f"  (electron V̂_e via H_3 3-channel = {float(V_e_h3):.6f}, m_e_dim = {float(m_e_dim_li2q):.6f})")
+    print(f"  (electron V̂_e via H_3 3-channel = {_df(V_e_h3):.6f}, m_e_dim = {_df(m_e_dim_li2q):.6f})")
     print()
 
     for n_strands, data in results_by_n.items():
@@ -129,7 +135,7 @@ def main() -> int:
         print(f"  {n_strands:10d}  {data['V_1']:+10.6f}  {mp.nstr(m_tau_dim, 9):>12}  {mp.nstr(ratio, 9):>22}")
     print()
 
-    print(f"  CODATA m_τ/m_e = {float(cal_tau_e):.4f}")
+    print(f"  CODATA m_τ/m_e = {_df(cal_tau_e):.4f}")
     print()
 
     # For H_5 (predicted optimal per ident:lepton-tower-h-n-plus-1-branching):
@@ -139,9 +145,9 @@ def main() -> int:
     xi_3_conjectural = four_q * two_q / five_q_poly / hbar_q_sq
 
     print(f"=== ξ_3 conjectural form check ===")
-    print(f"  [4]_q · [2]_q / [5]_q = {float(four_q * two_q / five_q_poly):.6f}")
-    print(f"  / ℏ_q² = {float(four_q * two_q / five_q_poly / hbar_q_sq):.6f}")
-    print(f"  ξ_3 conjectural = {float(xi_3_conjectural):.4f}")
+    print(f"  [4]_q · [2]_q / [5]_q = {_df(four_q * two_q / five_q_poly):.6f}")
+    print(f"  / ℏ_q² = {_df(four_q * two_q / five_q_poly / hbar_q_sq):.6f}")
+    print(f"  ξ_3 conjectural = {_df(xi_3_conjectural):.4f}")
     print()
 
     if 5 in results_by_n and results_by_n[5]["in_radius"]:

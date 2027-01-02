@@ -117,7 +117,6 @@ growth-rate conclusions are f64 on well-separated quantities.
 from __future__ import annotations
 
 import json
-import math
 import sys
 import warnings
 from pathlib import Path
@@ -133,8 +132,8 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
-from scipy.optimize import linprog  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: scipy.optimize.linprog (HiGHS) / eigvalsh float64 solver boundary
+from scipy.optimize import linprog  # noqa: E402  # float64-ok: scipy.optimize.linprog (HiGHS) float64 LP solver
 
 from _precision import set_compute_dps  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
@@ -150,9 +149,9 @@ set_compute_dps(85)
 H_Q0 = q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps)
 
 
-def delta_n(n: int) -> float:
+def delta_n(n: int):
     """Metallic ratio: the `q` at which `h = q - 1/q` equals `n`."""
-    return (n + math.sqrt(n * n + 4)) / 2
+    return (n + mp.sqrt(n * n + 4)) / 2
 
 
 def q_of_h(h):
@@ -165,9 +164,9 @@ def substrate_at_h(hv):
     q = q_of_h(hv)
     hq = q - 1 / q
     z = q ** 3 / (q ** 2 + 1)
-    G = np.array([[float(x) for x in row] for row in gram_matrix_mp(30, q=q)])
-    t = np.array([1.0, float(z), float(z), float(z ** 2), float(z ** 2),
-                  float(hq * z ** 2 + z)])
+    G = np.array([[float(x) for x in row] for row in gram_matrix_mp(30, q=q)])  # float64-ok: HiGHS LP input matrix
+    t = np.array([1.0, float(z), float(z), float(z ** 2), float(z ** 2),  # float64-ok: HiGHS LP cost vector
+                  float(hq * z ** 2 + z)])  # float64-ok: HiGHS LP cost vector
 
     def nucleon(kind: str) -> np.ndarray:
         nf = [mp.mpf(1)] + [mp.mpf(0)] * 5
@@ -184,7 +183,7 @@ def substrate_at_h(hv):
             nf = _hm_mp(nf, mp.mpf(1), -hq, 1, hq)
         nf = _hm_mp(nf, mp.mpf(1), mp.mpf(0), 0, hq)
         nf = _hm_mp(nf, mp.mpf(1), mp.mpf(0), 0, hq)
-        return np.array([float(x) for x in nf])
+        return np.array([float(x) for x in nf])  # float64-ok: HiGHS LP RHS vector
 
     return G, t, {k: nucleon(k) for k in "pn"}
 
@@ -211,7 +210,7 @@ def lp_at_h(hv):
                     method="highs")
         if not r.success:
             return None
-        out[seq] = {"obj": float(r.fun), "u1": float(tA @ v),
+        out[seq] = {"obj": float(r.fun), "u1": float(tA @ v),  # float64-ok: HiGHS LP scalar output
                     "support": tuple(i for i in range(d) if r.x[i] > 1e-9)}
     out["trM_free"] = abs(out["pnn"]["u1"])
     return out
@@ -241,9 +240,9 @@ def main() -> int:
 
     # ── A2. The Gram signature is constant across every rung ──────────
     print("\n  2. Gram signature across the rungs (the SDP cone's shape)")
-    sigs, hs_sig = [], [round(0.1 * i, 4) for i in range(2, 46)]
+    sigs, hs_sig = [], [round(0.1 * i, 4) for i in range(2, 46)]  # float64-ok: grid points for numpy eigvalsh signature scan
     for hv in hs_sig:
-        G = np.array([[float(x) for x in r]
+        G = np.array([[float(x) for x in r]  # float64-ok: numpy eigvalsh input matrix
                       for r in gram_matrix_mp(30, q=q_of_h(hv))])
         w = np.linalg.eigvalsh((G + G.T) / 2)
         sigs.append((int((w > 1e-9).sum()), int((w < -1e-9).sum())))
@@ -260,7 +259,7 @@ def main() -> int:
 
     # ── A3. The growth-rate peak is inherited, not a program feature ──
     print("\n  3. the objective's growth rate, and its control")
-    hs = [round(0.7 + 0.025 * i, 4) for i in range(29)]
+    hs = [round(0.7 + 0.025 * i, 4) for i in range(29)]  # float64-ok: grid points for HiGHS LP sweep
     obj, trm = {}, {}
     for hv in hs:
         r = lp_at_h(hv)
@@ -273,7 +272,7 @@ def main() -> int:
         best = (None, -1e9)
         for a, b in zip(hs, hs[1:]):
             if a in series and b in series:
-                rate = (math.log(series[b]) - math.log(series[a])) / (b - a)
+                rate = (mp.log(series[b]) - mp.log(series[a])) / (b - a)
                 if rate > best[1]:
                     best = ((a + b) / 2, rate)
         return best
@@ -297,14 +296,14 @@ def main() -> int:
 
     # ── A4. q_c is far outside the patch, so K is always entangled ────
     _qc_wit = json.loads((COMP / "k-versus-selected-operator.witness.json").read_text(encoding="utf-8"))
-    q_c = float(_qc_wit["data"]["q_c"])
+    q_c = float(_qc_wit["data"]["q_c"])  # float64-ok: display-only comparison against h_c > 3
     h_c = q_c - 1 / q_c
     ok = bool(h_c > 3.0 and H_Q0 < 1)
     print("\n  4. what the bound DOES secure")
     print(f"     q_c = {q_c:.15f}   h(q_c) = {h_c:.6f}")
     print(f"     the bound is h < 1, so q_c sits {h_c:.2f}x beyond it,")
-    print(f"     between the bronze rung delta_3 = {delta_n(3):.5f} and "
-          f"delta_4 = {delta_n(4):.5f}")
+    print(f"     between the bronze rung delta_3 = {mp.nstr(delta_n(3), 6)} and "
+          f"delta_4 = {mp.nstr(delta_n(4), 6)}")
     print(f"\n  A4  D_PN < 0 throughout the patch, with 3x margin ....... "
           f"{'PASS' if ok else 'FAIL'}")
     print("      => K always carries inverse-crossing (entanglement) content,")

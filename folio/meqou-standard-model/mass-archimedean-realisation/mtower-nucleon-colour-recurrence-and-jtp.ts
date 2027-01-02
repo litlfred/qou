@@ -26,9 +26,15 @@ export default proposition({
     "gasper-rahman-2004",
     "kalfagianni-tran2015",
     "wenzl1988",
+    "kassel1995",
   ],
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body: "Bean qou-faxu, item 2 (partial): the colour-k coloured Jones polynomials of the five lift-word closures are now defined in Lean (QOU/MassTheory/MTower/NucleonColouredJones.lean, colouredJones3) as the quantum trace of the framing-corrected U_q(sl2) R-matrix braid representation on V_k^(x3), with integer Laurent coefficients (divided powers absorbed into prod (q^m - q^-m)), no matrices, no division. The extreme-degree laws of item (2) are proved for k = 1, 2 by kernel evaluation (decide +kernel, no native_decide): nucleon_extreme_degrees_k1, nucleon_extreme_degrees_k2, nucleon_colour_k_extreme_degrees (IsLowestTerm / IsHighestTerm: lowest 2(-1)^k resp. (-1)^k in degree -7k^2-11k, leading 1 in degree 4k^2+4k resp. 6k^2+6k). At k = 1 the definition agrees with the Ocneanu trace of item (3) (colouredJones_one_cleared, colouredJones_one_eq_ocneanu_trace). Both are added to the bundle nucleon_colour_tower_statement. Axioms: propext, Classical.choice, Quot.sound. Still open: k >= 3 (the same definition reproduces the probe polynomials for k <= 3 under #eval, but a kernel check of k = 3 needs > 10 GB) and the all-k law; the adequacy route (alternating closures b, c, d; f one-side adequate; a not adequate in its given diagram) needs the Jones-Wenzl cabling and adequate-state degree bound, absent from Mathlib.",
+    },
     {
       kind: "status",
       date: "2026-12-26",

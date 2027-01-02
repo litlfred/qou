@@ -11,7 +11,7 @@ chapter collects them.
 Three measured numbers are admitted, and only three. They are the
 calibration inputs, and they match one for one the three real degrees
 of freedom of the first cohomology of the genus-four state space
-([calibration–cohomology alignment](#meqou-standard-model:conj:calibration-cohomology-alignment);
+([calibration–cohomology alignment](#meqou-standard-model:rem:calibration-cohomology-alignment);
 [three calibration inputs](#meqou-standard-model:conj:three-calibration-inputs)):
 
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
@@ -27,8 +27,7 @@ of freedom of the first cohomology of the genus-four state space
   *orthogonal* class, the :refterm[meson]{#meqou-standard-model:categorical-meson} scale.
 
 Two further things were chosen to match a measurement: the whole number
-$12$ in the proton relation, and the channel of the kaon ratio. They are
-marked as fitted wherever they are used. Other rows of the accuracy
+$12$ in the proton relation, and the channel of the kaon ratio. The $12$ is marked as fitted and the kaon ratio as selected, which is also a fit. Other rows of the accuracy
 table also rest on a choice made after a comparison; they are marked as
 selected. Any other object (a knot, a
 partition, a truncation order) chosen because it reproduces a measured

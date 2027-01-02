@@ -13,6 +13,8 @@ set_compute_dps(30)
 from qou_substrate.constants import q_at, M_E_MEV
 import mass_table_comprehensive as M
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
+sys.path.insert(0, os.path.join(H, "..", "binding_error_budget"))
+from other_side import sides  # noqa: E402 -- a nucleus takes the better-bound of its two placements (owner card 2027-01-01 20:19Z)
 F = lambda x: mp.mpf(str(x))
 q = q_at(30); mpp = M.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
 ev = T(q, F(M_E_MEV), mpp, max_a=430)
@@ -44,10 +46,16 @@ def get_split():
     for r in rows: prep(r["Z"] + r["N"])
     order = sorted(rows, key=lambda r: -(r["Z"] + r["N"])); sp = {}
     with Pool(4) as p:
-        for z, n, a, b in p.imap_unordered(_job, [(r["Z"], r["N"]) for r in order], chunksize=4): sp[(z, n)] = (F(a), F(b))
+        for z, n, a, b in p.imap_unordered(_job, list(dict.fromkeys(z_n for r in order for z_n in ((r["Z"], r["N"]), (r["N"], r["Z"])))), chunksize=4): sp[(z, n)] = (F(a), F(b))
     atomic_write_json(SPLIT, {f"{k[0]},{k[1]}": [str(v[0]), str(v[1])] for k, v in sp.items()})
     return sp
 CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60}
+def binding(sp, r, s1, s2):
+    """The better-bound of the two placements of one nucleus."""
+    def one(p):
+        le1, ge2 = sp[p["place"]]
+        return s1 * le1 + s2 * ge2 + F(p["face"]) + F(p["tet"]) + F(p["hinge"]) - F(p["Cc"]) + F(p["shell"])
+    return max(one(p) for p in sides(r))
 def score(sp, s1, s2, sel=None):
     """errors for one-cell share s1, bulk share s2."""
     out = {}
@@ -55,14 +63,12 @@ def score(sp, s1, s2, sel=None):
         ep = []; e = []; bs = []
         for r in rows:
             if not f(r["Z"] + r["N"]): continue
-            le1, ge2 = sp[(r["Z"], r["N"])]
-            b = s1 * le1 + s2 * ge2 + F(r["face"]) + F(r["tet"]) + F(r["hinge"]) - F(r["Cc"]) + F(r["shell"])
+            b = binding(sp, r, s1, s2)
             Ba = F(r["Bame"]); e.append(b - Ba); ep.append((b - Ba) / Ba); bs.append(Ba)
         n = len(ep); s = sorted(ep)
         out[cn] = {"n": n, "mean_abs_pct": 100 * mp.fsum(abs(x) for x in ep) / n, "weighted_abs_pct": 100 * mp.fsum(abs(x) for x in e) / mp.fsum(bs), "median_signed_pct": 100 * s[n // 2]}
     for nm, zn in (("2H", (1, 1)), ("3H", (1, 2))):
-        r = [r for r in rows if (r["Z"], r["N"]) == zn][0]; le1, ge2 = sp[zn]
-        b = s1 * le1 + s2 * ge2 + F(r["face"]) + F(r["tet"]) + F(r["hinge"]) - F(r["Cc"]) + F(r["shell"])
+        r = [r for r in rows if (r["Z"], r["N"]) == zn][0]; b = binding(sp, r, s1, s2)
         out[nm] = 100 * (b - F(r["Bame"])) / F(r["Bame"])
     return out
 if __name__ == "__main__":

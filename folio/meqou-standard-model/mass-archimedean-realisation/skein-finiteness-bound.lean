@@ -304,14 +304,14 @@ theorem pp_eigenvalue_ratio (q : ℝ) (hq : 0 < q) :
 
 /-- A torus knot T_{m,n} embeds in a surface of genus g
     iff (m-1)(n-1)/2 ≤ g. -/
--- Ref: [leitner2026] §6/torus-embeddable-complete
+-- Ref: [leitner2026] §6/torus-knot-generators
 def torusEmbeddable (m n g : ℕ) : Prop :=
   (m - 1) * (n - 1) ≤ 2 * g
 
 /-- The Bring surface has genus 4.
     Embeddable torus knots: (m-1)(n-1) ≤ 8.
     Complete list: T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}. -/
--- Ref: [leitner2026] §6/torus-embeddable-complete
+-- Ref: [leitner2026] §6/torus-knot-generators
 theorem bring_surface_torus_knots :
     torusEmbeddable 2 3 4 ∧
     torusEmbeddable 2 5 4 ∧

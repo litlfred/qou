@@ -581,6 +581,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Jones 1987 ────────────────────────────────────────────────
   { id: "jones1987" },
 
+  // ── Mroczkowski 2021 — roots of unity as zeros of Jones polynomials ──
+  { id: "mroczkowski2021" },
+
   // ── Birman and Lin 1993 ───────────────────────────────────────
   { id: "birmanlin1993" },
 
@@ -2009,6 +2012,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "karolinsky-pianzola-stolin2019" },
   { id: "banicavergnioux2009" },
   { id: "kyed2008" },
   { id: "walton-wang2016" },
@@ -2341,6 +2345,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis-hodgson-hoffman-rubinstein2016" },
 
   { id: "calegari-garoufalidis-zagier2017" },
+  { id: "cho2013-optimistic" },
+  { id: "cho-murakami2015" },
+  { id: "yoon2018-potential" },
+  { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
 
@@ -5429,6 +5437,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huynh-le2007" },
   { id: "kim-kim-yoon2018" },
   { id: "kim-kim-yoon2023" },
+  // 2027-01-01: Beilinson cyclotomic elements span K_5(Q(zeta_5)) tensor Q (surreal appendix relabel).
+  { id: "beilinson1985" },
+  { id: "huber-wildeshaus1998" },
+  { id: "neukirch1988" },
+  { id: "kerr-yang2018" },
+  // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
+  { id: "ehrlich2001" },
+  { id: "chang-keisler1990" },
+  // 2027-01-01: cited in the quark-lepton unification scale blocks; data checked against the arXiv API.
+  { id: "hall-manzari-murgui2026" },
+  { id: "volkas1995" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

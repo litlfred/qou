@@ -36,7 +36,9 @@ def main():
         b_strong = bp - bs + ec
         ecv = OD.coulomb_site_sum(Z, A); set_compute_dps(OD.WORK_DPS)
         oct_ = O.oct_term(Z, A - Z, "OV-any"); set_compute_dps(OD.WORK_DPS)
-        tf_shift = P.strong(Z, A - Z, "TF") - P.strong(Z, A - Z, "S0"); set_compute_dps(OD.WORK_DPS)  # PREREGISTRATION-row-tf.md
+        # The edge shift is read at the placement the nucleus takes: the better-bound of its two (owner card 2027-01-01 20:19Z).
+        s0, side = max((P.strong(z, A - z, "S0"), z) for z in {Z, A - Z}); set_compute_dps(OD.WORK_DPS)
+        tf_shift = P.strong(side, A - side, "TF") - s0; set_compute_dps(OD.WORK_DPS)  # PREREGISTRATION-row-tf.md
         for tab, extra in ((B5, mp.mpf(0)), (B5o, oct_), (B5t, oct_ + tf_shift)):
             pre = b_strong + extra - ecv
             tab[(A, Z)] = pre + shell.delta_b(Z, A - Z, pre)
@@ -51,9 +53,10 @@ def main():
             "signed_mean_pct_by_band": {n: mp.nstr(mean([(tab[k] - b_ame[k]) / b_ame[k] for k in keys if lo <= k[0] <= hi]) * 100, 5)
                                         for n, lo, hi in OD.BANDS}}
         print(name, json.dumps(out["variants"][name]), flush=True)
+    v5_ref = json.loads((HERE.parent / "one_density_three_radii" / "one-density-three-radii.witness.json").read_text())["variants"]["V5_one_density_site_sum"]["binding_production_row_mean_abs_pct"]
     wb = WitnessBuilder("one-density-octahedral-row", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("v5_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["V5_one_density"]["mean_abs_pct"]), 4), expected="16.16",
-                     source="one-density-three-radii.witness.json V5 production-row mean (16.16 %)")
+    wb.add_assertion("v5_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["V5_one_density"]["mean_abs_pct"]), 4), expected=mp.nstr(mp.mpf(v5_ref), 4),
+                     source="one-density-three-radii.witness.json V5 production-row mean")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
                    "description": "CONDITIONAL ROWS: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron, "
                                   "with production edges (V5_plus_octahedra) and with TF edges (V5_TF_edges_plus_octahedra, "

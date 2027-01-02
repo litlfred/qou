@@ -55,7 +55,15 @@ def _save_silent_witness(_wb, extra=None):
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
 import sys
-import math
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 import json
 from pathlib import Path
 from datetime import datetime, timezone
@@ -100,7 +108,7 @@ def classical_dim(partition, n):
             leg = sum(1 for r2 in range(i + 1, len(partition))
                       if partition[r2] > j)
             hooks.append(arm + leg + 1)
-    num = math.factorial(n)
+    num = _fact(n)
     den = 1
     for hh in hooks:
         den *= hh
@@ -284,7 +292,7 @@ def _run_main() -> None:
         d = shell_shadow_price(A_m)
         print(f"  {d['A_magic']:>8d} {d['hecke_level']:>6d} "
               f"{str(d['shell_partition']):>14} "
-              f"{float(mpmath.mpf(d['shadow_price_abs'])):>14.4e}")
+              f"{_df(mpmath.mpf(d['shadow_price_abs'])):>14.4e}")
     print()
 
     print("APPROACH 3: Maximal-weight partition (argmax w_λ) at H_{3·A_magic}")
@@ -296,8 +304,8 @@ def _run_main() -> None:
         best_p, best_w = maximal_weight_partition(k)
         y_data = shadow_price_at_partition(best_p, k)
         print(f"  {A_m:>8d} {k:>6d} {str(best_p):>25} "
-              f"{float(best_w):>14.4e} "
-              f"{float(y_data['shadow_price_abs']):>14.4e}")
+              f"{_df(best_w):>14.4e} "
+              f"{_df(y_data['shadow_price_abs']):>14.4e}")
         max_wt_data.append({
             "A_magic": A_m, "hecke_level": k, "partition": str(best_p),
             "w_max": str(best_w),
@@ -323,7 +331,7 @@ def _run_main() -> None:
         candidates.sort(key=lambda x: -x[1])
         print(f"  {'partition':>25} {'|y|':>14} {'w_λ':>14}")
         for p, y, w in candidates[:8]:
-            print(f"  {str(p):>25} {float(y):>14.4e} {float(w):>14.4e}")
+            print(f"  {str(p):>25} {_df(y):>14.4e} {_df(w):>14.4e}")
         enum_data[A_m] = [
             {
                 "partition": str(p),
@@ -350,8 +358,8 @@ def _run_main() -> None:
                 continue
             print(f"  {atom:>6} {Z+N:>3d} {c['A_magic']:>8d} "
                   f"{c['shell_position_gen']:>5d} "
-                  f"{float(mpmath.mpf(c['shadow_price_y_abs'])):>16.6e} "
-                  f"{float(mpmath.mpf(c['bare_contribution'])):>16.6e}")
+                  f"{_df(mpmath.mpf(c['shadow_price_y_abs'])):>16.6e} "
+                  f"{_df(mpmath.mpf(c['bare_contribution'])):>16.6e}")
         print()
 
     witness = {

@@ -447,6 +447,22 @@ Another session read all changes against the pages. These places were corrected:
 
 The removed passage on the odd windings is in the Recycle Bin word for word, in the copy `retired-blocks/2026-12-23-seven-cited-results/eightfold-way/eightfold-open-problems.md`.
 
-**Left for the owner:** how the kaon ratio is marked (the accuracy table says "selected", the page on the kaon says "0 fitted parameters"), and the sentence "The algebra forbids a fourth generation" among the key results.
+## The owner's two answers, 2027-01-02
+
+**The kaon ratio.** On the four introduction pages, before: "They are marked as fitted wherever they are used." After:
+
+> The $12$ is marked as fitted and the kaon ratio as selected, which is also a fit.
+
+On the page that compares the kaon ratio with the measurement, "($0$ fitted parameters)", "zero-fit" and "a conditional representation-theoretic prediction whose algebraic $(3, 4)$ channel is uniquely forced" are gone. It now says:
+
+> The channel was chosen to match the measured ratio, so the ratio is selected, which is also a fit.
+
+> Accordingly, $m_{K^\pm} / m_{\pi^\pm}$ is a selected value and not a prediction. The $(3, 4)$ channel is the unique one of its kind at the minimal degree $k = 3$, but it was chosen to match the measurement
+
+**A fourth generation.** "The algebra forbids a fourth generation" left the key results. The two annex theorems behind it keep their inequality, without "forbids $N_g \ge 4$", and say:
+
+> This concerns the odd torus links $T(2,n)$ only. A generation is a link of the even ladder $T(2,2g)$, and that there are three is axiom S2 of the Standard Model; this inequality does not derive it.
+
+The same claim stood on three more pages, and was corrected there too: `intro-sm-completeness-synopsis.md` ("The same count explains why there is no fourth generation"), `intro-sm-26-parameters.md` ("eliminating fourth-generation ... freedoms") and `sm-operator-comparison-tables.md` ("forbids $N_g \ge 4$"). The title of the first annex theorem still contains "algebraic exclusion of fourth-generation".
 
 **Not changed:** `quarks-borromean-picture.md` on flavour and crossings belongs to the flavour audit (bean qou-flv1). `nucleon-borromean-topology.md` states its separate Hopf link as a model. `split-bundle-five-unique` links forward to the Standard Model in its text only, because a declared dependency would point from Volume 0 to Volume 2.

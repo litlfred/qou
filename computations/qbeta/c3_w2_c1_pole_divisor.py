@@ -191,7 +191,7 @@ def main() -> None:
             decay = [ratios[i] / ratios[i + 1] for i in range(len(ratios) - 1)]
             conv[name] = decay
             print(f"      decay factors per 10x eps : "
-                  f"{[round(float(d), 3) for d in decay]}"
+                  f"{[mp.nstr(d, 5) for d in decay]}"
                   f"   (10 = exactly linear)")
         res["residue_decay_factors"] = {k: [mp.nstr(x, 12) for x in v]
                                         for k, v in conv.items()}

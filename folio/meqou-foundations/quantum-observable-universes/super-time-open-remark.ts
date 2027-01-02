@@ -12,6 +12,7 @@ export default remark({
     "prop:alternating-word-degree",
     "prop:least-action-principle",
     "thm:woronowicz-3d-kostant-quillen-bismut-spinor",
+    "prop:q-kostant-square-casimir",
     "def:fixed-strand-q-ilp",
     "prop:braiding-dirac-twist-defect",
   ],

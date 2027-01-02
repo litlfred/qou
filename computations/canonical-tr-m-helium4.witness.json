@@ -1,17 +1,17 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:43:51.366221+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T23:58:45.711111+00:00",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "durationMs": 0,
   "computation": "canonical-tr-m-helium4",
   "scriptFile": "canonical_tr_m_helium4_stub.py",
-  "scriptHash": "0ecd796e4f8a",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "f6f354dbf7c1",
+  "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -43,5 +43,7 @@
   },
   "convention_status": "PENDING_RUST_OR_LR_BRANCHING — canonical |tr_M(⁴He)| at H_12 via the Wenzl-bridge `Σ_λ y_λ χ^λ` over the 47-crossing canonical word `atom_braid_word_3A(2, 2)` is intractable in pure Python mpmath at 50 dps (p(12)=77, max f_λ=7700). Two viable implementation paths documented in the script docstring: (a) extend the Rust kernel `pyhecke_native.chi_lambda_braid_mpfr` with rayon parallel partitions; (b) apply the Wenzl 1988 LR-branching reduction from `hecke-branching-trace-decomposition.md` to decompose H_12 into four H_3 sub-products (avoiding the dim-7700 wall).",
   "audit_reference": "AUDIT-DEEP-2026-05.md §3.3a (P4″) + hecke-branching-trace-decomposition.md (operator-valued Sub-lemma 2.1)",
-  "pr": "follow-up to #564"
+  "pr": "follow-up to #564",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact algebraic/combinatorial Hecke-Wenzl branching stub; reads no numerical q0"
 }

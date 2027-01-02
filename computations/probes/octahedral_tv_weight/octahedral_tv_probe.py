@@ -115,7 +115,7 @@ def main():
     ref["{1 1 1; 1/2 1/2 1/2}"] = mp.nstr(sixj(2, 2, 2, 1, 1, 1), 12)
     out["P5_reference"] = ref
     # P4 bound: T_eff/A = 0.37 + (n/4)*0.69 <= 1
-    out["P4_n_eff_max_208Pb"] = 4 * (1 - 0.37) / 0.69
+    out["P4_n_eff_max_208Pb"] = 4 * (1 - 0.37) / 0.69  # float64-ok: frozen witness f64_repr_strings float field
     json.dump(q0_stamped(f64_repr_strings(out), "proton"), open(os.path.join(HERE, "octahedral-tv.witness.json"), "w"), indent=1, default=_mpf_json_default)
     print(json.dumps(out, indent=1, default=_mpf_json_default))
 main()

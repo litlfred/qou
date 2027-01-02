@@ -23,7 +23,7 @@ $$
   [9]_q - 3[3]_q \;=\; (q - q_{\mathrm{Inv}})^2 [3]_q^3 \;>\; 0,
 $$
 
-opening the three-body decay threshold $T(2,9) \to 3\,T(2,3)$ that forbids a fourth stable odd-torus chiral generation ($N_g \ge 4$).
+opening the three-body decay threshold $T(2,9) \to 3\,T(2,3)$ of the odd ladder. This concerns the odd torus links $T(2,n)$ only. A generation is a link of the [even ladder $T(2,2g)$](#meqou-standard-model:prop:three-generations-even-ladder), and that there are three is axiom S2 of [the Standard Model](#meqou-standard-model:def:standard-model); this inequality does not derive it.
    - *Vanishing tree-level strong-CP phase ($\bar\theta_{\mathrm{QCD}} = 0$):* For any nearest-neighbour skew-Cayley chiral step pairs $(w_{12}^L, w_{23}^L, w_{12}^R, w_{23}^R, z_{12}^L, z_{23}^L, z_{12}^R, z_{23}^R) \in (R \times R)^8$ with zero direct $1 \leftrightarrow 3$ hopping ($z_{13} = (0, 0)$) and any positive self-adjoint quark eigenvalues $m_u, m_c, m_t, m_d, m_s, m_b > 0$ in $R$, the determinant factors $D(a, b) := \operatorname{Re}\det(I_3 + K(a, b, 0)) = 1 + \lvert a\rvert^2 + \lvert b\rvert^2$ satisfy $\operatorname{Im}\det(I_3 + K(w_{12}^L, w_{23}^L, 0)) = \operatorname{Im}\det(I_3 + K(z_{12}^L, z_{23}^L, 0)) = 0$ and
 
 $$
