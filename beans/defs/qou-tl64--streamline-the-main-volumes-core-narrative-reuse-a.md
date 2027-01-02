@@ -49,3 +49,9 @@ Merged: cut 1 (#22744, values of q at which a particle is bound), cut 2 (#22772)
 Next: cut 5, "Atomic Braid Mass: Discrete Symmetries and CPT Closure", branch claude/move-braid-mass-cpt-2027-01-02.
 Open from cut 4: the Lean theorem `h2_wedderburn_bare_unstable_and_dressed_stable` and the header of `atomic_lp_stability.lean` claim too much in name and comment (ratio +q^-10; the dressed eigenvalues give -q^-10).
 Method: a moved Lean file counts as new in the matrix ratchet; leave it in its folder. Rows for owner-rulings.md go into the request text, not into the file.
+
+### 2027-01-02, state after six cuts
+Merged: cut 5 (#22837, discrete symmetries of the atomic braid) and cut 6 (#22860, typed Garside element).
+Open question kept in `rem:gram-weighted-qvalue` (speculations): is every difference of lengths Delta_k positive in the basis T_w, for every row of nucleons? It holds for all 128 cases with 2 to 5 nucleons at q = 1.1085. In the basis of the inverse crossings the same statement has the opposite sign, so the formula needs a reason for one basis.
+Found on the way, not fixed: the remark on the per-nucleon channels lets a product over pairs of nucleons, an element of H_A, act on 3A strands.
+Next: cut 7, "Derived Light-Atom Normal Forms".
