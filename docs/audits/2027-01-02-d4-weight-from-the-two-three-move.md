@@ -58,3 +58,16 @@ So candidate 1 fails, with an exact "no": the book's topological invariance, app
 operator's polynomial action, removes the photon's curvature term instead of fixing its coefficient. This
 agrees with §2 of the 2-3 note, where only the torsion combination is invariant, and only at a flat
 connection. No measured number is used, and nothing about q is derived.
+
+## 4. Candidates 2 and 3, briefly (by hand, no computation)
+
+- **Candidate 2, refinement.** The cells here are three-dimensional. For a Wilson term β Σ_f (2 − 2cos φ_f)
+  on a lattice of spacing a in d dimensions, the continuum limit is of order β a^{4−d} ∫F². In d = 3 a fixed
+  point under refinement needs β ∝ 1/a, which is a length, not a number. In d = 4 every β is a classical
+  fixed point: the coupling is marginal, so refinement does not select a value. So refinement fixes no
+  number on these cells, and in four dimensions it fixes none classically either. Any selection would have
+  to come from the running, which is quantum and which the book does not define on cells.
+- **Candidate 3, duality of the line at real q.** Not done here.
+
+**Overall:** candidate 1 gives an exact no (the 2-3 move with a turn forces b = 0). Candidate 2 gives no
+number (d = 3; marginal in d = 4). Candidate 3 is open.
