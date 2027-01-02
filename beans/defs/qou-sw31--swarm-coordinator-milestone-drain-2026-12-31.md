@@ -417,3 +417,9 @@ All of this comes as drafts. If the owner objects, stop these first.
 - A session that has a question card open does not read messages. Look for it with get_session or list_events.
 - `QOU.lean` conflicts can bring deleted import lines back.
 - Cached Lean files hide breaks; compile changed modules and their users from source.
+
+### Update, 2027-01-02 01:50Z
+
+- Merged since the handover: litlfred/qou#22667, #22652, #22658, #22676, #22654, #22403, #22722. On the merge list: #22704, #22649, then #22734.
+- Waiting for the owner: fine-structure text (qou-vwl3; numerator q^-1 stated as an assumption); five-line folded proton and neutron, #22735; one sentence on Premise H in def:decay-energy-scale; later the last sentence of the SU(2) theorem, #22738.
+- **Precision gates.** Each of the 45 gates of `scripts/precision-gates.sh` was run separately on #22390 at `b172eb2072`: 22 pass, 22 fail (15 blocking), one self-test fails. No log names a file of that request; the files named are on main. Not yet run on main itself, so "main is red" is likely, not shown. Witness shape guard and witness provenance drop need a serial re-run. Nobody works on this yet. #22390 stays a draft.
