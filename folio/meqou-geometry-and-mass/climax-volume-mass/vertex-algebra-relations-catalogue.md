@@ -599,7 +599,7 @@ See [Table 1](#tbl:vertex-algebra-relations-table1-data).
 
 **C-10: Čech--Yekutieli :refterm[descent]{#meqou-foundations:descent} cocycle**
 
-The level-wise Čech data of the brane tower (the Yekutieli triples at each level $n$, not the cosimplicial identities between levels, which are [conjectural](#meqou-foundations:conj:cosimplicial-crossed-groupoid)) provide a Čech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
+The level-wise Čech data of the brane tower (the Yekutieli triples at each level $n$, not the cosimplicial identities between levels, which are [proved separately](#meqou-foundations:prop:cosimplicial-crossed-groupoid)) provide a Čech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
 
 $$
   d\!\bigl(g^{(n)}_{ijk}\bigr)

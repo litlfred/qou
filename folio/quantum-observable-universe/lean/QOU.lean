@@ -19089,6 +19089,8 @@ import HeckeTemperleyLieb.WeightReversal
 import HeckeTemperleyLieb.ProjectorWeightStep
 import HeckeTemperleyLieb.JonesWenzlChainCoefficient
 import MathlibExt.QuantumKoszul.TwistedBimodules
+import MathlibExt.CosimplicialGerbe
+import MathlibExt.DualNumberMonad
 import QOU.BraidsAndKnots.NsiKernelEveryItem
 import QOU.Confinement.BetaReceptivity
 import QOU.Confinement.MarkovPeelH3
