@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:44.013253+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T14:19:21.185400+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "general_form_reduces_at_omega",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "qbeta-cusp-shape-drift-robustness",
   "scriptFile": "qbeta_cusp_shape_drift_robustness_probe.py",
   "scriptHash": "054873becfbe",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

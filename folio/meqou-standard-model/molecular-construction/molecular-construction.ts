@@ -82,6 +82,7 @@ export default chapter({
         "lattice-green-function-decay",
         "lattice-green-function-decay-proof",
         "rydberg-scale-balance",
+        "helium-hopf-diagram",
         "helium-scale-balance",
         "helium-scale-balance-proof",
         "helium-hylleraas-convergence",

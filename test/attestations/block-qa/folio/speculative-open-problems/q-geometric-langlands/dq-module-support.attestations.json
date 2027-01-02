@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/dq-module-support",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/dq-module-support"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af60d580257b",
+          "ts": "1ebf2c4ceae4",
+          "lean": "418dd68676b3",
+          "lean_statement": "098822f8f362"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0c7b26a768a28e2b1c29feeba45c1f881ae322f",
+        "evidence": "Read against QOU/QGeometricLanglands/DqModule.lean. Items 1, 2, 3 are the three conjuncts of dqModule_main: zpow_smul_eq and subsingleton_of_isUnit; evalLoop_isEquivalence under IsPointSupport (maps by extendApp, objects by left Kan extension, zero outside the open point); descend_isEquivalence. The application to bundles is argued in the text and is not in Lean, as the author note says. Same session wrote both; no second reader."
+      },
+      {
+        "field_hash": {
+          "md": "af60d580257b",
+          "ts": "8c1646f1ad61",
+          "lean": "0f6b8807383d",
+          "lean_statement": "2ce225022e6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c83d7175520b3deb1c4c3d0f69ceeb156e9380ef",
+        "evidence": "Read against QOU/QGeometricLanglands/DqModule.lean after its rewrite for values in an R-linear category D (R-modules are the case of the page). Items 1, 2, 3 are the three conjuncts of dqModule_main: zpow_smul_eq and isZero; evalAt_isEquivalence under IsPointSupport (faithful and full on maps, objects by left Kan extension, zero outside the open point); descend_isEquivalence. Lean gets fullness from the universal property of the Kan extension, the page writes the same map out. The application to bundles is argued in the text and is not in Lean, as the author note says. Same session wrote both; no second reader."
+      },
+      {
+        "field_hash": {
+          "md": "e92c39f15e58",
+          "ts": "8c1646f1ad61",
+          "lean": "0f6b8807383d",
+          "lean_statement": "2ce225022e6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b21f780ccfca83eea12c60ab1d7d42fbad872e54",
+        "evidence": "Independent reader (a fresh agent that did not write the block) compared items 1 to 3 and the narrative proof with dqModule_main and compiled the Lean: hypotheses, size conditions and the argument match. It found the torus bullet false without an assumption on the Chern class of the line bundle, and several overstatements; these are corrected and it read the corrections again. The last four wording changes are its own suggestions and were not read again. The application to bundles is argued in the text and is not in Lean."
+      }
+    ]
+  }
+}

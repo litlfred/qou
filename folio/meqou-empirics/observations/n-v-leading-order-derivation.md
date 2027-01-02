@@ -12,6 +12,8 @@ The corresponding electroweak scale is $v = 244.79 \;\mathrm{GeV}$, which is $0.
 $$c\,q^n \;\le\; N_v \;<\; c\,q^{n+1}.$$
 Every prefactor therefore has a depth that comes within one factor $q$ of $N_v$. Among many prefactors, some come much closer. A small residual for one pair of integers is not evidence for that pair.
 
+**Not a law in $q$.** In units of the electron mass, the muon and the proton grow without bound as $q$ comes down to $1$, by the [lepton relation](#def:muon-lepton-relation) and the [proton relation](#meqou-standard-model:def:proton-borromean-assembly), and a form $c\,q^n$ does not. If $v$ is at least the proton mass for $q$ near $1$, no prefactor and depth give $v/m_e$ for every $q$ ([`no_power_law`](../../quantum-observable-universe/lean/QOU/Observations/VevNoPowerLaw.lean)). The closed form can hold at single values of $q$ only.
+
 **The two integers are choices.** The depth $90$ is selected by its residual. The prefactor $120$ is read as the order of $S_5$, the symmetry group of Bring's surface. The group $S_5$ does act on the Hecke algebra without changing the Markov trace, with $120$ as the factor of the group sum. But [the same holds for the other symmetric groups](#meqou-standard-model:prop:trace-fixing-symmetric-group-action), with their own orders, so this action does not select the number $120$.
 
 **The remaining difference.** The CODATA value corresponds to $N_v = 120 \cdot q_0^{90.0558}$. No origin of the extra $0.0558$ is known.

@@ -15,20 +15,21 @@ Bean qou-6ldx. Owner's remarks: "It wouldn't be stable in qILP" (14:38:36Z), "Do
 
 | Question | Answer | Status |
 |---|---|---|
-| Are the two arguments the same? | Yes. The first cost of the q-ILP is the number of crossings, which is the action of the least-action principle for positive braids. | proved on main |
-| Does it exclude bonds that are not neutral? | Yes among exchanges that move the same number of strands. Then a nucleon has at most three bonds. | Lean |
-| The circle of seven | at least 14 crossings for 21 strands; ten neutral bonds need 10 for 20 | Lean |
+| Are the two arguments the same? | Only for positive braids, where the number of crossings (the first cost of the q-ILP) is the action. Nucleon cores contain inverse letters, so for them the two are not shown to agree. | proved for positive braids |
+| Does it exclude bonds that are not neutral? | Yes among exchanges that move the same even number of strands. Then a nucleon has at most three bonds. For an odd number the least cost leaves one loop of three over: its bonds need not be neutral, and a nucleon in it can have four bonds. | Lean for the even case |
+| The circle of seven | at least 14 crossings for 21 strands (the exact minimum is 15, by enumerating all 6^7 exchanges with this flux); ten neutral bonds need 10 for 20 | Lean for 14; the ten swaps by hand |
 | Does q matter for the crossing count? | No. | |
-| With the weight z = q^3/(q^2+1) for each crossing | A pair outweighs every longer loop exactly when q^3 < q^2 + 1, q below about 1.4656. With the rank-three weight q^5/(q^4+q^2+1) the edge is q^5 = q^4 + q^2 + 1, about 1.5701. | Lean for the inequalities |
-| When do bonded pairs stop passing the confinement test? | At (q - 1/q)^2 = (sqrt 19 - 3)/2, q about 1.4937; single nucleons last to (q - 1/q)^2 = sqrt 3 - 1, about 1.5155. | nucleons: Lean; pairs: computer algebra, bond words up to length 40 |
+| With the weight z = q^3/(q^2+1) for each crossing | At a fixed even number of moved strands, swaps weigh most exactly when q^3 < q^2 + 1, q below about 1.4656. With the rank-three weight q^5/(q^4+q^2+1) the edge is q^5 = q^4 + q^2 + 1, about 1.5701. | Lean for the inequalities |
+| When do bonded pairs stop passing the confinement test? | At (q - 1/q)^2 = (sqrt 19 - 3)/2, q about 1.4937; single nucleons last to (q - 1/q)^2 = sqrt 3 - 1, about 1.5155. | nucleons: Lean; pairs: exact for bond words up to length 8, numerical up to 40 |
 
 ## What is not shown
 
 - **That bonds form.** With the number of moved strands free, no exchange at all costs least. What pays for a bond is open.
 - **If each bond earned the same gain whatever it carries**, the circle could win: it has 21 bonds and neutral bonds allow
   at most 10. So the gain has to belong to the exchanged strands, not to the bond.
-- **The q-ILP as defined** also asks each particle's strands to close on themselves. That excludes the circle before any
-  cost is compared. The argument here does not use it.
+- **The q-ILP as defined.** It asks each particle's strands to close on themselves. That excludes every exchange of strands
+  between nucleons: the circle, and the neutral swaps too. In the 27 Dec audit "joined and neutral" means zero linking, with
+  every strand returning to its own nucleon. So this result is not a statement about that q-ILP.
 - **The axioms.** S0 and S1 of the Standard Model do not give neutral bonds: the circle is a permutation of strands, so it
   is a braid in any model of them.
 - **The cap min(1, 3/d).** Only the limit of three follows. That all ports are used, and the even split, stay premises.

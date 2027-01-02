@@ -1200,6 +1200,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "bowman-enyang-goodman2018" },
   { id: "lambropoulou1994" },
   { id: "lehrer-zhang2015" },
   { id: "hu-xiao2010" },
@@ -2218,6 +2219,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bigelow 2001 — braid groups are linear (LKB faithful) ─────
   { id: "bigelow2001" },
+  { id: "bigelow2005-iwahori-hecke" },
 
   // ── Baez–Huerta 2010 — algebra of GUTs ────────────────────────
   { id: "baez-huerta2010" },
@@ -2360,6 +2362,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
+  { id: "cho2014-existence" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },
@@ -3639,6 +3642,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rivoal2000" },
   { id: "nesterenko1996" },
   { id: "dipper-james1987" },
+  { id: "dipper-james1989" },
+  { id: "dipper-james1991" },
   { id: "murphy1995" },
   { id: "faddeev-reshetikhin-takhtajan1988" },
   { id: "gould-zhang-bracken1991" },
@@ -4146,6 +4151,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "long1986" },
   { id: "lvovski2019" },
   { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
@@ -4698,6 +4704,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "difrancesco-golinelli-guitter1997" },
   { id: "elliott1953" },
   { id: "kauffman-lins1994" },
+  { id: "maria-queffelec2025-hecke" },
   { id: "maria2019" },
   { id: "traldi2005" },
   { id: "makowsky2023" },

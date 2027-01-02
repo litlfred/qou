@@ -12,6 +12,8 @@ export default remark({
     "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",
     "meqou-standard-model:prop:cottingham-np-split",
     "meqou-standard-model:def:decay-energy-scale",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
+    "meqou-foundations:prop:hexadecapole-axisymmetric-jet-shape-factors",
   ],
   cites: [
     "ame2020",
@@ -50,6 +52,11 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "Owner card taps 2027-01-02 11:49Z (\"Switch, and open the PR\") and 12:10Z (\"Yes, both, in the same PR\"): in all six variants the deformation energy lowers the binding by (5/4 pi) C_2 beta_2^2 + (9/4 pi) C_4 beta_4^2 (`prop:quadrupole-axisymmetric-jet-shape-factors`, `prop:hexadecapole-axisymmetric-jet-shape-factors`); before, half of each term was added. The rule was fixed before the comparison (`computations/probes/deformation_stiffness/PREREGISTRATION.md`, Addendum 2).",
+    },
     {
       kind: "status",
       date: "2026-12-09",

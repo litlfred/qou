@@ -15,7 +15,8 @@
   "title": "The fewest crossings make every bond neutral",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons",
-    "papers/meqou-foundations/blocks/prop-least-action-principle"
+    "papers/meqou-foundations/blocks/prop-least-action-principle",
+    "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-neutral-bonds-least-action"

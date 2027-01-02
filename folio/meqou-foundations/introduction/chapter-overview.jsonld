@@ -15,7 +15,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-time",
     "papers/meqou-empirics/blocks/prop-em-coupling-fixed-point",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger"
   ],
   "cites": [
     "references/codata2022"

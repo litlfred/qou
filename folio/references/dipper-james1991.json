@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dipper-james1991",
+  "type": "article-journal",
+  "title": "q-tensor space and q-Weyl modules",
+  "author": [
+    {
+      "family": "Dipper",
+      "given": "Richard"
+    },
+    {
+      "family": "James",
+      "given": "Gordon"
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "327",
+  "issue": "1",
+  "page": "251-282",
+  "DOI": "10.1090/S0002-9947-1991-1012527-1",
+  "URL": "https://doi.org/10.1090/S0002-9947-1991-1012527-1",
+  "publisher": "American Mathematical Society"
+}

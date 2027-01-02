@@ -2,7 +2,7 @@
  "computation": "he4-binding-k-averaged-interface",
  "description": "Stage 1.5 of the A=4 binding-K search: the canonical AVERAGED interface operator on the naive {3,6,9} placement, via linearity (8 plain GP words, exact q-Laurent, 50 dps). Captures -906.0% of the canonical 4He trace (rel 1006.0%, vs 14.7% plain), so it does NOT beat the plain baseline and the gate fails; the residual is the measured woven color-tube structure. Scope-(a); no fit.",
  "audit_only": true,
- "computedAt": "2026-12-27T18:08:46.089416+00:00",
+ "computedAt": "2027-01-02T14:26:48.591165+00:00",
  "engine": "pyhecke_native(GP)+mpmath",
  "dps": 50,
  "canonical_target": "0.011237417659767421564",
@@ -38,7 +38,7 @@
   "q0_y_lambda_upstream": "wenzl-y-lambda-h12.witness.json data.q0 (CODATA-2018 muon derivation)"
  },
  "scriptHash": "85be04e916c7",
- "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
- "commitSha": "2e2e464a20c47cdf48d7b7e6611ab3b1859757d7",
+ "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+ "commitSha": "c4159fae884768592050cfa3d72c7fe70b5747eb",
  "durationMs": 0
 }

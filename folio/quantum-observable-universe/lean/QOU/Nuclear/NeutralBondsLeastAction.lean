@@ -17,8 +17,8 @@ one loop through `k` strands needs `k - 1` crossings.
 * `partners_le_three`: so a nucleon with three strands has at most three bonds.
 * `circle`, `circle_flux`: the seven-nucleon circle of `PortBudgetReading` is an exchange of this kind.
 * `circle_cost`: on the seven-nucleon circle every exchange costs at least `14` crossings for its `21` strands.
-* `loop_lt_pair`, `pair_lt_loop`: if each crossing of a loop multiplies its weight by `z`, a loop through three or more
-  strands weighs less than one pair for `0 < z < 1`, and more for `1 < z`.
+* `cost_lt_of_swaps`, `swaps_weigh_most`, `swaps_weigh_least`: at the same number of moved strands swaps cost least; with a
+  factor `z` for each crossing they weigh most for `0 < z < 1` and least for `1 < z`.
 
 The rule compares exchanges that move the same number of strands. The exchange that moves none has cost zero.
 -/
@@ -185,24 +185,26 @@ theorem neutral_bonds_of_least_crossings [Fintype N] (home : S → N) (σ : Perm
     have hs := (moved_eq_two_mul_cost_iff σ).mp h
     ⟨neutral_of_swaps home hs, partners_le_three home hs⟩⟩
 
+/-- At the same number of moved strands, swaps cost strictly less than any other exchange. -/
+theorem cost_lt_of_swaps {σ τ : Perm S} (hτ : τ * τ = 1) (hσ : σ * σ ≠ 1)
+    (hm : σ.support.card = τ.support.card) : cost τ < cost σ := by
+  have h1 := (moved_eq_two_mul_cost_iff τ).mpr hτ
+  have h2 := lt_of_le_of_ne (moved_le_two_mul_cost σ) (fun h => hσ ((moved_eq_two_mul_cost_iff σ).mp h))
+  omega
+
 section Weight
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- For `0 < z < 1` a loop through `n + 3` strands weighs less than a pair. -/
-theorem loop_lt_pair {z : R} (h0 : 0 < z) (h1 : z < 1) (n : ℕ) : z ^ (n + 2) < z := by
-  have h : z ^ (n + 1) < 1 := pow_lt_one₀ h0.le h1 (Nat.succ_ne_zero n)
-  calc z ^ (n + 2) = z ^ (n + 1) * z := by ring
-    _ < 1 * z := mul_lt_mul_of_pos_right h h0
-    _ = z := one_mul z
+/-- For `0 < z < 1`, among exchanges that move the same number of strands, one made of swaps weighs more than any other. -/
+theorem swaps_weigh_most {z : R} (h0 : 0 < z) (h1 : z < 1) {σ τ : Perm S} (hτ : τ * τ = 1) (hσ : σ * σ ≠ 1)
+    (hm : σ.support.card = τ.support.card) : z ^ cost σ < z ^ cost τ :=
+  pow_lt_pow_right_of_lt_one₀ h0 h1 (cost_lt_of_swaps hτ hσ hm)
 
-/-- For `1 < z` a loop through `n + 3` strands weighs more than a pair. -/
-theorem pair_lt_loop {z : R} (h1 : 1 < z) (n : ℕ) : z < z ^ (n + 2) := by
-  have h0 : 0 < z := one_pos.trans h1
-  have h : 1 < z ^ (n + 1) := one_lt_pow₀ h1 (Nat.succ_ne_zero n)
-  calc z = 1 * z := (one_mul z).symm
-    _ < z ^ (n + 1) * z := mul_lt_mul_of_pos_right h h0
-    _ = z ^ (n + 2) := by ring
+/-- For `1 < z` it weighs less than any other. -/
+theorem swaps_weigh_least {z : R} (h1 : 1 < z) {σ τ : Perm S} (hτ : τ * τ = 1) (hσ : σ * σ ≠ 1)
+    (hm : σ.support.card = τ.support.card) : z ^ cost τ < z ^ cost σ :=
+  pow_lt_pow_right₀ h1 (cost_lt_of_swaps hτ hσ hm)
 
 /-- A weight given by `a * z = b` with `0 < a` is below `1` exactly when `b < a`. With `a = q² + 1`, `b = q³` (rank two)
 this is `q³ < q² + 1`; with `a = q⁴ + q² + 1`, `b = q⁵` (rank three) it is `q⁵ < q⁴ + q² + 1`. -/

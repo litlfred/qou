@@ -5,7 +5,7 @@ export default prose({
   uses: [
     "def:categorical-time",
     "meqou-empirics:prop:em-coupling-fixed-point",
-    "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
+    "meqou-empirics:def:alpha-em-two-loop-bloch-schwinger",
   ],
   cites: [
     "codata2022",
