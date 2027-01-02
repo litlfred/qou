@@ -186,7 +186,13 @@ def main() -> None:
             ),
         },
     )
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "reads tau_M(T_beta)(q0) from proton-anchored "
+            "qbeta-decay-sdp-knot-operator.witness.json"
+        ),
+    })
     print(f"  Witness: {out_path.name}")
 
 

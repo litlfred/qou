@@ -208,8 +208,10 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "exact integer, fmpz_poly and Fraction arithmetic in the symbol q; no pin is read",
  "engine": "python",
- "computedAt": "2026-12-22T19:00:02.724419+00:00",
+ "computedAt": "2027-01-02T10:23:15.833131+00:00",
  "scriptFile": "probe.py",
- "scriptHash": "f27ac787ee07",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "0f6f55182cb7",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0
 }

@@ -30,7 +30,7 @@ theorem Geometry.exists_orbit_map [FiniteDimensional ℝ E] [FiniteDimensional �
     (hv : Function.Injective v) (hS : ∀ a b, ∃ c, v c = v a * v b - v b * v a)
     {P : 𝔸 → E × (E →L[ℝ] E)} (hP : DifferentiableAt ℝ P 1) (P1 : P 1 = u₀)
     (act : ∀ᶠ a in 𝓝 (0 : W), ∃ σ, IsLocalAut T g J σ u₀.1 ∧
-      ∀ᶠ b in 𝓝 a, lift σ (P (exp ℝ (-v a) * exp ℝ (v b))) = P (exp ℝ (v b))) :
+      ∀ᶠ b in 𝓝 a, lift σ (P (exp (-v a) * exp (v b))) = P (exp (v b))) :
     ∃ j : W →L[ℝ] E × (E →L[ℝ] E), (∀ a, frameField Γ u₀ (j a) = fderiv ℝ P 1 (v a)) ∧
       (∀ a, j a ∈ stab (frameField Γ) (invariants T g J) u₀) ∧
       ∀ a b c, v c = v a * v b - v b * v a →
@@ -43,33 +43,33 @@ theorem Geometry.exists_orbit_map [FiniteDimensional ℝ E] [FiniteDimensional �
     (e.symm : E × (E →L[ℝ] E) →L[ℝ] E × (E →L[ℝ] E)).comp ((fderiv ℝ P 1).comp v)
   have hj (a : W) : frameField Γ u₀ (j a) = fderiv ℝ P 1 (v a) := by
     rw [← he]; exact e.apply_symm_apply _
-  let q (a : W) : E × (E →L[ℝ] E) := P (exp ℝ (v a))
+  let q (a : W) : E × (E →L[ℝ] E) := P (exp (v a))
   have q0 : q 0 = u₀ := by simp only [q, map_zero, exp_zero, P1]
-  have se : Differentiable ℝ (fun a => exp ℝ (v a) : W → 𝔸) := fun a =>
+  have se : Differentiable ℝ (fun a => exp (v a) : W → 𝔸) := fun a =>
     ((exp_analytic (𝕂 := ℝ) (v a)).differentiableAt).comp a v.differentiableAt
   -- the derivative of the orbit
   have key : ∀ᶠ a in 𝓝 (0 : W), HasFDerivAt q ((frameField Γ (q a)).comp (j.comp (ϑ a))) a ∧
       ∀ φ ∈ invariants T g J, φ (q a) = φ u₀ := by
     filter_upwards [act] with a ha
     obtain ⟨σ, h1, h2⟩ := ha
-    have m1 : exp ℝ (-v a) * exp ℝ (v a) = 1 := by
-      rw [← exp_add_of_commute (Commute.refl (v a)).neg_left, neg_add_cancel, exp_zero]
+    have m1 : exp (-v a) * exp (v a) = 1 := by
+      rw [← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (v a)).neg_left (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), neg_add_cancel, exp_zero]
     have h3 : lift σ u₀ = q a := by
       have := h2.self_of_nhds
       rwa [m1, P1] at this
     obtain ⟨-, h4, h5⟩ := h1.lift G h₀.2
     refine ⟨?_, fun φ hφ => by rw [← h3]; exact hφ.2 σ u₀ h1 h₀.2⟩
-    have d1 : HasFDerivAt (fun b => exp ℝ (-v a) * exp ℝ (v b)) _ a :=
-      (se a).hasFDerivAt.const_mul (exp ℝ (-v a))
-    have d2 : HasFDerivAt P (fderiv ℝ P 1) (exp ℝ (-v a) * exp ℝ (v a)) := by
+    have d1 : HasFDerivAt (fun b => exp (-v a) * exp (v b)) _ a :=
+      (se a).hasFDerivAt.const_mul (exp (-v a))
+    have d2 : HasFDerivAt P (fderiv ℝ P 1) (exp (-v a) * exp (v a)) := by
       rw [m1]; exact hP.hasFDerivAt
-    have d3 : HasFDerivAt (lift σ) (fderiv ℝ (lift σ) u₀) (P (exp ℝ (-v a) * exp ℝ (v a))) := by
+    have d3 : HasFDerivAt (lift σ) (fderiv ℝ (lift σ) u₀) (P (exp (-v a) * exp (v a))) := by
       rw [m1, P1]; exact (h4.differentiableAt (by simp)).hasFDerivAt
     refine ((d3.comp a (d2.comp a d1)).congr_of_eventuallyEq
       (h2.mono fun b hb => hb.symm)).congr_fderiv ?_
     ext1 h
     change fderiv ℝ (lift σ) u₀ (fderiv ℝ P 1
-      (exp ℝ (-v a) * fderiv ℝ (fun b => exp ℝ (v b)) a h)) = frameField Γ (q a) (j (ϑ a h))
+      (exp (-v a) * fderiv ℝ (fun b => exp (v b)) a h)) = frameField Γ (q a) (j (ϑ a h))
     rw [← hϑ, ← hj, ← h3, h5]
   refine ⟨j, hj, fun a φ hφ => ?_, fun a b c hc => ?_⟩
   · have d1 : HasFDerivAt φ (fderiv ℝ φ u₀) (q 0) := by

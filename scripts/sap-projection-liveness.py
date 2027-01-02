@@ -75,6 +75,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import OLD, paper_folder_of  # noqa: E402
+
 LEDGER = ROOT / "docs/audits/lean-vacuity-review-ledger.json"
 CRITERION = "proof-no-self-assuming-projection"
 
@@ -136,8 +139,18 @@ def body_of(text: str, decl: str) -> str | None:
     return rest[: (n.start() + 1 if n else len(rest))]
 
 
+def resolve_ledger_path(path: str) -> str:
+    if (ROOT / path).exists():
+        return path
+    if path.startswith(OLD + "/"):
+        moved = paper_folder_of(ROOT, path[len(OLD) + 1 :])
+        if moved:
+            return moved
+    return path
+
+
 def classify(path: str, decl: str) -> str:
-    p = ROOT / path
+    p = ROOT / resolve_ledger_path(path)
     if not p.exists():
         return "MISSING"
     body = body_of(p.read_text(errors="replace"), decl)
@@ -173,8 +186,9 @@ def main() -> int:
         if entry.get("category") != CRITERION or entry.get("verdict") != "genuine":
             continue
         path, decl, _ = key.split("::")
-        rows.append({"file": path, "decl": decl, "status": classify(path, decl),
-                     "tree": "LIB" if "/lean/QOU/" in path else "SIBLING"})
+        resolved = resolve_ledger_path(path)
+        rows.append({"file": resolved, "decl": decl, "status": classify(resolved, decl),
+                     "tree": "LIB" if "/lean/QOU/" in resolved else "SIBLING"})
 
     counts = collections.Counter(r["status"] for r in rows)
     live = [r for r in rows if r["status"] == "PROJECTION"]

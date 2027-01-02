@@ -4,6 +4,9 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Seifert.BandEdges
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -35,7 +38,7 @@ variable (D) in
 abbrev Joined (v : V n m) : Tr n m → Tr n m → Prop := Relation.ReflTransGen (D.Adj v)
 
 lemma Joined.symm {v : V n m} {i j : Tr n m} (h : D.Joined v i j) : D.Joined v j i :=
-  Relation.ReflTransGen.symmetric (fun _ _ => Adj.symm) h
+  (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ => Adj.symm⟩).symm _ _ h
 
 /-- Two triangles of a band. -/
 lemma adj_band (s : Fin m) {a : Fin 8} {i i' : Fin 6}
@@ -201,7 +204,7 @@ theorem surface_connected (hn : 0 < n)
   refine ⟨⟨(Sum.inl (⟨0, hn⟩, 0) : Tr n m)⟩, ?_⟩
   set R : Tr n m → Tr n m → Prop := fun i j => ∃ k l, D.tri i k = D.tri j l with hR
   have sym : ∀ {i j}, Relation.ReflTransGen R i j → Relation.ReflTransGen R j i := fun h =>
-    Relation.ReflTransGen.symmetric (fun _ _ ⟨k, l, e⟩ => ⟨l, k, e.symm⟩) h
+    (@Relation.ReflTransGen.stdSymm _ R ⟨fun _ _ ⟨k, l, e⟩ => ⟨l, k, e.symm⟩⟩).symm _ _ h
   suffices H : ∀ i, Relation.ReflTransGen R i (Sum.inl (⟨0, hn⟩, 0)) from fun i j => (H i).trans (sym (H j))
   have c : ∀ (l : Fin n) (k k' : Fin (2 * m + 5)), Relation.ReflTransGen R (Sum.inl (l, k)) (Sum.inl (l, k')) := fun l k k' =>
     Relation.ReflTransGen.single ⟨0, 0, rfl⟩

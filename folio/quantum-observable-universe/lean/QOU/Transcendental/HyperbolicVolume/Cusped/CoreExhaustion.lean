@@ -36,7 +36,6 @@ theorem CuspSystem.exists_subset_cuspCore {Γ S M : Type} [Group Γ] [MulAction 
       have h2 := hy c
       have h3 : dist y z < 1 := by rw [dist_comm]; exact hz
       push_cast
-      simp only at h1
       linarith) hm'.directed_le
   exact ⟨r, hr.trans interior_subset⟩
 

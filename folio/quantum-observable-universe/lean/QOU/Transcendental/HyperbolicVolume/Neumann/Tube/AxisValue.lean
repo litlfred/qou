@@ -22,7 +22,7 @@ theorem diagForm_axis {τ : (Fin 3 → ℝ) → SL2C} {E : ℝ → SL2C} {x : �
   have hj : HasDerivAt (fun z : ℝ => (![z, 0, 0] : Fin 3 → ℝ)) (Pi.single 0 1) x := by
     refine hasDerivAt_pi.2 fun i => ?_
     fin_cases i
-    · simpa using hasDerivAt_id x
+    · simpa using hasDerivAt_id' x
     · simpa using hasDerivAt_const x (0 : ℝ)
     · simpa using hasDerivAt_const x (0 : ℝ)
   have hd : ∀ i j, HasDerivAt (fun z => τ ![z, 0, 0] i j) (partialDeriv τ ![x, 0, 0] 0 i j) x := fun i j =>

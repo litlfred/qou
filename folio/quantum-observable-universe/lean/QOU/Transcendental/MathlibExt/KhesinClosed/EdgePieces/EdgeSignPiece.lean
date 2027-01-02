@@ -29,8 +29,7 @@ lemma edgeSign_piece {μ : ThreeForm I M} {G : ℂ → M} {b : ℝ → M} {u v s
     have h2 := (μ x : KhesinCorrected.E3 [⋀^Fin 3]→L[ℝ] ℝ).map_update_smul ![p, q, r] 2 c r
     have h3 : ∀ z : KhesinCorrected.E3, Function.update ![p, q, r] 2 z = ![p, q, z] := fun z => by
       funext i; fin_cases i <;> rfl
-    rw [h3, h3] at h2
-    exact h2
+    exact (congrArg (μ x) (h3 _)).symm.trans (h2.trans (congrArg (fun z => c * μ x z) (h3 _)))
   rw [edgeSign, (mdiff_piece h).2]
   refine (congrArg SignType.sign (h1 _ _ _ _ _)).trans ?_
   rw [sign_mul, sign_pos (sub_pos.2 huv), one_mul, edgeSign]

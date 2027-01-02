@@ -3,6 +3,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The volume form on the space of passages

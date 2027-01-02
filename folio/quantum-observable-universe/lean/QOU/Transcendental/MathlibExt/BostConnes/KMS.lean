@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.BostConnes.Sieve
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # KMS states of the rational Hecke algebra
 
@@ -33,7 +36,7 @@ abbrev RedPair : Type := {p : ℕ × ℕ // 0 < p.1 ∧ 0 < p.2 ∧ Nat.Coprime 
 attribute [local instance 2000] perModuleRat
 
 theorem smulCommClass_per : SMulCommClass ℚ ℕ (RedPair →₀ Per) :=
-  ⟨fun a n h => map_nsmul (DistribMulAction.toAddMonoidHom (RedPair →₀ Per) a) n h⟩
+  ⟨fun a n h => map_nsmul (DistribSMul.toAddMonoidHom (RedPair →₀ Per) a) n h⟩
 
 attribute [local instance 2000] smulCommClass_per
 

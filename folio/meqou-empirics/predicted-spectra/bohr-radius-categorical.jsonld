@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-bohr-radius-categorical",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bohr-radius-categorical",
+  "kind": "remark",
+  "title": "The Bohr radius $a_0 = \\hbar/(m_e c\\,\\alpha_{EM})$ and what a Hecke derivation would need",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank",
+    "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance",
+    "papers/meqou-empirics/blocks/cor-bohr-model-physical-scale",
+    "papers/meqou-empirics/blocks/rem-bohr-model-closure",
+    "papers/meqou-empirics/blocks/cor-bohr-kinetic-scale-from-dirac"
+  ],
+  "tags": [
+    "bohr-radius",
+    "virial-theorem",
+    "categorical-length",
+    "alpha-em",
+    "dimensional-analysis",
+    "hartree-energy",
+    "transport-sketch",
+    "derivation-open"
+  ],
+  "text": "bohr-radius-categorical.md",
+  "provenance": "authored"
+}

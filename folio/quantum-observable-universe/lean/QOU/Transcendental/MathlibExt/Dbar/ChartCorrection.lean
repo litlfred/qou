@@ -113,14 +113,14 @@ theorem exists_holomorphic_correction [IsManifold 𝓘(ℂ) ω M] {U : I → Set
   have h1 : DifferentiableAt ℝ (fun z => s i j ((e i).symm z)) (e i y) :=
     (hsc i j i y hyi hyj hyi).differentiableAt (by simp)
   have h2 : DifferentiableAt ℝ (fun z => u i ((e i).symm z)) (e i y) :=
-    (hu i y (hUe i hyi)).differentiableAt le_rfl
+    (hu i y (hUe i hyi)).differentiableAt one_ne_zero
   have h3 : DifferentiableAt ℝ (fun z => u j ((e i).symm z)) (e i y) :=
     ((contMDiffAt_iff_chart (n := 1) (he i) (hUe i hyi)).1
       ((contMDiffAt_iff_chart (n := 1) (he j) (hUe j hyj)).2
-        (hu j y (hUe j hyj)))).differentiableAt le_rfl
+        (hu j y (hUe j hyj)))).differentiableAt one_ne_zero
   refine ⟨(h1.add h2).sub h3, ?_⟩
   have h4 : dbarIn (e i) (u j) y = ∑ᶠ m, (ρ m y : ℂ) * dbarIn (e i) (s m j) y := by
-    rw [ha _ ((hu j y (hUe j hyj)).differentiableAt le_rfl), hut j y hyKj, mul_finsum]
+    rw [ha _ ((hu j y (hUe j hyj)).differentiableAt one_ne_zero), hut j y hyKj, mul_finsum]
     refine finsum_congr fun m => ?_
     by_cases hm : y ∈ tsupport (ρ m)
     · rw [ha _ ((hsc m j j y (hρ m hm) hyj hyj).differentiableAt (by simp))]; ring

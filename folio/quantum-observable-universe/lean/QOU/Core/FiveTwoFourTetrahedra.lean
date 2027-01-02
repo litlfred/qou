@@ -645,22 +645,22 @@ theorem ffV_eq {u : R} (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i m : Fin 4) :
 theorem ffP_isUnit {u : R} (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i : Fin 4) :
     IsUnit (ffP2 u i - ffP1 u i) := by
   fin_cases i
-  · refine isUnit_of_mul_eq_one _ (u ^ 2) ?_
+  · refine IsUnit.of_mul_eq_one (u ^ 2) ?_
     change ((u ^ 2 + 2) - (-u ^ 2 + u - 1)) * u ^ 2 = 1
     linear_combination (2 * u + 1) * hu
-  · refine isUnit_of_mul_eq_one _ (-2 * u ^ 2 + 3 * u - 1) ?_
+  · refine IsUnit.of_mul_eq_one (-2 * u ^ 2 + 3 * u - 1) ?_
     change ((u ^ 2 + 2) - (-8 * u ^ 2 + 4 * u - 14)) * (-2 * u ^ 2 + 3 * u - 1) = 1
     linear_combination (17 - 18 * u) * hu
-  · refine isUnit_of_mul_eq_one _ (2 * u ^ 2 - u) ?_
+  · refine IsUnit.of_mul_eq_one (2 * u ^ 2 - u) ?_
     change ((-u ^ 2 + u - 2) - (-8 * u ^ 2 + 4 * u - 14)) * (2 * u ^ 2 - u) = 1
     linear_combination (14 * u + 1) * hu
-  · refine isUnit_of_mul_eq_one _ (2 * u - 1) ?_
+  · refine IsUnit.of_mul_eq_one (2 * u - 1) ?_
     change ((u ^ 2 + 2) - (-3 * u ^ 2 + 2 * u - 5)) * (2 * u - 1) = 1
     linear_combination 8 * hu
 
 theorem ffPsi_isUnit {u : R} (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i m : Fin 4) :
     IsUnit (ffPsi u i m) :=
-  (isUnit_of_mul_eq_one _ u (by linear_combination hu)).pow _
+  (IsUnit.of_mul_eq_one u (by linear_combination hu)).pow _
 
 theorem ffV_form (u : R) (i m : Fin 4) : ffV u i m = (1, 0) ∨ ∃ z, ffV u i m = (z, 1) := by
   fin_cases i <;> fin_cases m <;> first | exact Or.inl rfl | exact Or.inr ⟨_, rfl⟩

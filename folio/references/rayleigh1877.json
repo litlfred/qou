@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rayleigh1877",
+  "type": "book",
+  "title": "The Theory of Sound",
+  "volume": "1",
+  "author": [
+    {
+      "family": "Strutt",
+      "given": "John William"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1877
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1017/CBO9781139058087",
+  "note": "VERIFIED 2026-12-29 against the Crossref/OpenAlex record of the Cambridge Library Collection reissue of volume 1 (DOI 10.1017/CBO9781139058087, 2011), whose description dates the first edition 1877-1878, and the record of J. H. Ku, 'J.W. Strutt, third Baron Rayleigh, The theory of sound, first edition (1877-1878)', Landmark Writings in Western Mathematics (Elsevier, 2005), DOI 10.1016/B978-044450871-3/50126-1. Author is John William Strutt, third Baron Rayleigh. No record of the 1877 printing itself was found, so its publisher is left out; the URL is the reissue's record. Cited in lean-electrical-networks/chapter-05-kron-reduction.md for Rayleigh's monotonicity law (resistance does not decrease when conductances decrease). Light ingest: metadata only."
+}

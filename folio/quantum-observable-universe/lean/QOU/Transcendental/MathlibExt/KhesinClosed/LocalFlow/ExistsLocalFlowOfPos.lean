@@ -31,7 +31,7 @@ lemma exists_local_flow_of_pos {X a : V3 → V3} {q : V3 → ℝ} {u₀ : V3} {R
   have hYs : HasCompactSupport fun x => (w x)⁻¹ • V x :=
     HasCompactSupport.intro hVs fun x hx => by
       rw [image_eq_zero_of_notMem_tsupport hx, smul_zero]
-  obtain ⟨K, hK⟩ := hY.lipschitzWith_of_hasCompactSupport hYs le_rfl
+  obtain ⟨K, hK⟩ := hY.lipschitzWith_of_hasCompactSupport hYs one_ne_zero
   obtain ⟨Ξ, hΞ⟩ := hYs.exists_bound_of_continuous hY.continuous
   obtain ⟨G, h0, hd⟩ := exists_flow hK hΞ
   have hin : Metric.ball u₀ (R / 4) ⊆ Metric.ball u₀ R := Metric.ball_subset_ball (by linarith)

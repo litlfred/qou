@@ -35,7 +35,7 @@ theorem eventually_not_sameFrame {X : Type*} [TopologicalSpace X] {u v : X → S
     exact h2 (sl_ext fun i j => eq_neg_of_add_eq_zero_left (hc i j))
   filter_upwards [((hu i j).sub (hv i j)).eventually_ne hij, ((hu k l).add (hv k l)).eventually_ne hkl] with q h3 h4
   rintro (h5 | h5)
-  · exact h3 (by rw [h5]; exact sub_self _)
-  · exact h4 (by rw [h5]; exact neg_add_cancel _)
+  · exact h3 (sub_eq_zero.2 (congrFun₂ (congrArg Subtype.val h5) i j))
+  · exact h4 (eq_neg_iff_add_eq_zero.1 (congrFun₂ (congrArg Subtype.val h5) k l))
 
 end QOU.HyperbolicVolume.Neumann

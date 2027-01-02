@@ -7,9 +7,12 @@
   "scored": false,
   "q0Anchor": "independent",
   "q0AnchorReason": "exact sympy dipole sums for hydrogen; reads no q0",
-  "engine": "python",
-  "computedAt": "2026-12-26T17:08:29.503466+00:00",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T09:39:43.965672+00:00",
   "scriptFile": "einstein_a_ratio_zf1b.py",
-  "scriptHash": "e9ca033438ae",
-  "commitSha": "98cdbf3e98531fba876eb4d16097317106a9a54d"
+  "scriptHash": "767f895c0bfb",
+  "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

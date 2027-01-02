@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:toffoli-transfer-matrix",
+  "kind": "proposition",
+  "title": "The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-skein-polynomial-transfer-matrix",
+    "papers/meqou-geometry-and-mass/blocks/rem-discrete-planck-step"
+  ],
+  "tags": [
+    "toffoli",
+    "transfer-matrix",
+    "hecke-algebra",
+    "destructive-interference",
+    "planck-computation",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs",
+  "text": "toffoli-transfer-matrix.md",
+  "leanSource": "toffoli-transfer-matrix.lean",
+  "provenance": "authored"
+}

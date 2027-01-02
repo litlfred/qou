@@ -216,7 +216,7 @@ theorem invariant_eq_squareSum (h2 : p ≠ 2) (L : ColouredJones ι) {f : ι →
   have h3 := sum_antisymm (valueAt hζ L) (valueAt_odd hζ h2 L)
     (fun j b => ((f j).sign : R) * chr hζ (3 * 4⁻¹ * (f j).sign + f j * (b ^ 2 + b)))
     (fun _ b => chr hζ (-(b + 2⁻¹))) (fun j b => by
-      simp only; congr 3; ring) univ
+      beta_reduce; congr 3; ring) univ
   simp only [mem_univ, if_true, card_univ] at h3
   have h5 : ∀ b : ZMod p, -(-1 - b + 2⁻¹) = b + 2⁻¹ := fun b => by
     have := mul_inv_cancel₀ (two_ne_zero_of (p := p) h2)

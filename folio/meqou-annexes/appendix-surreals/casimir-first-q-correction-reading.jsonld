@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-casimir-first-q-correction-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:casimir-first-q-correction-reading",
+  "kind": "remark",
+  "title": "Reading: the figure-eight knot as the first aether-dependent Casimir weight",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-casimir-first-q-correction",
+    "papers/meqou-annexes/blocks/prop-casimir-epsilon-vacuum",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "casimir",
+    "figure-eight-knot",
+    "reading",
+    "open-problem"
+  ],
+  "text": "casimir-first-q-correction-reading.md",
+  "provenance": "authored"
+}

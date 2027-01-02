@@ -10,7 +10,7 @@ export default remark({
     "conj:classical-riemann-hypothesis",
   ],
   lean: {
-    ref: "qou:MathlibExt.DividedPowerSL2Tower.dpCoeffReg_congr",
+    ref: "qou:DividedPowerSL2.dpCoeffReg_congr",
     validation: "leanok",
   },
   authorNotes: [

@@ -277,7 +277,9 @@ theorem T_eq_chi3_add_chi21 (q : R) (hq : q ≠ 0) :
     trace ((sPlus0 q (q - q⁻¹) * (sPlus1 q (q - q⁻¹)
         - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) R))) ^ 3)
       = 1 + trace ((r21a q * (r21b q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R))) ^ 3) := by
-  rw [trace_plus_closed q hq, r21step_eq q hq, pow_three]
+  have hcl := trace_plus_closed q hq.isUnit
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hcl
+  rw [hcl, r21step_eq q hq, pow_three]
   simp only [r21step, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]

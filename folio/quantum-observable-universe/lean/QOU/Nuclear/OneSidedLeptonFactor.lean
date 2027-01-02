@@ -54,10 +54,10 @@ theorem kConservation_nubar_plus (b : ℤ) : (-1 : ℤ) = 1 + (3 - 2 * b) + 1 �
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The nucleon-rule lepton factor `f = q/[2]⁴`. -/
-def leptonFactor (q : R) : R := q / qd2 q ^ 4
+def leptonFactor (q : R) : R := q * Ring.inverse (qd2 q ^ 4)
 
 /-- The one-sided functional `F = ε_n(V³) − ε_p(V³)·f`. -/
 def fOneSided (q : R) : R :=
@@ -68,47 +68,51 @@ def polyS (q : R) : R := q ^ 6 - 2 * q ^ 5 + 5 * q ^ 4 - 3 * q ^ 3 + 4 * q ^ 2 -
 
 /-- The closed form. -/
 def fClosed (q : R) : R :=
-  -(q ^ 2 + q + 1) * polyS q * polyP q / (q ^ 4 * (q ^ 2 + 1) ^ 7)
+  -(q ^ 2 + q + 1) * polyS q * polyP q * Ring.inverse (q ^ 4 * (q ^ 2 + 1) ^ 7)
 
-theorem fOneSided_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem fOneSided_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     fOneSided q = fClosed q := by
-  unfold fOneSided leptonFactor fClosed polyS polyP
-  simp only [epsN_eq, epsP_eq, qd2_eq]
-  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
-  simp only [Ring.inverse_eq_inv']
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
-  rw [e2]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹^3*(q^12 - 3*q^10 + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2
-      + 1)*(q^17*q⁻¹^9*(q ^ 2 + 1)⁻¹^4 + q^16*q⁻¹^8*(q ^ 2 + 1)⁻¹^4 + 4*q^15*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^4 + q^15*q⁻¹^7*(q ^ 2 + 1)⁻¹^4 + 4*q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^4 + q^14*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^4 + 6*q^13*q⁻¹^9*(q ^ 2 + 1)⁻¹^4 + 4*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^4 + q^13*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^4 + 6*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹^4 + 4*q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^4 + q^12*q⁻¹^4*(q ^ 2
-      + 1)⁻¹^4 + 4*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹^4 + 6*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^4
-      + 4*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^4 + q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^4 + 4*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^4
-      + 6*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹^4 + 4*q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^4 + q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^4
-      + q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹^4 - q^9*q⁻¹^9 + 4*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹^4 + 6*q^9*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^4 + 4*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^4 + q^9*q⁻¹*(q ^ 2 + 1)⁻¹^4 + q^8*q⁻¹^8*(q ^ 2
-      + 1)⁻¹^4 - q^8*q⁻¹^8 + 4*q^8*q⁻¹^6*(q ^ 2 + 1)⁻¹^4 + 6*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^4
-      + 4*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^4 - q^8*q⁻¹*(q ^ 2 + 1)⁻¹^4 + q^8*(q ^ 2 + 1)⁻¹^4
-      + q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^4 - q^7*q⁻¹^7 + 4*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^4 + 6*q^7*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^4 + 4*q^7*q⁻¹*(q ^ 2 + 1)⁻¹^4 - q^7*(q ^ 2 + 1)⁻¹^4 + q^6*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^4 - q^6*q⁻¹^6 + 4*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹^4 + 6*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^4
-      + 4*q^6*(q ^ 2 + 1)⁻¹^4 + q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹^4 - q^5*q⁻¹^5 + 4*q^5*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^4 + 6*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^4 + q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹^4 - q^4*q⁻¹^4
-      + 4*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^4 + 6*q^4*(q ^ 2 + 1)⁻¹^4 + q^3*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^4 - q^3*q⁻¹^3 + 4*q^3*q⁻¹*(q ^ 2 + 1)⁻¹^4 + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^4 + 4*q^2*(q ^ 2
-      + 1)⁻¹^4 + q*q⁻¹*(q ^ 2 + 1)⁻¹^4 + (q ^ 2 + 1)⁻¹^4)) * (mul_inv_cancel₀ hq)
-      + (q^10*q⁻¹^14*(q ^ 2 + 1)⁻¹^3*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^4*(q ^ 2 + 1)⁻¹^2
-      + 2*q^2*(q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹^2 + 1)*(q^12 - 3*q^10 + 3*q^8 - 5*q^6
-      + 3*q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq2)
+  unfold fOneSided leptonFactor fClosed polyS polyP epsN epsP qd2
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  have hqi : IsUnit (Ring.inverse q) := hq.ringInverse
+  have hqd2 : IsUnit (q + Ring.inverse q) := by
+    have h : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+      linear_combination (-q) * Ring.mul_inverse_cancel q hq
+    rw [h]; exact hq2.mul hqi
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have es := Ring.mul_inverse_cancel _ hqd2
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ← Ring.inverse_pow,
+    ← Ring.inverse_pow]
+  generalize Ring.inverse (q + Ring.inverse q) = S at es ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
+  generalize Ring.inverse q = iq at e0 es ⊢
+  have hST : S = q * T := by
+    linear_combination (-S) * e2 + T * (q * es - S * e0)
+  rw [hST]
+  set P := q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1
+  have hq3 : q ^ 3 * iq ^ 3 = 1 := by linear_combination (q ^ 2 * iq ^ 2 + q * iq + 1) * e0
+  have hq4 : q ^ 4 * iq ^ 4 = 1 := by linear_combination (q ^ 3 * iq ^ 3 + q ^ 2 * iq ^ 2 + q * iq + 1) * e0
+  have hq6 : q ^ 6 * iq ^ 6 = 1 := by linear_combination (q ^ 3 * iq ^ 3 + 1) * hq3
+  have hT4 : (q ^ 2 + 1) ^ 4 * T ^ 4 = 1 := by
+    linear_combination ((q ^ 2 + 1) ^ 3 * T ^ 3 + (q ^ 2 + 1) ^ 2 * T ^ 2 + (q ^ 2 + 1) * T + 1) * e2
+  have hstep1 :
+      iq * (-P * iq ^ 6) * (q * T) ^ 3 - q * (-P * iq ^ 6) * (q * T) ^ 3 * (q * (q * T) ^ 4) =
+        -P * iq ^ 4 * T ^ 3 + P * q ^ 3 * T ^ 7 := by
+    linear_combination (-P * iq ^ 4 * T ^ 3) * hq3 + (P * q ^ 3 * T ^ 7) * hq6
+  have hstep2 :
+      -P * iq ^ 4 * T ^ 3 + P * q ^ 3 * T ^ 7 =
+        -P * iq ^ 4 * T ^ 7 * ((q ^ 2 + 1) ^ 4 - q ^ 7) := by
+    linear_combination (P * iq ^ 4 * T ^ 3) * hT4 - (P * q ^ 3 * T ^ 7) * hq4
+  rw [hstep1, hstep2]
+  ring
 
 end Generic
 
 /-- `F(1) = 45/128`. -/
 theorem fClosed_one : fClosed (1 : ℝ) = 45 / 128 := by
   unfold fClosed polyS polyP
+  simp only [Ring.inverse_eq_inv']
   norm_num
 
 /-- `S(q) > 0` for `q ≥ 1`. -/
@@ -123,8 +127,9 @@ theorem polyS_pos {q : ℝ} (hq : 1 ≤ q) : 0 < polyS q := by
 
 /-- **The one-sided functional is positive on the selection range: neutron side larger.** -/
 theorem fOneSided_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) : 0 < fOneSided q := by
-  rw [fOneSided_eq q (by positivity) (by positivity)]
+  rw [fOneSided_eq q (show (q : ℝ) ≠ 0 by positivity).isUnit (show q ^ 2 + 1 ≠ 0 by positivity).isUnit]
   unfold fClosed
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hP := polyP_neg hq1 hq2
   have hS := polyS_pos hq1.le
   have hA : 0 < q ^ 2 + q + 1 := by positivity

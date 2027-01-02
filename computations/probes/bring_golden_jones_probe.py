@@ -116,7 +116,7 @@ def main() -> int:
     for n in range(1, 5):
         v = sp.radsimp(sp.simplify(sp.sin(n * sp.pi / 5) / sp.sin(sp.pi / 5)))
         qdims[f"[{n}]"] = sp.sstr(v)
-        print(f"    [{n}] = {v}  = {float(v):.12f}")
+        print(f"    [{n}] = {v}  = {sp.sstr(sp.N(v, 13))}")
     gold_ok = (sp.simplify(sp.sin(2 * sp.pi / 5) / sp.sin(sp.pi / 5) - PHI) == 0)
     print(f"\n    [2] = phi = (1+sqrt5)/2 : {gold_ok}"
           "     -> the golden ratio IS the quantum dimension")
@@ -150,7 +150,7 @@ def main() -> int:
     D2 = 1 + PHI ** 2
     fib_ok = sp.simplify(D2 - (2 + PHI)) == 0
     print(f"\n    Fibonacci global dimension D^2 = 1 + phi^2 = 2 + phi : {fib_ok}"
-          f"  = {float(sp.N(D2)):.12f}")
+          f"  = {sp.sstr(sp.N(D2, 13))}")
 
     # -- the bridge to the in-repo Sigma(2,3,5) keystone -------------------
     print("\n  BRIDGE to the keystone dimension tower"
@@ -170,9 +170,9 @@ def main() -> int:
         "core_identity": sp.sstr(sp.expand((10 - 2 * sp.sqrt(5))
                                            * (10 + 2 * sp.sqrt(5)))),
     }
-    print(f"    D_Fib^2       = {D2 and sp.radsimp(D2)}   = {float(sp.N(D2)):.12f}")
-    print(f"    D_SU(2)_3^2   = {D_su}   = {float(sp.N(D_su)):.12f}")
-    print(f"    D_E8hat^2     = {D_e8}   = {float(sp.N(D_e8)):.12f}"
+    print(f"    D_Fib^2       = {D2 and sp.radsimp(D2)}   = {sp.sstr(sp.N(D2, 13))}")
+    print(f"    D_SU(2)_3^2   = {D_su}   = {sp.sstr(sp.N(D_su, 13))}")
+    print(f"    D_E8hat^2     = {D_e8}   = {sp.sstr(sp.N(D_e8, 13))}"
           f"    (sum marks^2 = {sum(m*m for m in MARKS)} = |2I|)")
     print(f"    ratios: E8hat/SU2 = {sp.simplify(D_e8/D_su)},  "
           f"SU2/Fib = {sp.simplify(D_su/D2)},  E8hat/Fib = {sp.simplify(D_e8/D2)}")
@@ -308,7 +308,10 @@ def main() -> int:
         computed="1" if bridge_ok else "0", expected="1", tolerance="0.5",
         source=("|V(T_{2,5})(zeta_10)|^2 against D_Fib^2, D_SU(2)_3^2/2 and "
                 "D_E8hat^2/4, exact Q(sqrt5) arithmetic"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Q(sqrt(5)) fifth-root Jones evaluations of trefoil and cinquefoil torus knots; never reads q0",
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

@@ -198,5 +198,13 @@
   55
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "snappy hyperbolic volumes and FCC shell geometry; never reads q0"
+ "q0AnchorReason": "snappy hyperbolic volumes and FCC shell geometry; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:15.588393+00:00",
+ "scriptFile": "shell_knot_per_edge_row_probe.py",
+ "scriptHash": "1bec74a25654",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

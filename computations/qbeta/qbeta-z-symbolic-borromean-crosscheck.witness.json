@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:02:15.395044+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T14:18:26.981379+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "chi^(3) = chi^(1^3) = 1 (mass sees y_3 + y_(1^3))",
@@ -53,11 +53,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 87,
+  "durationMs": 73,
   "computation": "qbeta-z-symbolic-borromean-crosscheck",
   "scriptFile": "qbeta_z_symbolic_borromean_crosscheck.py",
-  "scriptHash": "ea9295ad5b8d",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "fd5b7d7c03d5",
+  "scriptCommitSha": "cc1e7f5a9ce6a6e095b81e29301a1499d22a51da",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

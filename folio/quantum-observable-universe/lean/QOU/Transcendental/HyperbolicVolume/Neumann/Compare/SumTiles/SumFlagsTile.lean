@@ -52,7 +52,7 @@ theorem sum_flags_tile (i : Fin n) : ∑ σ : Perm (Fin 4), (Perm.sign σ : ℤ)
   nth_rewrite 1 [← s1]
   rw [← s2, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [← smul_add, ← smul_add]
+  rw [← zsmul_add, ← zsmul_add]
   congr 1
   unfold R rogAlt
   rw [add_assoc, ← map_add]

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-vacuum-ring-quantum-sl",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-ring-quantum-sl",
+  "kind": "proof",
+  "title": "Proof: quantum $SL_n$ over the vacuum ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-quantum-sl",
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_quantum_sl_every_item",
+  "leanVerified": true,
+  "text": "vacuum-ring-quantum-sl-proof.md",
+  "provenance": "authored"
+}

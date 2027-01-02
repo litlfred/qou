@@ -36,14 +36,14 @@ theorem isCoveringMap_of_finite_dist_le {Γ Y : Type} [Group Γ] [MetricSpace Y]
     obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall y₀
     obtain ⟨r, hr⟩ := hL.isBounded.subset_closedBall y₀
     refine (hd' R r).subset fun γ hγ => ?_
-    obtain ⟨_, ⟨y, hy, rfl⟩, hy'⟩ := nonempty_iff_ne_empty.2 hγ
+    obtain ⟨_, ⟨y, hy, rfl⟩, hy'⟩ := hγ
     exact ⟨y, hR hy, hr hy'⟩⟩
   refine ⟨inferInstance, FreeQuotientCovering.isCoveringMap_quotient_of_disjoint fun e => ?_⟩
   -- the translates of `e` within distance `1`
   let E : Set Y := (fun γ : Γ => γ • e) '' {γ | γ ≠ 1 ∧ dist (γ • e) e ≤ 1}
   have hE : E.Finite := ((hd' (dist e y₀) (1 + dist e y₀)).subset fun γ hγ =>
     ⟨e, mem_closedBall.2 le_rfl, mem_closedBall.2 ((dist_triangle _ e _).trans
-      (add_le_add_right hγ.2 _))⟩).image _
+      (add_le_add_left hγ.2 _))⟩).image _
   have he : e ∈ Eᶜ := by
     rintro ⟨γ, ⟨h1, -⟩, h⟩
     exact h1 (hfree γ e h)

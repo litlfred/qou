@@ -23,7 +23,7 @@ for _p in (_HERE.parents[1], _HERE.parents[2] / "tools" / "qou-substrate" / "pyt
 from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 
 DPS = 50
 N = 6
@@ -384,7 +384,7 @@ def _main():
         "note": "R2 central step u=1->2 is the one-unit charge step of the electron; all-sector trace constancy makes it 0.",
     }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
-    atomic_write_json(out, res, indent=1)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(res, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1)
     print(out)
     print("jimbo", res["jimbo_check"])
     for k, v in scored.items():

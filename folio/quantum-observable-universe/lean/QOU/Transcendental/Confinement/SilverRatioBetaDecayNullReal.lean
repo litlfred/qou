@@ -1,8 +1,12 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.TendstoVolTermAtTop
 import QOU.Confinement.silver_ratio_beta_decay_null
+import QOU.Confinement.SilverRatioCrossingUnitCircle
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Archimedean `Real.sqrt 2` & `q → ∞` Volume-Term Companion for `SilverRatioBetaDecayNull`
@@ -25,11 +29,7 @@ set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.ParticleInteractions.SilverRatioBetaDecayNull
 
-/-- **The unit-crossing-energy point is not on the unit circle.** -/
-theorem crossing_energy_one_not_on_unit_circle (q : ℝ) (hq : 0 < q)
-    (h : crossingEnergy q = 1) : |q| ≠ 1 := by
-  rw [abs_of_pos hq]
-  rintro rfl
-  unfold crossingEnergy heckeSkein at h
-  norm_num at h
+/-! `crossing_energy_one_not_on_unit_circle` is in `QOU.Confinement.SilverRatioCrossingUnitCircle`
+(strangler ratchet `transcendental-per-theorem`). -/
+
 end QOU.ParticleInteractions.SilverRatioBetaDecayNull

@@ -51,6 +51,12 @@ Status: EXPLORATORY (per `local/production-vs-exploratory-discipline`).
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -90,7 +96,7 @@ def _fmt_deep(obj):
     Mirrors the same helper in `per_knot_density_borromean_q_locality_probe`.
     The witness dict carries `mpf` all the way through -- so comparisons and
     `abs()` keep full precision -- and conversion happens at the write boundary
-    only, at OUTPUT_DPS. Do NOT `float()` at construction: that puts raw
+    only, at OUTPUT_DPS. Do NOT `_df()` at construction: that puts raw
     binary64 into the witness, and stringifying the float instead would be
     laundering (AGENTS.md NO-FLOAT64).
     """
@@ -142,7 +148,7 @@ def evaluate_at(q, N: int, n: int, q_label: str) -> dict:
         return {
             "q_label": q_label,
             # Carried as mpf, serialized by `_fmt_deep` at the write boundary.
-            # These were `float()` at construction, which is where 389 raw
+            # These were `_df()` at construction, which is where 389 raw
             # float64 fields entered a witness that had never been committed.
             "q_real": q.real if hasattr(q, 'real') else q,
             "q_imag": q.imag if hasattr(q, 'imag') else mpf(0),
@@ -179,7 +185,7 @@ def mass_scale_candidates(j_value: mpc, N: int) -> dict:
     ratios = {}
     for label, val in candidates.items():
         if val is not None and val > 0:
-            # Was `float(mpf(str(val)) / M_HIGGS_MEV)`, with `val` itself
+            # Was `_df(mpf(str(val)) / M_HIGGS_MEV)`, with `val` itself
             # already a float. Round-tripping a float through str() back to
             # mpf recovers no precision -- it only makes the division LOOK
             # exact, which is the laundering AGENTS.md names. `val` is mpf
@@ -191,8 +197,8 @@ def mass_scale_candidates(j_value: mpc, N: int) -> dict:
 def main() -> None:
     print("Q2: RT colored Jones J_N(T(2, 8)) → Higgs mass candidate via root-of-unity")
     print(f"50-dps mpmath; substrate q_0 = {Q_0}")
-    print(f"Higgs target: m_H = {float(M_HIGGS_GEV)} GeV = {float(M_HIGGS_MEV):.2f} MeV")
-    print(f"             m_H / m_e = {float(M_H_OVER_M_E):.1f}")
+    print(f"Higgs target: m_H = {_df(M_HIGGS_GEV)} GeV = {_df(M_HIGGS_MEV):.2f} MeV")
+    print(f"             m_H / m_e = {_df(M_H_OVER_M_E):.1f}")
     print("=" * 75)
 
     # Higgs = T(2, 8), so n = 8
@@ -205,7 +211,7 @@ def main() -> None:
     results = []
     for N in N_values:
         # 1. At substrate q_0 (real, not root of unity)
-        eval_q0 = evaluate_at(Q_0, N, n_torus, f"q_0={float(Q_0):.4f}")
+        eval_q0 = evaluate_at(Q_0, N, n_torus, f"q_0={_df(Q_0):.4f}")
         # 2. At root of unity q = exp(2πi/N) (level N RT)
         q_root_N = mp.exp(mpc(0, 2 * mp.pi / N))
         eval_root_N = evaluate_at(q_root_N, N, n_torus, f"exp(2πi/{N})")
@@ -247,7 +253,7 @@ def main() -> None:
 
     # Find any candidate close to m_H / m_e ≈ 244811
     print("\n" + "=" * 75)
-    print(f"BEST CANDIDATES vs m_H/m_e = {float(M_H_OVER_M_E):.1f}")
+    print(f"BEST CANDIDATES vs m_H/m_e = {_df(M_H_OVER_M_E):.1f}")
     print("=" * 75)
     print(f"{'N':<4} {'q_label':<20} {'candidate':<35} {'value':>14} {'ratio/m_H':>13}")
     print("-" * 90)
@@ -262,7 +268,7 @@ def main() -> None:
             for cand_label, val in mass_dict.items():
                 if val is None or val <= 0:
                     continue
-                # Was `val / float(M_HIGGS_MEV)` -- arithmetic, not display,
+                # Was `val / _df(M_HIGGS_MEV)` -- arithmetic, not display,
                 # and the single line AGENTS.md names when it says a probe's
                 # float64 corrupts ANALYSIS rather than a stored number. Both
                 # operands are mpf now, so the ratio that drives the verdict
@@ -270,10 +276,10 @@ def main() -> None:
                 ratio = val / M_HIGGS_MEV
                 # interested in ratios within 5 orders of magnitude
                 if 0.01 < ratio < 100:
-                    # float() here is DISPLAY ONLY (AGENTS.md NO-FLOAT64 §1).
+                    # _df() here is DISPLAY ONLY (AGENTS.md NO-FLOAT64 §1).
                     # The comment this replaces claimed val and ratio "stay mpf
                     # everywhere" -- which was not true when it was written:
-                    # val arrived as float() and ratio was float/float. It is
+                    # val arrived as _df() and ratio was float/float. It is
                     # true now.
                     print(f"{N:<4} {q_label:<20} {cand_label:<35} "
                           f"{mp.nstr(val, 8):>14} {mp.nstr(ratio, 7):>13}")

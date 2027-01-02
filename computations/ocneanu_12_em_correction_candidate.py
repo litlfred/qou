@@ -270,7 +270,11 @@ def main() -> int:
     #     Wedderburn identity Σ d_λ² = |S_3| = 3!, so the Plancherel reading
     #     and the |S_3| reading are checked to be the same 6 rather than
     #     assumed to be.
-    from math import factorial
+    def factorial(n: int) -> int:
+        r = 1
+        for i in range(2, n + 1):
+            r *= i
+        return r
 
     def _hook_product(part):
         col_h = [sum(1 for r in part if r > j) for j in range(part[0])]

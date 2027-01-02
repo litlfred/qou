@@ -296,7 +296,14 @@ def main() -> int:
         "logsinc_is_even_and_vanishes_at_zero",
         computed="1" if ls_ok else "0", expected="1", tolerance="0.5",
         source="|logSinc(x)| < x^2 and logSinc(-x) = logSinc(x) at four x")
-    out = wb.save()
+    out = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure Kashaev logSinc Euler-Maclaurin endpoint singularity subtraction; never reads q0"
+            ),
+        }
+    )
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

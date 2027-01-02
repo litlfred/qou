@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-skein-coulomb-groebner-nf-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:skein-coulomb-groebner-nf-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-hadron-half-life",
+    "papers/meqou-standard-model/blocks/def-hadron-q-self-correction"
+  ],
+  "text": "skein-coulomb-groebner-nf-intro.md",
+  "provenance": "authored"
+}

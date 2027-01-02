@@ -294,13 +294,17 @@
     ]
   },
   "provenance": {
-    "headSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+    "headSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
     "producer": "computations/qbeta/qbeta_symmetry_sign_is_am_gm_locked_probe.py",
-    "elapsed_s": 0.014
+    "elapsed_s": 0.024
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T23:23:11.171092+00:00",
   "scriptFile": "qbeta_symmetry_sign_is_am_gm_locked_probe.py",
-  "scriptHash": "f8f8affe5aba",
-  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04"
+  "scriptHash": "ea88955eb06b",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:29.918302+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

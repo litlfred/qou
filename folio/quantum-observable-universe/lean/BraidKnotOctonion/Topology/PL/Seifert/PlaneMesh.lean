@@ -34,7 +34,7 @@ theorem exists_line (he : φ e = 1) {z w : Fin 3 → ℝ} (hzw : z ≠ w) (hz : 
       linarith
     subst hv
     rw [zero_smul, add_zero] at h
-    exact ⟨(smul_eq_zero.1 h).resolve_right (sub_ne_zero.2 hzw.symm), rfl⟩
+    exact ⟨(eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_right (sub_ne_zero.2 hzw.symm), rfl⟩
   obtain ⟨C⟩ := exists_coords hF
   have eW : C.W e = 0 := by have := C.Wc; rwa [add_sub_cancel_left] at this
   have eU : C.U e = 0 := by have := C.Uc; rwa [add_sub_cancel_left] at this
@@ -169,7 +169,7 @@ theorem exists_bigTriangle (he : φ e = 1) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Fin
       rw [map_sub, map_smul, map_smul, yφ, dφ, map_zero] at this
       simpa using this
     rw [h1, zero_smul, sub_zero] at hyd
-    have h2 : y = 0 := (smul_eq_zero.1 hyd).resolve_left dW
+    have h2 : y = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero hyd).resolve_left dW
     have h3 := g x
     rw [← hy, h2, add_zero] at h3; exact h3
   -- a bound for the coordinates
@@ -290,7 +290,7 @@ theorem edge_mem (he : φ e = 1) (hφ : ∀ t k, φ (Q.P t k) = c) {z w : Fin 3 
     have : (r - s) • (w - z) = 0 := by
       have e : (r - s) • (w - z) = pt z w r - pt z w s := by unfold pt; module
       rw [e, h, sub_self]
-    exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_right (sub_ne_zero.2 hzw.symm))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_right (sub_ne_zero.2 hzw.symm))
   -- a vertex on each side of the middle
   have par : ∀ x ∈ {x ∈ Set.range (Q.P t) | ψ x = ψ z}, ∃ r, x = pt z w r ∧ (r ≤ 0 ∨ 1 ≤ r) := by
     rintro _ ⟨⟨k, rfl⟩, h⟩
@@ -312,7 +312,7 @@ theorem edge_mem (he : φ e = 1) (hφ : ∀ t k, φ (Q.P t k) = c) {z w : Fin 3 
         linarith
       subst hv
       rw [zero_smul, add_zero] at h
-      exact ⟨(smul_eq_zero.1 h).resolve_right (sub_ne_zero.2 hzw.symm), rfl⟩
+      exact ⟨(eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_right (sub_ne_zero.2 hzw.symm), rfl⟩
     obtain ⟨C⟩ := exists_coords hF
     exact ⟨C.U, C.Ub⟩
   obtain ⟨f, hf⟩ := C

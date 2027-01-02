@@ -43,8 +43,8 @@ theorem exists_lintegral_le (hG : IsOpen (G₀ : Set Aˣ)) (ht : ∀ x ∈ cone 
     refine ⟨C₁ ∪ C₂, hC₁.union hC₂, union_subset hG₁ hG₂, M₁ + M₂, fun ψ hψ => ?_⟩
     refine (lintegral_union_le _ _ _).trans ?_
     rw [ENNReal.coe_add, add_mul]
-    exact add_le_add ((hM₁ ψ hψ).trans (mul_le_mul_left' (lintegral_mono_set subset_union_left) _))
-      ((hM₂ ψ hψ).trans (mul_le_mul_left' (lintegral_mono_set subset_union_right) _))
+    exact add_le_add ((hM₁ ψ hψ).trans (mul_le_mul_right (lintegral_mono_set subset_union_left) _))
+      ((hM₂ ψ hψ).trans (mul_le_mul_right (lintegral_mono_set subset_union_right) _))
   · obtain ⟨g, hg, rfl⟩ := ht x (hCU hx)
     obtain ⟨Y, hY, h⟩ := exists_lintegral_le_nhds (l := l) (ν := ν) hG hg
     exact ⟨Y, mem_nhdsWithin_of_mem_nhds hY, h⟩

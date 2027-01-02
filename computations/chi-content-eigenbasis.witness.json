@@ -4,6 +4,7 @@
   "auditOnly": true,
   "probe": true,
   "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy content/twist eigenbasis over indeterminate q; never evaluates at q0",
   "eigenbasis": "content / twist (Jucys–Murphy content c(λ); full-twist ribbon eigenvalue θ_λ=q^{2c}, Lean-proved for generic q as seminormalRep_gamma_pow in BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean)",
   "twist_eigenvalues": {
     "[3]": "q^6",
@@ -87,15 +88,15 @@
     }
   ],
   "witness": {
-    "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-    "scriptHash": "fd729a6d61bb",
+    "scriptCommitSha": "fecdebf538f00a77114366342a07767199ae55af",
+    "scriptHash": "2a02d3a80324",
     "producer": "computations/probes/chi_content_eigenbasis_probe.py"
   },
   "scriptFile": "chi_content_eigenbasis_probe.py",
-  "scriptHash": "fd729a6d61bb",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "scriptHash": "2a02d3a80324",
+  "scriptCommitSha": "fecdebf538f00a77114366342a07767199ae55af",
+  "commitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "engine": "python",
-  "computedAt": "2026-12-19T13:47:28.274259+00:00",
+  "computedAt": "2027-01-02T10:58:35.579153+00:00",
   "durationMs": 0
 }

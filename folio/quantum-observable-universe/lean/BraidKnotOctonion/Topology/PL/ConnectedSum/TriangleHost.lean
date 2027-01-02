@@ -74,7 +74,7 @@ lemma cone_edge (hu : ψ u = d) (hv : ψ v = d) (hw : ψ w = d) (hx : ψ x ≠ d
     have := sub_eq_zero.2 e'
     rw [lineMap_apply_module, lineMap_apply_module] at this
     rw [← this]; module
-  rcases smul_eq_zero.1 h3 with h4 | h4
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h3 with h4 | h4
   · obtain rfl : m' = 1 := by linarith
     exact lineMap_apply_one _ _
   · exact absurd (sub_eq_zero.1 h4 ▸ hy') hwuv

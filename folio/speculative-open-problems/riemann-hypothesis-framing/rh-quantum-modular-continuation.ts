@@ -9,7 +9,7 @@ export default remark({
     "rem:rh-reeb-spectral-dictionary",
   ],
   lean: {
-    ref: "qou:MathlibExt.QuantumModularCocycle.defect_sub_mem_coboundary_iff",
+    ref: "qou:QuantumModular.defect_sub_mem_coboundary_iff",
     validation: "leanok",
   },
   authorNotes: [

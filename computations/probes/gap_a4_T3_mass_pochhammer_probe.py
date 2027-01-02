@@ -48,12 +48,14 @@ from __future__ import annotations
 
 import json
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 from codata_constants import M_D_MEV_VALIDATION, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION, M_T_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -90,6 +92,10 @@ from codata_constants import (  # noqa: E402
 # Per-knot Vol(K) per Phase-4 SnapPy JSJ convention (T2-recommended;
 # least-bad of the three at +132 % swing).
 VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 LIGHT_SERIES = [
@@ -222,13 +228,13 @@ def main() -> int:
     print("GAP-A-4 T3 probe — bar-symmetric q-Pochhammer for Path-B-native λ(K)")
     print("=" * 78)
     print(f"  q₀                       = {Q_0_50DPS[:24]}...")
-    print(f"  ℏ_q²                     = {float(hbar_q_sq(q_0)):.10f}")
+    print(f"  ℏ_q²                     = {_d(hbar_q_sq(q_0)):.10f}")
 
     # Empirical proton anchor (I2)
     proton_row = LIGHT_SERIES[0]
     _, _, _, m_p, vol_p = proton_row
     lam_emp_p = lambda_emp(m_p, vol_p, q_0)
-    print(f"  λ_emp(p)                  = {float(lam_emp_p):.6f}  (I2 anchor)")
+    print(f"  λ_emp(p)                  = {_d(lam_emp_p):.6f}  (I2 anchor)")
     print()
 
     # Compute target ratios and four candidate ratios per atom
@@ -265,10 +271,10 @@ def main() -> int:
             rel = (pred - target) / target if target != 0 else mp.mpf("inf")
             candidate_swings[code].append(abs(rel))
 
-        p3_str = f"{float(P3):>12.4f}" if P3 is not None else f"{'n/a':>12}"
-        print(f"  {label:<4} {A:>2} {float(target):>15.6f} "
-              f"{float(P1):>14.4f} {float(P2):>14.4f} "
-              f"{p3_str} {float(P4):>12.4f}")
+        p3_str = f"{_d(P3):>12.4f}" if P3 is not None else f"{'n/a':>12}"
+        print(f"  {label:<4} {A:>2} {_d(target):>15.6f} "
+              f"{_d(P1):>14.4f} {_d(P2):>14.4f} "
+              f"{p3_str} {_d(P4):>12.4f}")
 
         rows.append({
             "label": label, "Z": Z, "N": N, "A": A,
@@ -304,7 +310,7 @@ def main() -> int:
         })
         labels = {"P1": "P1 (q-factorial)", "P2": "P2 (q-Pochhammer²)",
                   "P3": "P3 (Markov-trace)", "P4": "P4 (Phase-4 amp, control)"}
-        print(f"  {labels[code]:<28} {float(worst):>+16.2%} {verdict:>22}")
+        print(f"  {labels[code]:<28} {_d(worst):>+16.2%} {verdict:>22}")
     w.add_data("candidate_verdicts", candidate_verdicts)
 
     # Synthesis
@@ -326,7 +332,7 @@ def main() -> int:
             f"None of the four bar-symmetric q-Pochhammer candidates "
             f"matches the light-series λ ratios within 5 %.  Worst "
             f"rel_errs: "
-            f"{', '.join(v['code'] + ': ' + format(float(mp.mpf(v['worst_rel_err'])), '+.2%') for v in candidate_verdicts)}.  "
+            f"{', '.join(v['code'] + ': ' + format(_d(mp.mpf(v['worst_rel_err'])), '+.2%') for v in candidate_verdicts)}.  "
             f"T3 closes NEGATIVE for the Habiro-Pochhammer layer — "
             f"the restricted bar-symmetric space (per I1) is empty for "
             f"the natural depth-3A candidates.  Per the scope §7 "

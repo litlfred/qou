@@ -24,9 +24,8 @@ namespace QOU.QPlancherelProcess
 /-- **Central limit theorem for a linear combination of rows.** -/
 -- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_map_jointLaw {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {k : ℕ} (t : Fin k → ℝ) :
-    Tendsto (fun n => (jointLaw h0 k n).map (f := fun y : Fin k → ℝ => ∑ i, t i * y i)
-        (Continuous.measurable (by fun_prop)).aemeasurable) atTop
-      (𝓝 ⟨gaussianReal 0 (rowVar q k (extend t)).toNNReal, inferInstance⟩) := by
+    Tendsto (fun n => (jointLaw h0 k n).map (fun y : Fin k → ℝ => ∑ i, t i * y i)) atTop
+      (𝓝 (⟨gaussianReal 0 (rowVar q k (extend t)).toNNReal, inferInstance⟩ : ProbabilityMeasure ℝ)) := by
   have hc : Continuous fun y : Fin k → ℝ => ∑ i, t i * y i := by fun_prop
   refine (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _
     (tendsto_jointLaw h0 h1 k) hc).trans (le_of_eq (congrArg _ (Subtype.ext ?_)))

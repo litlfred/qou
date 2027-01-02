@@ -35,9 +35,9 @@ theorem finrank_range_orbit [CompleteSpace V] [CompleteSpace E] (hA : ContDiffAt
   have tm : Tendsto (fun a : V => ((a, 0) : V × V)) (𝓝 0) (𝓝 (0, 0)) :=
     (continuous_id.prodMk continuous_const).tendsto _
   have dA := tA.eventually ((hA.eventually (by simp)).mono fun p hp =>
-    hp.differentiableAt one_le_two)
+    hp.differentiableAt two_ne_zero)
   have dm := tm.eventually ((hm.eventually (by simp)).mono fun p hp =>
-    hp.differentiableAt one_le_two)
+    hp.differentiableAt two_ne_zero)
   have cA := continuousAt_comp_right (ContinuousAt.comp (f := fun a : V => ((a, o) : V × E))
     (x := 0) (differentiableAt_fderiv hA).continuousAt tA) (ContinuousLinearMap.inr ℝ V E)
   have cm := continuousAt_comp_right (ContinuousAt.comp (f := fun a : V => ((a, 0) : V × V))

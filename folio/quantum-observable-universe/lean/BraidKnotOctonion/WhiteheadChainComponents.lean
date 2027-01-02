@@ -132,7 +132,9 @@ theorem lab_next (c : E → C) (τ : Tangle) (e : Fin τ.size → E) {l l' z : C
   | twist pos =>
     have h := hl rfl
     subst h
-    cases pos <;> simp [Tangle.xs, Tangle.js, Tangle.twistXs, Tangle.twistJs, hA, hB, hA', hB', he, innerLab]
+    simp only [innerLab] at he
+    have h0 := he (0 : Fin 4); have h1 := he (1 : Fin 4); have h2 := he (2 : Fin 4); have h3 := he (3 : Fin 4)
+    cases pos <;> simp [Tangle.xs, Tangle.js, Tangle.twistXs, Tangle.twistJs, hA, hB, hA', hB', h0, h1, h2, h3]
   | belt =>
     have h := hl rfl
     subst h
@@ -261,7 +263,9 @@ theorem writhe_block [DecidableEq C] (c : E → C) (τ : Tangle) (e : Fin τ.siz
   | twist pos =>
     have h := hl rfl
     subst h
-    cases pos <;> simp [Tangle.xs, Tangle.twistXs, hA, he, innerLab, selfW]
+    simp only [innerLab] at he
+    have h0 := he (0 : Fin 4); have h1 := he (1 : Fin 4); have h2 := he (2 : Fin 4); have h3 := he (3 : Fin 4)
+    cases pos <;> simp [Tangle.xs, Tangle.twistXs, hA, h0, h1, h2, h3, selfW]
   | belt =>
     have h := hl rfl
     subst h

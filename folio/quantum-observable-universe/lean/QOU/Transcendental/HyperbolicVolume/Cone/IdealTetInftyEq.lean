@@ -39,9 +39,9 @@ theorem idealTet_infty_eq {o : ℂ} {R : ℝ} {v1 v2 v3 : ℂ} (h1 : ‖v1 - o�
     obtain rfl : a = 1 - b - c := by linarith
     rw [hzr, hzi] at hρ ⊢
     refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
-    · nlinarith [mul_nonneg hc hor.le]
-    · nlinarith [mul_nonneg ha hor.le]
-    · nlinarith [mul_nonneg hb hor.le]
+    · exact (mul_nonneg hc hor.le).trans_eq (by ring)
+    · exact (mul_nonneg ha hor.le).trans_eq (by ring)
+    · exact (mul_nonneg hb hor.le).trans_eq (by ring)
     · have key : (b * v2.re + c * v3.re + (1 - b - c) * v1.re - o.re) ^ 2
           + (b * v2.im + c * v3.im + (1 - b - c) * v1.im - o.im) ^ 2 + p.t ^ 2 - R ^ 2 = μ0 := by
         linear_combination hρ + (1 - b - c) * e1 + b * e2 + c * e3

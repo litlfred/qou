@@ -83,6 +83,7 @@ variable {A : Type*} [Ring A] [Algebra R A]
 def freeLift (s : Fin n → Fin n → A) : FreeAlgebra R (Gen n) →ₐ[R] A :=
   FreeAlgebra.lift R fun g => s g.1.1 g.1.2
 
+set_option backward.isDefEq.respectTransparency false in
 theorem freeLift_ft (s : Fin n → Fin n → A) (hs : IsInfPureBraid s) (hdiag : ∀ i, s i i = 0)
     (i j : Fin n) : freeLift (R := R) s (ft R n i j) = s i j := by
   unfold ft freeLift
@@ -117,7 +118,7 @@ theorem lift_unique (f g : UT R n →ₐ[R] A) (h : ∀ i j, f (ut R n i j) = g 
   apply FreeAlgebra.hom_ext
   funext x
   have hx : FreeAlgebra.ι R x = ft R n x.1.1 x.1.2 := by
-    unfold ft; simp [x.2]
+    unfold ft; simp [x.2]; rfl
   simp only [Function.comp_apply, AlgHom.comp_apply, hx]
   exact h x.1.1 x.1.2
 

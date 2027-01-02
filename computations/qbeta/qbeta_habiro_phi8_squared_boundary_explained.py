@@ -635,7 +635,10 @@ def main() -> int:
     )
 
     builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic Z[u] factorization and cyclotomic root evaluation of Habiro Phi_8^2 boundaries; no q0 calibration pin enters the computation.",
+    })
     log("\n  ✓ Witness saved: qbeta-habiro-phi8-squared-boundary-explained.witness.json")
     return 0
 

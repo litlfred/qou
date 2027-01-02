@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-tritangent-planes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-tritangent-planes",
+  "kind": "proof",
+  "title": "Proof: a list of 120 planes, and at most 120 odd theta characteristics",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-tritangent-planes"
+  ],
+  "text": "bring-tritangent-planes-proof.md",
+  "provenance": "authored"
+}

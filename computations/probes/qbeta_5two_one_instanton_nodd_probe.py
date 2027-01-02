@@ -154,7 +154,7 @@ def main() -> int:
             vk = (-y1).log() + two_pi_i * kk
             res = (2 * vk - (1 + vk.exp()).log()
                    - (1 + (uc + vk).exp()).log() - (1 + (-uc + vk).exp()).log())
-            av = float(abs(res).mid())
+            av = abs(res).mid()
             if best_abs is None or av < best_abs:
                 best_abs = av
                 best_k = kk

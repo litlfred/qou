@@ -1,6 +1,10 @@
 import QOU.Transcendental.MathlibExt.EisensteinHalf.Tau
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Defs
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.NumberTheory.ArithmeticFunction.Zeta
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import QOU.Transcendental.MathlibExt.MedianSum.QSeries.QserLocatedCut
 
 /-!

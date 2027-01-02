@@ -517,7 +517,7 @@ def _parse_args(argv: list[str]) -> dict:
             cfg["output"] = argv[i + 1]
             i += 2
         elif arg == "--max-seconds":
-            cfg["max_seconds"] = int(argv[i + 1]) if argv[i + 1].isdigit() else float(argv[i + 1])
+            cfg["max_seconds"] = int(argv[i + 1]) if argv[i + 1].isdigit() else float(argv[i + 1])  # float64-ok: CLI wall-clock max_seconds argument
             i += 2
         elif not arg.startswith("-") and i == 0:
             cfg["a_max"] = int(arg)
@@ -626,8 +626,11 @@ def main():
         _awj(ckpt_path, q0_stamped(out, "proton"), indent=1)
 
     out["rows"] = [done_rows[k] for k in schedule if k in done_rows]
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="proton")
     if not paused:
-        _awj(out_path, q0_stamped(out, "proton"), indent=1)
+        _awj(out_path, _payload, indent=1)
         if ckpt_path != out_path:
             _awj(ckpt_path, q0_stamped(out, "proton"), indent=1)
     else:

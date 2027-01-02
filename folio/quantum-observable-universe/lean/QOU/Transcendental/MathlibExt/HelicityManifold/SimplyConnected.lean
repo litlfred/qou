@@ -24,8 +24,8 @@ variable [IsManifold I ∞ M]
 is the derivative of a function.** -/
 theorem isExactForm_of_simplyConnected [SimplyConnectedSpace M] {β : OneForm I M}
     (hβ : IsClosedForm β) : IsExactForm β := by
-  haveI : LocPathConnectedSpace H := locPathConnectedSpace_model I
-  haveI : LocPathConnectedSpace M := ChartedSpace.locPathConnectedSpace H M
+  haveI : LocallyPathConnectedSpace H := locPathConnectedSpace_model I
+  haveI : LocallyPathConnectedSpace M := ChartedSpace.locPathConnectedSpace H M
   choose r hr hrT using exists_ball_target (I := I) (M := M)
   choose g hg using fun x₀ => exists_chart_primitive hβ (hrT x₀)
   have hmem : ∀ x, x ∈ chartBall I x (r x) := fun x =>
@@ -50,8 +50,7 @@ theorem isExactForm_of_simplyConnected [SimplyConnectedSpace M] {β : OneForm I 
     linarith
   refine HasMFDerivAt.congr_of_eventuallyEq ?_ h2
   have h3 := (hg x x (hmem x)).add (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) (s x - g x x) x)
-  rw [add_zero] at h3
-  exact h3
+  exact h3.congr_mfderiv (add_zero _)
 
 end
 

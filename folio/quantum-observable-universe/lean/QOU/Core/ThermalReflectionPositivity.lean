@@ -3,8 +3,8 @@ import CompactQuantumMetrics.OqSU2PeterWeylStar
 /-!
 # QOU.Core.ThermalReflectionPositivity: Osterwalder–Schrader positivity on the thermal circle
 
-`conj:os-reflection-positivity-from-reeb` asks for positivity of `⟨θ(φ), φ⟩` on the half of the Reeb
-thermal circle.  This file states it on the objects and decides it for `A = O_q(SU(2))` with the Haar
+Reflection positivity asks for `⟨θ(φ), φ⟩ ≥ 0` on the half of the Reeb thermal circle.  This file
+states it on the objects and decides it for `A = O_q(SU(2))` with the Haar
 state `h`.  No fraction, no measured value: the scalars are an ordered commutative ring in which `q`
 and every `q^n − 1`, `n > 0`, are units.
 
@@ -24,8 +24,8 @@ the word.  *Reflection positivity* (`ReflectionPositive`) is the inequality
 3. `haar_two_point_nonneg`: `h(x* φ_{v²}(x)) ≥ 0`, so two-point functions at every square separation
    are nonnegative; `haar_two_point_thermal` is the full turn `σ_q = φ_{q⁻²}`.
 
-**Why the reflection must reverse products.**  The conjecture takes `θ` to be the half turn
-`Z ↦ −Z` of the Reeb circle.  That is a rotation, and with it the statement fails:
+**Why the reflection must reverse products.**  The half turn `Z ↦ −Z` of the Reeb circle is a
+rotation, and with it the statement fails:
 
 4. `haar_rotation_form_alpha`: `h(φ_v(α) α) = 0` for every `v`, although `α ≠ 0` has positive Reeb
    weight, so the claimed equality case is false for each rotation `θ = φ_v`.

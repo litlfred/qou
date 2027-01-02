@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\\beta(3) = \\pi^3/32$ as a corollary",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality"
+    "papers/meqou-geometry-and-mass/blocks/prop-jonquiere-cyclotomic-bernoulli-rationality"
   ],
   "proofs": [
     "papers/speculative-open-problems/blocks/prf-cyclotomic-l-value-decomposition"

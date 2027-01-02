@@ -308,5 +308,13 @@
    ],
    "jones": "-t**10 + t**9 - t**8 + t**7 - t**6 + t**5 + t**3"
   }
- ]
+ ],
+ "scriptFile": "knot_exceptional_divisor.py",
+ "scriptHash": "1a65281ea7c9",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:23.943230+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

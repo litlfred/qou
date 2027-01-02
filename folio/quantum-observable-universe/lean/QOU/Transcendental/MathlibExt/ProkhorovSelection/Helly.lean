@@ -28,7 +28,7 @@ open Filter Topology Set
 /-- **Helly's selection theorem.** -/
 theorem exists_subseq_tendsto_stieltjesFunction (f : ℕ → ℝ → ℝ) (hf : ∀ n, Monotone (f n))
     (h01 : ∀ n x, f n x ∈ Icc (0 : ℝ) 1) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ F : StieltjesFunction,
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ F : StieltjesFunction ℝ,
       (∀ x, F x ∈ Icc (0 : ℝ) 1) ∧
       ∀ x, ContinuousAt F x → Tendsto (fun n => f (φ n) x) atTop (𝓝 (F x)) := by
   -- convergence at the rationals

@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/NormSubSq.lean",
+  "verdicts": {
+    "norm_sub_sq": {
+      "hash": "66d5af5163db",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `norm_sub_sq` (Mathlib/Analysis/InnerProductSpace/Basic.lean:409); the statements differ: local `lemma norm_sub_sq (p q : S3) : ‖p.v - q.v‖ ^ 2 = 2 - 2 * cos (dist p q)`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

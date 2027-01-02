@@ -156,7 +156,7 @@ theorem Simple.exists_slide (hW : Simple ℝ W) (s : σ.Slot) :
     rw [h0, zero_smul] at e
     have hdb : W (nx s) - W s ≠ 0 := sub_ne_zero.mpr fun h => nx_ne s (hW.1 h)
     have hν' : ν' = 0 := by
-      rcases smul_eq_zero.mp e.symm with h | h
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero e.symm with h | h
       · exact h
       · exact absurd h hdb
     have hμ'1 : μ' = 1 := by linarith

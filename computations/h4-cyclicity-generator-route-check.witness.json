@@ -1,5 +1,5 @@
 {
-  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "computation": {
     "arithmetic": "exact (sympy over Q[z,h]); no floats, no substrate anchor",
     "script": "computations/h4_cyclicity_generator_route_check.py",
@@ -9,7 +9,7 @@
       "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/H4GeneratorAction.lean"
     ]
   },
-  "computedAt": "2026-12-22T18:50:12.843927+00:00",
+  "computedAt": "2027-01-02T13:34:38.671789+00:00",
   "description": "Independent symbolic re-derivation of the H4 generator-route cyclicity content: the 72 atomic identities tr(sigma_i . b_j) = tr(b_j . sigma_i), the word-tree single-term edge property the induction rests on, and a re-check of the committed H4GeneratorAction statements against the generator-action tables parsed out of the Lean sources.",
   "durationMs": 0,
   "engine": "python",
@@ -27,7 +27,7 @@
   },
   "schema": "witness/v1",
   "scope": "Every statement checked here is already machine-checked by Lean, so this cannot make the theorem more true. It checks the layer Lean cannot see: that the committed statements are about the tables the modules claim to be about, computed by an independent implementation.",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptCommitSha": "0d121e106c2b2dd30e3ef1ca83bcaeff73a6f42d",
   "scriptFile": "h4_cyclicity_generator_route_check.py",
   "scriptHash": "77aa34a04542"
 }

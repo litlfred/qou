@@ -108,7 +108,7 @@ theorem IsBring.theta_orbits (hz : IsBring k z) {K : curvePoints k E →₀ ℤ}
         (fun w => wordClass φ (divCl Θ) (ψ ∘ w)) '' (words i : Set (Fin 5 → Let)) := Set.ext fun x => horb i x
     have hio : Set.InjOn (fun w => wordClass φ (divCl Θ) (ψ ∘ w)) (words i : Set (Fin 5 → Let)) := fun v hv w hw h =>
       hinj (hsw i v (Finset.mem_coe.1 hv)) (hsw i w (Finset.mem_coe.1 hw)) h
-    rw [h1, Set.ncard_image_of_injOn hio, Set.ncard_coe_finset, card_words]; rfl
+    rw [h1, Set.InjOn.ncard_image hio, Set.ncard_coe_finset, card_words]; rfl
   · have h2 : (2 : ℤ) • divCl D = divCl K₁ := ((hall _).2 ⟨i, hD⟩).trans hKK
     obtain ⟨h3, h4⟩ := hz.finrank_theta hc₁ hK h2
     obtain ⟨σ, hσ⟩ := hD

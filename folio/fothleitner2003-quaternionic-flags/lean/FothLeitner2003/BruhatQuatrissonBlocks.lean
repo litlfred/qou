@@ -25,6 +25,8 @@ open Matrix hiding map
 
 variable {K : Type*} [CommRing K]
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-! ### Block embeddings `Sp(m) → Sp(n)` -/
 
 section Block
@@ -275,10 +277,8 @@ lemma map_comp_sch_lamTerm (he : Function.Injective e) (x y : Fin n × Fin n) :
 /-- Restriction to the block sends `[Λ_n, Λ_n]` to `[Λ_m, Λ_m]`. -/
 theorem map_comp_sch_Lam (he : StrictMono e) :
     map (comp e) (sch n (Lam K n) (Lam K n)) = sch m (Lam K m) (Lam K m) := by
-  have h := bilin_sum (map (comp e)) (sch n) (sch m) (lamTerm K n)
-    fun x y => map_comp_sch_lamTerm he.injective x y
-  rw [← Lam_eq_sum, map_comp_Lam he] at h
-  exact h
+  rw [← map_comp_Lam he, Lam_eq_sum (n := n)]
+  simp only [map_sum, LinearMap.sum_apply, map_comp_sch_lamTerm he.injective]
 
 lemma map_comp_map_Ad (he : Function.Injective e) (g : Mat K m)
     (x : ExteriorAlgebra K (Mat K n)) :

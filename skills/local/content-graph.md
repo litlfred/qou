@@ -53,12 +53,12 @@ Every `.lean` module should be reachable either from its `lean_lib` root aggrega
 ## PR1 and PR2 in qou
 
 The table is a guide. The chapters and their order are in
-[`quantum-observable-universe.ts`](../../folio/quantum-observable-universe/quantum-observable-universe.ts),
+[`quantum-observable-universe.ts`](../../folio/meqou-foundations/meqou-foundations.ts),
 which has newer chapters that the table does not list.
 
 ### PR1 — Topical home chapter & canonical Lean subgraph
 
-Every prose block belongs in the chapter whose topic it primarily addresses (matching [`quantum-observable-universe.ts`](../../folio/quantum-observable-universe/quantum-observable-universe.ts)), and every new `.lean` library module belongs either in Tier-A/Tier-B (if pure math with 0 QOU coupling) or in the paired canonical `QOU.<Subgraph>`:
+Every prose block belongs in the chapter whose topic it primarily addresses (matching [`quantum-observable-universe.ts`](../../folio/meqou-foundations/meqou-foundations.ts)), and every new `.lean` library module belongs either in Tier-A/Tier-B (if pure math with 0 QOU coupling) or in the paired canonical `QOU.<Subgraph>`:
 
 | Part | Chapter directory (`folio/quantum-observable-universe/<dir>/`) | Canonical `QOU.<Subgraph>` | Primary topic scope |
 |---|---|---|---|

@@ -162,10 +162,10 @@ def main() -> int:
     print(hdr)
     for r in rows:
         line = (f"{r['atom']:>5} {r['A']:>2} "
-                f"{float(mp.mpf(r['B_AME_MeV'])):>9.4f}")
+                f"{mp.nstr(mp.mpf(r['B_AME_MeV']), 7):>9}")
         for label in ("sym", "lin", "law", "magic"):
-            line += (f" | {float(mp.mpf(r['B_'+label+'_MeV'])):>10.4f} "
-                     f"{float(mp.mpf(r['R_'+label+'_MeV'])):>+10.4f}")
+            line += (f" | {mp.nstr(mp.mpf(r['B_'+label+'_MeV']), 7):>10} "
+                     f"{mp.nstr(mp.mpf(r['R_'+label+'_MeV']), 7):>10}")
         print(line)
     print()
     for label, p in patterns.items():

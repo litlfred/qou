@@ -64,7 +64,7 @@ prematurely retiring `N28`: coframe soldering of `tr(q · R_∫)` onto the 4D Pa
 and the residual `O(h²)` timelike contracted-Bianchi defect `(3/2) H` stay honestly open.
 
 -- Ref: [heckenberger-schmudgen1997] I. Heckenberger & K. Schmüdgen, q-alg/9512001 (1996).
--- Ref: [bhowmick-mukhopadhyay2020] J. Bhowmick & S. Mukhopadhyay, arXiv:1912.04689 (2020).
+-- Ref: [bhowmick-mukhopadhyay2019] J. Bhowmick & S. Mukhopadhyay, arXiv:1912.04689 (2020).
 -- Ref: [woronowicz1987-twisted-su2] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181.
 -- Ref: [beggs-majid2020] E. Beggs & S. Majid, Quantum Riemannian Geometry, Springer (2020).
 -/

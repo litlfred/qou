@@ -27,13 +27,13 @@ theorem isOpen_iff (U : Set (toTop.obj K)) :
   · intro h
     let Y : TopCat.{u} := of (ULift.{u} Prop)
     let g : K ⟶ toSSet.obj Y :=
-      { app := fun m x => (⟨ofHom (Y := ULift.{u} Prop)
+      { app := fun m => TypeCat.ofHom fun x => (⟨ofHom (Y := ULift.{u} Prop)
             ⟨fun t => ⟨pointOf (n := m.unop.len) x t ∈ U⟩,
             continuous_uliftUp.comp (continuous_Prop.mpr (h m.unop.len x))⟩⟩ :
             ULift (simplex.{u} m.unop.len ⟶ Y))
         naturality := fun m m' θ => by
-          funext x
-          refine ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun t => ?_))
+          refine ConcreteCategory.hom_ext _ _ fun x => ?_
+          refine ULift.ext (TopCat.hom_ext (ContinuousMap.ext fun t => ?_))
           exact congrArg (fun p => ULift.up (p ∈ U))
             (pointOf_map (m := m'.unop.len) (n := m.unop.len) θ.unop x t) }
     have e : U = {p | (descTop g p).down} := by

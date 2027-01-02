@@ -108,7 +108,7 @@ theorem dnC_upD (hε : δ * ε = 1) (b : ℕ) :
     rw [cap_cup' H, smul_smul, mul_comm ε δ, hε, one_smul, dnC_upD hε b k z]
 
 theorem ring_inverse_eq (hε : δ * ε = 1) : Ring.inverse δ = ε := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   calc Ring.inverse δ = Ring.inverse δ * (δ * ε) := by rw [hε, mul_one]
     _ = ε := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hδ, one_mul]
 
@@ -178,7 +178,7 @@ noncomputable def cocone : LinCocone T hε (SingleObj (Module.End K (IPath A →
   Φ N a b :=
     { toFun := fun φ => (op (lvl H N a b φ) : (Module.End K (IPath A → K))ᵐᵒᵖ)
       map_add' := fun φ ψ => by
-        unfold lvl; rw [actQ_add, mul_add, add_mul, op_add]
+        unfold lvl; rw [actQ_add, mul_add, add_mul, MulOpposite.op_add]
       map_smul' := fun r φ => by
         unfold lvl; rw [actQ_smul, mul_smul_comm, smul_mul_assoc, op_smul]; rfl }
   Φ_id N a ha hp := by

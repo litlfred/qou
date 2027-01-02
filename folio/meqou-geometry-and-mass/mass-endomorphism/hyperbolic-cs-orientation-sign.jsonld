@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hyperbolic-cs-orientation-sign",
+  "kind": "proposition",
+  "title": "Orientation reversal negates the hyperbolic Chern--Simons invariant modulo $\\pi^2$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-cs-orientation-sign"
+  ],
+  "cites": [
+    "references/mostow1968",
+    "references/prasad1973"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "chern-simons",
+    "orientation"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.chern_simons_orientation",
+  "text": "hyperbolic-cs-orientation-sign.md",
+  "provenance": "authored"
+}

@@ -8,7 +8,7 @@ import json
 import random
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: exact int64 finite-field (mod P) linear algebra only; no floating-point arrays
 from qou_substrate.witness import WitnessBuilder
 
 P = 134217689  # prime below 2^27: sums of 144 products stay below 2^63

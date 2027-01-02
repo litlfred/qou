@@ -2,19 +2,19 @@
   "$schema": "folio-reference/v1",
   "id": "ringle2013-lebit",
   "type": "article-journal",
-  "title": "Penning trap mass spectrometry at NSCL and FRIB",
+  "title": "Penning trap mass spectrometry of rare isotopes produced via projectile fragmentation at the LEBIT facility",
   "author": [
     {
       "family": "Ringle",
       "given": "Ryan"
     },
     {
-      "family": "Bollen",
-      "given": "Georg"
-    },
-    {
       "family": "Schwarz",
       "given": "Stefan"
+    },
+    {
+      "family": "Bollen",
+      "given": "Georg"
     }
   ],
   "container-title": "International Journal of Mass Spectrometry",

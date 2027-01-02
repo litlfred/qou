@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectFibreMonoidal
 import CompactQuantumMetrics.OqSU2RForm
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The fibre functor is braided: the Kauffman crossing goes to the R-matrix (M10, part 3)
 
@@ -140,7 +143,7 @@ tensor power of the corepresentation on a concatenated word is the ordered produ
 (`tpow_append`). The algebra elements are never reordered. -/
 theorem isComod_brLin (n m : ℕ) :
     IsComod (OqSU2 K (s ^ 2)) (oqMatrix (s ^ 2)) (brLin s n m) := by
-  rw [isComod_iff]
+  refine (isComod_iff _).2 ?_
   intro w w'
   rw [← append_wl_wr w, ← append_wl_wr w', sum_words, sum_words]
   simp only [coeff_brLin, wl_append, wr_append, tpow_append]
@@ -446,8 +449,7 @@ theorem cast_eq_iff_right {n : ℕ} (e : n + 0 = 0 + n) (z : Fin (0 + n) → Fin
   constructor
   · intro h j; rw [← h]; congr 1; ext; simp
   · intro h i
-    have := h (Fin.cast (Nat.add_zero n) i)
-    convert this using 2; ext; simp
+    exact (congrArg z (Fin.ext (by simp))).trans (h (Fin.cast (Nat.add_zero n) i))
 
 /-- Re-reading a word along `0 + m = m + 0` compares its blocks. -/
 theorem cast_eq_iff_left {m : ℕ} (e : 0 + m = m + 0) (z : Fin (m + 0) → Fin 2)
@@ -456,8 +458,7 @@ theorem cast_eq_iff_left {m : ℕ} (e : 0 + m = m + 0) (z : Fin (m + 0) → Fin 
   constructor
   · intro h j; rw [← h]; congr 1; ext; simp
   · intro h i
-    have := h (Fin.cast (Nat.zero_add m) i)
-    convert this using 2; ext; simp
+    exact (h (Fin.cast (Nat.zero_add m) i)).trans (congrArg w (Fin.ext (by simp)))
 
 /-- The braiding with the unit object `(K²)^{⊗0} = K` is the re-reading of words: CQ4,
 `r(x, 1) = ε(x)`, and `ε` of a matrix coefficient is the Kronecker delta. -/
@@ -709,7 +710,8 @@ noncomputable def karoubiRhoSBraided :
         @braiding_hom_f _ _ _ (tpBraided s) ((karoubiMap (rhoS s)).obj P)]
       erw [Functor.map_comp, rhoS_braiding, tpBraided_braiding_hom]
       simp only [rhoC_map_tensorHom, karoubiMap_obj_p, karoubiMap_obj_X, Category.assoc]
-      erw [brC_naturality_assoc] }
+      erw [brC_naturality_assoc]
+      rfl }
 
 /-- **The Karoubi equivalence is braided monoidal.** -/
 noncomputable def karoubiTLEquivComodBraided :

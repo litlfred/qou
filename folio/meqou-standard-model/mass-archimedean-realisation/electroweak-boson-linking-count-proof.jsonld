@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-electroweak-boson-linking-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:electroweak-boson-linking-count",
+  "kind": "proof",
+  "title": "Proof that the linked electroweak vector bosons are the three massive ones",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-electroweak-boson-linking-count",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.massive_vector_linked",
+  "text": "electroweak-boson-linking-count-proof.md",
+  "provenance": "authored"
+}

@@ -93,4 +93,32 @@ theorem append_pos (q qi : R) (hq : q * qi = 1) (hM : ∀ i j, M i j = M j i)
   simp [toWord, wordElt, List.map_append, List.prod_append, map_mul, offset,
     chiAlt_sig, chiSym_sig q qi hq]
 
+/-- **Bundled `prop:cp-character-ratio-writhe`:** packages the length decomposition
+`P + N = ℓ` (`nPos_add_nNeg`), the division-free writhe ratio
+`χ_alt(β) q^(2P) = (-1)^ℓ χ_sym(β) q^(2N)` (`alt_mul_pow_pos`), the positive Markov
+stabilisation shifts (`append_pos`), and the cleared `-q⁻²` ratio-multiplier identity
+`χ_alt(β σ_j) χ_sym(β) q² = -(χ_alt(β) χ_sym(β σ_j))` proving non-closure-invariance. -/
+theorem cp_character_ratio_writhe_bundle (q qi : R) (hq : q * qi = 1)
+    (hM : ∀ i j, M i j = M j i) (β : List (B × Bool)) :
+    nPos β + nNeg β = β.length ∧
+      chiAlt M q hM (wordElt M q qi (toWord q qi β)) * q ^ (2 * nPos β) =
+        (-1) ^ (nPos β + nNeg β) * chiSym M q hM (wordElt M q qi (toWord q qi β)) *
+          q ^ (2 * nNeg β) ∧
+      (∀ j : B,
+        chiAlt M q hM (wordElt M q qi (toWord q qi (β ++ [(j, true)]))) =
+          chiAlt M q hM (wordElt M q qi (toWord q qi β)) * -qi ∧
+        chiSym M q hM (wordElt M q qi (toWord q qi (β ++ [(j, true)]))) =
+          chiSym M q hM (wordElt M q qi (toWord q qi β)) * q ∧
+        chiAlt M q hM (wordElt M q qi (toWord q qi (β ++ [(j, true)]))) *
+            chiSym M q hM (wordElt M q qi (toWord q qi β)) * q ^ 2 =
+          -(chiAlt M q hM (wordElt M q qi (toWord q qi β)) *
+            chiSym M q hM (wordElt M q qi (toWord q qi (β ++ [(j, true)]))))) := by
+  refine ⟨nPos_add_nNeg β, alt_mul_pow_pos q qi hq hM β, fun j => ?_⟩
+  obtain ⟨hA, hS⟩ := append_pos q qi hq hM β j
+  refine ⟨hA, hS, ?_⟩
+  rw [hA, hS]
+  linear_combination
+    -(chiAlt M q hM (wordElt M q qi (toWord q qi β)) *
+      chiSym M q hM (wordElt M q qi (toWord q qi β)) * q) * hq
+
 end QOU.Observations.CPWritheRatio

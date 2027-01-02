@@ -52,18 +52,20 @@ theorem mean_link [SimplyConnectedSpace M] [IsFiniteMeasure ν]
     Finset.measurable_sum _ fun i _ => (m1 i).add (m2 i)
   refine ⟨fun w => C * (1 + ∑ i, (F₁ i w + F₂ i w)), (measurable_const.add m3).const_mul _, ?_,
     fun w n hn => ?_⟩
-  · rw [lintegral_const_mul _ (measurable_const.add m3), lintegral_add_right _ m3,
-      lintegral_const, one_mul, lintegral_finset_sum _ fun i _ => (m1 i).add (m2 i)]
+  · have hm : Measurable fun w => 1 + ∑ i, (F₁ i w + F₂ i w) := measurable_const.add m3
+    rw [lintegral_const_mul _ hm, lintegral_add_right _ m3,
+      lintegral_const, one_mul,
+      lintegral_finset_sum (f := fun i w => F₁ i w + F₂ i w) _ fun i _ => (m1 i).add (m2 i)]
     have h1 : ∑ i, ∫⁻ w, (F₁ i w + F₂ i w) ∂(P.prod P') ≤ ∑ i, (C₁ i + C₂ i) :=
       Finset.sum_le_sum fun i _ => by
         rw [lintegral_add_right _ (m2 i)]
         exact add_le_add (i1 i) (i2 i)
-    exact mul_le_mul_left' (add_le_add le_rfl h1) _
+    exact mul_le_mul_right (add_le_add le_rfl h1) _
   · refine (hle _ ⟨p, w.1, rfl⟩ _ ⟨q, w.2, rfl⟩ n hn).trans ?_
     have h1 : ∑ i, (dG (l i) (R i) (X p w.1) (Y q w.2) +
         swingAt (κ i) r (X p w.1) (Y q w.2 (t i))) ≤ ∑ i, (F₁ i w + F₂ i w) :=
       Finset.sum_le_sum fun i _ => add_le_add (e1 i w hn.1) (e2 i w hn.1)
-    exact mul_le_mul_left' (add_le_add le_rfl h1) _
+    exact mul_le_mul_right (add_le_add le_rfl h1) _
 
 end
 

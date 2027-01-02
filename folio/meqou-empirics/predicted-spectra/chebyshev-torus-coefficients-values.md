@@ -1,0 +1,1 @@
+The first few values of the [Chebyshev crossing coefficients](#meqou-standard-model:def:chebyshev-torus-coefficients) at the aether deformation parameter $q_0$ are listed, with their exact Laurent forms, in [Table 1](#tbl:torus-knot-shell-binding-table1-data).

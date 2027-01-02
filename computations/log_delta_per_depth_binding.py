@@ -37,6 +37,7 @@ set_compute_dps(85)
 import ast
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -263,7 +264,7 @@ def main() -> int:
             "abs_ratio": fmt(ratio),
             "per_depth": per_depth_contribs,
         }
-        print(f"  {atom:<6} {n_atom:>3} {float(B_pred):>16.6f} {float(B_emp):>10.4f} {float(ratio):>16.6f}")
+        print(f"  {atom:<6} {n_atom:>3} {Decimal(mp.nstr(B_pred, 20)):>16.6f} {Decimal(mp.nstr(B_emp, 20)):>10.4f} {Decimal(mp.nstr(ratio, 20)):>16.6f}")
 
       # Variance
       abs_ratios = [mp.mpf(r["abs_ratio"]) for r in results.values()]
@@ -279,16 +280,16 @@ def main() -> int:
       signs_consistent = all(mp.mpf(r["B_pred"]) > 0 for r in results.values())
 
       if mom < 1.05:
-        verdict = f"PASS — max/min = {float(mom):.3f} < 1.05 (universal categorical c)"
+        verdict = f"PASS — max/min = {Decimal(mp.nstr(mom, 20)):.3f} < 1.05 (universal categorical c)"
       elif mom < 1.5:
-        verdict = f"STRONG — max/min = {float(mom):.3f} (under 1.5×)"
+        verdict = f"STRONG — max/min = {Decimal(mp.nstr(mom, 20)):.3f} (under 1.5×)"
       elif mom < 2.0:
-        verdict = f"GOOD — max/min = {float(mom):.3f} (better than full-mass-subtract 3.96×)"
+        verdict = f"GOOD — max/min = {Decimal(mp.nstr(mom, 20)):.3f} (better than full-mass-subtract 3.96×)"
       elif mom < 3.96:
-        verdict = f"IMPROVES — max/min = {float(mom):.3f} (better than full-mass-subtract 3.96×)"
+        verdict = f"IMPROVES — max/min = {Decimal(mp.nstr(mom, 20)):.3f} (better than full-mass-subtract 3.96×)"
       else:
-        verdict = f"NO IMPROVEMENT — max/min = {float(mom):.3f} (≥ 3.96×)"
-      print(f"  max/min = {float(mom):.4f}   (T/³He/⁴He only: {float(mom_hv):.4f})")
+        verdict = f"NO IMPROVEMENT — max/min = {Decimal(mp.nstr(mom, 20)):.3f} (≥ 3.96×)"
+      print(f"  max/min = {Decimal(mp.nstr(mom, 20)):.4f}   (T/³He/⁴He only: {Decimal(mp.nstr(mom_hv, 20)):.4f})")
       print(f"  Verdict: {verdict}")
       print(f"  All B_pred > 0 (correct binding sign): {signs_consistent}")
 
@@ -321,7 +322,10 @@ def main() -> int:
         source="AME 2020",
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates per-depth binding weights and alpha_k at proton-anchored q_at and Hoefsmit chi caches",
+    })
     return 0
 
 

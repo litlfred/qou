@@ -358,7 +358,7 @@ def main():
             name="mpfr_cross_check_max_abs_diff",
             computed=mpfr_check["max_abs_diff"],
             expected="0",
-            tolerance=1e-30,
+            tolerance="1e-30",
             source="y-lambda-mpfr-witness.json",
         )
     else:
@@ -378,7 +378,13 @@ def main():
     builder.add_data("precision", "symbolic_q")
     builder.add_data("truncation_eps", 0.0)
 
-    out_path = builder.save()
+    out_path = builder.save({
+        "q0Anchor": "muon",
+        "q0AnchorReason": (
+            "cross-checks Macdonald telescope y_lambda closed forms numerically "
+            "against muon-pinned upstream y-lambda-mpfr-witness.json"
+        ),
+    })
     print(f"\nWitness: {out_path}")
 
 

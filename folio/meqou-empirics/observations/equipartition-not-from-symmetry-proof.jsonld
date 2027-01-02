@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-equipartition-not-from-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:equipartition-not-from-symmetry",
+  "kind": "proof",
+  "title": "Proof: the symmetry of the generations does not give equipartition",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-equipartition-not-from-symmetry"
+  ],
+  "text": "equipartition-not-from-symmetry-proof.md",
+  "provenance": "authored"
+}

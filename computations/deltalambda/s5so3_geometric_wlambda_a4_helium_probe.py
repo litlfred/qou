@@ -44,6 +44,17 @@ class is not pruned, the geometric number must be computed (this probe).
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
+
+
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -106,9 +117,8 @@ def dq(lam):
 def dim_classical(lam):
     """Ordinary Young-diagram dimension f^lambda via the hook-length formula."""
     n = sum(lam)
-    import math
 
-    fact = math.factorial(n)
+    fact = _fact(n)
     ph = 1
     for h in hook_lengths(lam):
         ph *= h
@@ -155,9 +165,9 @@ def frob(weight, use_abs=False, use_sign=False, use_dim=False):
 def main() -> int:
     print("=" * 92)
     print("A=4 GEOMETRIC W_lambda = d_q^2/D^2 (Beasley-Witten / WRT(S3/2I)) re-weight -- He-4 H_12")
-    print(f"  q0={float(q0):.8f}  E0={float(E0):.6f} MeV  m_e={float(m_e):.6f}")
-    print(f"  Sum y_lambda={float(sum_y):.6f} (NOT 1)   Sum W_geom={float(sum_W):.6f} (=1, C1)")
-    print(f"  D^2=Sum d_q^2 = {mp.nstr(D2,8)}   max|chi|={float(maxchi):.4f} at {max_part}")
+    print(f"  q0={_df(q0):.8f}  E0={_df(E0):.6f} MeV  m_e={_df(m_e):.6f}")
+    print(f"  Sum y_lambda={_df(sum_y):.6f} (NOT 1)   Sum W_geom={_df(sum_W):.6f} (=1, C1)")
+    print(f"  D^2=Sum d_q^2 = {mp.nstr(D2,8)}   max|chi|={_df(maxchi):.4f} at {max_part}")
     print("=" * 92)
 
     # --- canonical forward objects (the #4392 analog: Sum W |chi|, and plain Frobenius) ---
@@ -185,7 +195,7 @@ def main() -> int:
     print("\n  --- forward magnitudes (x E0), vs targets B(4He)=28.296, |mu4|=4.591 ---")
     def report(name, S):
         c = E0 * abs(S)
-        print(f"    E0*|{name:22s}| = {float(c):11.5f} MeV  = {float(c/B4He):8.4f}x B4He  = {float(c/MU4):9.4f}x |mu4|")
+        print(f"    E0*|{name:22s}| = {_df(c):11.5f} MeV  = {_df(c/B4He):8.4f}x B4He  = {_df(c/MU4):9.4f}x |mu4|")
         return c
     c_geom_abs = report("Sum W_geom |chi|", geom_abs)
     c_y_abs = report("Sum y |chi|", y_abs)
@@ -196,8 +206,8 @@ def main() -> int:
     # reweight ratio r_geom (the #4392 quantity): cluster form Sum W|chi| / Sum y|chi|
     r_geom = geom_abs / y_abs
     print(f"\n  r_geom = (Sum W_geom |chi|)/(Sum y |chi|) = {mp.nstr(r_geom,6)}   (A=3 analog was 47.4)")
-    print(f"  m_e * max|chi| = {float(m_e*maxchi):.4f} MeV  (normalized-W bound, x m_e)")
-    print(f"  E0  * max|chi| = {float(E0*maxchi):.4f} MeV  (normalized-W bound, x E0)")
+    print(f"  m_e * max|chi| = {_df(m_e*maxchi):.4f} MeV  (normalized-W bound, x m_e)")
+    print(f"  E0  * max|chi| = {_df(E0*maxchi):.4f} MeV  (normalized-W bound, x E0)")
 
     # verdict: does ANY of the canonical geometric forms land on B4He or |mu4| 0-fit?
     cands = {
@@ -228,9 +238,9 @@ def main() -> int:
             "A=4 analog of #4392: genuine geometric (Beasley-Witten / WRT(S3/2I)) keystone "
             "W_lambda = d_q^2/D^2 (Sum=1, C1) re-weight of the canonical He-4 H_12 perblock trace "
             "(chi-helium-4-h12-at-q0-50dps, bean b0vf), forward 0-fit, vs the two A=4 targets "
-            f"B(4He)_AME=28.29566 and |mu4|=4.591. E0={float(E0):.6f}. Production tr_M={float(trM):.6f}; "
-            f"E0*Sum W_geom|chi|={float(c_geom_abs):.4f} MeV ({float(c_geom_abs/B4He):.3f}x B4He); "
-            f"r_geom={float(r_geom):.4f}. B(4He) and mu4 targets only, NEVER inverted; the ad-hoc 10^3 "
+            f"B(4He)_AME=28.29566 and |mu4|=4.591. E0={_df(E0):.6f}. Production tr_M={_df(trM):.6f}; "
+            f"E0*Sum W_geom|chi|={_df(c_geom_abs):.4f} MeV ({_df(c_geom_abs/B4He):.3f}x B4He); "
+            f"r_geom={_df(r_geom):.4f}. B(4He) and mu4 targets only, NEVER inverted; the ad-hoc 10^3 "
             "color-tube scale in a4_option_e_color_tube_closure.py is a FIT and is NOT used. VERDICT: "
             + verdict
         ),

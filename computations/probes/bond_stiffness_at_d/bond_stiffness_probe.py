@@ -45,7 +45,10 @@ def main():
         "S4_sigma0_below_half_lam": bool(mp.mpf(r["d=3/2,eps=m_pi"]["sigma0_over_lam"]) < mp.mpf("0.5")),
     }
     print(json.dumps(out["checks"], indent=1, default=_mpf_strict_json_default))
-    (_HERE / "bond-stiffness.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "constants (m_pi, m_N) and exp(-2d) only; never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "independent", "constants (m_pi, m_N) and exp(-2d) only; never reads q0")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="independent")
+    (_HERE / "bond-stiffness.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 main()

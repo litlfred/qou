@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:16:05.130824+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T23:15:08.871445+00:00",
+  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "assertions": [
     {
       "name": "convention_D_determinant_is_exactly_zero_at_every_precision",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 6,
   "computation": "gram-convention-d-singularity-structural",
   "scriptFile": "gram_convention_d_singularity_structural_probe.py",
-  "scriptHash": "b1e9ce25570f",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "82c60a726815",
+  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

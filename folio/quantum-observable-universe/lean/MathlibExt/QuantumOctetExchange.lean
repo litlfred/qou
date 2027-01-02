@@ -43,14 +43,14 @@ lemma bb_ext {Q : Type*} [AddCommGroup Q] [Module A Q] {f g : Vn n A ⊗[A] Vn n
 variable (q : Aˣ)
 
 lemma vv_E (i : Fin n) (a b : Fin (n + 1)) : (tensPair (vec n q) (vec n q)).E i (ve a ⊗ₜ ve b) =
-    (if a = i.succ then ((kap q i b : Aˣ) : A) • ve i.castSucc ⊗ₜ[A] ve b else 0) +
+    (if a = i.succ then ((vecKap q i b : Aˣ) : A) • ve i.castSucc ⊗ₜ[A] ve b else 0) +
       if b = i.succ then ve a ⊗ₜ[A] ve i.castSucc else 0 := by
   rw [tensor_E, vec_E_ve, vec_E_ve, vec_Kz_ve, zpow_one, tmul_smul]
   split_ifs <;> simp
 
 lemma vv_F (i : Fin n) (a b : Fin (n + 1)) : (tensPair (vec n q) (vec n q)).F i (ve a ⊗ₜ ve b) =
     (if a = i.castSucc then ve i.succ ⊗ₜ[A] ve b else 0) +
-      if b = i.castSucc then (((kap q i a)⁻¹ : Aˣ) : A) • ve a ⊗ₜ[A] ve i.succ else 0 := by
+      if b = i.castSucc then (((vecKap q i a)⁻¹ : Aˣ) : A) • ve a ⊗ₜ[A] ve i.succ else 0 := by
   rw [tensor_F, vec_F_ve, vec_F_ve, vec_Kz_ve, zpow_neg_one, ← smul_tmul']
   split_ifs <;> simp
 

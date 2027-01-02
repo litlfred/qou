@@ -20,6 +20,6 @@ lemma Reg.of_contDiff (a : ℝ) (h : ContDiff ℝ 1 η) : Reg a η := by
   obtain ⟨B, hB⟩ := (isCompact_Icc (a := 0) (b := a)).exists_bound_of_continuousOn
     (h.continuous_deriv le_rfl).continuousOn
   exact ⟨h.continuous.continuousOn, ∅, countable_empty, B, fun t ht =>
-    ⟨(h.differentiable le_rfl) t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
+    ⟨(h.differentiable (by simp)) t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
 
 end MathlibExt.KhesinClosed

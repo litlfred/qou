@@ -54,11 +54,11 @@ the crossing energy
 ([crossing energy](#def:crossing-energy)): the Hecke generator $\sigma =
 P \circ R$ has eigenvalues $(q, -q^{-1})$ on $S^{2} V \oplus \Lambda^{2}
 V$, and $\lvert q \rvert \neq \lvert {-q^{-1}} \rvert$ for $q \neq 1$.
-A positive crossing $L_{+}$ carries the eigenvalue $q$; a negative
-crossing $L_{-}$ carries $-q^{-1}$.  Parity $\mathcal{P}$ exchanges
-$L_{+} \leftrightarrow L_{-}$ but does not change $q$ --- hence
-$\mathcal{P}$-invariance forces $q = -q^{-1}$, i.e.\ $q^{2} = -1$,
-impossible on the substrate ray.  The sign-asymmetry of the eigenvalue
+On the symmetric channel a positive crossing $L_{+} = \sigma_i$
+carries the eigenvalue $q$ and a negative crossing $L_{-} =
+\sigma_i^{-1}$ carries $q^{-1}$.  Parity $\mathcal{P}$ exchanges
+$L_{+} \leftrightarrow L_{-}$, so $\mathcal{P}$-invariance forces
+$q = q^{-1}$, i.e.\ $q = 1$ on the positive ray.  The sign-asymmetry of the eigenvalue
 pair (inherited from $P|_{\Lambda^{2} V} = -\mathrm{id}$) is the
 algebraic source of P-violation; it is not a physical postulate added
 to the framework.
@@ -76,12 +76,13 @@ $\sigma_i \mapsto \sigma_i^{-1}$.
 
 **The Skein relation under parity.**
 
-The Skein relation at a single crossing:
+The Skein relation at a single crossing, with $L_+ = \sigma_i$ and
+$L_- = \sigma_i^{-1}$:
 
 $$
-  q  [L_+] -  q^{-1} [L_-]
-  = 
-  (q^{1/2} - q^{-1/2})  [L_0]
+  [L_+] - [L_-]
+  =
+  (q - q^{-1})  [L_0]
 $$
 
 Apply the mirror $\mathcal{P}$: $L_+ \mapsto L_-$,
@@ -89,29 +90,22 @@ $L_- \mapsto L_+$, $L_0 \mapsto \mathcal{P}(L_0)$.  The
 mirrored Skein relation reads:
 
 $$
-  q  [L_-] -  q^{-1} [L_+]
-  = 
-  (q^{1/2} - q^{-1/2})  [\mathcal{P}(L_0)]
+  [L_-] - [L_+]
+  =
+  (q - q^{-1})  [\mathcal{P}(L_0)]
 $$
 
 Rearranging:
 
 $$
-  q^{-1} [L_+] -  q  [L_-]
-  = 
-  -(q^{1/2} - q^{-1/2})  [\mathcal{P}(L_0)]
+  [L_+] - [L_-]
+  =
+  (q^{-1} - q)  [\mathcal{P}(L_0)]
 $$
 
-Compare with the original:
-
-$$
-  q  [L_+] -  q^{-1} [L_-]
-  = 
-  (q^{1/2} - q^{-1/2})  [L_0]
-$$
-
-These are the **same** equation if and only if $q = q^{-1}$,
-i.e., $q = 1$.
+which is the original relation at $q^{-1}$.  The coefficient of the
+smoothing changes sign, so the two are the **same** equation if and
+only if $q - q^{-1} = q^{-1} - q$, i.e. $q = q^{-1}$, i.e., $q = 1$.
 
 **Proposition.**
 *The Skein relation is invariant under parity
@@ -134,18 +128,23 @@ section SkeinMirror
 
 variable {R : Type*} [CommRing R]
 
-/-- Coefficients of `[L₊]` and `[L₋]` in the Skein relation
-    `q[L₊] − q⁻¹[L₋] = (q^{1/2} − q^{-1/2})[L₀]`, for a unit `q`. -/
+/-- Signed crossing weights `(q, −q⁻¹)` of `[L₊]` and `[L₋]` in the Skein
+    relation `[L₊] − [L₋] = (q − q⁻¹)[L₀]` (`L₊ = σᵢ`, `L₋ = σᵢ⁻¹`), read
+    on the symmetric channel, where `σᵢ` acts by `q` and `σᵢ⁻¹` by `q⁻¹`;
+    `q` is a unit. -/
 -- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def skeinCoeffs (q : Rˣ) : R × R := ((q : R), -((q⁻¹ : Rˣ) : R))
 
-/-- The mirror `𝒫 : L₊ ↔ L₋` swaps the two crossing coefficients and leaves
-    the smoothing `L₀` alone. -/
+/-- The mirror `𝒫 : L₊ ↔ L₋` swaps the two signed crossing weights and
+    leaves the smoothing `L₀` alone. -/
 -- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def skeinMirror (v : R × R) : R × R := (v.2, v.1)
 
-/-- Parity invariance: the mirrored relation is a consequence of the
-    original, i.e. its crossing coefficients are proportional to the original ones. -/
+/-- Parity invariance, read on the symmetric channel: the swapped signed
+    weights `(−q⁻¹, q)` (up to sign, the weights `(q⁻¹, −q)` at `q⁻¹` that the
+    mirror `σᵢ ↦ σᵢ⁻¹` produces) are proportional to `(q, −q⁻¹)`.  Over a
+    general ring this is `q⁴ = 1`; on the positive ray it agrees with the
+    mirrored relation being a multiple of the original (`q = 1`). -/
 -- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def SkeinParityInvariant (q : Rˣ) : Prop :=
   ∃ c : R, skeinMirror (skeinCoeffs q) = c • skeinCoeffs q
@@ -223,8 +222,9 @@ end HeckeMirror
 /-- **Parity non-conservation from the Skein relation**
     ([`prop:parity-violation-skein`]), derived from the Hecke relation over any
     ordered commutative ring, `q` a positive unit: `σ` has eigenvalues `q, −q⁻¹`;
-    its mirror `σ⁻¹` satisfies the Hecke relation at `q⁻¹`; and the Skein
-    relation is parity invariant iff `q = 1`. Replaces `parity_violation_skein`,
+    its mirror `σ⁻¹` satisfies the Hecke relation at `q⁻¹`; and the signed
+    crossing weights on the symmetric channel are parity invariant
+    (`SkeinParityInvariant`) iff `q = 1`. Replaces `parity_violation_skein`,
     whose three conjuncts were fields of `ParityViolationSkeinContext`. -/
 -- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem parity_violation_skein_of_hecke {R A : Type*} [CommRing R] [LinearOrder R]

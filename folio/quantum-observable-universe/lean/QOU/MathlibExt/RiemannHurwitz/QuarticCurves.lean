@@ -23,7 +23,7 @@ with signs, and `S₄` permutes the squares `fᵢ²`. Then `(Σ fᵢ²)²` and `
 differentials. These form a line, so the two are proportional. This is the equation of the quartic
 for `x = f₀ / f₂` and `y = f₁ / f₂`.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2 (the source cites Laing–Singerman for
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2 (the source cites Laing–Singerman for
    this step).
 -/
 
@@ -45,7 +45,11 @@ theorem finrank_adjoin_simple (x : E) [Fact (Transcendental k x)] :
       Module.finrank (RatFunc k) (Rebase k E x) := by
   have hmem : ∀ u : RatFunc k,
       (Rebase.lift (k := k) x u : E) ∈ IntermediateField.adjoin k {x} := fun u => by
-    refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨u.num, u.denom, ?_⟩
+    suffices h : ∀ y : E, y = Rebase.lift (k := k) x u → y ∈ IntermediateField.adjoin k {x} from
+      h _ rfl
+    intro y hy
+    refine (IntermediateField.mem_adjoin_simple_iff k y).2 ⟨u.num, u.denom, ?_⟩
+    rw [hy]
     conv_lhs => rw [← RatFunc.num_div_denom u]
     rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap]
     rfl
@@ -240,9 +244,11 @@ theorem exists_quartic (hg : genus k E = 3)
   obtain ⟨ω₀, W₀, hω₀, hW₀, -⟩ := exists_canonical_ratFunc k
   haveI hfin : Finite (show Subgroup (Rebase k E w ≃ₐ[k] Rebase k E w) from G) := ‹Finite G›
   -- the three differentials
-  obtain ⟨f, hf, ⟨ha0, -, ha2⟩, ⟨hb0, hb1, hb2⟩, hperm⟩ :=
-    SymmetricFour.exists_eigen (k := k) (E := Rebase k E w) (Φ := Φ)
+  have hEig := fun (Ψ : Equiv.Perm (Fin 4) →* (Rebase k E w ≃ₐ[k] Rebase k E w)) =>
+    SymmetricFour.exists_eigen (k := k) (E := Rebase k E w) (Φ := Ψ)
       (A := L k (Rebase k E w) (cotraceDiv k (Rebase k E w) W₀))
+  obtain ⟨f, hf, ⟨ha0, -, ha2⟩, ⟨hb0, hb1, hb2⟩, hperm⟩ :=
+    hEig Φ
       (fun s g hg' => smul_mem_L_cotraceDiv hH W₀ hg' (hΦG s))
       (by rw [finrank_L_cotraceDiv hω₀ hW₀, hgw]) (fun g hgL hga hgb => by
         refine eq_zero_of_fixed (E := Rebase k E w) hH hω₀ hW₀ (four.map Φ) ?_ hgL ?_
@@ -250,10 +256,10 @@ theorem exists_quartic (hg : genus k E = 3)
         · rintro _ ⟨s, -, rfl⟩; exact hΦG s
         · rintro _ ⟨s, hs, rfl⟩
           rcases hs with rfl | rfl | rfl | rfl
-          · rw [map_one]; rfl
+          · exact DFunLike.congr_fun (map_one Φ) g
           · exact hga
           · exact hgb
-          · rw [map_mul]; exact (congrArg (Φ a) hgb).trans hga
+          · exact (DFunLike.congr_fun (map_mul Φ a b) g).trans ((congrArg (Φ a) hgb).trans hga)
         · have hne : ∀ s ∈ four, s ≠ 1 → ∀ ν : curvePoints k E, Φ s • ν = ν →
               stabilizer (four.map Φ) ν ≠ ⊥ := fun s hs h1 ν hν h => by
             have h5 := (Subgroup.eq_bot_iff_forall _).1 h
@@ -269,16 +275,19 @@ theorem exists_quartic (hg : genus k E = 3)
             8 := by exact_mod_cast hS
           refine lt_of_lt_of_eq ?_ this.symm
           norm_num)
+  -- the group acts on `Rebase k E w`, whose field structure is that of `E`
+  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : Equiv.Perm (Fin 4) → (Rebase k E w ≃ₐ[k] Rebase k E w),
+      ∀ s y, Ψ s y = Φ s y := ⟨fun s => Φ s, fun _ _ => rfl⟩
   -- the invariants of degree 4
   have hinv : ∀ (F : (Fin 3 → Rebase k E w) → Rebase k E w),
-      (∀ s, ∀ p : Equiv.Perm (Fin 3), (∀ i, Φ s (f i ^ 2) = f (p i) ^ 2) →
-        Φ s (F fun i => f i ^ 2) = F fun i => f i ^ 2) →
+      (∀ s, ∀ p : Equiv.Perm (Fin 3), (∀ i, Ψ s (f i ^ 2) = f (p i) ^ 2) →
+        Ψ s (F fun i => f i ^ 2) = F fun i => f i ^ 2) →
       ∃ u : RatFunc k, algebraMap (RatFunc k) (Rebase k E w) u = F fun i => f i ^ 2 := by
     intro F hF
     refine (IsGalois.mem_range_algebraMap_iff_fixed (F := RatFunc k) _).2 fun φ => ?_
     obtain ⟨s, hs⟩ := hΦs (φ.restrictScalars k) ((hH _).2 fun u => φ.commutes u)
     obtain ⟨p, hp⟩ := hperm s
-    have h5 := hF s p hp
+    have h5 := (hΨ s _).symm.trans (hF s p fun i => (hΨ s _).trans (hp i))
     rw [hs] at h5
     exact h5
   obtain ⟨s₁, hs₁⟩ := hinv (fun g => (∑ i, g i) ^ 2) fun s p hp => by

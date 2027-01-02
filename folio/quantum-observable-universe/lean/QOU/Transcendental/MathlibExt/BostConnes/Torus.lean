@@ -63,16 +63,17 @@ theorem exists_ph_ne {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) : ∃
     exact hab (Nat.eq_of_factorization_eq ha.ne' hb.ne' h)
   have hpp : p.Prime := by
     by_contra h
-    exact hp (by rw [Nat.factorization_eq_zero_of_non_prime _ h, Nat.factorization_eq_zero_of_non_prime _ h])
+    exact hp (by rw [Nat.factorization_eq_zero_of_not_prime _ h, Nat.factorization_eq_zero_of_not_prime _ h])
   set M := a.factorization p + b.factorization p + 1 with hM
   have hM0 : M ≠ 0 := Nat.succ_ne_zero _
   have h1 := Complex.isPrimitiveRoot_exp M hM0
   let c : Circle := ⟨_, mem_sphere_zero_iff_norm.2 (h1.norm'_eq_one hM0)⟩
-  refine ⟨fun q => if q = ⟨p, hpp⟩ then c else 1, fun h => hp ?_⟩
+  obtain ⟨P, rfl⟩ : ∃ P : Nat.Primes, (P : ℕ) = p := ⟨⟨p, hpp⟩, rfl⟩
+  refine ⟨fun q => if q = P then c else 1, fun h => hp ?_⟩
   rw [ph_single, ph_single] at h
   refine h1.pow_inj (by omega) (by omega) ?_
   have h2 := congrArg (fun z : Circle => (z : ℂ)) h
-  simpa only [SubmonoidClass.coe_pow] using h2
+  simpa only [Circle.coe_pow] using h2
 
 /-- **Orthogonality.** -/
 theorem integral_ph {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) :

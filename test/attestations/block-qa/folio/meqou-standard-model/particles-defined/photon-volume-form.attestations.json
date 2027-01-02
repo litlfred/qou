@@ -1,0 +1,81 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/photon-volume-form",
+    "path": "folio/meqou-standard-model/particles-defined/photon-volume-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bcb55db18f6c",
+          "ts": "378c86ae100e",
+          "lean": "0c246a222562",
+          "lean_statement": "45225e091ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
+        "evidence": "Items 1 to 4 matched to the four conjuncts of photon_volume (vol_flip, det and form_congr at determinant one, det_smul_sq with form_smul_add, form and det of chartWeights with chartTangent). Compiles, no sorry; standard axioms only.",
+        "notes": "That the quotient by det^2 descends to projective space is read off item 3 in the text; it is not a Lean conjunct. The reviewer is the agent that wrote the text and the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "bcb55db18f6c",
+          "ts": "378c86ae100e",
+          "lean": "4d4b800996d3",
+          "lean_statement": "412e128520df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
+        "evidence": "OperatorChart.photon_volume: vol_flip is item 1; change P Q M is A M C^T written as a sum over outcomes and disc P = 1, disc Q = 1 are the determinant-one hypotheses of item 2; the scaling clause is item 3; the chart clause is item 4. form is the 4x4 determinant of the page expanded along its first row in the order 00, 10, 01, 11. Lean proves item 2 one meeting at a time, as the narrative proof does.",
+        "notes": "Written by the author of the text, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "3912b767f5a3",
+          "ts": "378c86ae100e",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
+        "evidence": "Items 1 to 4 are the clauses of OperatorChart.photon_volume, with the shear as flipChange h of determinant 1 and the quotient form as volume_smul_add. The reading as a form on projective space is stated after the items as their consequence.",
+        "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "3912b767f5a3",
+          "ts": "378c86ae100e",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:prove-cited-formal-group-results-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b58bb9ff7a6ee01689a563de02b5bd73beba1519",
+        "evidence": "Read at b9ba5cf44d05 by the thread Prove cited formal-group results in Lean. All items, the shear of determinant 1 and the quotient by det² are in photon_volume. The words 'volume form' and 'tangent vector' are the page's reading of these identities, and the page explains them.",
+        "notes": "Independent reading; relayed and recorded by the photon-pilot-wave thread. A reading verdict, not an approval to merge."
+      }
+    ]
+  }
+}

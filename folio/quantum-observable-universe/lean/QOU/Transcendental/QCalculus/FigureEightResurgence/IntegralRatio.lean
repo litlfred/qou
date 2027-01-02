@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -47,7 +48,8 @@ theorem integral_ratio : IntegrableOn (fun s : ℝ => Real.sinh (2 / 3 * s) / Re
     refine Tendsto.const_mul _ ((Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp ?_)
     refine Tendsto.const_mul_atTop (by positivity) (tendsto_atTop_mono' _ ?_
       (tendsto_id.atTop_div_const (by norm_num : (0 : ℝ) < 3)))
-    filter_upwards [eventually_ge_atTop 0] with s hs using Real.self_le_sinh_iff.2 (by positivity)
+    filter_upwards [eventually_ge_atTop 0] with s hs using
+      Real.self_le_sinh_iff.2 (div_nonneg hs (by norm_num))
   have nn : ∀ s ∈ Ioi (0 : ℝ), 0 ≤ Real.sinh (2 / 3 * s) / Real.sinh s := fun s hs => by
     have hs0 : 0 < s := hs
     exact div_nonneg (Real.sinh_nonneg_iff.2 (by positivity)) (Real.sinh_nonneg_iff.2 hs0.le)

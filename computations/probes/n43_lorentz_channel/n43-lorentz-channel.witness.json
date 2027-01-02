@@ -12,5 +12,13 @@
  "P3_leading_factor_2": true,
  "P4_tensor_leading_minus_f_and_well_(k-s)/4m2": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy Dirac reduction with scalar, vector and tensor channels; never reads q0"
+ "q0AnchorReason": "exact sympy Dirac reduction with scalar, vector and tensor channels; never reads q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:48.555570+00:00",
+ "scriptFile": "n43_lorentz_channel_probe.py",
+ "scriptHash": "ca34623a4851",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

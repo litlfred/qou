@@ -110,7 +110,7 @@ theorem caps (S : Finset Plaq3) (hS : Closed S) (k : Fin 3) (hext : ∃ p ∈ S,
       exact hcp (by cases c; cases p; simp_all)
   have hctop : c.v k = p.v k + 1 := by
     rcases hcw with h | h
-    · have := congrFun h k; simp at this; omega
+    · have := congrFun h k; (try simp at this); omega
     · have := congrFun h k
       rw [Pi.add_apply, Pi.add_apply, Pi.single_eq_same, single_ne_apply
         (by rw [hck]; exact third_ne_left _ _ (by rw [hck] at hcj; exact Ne.symm hcj))] at this
@@ -131,7 +131,7 @@ theorem caps (S : Finset Plaq3) (hS : Closed S) (k : Fin 3) (hext : ∃ p ∈ S,
       omega
   have hc'bot : c'.v k = r.v k := by
     rcases hc'w with h | h
-    · have := congrFun h k; simp at this; omega
+    · have := congrFun h k; (try simp at this); omega
     · have := congrFun h k
       rw [Pi.add_apply, Pi.single_eq_of_ne] at this
       · omega

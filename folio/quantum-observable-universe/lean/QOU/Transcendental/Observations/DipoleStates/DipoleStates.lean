@@ -47,6 +47,7 @@ theorem dipole_states {hp : 0 < p} (h : IsDipoleMeasure hp μ) {g : ℝ → ℝ}
   have hlev : ∀ n, level 1 (p / 2) n + p ^ 2 = gapP p n := fun n => by
     have : (n : ℝ) + ((1:ℕ) + 1) = n + 2 := by push_cast; ring
     rw [level, scale, gapP, this]; push_cast; ring
-  simpa only [toL2_dipole, hlev] using this
+  simp only [toL2_dipole, hlev] at this
+  exact this
 
 end QOU.Transcendental.Observations.DipoleStates

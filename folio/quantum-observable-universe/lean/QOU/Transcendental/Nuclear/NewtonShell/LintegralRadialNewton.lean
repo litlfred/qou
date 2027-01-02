@@ -18,7 +18,7 @@ theorem lintegral_radial_newton (x : E3) {f : ℝ → ℝ≥0∞} (hf : Measurab
     ∫⁻ y : E3, f ‖y‖ * ENNReal.ofReal (1 / ‖x - y‖) =
       ∫⁻ r in Ioi 0, f r * ENNReal.ofReal (shellWeight ‖x‖ r) := by
   have h := congrArg (fun μ => ∫⁻ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
+  try simp only at h
   rw [lintegral_map hf measurable_norm, lintegral_withDensity_eq_lintegral_mul _
     (measurable_newton x).ennreal_ofReal (g := fun y => f ‖y‖) (hf.comp measurable_norm),
     lintegral_withDensity_eq_lintegral_mul _ (measurable_shellWeight _).ennreal_ofReal hf] at h

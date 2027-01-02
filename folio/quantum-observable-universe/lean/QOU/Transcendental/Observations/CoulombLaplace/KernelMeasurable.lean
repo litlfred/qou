@@ -24,6 +24,6 @@ theorem kernel_measurable (k : ℕ) (z : ℂ) :
     AEStronglyMeasurable (fun r : ℝ => (r : ℂ) ^ k * Complex.exp (-(z * r)) * u r)
       (volume.restrict (Ioi 0)) :=
   ((by fun_prop : Continuous fun r : ℝ => (r : ℂ) ^ k
-    * Complex.exp (-(z * r))).aestronglyMeasurable).mul (Lp.memLp u).1
+    * Complex.exp (-(z * r))).aestronglyMeasurable).mul (Lp.memLp u).aestronglyMeasurable
 
 end QOU.Transcendental.Observations.CoulombLaplace

@@ -171,7 +171,7 @@ theorem exists_levelMesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSur
   have hin : ∀ j x, x ∈ convexHull ℝ (Set.range (S₁.triangles.P j)) → φ x = c → x ∈ convexHull ℝ {y ∈ Set.range (S₁.triangles.P j) | φ y = c} := fun j x hx h => by
     rcases o₁ j with g | g
     · exact mem_hull_plane (by rintro _ ⟨k, rfl⟩; exact g k) hx h.ge
-    · have := mem_hull_plane (φ := -φ) (c := -c) (A := Set.range (S₁.triangles.P j)) (by rintro _ ⟨k, rfl⟩; simpa using g k) hx (by simp [h])
+    · have := mem_hull_plane (φ := -φ) (c := -c) (A := Set.range (S₁.triangles.P j)) (by rintro _ ⟨k, rfl⟩; have h' : c ≤ φ (S₁.triangles.P j k) := g k; simpa using h') hx (by simp [h])
       simpa using this
   have hinZ : ∀ x ∈ Set.range S₂.pos, φ x = c → x ∈ convexHull ℝ Z := fun x hx h => by
     obtain ⟨t, k, rfl⟩ := S₂.range_pos.1 hx

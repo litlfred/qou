@@ -65,7 +65,7 @@ def toList {n : ℕ} (p : FourRowPartition n) : List ℕ :=
   [p.lam1, p.lam2, p.lam3, p.lam4]
 
 theorem toList_sorted {n : ℕ} (p : FourRowPartition n) :
-    List.Sorted (· ≥ ·) p.toList := by
+    List.Pairwise (· ≥ ·) p.toList := by
   simp [toList, p.h12, p.h23, p.h34, le_trans p.h23 p.h12,
     le_trans p.h34 p.h23, le_trans p.h34 (le_trans p.h23 p.h12)]
 
@@ -181,7 +181,7 @@ theorem fourRow_hook_shiftedPart_identity {M : Type*} [CommMonoid M] {n : ℕ}
   have hr4 : List.range 4 = [0, 1, 2, 3] := rfl
   simp only [FourRowPartition.toList, List.length_cons, List.length_nil] at h
   rw [hr4] at h
-  simpa [betaNum, Finset.prod_range_succ, mul_assoc] using h
+  simpa [betaNum, Finset.prod_range_succ, mul_assoc, FourRowPartition.toList] using h
 
 /-! ## §3. 4×4 Vandermonde & Column/Row Scaling Determinant Lemmas (`[CommRing R]`) -/
 
@@ -514,18 +514,5 @@ theorem w4Norm_mem_Ioo (hZ : IsUnit (z4 q n)) (hn : 2 ≤ n) : 0 < w4Norm q p �
   exact ⟨mul_pos (w4_pos hq hu p) h2, h1 ▸ mul_lt_mul_of_pos_right (w4_lt_z4 hq hu p hn) h2⟩
 
 end Order
-
-section OrderedField
-
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {q : Fˣ} (hq : 0 < (q : F))
-include hq
-
-/-- In an ordered field with `q > 0` all hypotheses hold. -/
-theorem w4Norm_mem_Ioo_field {n : ℕ} (hn : 2 ≤ n) (p : FourRowPartition n) :
-    0 < w4Norm q p ∧ w4Norm q p < 1 :=
-  have hu : ∀ m, 1 ≤ m → m ≤ n + 3 → IsUnit (qInt q m) := fun _ hm _ => (qInt_pos hq hm).ne'.isUnit
-  w4Norm_mem_Ioo hq hu p (z4_pos hq hu).ne'.isUnit hn
-
-end OrderedField
 
 end QOU.Nuclear.SU4FourRowHankelNormalization

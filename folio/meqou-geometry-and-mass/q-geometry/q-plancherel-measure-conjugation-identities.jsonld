@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-plancherel-measure-conjugation-identities",
+  "kind": "proposition",
+  "title": "Conjugation symmetry, fake-degree form, and unit total mass of the $q$-Plancherel measure",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-plancherel-measure-conjugation-identities"
+  ],
+  "cites": [
+    "references/feray-meliot2012"
+  ],
+  "tags": [
+    "q-plancherel",
+    "hook-length",
+    "fake-degree",
+    "partition"
+  ],
+  "leanRef": "qou:QOU.QPlancherelSymmetry.qPlancherel_identities",
+  "text": "q-plancherel-measure-conjugation-identities.md",
+  "provenance": "authored"
+}

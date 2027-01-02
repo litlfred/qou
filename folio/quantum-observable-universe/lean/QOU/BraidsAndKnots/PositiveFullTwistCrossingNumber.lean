@@ -243,7 +243,7 @@ theorem P_eq_of_close {n n' : ℕ} {w : List (Letter n)} {w' : List (Letter n')}
 /-- A positive braid `α Δ²` attains the upper end of the Morton–Franks–Williams window. -/
 theorem P_top_ne_zero {n : ℕ} (w a : List (Fin n))
     (h : wordBraid (pos w) = wordBraid (pos a) * braidFullTwist n) :
-    P n (pos w) (expSum (pos w) + n) ≠ 0 := by
+    (P n (pos w)).coeff (expSum (pos w) + n) ≠ 0 := by
   have hz : (0 : ℚ) < (qPoint : ℚ) - ((qPoint⁻¹ : ℚˣ) : ℚ) := by rw [qPoint_sub]; norm_num
   have e : wordImage (qPoint : ℚ) ((qPoint⁻¹ : ℚˣ) : ℚ) n (pos w)
       = posWord _ _ n a * stdElt n (top n) * stdElt n (top n) := by
@@ -254,7 +254,7 @@ theorem P_top_ne_zero {n : ℕ} (w a : List (Fin n))
 
 /-- The lower end of the window is attained by every positive braid. -/
 theorem P_bottom_not_mem {n : ℕ} (w : List (Fin n)) :
-    P n (pos w) ((w.length : ℤ) - n) ∉ twoAdic.F ((w.length : ℤ) - n - 1) := by
+    (P n (pos w)).coeff ((w.length : ℤ) - n) ∉ twoAdic.F ((w.length : ℤ) - n - 1) := by
   have := bottom_not_mem (Φ := twoAdic) (zinv := 2 / 3) qPoint qPoint_mem qPoint_inv_mem
     (by rw [qPoint_sub]; norm_num) two_thirds_mem one_not_mem (pos_true w)
   rwa [pos_length] at this
@@ -266,7 +266,7 @@ theorem strands_le {n n' : ℕ} (w a : List (Fin n))
     (hb : close ⟨n', b⟩ = close ⟨n, wordBraid (pos w)⟩) : n ≤ n' := by
   obtain ⟨w', rfl⟩ := wordBraid_surjective b
   have hP := P_eq_of_close hb
-  have h1 : P n (pos w) ((w.length : ℤ) - n) ≠ 0 := fun h0 =>
+  have h1 : (P n (pos w)).coeff ((w.length : ℤ) - n) ≠ 0 := fun h0 =>
     P_bottom_not_mem w (h0 ▸ (twoAdic.F _).zero_mem)
   have h2 := P_top_ne_zero w a h
   rw [← hP] at h1 h2
@@ -309,7 +309,9 @@ theorem wordBraid_finRange (n : ℕ) : wordBraid (pos (List.finRange n)) = asc (
     induction k with
     | zero => rfl
     | succ k ih => rw [asc, ih, List.range_succ, List.map_append, List.prod_append]; simp
-  rw [key, ← List.map_coe_finRange, List.map_map, wordBraid, pos, List.map_map]
+  have hr : (List.finRange n).map (fun i : Fin n => (i : ℕ)) = List.range n :=
+    List.ext_getElem (by simp) fun i _ _ => by simp
+  rw [key, ← hr, List.map_map, wordBraid, pos, List.map_map]
   congr 1
   refine List.map_congr_left fun i _ => ?_
   simp [letterBraid, gen]

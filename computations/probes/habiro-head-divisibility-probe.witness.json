@@ -1,6 +1,6 @@
 {
   "computation": "habiro-head-divisibility-probe",
-  "computedAt": "2026-10-05T14:22:04.481388+00:00",
+  "computedAt": "2027-01-02T11:31:41.746747+00:00",
   "description": "j = 2 head-divisibility criterion feeding the sorry-free Lean lemma QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd. For odd p the criterion reduces to a single integer A = a_0(-1) + 2*a_1(-1) per atom: it fires — hence Frob_p != 0 — at every odd prime not dividing A. j = 1 is vacuous for odd p because 1 - zeta_{2p} is a unit there (Norm = Phi_{2p}(1) = 1 when 2p is not a prime power), which is the head_criterion_vacuous_of_isUnit case. The closed form is cross-checked against brute-force divisibility in Z[u]/Phi_{2p}(u) at 14 primes. All arithmetic is exact; no floating point is used anywhere in this script.",
   "reference_lean": [
     "qou:QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd",
@@ -617,8 +617,8 @@
   },
   "scriptFile": "habiro_head_divisibility_probe.py",
   "scriptHash": "85cb63b8901d",
-  "scriptCommitSha": "70ce2eb5a1a8b8f1f6e2e57f67161387eeba5e99",
-  "commitSha": "21ddc42fa77458b1226f3fcd08020dcdccc58bd4",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

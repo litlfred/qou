@@ -51,7 +51,6 @@ theorem eq_top_of_cosetLen : ∀ (m : ℕ) (p : cosetIndex m),
   | m + 1, (b, j), h => by
       have h1 := cosetLen_le_top m b
       have h2 : j.val ≤ m + 1 := by have := j.isLt; omega
-      rw [cosetLen_succ, cosetLen_succ] at h
       change cosetLen m b + j.val = cosetLen m (topIndex m) + (m + 1) at h
       have hb := eq_top_of_cosetLen m b (by omega)
       have hj : j = Fin.last (m + 1) := Fin.ext (by simp; omega)
@@ -75,7 +74,7 @@ theorem top_inv (m : ℕ) : (top m)⁻¹ = top m := by
 theorem top_descent (m : ℕ) (i : Fin m) : (top m)⁻¹ i.succ < (top m)⁻¹ i.castSucc := by
   by_contra h
   have hne : (top m)⁻¹ i.castSucc ≠ (top m)⁻¹ i.succ :=
-    (top m)⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+    (top m)⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   have := ninv_adjT_mul_of_lt (top m) i (lt_of_le_of_ne (not_lt.mp h) hne)
   have := ninv_le_top m (adjT i * top m)
   omega
@@ -125,7 +124,7 @@ theorem TopPos.σ_mul (hqi : q * qi = 1) (hz : 0 < q - qi) {m : ℕ} (i : Fin m)
       have h1 : adjT i = 1 := mul_right_cancel (h.trans (one_mul _).symm)
       have h2 := congrArg (fun p : Perm (Fin (m + 1)) => p i.castSucc) h1
       simp only [adjT, swap_apply_left, Perm.coe_one, id_eq] at h2
-      exact (Fin.castSucc_lt_succ i).ne h2.symm
+      exact (Fin.castSucc_lt_succ (i := i)).ne h2.symm
     rw [σ_mul_stdElt_of_gt m _ i (top_descent m i), map_add, map_smul, map_smul,
       Finsupp.add_apply, Finsupp.smul_apply, Finsupp.smul_apply, repr_stdElt, repr_stdElt,
       if_pos rfl, if_neg hne, smul_zero, add_zero, smul_eq_mul, mul_one]
@@ -209,22 +208,22 @@ variable {K : Type*} [CommRing K] (zinv q qi : K)
 
 /-- The coefficients at the ends of two windows multiply. -/
 theorem coeff_mul_top {p r : K[T;T⁻¹]} {a b c d : ℤ} (hp : Win a b p) (hr : Win c d r) :
-    (p * r) (b + d) = p b * r d := by
-  refine AddMonoidAlgebra.mul_apply_add_eq_mul_of_uniqueAdd ?_
+    (p * r).coeff (b + d) = p.coeff b * r.coeff d := by
+  refine AddMonoidAlgebra.coeff_mul_add_of_uniqueAdd ?_
   intro x y hx hy hxy
   have h1 := (hp x hx).2
   have h2 := (hr y hy).2
   exact ⟨by linarith, by linarith⟩
 
-theorem D_one : D zinv 1 = -zinv := by
+theorem D_one : (D zinv).coeff 1 = -zinv := by
   have e : D zinv = C zinv * T (-1) - C zinv * T 1 := by rw [D, mul_sub]
   rw [e, ← single_eq_C_mul_T, ← single_eq_C_mul_T]
-  change (Finsupp.single (-1 : ℤ) zinv - Finsupp.single (1 : ℤ) zinv) 1 = _
+  change (Finsupp.single (-1 : ℤ) zinv - Finsupp.single (1 : ℤ) zinv : ℤ →₀ K) 1 = _
   rw [Finsupp.sub_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide), zero_sub]
 
-theorem D_pow_top : ∀ m : ℕ, (D zinv ^ m) (m : ℤ) = (-zinv) ^ m
+theorem D_pow_top : ∀ m : ℕ, (D zinv ^ m).coeff (m : ℤ) = (-zinv) ^ m
   | 0 => by
-      change (Finsupp.single (0 : ℤ) (1 : K)) 0 = _
+      change (Finsupp.single (0 : ℤ) (1 : K) : ℤ →₀ K) 0 = _
       rw [Finsupp.single_eq_same, pow_zero]
   | m + 1 => by
       have h := coeff_mul_top ((Win_D zinv).pow m) (Win_D zinv)
@@ -238,13 +237,13 @@ theorem ptr_coeff_zero (n : ℕ) (x : Hecke K q qi n) :
 
 /-- **The last coefficient of the window** is `(-z⁻¹)^n τ(w)`. -/
 theorem homfly_top (n : ℕ) (w : List (Letter n)) :
-    homfly zinv q qi n w (expSum w + n)
+    (homfly zinv q qi n w).coeff (expSum w + n)
       = (-zinv) ^ n * symTrace q qi n (wordImage q qi n w) := by
-  have h1 : (T (expSum w) : K[T;T⁻¹]) (expSum w) = 1 := Finsupp.single_eq_same
+  have h1 : (T (expSum w) : K[T;T⁻¹]).coeff (expSum w) = 1 := Finsupp.single_eq_same
   rw [homfly, coeff_mul_top (Win.T _) (Win_Hom zinv n _), h1, one_mul, Hom,
     Finset.sum_range_succ']
   have h0 : ∀ k ∈ Finset.range n, (C ((ptr q qi n (wordImage q qi n w)).coeff (k + 1))
-      * D zinv ^ (n - (k + 1)) * T (-((k + 1 : ℕ) : ℤ)) : K[T;T⁻¹]) (n : ℤ) = 0 := fun k hk => by
+      * D zinv ^ (n - (k + 1)) * T (-((k + 1 : ℕ) : ℤ)) : K[T;T⁻¹]).coeff (n : ℤ) = 0 := fun k hk => by
     rw [Finset.mem_range] at hk
     by_contra hne
     have hw := ((Win.C (K := K) ((ptr q qi n (wordImage q qi n w)).coeff (k + 1))).mul
@@ -255,10 +254,10 @@ theorem homfly_top (n : ℕ) (w : List (Letter n)) :
   have hc := coeff_mul_top (Win.C (K := K) ((ptr q qi n (wordImage q qi n w)).coeff 0))
     ((Win_D zinv).pow n)
   rw [mul_one, zero_add, D_pow_top] at hc
-  have hC : (C ((ptr q qi n (wordImage q qi n w)).coeff 0) : K[T;T⁻¹]) 0
+  have hC : (C ((ptr q qi n (wordImage q qi n w)).coeff 0) : K[T;T⁻¹]).coeff 0
       = (ptr q qi n (wordImage q qi n w)).coeff 0 := Finsupp.single_eq_same
-  change ((∑ k ∈ Finset.range n, _) + _ : K[T;T⁻¹]) (n : ℤ) = _
-  rw [Finsupp.add_apply, Finsupp.finset_sum_apply, Finset.sum_eq_zero h0, zero_add, Nat.sub_zero,
+  change ((∑ k ∈ Finset.range n, _) + _ : K[T;T⁻¹]).coeff (n : ℤ) = _
+  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, Finset.sum_eq_zero h0, zero_add, Nat.sub_zero,
     Nat.cast_zero, neg_zero, T_zero, mul_one, hc, hC, ptr_coeff_zero, mul_comm]
 
 end Top

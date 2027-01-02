@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. A Kummer descent in Q_{5^8} over K = Q(alpha); the substrate modulus never enters and no anchor is imported.",
  "scriptFile": "gswz_epsm_h_lift_m8_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -78,5 +78,9 @@
   "eps8_R_to_wF": 0,
   "verdict": "CGZ's descent performed explicitly at m = 8. The Kummer extension the roots generate is unramified of degree 4 over B, so L = Q_{5^8} carries everything and H is never needed in full -- the v_1 obstruction of Addendum 39 was the absence of roots in B, not the absence of a constructible lift. The descent is 12-fold and R itself is ambiguous over {0,2,4,6}, exactly as Prop 2.5(b) predicts for gcd(n, w_F) > 1; every admissible k is even, so R^{w_F} = 0 is well defined. eps_8 is therefore TRIVIAL at this place -- a value, honestly obtained, and the first in this arc from an actual descent rather than from arranging for one to be unnecessary."
  },
- "scope": "scope-(a) CONSTRUCTS CGZ's lift in one case, and corrects the framing of Addendum 39. That addendum closed the v_1 sweep at m = 3, 6 because for m = 8, 12, 24 the roots leave B = Q_25 and the lift 'flagged unchecked' would be needed. The universal Kummer extension H is never needed in full: only the subextension the roots generate, and for a unit argument with gcd(m,5) = 1 that is UNRAMIFIED. Computed: the four arguments have mu_24 dlogs 6, 12, 12, 6, images 6, 4, 4, 6 in Z/8, generating a subgroup of order 4, so [L:B] = 4 and L = Q_{5^8}, which contains both mu_8 and mu_24. The descent -- find v in B^x with P_zeta(xi)/v an 8th power in L -- is then a single class match in Z/8, and its obstruction delta(d(xi)) vanishes because d(xi) = 0 was computed exactly in K (Addendum 34). Since gcd(8, w_F) = 4 > 1 only R^{w_F} is defined, landing in {0,4}: a single bit, reported. Controls: the descent can fail (an unreachable class is exhibited), root independence holds over all 64 choices, and 1 - X is an 8th power in L -- the property that fails in B and is exactly what going up buys. Does NOT construct the lift in general: Remark 1.9 concerns arbitrary F and n, where the extension need not be unramified. Nothing wired."
+ "scope": "scope-(a) CONSTRUCTS CGZ's lift in one case, and corrects the framing of Addendum 39. That addendum closed the v_1 sweep at m = 3, 6 because for m = 8, 12, 24 the roots leave B = Q_25 and the lift 'flagged unchecked' would be needed. The universal Kummer extension H is never needed in full: only the subextension the roots generate, and for a unit argument with gcd(m,5) = 1 that is UNRAMIFIED. Computed: the four arguments have mu_24 dlogs 6, 12, 12, 6, images 6, 4, 4, 6 in Z/8, generating a subgroup of order 4, so [L:B] = 4 and L = Q_{5^8}, which contains both mu_8 and mu_24. The descent -- find v in B^x with P_zeta(xi)/v an 8th power in L -- is then a single class match in Z/8, and its obstruction delta(d(xi)) vanishes because d(xi) = 0 was computed exactly in K (Addendum 34). Since gcd(8, w_F) = 4 > 1 only R^{w_F} is defined, landing in {0,4}: a single bit, reported. Controls: the descent can fail (an unreachable class is exhibited), root independence holds over all 64 choices, and 1 - X is an 8th power in L -- the property that fails in B and is exactly what going up buys. Does NOT construct the lift in general: Remark 1.9 concerns arbitrary F and n, where the extension need not be unramified. Nothing wired.",
+ "scriptHash": "a3d40c32a1be",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:39:32.758224+00:00",
+ "durationMs": 0
 }

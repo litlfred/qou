@@ -1,0 +1,587 @@
+{
+ "QOU/Transcendental/BraidKnotOctonion/Clausen.lean": [
+  "QOU.Knot.clausen"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/F3_eps6_leading_eq_neg_2b_cubedReal.lean": [
+  "QOU.BraidKnot.b_at_one"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/FigureEightDeformedMeridianWindingReal.lean": [
+  "QOU.Transcendental.BraidKnotOctonion.FigureEightDeformedMeridianWindingReal.meridianComplex"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/FigureEightVolume/AevalKashaevRootCyclotomic.lean": [
+  "QOU.Knot.FigureEightVolume.kashaevProd",
+  "QOU.Knot.FigureEightVolume.kashaevRoot"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/GeneralPositionReal.lean": [
+  "QOU.MathlibExt.PL.coordsHomeomorph"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/InvariantNearlyKahler/SecSmul.lean": [
+  "QOU.Eightfold.ButruilleNK.ChartedAction",
+  "QOU.Eightfold.ButruilleNK.Space",
+  "QOU.Eightfold.ButruilleNK.",
+  "QOU.Eightfold.ButruilleNK.",
+  "QOU.Eightfold.ButruilleNK.base",
+  "QOU.Eightfold.ButruilleNK.homeo",
+  "QOU.Eightfold.ButruilleNK.chart",
+  "QOU.Eightfold.ButruilleNK.sec"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean": [
+  "QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal.polylogSeries"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily.lean": [
+  "QOU.BraidKnot.KeystoneHabiroRootFamily.foldValue"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/QRogersPentagonArchimedeanReal.lean": [
+  "QOU.BraidKnot.rogersLogCorrection"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/RivinSimilarityStructure/SinAnglePos.lean": [
+  "QOU.BraidKnotOctonion.RivinSimilarityStructure.SimilarityStructure"
+ ],
+ "QOU/Transcendental/BraidKnotOctonion/terms_2_6_higher_operationsReal.lean": [
+  "QOU.BraidKnot.cyclotomicRoot",
+  "QOU.BraidKnot.IsResidueAt"
+ ],
+ "QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FadellNeuwirth.lean": [
+  "QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.tent",
+  "QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.pushShift",
+  "QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.forgetLast"
+ ],
+ "QOU/Transcendental/BringsSurface/MobiusKernel.lean": [
+  "QOU.Geometry.mobiusEnergy"
+ ],
+ "QOU/Transcendental/Core/HasseControlDef.lean": [
+  "QOU.Transcendental.Core.HasseControl.PolyGrowth"
+ ],
+ "QOU/Transcendental/Core/observation_energyReal.lean": [
+  "QOU.QuantumObservableUniverse.ObservationEnergyContext.ofHasDerivAt"
+ ],
+ "QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler/DerivHalfSqSum.lean": [
+  "QOU.FluidDynamics.BeltramiSteadyEuler.px",
+  "QOU.FluidDynamics.BeltramiSteadyEuler.py",
+  "QOU.FluidDynamics.BeltramiSteadyEuler.pz",
+  "QOU.FluidDynamics.BeltramiSteadyEuler.SlicesDiff"
+ ],
+ "QOU/Transcendental/FluidDynamics/FiniteRankFlow/BlowupSolves.lean": [
+  "QOU.FluidDynamics.FiniteRankFlow.scalarModel"
+ ],
+ "QOU/Transcendental/FluidDynamics/FrozenVortex/CauchyInvariant.lean": [
+  "QOU.FluidDynamics.FrozenVortex.vform"
+ ],
+ "QOU/Transcendental/FluidDynamics/RightFields/RightDeriv.lean": [
+  "QOU.FluidDynamics.RightFields.rightDeriv"
+ ],
+ "QOU/Transcendental/FluidDynamics/levi_growth_trichotomy/GrowthExponentTrichotomy.lean": [
+  "QOU.FluidDynamics.GrowthExponent"
+ ],
+ "QOU/Transcendental/HyperbolicVolume/TopologicalGluing/Defs.lean": [
+  "QOU.HyperbolicVolume.TopologicalGluing.GluedSimplices"
+ ],
+ "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": [
+  "QOU.Information.IdealGasSiteCounting.freeEnergy"
+ ],
+ "QOU/Transcendental/InformationTheory/BraidDensity/Placement/NormSqExtend.lean": [
+  "QOU.InformationTheory.restr",
+  "QOU.InformationTheory.extendV"
+ ],
+ "QOU/Transcendental/InformationTheory/ComputationalHorizonReal.lean": [
+  "QOU.ComputationalHorizon.ofRealScale"
+ ],
+ "QOU/Transcendental/MassTheory/ConvolutionFlowFibre/HalfTwistOne.lean": [
+  "QOU.MassTheory.ConvolutionFlowFibre.halfTwist"
+ ],
+ "QOU/Transcendental/MassTheory/FigureEightConeVolume/CriticalGap.lean": [
+  "QOU.Mass.FigureEightConeVolume.IsPotential"
+ ],
+ "QOU/Transcendental/MassTheory/NuclearNormalForms.lean": [
+  "QOU.NuclearNormalForms.s_skein",
+  "QOU.NuclearNormalForms.d_ud",
+  "QOU.NuclearNormalForms.deuterium_coeff_id",
+  "QOU.NuclearNormalForms.tritium_coeff_id",
+  "QOU.NuclearNormalForms.he3_coeff_id"
+ ],
+ "QOU/Transcendental/MassTheory/SlotSinhHornSplit/OneLeSinhc.lean": [
+  "QOU.Transcendental.SlotSinhHornSplit.sinhc"
+ ],
+ "QOU/Transcendental/MathlibExt/BesselAiryReal/OneLeGammaOfTwoLe.lean": [
+  "MathlibExt.BesselAiry.besselSeriesTerm"
+ ],
+ "QOU/Transcendental/MathlibExt/BostConnes/KMSStrip.lean": [
+  "BostConnes.IsKMSFor",
+  "BostConnes.joinsSub",
+  "BostConnes.orbitSub"
+ ],
+ "QOU/Transcendental/MathlibExt/CauchyHeine/BorelDefs.lean": [
+  "Complex.CauchyHeine.IsBorelSum"
+ ],
+ "QOU/Transcendental/MathlibExt/CauchyHeine/Defs.lean": [
+  "Complex.CauchyHeine.Sectors",
+  "Complex.CauchyHeine.dom",
+  "Complex.CauchyHeine.sectorBdry",
+  "Complex.CauchyHeine.bdry"
+ ],
+ "QOU/Transcendental/MathlibExt/CauchyTransformUnique/Resolvent.lean": [
+  "MeasureTheory.CauchyTransform.res"
+ ],
+ "QOU/Transcendental/MathlibExt/ChartCellNhds.lean": [
+  "MathlibExt.ChartCellNhds.chartCells"
+ ],
+ "QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean": [
+  "MathlibExt.CitedLattice.EhrhartTheorem",
+  "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
+  "MathlibExt.CitedLattice.fccLambda",
+  "MathlibExt.CitedLattice.WatsonFCC"
+ ],
+ "QOU/Transcendental/MathlibExt/ClausenSeries.lean": [
+  "Clausen.jonquiereWrongParity"
+ ],
+ "QOU/Transcendental/MathlibExt/ConvergentSeries/Conv.lean": [
+  "ConvergentSeries.Conv"
+ ],
+ "QOU/Transcendental/MathlibExt/ConvergentSeries/Evals.lean": [
+  "ConvergentSeries.Evals"
+ ],
+ "QOU/Transcendental/MathlibExt/ConvergentSeries/SummableEv.lean": [
+  "ConvergentSeries.ev"
+ ],
+ "QOU/Transcendental/MathlibExt/Dbar/InChart.lean": [
+  "MathlibExt.Dbar.dbarIn"
+ ],
+ "QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean": [
+  "EDCoherentLocality.overlap"
+ ],
+ "QOU/Transcendental/MathlibExt/FibreRestrictTrivial.lean": [
+  "MathlibExt.FibreRestrictTrivial.restrict"
+ ],
+ "QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean": [
+  "GermStabiliserCyclic.GermAction",
+  "GermStabiliserCyclic.ofAnalytic"
+ ],
+ "QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmMinor.lean": [
+  "MathlibExt.fredholmMinor",
+  "MathlibExt.fredholmDet"
+ ],
+ "QOU/Transcendental/MathlibExt/HyperbolicAngle.lean": [
+  "MathlibExt.HyperbolicDihedral.ang"
+ ],
+ "QOU/Transcendental/MathlibExt/HyperbolicReflection/Folding/SmulEq.lean": [
+  "MathlibExt.CoxeterChamber.IsReflectionAction"
+ ],
+ "QOU/Transcendental/MathlibExt/IdealSimplexVolume/IntegrableOnBeta.lean": [
+  "MathlibExt.IdealSimplex.cubeVolume",
+  "MathlibExt.IdealSimplex.volBound"
+ ],
+ "QOU/Transcendental/MathlibExt/IdealTetrahedronConcavity.lean": [
+  "IdealTetrahedronConcavity.AngleTriple"
+ ],
+ "QOU/Transcendental/MathlibExt/ImplicitScalar/StraightenApply.lean": [
+  "MathlibExt.straighten"
+ ],
+ "QOU/Transcendental/MathlibExt/InvariantFrames/Basic.lean": [
+  "MathlibExt.InvariantFrames.structureFn",
+  "MathlibExt.InvariantFrames.stab",
+  "MathlibExt.InvariantFrames.FrameSystem"
+ ],
+ "QOU/Transcendental/MathlibExt/InvariantFrames/ConnectionNatural.lean": [
+  "MathlibExt.InvariantFrames.Geometry",
+  "MathlibExt.InvariantFrames.IsLocalAut"
+ ],
+ "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": [
+  "KZHolonomy.eArc",
+  "KZHolonomy.eArc'",
+  "KZHolonomy.genPath",
+  "KZHolonomy.genPath'"
+ ],
+ "QOU/Transcendental/MathlibExt/KhesinAsymptoticLinking.lean": [
+  "MathlibExt.KhesinAsymptoticLinking.Flow",
+  "MathlibExt.KhesinAsymptoticLinking.LinkingSetup",
+  "MathlibExt.KhesinAsymptoticLinking.segment",
+  "MathlibExt.KhesinAsymptoticLinking.loop",
+  "MathlibExt.KhesinAsymptoticLinking.lkXi",
+  "MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25"
+ ],
+ "QOU/Transcendental/MathlibExt/KhesinClosed/SurfaceNull/Proj2Surjective.lean": [
+  "MathlibExt.KhesinClosed.E3",
+  "MathlibExt.KhesinClosed.E2",
+  "MathlibExt.KhesinClosed.proj2"
+ ],
+ "QOU/Transcendental/MathlibExt/KhesinClosed/Winding/ExpSurj.lean": [
+  "MathlibExt.KhesinClosed.IsVar"
+ ],
+ "QOU/Transcendental/MathlibExt/KhesinCorrected.lean": [
+  "MathlibExt.KhesinCorrected.E3",
+  "MathlibExt.KhesinCorrected.E2",
+  "MathlibExt.KhesinCorrected.OneForm",
+  "MathlibExt.KhesinCorrected.ThreeForm",
+  "MathlibExt.KhesinCorrected.chartVec",
+  "MathlibExt.KhesinCorrected.coeff1",
+  "MathlibExt.KhesinCorrected.dCoeff",
+  "MathlibExt.KhesinCorrected.coeff3",
+  "MathlibExt.KhesinCorrected.SmoothOne",
+  "MathlibExt.KhesinCorrected.coord",
+  "MathlibExt.KhesinCorrected.SmoothField",
+  "MathlibExt.KhesinCorrected.IsVolumeForm",
+  "MathlibExt.KhesinCorrected.IsVolumeMeasure",
+  "MathlibExt.KhesinCorrected.IsPotential",
+  "MathlibExt.KhesinCorrected.IsFlow",
+  "MathlibExt.KhesinCorrected.vel",
+  "MathlibExt.KhesinCorrected.PiecewiseC1",
+  "MathlibExt.KhesinCorrected.circ",
+  "MathlibExt.KhesinCorrected.crossSign",
+  "MathlibExt.KhesinCorrected.IsLinkingNumber",
+  "MathlibExt.KhesinCorrected.Metric2",
+  "MathlibExt.KhesinCorrected.IsMetric",
+  "MathlibExt.KhesinCorrected.len",
+  "MathlibExt.KhesinCorrected.curveLength",
+  "MathlibExt.KhesinCorrected.IsPath",
+  "MathlibExt.KhesinCorrected.IsGeodesicSystem",
+  "MathlibExt.KhesinCorrected.large",
+  "MathlibExt.KhesinCorrected.Kernel",
+  "MathlibExt.KhesinCorrected.IsLinkingForm",
+  "MathlibExt.KhesinCorrected.HasInverseSquareBound",
+  "MathlibExt.KhesinCorrected.absInt",
+  "MathlibExt.KhesinCorrected.IsShortPaths",
+  "MathlibExt.KhesinCorrected.OrbitLinking",
+  "MathlibExt.KhesinCorrected.MeanLimit",
+  "MathlibExt.KhesinCorrected.IsSetting",
+  "MathlibExt.KhesinCorrected.HasLinkingNumbers",
+  "MathlibExt.KhesinCorrected.LinkingLimit",
+  "MathlibExt.KhesinCorrected.IsPathSystem",
+  "MathlibExt.KhesinCorrected.KhesinTheorem25",
+  "MathlibExt.KhesinCorrected.GeodesicsAreShort",
+  "MathlibExt.KhesinCorrected.ShortPathsTheorem",
+  "MathlibExt.KhesinCorrected.LimitsAgree",
+  "MathlibExt.KhesinCorrected.OnClosed",
+  "MathlibExt.KhesinCorrected.KhesinTheorem25Closed",
+  "MathlibExt.KhesinCorrected.GeodesicsAreShortClosed",
+  "MathlibExt.KhesinCorrected.ShortPathsTheoremCompact"
+ ],
+ "QOU/Transcendental/MathlibExt/LaplaceTest/IntegrableMulExp.lean": [
+  "LaplaceTest.IsLaplace"
+ ],
+ "QOU/Transcendental/MathlibExt/LevyContinuity/TrigPolyApprox.lean": [
+  "TrigPoly.eval"
+ ],
+ "QOU/Transcendental/MathlibExt/LineResidue/Defs.lean": [
+  "Complex.LineResidue.HasPolarPart",
+  "Complex.LineResidue.bernoulliFactor",
+  "Complex.LineResidue.localFactor"
+ ],
+ "QOU/Transcendental/MathlibExt/LocalActionJet/DifferentiableAtFderiv.lean": [
+  "MathlibExt.LocalAction.field",
+  "MathlibExt.LocalAction.fieldDeriv",
+  "MathlibExt.LocalAction.mixed"
+ ],
+ "QOU/Transcendental/MathlibExt/LogDerivMaurerCartan.lean": [
+  "MathlibExt.logDeriv"
+ ],
+ "QOU/Transcendental/MathlibExt/MeromorphicFunctionRing/EventuallyNonzeroGerm.lean": [
+  "MeroRing.NonzeroGerm",
+  "MeroRing.Generically",
+  "MeroRing.MeroAt"
+ ],
+ "QOU/Transcendental/MathlibExt/MobiusEnergy/Defs.lean": [
+  "MobiusEnergy.Arc",
+  "MobiusEnergy.IsClosedCurve",
+  "MobiusEnergy.arcLength",
+  "MobiusEnergy.integrand",
+  "MobiusEnergy.energy",
+  "MobiusEnergy.ChordRelated",
+  "MobiusEnergy.IsMobius",
+  "MobiusEnergy.view",
+  "MobiusEnergy.defect",
+  "MobiusEnergy.IsRoundCircle",
+  "MobiusEnergy.openIntegrand",
+  "MobiusEnergy.openEnergy",
+  "MobiusEnergy.IsOpenCurve",
+  "MobiusEnergy.ChordRelatedOn"
+ ],
+ "QOU/Transcendental/MathlibExt/MultipleZetaReal.lean": [
+  "MZV.compConst",
+  "MZV.mzv"
+ ],
+ "QOU/Transcendental/MathlibExt/OsgoodLemma/Defs.lean": [
+  "Complex.CircleParam",
+  "Complex.isFiniteMeasure_circleParam",
+  "Complex.isFiniteMeasure_circleParam_prod",
+  "Complex.circleKernel",
+  "Complex.torusPairing"
+ ],
+ "QOU/Transcendental/MathlibExt/PathGeneration/UnitIntervalSeg.lean": [
+  "unitInterval.seg"
+ ],
+ "QOU/Transcendental/MathlibExt/PathLebesgue.lean": [
+  "MathlibExt.segI",
+  "MathlibExt.pathHom",
+  "MathlibExt.subPath",
+  "MathlibExt.Subgroupoid.conjAnchor"
+ ],
+ "QOU/Transcendental/MathlibExt/PiecewiseSmooth/Restrict.lean": [
+  "MathlibExt.PiecewiseSmooth.pull",
+  "MathlibExt.PiecewiseSmooth.SmoothOn"
+ ],
+ "QOU/Transcendental/MathlibExt/PoincareSphere/RootOfUnity.lean": [
+  "MathlibExt.PoincareSphere.root"
+ ],
+ "QOU/Transcendental/MathlibExt/PoincareSphere/SurgeryInvariant.lean": [
+  "MathlibExt.PoincareSphere.qint",
+  "MathlibExt.PoincareSphere.framing",
+  "MathlibExt.PoincareSphere.jonesStar",
+  "MathlibExt.PoincareSphere.surgeryInvariant"
+ ],
+ "QOU/Transcendental/MathlibExt/PrincipalBundle.lean": [
+  "PrincipalBundle.IsPrincipalBundle",
+  "PrincipalBundle.LiftsOn"
+ ],
+ "QOU/Transcendental/MathlibExt/PrincipalBundle/Smoothing/Twisted.lean": [
+  "LieSmoothing.Twisted"
+ ],
+ "QOU/Transcendental/MathlibExt/PuncturedSphere.lean": [
+  "MathlibExt.PuncturedSphere.radial",
+  "MathlibExt.PuncturedSphere.incl",
+  "MathlibExt.PuncturedSphere.homotopyEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/RamanujanMaster/Defs.lean": [
+  "Complex.RamanujanMaster.Admissible",
+  "Complex.RamanujanMaster.angle",
+  "Complex.RamanujanMaster.R",
+  "Complex.RamanujanMaster.cG",
+  "Complex.RamanujanMaster.M"
+ ],
+ "QOU/Transcendental/MathlibExt/ReebFlow/BoxIsotopy/FlowsMono.lean": [
+  "MathlibExt.BoxIsotopy.Flows",
+  "MathlibExt.BoxIsotopy.Path"
+ ],
+ "QOU/Transcendental/MathlibExt/ResidueTheorem/ClosedCurve.lean": [
+  "Complex.ResidueTheorem.IsClosedCurve",
+  "Complex.ResidueTheorem.curveIntegral",
+  "Complex.ResidueTheorem.winding"
+ ],
+ "QOU/Transcendental/MathlibExt/ResidueTheorem/PrincipalPart.lean": [
+  "Complex.ResidueTheorem.IsResidue"
+ ],
+ "QOU/Transcendental/MathlibExt/RiemannSurfaceField/MapChart.lean": [
+  "RiemannSurfaceField.MeroAt"
+ ],
+ "QOU/Transcendental/MathlibExt/SaddleExpansion/Moment.lean": [
+  "GaussianSaddle.moment"
+ ],
+ "QOU/Transcendental/MathlibExt/SchlafliBessel/HasDerivAtLine.lean": [
+  "MathlibExt.BesselAiry.contour"
+ ],
+ "QOU/Transcendental/MathlibExt/SchlafliBessel/IntegrableOnCubicWeight.lean": [
+  "MathlibExt.BesselAiry.cubicWeight"
+ ],
+ "QOU/Transcendental/MathlibExt/SchlafliBessel/RayLenPos.lean": [
+  "MathlibExt.BesselAiry.rayLen"
+ ],
+ "QOU/Transcendental/MathlibExt/SchlafliBessel/SinhLeMulCosh.lean": [
+  "MathlibExt.BesselAiry.rayDir"
+ ],
+ "QOU/Transcendental/MathlibExt/SingularModuli/Series/HasSumIte.lean": [
+  "MathlibExt.SingularModuli.IsSer"
+ ],
+ "QOU/Transcendental/MathlibExt/SmoothVectors/OrbitCoe.lean": [
+  "MathlibExt.SmoothVectors.orbit"
+ ],
+ "QOU/Transcendental/MathlibExt/SphereChart/Sphere.lean": [
+  "MathlibExt.SphereChart.S3"
+ ],
+ "QOU/Transcendental/MathlibExt/SphereCoveringLift.lean": [
+  "MathlibExt.SplitSphere.polar"
+ ],
+ "QOU/Transcendental/MathlibExt/StarConvexRadial.lean": [
+  "MathlibExt.StarConvexRadial.scale",
+  "MathlibExt.StarConvexRadial.ray",
+  "MathlibExt.StarConvexRadial.complEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/StripRecursionN/Defs.lean": [
+  "Complex.StripRecursionN.Good"
+ ],
+ "QOU/Transcendental/MathlibExt/SurfaceStokes/Transport.lean": [
+  "SurfaceStokes.IsTransport"
+ ],
+ "QOU/Transcendental/MathlibExt/TopologicalSimplex.lean": [
+  "SimplexCategory.toTopObjOneHomeo",
+  "SimplexCategory.coordHomeo",
+  "SimplexCategory.toTopHomeo",
+  "SimplexCategory.toSSetCoordEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/TotalDifferential/RayEstimate.lean": [
+  "MathlibExt.TotalDifferential.Bounds"
+ ],
+ "QOU/Transcendental/MathlibExt/TwoLevelSummation/Kernel/IntegrableKMul.lean": [
+  "MathlibExt.TwoLevel.LaplaceKernel",
+  "MathlibExt.TwoLevel.laplace",
+  "MathlibExt.TwoLevel.Bdd",
+  "MathlibExt.TwoLevel.kernelNorm"
+ ],
+ "QOU/Transcendental/MathlibExt/TypeThree/Defs.lean": [
+  "TypeThree.IsModularFlow",
+  "TypeThree.spectrumOn",
+  "TypeThree.IsFixedProj",
+  "TypeThree.connesSpectrum",
+  "TypeThree.IsTypeThreeOne"
+ ],
+ "QOU/Transcendental/MathlibExt/TypeThree/Periodic.lean": [
+  "TypeThree.bdry"
+ ],
+ "QOU/Transcendental/MathlibExt/TypeThree/Transport.lean": [
+  "TypeThree.Eig",
+  "TypeThree.IsProj",
+  "TypeThree.IsPair",
+  "TypeThree.Indep",
+  "TypeThree.IsFamily"
+ ],
+ "QOU/Transcendental/MathlibExt/UpperPrimitive/DecayingBound.lean": [
+  "UpperPrimitive.Decaying"
+ ],
+ "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate.lean": [
+  "WeierstrassFactorEstimate.weierstrassFactor"
+ ],
+ "QOU/Transcendental/Molecular/SturmianDiagonalStep.lean": [
+  "QOU.Transcendental.Molecular.SturmianDiagonalStep.g",
+  "QOU.Transcendental.Molecular.SturmianDiagonalStep.Hmin"
+ ],
+ "QOU/Transcendental/Nuclear/ArgUPhaseBranchSelection.lean": [
+  "QOU.QBeta.ArgUPhaseBranchSelection.nzImVolume"
+ ],
+ "QOU/Transcendental/Nuclear/BoostFactorNZNormalization/CuspShapePos.lean": [
+  "QOU.QBeta.BoostFactorNZNormalization.cuspShape",
+  "QOU.QBeta.BoostFactorNZNormalization.cuspPotential"
+ ],
+ "QOU/Transcendental/Nuclear/EdgeShare/Endpoints.lean": [
+  "QOU.Nuclear.EdgeShareTraceNoGo.angleFraction"
+ ],
+ "QOU/Transcendental/Nuclear/EigenphaseCarrierVacuity.lean": [
+  "QOU.QBeta.EigenphaseCarrier.markovZC",
+  "QOU.QBeta.EigenphaseCarrier.eigenphase",
+  "QOU.QBeta.EigenphaseCarrier.TransferMatrixEigenphase",
+  "QOU.QBeta.EigenphaseCarrier.vacuousWitness",
+  "QOU.QBeta.EigenphaseCarrier.TransferMatrixSpectrum",
+  "QOU.QBeta.EigenphaseCarrier.rotationOfPhase",
+  "QOU.QBeta.EigenphaseCarrier.circularWitness"
+ ],
+ "QOU/Transcendental/Nuclear/FccSiteDensity.lean": [
+  "QOU.Nuclear.FccSiteDensity.siteDensity"
+ ],
+ "QOU/Transcendental/Nuclear/LadderCoeffNormalisation.lean": [
+  "QOU.QBeta.cosFactor",
+  "QOU.QBeta.ladderModel",
+  "QOU.QBeta.normalisedQuadCoeff"
+ ],
+ "QOU/Transcendental/Nuclear/N1FactorUniqueness.lean": [
+  "QOU.QBeta.N1FactorUniqueness.candidate",
+  "QOU.QBeta.N1FactorUniqueness.BarInvariant"
+ ],
+ "QOU/Transcendental/Nuclear/NewtonBallPotential.lean": [
+  "QOU.Nuclear.FccBallCoulombLimit.Newton.axialG",
+  "QOU.Nuclear.FccBallCoulombLimit.Newton.E3",
+  "QOU.Nuclear.FccBallCoulombLimit.Newton.toCoord",
+  "QOU.Nuclear.FccBallCoulombLimit.Newton.e0",
+  "QOU.Nuclear.FccBallCoulombLimit.Newton.ballPotential"
+ ],
+ "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": [
+  "QOU.Nuclear.PressureRadiusGrowth.lam0",
+  "QOU.Nuclear.PressureRadiusGrowth.PressureCellRadius"
+ ],
+ "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": [
+  "QOU.QBeta.Qsqrt3Saddle.ohtsukiKappa1",
+  "QOU.QBeta.Qsqrt3Saddle.ohtsukiKappa2",
+  "QOU.QBeta.Qsqrt3Saddle.ohtsukiKappa3",
+  "QOU.QBeta.Qsqrt3Saddle.ohtsukiKappa4"
+ ],
+ "QOU/Transcendental/Nuclear/WeylLevelLaw.lean": [
+  "QOU.Nuclear.WeylLaw.WeylLevelLaw"
+ ],
+ "QOU/Transcendental/Observations/BetheLogSeries.lean": [
+  "QOU.Observations.BetheLogSeries.J",
+  "QOU.Observations.BetheLogSeries.Gs",
+  "QOU.Observations.BetheLogSeries.T",
+  "QOU.Observations.BetheLogSeries.psi"
+ ],
+ "QOU/Transcendental/Observations/QCltEsseenSharpKernel.lean": [
+  "QOU.Observations.QCltEsseenSharpKernel.kern"
+ ],
+ "QOU/Transcendental/Observations/QCltFMN/RateEq.lean": [
+  "QOU.Observations.QCltFMN.rate"
+ ],
+ "QOU/Transcendental/Observations/collatz_three_forms.lean": [
+  "QOU.AppendixSurreals.CollatzThreeForms.contactThreshold"
+ ],
+ "QOU/Transcendental/Realisation/RealSqrt.lean": [
+  "QOU.Transcendental.Realisation.RealSqrt.instEuclideanSqrtReal"
+ ],
+ "QOU/Transcendental/SimplexShift/Defs.lean": [
+  "QOU.Archimedean.SimplexShift.factor",
+  "QOU.Archimedean.SimplexShift.shift"
+ ],
+ "QOU/Transcendental/SimplexShift/HasFDerivSoftmax.lean": [
+  "QOU.Archimedean.SimplexShift.softmax"
+ ],
+ "QOU/Transcendental/SolovayKitaev/SkewSpan.lean": [
+  "QOU.InformationTheory.wedgeOp"
+ ],
+ "QOU/Transcendental/SolovayKitaev/TangentSpace.lean": [
+  "QOU.InformationTheory.IsTangent",
+  "QOU.InformationTheory.tangentSpace"
+ ],
+ "QOU/Transcendental/StandardModel/ComptonHelicityAngular/Deriv.lean": [
+  "QOU.Transcendental.StandardModel.ComptonHelicityAngular.G"
+ ],
+ "QOU/Transcendental/StandardModel/FormBVersusCSTowerClassicalLimit.lean": [
+  "QOU.AlphaEM.ClassicalLimit.zeroMode",
+  "QOU.AlphaEM.ClassicalLimit.formBH",
+  "QOU.AlphaEM.ClassicalLimit.IsFormB",
+  "QOU.AlphaEM.ClassicalLimit.csShift",
+  "QOU.AlphaEM.ClassicalLimit.csTower",
+  "QOU.AlphaEM.ClassicalLimit.gramDiag",
+  "QOU.AlphaEM.ClassicalLimit.detGq",
+  "QOU.AlphaEM.ClassicalLimit.detGcl"
+ ],
+ "QOU/Transcendental/StandardModel/NeutronPhaseSpaceIntegral.lean": [
+  "QOU.StandardModel.NeutronPhaseSpaceIntegral.integrand",
+  "QOU.StandardModel.NeutronPhaseSpaceIntegral.f0",
+  "QOU.StandardModel.NeutronPhaseSpaceIntegral.anti"
+ ],
+ "QOU/Transcendental/StandardModel/QCDTwoLoopExactIntegralReal.lean": [
+  "QOU.Transcendental.StandardModel.qcdTwoLoopPotential"
+ ],
+ "QOU/Transcendental/StandardModel/TwoLoopRunningInvariant/HasDerivAtF.lean": [
+  "QOU.StandardModel.TwoLoopRunningInvariant.F"
+ ],
+ "QOU/Transcendental/TaylorWoodward/ShortEdgeCoefficient/HalfTanhPos.lean": [
+  "QOU.TaylorWoodward.halfTanh",
+  "QOU.TaylorWoodward.edgeRatio"
+ ],
+ "QOU/Transcendental/Topology/CirclePowCovering.lean": [
+  "QOU.Transcendental.Topology.CirclePowCovering.S1",
+  "QOU.Transcendental.Topology.CirclePowCovering.powMap",
+  "QOU.Transcendental.Topology.CirclePowCovering.root",
+  "QOU.Transcendental.Topology.CirclePowCovering.nbhd",
+  "QOU.Transcendental.Topology.CirclePowCovering.c",
+  "QOU.Transcendental.Topology.CirclePowCovering.sheet",
+  "QOU.Transcendental.Topology.CirclePowCovering.label",
+  "QOU.Transcendental.Topology.CirclePowCovering.triv"
+ ],
+ "QOU/Transcendental/Zeta/GammaGaussSpectralDual/LogMemAlgLog.lean": [
+  "QOU.Transcendental.Zeta.GammaGaussSpectralDual.algLog"
+ ],
+ "QOU/Transcendental/Zeta/KloostermanSelbergDual/NormE.lean": [
+  "QOU.Transcendental.Zeta.KloostermanSelbergDual.e"
+ ],
+ "QOU/Transcendental/Zeta/KowalskiFamilyLimit.lean": [
+  "QOU.Transcendental.Zeta.KowalskiWeylAngles.KowalskiGenericWeyl"
+ ],
+ "QOU/Transcendental/Zeta/KowalskiWeylAngles.lean": [
+  "QOU.Transcendental.Zeta.KowalskiWeylAngles.expUnit"
+ ],
+ "QOU/Transcendental/Zeta/SondowIdentity.lean": [
+  "QOU.Transcendental.Zeta.SondowIdentity.boxIntegral"
+ ],
+ "QOU/Transcendental/Zeta/ThetaInversion.lean": [
+  "QOU.Transcendental.Zeta.ThetaInversion.thetaPair"
+ ],
+ "QOU/Transcendental/Zeta/ZeroSymmetry.lean": [
+  "QOU.Transcendental.Zeta.IsNontrivialZero"
+ ]
+}

@@ -111,17 +111,17 @@ lemma Stable.Kz {L : Submodule A M} (hL : ρ.Stable L) (i : I) (z : ℤ) {x : M}
 lemma exists_proj {U C : Submodule A M} (hU : ρ.Stable U) (hC : ρ.Stable C) (h : IsCompl U C) :
     ∃ p : M →ₗ[A] U, Intertwines ρ (ρ.restrict hU) p ∧ ∀ x : U, p x = x := by
   have key : ∀ (T : Module.End A M) (hT : ∀ x ∈ U, T x ∈ U), (∀ x ∈ C, T x ∈ C) → ∀ x,
-      U.linearProjOfIsCompl C h (T x) = T.restrict hT (U.linearProjOfIsCompl C h x) := by
+      U.projectionOnto C h (T x) = T.restrict hT (U.projectionOnto C h x) := by
     intro T hT hT' x
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp (h.sup_eq_top ▸ Submodule.mem_top (x := x))
-    rw [map_add, map_add, map_add, Submodule.linearProjOfIsCompl_apply_right' h _ hz,
-      Submodule.linearProjOfIsCompl_apply_right' h _ (hT' z hz), add_zero, add_zero,
-      Submodule.linearProjOfIsCompl_apply_left h ⟨y, hy⟩,
-      Submodule.linearProjOfIsCompl_apply_left h ⟨T y, hT y hy⟩]
+    rw [map_add, map_add, map_add, Submodule.projectionOnto_apply_of_mem_right h hz,
+      Submodule.projectionOnto_apply_of_mem_right h (hT' z hz), add_zero, add_zero,
+      Submodule.projectionOnto_apply_left h ⟨y, hy⟩,
+      Submodule.projectionOnto_apply_left h ⟨T y, hT y hy⟩]
     rfl
-  exact ⟨U.linearProjOfIsCompl C h, ⟨fun i => key _ (hU.E i) (hC.E i),
+  exact ⟨U.projectionOnto C h, ⟨fun i => key _ (hU.E i) (hC.E i),
     fun i => key _ (hU.F i) (hC.F i), fun μ => key _ (hU.P μ) (hC.P μ)⟩,
-    Submodule.linearProjOfIsCompl_apply_left h⟩
+    Submodule.projectionOnto_apply_left h⟩
 
 /-- A map that is zero on the kernel of a surjective map factors through it. -/
 lemma Intertwines.exists_factor {f : M →ₗ[A] N} (hf : Intertwines ρ σ f)

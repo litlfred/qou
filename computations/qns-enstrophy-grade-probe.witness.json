@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:14:57.236021+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:11:57.970013+00:00",
+  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "assertions": [
     {
       "name": "Model B (Gevrey smooth data) is grade-0 regular (α ≈ 0)",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2305,
+  "durationMs": 4512,
   "computation": "qns-enstrophy-grade-probe",
   "scriptFile": "qns_enstrophy_grade_probe.py",
-  "scriptHash": "714b5c35817e",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "47e4c0348dda",
+  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -48,15 +48,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -99,5 +99,7 @@
     "sigma": "0.5",
     "qint_convention": "one-sided (q^k-1)/(q-1), matches Lean qInt",
     "finding": "alpha_A=1.3351 (exceeds-grade1-cap); alpha_B=-0.0389 (grade0-regular). See per-eps omega + eps*omega traces for the surreal criterion."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exploratory q-NS enstrophy scaling over q = 1 + eps ladder; no substrate q0 read"
 }

@@ -38,7 +38,7 @@ theorem frullani {b e : ℂ} (hb : b ∈ cutImag) (h0 : 0 < (b * e).re) (h1 : 0 
       have h3 : HasDerivAt (fun x : ℝ => -((b + I * (x : ℂ)) * e * s)) (-(I * e * s)) x := by
         have := ((((hasDerivAt_id x).ofReal_comp.const_mul I).const_add b).mul_const e).mul_const
           (s : ℂ) |>.neg
-        simpa using this
+        simpa [Pi.neg_def] using this
       refine (h3.cexp.neg.div_const (s : ℂ)).congr_deriv ?_
       field_simp
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h2 (by

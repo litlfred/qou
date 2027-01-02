@@ -237,7 +237,7 @@ theorem exists_poly_basis {F : Finset (Fin n)} (hF : GoodBasis (vec s) F) {u : (
         ({z | HalfOpenAt (vec s) F y (pt z t)}.ncard : ℚ) =
           (countPoly d (walls F e) (boxPts_finite hfin _)).eval (t : ℚ) := fun he hey t ht => by
     obtain ⟨h1, h2⟩ := ncard_slice hI hnat hint (walls F _) (boxPts_finite hfin _) ht
-    rw [halfOpenAt_eq_image hF.1 he hey t, Set.ncard_image_of_injOn (toPt_injOn hF.1 _ t)]
+    rw [halfOpenAt_eq_image hF.1 he hey t, Set.InjOn.ncard_image (toPt_injOn hF.1 _ t)]
     exact ⟨h1.image _, h2⟩
   refine ⟨countPoly d (walls F c) (boxPts_finite hfin _),
     countPoly d (walls F (-c)) (boxPts_finite hfin _), countPoly_coeff_pos hnat _ _,

@@ -160,7 +160,7 @@ theorem exists_open_pair {S Z : Type*} [Finite S] [DecidableEq S] [TopologicalSp
     · exact absurd hz (lt_irrefl _)
   obtain ⟨e, ce, ce'⟩ := exists_unpinch (K := Point (Fin 3) ℝ 2) hp hμ.surj (φ := φ)
     (τ := fun s a => a.map (τ s)) (fun s => hmap _) (fun s => (hφ s).1) (fun s a => by
-      dsimp only
+      (try dsimp only)
       rw [mapmap, (hφ s).2, inv_mul_cancel]; rfl) (A := fun s => s = s₀ ∨ s = s₁) hA ch cg cG h0 g0 hgn
     (fun s a _ => hGg s a) hGn hpos (fun s s' a a' e he => sq s a s' a' e he) r
   refine ⟨fun z => h z + g z, ch.add cg, fun z => le_add_of_nonneg_right (g0 z), fun a _ ha => ?_, e, ce, ce'⟩

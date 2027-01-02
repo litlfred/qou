@@ -1,4 +1,5 @@
 {
+ "scriptFile": "radii_probe.py",
  "id": "coulomb-fcc-site-radii",
  "prereg": "PREREGISTRATION.md",
  "comparison_data": {

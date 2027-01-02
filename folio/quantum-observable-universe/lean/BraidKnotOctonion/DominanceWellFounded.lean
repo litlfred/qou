@@ -75,7 +75,7 @@ variable {μ : YoungDiagram}
 argument order matches `lexGtOn` — the first argument is the *greater* one. -/
 def domGtOn (a b : Specht.Tabloid μ) : Prop := domRel b a ∧ b ≠ a
 
-instance instIsIrreflDomGtOn : IsIrrefl (Specht.Tabloid μ) (domGtOn (μ := μ)) :=
+instance instIsIrreflDomGtOn : Std.Irrefl (domGtOn (μ := μ)) :=
   ⟨fun _ h => h.2 rfl⟩
 
 instance instIsTransDomGtOn : IsTrans (Specht.Tabloid μ) (domGtOn (μ := μ)) := by

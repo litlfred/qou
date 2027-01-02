@@ -39,7 +39,7 @@ Primitives (sgn, dim, χ, y, RSK) copied verbatim from
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
-import sys, json, math, time, ast
+import sys, json, time, ast
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collections import defaultdict
@@ -61,9 +61,16 @@ def conjugate(lam):
     if not lam: return ()
     return tuple(sum(1 for p in lam if p > i) for i in range(lam[0]))
 def sgn_conjugate_parabolic(lam):
-    return math.prod((-1)**(p*(p-1)//2) for p in conjugate(lam))
+    r = 1
+    for p in conjugate(lam):
+        r *= (-1)**(p*(p-1)//2)
+    return r
 def dim_sn(lam):
-    n = sum(lam); num = math.factorial(n); den = 1
+    n = sum(lam)
+    num = 1
+    for i in range(2, n + 1):
+        num *= i
+    den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
             arm = lam[i]-j-1

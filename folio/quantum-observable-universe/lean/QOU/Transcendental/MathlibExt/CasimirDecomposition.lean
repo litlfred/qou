@@ -23,6 +23,8 @@ Archimedean step: T3 `CasimirDecomposition.exists_add_eq`
 
 namespace MathlibExt.CasimirDecomposition
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open Set Function MeasureTheory Filter SmoothVectors EquivariantForms EquivariantDecomposition
   LieCohomology
 open scoped Topology InnerProductSpace TensorProduct

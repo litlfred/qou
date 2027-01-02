@@ -1,0 +1,7 @@
+[The strength of the line](#prop:strength-of-the-line) is a statement about crossings. Two more steps lead from it to the weak mixing angle, and both are readings that this paper does not derive.
+
+**From crossings to couplings.** *Premise: the double crossing of two strands is the exchange of the gauge fields*, with the same $q$ for the weak field and for hypercharge, as in [what is missing for the weak mixing angle](#meqou-annexes:rem:weak-mixing-angle-what-is-missing). For a real $q > 0$ with $q \neq 1$ and a positive $\mu$, one line carries the hypercharge $1/(6m)$, and two hypercharges $Y$ and $Y'$ cross by $\mu^{36 m^2\, YY'} = q^{\frac65 YY'}$. In the notation of that remark $r = \tfrac35$, so $\sin^2\theta_W = r/(1 + r) = \tfrac38$. The value does not depend on $q$. It belongs to the scale at which the crossing is read, and not to the $Z$ mass.
+
+**From the angle to electric charge.** The exponent of a full turn of two states has a part along the electric charge $Q = T_3 + Y$. With $2\,T_3 T_3' + \tfrac65\, YY'$ for one crossing, the part along $Q Q'$ has the coefficient $c$ with $1/c = \tfrac12 + \tfrac56$, so $c = \tfrac34$. This is the angle again, since $\sin^2\theta_W = c/2$. It is not a value of the fine-structure constant.
+
+**What could replace the clause.** Counted with equal weights over one generation, the squares of the charges give the same ratio, if the strengths of all crossings are one common constant divided by these sums. Equal weights and the common constant are then the premises in place of the clause.

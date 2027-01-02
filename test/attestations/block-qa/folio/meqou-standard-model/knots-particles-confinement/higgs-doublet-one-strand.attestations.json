@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/higgs-doublet-one-strand",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/higgs-doublet-one-strand"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "105d0e3430bf",
+          "ts": "f5c227545f18",
+          "lean": "7118465e0b04",
+          "lean_statement": "1a659e51c2fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7da3257c563e4b0400cb29222c5159670dcbe37d",
+        "evidence": "Lean higgs_doublet_one_strand states the four items in order: one_strand_doublet, diagonal_weights, power_diagonal, power_not_left. sigma^k is written through coeffs with pow_eq.",
+        "notes": "Narrative proof follows the Lean: exchange of two strands, recursion of the coefficients, positivity for q > 1."
+      }
+    ]
+  }
+}

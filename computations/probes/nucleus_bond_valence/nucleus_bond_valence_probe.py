@@ -37,11 +37,18 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import itertools
 import json
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - i + 1) // i
+    return res
 from pathlib import Path
 
 import mpmath as mp
@@ -264,7 +271,7 @@ def _run_main():
         "checks": [{"name": n, "pass": bool(o)} for n, o in checks],
         "allPassed": all_ok,
     }
-    atomic_write_json(HERE / "nucleus-bond-valence.witness.json", out, indent=1, ensure_ascii=True)
+    atomic_write_json(HERE / "nucleus-bond-valence.witness.json", _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=True)
     return 0 if all_ok else 1
 
 

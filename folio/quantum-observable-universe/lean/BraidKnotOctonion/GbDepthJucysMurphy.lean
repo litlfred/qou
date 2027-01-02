@@ -40,7 +40,7 @@ theorem card_qJM_eigenvalues_eq_gbDepth {R : Type*} [CommRing R] [Nontrivial R] 
     (hN : μ.cells.card = n + 1) (T : QOU.Mathlib.StandardYoungTableau μ) :
     ((Finset.range (n + 1)).image fun k =>
       seminormalRepOf q qi hqi hg n hN (qJM R q qi n k) T T).card = gbDepth μ := by
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinj : Function.Injective fun c : ℤ => rzpow q (2 * c) := fun a b h => by
     have := rzpow_injective hq hg h
     omega

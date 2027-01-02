@@ -37,4 +37,7 @@ with mp.workdps(max(70, mp.mp.dps)):  # COMPUTE_DPS (qou_substrate.precision: 70
                              "cross_term_needed": mp.nstr(x - prod, 15)}
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     print("CODATA (printed only): Q_beta 0.78233 MeV, m_n-m_p 1.29333 MeV")
-    atomic_write_json(Path(__file__).parent / "qbeta-nonproduct-window.witness.json", {"description": "Addendum 5: window for a non-product final-state trace", "q0Anchor": "proton", **out}, indent=2, ensure_ascii=True)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {"description": "Addendum 5: window for a non-product final-state trace", "q0Anchor": "proton", **out}
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    atomic_write_json(Path(__file__).parent / "qbeta-nonproduct-window.witness.json", _payload, indent=2, ensure_ascii=True)

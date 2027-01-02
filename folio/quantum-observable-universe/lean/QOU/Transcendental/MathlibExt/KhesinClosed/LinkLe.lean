@@ -104,7 +104,7 @@ theorem link_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     have h1 := Finset.single_le_sum (f := fun z : s => |ρ' z|) (fun _ _ => abs_nonneg _)
       (Finset.mem_univ z)
     have h2 := le_abs_self (ρ' z)
-    simp only [r]; dsimp only at h1; linarith
+    simp only [r]; linarith
   have key : ∀ σ σ' : Fin K → s, ∃ (R : Fin K → ℝ) (C : ℝ≥0∞), C ≠ ⊤ ∧ (∀ j, ρ (σ j) < R j) ∧
       ∀ a ∈ 𝒜, NearNet d δ (fun j => (σ' j : M)) a → ∀ b ∈ ℬ, NearNet d δ (fun j => (σ j : M)) b →
         ∀ n : ℤ, Link μ a b n → ENNReal.ofReal |(n : ℝ)| ≤
@@ -134,9 +134,9 @@ theorem link_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
   have na := near a (st₁ a ha) σ' hσ'
   have nb := near b (st₂ b hb) σ hσ
   refine (hle σ σ' a ha na b hb nb n hn).trans (mul_le_mul' ?_ (add_le_add le_rfl ?_))
-  · exact (Finset.single_le_sum (f := fun σ' => C σ σ') (fun _ _ => zero_le _)
+  · exact (Finset.single_le_sum (f := fun σ' => C σ σ') (fun _ _ => zero_le)
       (Finset.mem_univ σ')).trans (Finset.single_le_sum (f := fun σ => ∑ σ', C σ σ')
-        (fun _ _ => zero_le _) (Finset.mem_univ σ))
+        (fun _ _ => zero_le) (Finset.mem_univ σ))
   · let f : (Fin K → s) × (Fin K → s) × Fin K → ℝ≥0∞ := fun i =>
       dG (l (i.1 i.2.2)) (R i.1 i.2.1 i.2.2) a b + swingAt (κ (i.1 i.2.2)) r a (b (grid K i.2.2))
     have h1 : turning (fun j => l (σ j)) (fun j => κ (σ j)) (R σ σ') r a b ≤
@@ -153,10 +153,10 @@ theorem link_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     change _ ≤ ∑ i, f i
     rw [Fintype.sum_prod_type]
     refine le_trans ?_ (Finset.single_le_sum (f := fun σ => ∑ y : (Fin K → s) × Fin K, f (σ, y))
-      (fun _ _ => zero_le _) (Finset.mem_univ σ))
+      (fun _ _ => zero_le) (Finset.mem_univ σ))
     beta_reduce
     rw [Fintype.sum_prod_type]
-    exact Finset.single_le_sum (f := fun σ' => ∑ j, f (σ, σ', j)) (fun _ _ => zero_le _)
+    exact Finset.single_le_sum (f := fun σ' => ∑ j, f (σ, σ', j)) (fun _ _ => zero_le)
       (Finset.mem_univ σ')
 
 end

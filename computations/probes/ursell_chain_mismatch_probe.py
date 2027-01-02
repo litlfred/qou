@@ -93,9 +93,18 @@ inside f-strings for display.
 import datetime
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction as F
-from math import comb
 from pathlib import Path
+import re as _re
+
+
+def _fdec(x: F) -> Decimal:
+    return Decimal(x.numerator) / Decimal(x.denominator)
+
+
+def _fe(x: F, spec: str) -> str:
+    return _re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(_fdec(x), spec))
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -113,7 +122,7 @@ R_MEASURED = F(950815, 1483044)
 
 def pair_count(A: int) -> int:
     """Pairs among A objects -- what the Ursell inversion charges for."""
-    return comb(A, 2)
+    return A * (A - 1) // 2
 
 
 def chain_bond_count(A: int) -> int:
@@ -204,7 +213,7 @@ def main() -> int:
         all(b_ratio_of_bond_counts(1, n3) <= 0
             for n3 in range(0, pair_count(3) + 1)),
         f"b3/b2 = n(3) - 3 <= 0 for every n(3) <= C(3,2) = {pair_count(3)}; "
-        f"measured is +{float(R_MEASURED):.10f} > 0, so NO uniform pairwise-"
+        f"measured is +{_fdec(R_MEASURED):.10f} > 0, so NO uniform pairwise-"
         "bond model reaches it")
 
     # the escape, measured rather than asserted
@@ -215,10 +224,10 @@ def main() -> int:
     print(f"     all-pairs with A=3 bond w and deuteron bond w_d:")
     print(f"       b3/b2 = 3 w/w_d - 3 , positive iff w/w_d > 1")
     print(f"     to hit the measured value needs w/w_d = {w_over_wd_needed} "
-          f"= {float(w_over_wd_needed):.10f}")
+          f"= {_fdec(w_over_wd_needed):.10f}")
     chk("nonuniform_escape_is_open",
         r_at_needed == R_MEASURED and w_over_wd_needed > 1,
-        f"w/w_d = {float(w_over_wd_needed):.6f} (> 1) reproduces the measured "
+        f"w/w_d = {_fdec(w_over_wd_needed):.6f} (> 1) reproduces the measured "
         "value exactly, so non-uniformity is not excluded HERE -- but see "
         "check 6: this is the corpus's already-recorded w(2)/w(1), and its "
         "single-ratio (Markov-power) mechanism is already REFUTED in qou-edt7")
@@ -233,16 +242,16 @@ def main() -> int:
         r = F(c["b3_over_b2"])
         d = abs(r + 1)
         dists[c["channel"]] = d
-        print(f"     {c['channel']:<30} b3/b2={float(r):>10.6f}  "
-              f"|r+1|={float(d):.6f}")
+        print(f"     {c['channel']:<30} b3/b2={_fdec(r):>10.6f}  "
+              f"|r+1|={_fdec(d):.6f}")
 
     additive = [v for k, v in dists.items() if not k.startswith("ch1")]
     ch1 = [v for k, v in dists.items() if k.startswith("ch1")][0]
     chk("three_additive_channels_sit_at_minus_one",
         all(d < F(1, 10) for d in additive) and ch1 > F(1, 10),
-        f"ch3/ch4/ch5 all within {float(max(additive)):.4f} of -1 (the "
+        f"ch3/ch4/ch5 all within {_fdec(max(additive)):.4f} of -1 (the "
         f"identity), while ch1 -- the SHIPPED, non-additive channel -- is "
-        f"{float(ch1):.4f} away and is NOT explained by it")
+        f"{_fdec(ch1):.4f} away and is NOT explained by it")
 
     # -- 6. cross-check against the corpus value this duplicates -------
     print()
@@ -253,13 +262,13 @@ def main() -> int:
         if a["name"] == "bond_strengthens_from_z1_to_z2":
             recorded = F(a["computed"])
     rel = abs(w_over_wd_needed - recorded) / recorded
-    print(f"     recorded w(2)/w(1) = {float(recorded):.16f}  (60 dps, "
+    print(f"     recorded w(2)/w(1) = {_fdec(recorded):.16f}  (60 dps, "
           f"coordination-weight-rise-and-turnover.witness.json)")
-    print(f"     check 4  w/w_d     = {float(w_over_wd_needed):.16f}")
-    print(f"     relative difference = {float(rel):.3e}")
+    print(f"     check 4  w/w_d     = {_fdec(w_over_wd_needed):.16f}")
+    print(f"     relative difference = {_fe(rel, '.3e')}")
     chk("check4_ratio_is_the_recorded_coordination_weight_ratio",
         rel < F(1, 1000000),
-        f"agree to {float(rel):.2e} -- the same quantity by two routes (my "
+        f"agree to {_fe(rel, '.2e')} -- the same quantity by two routes (my "
         "input is a rounded AME ratio; theirs is not). This is CORROBORATION "
         "of a recorded number, NOT a new one; see the retraction above")
 
@@ -315,7 +324,7 @@ def main() -> int:
             "its own reasons. Check 5 measures that separation rather than "
             "assuming it.",
             "NON-UNIFORM bond values are NOT excluded. w/w_d = "
-            f"{float(w_over_wd_needed):.6f} reproduces the measured value "
+            f"{_fdec(w_over_wd_needed):.6f} reproduces the measured value "
             "exactly, and that is the surviving direction.",
             "The cap n(3) <= 3 assumes a SIMPLE pairwise bond set. A carrier "
             "with genuine 3-body terms, or with multiplicity on a bond, is "

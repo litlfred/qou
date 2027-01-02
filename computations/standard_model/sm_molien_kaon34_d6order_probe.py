@@ -31,6 +31,9 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from collections import defaultdict
 import sys
@@ -61,7 +64,7 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_mK_charged_MeV": "493.677",
     "pdg2024_mPi_charged_MeV": "139.57039",
     "flag2024_ms_over_mud_2GeV": "27.42",
-    "pdg2024_mZ_GeV": "91.1876",
+    "pdg2024_mZ_GeV": _NI.str("M_Z_GEV_PDG2024"),
 }
 
 DER_WTS: tuple[tuple[int, int], ...] = ((1, 1), (1, -1), (-1, 1), (-1, -1))

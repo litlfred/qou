@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.AssociatorLaws.BlockEnd
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteClass
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Knizhnik–Zamolodchikov associator deforms symmetric monoidal categories
 
@@ -31,7 +34,7 @@ variable (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   [MonoidalPreadditive C] [MonoidalLinear ℂ C]
   [∀ X Y : C, Module.Finite ℂ (X ⟶ Y)]
 
-instance (X : C) : Module.Finite ℂ (End X) := inferInstanceAs (Module.Finite ℂ (X ⟶ X))
+instance (X : C) : Module.Finite ℂ (End X) := Module.Finite.equiv (End.linearEquiv (R := ℂ) (X := X)).symm
 
 /-- `End X` as a finite-dimensional algebra. -/
 def endAlg (X : C) : FiniteAlg.{v} := ⟨End X⟩
@@ -52,16 +55,18 @@ noncomputable def ofFinite : CatAssociator C where
     intro X Y f hf r
     cases hf with
     | right X Z =>
+      refine End.ext ?_
       change (r • 𝟙 X) ▷ Z = r • 𝟙 (X ⊗ Z)
       simp
     | left W X =>
+      refine End.ext ?_
       change W ◁ (r • 𝟙 X) = r • 𝟙 (W ⊗ X)
       simp)).toAssociatorOn
   Joint {X Y} A A' := Ψ.Adm (X := pairAlg C X Y) (A, A') ∧
     Ψ.Adm (X := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y (A, A'))
   e_comp {X Y} f A A' _ _ h := by
     have c := Ψ.commute (X := endAlg (Mat_ C) (blockObj X Y)) (Ψ.mem_dom _)
-      ((offDiag_comm f A A').2 h)
+      ((offDiag_comm f A.asHom A'.asHom).2 h)
     have m := Ψ.map (X := pairAlg C X Y) (Y := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y)
       (blockHom_scalar X Y) (A, A') (Ψ.mem_dom _)
     have p1 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C X) (RingHom.fst _ _)
@@ -69,12 +74,12 @@ noncomputable def ofFinite : CatAssociator C where
     have p2 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C Y) (RingHom.snd _ _)
       (fun _ => rfl) (A, A') (Ψ.mem_dom _)
     have c' := (offDiag_comm f _ _).1 ((congrArg (fun z => Commute (offDiag f) z) m).mpr c)
-    exact (congrArg (fun z : X ⟶ X => z ≫ f) p1).symm.trans
-      (c'.trans (congrArg (fun z : Y ⟶ Y => f ≫ z) p2))
+    exact (congrArg (fun z : End X => z.asHom ≫ f) p1).symm.trans
+      (c'.trans (congrArg (fun z : End Y => f ≫ z.asHom) p2))
   Φ_comp {X Y} f A B A' B' hA hB hA' hB' jA jB h h' := by
     have c := Ψ.commute_Φ (X := endAlg (Mat_ C) (blockObj X Y)) jA.2 jB.2
-      ((offDiag_comm f A A').2 h)
-      ((offDiag_comm f B B').2 h')
+      ((offDiag_comm f A.asHom A'.asHom).2 h)
+      ((offDiag_comm f B.asHom B'.asHom).2 h')
     have m := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y)
       (blockHom_scalar X Y) (A, A') (B, B') jA.1 jB.1 jA.2 jB.2
     have p1 := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg C X) (RingHom.fst _ _) (fun _ => rfl)
@@ -82,8 +87,8 @@ noncomputable def ofFinite : CatAssociator C where
     have p2 := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg C Y) (RingHom.snd _ _) (fun _ => rfl)
       (A, A') (B, B') jA.1 jB.1 hA' hB'
     have c' := (offDiag_comm f _ _).1 ((congrArg (fun z => Commute (offDiag f) z) m).mpr c)
-    exact (congrArg (fun z : X ⟶ X => z ≫ f) p1).symm.trans
-      (c'.trans (congrArg (fun z : Y ⟶ Y => f ≫ z) p2))
+    exact (congrArg (fun z : End X => z.asHom ≫ f) p1).symm.trans
+      (c'.trans (congrArg (fun z : End Y => f ≫ z.asHom) p2))
 
 /-- **The Knizhnik–Zamolodchikov associator** of a `ℂ`-linear monoidal category with
 finite-dimensional spaces of morphisms. -/
@@ -93,7 +98,7 @@ variable [SymmetricCategory C]
 
 /-- If `t` lies in a nilpotent tensor ideal, its endomorphisms are admissible for `ofFinite`. -/
 noncomputable def finiteFamily (I : InfBraiding C) (N : NilIdeal C)
-    (ht : ∀ X Y : C, I.t X Y ∈ N.J (X ⊗ Y) (X ⊗ Y)) : AdmFamily (ofFinite C Ψ) I :=
+    (ht : ∀ X Y : C, (I.t X Y).asHom ∈ N.J (X ⊗ Y) (X ⊗ Y)) : AdmFamily (ofFinite C Ψ) I :=
   have key : ∀ (Z : FiniteAlg.{v}) (a : Z.carrier), IsNilpotent a → Ψ.Adm (X := Z) a :=
     fun Z _ h => Ψ.adm_of_nonResonant (nonResonant_of_isNilpotent (fun k hk => by
       have := (IsUnit.mk0 (k : ℂ) (Nat.cast_ne_zero.2 hk.ne')).map (algebraMap ℂ Z.carrier)

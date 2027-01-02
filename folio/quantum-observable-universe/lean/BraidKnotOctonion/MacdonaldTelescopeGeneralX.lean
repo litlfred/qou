@@ -136,7 +136,7 @@ theorem sum_dim_schurElement_rowLens_eq (r n : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
     have hsch : schurElement Q (Q ^ r) ν.1.rowLens
         = QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1 := by
       rw [WenzlSchurElementBridge.schurElement_eq_schurPrincipal r Q hQ0 ν.1.rowLens
-            ν.1.rowLens_sorted ν.1.pos_of_mem_rowLens,
+            ν.1.rowLens_sorted.pairwise ν.1.pos_of_mem_rowLens,
           YoungDiagram.ofRowLens_to_rowLens_eq_self]
     have hwz : QOU.SchurWeyl.wenzlWeight r Q ν.1
         * QOU.SchurWeyl.levelBracket r Q ^ ν.1.cells.card

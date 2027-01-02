@@ -6,7 +6,7 @@ import MathlibExt.FilteredSkewNoetherian
 import Mathlib.Algebra.RingQuot
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Adjoin.Polynomial
+import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 

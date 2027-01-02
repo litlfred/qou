@@ -270,7 +270,7 @@ theorem exists_affine_match (hE : finrank ℝ E = 3) {φ φ' : E →ₗ[ℝ] ℝ
           (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
       have d2 : d 2 = 0 := by
         rw [d0, d1, zero_smul, zero_smul, zero_add, zero_add] at hd
-        exact (smul_eq_zero.1 hd).resolve_right hv
+        exact (eq_zero_or_eq_zero_of_smul_eq_zero hd).resolve_right hv
       intro i; fin_cases i
       exacts [d0, d1, d2]
     let b := basisOfLinearIndependentOfCardEqFinrank li (by simp [hE])

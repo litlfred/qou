@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-05T17:02:35.555589+00:00",
-  "commitSha": "cf3287f17df1c7d1af93b4579b10284d797490da",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T13:46:53.526668+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "assertions": [
     {
       "name": "alpha5_factorises_exactly_as_budget_times_average",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 14,
   "computation": "alpha5-jm-crossatom-budget",
   "scriptFile": "alpha5_jm_crossatom_budget_probe.py",
   "scriptHash": "a57186e831fc",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

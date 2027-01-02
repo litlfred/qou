@@ -110,7 +110,7 @@ import QOU.BringsSurface.SubstrateClockUniqueness
 
 namespace QOU.AlgebraicSubstrate.SubstrateClock
 
-variable {M : Type*} [AddCommMonoid M] {K : Type*} [Field K]
+variable {M : Type*} [AddCommMonoid M] {K : Type*} [CommRing K]
 
 /-- **Primary conjecture (open — NO instance; §3b-tax).** ATOMICITY of
 the substrate's computation monoid — the formal content of
@@ -271,7 +271,7 @@ NOT supplied (unchanged honest residual): the analytic fields
 (`positive`, `integrable`) of the (REP) class and the classical
 Carleman–Stieltjes determinacy theorem. -/
 theorem borel_identification_core_of_atomicity
-    [CharZero K] [PlanckStepAtomicity M]
+    [IsDomain K] [CharZero K] [PlanckStepAtomicity M]
     (Tb Ts : M → K) (hb : IsClock Tb) (hs : IsClock Ts)
     (N : ℕ → K) (ς : K)
     (hrep : ∀ lam : K, (∀ a : M, Tb a = lam * Ts a) →

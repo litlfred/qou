@@ -68,9 +68,12 @@
  "G1": "holds",
  "q0Anchor": "independent",
  "q0AnchorReason": "reads no value of q0: exact rational Dirac alpha^2 Z^4 centroid coefficients",
- "engine": "python",
- "computedAt": "2026-12-26T15:36:07.919656+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:48:03.646465+00:00",
  "scriptFile": "r0_dirac.py",
- "scriptHash": "ac6c4519882b",
- "commitSha": "1c3606885db7dbd0051c4325f7a8aff1032f21e4"
+ "scriptHash": "a18fe6ceffe3",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

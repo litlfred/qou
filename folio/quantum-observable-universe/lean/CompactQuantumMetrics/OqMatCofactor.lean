@@ -120,7 +120,7 @@ theorem coeff_insert_min {p : R} {m i : Fin n} {I : Finset (Fin n)} (hm : ∀ i 
   have hmI : m ∉ I := fun h => lt_irrefl _ (hm m h)
   by_cases h : i ∈ I
   · rw [coeff_of_not_disjoint p (by simp [h]), coeff_of_not_disjoint p (by simp [h]), mul_zero]
-  · rw [coeff_of_disjoint p (by simp [h, hi.ne]), coeff_of_disjoint p (by simp [h]),
+  · rw [coeff_of_disjoint p (by simp [h, hi.ne, hi.ne']), coeff_of_disjoint p (by simp [h]),
       inv_singleton_left, inv_singleton_left, Finset.filter_insert, if_pos hi,
       Finset.card_insert_of_notMem (by simp [hmI]), pow_succ']
 

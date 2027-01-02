@@ -207,5 +207,13 @@
    "thetaDeg": "147.910816136734025543336190362",
    "closesAt3": false
   }
- ]
+ ],
+ "scriptFile": "q_triangle_orbit.py",
+ "scriptHash": "cb25604121c2",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:37.765121+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

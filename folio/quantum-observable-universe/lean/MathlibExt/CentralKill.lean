@@ -2,6 +2,9 @@ import MathlibExt.AlternatingCoordinates
 import MathlibExt.ConfigurationClass
 import MathlibExt.GroupHomologyPermutation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Group extensions with central elements that kill the homology of the kernel
 
@@ -29,9 +32,9 @@ noncomputable section
 
 /-- The connecting maps are natural for a homomorphism of groups. -/
 theorem map_δ {H : Type u} [Group H] (f : G →* H) {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k H)}
-    (hS : S.ShortExact) (hS' : S'.ShortExact) (τ₁ : S.X₁ ⟶ (Action.res _ f).obj S'.X₁)
-    (τ₂ : S.X₂ ⟶ (Action.res _ f).obj S'.X₂) (τ₃ : S.X₃ ⟶ (Action.res _ f).obj S'.X₃)
-    (h₁ : τ₁ ≫ (Action.res _ f).map S'.f = S.f ≫ τ₂) (h₂ : τ₂ ≫ (Action.res _ f).map S'.g = S.g ≫ τ₃)
+    (hS : S.ShortExact) (hS' : S'.ShortExact) (τ₁ : S.X₁ ⟶ (Rep.resFunctor f).obj S'.X₁)
+    (τ₂ : S.X₂ ⟶ (Rep.resFunctor f).obj S'.X₂) (τ₃ : S.X₃ ⟶ (Rep.resFunctor f).obj S'.X₃)
+    (h₁ : τ₁ ≫ (Rep.resFunctor f).map S'.f = S.f ≫ τ₂) (h₂ : τ₂ ≫ (Rep.resFunctor f).map S'.g = S.g ≫ τ₃)
     (i j : ℕ) (hij : j + 1 = i) :
     δ hS i j hij ≫ groupHomology.map f τ₁ j = groupHomology.map f τ₃ i ≫ δ hS' i j hij := by
   let φ : S.map (chainsFunctor k G) ⟶ S'.map (chainsFunctor k H) :=
@@ -73,13 +76,12 @@ theorem fixedMap_conj (S : Subgroup G) (C : Rep k G) (n : ℕ) (g : G) (c : S �
     (𝟙 _) (fixedHom S C y) n
   refine (congrArg (fun φ => φ.hom z) e').symm.trans ?_
   have hf : S.subtype.comp c = (MulAut.conj g).toMonoidHom.comp S.subtype := MonoidHom.ext hc
-  have key : ∀ (f f' : S →* G) (_ : f = f') (φ : Rep.trivial k S k ⟶ (Action.res _ f).obj C)
-      (φ' : Rep.trivial k S k ⟶ (Action.res _ f').obj C), φ.hom.hom (1 : k) = φ'.hom.hom (1 : k) →
+  have key : ∀ (f f' : S →* G) (_ : f = f') (φ : Rep.trivial k S k ⟶ (Rep.resFunctor f).obj C)
+      (φ' : Rep.trivial k S k ⟶ (Rep.resFunctor f').obj C), φ.hom (1 : k) = φ'.hom (1 : k) →
         (groupHomology.map f φ n).hom z = (groupHomology.map f' φ' n).hom z := by
     rintro f _ rfl φ φ' hφ
     refine congrArg (fun ψ => (groupHomology.map f ψ n).hom z) ?_
-    ext1
-    exact ModuleCat.hom_ext (LinearMap.ext_ring hφ)
+    exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext_ring hφ))
   refine key _ _ hf _ _ ?_
   change (1 : k) • (y : C) = C.ρ g ((1 : k) • (x : C))
   rw [one_smul, one_smul, hy]
@@ -164,14 +166,14 @@ theorem op_listRep (g : G) (z : List (Via π) →₀ k) :
   rw [map_smul, listRep_comm]
 
 /-- The operator on the chains of length `n`. -/
-def opC (n : ℕ) : chainRep k (hG π) n ⟶ chainRep k (hG π) n where
-  hom := ModuleCat.ofHom ((op k π c a).restrict (op_mem k π c a n))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (op_listRep k π c a g z.1))
+def opC (n : ℕ) : chainRep k (hG π) n ⟶ chainRep k (hG π) n :=
+  Rep.ofHom ⟨(op k π c a).restrict (op_mem k π c a n),
+    fun g => LinearMap.ext fun z => Subtype.ext (op_listRep k π c a g z.1)⟩
 
 /-- The operator on the cycles of length `n`. -/
-def opZ (n : ℕ) : cycRep k (hG π) n ⟶ cycRep k (hG π) n where
-  hom := ModuleCat.ofHom ((op k π c a).restrict (op_mem_cyc k π c a n))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (op_listRep k π c a g z.1))
+def opZ (n : ℕ) : cycRep k (hG π) n ⟶ cycRep k (hG π) n :=
+  Rep.ofHom ⟨(op k π c a).restrict (op_mem_cyc k π c a n),
+    fun g => LinearMap.ext fun z => Subtype.ext (op_listRep k π c a g z.1)⟩
 
 /-- The operator on the exact sequence of the cycles. -/
 def opS (n : ℕ) : cycSequence k (hT π) (hG π) n ⟶ cycSequence k (hT π) (hG π) n where
@@ -179,24 +181,22 @@ def opS (n : ℕ) : cycSequence k (hT π) (hG π) n ⟶ cycSequence k (hT π) (h
   τ₂ := opC k π c a (n + 1)
   τ₃ := opZ k π c a n
   comm₁₂ := rfl
-  comm₂₃ := Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z =>
+  comm₂₃ := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z =>
     Subtype.ext (bdry_op k π c a z.1)))
 
 theorem nilOp_zero (hc : ∑ j, c j = 1) : nilHom k (hG π) trivial ≫ opZ k π c a 0 = nilHom k (hG π) trivial :=
-  Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun r => Subtype.ext (by
+  Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun r => Subtype.ext (by
     change op k π c a (single [] r) = single [] r
     rw [op_apply]
     simp only [listRep_single, List.map_nil, ← Finset.sum_smul, hc, one_smul])))
 
 /-- The quotient map on the cycles, along `π`. -/
-def toL (n : ℕ) : cycRep k (hG π) n ⟶ (Action.res _ π).obj (cycRep k (hL π) n) where
-  hom := ModuleCat.ofHom LinearMap.id
-  comm _ := rfl
+def toL (n : ℕ) : cycRep k (hG π) n ⟶ (Rep.resFunctor π).obj (cycRep k (hL π) n) :=
+  Rep.ofHom ⟨LinearMap.id, fun _ => rfl⟩
 
 /-- The quotient map on the chains, along `π`. -/
-def toLC (n : ℕ) : chainRep k (hG π) n ⟶ (Action.res _ π).obj (chainRep k (hL π) n) where
-  hom := ModuleCat.ofHom LinearMap.id
-  comm _ := rfl
+def toLC (n : ℕ) : chainRep k (hG π) n ⟶ (Rep.resFunctor π).obj (chainRep k (hL π) n) :=
+  Rep.ofHom ⟨LinearMap.id, fun _ => rfl⟩
 
 /-- `H_q(G; Z_n) → H_q(L; Z_n)`. -/
 def quot (n q : ℕ) : groupHomology (cycRep k (hG π) n) q →ₗ[k] groupHomology (cycRep k (hL π) n) q :=
@@ -206,10 +206,9 @@ theorem quot_zero_injective (hπ : Function.Surjective π) (n : ℕ) (y : groupH
     (hy : quot k π n 0 y = 0) : y = 0 := by
   obtain ⟨z, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π (cycRep k (hG π) n))).1 inferInstance y
   let φ : cycRep k (hL π) n ⟶ Rep.trivial k L (groupHomology (cycRep k (hG π) n) 0) :=
-    { hom := ModuleCat.ofHom (H0π (cycRep k (hG π) n)).hom
-      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => by
-        obtain ⟨g, rfl⟩ := hπ g
-        exact proj_rho (cycRep k (hG π) n) g x) }
+    Rep.ofHom ⟨(H0π (cycRep k (hG π) n)).hom, fun g => LinearMap.ext fun x => by
+      obtain ⟨g, rfl⟩ := hπ g
+      exact proj_rho (cycRep k (hG π) n) g x⟩
   have h₁ : quot k π n 0 ((H0π (cycRep k (hG π) n)).hom z) = (H0π (cycRep k (hL π) n)).hom z :=
     congrArg (fun F => F.hom z) (H0π_comp_map (A := cycRep k (hG π) n) (B := cycRep k (hL π) n) π (toL k π n))
   have h₂ := coinv_π k (cycRep k (hL π) n) φ z
@@ -264,19 +263,18 @@ def orbits (hπ : Function.Surjective π) : OrbitData G (Pt π n) {l : List (Via
     rw [hg, mul_inv_cancel_left]
 
 /-- The chains as a permutation module. -/
-def ofPt : Rep.ofMulAction k G (Pt π n) ⟶ chainRep k (hG π) (n + 1) where
-  hom := ModuleCat.ofHom (LinearMap.codRestrict _
+def ofPt : Rep.ofMulActionFinsupp k G (Pt π n) ⟶ chainRep k (hG π) (n + 1) :=
+  Rep.ofHom ⟨(LinearMap.codRestrict _
     (lmapDomain k k fun x : Pt π n => x.1 :: x.2.1) fun z => by
       induction z using Finsupp.induction_linear with
       | zero => rw [map_zero]; exact zero_mem _
       | add x y hx hy => rw [map_add]; exact add_mem hx hy
       | single x r =>
         rw [lmapDomain_apply, mapDomain_single]
-        exact single_mem_supported k r ⟨trivial, congrArg (· + 1) x.2.2⟩)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (by
+        exact single_mem_supported k r ⟨trivial, congrArg (· + 1) x.2.2⟩), fun g => (LinearMap.ext fun z => Subtype.ext (by
     change mapDomain _ (mapDomain (g • ·) z) = listRep k G (Via π) g (mapDomain _ z)
     rw [listRep_apply, ← mapDomain_comp, ← mapDomain_comp]
-    rfl))
+    rfl))⟩
 
 /-- The inverse of `ofPt`, on lists. -/
 def split : List (Via π) → Pt π n
@@ -286,7 +284,7 @@ def split : List (Via π) → Pt π n
 
 theorem split_cons (x : Pt π n) : split π n (x.1 :: x.2.1) = x := dif_pos x.2.2
 
-theorem ofPt_bijective : Function.Bijective (ofPt k π n).hom.hom := by
+theorem ofPt_bijective : Function.Bijective (ofPt k π n).hom := by
   constructor
   · intro x y h
     have h' := congrArg (mapDomain (split π n)) (congrArg Subtype.val h)
@@ -306,8 +304,7 @@ theorem ofPt_bijective : Function.Bijective (ofPt k π n).hom.hom := by
     exact ⟨w, Subtype.ext hw⟩
 
 theorem hmap_ofPt_surjective (q : ℕ) : Function.Surjective (hmap (ofPt k π n) q) := by
-  have h : IsIso (ofPt k π n).hom := (ConcreteCategory.isIso_iff_bijective _).2 (ofPt_bijective k π n)
-  have : IsIso (ofPt k π n) := Action.isIso_of_hom_isIso _
+  have : IsIso (ofPt k π n) := (ConcreteCategory.isIso_iff_bijective _).2 (ofPt_bijective k π n)
   exact ((ModuleCat.epi_iff_surjective ((functor k G q).map (ofPt k π n))).1 inferInstance)
 
 variable {n}
@@ -442,9 +439,9 @@ theorem iterate_eq_zero (q : ℕ) (hq : q ≤ m) (n : ℕ) (y : groupHomology (c
     exact e₂.trans ((congrArg _ e).trans (map_zero _))
 
 /-- The value of a cycle of length `0`. -/
-def cycNil : cycRep k (hG π) 0 ⟶ Rep.trivial k G k where
-  hom := ModuleCat.ofHom (Finsupp.lapply [] ∘ₗ Submodule.subtype _)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => by
+def cycNil : cycRep k (hG π) 0 ⟶ Rep.trivial k G k :=
+  Rep.ofHom ⟨Finsupp.lapply [] ∘ₗ Submodule.subtype _,
+    fun g => (LinearMap.ext fun z => by
     obtain ⟨w, hw⟩ : ∃ r, z.1 = single [] r := by
       refine ⟨z.1 [], Finsupp.ext fun l => ?_⟩
       by_cases hl : l = []
@@ -453,7 +450,7 @@ def cycNil : cycRep k (hG π) 0 ⟶ Rep.trivial k G k where
         by_contra h'
         exact hl (List.length_eq_zero_iff.1 (z.2.1 (mem_support_iff.2 h')).2)
     change (listRep k G (Via π) g z.1) [] = z.1 []
-    rw [hw, listRep_single, List.map_nil])
+    rw [hw, listRep_single, List.map_nil])⟩
 
 include hπ hg h in
 /-- **Central elements that kill the homology of the kernel.** Let `π : G → L` be surjective, let
@@ -478,7 +475,8 @@ theorem homologyMap_injective (hc : ∑ j, c j = 1) (q : ℕ) (hq : q ≤ m) :
       rw [Function.iterate_succ_apply', hi, ← hmap_comp, nilOp_zero k π c _ hc]
   rw [h₃] at h₂
   have h₄ : nilHom k (hG π) trivial ≫ cycNil k π = 𝟙 (Rep.trivial k G k) :=
-    Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun r => single_eq_same (a := ([] : List (Via π)))))
+    Rep.hom_ext (Representation.IntertwiningMap.ext
+      (LinearMap.ext fun r => single_eq_same (a := ([] : List (Via π)))))
   have h₅ := congrArg (hmap (cycNil k π) q) h₂
   rw [← hmap_comp, h₄, map_zero] at h₅
   exact (homologyMap_id k q y).symm.trans h₅

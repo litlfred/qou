@@ -20,7 +20,7 @@ variable {T : ℝ}
 theorem integral_kern (hT : 0 < T) : ∫ y, kern T y = 1 := by
   set f : ℝ → ℂ := fun t => (tri T t : ℂ)
   have hF : ∀ w, 𝓕 f w = ((2 * π * kern T (-2 * π * w) : ℝ) : ℂ) := fun w => by
-    rw [fourierIntegral_real_eq_integral_exp_smul, ← integral_exp_tri hT]
+    rw [fourier_real_eq_integral_exp_smul, ← integral_exp_tri hT]
     refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
     simp only [f, smul_eq_mul]
     push_cast; ring_nf
@@ -29,10 +29,10 @@ theorem integral_kern (hT : 0 < T) : ∫ y, kern T y = 1 := by
     rw [show 𝓕 f = fun w => ((2 * π * kern T (-2 * π * w) : ℝ) : ℂ) from funext hF]
     exact (((integrable_kern hT).comp_mul_left' hc).const_mul _).ofReal
   have hfi : Integrable f := (integrable_tri hT).ofReal
-  have hinv := hfi.fourier_inversion hFi
+  have hinv := hfi.fourierInv_fourier_eq hFi
     (Complex.continuous_ofReal.comp (continuous_tri (T := T))).continuousAt
     (v := 0)
-  rw [fourierIntegralInv_eq'] at hinv
+  rw [fourierInv_eq'] at hinv
   simp only [inner_zero_right, mul_zero, ofReal_zero, zero_mul, Complex.exp_zero, one_smul,
     hF, f, tri_zero, ofReal_one] at hinv
   have e : ∫ v : ℝ, ((2 * π * kern T (-2 * π * v) : ℝ) : ℂ)

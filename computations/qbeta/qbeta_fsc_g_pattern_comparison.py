@@ -58,13 +58,15 @@ from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 Q_PINNING = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 
 
-def _is_root_of_unity(z: complex, tol: float = 1e-9, max_order: int = 100) -> bool:
+def _is_root_of_unity(z, tol=None, max_order: int = 100) -> bool:
     """Test if a complex number is a root of unity within tol.
 
     A root of unity satisfies |z| = 1 AND z^n = 1 for some small n.
     Returns False if |z| differs from 1 by more than tol.
     """
-    if abs(abs(z) - 1.0) > tol:
+    if tol is None:
+        tol = mpf("1e-9")
+    if abs(abs(z) - 1) > tol:
         return False
     for n in range(1, max_order + 1):
         if abs(z**n - 1) < tol:
@@ -120,7 +122,7 @@ def main() -> None:
     print("=" * 72)
     print("FSC pattern: 1/α_EM = q · [9]_q · [10]_q (pure cyclotomic)")
     print("=" * 72)
-    print(f"  α_EM via cyclotomic form: 1/(q·[9]·[10]) = {float(fsc_value):.6e}")
+    print(f"  α_EM via cyclotomic form: 1/(q·[9]·[10]) = {mp.nstr(fsc_value, 7)}")
     print(f"  α_EM CODATA               ≈ 7.297e-3")
     print(f"  Roots of [n]_q are nth roots of unity (cyclotomic)")
     print()
@@ -130,7 +132,7 @@ def main() -> None:
     print("=" * 72)
     print("G pattern: G(q) = q²/(q-1)⁴ in q-natural units")
     print("=" * 72)
-    print(f"  G(q_0) (q-natural) = {float(G_value):.4f}")
+    print(f"  G(q_0) (q-natural) = {mp.nstr(G_value, 6)}")
     print(f"  G_Planck = 1 identically (Planck-unit normalisation absorbs q)")
     print(f"  Poles at q = 0, 1; no other roots → q-rational structure")
     print()
@@ -165,8 +167,8 @@ def main() -> None:
     sqrt2 = mp.sqrt(2)
     root_plus = 1 + sqrt2
     root_minus = 1 - sqrt2
-    root_plus_is_rou = _is_root_of_unity(complex(float(root_plus), 0))
-    root_minus_is_rou = _is_root_of_unity(complex(float(root_minus), 0))
+    root_plus_is_rou = _is_root_of_unity(mp.mpc(root_plus, 0))
+    root_minus_is_rou = _is_root_of_unity(mp.mpc(root_minus, 0))
     factor_is_cyclotomic = root_plus_is_rou and root_minus_is_rou
 
     print(f"  |1+√2| = {mp.nstr(abs(root_plus), 8)}, |1−√2| = {mp.nstr(abs(root_minus), 8)}")

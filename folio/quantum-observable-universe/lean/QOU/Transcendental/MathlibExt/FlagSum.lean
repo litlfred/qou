@@ -20,6 +20,8 @@ namespace MathlibExt.FlagCycle
 open Set Finsupp MathlibExt.LinearSimplices MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.SubdivisionCone MathlibExt.Smearing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The sum over the flags.** -/
 theorem sum_flags_straight {Γ Y S F ι : Type} {G : Type*} [Group Γ] [TopologicalSpace Y] [MulAction Γ Y] [ContinuousConstSMul Γ Y] [SMul Γ S]
     [Fintype F] [DecidableEq F] [AddCommGroup G] (s : Straight Γ Y) {ε : F → ℤ} {v : F → S} {p q : F → Fin 3 → Y} (h : Flags Γ ε v p q)
@@ -91,6 +93,6 @@ theorem sum_flags_straight {Γ Y S F ι : Type} {G : Type*} [Group Γ] [Topologi
     rw [pow_zero, pow_one, one_smul, neg_smul, one_smul, sub_eq_add_neg])
   have e1 := hR _ (le_max_left R R')
   rw [hR' _ (le_max_right R R'), neg_neg] at e1
-  simpa only [hL, hL', vstr] using e1
+  simpa only [hL, hL', vstr, Matrix.cons_val_fin_one] using e1
 
 end MathlibExt.FlagCycle

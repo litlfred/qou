@@ -1,6 +1,7 @@
 import MathlibExt.LocalLatticeIndex
 import MathlibExt.FlagBasis
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Lattices between `ϖ L₀` and `L₀`, and subspaces of the residue space
@@ -35,7 +36,7 @@ theorem ι_apply (y : Fin N → O) (i : Fin N) : ι O K N y i = algebraMap O K (
 
 variable (O N) in
 /-- Reduction modulo the maximal ideal. -/
-def π : (Fin N → O) →ₗ[O] (Fin N → k) :=
+noncomputable def π : (Fin N → O) →ₗ[O] (Fin N → k) :=
   LinearMap.pi fun i => (IsScalarTower.toAlgHom O O k).toLinearMap.comp (LinearMap.proj i)
 
 theorem π_apply (y : Fin N → O) (i : Fin N) : π O N y i = IsLocalRing.residue O (y i) := rfl
@@ -58,7 +59,7 @@ theorem ι_mem_L₀ (y : Fin N → O) : ι O K N y ∈ L₀ O K N := mem_L₀_if
 
 variable (K) in
 /-- The lattice of a subspace of the residue space. -/
-def lat (U : Submodule k (Fin N → k)) : Submodule O (Fin N → K) :=
+noncomputable def lat (U : Submodule k (Fin N → k)) : Submodule O (Fin N → K) :=
   ((U.restrictScalars O).comap (π O N)).map (ι O K N)
 
 theorem mem_lat {U : Submodule k (Fin N → k)} {x : Fin N → K} :

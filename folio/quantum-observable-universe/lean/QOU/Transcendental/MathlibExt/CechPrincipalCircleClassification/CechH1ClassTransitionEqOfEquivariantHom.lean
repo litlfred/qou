@@ -6,6 +6,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechPrincipalCircleClassification`, step 3 of 9: `cechH1Class_transition_eq_of_equivariantHom`
 
@@ -54,7 +57,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
   have hφ_nat : ∀ {V' V : Opens X} (k : V' ⟶ V) (p : P.carrier.obj (op V)),
       φV V' (P.carrier.map k.op p) = Q.carrier.map k.op (φV V p) := by
     intro V' V k p
-    exact congr_fun (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
+    exact CategoryTheory.types_congr_hom (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
       Over.mk (homOfLE le_top : V' ⟶ ⊤) ⟶ Over.mk (homOfLE le_top : V ⟶ ⊤)).op) p
   have hφ_smul : ∀ (V : Opens X) (a : (contPresheaf X G ⋙ forget GrpCat).obj (op V))
       (p : P.carrier.obj (op V)),
@@ -90,9 +93,9 @@ theorem cechH1Class_transition_eq_of_equivariantHom
     have hgq : Q.torsor.action.smul (op T) ((contPresheaf X G).map b.op (g q)) baseQ =
         φV T (P.carrier.map (b ≫ σ₁.f q).op (s₁ q.1)) := by
       dsimp only [baseQ]
-      rw [op_comp, FunctorToTypes.map_comp_apply]
+      rw [op_comp, Functor.map_comp_apply]
       erw [← Q.torsor.action.map_smul b.op (g q) (Q.carrier.map (σ₂.f q).op (s₂ q.2))]
-      rw [torsorQuot_spec Q, ← hφ_nat b, ← FunctorToTypes.map_comp_apply, ← op_comp]
+      rw [torsorQuot_spec Q, ← hφ_nat b, ← Functor.map_comp_apply, ← op_comp]
     -- Simplify `trans_Q • baseQ`:
     have htrQ : Q.torsor.action.smul (op T)
         ((pullOneCocycle 𝒰₂.obj σ₂.r σ₂.f (toOneCocycle (transition Q s₂))).ev p q a b) baseQ =
@@ -100,9 +103,10 @@ theorem cechH1Class_transition_eq_of_equivariantHom
       transition_spec Q s₂ p.2 q.2 (a ≫ σ₂.f p) (b ≫ σ₂.f q)
     rw [hgq, htrQ, ← hφ_smul T]
     erw [transition_spec P s₁ p.1 q.1 (a ≫ σ₁.f p) (b ≫ σ₁.f q)]
-    simp only [op_comp, FunctorToTypes.map_comp_apply]
+    simp only [op_comp, Functor.map_comp_apply]
     erw [← Q.torsor.action.map_smul a.op (g p) (Q.carrier.map (σ₂.f p).op (s₂ p.2))]
     rw [torsorQuot_spec Q, ← hφ_nat a]
+    rfl
   have heq_mul :
       (pullOneCocycle 𝒰₁.obj σ₁.r σ₁.f (toOneCocycle (transition P s₁))).ev p q a b *
         (contPresheaf X G).map b.op (g q) =

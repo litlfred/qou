@@ -23,7 +23,8 @@ noncomputable section
 
 theorem tendsto_thD : Tendsto thD (comap Complex.im atTop) (𝓝 0) := by
   obtain ⟨x, -, h3, h4, h2⟩ := tendsto_th
-  simpa [thD] using ((h2.mul h3).mul h4).pow 8
+  show Tendsto (fun τ => (th2 τ * th3 τ * th4 τ) ^ 8) _ _
+  simpa using ((h2.mul h3).mul h4).pow 8
 
 end
 

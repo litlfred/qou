@@ -48,7 +48,7 @@ theorem exp_neg_le_norm_canonicalProduct {ι : Type*} {a : ι → ℂ} (p : ℕ)
         linarith
     _ = ∏ i ∈ s, Real.exp (-(K * ‖z / a i‖ ^ σ)) := Real.exp_sum _ _
     _ ≤ ∏ i ∈ s, ‖weierstrassFactor p (z / a i)‖ :=
-        Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le)
+        Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le)
           (fun i _ => exp_neg_le_norm_weierstrassFactor_div p hσ0 hpσ hσp (ha i) hz (hsep i))
 
 end QOU.Mathlib.HadamardMinimumModulus

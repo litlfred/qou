@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+fraction",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T23:24:14.374150+00:00",
-  "commitSha": "52197462f5c4df377e39b9584fadb453bd77d2a9",
+  "computedAt": "2027-01-02T14:51:19.990443+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "stanley_jack_plancherel_specialization_and_cauchy_norm_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "jack-beta-derivative-stein-transfer",
   "scriptFile": "jack_beta_derivative_stein_transfer_probe.py",
   "scriptHash": "ac5717d31144",
-  "scriptCommitSha": "52197462f5c4df377e39b9584fadb453bd77d2a9",
+  "scriptCommitSha": "7bfe13ffa68fe1ae1a4cf6637a7e9faff62b0228",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -74,7 +74,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

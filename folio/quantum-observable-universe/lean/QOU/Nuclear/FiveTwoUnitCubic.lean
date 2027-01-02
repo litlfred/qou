@@ -20,7 +20,10 @@ one application of the intermediate value theorem:
 * `beta_rel`, `gamma_rel`, `two_fifths_lt`, `W_nonneg_of_disc_nonneg`,
   `real_root_neg_of_ne` — the relations that carry the sign argument;
 * `unitCubic_deriv_mul`, `unitCubic_deriv_ge`, `unitCubic_deriv_ne_zero` —
-  `∂p/∂y ≥ 7/4` at the real root.
+  `∂p/∂y ≥ 7/4` at the real root;
+* `levelSeven_eq_unitCubic`, `levelSeven_has_pos_root`, `levelSeven_other_roots_neg` — at
+  `c = −1` the cubic is the level-7 cubic `y³ + 2y² − y − 1`, with one root in `(0,1)` and
+  the others negative (moved from `QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge`).
 
 The explicit other two roots (`otherRoots`, built with `Real.sqrt`), their
 continuity, and the `Im(x·y)` sign lemmas stay in the Transcendental module.
@@ -248,5 +251,31 @@ theorem unitCubic_deriv_ne_zero {c t : ℝ} (ht0 : 0 < t) (ht1 : t < 1)
   intro h
   rw [h] at this
   linarith
+
+/-! ### The level-7 cubic at `c = −1`
+
+Moved here from `QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge` (strangler ratchet
+`transcendental-per-theorem`), unchanged: they are statements about `unitCubic` and its real
+roots, and `unitCubic` lives in this file. -/
+
+/-- The level-7 cubic is `unitCubic (−1)` — the curve at `x = −1`, the endpoint
+of the transport arc. -/
+theorem levelSeven_eq_unitCubic (y : ℝ) : unitCubic (-1) y = y ^ 3 + 2 * y ^ 2 - y - 1 := by
+  unfold unitCubic; ring
+
+/-- **Non-vacuity.** The level-7 cubic really does have one root in `(0,1)` and
+two negative ones — reusing `exists_root_mem_Ioo` at `c = −1`, where
+`unitCubic (−1)` *is* this cubic. So `corr_sum_eq_neg_pi_sq` is not about an
+empty configuration. -/
+theorem levelSeven_has_pos_root : ∃ t ∈ Set.Ioo (0 : ℝ) 1, t ^ 3 + 2 * t ^ 2 - t - 1 = 0 := by
+  obtain ⟨t, ht, h⟩ := exists_root_mem_Ioo (-1)
+  exact ⟨t, ht, by rwa [levelSeven_eq_unitCubic] at h⟩
+
+/-- And every other real root is negative — `real_root_neg_of_ne` at `c = −1`. -/
+theorem levelSeven_other_roots_neg {t r : ℝ} (ht0 : 0 < t) (ht1 : t < 1)
+    (hpt : t ^ 3 + 2 * t ^ 2 - t - 1 = 0) (hpr : r ^ 3 + 2 * r ^ 2 - r - 1 = 0)
+    (hne : r ≠ t) : r < 0 :=
+  real_root_neg_of_ne (c := -1) (by norm_num) ht0 ht1
+    (by rwa [levelSeven_eq_unitCubic]) (by rwa [levelSeven_eq_unitCubic]) hne
 
 end QOU.QBeta.FiveTwoDeformedSaddle

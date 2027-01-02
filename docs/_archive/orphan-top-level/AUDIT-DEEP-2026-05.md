@@ -126,7 +126,7 @@ the trust basis from `derivation_chain.py`, and the audit verdict.
 
 * **Block**: `def:categorical-braid-action`,
   `def:braid-monoidal-functor`
-  (`folio/quantum-observable-universe/braids-and-knots/`)
+  (`folio/meqou-foundations/braids-and-knots/`)
 * **Lean**: `qou:QOU.BraidKnot.CategoricalAction` (axiom class +
   derived theorems)
 * **Trust**: AXIOM (entrypoint

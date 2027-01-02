@@ -5,6 +5,9 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.Topology.PL.Braided
 import BraidKnotOctonion.PLVertexSlide
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -52,7 +55,7 @@ lemma badCount_eq_sum (P : Polygon 𝕜 (Fin 3 → 𝕜)) :
 
 theorem badCount_rotate (P : Polygon 𝕜 (Fin 3 → 𝕜)) : P.rotate.badCount = P.badCount := by
   rw [badCount_eq_sum, badCount_eq_sum]
-  simp only [rotate_v, rotate_next]
+  (try simp only [rotate_v, rotate_next])
   exact Equiv.sum_comp (finRotate (P.n + 1))
     (fun i => if turn (P.v i) (P.v (P.next i)) ≤ 0 then 1 else 0)
 
@@ -90,7 +93,7 @@ lemma rotateBy_v_val (P : Polygon 𝕜 E) (r : ℕ) (j : Fin ((P.rotateBy r).n +
     simp only
     have hn : (P.rotateBy r).n = P.n := rotateBy_n' P r
     have hj : (finRotate ((P.rotateBy r).n + 1) j).val = (j.val + 1) % (P.n + 1) := by
-      rw [finRotate_succ_apply, Fin.val_add_one]
+      rw [finRotate_apply, Fin.val_add_one]
       split_ifs with h
       · have : j.val = (P.rotateBy r).n := by rw [h]; rfl
         rw [this, hn, Nat.mod_self]

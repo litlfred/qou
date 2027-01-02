@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nucleon-word-two-dim-character",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nucleon-word-two-dim-character",
+  "kind": "proposition",
+  "title": "Two-dimensional character of the proton and neutron words in $H_3(q)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-word-characters"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nucleon-word-two-dim-character"
+  ],
+  "tags": [
+    "nucleon",
+    "proton",
+    "neutron",
+    "hecke-characters",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.Confinement.TwoDimCharacter.two_dim_characters",
+  "text": "nucleon-word-two-dim-character.md",
+  "provenance": "authored"
+}

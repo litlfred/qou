@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "atlas2019-dilepton",
+  "type": "article-journal",
+  "title": "Search for high-mass dilepton resonances using 139 fb$^{-1}$ of $pp$ collision data collected at $\\sqrt{s} = 13$ TeV with the ATLAS detector",
+  "author": [
+    {
+      "family": "ATLAS Collaboration"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "796",
+  "page": "68-87",
+  "DOI": "10.1016/j.physletb.2019.07.016",
+  "note": "arXiv:1903.06248 [hep-ex]"
+}

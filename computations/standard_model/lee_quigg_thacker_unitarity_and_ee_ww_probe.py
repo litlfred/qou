@@ -10,7 +10,7 @@ selected = "none", q0Anchor = "proton").
 Physics fused directly from zero-fit QOU proton-pinned inputs:
   - v_weak = 246.21964 GeV, G_F = 1 / (sqrt(2) v^2) (promoted custodial sigma = -1 #18946)
   - m_H = 125.1930 GeV (custodial 1-loop Bring-Goldstone #18929, tree 72 lambda = [3]_q^2)
-  - M_W = 80.35516 GeV (pure-QOU torus-link Plancherel, F22 drained), M_Z = 91.1876 GeV (boundary)
+  - M_W = 80.35516 GeV (pure-QOU torus-link Plancherel, F22 drained), M_Z = 91.1880 GeV (boundary)
   - s2hat_Z_MSbar = 0.231247 (DGG #18954) & on-shell s_W^2 = 1 - M_W^2/M_Z^2 = 0.223462
   - Substrate bridge: `QOU.StandardModel.QOUSubstrateUnitarityAndHelicityClosureBridge`
 
@@ -34,6 +34,9 @@ Part B: Exact Closed-Form ABB (NPB 119, 125 (1977)) e+e- -> W+W- Cross Section &
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -85,7 +88,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
         "PDG 2024 (PRD 110, 030001); LQT (PRD 16 (1977) 1519)"
     ),
     "m_p_GeV": "0.93827208943",
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "hbar_c_sq_GeV2_pb": "389379372.1",
     "m_H_PDG_GeV": {"val": "125.20", "unc": "0.11"},
     # LEP-2 combined W-pair cross sections (pb) from Phys. Rept. 532 (2013) 119 (with approx ISR+EW Born-to-full factor)

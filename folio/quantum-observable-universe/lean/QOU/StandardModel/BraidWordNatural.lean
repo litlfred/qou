@@ -61,12 +61,12 @@ theorem cross_natural {X Y : C} (g : X ⟶ Y) : ∀ n i : ℕ,
 
 /-- **Every braid commutes with every process applied to all copies.** -/
 theorem braid_natural {X Y : C} (g : X ⟶ Y) (n : ℕ) (b : BraidGroup (n + 1)) :
-    copyMap g (n + 1) ≫ (monodromyN Y n b).hom = (monodromyN X n b).hom ≫ copyMap g (n + 1) := by
+    copyMap g (n + 1) ≫ (monodromyN Y n b).asIso.hom = (monodromyN X n b).asIso.hom ≫ copyMap g (n + 1) := by
   induction b using PresentedGroup.induction_on with
   | _ w =>
   induction w using FreeGroup.induction_on with
-  | C1 =>
-      change _ ≫ (monodromyN Y n 1).hom = (monodromyN X n 1).hom ≫ _
+  | one =>
+      change _ ≫ (monodromyN Y n 1).asIso.hom = (monodromyN X n 1).asIso.hom ≫ _
       rw [map_one, map_one]
       exact (Category.comp_id _).trans (Category.id_comp _).symm
   | of i =>
@@ -76,25 +76,31 @@ theorem braid_natural {X Y : C} (g : X ⟶ Y) (n : ℕ) (b : BraidGroup (n + 1))
   | inv_of i _ =>
       have := cross_natural g n i
       rw [← monodromyN_σ, ← monodromyN_σ] at this
-      change _ ≫ (monodromyN Y n (σ i)⁻¹).hom = (monodromyN X n (σ i)⁻¹).hom ≫ _
+      change _ ≫ (monodromyN Y n (σ i)⁻¹).asIso.hom = (monodromyN X n (σ i)⁻¹).asIso.hom ≫ _
       rw [map_inv, map_inv]
-      change _ ≫ (monodromyN Y n (σ i)).inv = (monodromyN X n (σ i)).inv ≫ _
+      change _ ≫ (monodromyN Y n (σ i)).asIso.inv = (monodromyN X n (σ i)).asIso.inv ≫ _
       rw [Iso.comp_inv_eq, Category.assoc, this, Iso.inv_hom_id_assoc]
   | mul x y hx hy =>
-      rw [map_mul, map_mul, map_mul]
-      change _ ≫ ((monodromyN Y n _).hom ≫ (monodromyN Y n _).hom)
-        = ((monodromyN X n _).hom ≫ (monodromyN X n _).hom) ≫ _
+      let bx : BraidGroup (n + 1) := PresentedGroup.mk (braidRelators (n + 1)) x
+      let by_ : BraidGroup (n + 1) := PresentedGroup.mk (braidRelators (n + 1)) y
+      have hmk : (PresentedGroup.mk (braidRelators (n + 1)) (x * y) : BraidGroup (n + 1)) = bx * by_ :=
+        map_mul (PresentedGroup.mk (braidRelators (n + 1))) x y
+      change copyMap g (n + 1) ≫ (monodromyN Y n (PresentedGroup.mk (braidRelators (n + 1)) (x * y))).asIso.hom =
+        (monodromyN X n (PresentedGroup.mk (braidRelators (n + 1)) (x * y))).asIso.hom ≫ copyMap g (n + 1)
+      rw [hmk, map_mul, map_mul]
+      change _ ≫ ((monodromyN Y n by_).asIso.hom ≫ (monodromyN Y n bx).asIso.hom)
+        = ((monodromyN X n by_).asIso.hom ≫ (monodromyN X n bx).asIso.hom) ≫ _
       rw [← Category.assoc, hy, Category.assoc, hx, Category.assoc]
 
 variable (C) in
 /-- **A braid word on `n + 2` strands is a natural automorphism of `n + 2` copies.** -/
 noncomputable def word (n : ℕ) (b : BraidGroup (n + 1)) : copies C (n + 1) ≅ copies C (n + 1) :=
-  NatIso.ofComponents (fun X => monodromyN X n b) (fun g => braid_natural g n b)
+  NatIso.ofComponents (fun X => (monodromyN X n b).asIso) (fun g => braid_natural g n b)
 
 /-- Composing words composes the natural operators, in the order of `Aut`. -/
 theorem word_mul (n : ℕ) (b c : BraidGroup (n + 1)) : word C n (b * c) = word C n c ≪≫ word C n b := by
   ext X
-  change (monodromyN X n (b * c)).hom = (monodromyN X n c).hom ≫ (monodromyN X n b).hom
+  change (monodromyN X n (b * c)).asIso.hom = (monodromyN X n c).asIso.hom ≫ (monodromyN X n b).asIso.hom
   rw [map_mul]; rfl
 
 end QOU.StandardModel.BraidWordNatural

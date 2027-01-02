@@ -106,7 +106,7 @@ theorem linearSpectralMeasure_mode_normalised_iff {q me b1 c : K} (j : ℕ) (hq 
   constructor
   · intro h2
     have hw : diracModeWeight ρ 2 = diracModeWeight ρ j := by
-      have hcu : IsUnit c := isUnit_of_mul_eq_one _ _ hc
+      have hcu : IsUnit c := IsUnit.of_mul_eq_one (a := _) _ hc
       exact (hcu.mul_right_inj).mp (h2.trans hc.symm)
     unfold diracModeWeight at hw
     have hp : ρ ^ 2 = ρ ^ j := (uρ.mul_right_inj).mp hw

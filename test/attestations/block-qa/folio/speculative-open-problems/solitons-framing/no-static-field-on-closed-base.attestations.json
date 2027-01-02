@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/solitons-framing/no-static-field-on-closed-base",
+    "path": "folio/speculative-open-problems/solitons-framing/no-static-field-on-closed-base"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e6ae3f626c61",
+          "ts": "e45e6abc83c2",
+          "lean": "c6fbf1a58531",
+          "lean_statement": "9df63593f963"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "738e622a55ec351c956f8f6f63396d321b7d17d5",
+        "evidence": "Independent check at 1ed8f599ca: true, proof right, but the Lean is WEAKER. flat_of_bogomolny takes Stokes' theorem, definiteness and the Bianchi identity as hypotheses and contains no manifold. Since then: validation set to not_checked and the note names all three; the page is unchanged."
+      }
+    ]
+  }
+}

@@ -35,32 +35,36 @@ namespace QOU.QuarkState.WeakVertexInverseLetter
 
 open QOU.QuarkState.Helicity QOU.QuarkState.LeftLine
 
-variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   [Ring A] [Algebra K A]
 variable {q : K} {σ : A}
 
+local notation "ri" => Ring.inverse
+
 /-- The right line of `σ⁻¹` (at `q⁻¹`) is the left line of `σ`. -/
-theorem rightLine_mirror (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : |q| ≠ 1) :
-    rightLine q⁻¹ (flip q σ) = leftLine q σ := by
-  have hq2' : q⁻¹ + (q⁻¹)⁻¹ ≠ 0 := by rw [inv_inv, add_comm]; exact hq2
+theorem rightLine_mirror (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (h1 : |q| ≠ 1) :
+    rightLine (ri q) (flip q σ) = leftLine q σ := by
+  have hq2' : IsUnit (ri q + ri (ri q)) := by
+    rw [inverse_inverse_of (Or.inl hq), add_comm]; exact hq2
   have e1 := leftLine_add_rightLine (σ := flip q σ) hq2'
   have e2 := leftLine_add_rightLine (σ := σ) hq2
   rw [leftLine_mirror h1 hq] at e1
-  have : rightLine q⁻¹ (flip q σ) = 1 - rightLine q σ := eq_sub_of_add_eq' e1
+  have : rightLine (ri q) (flip q σ) = 1 - rightLine q σ := eq_sub_of_add_eq' e1
   rw [this, ← e2, add_sub_cancel_right]
 
 /-- **The vertex does not depend on the sign of the letter.** -/
-theorem weakVertex_inverse_letter (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : |q| ≠ 1)
-    (hs : IsLetter q σ) : weakVertex q⁻¹ (flip q σ) = weakVertex q σ := by
-  have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  have hq2' : q⁻¹ + (q⁻¹)⁻¹ ≠ 0 := by rw [inv_inv, add_comm]; exact hq2
-  have ht : IsLetter q⁻¹ (flip q σ) := flip_hecke hs
-  set W' := weakVertex q⁻¹ (flip q σ)
+theorem weakVertex_inverse_letter (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (h1 : |q| ≠ 1)
+    (hs : IsLetter q σ) : weakVertex (ri q) (flip q σ) = weakVertex q σ := by
+  have hqi : IsUnit (ri q) := hq.ringInverse
+  have hq2' : IsUnit (ri q + ri (ri q)) := by
+    rw [inverse_inverse_of (Or.inl hq), add_comm]; exact hq2
+  have ht : IsLetter (ri q) (flip q σ) := flip_heckeR (Or.inl hq) hs
+  set W' := weakVertex (ri q) (flip q σ)
   set W := weakVertex q σ
   -- on the right line of σ (= left line of σ⁻¹) both act as σ
   have hR : W' * rightLine q σ = W * rightLine q σ := by
     have a := weakVertex_mul_leftLine hqi hq2' ht
-    rw [leftLine_mirror h1 hq, flip_flip] at a
+    rw [leftLine_mirror h1 hq, Helicity.flip_flipR (Or.inl hq)] at a
     rw [a, weakVertex_mul_rightLine hq hq2 hs]
   -- on the left line of σ (= right line of σ⁻¹) both act as σ⁻¹
   have hL : W' * leftLine q σ = W * leftLine q σ := by
@@ -73,24 +77,24 @@ theorem weakVertex_inverse_letter (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : 
     _ = W := by rw [leftLine_add_rightLine hq2, mul_one]
 
 /-- **The insertion on an inverse letter is `h` times the right line of the letter.** -/
-theorem inverse_insertion (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : |q| ≠ 1)
+theorem inverse_insertion (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (h1 : |q| ≠ 1)
     (hs : IsLetter q σ) :
-    weakVertex q⁻¹ (flip q σ) - flip q σ = (q - q⁻¹) • rightLine q σ := by
+    weakVertex (ri q) (flip q σ) - flip q σ = (q - ri q) • rightLine q σ := by
   rw [weakVertex_inverse_letter hq hq2 h1 hs]
-  have e := WeakVertexLeftProjector.weakVertex_sub_letter hq hq2 hs
-  have f : flip q σ = σ - (q - q⁻¹) • (1 : A) := by rw [Helicity.flip, Ring.inverse_eq_inv']
+  have e := WeakVertexLeftProjector.weakVertex_sub_letterR hq hq2 hs
+  have f : flip q σ = σ - (q - ri q) • (1 : A) := rfl
   have g : leftLine q σ = 1 - rightLine q σ :=
     eq_sub_of_add_eq (leftLine_add_rightLine hq2)
   rw [f, sub_sub_eq_add_sub, ← sub_add_eq_add_sub, e, g]
   module
 
 /-- The two insertions (positive and inverse letter) differ by `h • 1`. -/
-theorem insertion_sign_difference (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : |q| ≠ 1)
+theorem insertion_sign_difference (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (h1 : |q| ≠ 1)
     (hs : IsLetter q σ) :
-    (weakVertex q⁻¹ (flip q σ) - flip q σ) - (weakVertex q σ - σ) =
-      (q - q⁻¹) • (1 : A) := by
+    (weakVertex (ri q) (flip q σ) - flip q σ) - (weakVertex q σ - σ) =
+      (q - ri q) • (1 : A) := by
   have e := leftLine_add_rightLine hq2 (σ := σ)
-  rw [inverse_insertion hq hq2 h1 hs, WeakVertexLeftProjector.weakVertex_sub_letter hq hq2 hs,
+  rw [inverse_insertion hq hq2 h1 hs, WeakVertexLeftProjector.weakVertex_sub_letterR hq hq2 hs,
     ← e]
   module
 

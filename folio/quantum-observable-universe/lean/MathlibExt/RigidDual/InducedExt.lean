@@ -3,6 +3,8 @@ import Mathlib.RingTheory.Flat.Basic
 import MathlibExt.QuantumKoszul.ExtGroups
 import MathlibExt.RigidDual.ExtVanishing
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Ext groups of an induced module
 
@@ -33,6 +35,11 @@ theorem shortExact_of_exact {K F M : Type u} [AddCommGroup K] [Module S K] [AddC
     [AddCommGroup M] [Module S M] (i : K →ₗ[S] F) (π : F →ₗ[S] M) (h : Function.Exact i π)
     (hi : Function.Injective i) (hπ : Function.Surjective π) : (seq i π h.apply_apply_eq_zero).ShortExact :=
   seq_shortExact i π _ hi hπ fun y => (h y).1
+
+theorem projective_seq_X₂ {K F M : Type u} [AddCommGroup K] [Module S K] [AddCommGroup F] [Module S F]
+    [AddCommGroup M] [Module S M] (i : K →ₗ[S] F) (π : F →ₗ[S] M) (h : ∀ x, π (i x) = 0) [Module.Projective S F] :
+    Projective (seq i π h).X₂ :=
+  (IsProjective.iff_projective F).1 inferInstance
 
 /-- The kernel of a surjective map gives a short exact sequence. -/
 theorem shortExact_ker {F M : Type u} [AddCommGroup F] [Module S F] [AddCommGroup M] [Module S M] (π : F →ₗ[S] M)
@@ -72,7 +79,8 @@ theorem ext_one_eq_zero_iff {K F M W : Type u} [AddCommGroup K] [Module S K] [Ad
     obtain ⟨φ, rfl⟩ := (Ext.mk₀_bijective _ _).2 y
     obtain ⟨f, hf⟩ := H φ.hom
     have : φ = (seq i π h.apply_apply_eq_zero).f ≫ ModuleCat.ofHom f := ModuleCat.hom_ext hf.symm
-    rw [this, ← Ext.mk₀_comp_mk₀]
+    rw [this]
+    refine (congrArg (fun z => hT.extClass.comp z (add_zero 1)) (Ext.mk₀_comp_mk₀ _ _).symm).trans ?_
     exact hT.extClass_comp_assoc _
 
 end Sequence
@@ -128,6 +136,29 @@ theorem extend_induced_iff {K F W : Type*} [AddCommGroup K] [Module R K] [AddCom
     change y • f (i m) = g (y ⊗ₜ m)
     rw [h, ← map_smul, smul_tmul', smul_eq_mul, mul_one]
 
+/-- The induction step of `ext_induced_eq_zero_iff`, for any short exact sequence with a projective middle term. -/
+theorem ext_induced_step [Module.Flat R L] [HasExt.{w} (ModuleCat.{u} L)] [HasExt.{w'} (ModuleCat.{u} R)]
+    (W : Type u) [AddCommGroup W] [Module R W] [Module L W] (n : ℕ)
+    {K F M : Type u} [AddCommGroup K] [Module R K] [AddCommGroup F] [Module R F] [AddCommGroup M] [Module R M]
+    [Module.Projective R F] (i : K →ₗ[R] F) (π : F →ₗ[R] M) (h : Function.Exact i π) (hi : Function.Injective i)
+    (hπ : Function.Surjective π)
+    (ih : (∀ x : Ext (ModuleCat.of L (L ⊗[R] K)) (ModuleCat.of L W) (n + 1), x = 0) ↔
+      ∀ x : Ext (ModuleCat.of R K) (ModuleCat.of R W) (n + 1), x = 0) :
+    (∀ x : Ext (ModuleCat.of L (L ⊗[R] M)) (ModuleCat.of L W) (n + 1 + 1), x = 0) ↔
+      ∀ x : Ext (ModuleCat.of R M) (ModuleCat.of R W) (n + 1 + 1), x = 0 := by
+  have e := induce_exact (L := L) h hπ
+  have s := shortExact_of_exact i π h hi hπ
+  have t := shortExact_of_exact (induce (L := L) i) (induce (L := L) π) e (induce_injective hi) (induce_surjective hπ)
+  haveI := projective_seq_X₂ i π h.apply_apply_eq_zero
+  haveI := projective_seq_X₂ (induce (L := L) i) (induce (L := L) π) e.apply_apply_eq_zero
+  constructor
+  · intro H
+    exact ext_quotient_eq_zero s (ih.1 (ext_sub_eq_zero t (fun x => x.eq_zero_of_projective) H))
+      fun x => x.eq_zero_of_projective
+  · intro H
+    exact ext_quotient_eq_zero t (ih.2 (ext_sub_eq_zero s (fun x => x.eq_zero_of_projective) H))
+      fun x => x.eq_zero_of_projective
+
 /-- **`Extⁱ (L ⊗ M, W)` over `L` vanishes if and only if `Extⁱ (M, W)` over `R` does**, for `i > 0`. -/
 theorem ext_induced_eq_zero_iff [Module.Flat R L] [HasExt.{w} (ModuleCat.{u} L)] [HasExt.{w'} (ModuleCat.{u} R)]
     (W : Type u) [AddCommGroup W] [Module R W] [Module L W] [IsScalarTower R L W] (i : ℕ) :
@@ -142,25 +173,14 @@ theorem ext_induced_eq_zero_iff [Module.Flat R L] [HasExt.{w} (ModuleCat.{u} L)]
     have hi : Function.Injective (LinearMap.ker π).subtype := Subtype.val_injective
     have h : Function.Exact (LinearMap.ker π).subtype π := LinearMap.exact_subtype_ker_map π
     exact (ext_one_eq_zero_iff (induce_exact (L := L) h hπ) (induce_injective hi) (induce_surjective hπ)).trans
-      ((extend_induced_iff (L := L) _).trans (ext_one_eq_zero_iff h hi hπ).symm)
+      ((extend_induced_iff (L := L) (K := LinearMap.ker π) (F := M →₀ R) (W := W) (LinearMap.ker π).subtype).trans (ext_one_eq_zero_iff (K := LinearMap.ker π) (F := M →₀ R) (M := M) (i := (LinearMap.ker π).subtype) (π := π) h hi hπ).symm)
   | succ i ih =>
     intro M _ _
     let π : (M →₀ R) →ₗ[R] M := Finsupp.linearCombination R id
     have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective R M
     have hi : Function.Injective (LinearMap.ker π).subtype := Subtype.val_injective
     have h : Function.Exact (LinearMap.ker π).subtype π := LinearMap.exact_subtype_ker_map π
-    have s := shortExact_of_exact _ π h hi hπ
-    have t := shortExact_of_exact _ _ (induce_exact (L := L) h hπ) (induce_injective hi) (induce_surjective hπ)
-    haveI : Projective (seq _ π h.apply_apply_eq_zero).X₂ := (IsProjective.iff_projective (M →₀ R)).1 inferInstance
-    haveI : Projective (seq _ _ (induce_exact (L := L) h hπ).apply_apply_eq_zero).X₂ :=
-      (IsProjective.iff_projective (L ⊗[R] (M →₀ R))).1 inferInstance
-    constructor
-    · intro H
-      exact ext_quotient_eq_zero s ((ih (LinearMap.ker π)).1
-        (ext_sub_eq_zero t (fun x => x.eq_zero_of_projective) H)) fun x => x.eq_zero_of_projective
-    · intro H
-      exact ext_quotient_eq_zero t ((ih (LinearMap.ker π)).2
-        (ext_sub_eq_zero s (fun x => x.eq_zero_of_projective) H)) fun x => x.eq_zero_of_projective
+    exact ext_induced_step W i (K := LinearMap.ker π) (F := M →₀ R) (LinearMap.ker π).subtype π h hi hπ (ih (LinearMap.ker π))
 
 /-- **A finite injective dimension over `L` gives one over `R`.** -/
 theorem injectiveDimension_ground [Module.Flat R L] (W : Type u) [AddCommGroup W] [Module R W] [Module L W]

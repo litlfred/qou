@@ -30,7 +30,7 @@ theorem isTightMeasureSet_of_tendsto_charFun {μs : ℕ → Measure ℝ}
     [∀ n, IsProbabilityMeasure (μs n)] {ν : Measure ℝ} [IsProbabilityMeasure ν]
     (h : ∀ t : ℝ, Tendsto (fun n => charFun (μs n) t) atTop (𝓝 (charFun ν t))) :
     IsTightMeasureSet (range μs) := by
-  rw [IsTightMeasureSet_iff_exists_isCompact_measure_compl_le]
+  rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]
   intro ε hε
   obtain ⟨δ, hδ, hδε⟩ : ∃ δ : ℝ, 0 < δ ∧ ENNReal.ofReal δ ≤ ε := by
     rcases eq_or_ne ε ⊤ with rfl | he
@@ -76,7 +76,7 @@ theorem isTightMeasureSet_of_tendsto_charFun {μs : ℕ → Measure ℝ}
     · exact Eventually.of_forall fun t _ => (h t).const_sub 1
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hconv.eventually_lt_const hlim')
   have hsingle : ∀ n, ∃ K : Set ℝ, IsCompact K ∧ μs n Kᶜ ≤ ε := fun n => by
-    obtain ⟨K, hK, hK'⟩ := IsTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
+    obtain ⟨K, hK, hK'⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
       (isTightMeasureSet_singleton (μ := μs n)) ε hε
     exact ⟨K, hK, hK' _ rfl⟩
   choose K hK hK' using hsingle

@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf.ValsChernClassTangent4Face
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-! Chain step of `QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf`: `degS_chernClass_tangent`, stated for any valid `TriSurface`. -/
 
 set_option autoImplicit false

@@ -68,6 +68,6 @@ lemma mean_inv {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ 
       _ = ENNReal.ofReal t⁻¹ * (volume (Metric.closedBall (0 : E3) r) + C) := by
           rw [← mul_assoc, ← ENNReal.ofReal_mul ht.le, mul_add]
           congr 3; field_simp
-      _ ≤ _ := by rw [mul_right_comm]; exact mul_le_mul_right' h7 _
+      _ ≤ _ := by rw [mul_right_comm]; exact mul_le_mul_left h7 _
 
 end MathlibExt.KhesinClosed

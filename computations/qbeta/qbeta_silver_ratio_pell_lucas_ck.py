@@ -168,7 +168,7 @@ def main() -> None:
         "c_4_at_silver_is_minus_49_32",
         computed=c_k_closed[4][1],
         expected=Fraction(-49, 32),
-        tolerance=1e-15,
+        tolerance="1e-15",
         source="c_4 = c_3·b⁴ with b² = 7/8 at silver → -49/32 (Pell-Lucas-clean)",
     )
     w.add_assertion(

@@ -53,7 +53,7 @@ theorem sum_divs_zpow {n : ℕ} (hn : 0 < n) (γ : QmodZ) (x : ℤ) :
   have h := congrArg (fun f : Per => f x)
     (natCast_smul_shift_wave (φ := rtHom) (fun _ hN => aeval_rtHom hN) hn γ)
   simp only [waveR_rtHom] at h
-  rw [smul_apply, sum_apply] at h
+  rw [PerR.smul_apply, PerR.sum_apply] at h
   exact h.symm
 
 /-- **Relation (f)**: the shift of `wave γ` is the average of `wave δ` over `n δ = γ`. -/
@@ -61,13 +61,14 @@ theorem shift_wave {n : ℕ} (hn : 0 < n) (γ : QmodZ) :
     shift n hn (wave γ) = (n : ℂ)⁻¹ • ∑ δ ∈ divs n hn γ, wave δ := by
   ext x
   have : (n : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
-  rw [smul_apply, sum_apply]
+  rw [PerR.smul_apply, PerR.sum_apply]
   simp only [wave_apply]
   rw [sum_divs_zpow hn, inv_mul_cancel_left₀ this]
 
 /-- **The waves form a basis**: the periodic functions are the group algebra of `ℚ/ℤ`. -/
 noncomputable def waveBasis : Module.Basis QmodZ ℂ Per :=
-  Module.Basis.map (Finsupp.basisSingleOne (R := ℂ) (ι := QmodZ)) fourier.toLinearEquiv
+  Module.Basis.map (Finsupp.basisSingleOne (R := ℂ) (ι := QmodZ))
+    ((AddMonoidAlgebra.coeffLinearEquiv ℂ).symm.trans fourier.toLinearEquiv)
 
 @[simp] theorem waveBasis_apply (γ : QmodZ) : waveBasis γ = wave γ := by
   refine (Module.Basis.map_apply _ _ _).trans ?_

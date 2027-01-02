@@ -102,7 +102,7 @@ violation.
 Numerical verification of the Borromean baryon mass formula at q_0.
 
 Tests
-[`ident:borromean-baryon-mass-formula`](../../folio/quantum-observable-universe/braids-and-knots/borromean-baryon-mass-formula.md)
+[`ident:borromean-baryon-mass-formula`](../../folio/meqou-foundations/braids-and-knots/borromean-baryon-mass-formula.md)
 against CODATA proton + neutron masses at MPFR 50 dps.
 
 ## The formula (canonical, post-PR #1080)

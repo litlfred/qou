@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-grid-terms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-grid-terms",
+  "kind": "proposition",
+  "title": "Labels, weak currents and one-loop sums from the grid",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/def-exterior-states"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-grid-terms"
+  ],
+  "cites": [
+    "references/machacek-vaughn1983"
+  ],
+  "tags": [
+    "completeness",
+    "one-generation",
+    "weak-current",
+    "running-coupling"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_from_the_grid",
+  "text": "sm-grid-terms.md",
+  "provenance": "authored"
+}

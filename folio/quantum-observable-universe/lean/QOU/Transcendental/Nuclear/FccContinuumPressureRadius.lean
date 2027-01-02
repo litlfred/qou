@@ -4,6 +4,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import QOU.Transcendental.Nuclear.PressureRadiusGrowth
 import QOU.Core.FccContinuumPressureRadius
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Continuum anchor for the pressure radius on the FCC graph: the archimedean step
 
@@ -38,7 +41,7 @@ noncomputable def radialMode'' (k r : ℝ) : ℝ :=
 lemma hasDerivAt_sin_mul (k r : ℝ) :
     HasDerivAt (fun r => Real.sin (k * r)) (Real.cos (k * r) * k) r := by
   have h := (Real.hasDerivAt_sin (k * r)).comp r ((hasDerivAt_id r).const_mul k)
-  simpa using h
+  exact h.congr_deriv (by ring)
 
 /-- Ball radius, in bond units, read from a lowest grounded mode `λ` of `12 I − Adj`:
 `π √2 / √λ`. -/

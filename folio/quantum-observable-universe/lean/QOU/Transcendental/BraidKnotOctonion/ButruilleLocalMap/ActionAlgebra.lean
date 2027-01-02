@@ -14,6 +14,8 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter NormedSpace MathlibExt.InvariantFrames
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- **The Lie algebra of a transitive group with an invariant nearly Kähler structure.** The group
 has a representation `ρ` in an algebra, and `exp 𝔤` lies in its image. If near `1` the map `Φ` gives
 the value and the differential at `0` of the action of `g` in the chart as a function of `ρ g`, then
@@ -24,7 +26,7 @@ theorem ChartedAction.exists_action_algebra {G M : Type} [Group G] [TopologicalS
     {Γ : E6 → E6 →L[ℝ] E6 →L[ℝ] E6} (geo : Geometry (chartAt E6 C.base).target
       (metricAt S C.base) (endoAt S C.base) Γ)
     {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
-    (𝔤 : LieSubalgebra ℝ 𝔸) (ρ : G →* 𝔸) (ex : ∀ a ∈ 𝔤, ∃ g, ρ g = exp ℝ a)
+    (𝔤 : LieSubalgebra ℝ 𝔸) (ρ : G →* 𝔸) (ex : ∀ a ∈ 𝔤, ∃ g, ρ g = exp a)
     {Φ : 𝔸 → E6 × (E6 →L[ℝ] E6)} (hΦ : DifferentiableAt ℝ Φ 1)
     (Φ1 : Φ 1 = (0, ContinuousLinearMap.id ℝ E6))
     (near : ∀ᶠ A in 𝓝 (1 : 𝔸), ∀ g, ρ g = A →
@@ -62,8 +64,8 @@ theorem ChartedAction.exists_action_algebra {G M : Type} [Group G] [TopologicalS
       change C.φ (h⁻¹ • (h * g * h⁻¹) • (h⁻¹)⁻¹ • C.φ.symm u) = C.φ (g • C.φ.symm u)
       rw [inv_inv]
       have := e1 (h • C.φ.symm u : C.Space)
-      rw [inv_smul_smul] at this
-      exact congrArg C.φ this
+      exact congrArg C.φ (this.trans
+        (congrArg (fun q : C.Space => g • q) (inv_smul_smul h (C.φ.symm u : C.Space))))
     refine ⟨?_, ?_⟩
     · change h⁻¹ • (h * g * h⁻¹) • C.base ∈ C.φ.source
       rw [e2]

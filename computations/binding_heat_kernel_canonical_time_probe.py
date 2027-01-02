@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -145,7 +146,7 @@ def main() -> int:
                       "S_4He_over_S_D": mp.nstr(growth, 50),
                       "tier": tier, "per_isotope": per}
         raw_mpf[w] = {"worst_err": worst, "S_4He_over_S_D": growth}
-        print(f" {w:<20}{float(worst):>11.4f}{float(growth):>14.3f}{tier:>8}")
+        print(f" {w:<20}{Decimal(mp.nstr(worst, 20)):>11.4f}{Decimal(mp.nstr(growth, 20)):>14.3f}{tier:>8}")
 
     # ---- [K4] the τ-family is BOUNDED, hence excluded for every τ ≥ 0 -------
     # Damping can only shrink the A-growth: sup over τ is attained at τ → 0
@@ -176,13 +177,13 @@ def main() -> int:
         return Sx["4He"] / Sx["D"]
 
     sup_spread = spread_at(mpf(0))                 # τ → 0, the undamped supremum
-    tau_sweep = {f"tau={float(t):.4g}": mp.nstr(spread_at(mpf(t)), 50)
+    tau_sweep = {f"tau={t}": mp.nstr(spread_at(mpf(t)), 50)
                  for t in ("0", "0.01", "0.0991", "0.2091", "1")}
     family_excluded = sup_spread < A_GROWTH_TARGET_EXACT
-    print(f"\n [K4] τ-family bound: sup over τ ≥ 0 is at τ→0 = {float(sup_spread):.4f} "
-          f"vs target {float(A_GROWTH_TARGET_EXACT):.4f}")
+    print(f"\n [K4] τ-family bound: sup over τ ≥ 0 is at τ→0 = {Decimal(mp.nstr(sup_spread, 20)):.4f} "
+          f"vs target {Decimal(mp.nstr(A_GROWTH_TARGET_EXACT, 20)):.4f}")
     for k, v in tau_sweep.items():
-        print(f"      {k:<14} spread {float(v):>12.6g}")
+        print(f"      {k:<14} spread {Decimal(mp.nstr(mpf(v), 20)):>12.6g}")
     print(f"      ⇒ damping only SHRINKS A-growth, and even the undamped limit falls")
     print(f"        short ⇒ NO τ (canonical or fitted) reproduces the growth: "
           f"{bool(family_excluded)}")
@@ -199,11 +200,11 @@ def main() -> int:
     spreads = {w: raw_mpf[w]["S_4He_over_S_D"] for w in results}
     best_spread = min(spreads, key=lambda w: abs(spreads[w] - A_GROWTH_TARGET_EXACT))
     print(f"\n canonical-τ kernel closes to ≤5%: {closes}")
-    print(f" closest A-growth to target {float(A_GROWTH_TARGET_EXACT):.3f}: {best_spread} "
-          f"({float(spreads[best_spread]):.3f})")
+    print(f" closest A-growth to target {Decimal(mp.nstr(A_GROWTH_TARGET_EXACT, 20)):.3f}: {best_spread} "
+          f"({Decimal(mp.nstr(spreads[best_spread], 20)):.3f})")
     print(" ⇒ the isotope-SPREAD diagnostic is the discriminator, not worst-error:")
     for w in results:
-        print(f"     {w:<20} spread {float(spreads[w]):>9.3f}  "
+        print(f"     {w:<20} spread {Decimal(mp.nstr(spreads[w], 20)):>9.3f}  "
               f"({'OVER' if spreads[w] > A_GROWTH_TARGET_EXACT else 'UNDER'}-grows)")
 
     wb = WitnessBuilder("binding-heat-kernel-canonical-time", engine="mpmath")
@@ -232,7 +233,7 @@ def main() -> int:
         # same two AME decimals rather than changing a shared constant.
         "A_growth_target": mp.nstr(A_GROWTH_TARGET_EXACT, 50),
         "results": results,
-        "closest_spread_variant": f"{best_spread} ({float(spreads[best_spread]):.4f})",
+        "closest_spread_variant": f"{best_spread} ({Decimal(mp.nstr(spreads[best_spread], 20)):.4f})",
         "tau_family_sup_at_tau0": mp.nstr(sup_spread, 50),
         "tau_sweep": tau_sweep,
         "tau_family_excluded_for_all_tau": str(bool(family_excluded)),
@@ -266,7 +267,10 @@ def main() -> int:
                      str(bool(family_excluded)), "True")
     wb.add_assertion("canonical_tau_differs_from_parent_h",
                      str(bool(abs(S_STAR - H_OLD) > mpf("1e-3"))), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates q-heat kernel at canonical Reeb time s_*=(q0-1)/q0 using proton-anchored q0 and Hoefsmit chi caches",
+    })
     print("\nwitness → binding-heat-kernel-canonical-time.witness.json")
     return 0
 

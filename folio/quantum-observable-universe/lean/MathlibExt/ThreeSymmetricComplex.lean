@@ -26,6 +26,8 @@ structure of the flag manifold, with `cᵢ + cⱼ = cₗ`.
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- A linear map that vanishes on submodules with sum `M` is zero. -/

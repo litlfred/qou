@@ -104,10 +104,8 @@ private lemma eq_of_mul_eq_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
 
 /-- Strict positivity of `x ^ 2` for positive `x`. -/
 private lemma sq_pos_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {x : R} (hx : 0 < x) : 0 < x ^ 2 := by
-  have h : 0 < x * x := mul_pos hx hx
-  have he : x ^ 2 = x * x := by ring
-  linarith
+    {x : R} (hx : 0 < x) : 0 < x ^ 2 :=
+  _root_.sq_pos_of_pos hx
 
 /-- Strict monotonicity of `x ↦ x ^ 2` on positive elements. -/
 private lemma sq_lt_sq_of_pos_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]

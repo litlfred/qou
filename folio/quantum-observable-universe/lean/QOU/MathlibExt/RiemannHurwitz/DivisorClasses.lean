@@ -27,7 +27,7 @@ abbrev DivCl : Type _ := (curvePoints k E →₀ ℤ) ⧸ principal k E
 variable {k E}
 
 /-- The class of a divisor. -/
-abbrev divCl (D : curvePoints k E →₀ ℤ) : DivCl k E := QuotientAddGroup.mk D
+noncomputable abbrev divCl (D : curvePoints k E →₀ ℤ) : DivCl k E := QuotientAddGroup.mk D
 
 theorem divCl_eq_zero {D : curvePoints k E →₀ ℤ} : divCl D = 0 ↔ D ∈ principal k E := QuotientAddGroup.eq_zero_iff D
 

@@ -1229,7 +1229,7 @@ theorem central_choose_succ (n : ℕ) :
   have hsym : Nat.choose (2 * n + 1) (n + 1) = Nat.choose (2 * n + 1) n := by
     rw [Nat.choose_symm_of_eq_add]; ring
   have h2 : (n + 1) * Nat.choose (2 * n + 1) (n + 1) = (2 * n + 1) * Nat.choose (2 * n) n := by
-    have := Nat.succ_mul_choose_eq (2 * n) n
+    have := Nat.add_one_mul_choose_eq (2 * n) n
     rw [mul_comm] at this
     linarith [this]
   rw [h1, hsym]

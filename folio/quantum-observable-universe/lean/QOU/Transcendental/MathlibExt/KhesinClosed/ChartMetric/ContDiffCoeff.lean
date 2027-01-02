@@ -22,6 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
 variable {G : Metric2 I M} {k : OpenPartialHomeomorph M R3}
 variable [IsManifold I ∞ M]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- The coefficients of the metric in the chart. -/
 lemma contDiff_coeff (hG : IsMetric G) (hk : SmoothChart I k) {x₀ : M} (hx : InChart I k x₀)
     (v w : R3) : ContDiff ℝ 2 fun z => chartMetric G k z v w := by

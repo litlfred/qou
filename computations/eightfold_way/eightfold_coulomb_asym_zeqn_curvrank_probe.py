@@ -17,12 +17,18 @@ Key structural & anti-fit invariants (`NO FITTING, EXCEPT CAL-1/2/3`):
 from __future__ import annotations
 
 import argparse
-import math
 import sys
 import time
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+
+
+def _prod(xs) -> int:
+    r = 1
+    for x in xs:
+        r *= x
+    return r
 
 _HERE = Path(__file__).resolve()
 _ROOT = _HERE.parents[2]
@@ -155,7 +161,7 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
     for size in range(1, 15):
         for part in _partitions_revlex(size):
             scanned_count += 1
-            hprod = math.prod(_young_hooks(part))
+            hprod = _prod(_young_hooks(part))
             if hprod == 0:
                 zero_hits += 1
             if hprod == 42:
@@ -359,7 +365,7 @@ def _audit_curvature_rank_stratification_n6(q0: mp.mpf) -> dict[str, Any]:
 
     for idx, part in enumerate(parts_6):
         hooks = _young_hooks(part)
-        f_lam = 720 // math.prod(hooks)
+        f_lam = 720 // _prod(hooks)
         classical_plancherel_sum += Fraction(f_lam * f_lam, 720)
 
         hprod_q0 = mp.mpf(1)

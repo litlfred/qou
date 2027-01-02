@@ -118,5 +118,14 @@
   ],
   "verdict": "THE PROPOSED PRUNE DOES NOT EXIST. The bar-parity of the HH^1 outer class acting on HH_0 is NOT an invariant of the class: it is a choice of normalization. Delta^bar is proportional to Delta at both root-of-unity points (lambda = +1 at q=i, lambda = -1 at q=zeta_6), and lambda*bar(lambda) = 1 -- the Hilbert-90 hypothesis for Q(zeta)/Q(zeta)^+ -- so lambda = bar(c)/c is always solvable. Demonstrated constructively rather than argued: rescaling the representative by a bar-ODD scalar FLIPS the parity at both points (bar-EVEN -> bar-ODD at q=i; bar-ODD -> bar-EVEN at q=zeta_6). CONSEQUENCE: bar-parity cannot prune the fibre-level c_3 carrier the way it pruned the real Gram resolvent. The route is NOT killed -- and NOT confirmed either. A finer invariant, or a construction that PINS the normalization, is required.",
   "scope": "scope-(a). This is a negative result about the TEST, not about the route: it shows the bar-parity readout carries no information for an un-normalized class. It does NOT exclude the HH^1 carrier. n=3 is the MECHANISM check: its non-semisimple points are [2]_q=0 and [3]_q=0, NOT the Bring [5]. The Bring fibre is H_5 at a 5th root of unity (bean qou-jcmw). The normalization-dependence argument is field-theoretic (Hilbert 90 over Q(zeta)/Q(zeta)^+) and does not depend on n, so it is expected to carry to H_5 -- which is why the expensive dim-120 H_5 parity computation should NOT be run expecting a prune.",
-  "why_the_real_route_pruned_but_this_does_not": "The real Gram resolvent lived over R, where bar acts trivially, so its parity was rigid and the bar-odd target S was genuinely unreachable. At a root of unity bar acts as the nontrivial Galois map zeta -> zeta^{-1}, and Q(zeta) CONTAINS bar-odd scalars (e.g. zeta - zeta^{-1}), so both parities are always available. That is precisely why the fibre-level route survived the real-route exclusion chain in the first place."
+  "why_the_real_route_pruned_but_this_does_not": "The real Gram resolvent lived over R, where bar acts trivially, so its parity was rigid and the bar-odd target S was genuinely unreachable. At a root of unity bar acts as the nontrivial Galois map zeta -> zeta^{-1}, and Q(zeta) CONTAINS bar-odd scalars (e.g. zeta - zeta^{-1}), so both parities are always available. That is precisely why the fibre-level route survived the real-route exclusion chain in the first place.",
+  "scriptFile": "hh1_outer_class_cocenter_bar_parity.py",
+  "scriptHash": "03dab56a8ba2",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:08:47.622530+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic HH1 outer-class cocenter bar-parity algebra over generic q; no q0 calibration pin enters the computation."
 }

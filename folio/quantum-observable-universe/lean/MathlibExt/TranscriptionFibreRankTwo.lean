@@ -18,7 +18,7 @@ open MathlibExt.UqRankTwoFibre MathlibExt.RankTwoPairing
 open MathlibExt.VacuumAlgebra TensorProduct Module
 open QOU.BraidsAndKnots.FibreRankGrowth QOU.BraidsAndKnots.WeakDoublet
 
-/-- Rank two from condition 3(b): the Clebsch–Gordan rule with non-negative ranks gives `2 ≤ n`, and
+/-- Rank two from axiom N0: the Clebsch–Gordan rule with non-negative ranks gives `2 ≤ n`, and
 a Noetherian vacuum algebra gives `n ≤ 2`. The element `w` is arbitrary. -/
 theorem rank_two_of_noetherian {Obj : Type*} (D : RankDatum Obj) (V : ℕ → Obj)
     (hCG : ClebschGordan D V) (hd : ∀ k, 0 ≤ D.rank (V k)) {R : Type*} [CommRing R] [Nontrivial R]

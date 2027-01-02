@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-two-vortex-scattering-channels",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:two-vortex-scattering-channels",
+  "kind": "remark",
+  "title": "Two-vortex scattering: solitons, factorization, and channel decay",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-geodesic-vortices",
+    "papers/meqou-foundations/blocks/prop-r-matrix-braiding-structure",
+    "papers/meqou-standard-model/blocks/def-van-der-waals-hopf-channel"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-two-vortex-channel-algebra",
+  "tags": [
+    "vortex",
+    "soliton",
+    "scattering",
+    "factorization",
+    "hopf"
+  ],
+  "text": "two-vortex-scattering-channels.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,190 @@
+{
+  "engine": "sympy+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T12:09:28.309962+00:00",
+  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
+  "assertions": [
+    {
+      "name": "symbolic_photon_vertex_h3_all_12_checks_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "PhotonVertexCubicAndNonPerturbativeBridge.doublet_photon_vertex_exact_scalars"
+    },
+    {
+      "name": "proton_pin_85dps_cubic_secant_and_nonpert_checks_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "PhotonVertexCubicAndNonPerturbativeBridge.formC_minus_formB_secant_bracket_cleared"
+    },
+    {
+      "name": "muon_pin_85dps_cubic_secant_and_nonpert_checks_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "PhotonVertexCubicAndNonPerturbativeBridge.formC_net_two_loop_curvature_neg_screening_sign"
+    },
+    {
+      "name": "proton_form_c_cubic_residual_below_1e_75",
+      "computed": "1.4761043428455696727e-79",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "exact_algebraic.schwinger_branch 85-dps certification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 374,
+  "computation": "alpha_em_photon_vertex_and_nonpert_bridge_probe",
+  "scriptFile": "alpha_em_photon_vertex_and_nonpert_bridge_probe.py",
+  "scriptHash": "22edb4dcaafd",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_photon_vertex_and_nonpert_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_photon_vertex_and_nonpert_bridge_probe.py"
+  },
+  "description": "85-dps certified strict 2-step & symbolic Q(q) witness verifying: (1) exact H_3(q) photon-vertex V = sigma_0 sigma_1^{-1} cubic law, 3-cycle defect 1 + V + V^{-1} = -h^2 on V_{(2,1)}, theta-graph scalar -(V-1)(V^{-1}-1) = -[3]_q, and universal 4-topology cross-pair sum = -h^2 in all of H_3(q); (2) 85-dps certified Form A/B/C and 3-loop Delta_{B_4} roots, Form B -> Form C secant bracket, and qou-afb0 non-perturbative bridges across both q_proton and q_muon.",
+  "contentBlock": "conj:alpha-em-two-loop-bloch-schwinger",
+  "auditOnly": "docs/audits/2026-12-30-alpha-photon-vertex-cubic-and-nonpert-bridge.md",
+  "data": {
+    "symbolic_photon_vertex_h3": {
+      "doublet_trace_V": "-(q**4 - q**2 + 1)/q**2",
+      "doublet_det_V": "1",
+      "doublet_det_V_sub_1": "(q**2 - q + 1)*(q**2 + q + 1)/q**2",
+      "doublet_1_plus_V_plus_Vinv": "-q**2 + 2 - 1/q**2",
+      "doublet_theta_casimir": "-q**2 - 1 - 1/q**2",
+      "all_checks_passed": true,
+      "checks": {
+        "h3_regular_hecke_and_braid": true,
+        "h3_regular_v_sq_sub_inv_eq_neg_h2_v_sub_1": true,
+        "h3_regular_three_cycle_annihilated": true,
+        "h3_regular_bar_three_cycle_annihilated": true,
+        "h3_regular_cross_four_topology_eq_neg_h2": true,
+        "doublet_hecke_and_braid": true,
+        "doublet_three_cycle_eq_neg_h2": true,
+        "doublet_theta_casimir_eq_neg_qint3": true,
+        "doublet_formB_minus_theta_eq_3": true,
+        "doublet_det_v_sub_1_eq_qint3": true,
+        "uqsl2_v3_three_cycle_annihilated": true,
+        "uqsl2_v3_cross_four_topology_eq_neg_h2": true
+      }
+    },
+    "proton_pin_85dps": {
+      "pin": "proton",
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281424018179896357",
+      "tree_T_bare": "136.823208853582584308046105404441478494929995179747360063530383707151882285",
+      "zero_mode_2_over_3pi": "0.212206590789193781025178351163352482712612860987275264996889792078529063512",
+      "H_norm": "0.0800110440961106725184460190326657296979108746541583167700282584362893930716",
+      "h_hecke_sq": "0.0437062085325219894020193356773883097682139607135061090359507968552902803689",
+      "Delta_B3": "0.275736886236308582822653582537284329719256560345375864786632731456698712711",
+      "Delta_B4": "0.220219542933411430652346610658320034874926245523476252208175049140917221798",
+      "c2_Bloch_B3": "0.000877818935976949070099788761123439075678688845964788263403588553888118813304",
+      "c3_Bloch_B4": "0.0000278949813431189022739100566749910414348724872572271074558070459068267876706",
+      "Form_A_alpha_inv": "137.035999313169007502203657864918198371507442685533058031975982368007082181",
+      "Form_B_alpha_inv": "137.035999126950912420172700496420006739955675505718045793751721546455552758",
+      "Form_C_alpha_inv": "137.035999173695760684870828881654900936967455230097130529063728614693573600",
+      "ThreeLoop_B4_alpha_inv": "137.035999173706600458520624794601788590325477720031927650290303591381789328",
+      "Form_B_err_CODATA22_ppb": "-0.36522583759310081907",
+      "Form_B_err_CODATA22_sigma": "-2.3832898847536809287",
+      "Form_C_err_CODATA22_ppb": "-0.024112199239422568467",
+      "Form_C_err_CODATA22_sigma": "-0.15734472929186529135",
+      "Form_C_err_CODATA18_ppb": "0.65454158968760708891",
+      "Form_C_err_CODATA18_sigma": "4.2712266992795632801",
+      "Form_B_to_Form_C_error_collapse_factor": "15.146931806866039115",
+      "Form_B_to_Form_C_jump_delta_CB": "0.00000004674484826469812838523489419701177972438",
+      "Form_B_to_Form_C_jump_ppb": "0.34111363847826176494",
+      "ThreeLoop_minus_Form_C_shift_ppb": "0.000079101650042017730475",
+      "secant_bracket_lower": "0.00000004484500220882154551615570437329675441155",
+      "secant_bracket_upper": "0.00000004674564471427201401793842828625193310116",
+      "secant_bracket_holds": true,
+      "spinless_ceiling_ratio_H_over_C2": "1.77677404413013943294188182342",
+      "formC_net_O_alpha2_curvature": "-0.002619160442192476350204846071513355920700",
+      "formC_net_O_alpha2_is_negative_screening": true,
+      "strict_ordering_FormB_lt_FormC_lt_FormA": true,
+      "nonpert_dressed_shift_envelope_holds": true,
+      "residuals_85dps": {
+        "form_b_cubic_residual": "1.0891555855936893924e-79",
+        "form_c_cubic_residual": "1.4761043428455696727e-79",
+        "three_loop_quartic_residual": "1.7136441649505800726e-78",
+        "secant_identity_residual": "2.7386998480599946981e-79"
+      },
+      "checks_ok": true
+    },
+    "muon_pin_85dps": {
+      "pin": "muon",
+      "q0": "1.10997859564273904668179512938000175270006556102901155697404576999909508143",
+      "tree_T_bare": "136.823219729272854448600248537887774249021133500467923934792717928808740784",
+      "zero_mode_2_over_3pi": "0.212206590789193781025178351163352482712612860987275264996889792078529063512",
+      "H_norm": "0.0800110441927192766052082982440726808079339373611822885602014290710221750398",
+      "h_hecke_sq": "0.0437062182975942189278501598922193517301658343424025477179727721582535418168",
+      "Delta_B3": "0.275736911752379941169984056731352996645563166203526271275615809221151963678",
+      "Delta_B4": "0.220219564450084155606427579034601477647692702263336437762553980935494350245",
+      "c2_Bloch_B3": "0.000877819018268253863727187852537749318928256655492970246820613091959497733610",
+      "c3_Bloch_B4": "0.0000278949841022950874403864586205451501428480239734188466316050466328097985801",
+      "Form_A_alpha_inv": "137.036010188813644812812021062865830061343081802803459345343352245797670954",
+      "Form_B_alpha_inv": "137.036010002595537457787549938257993221059212060635350551344293359178551105",
+      "Form_C_alpha_inv": "137.036010049340382684960604422064609764444622039163886639939166374248296250",
+      "ThreeLoop_B4_alpha_inv": "137.036010049351222457101757950881806626340632905668533941820583376303043636",
+      "Form_B_err_CODATA22_ppb": "78.998187355682417348",
+      "Form_B_err_CODATA22_sigma": "515.50454940275178809",
+      "Form_C_err_CODATA22_ppb": "79.339300971870204211",
+      "Form_C_err_CODATA22_sigma": "517.73049441356955259",
+      "Form_C_err_CODATA18_ppb": "80.017954814657514921",
+      "Form_C_err_CODATA18_sigma": "522.15906584214098116",
+      "Form_B_to_Form_C_error_collapse_factor": "0.99570057194846310914",
+      "Form_B_to_Form_C_jump_delta_CB": "0.00000004674484522717305448380661654338540997853",
+      "Form_B_to_Form_C_jump_ppb": "0.34111358924043163097",
+      "ThreeLoop_minus_Form_C_shift_ppb": "0.000079101632755146796715",
+      "secant_bracket_lower": "0.00000004484502007038103852319898110409810726685",
+      "secant_bracket_upper": "0.00000004674564167656969218033768534213442192470",
+      "secant_bracket_holds": true,
+      "spinless_ceiling_ratio_H_over_C2": "1.77677404627548901711695069681",
+      "formC_net_O_alpha2_curvature": "-0.002619161145437193054516340528137376140752",
+      "formC_net_O_alpha2_is_negative_screening": true,
+      "strict_ordering_FormB_lt_FormC_lt_FormA": true,
+      "nonpert_dressed_shift_envelope_holds": true,
+      "residuals_85dps": {
+        "form_b_cubic_residual": "5.1375591311999282791e-80",
+        "form_c_cubic_residual": "7.5203478491165088194e-80",
+        "three_loop_quartic_residual": "1.1468070611394587340e-78",
+        "secant_identity_residual": "1.3342959314105391018e-79"
+      },
+      "checks_ok": true
+    },
+    "epistemic_status": {
+      "fitted_parameters": 0,
+      "wired_into_production": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/PhotonVertexCubicAndNonPerturbativeBridge.lean",
+      "audit_note": "docs/audits/2026-12-30-alpha-photon-vertex-cubic-and-nonpert-bridge.md",
+      "precision_dps": 85,
+      "nonexact_audit_hits": 0
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.10997859564273904668179512938000175270006556102901155697404576999909508143",
+    "proton": "1.10997858275138080759166909561076887987449912187357873607281424018179896357"
+  },
+  "q0AnchorReason": "certifies 85-dps Form A/B/C/3-loop roots, secant brackets, and qou-afb0 non-perturbative bridges across both q_proton and q_muon"
+}

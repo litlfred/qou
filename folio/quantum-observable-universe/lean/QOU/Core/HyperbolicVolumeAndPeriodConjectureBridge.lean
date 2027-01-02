@@ -15,6 +15,7 @@ import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.Core.GradedVolumeTowerFiltration
 import QOU.Core.GrothendieckPeriodConjecture
 
+
 /-!
 # Hyperbolic Volume `StagedCut` Refinement, Commensurate Saddle Uniqueness, & Grothendieck Kashaev-Slope Independence (`qou-n4nr`)
 
@@ -394,7 +395,7 @@ noncomputable def substKashaevSlopes : MvPolynomial (Fin 4) ℚ →ₐ[ℚ] MvPo
 noncomputable def clearKashaevSlopes (M : ℕ) (F : MvPolynomial (Fin 4) ℚ) :
     MvPolynomial (Fin 4) ℚ :=
   ∑ d ∈ F.support,
-    MvPolynomial.C (MvPolynomial.coeff d F) *
+    MvPolynomial.C (F.coeff d) *
       (2 * MvPolynomial.X 0) ^ (M - (d 1 + d 2 + d 3)) *
       (MvPolynomial.X 0) ^ (d 0) *
       (MvPolynomial.X 1) ^ (d 1) *
@@ -430,8 +431,8 @@ theorem substKashaevSlopes_clearKashaevSlopes (F : MvPolynomial (Fin 4) ℚ) :
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun d hd => ?_
   have hbound : d 1 + d 2 + d 3 ≤ M := deg_slots_le_three_mul_totalDegree F hd
-  have hC : substKashaevSlopes (MvPolynomial.C (MvPolynomial.coeff d F)) =
-      MvPolynomial.C (MvPolynomial.coeff d F) := by
+  have hC : substKashaevSlopes (MvPolynomial.C (F.coeff d)) =
+      MvPolynomial.C (F.coeff d) := by
     simp [substKashaevSlopes]
   simp only [map_mul, map_pow, map_ofNat, hC]
   have hX0 : substKashaevSlopes (MvPolynomial.X 0) = MvPolynomial.X 0 := by
@@ -443,8 +444,8 @@ theorem substKashaevSlopes_clearKashaevSlopes (F : MvPolynomial (Fin 4) ℚ) :
   have hX3 : substKashaevSlopes (MvPolynomial.X 3) = 2 * MvPolynomial.X 0 * MvPolynomial.X 3 := by
     simp [substKashaevSlopes]
   rw [hX0, hX1, hX2, hX3]
-  have hmon : MvPolynomial.monomial d (MvPolynomial.coeff d F) =
-      MvPolynomial.C (MvPolynomial.coeff d F) *
+  have hmon : MvPolynomial.monomial d (F.coeff d) =
+      MvPolynomial.C (F.coeff d) *
         (MvPolynomial.X 0) ^ (d 0) * (MvPolynomial.X 1) ^ (d 1) *
         (MvPolynomial.X 2) ^ (d 2) * (MvPolynomial.X 3) ^ (d 3) := by
     rw [MvPolynomial.monomial_eq, Finsupp.prod_of_support_subset _ (Finset.subset_univ _)
@@ -460,7 +461,7 @@ theorem substKashaevSlopes_clearKashaevSlopes (F : MvPolynomial (Fin 4) ℚ) :
     congr 1
     omega
   calc
-    MvPolynomial.C (σ := Fin 4) (MvPolynomial.coeff d F) *
+    MvPolynomial.C (σ := Fin 4) (F.coeff d) *
         (2 * MvPolynomial.X 0) ^ (M - (d 1 + d 2 + d 3)) *
         MvPolynomial.X 0 ^ d 0 * (2 * MvPolynomial.X 0 * MvPolynomial.X 1) ^ d 1 *
         (2 * MvPolynomial.X 0 * MvPolynomial.X 2) ^ d 2 *
@@ -468,11 +469,11 @@ theorem substKashaevSlopes_clearKashaevSlopes (F : MvPolynomial (Fin 4) ℚ) :
       = ((2 * MvPolynomial.X (σ := Fin 4) 0) ^ (M - (d 1 + d 2 + d 3)) *
           (2 * MvPolynomial.X 0) ^ (d 1) * (2 * MvPolynomial.X 0) ^ (d 2) *
           (2 * MvPolynomial.X 0) ^ (d 3)) *
-        (MvPolynomial.C (σ := Fin 4) (MvPolynomial.coeff d F) *
+        (MvPolynomial.C (σ := Fin 4) (F.coeff d) *
           MvPolynomial.X 0 ^ d 0 * MvPolynomial.X 1 ^ d 1 *
           MvPolynomial.X 2 ^ d 2 * MvPolynomial.X 3 ^ d 3) := by ring
     _ = (2 * MvPolynomial.X (σ := Fin 4) 0) ^ M *
-        (MvPolynomial.C (σ := Fin 4) (MvPolynomial.coeff d F) *
+        (MvPolynomial.C (σ := Fin 4) (F.coeff d) *
           MvPolynomial.X 0 ^ d 0 * MvPolynomial.X 1 ^ d 1 *
           MvPolynomial.X 2 ^ d 2 * MvPolynomial.X 3 ^ d 3) := by
           rw [hpow]

@@ -128,7 +128,7 @@ def main() -> int:
     print(f"    q* (ε=0 bar-odd point):                     {mp.nstr(frac*100,4)}% muon-ward.")
     print("    ⇒ q* is NOT the mass-sector statistical mean; it is an INDEPENDENT determination")
     print("      of q₀ from the bar-odd Q_β decay sector. μ-p tension becomes a μ-p-Q_β trio.")
-    decay_sector_independent = abs(float(frac * 100) - float(frac_w)) > 10
+    decay_sector_independent = abs(frac * 100 - frac_w) > 10
 
     wb = WitnessBuilder("qbeta-c3-imq-qstar-ladder-amplification", engine="mpmath")
     wb.set_description(

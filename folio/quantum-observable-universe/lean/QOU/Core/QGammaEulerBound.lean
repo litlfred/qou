@@ -69,7 +69,7 @@ theorem abs_prod_one_add_sub_one_le (y : ℕ → K) (k : ℕ) :
   | succ k ih =>
     rw [prod_range_succ, prod_range_succ]
     have hP : 1 ≤ ∏ i ∈ range k, (1 + |y i|) := by
-      have := prod_le_prod (s := range k) (f := fun _ => (1:K)) (g := fun i => 1 + |y i|)
+      have := prod_le_prod₀ (s := range k) (f := fun _ => (1:K)) (g := fun i => 1 + |y i|)
         (fun _ _ => zero_le_one) (fun i _ => by linarith [abs_nonneg (y i)])
       simpa using this
     have e : (∏ i ∈ range k, (1 + y i)) * (1 + y k) - 1
@@ -86,7 +86,7 @@ theorem abs_prod_one_add_sub_one_le (y : ℕ → K) (k : ℕ) :
 theorem prod_one_add_abs_le_exp (X : ExpLike K) (y : ℕ → K) (k : ℕ) :
     (∏ i ∈ range k, (1 + |y i|)) ≤ X.E (∑ i ∈ range k, |y i|) := by
   rw [X.E_sum]
-  refine prod_le_prod (fun i _ => by linarith [abs_nonneg (y i)]) fun i _ => ?_
+  refine prod_le_prod₀ (fun i _ => by linarith [abs_nonneg (y i)]) fun i _ => ?_
   have := X.one_add_le |y i|
   linarith
 
@@ -112,10 +112,10 @@ theorem abs_cPoch_le (X : ExpLike K) {q w : K} (h0 : 0 < q) (h1 : q < 1) (hw : (
     calc |1 - a * q ^ i| ≤ |1| + |a * q ^ i| := abs_sub _ _
       _ = 1 + |a| * q ^ i := by rw [abs_mul, abs_of_pos (pow_pos h0 i)]; simp
   calc ∏ i ∈ range n, |1 - a * q ^ i| ≤ ∏ i ∈ range n, (1 + |a| * q ^ i) :=
-        prod_le_prod (fun _ _ => abs_nonneg _) fun i _ => hy i
+        prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => hy i
     _ ≤ X.E (∑ i ∈ range n, |a| * q ^ i) := by
         rw [X.E_sum]
-        exact prod_le_prod (fun i _ => by positivity) fun i _ => by
+        exact prod_le_prod₀ (fun i _ => by positivity) fun i _ => by
           linarith [X.one_add_le (|a| * q ^ i)]
     _ ≤ X.E (|a| * w) := by
         apply X.mono

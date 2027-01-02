@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/orthogonal-symplectic-bmw-kernel",
+    "path": "folio/meqou-foundations/braids-and-knots/orthogonal-symplectic-bmw-kernel"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "04a1d4fb6158",
+          "ts": "5f8ea978ecd6",
+          "lean": "8aa9bd68f122",
+          "lean_statement": "572590247725"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b450e064890f7262bcae4232dd3f923ca3668e20",
+        "evidence": "An independent review agent compared parts 1 to 3 with so_ker_le, sp_ker_le, so_linearIndependent, sp_linearIndependent, so_ker_le_baseChange and sp_ker_le_baseChange, and the representation with soRep, spRep and the commuting lemmas, and found them the same. It checked the written proof by hand and the relations, the weights and the symmetry of the operators by exact computation modulo a prime for so(1) to so(6) and sp(2), sp(4), sp(6). It found one false sentence after part 3 (two positive representations have the same kernel), which was removed, and missing steps: the spanning lemma for one more strand, the quantum group written out, and the case of the operators e_i, which is not in Lean. They were added, and a script checks the added identities and the commuting operators for so(2) to so(5), sp(2), sp(4). These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

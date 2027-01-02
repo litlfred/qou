@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:47:28.345964+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:13:22.026763+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "sign_pattern_is_convention_invariant",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 35,
   "computation": "jet-filtration-hypothesis-fails",
   "scriptFile": "jet_filtration_hypothesis_fails_probe.py",
-  "scriptHash": "4f16182f5501",
-  "scriptCommitSha": "dc5f43f14286f9c2579d5492a194364ce7d01767",
+  "scriptHash": "d31c8d9dbfe0",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

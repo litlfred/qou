@@ -77,7 +77,14 @@ def main():
     wn.add_data("delta_tau_M_q_muon", str(dt_muon))
     wn.add_data("cross_anchor_swing", str(swing))
     
-    out = wn.save()
+    out = wn.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": str(q_muon_at(50)),
+            "proton": Q_50_DIGIT_STR,
+        },
+        "q0AnchorReason": "Deliberate cross-anchor probe evaluating Delta tau_M at both proton (Q_50_DIGIT_STR) and muon (q_muon_at) pins.",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

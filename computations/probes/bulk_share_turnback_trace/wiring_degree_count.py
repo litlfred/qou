@@ -35,4 +35,6 @@ res = {"first_A_with_incompatible_degree": first_bad,
        "A_ge_13_total": 196}
 print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 w = q0_stamped({"description": "Addendum C W2: photon-wiring share quantisation vs site degrees in the evaluator complexes (bean qou-rnv9, PR 14142). Scope (a).", "result": res, "per_A": per_a}, "proton")
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton")
 json.dump(w, open(os.path.join(H, "wiring-degree-count.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

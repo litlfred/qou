@@ -42,8 +42,8 @@ theorem dG_cseg {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
         ⟨hy.1, le_of_lt (show nrm (l (cseg k q m t)) < R from hy.2)⟩
       rw [gD_of_mem hx hy]
       exact h a q m hq hm A s (h2 hs) hx' ((norm_le_nrm _).trans (h1 hs hx'.1 hx'.2)) t ht hy'
-    · rw [gD_right hy]; exact zero_le _
-  · rw [gD_left hx]; exact zero_le _
+    · rw [gD_right hy]; exact zero_le
+  · rw [gD_left hx]; exact zero_le
 
 end
 

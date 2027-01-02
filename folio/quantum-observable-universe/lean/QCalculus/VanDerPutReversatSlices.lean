@@ -26,20 +26,21 @@ theorem exists_recursive_seq {K : Type*} (F : (m : ℕ) → ((k : ℕ) → k < m
   refine ⟨fun m => Nat.strongRecOn m fun m ih => F m ih, fun m => ?_⟩
   exact Nat.strongRecOn_eq _ _
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The scalar equation.** `Σ_i B_i ρ^i y(p^i w) = 0` has a power series solution with
-`y(0) = 1`, if `ρ` is a root of `Σ_i B_i(0) X^i` and no `ρ p^m`, `m ≥ 1`, is one. -/
+`y(0) = 1`, if `ρ` is a root of `Σ_i B_i(0) X^i` and the leading polynomial evaluated at `ρ p^m`
+is a unit for every `m ≥ 1`. -/
 theorem exists_scalar_solution (r : ℕ) (B : ℕ → PowerSeries K) (p ρ : K)
     (h0 : ∑ i ∈ range (r + 1), PowerSeries.coeff 0 (B i) * ρ ^ i = 0)
     (hm : ∀ m : ℕ, m ≠ 0 →
-      ∑ i ∈ range (r + 1), PowerSeries.coeff 0 (B i) * (ρ * p ^ m) ^ i ≠ 0) :
+      IsUnit (∑ i ∈ range (r + 1), PowerSeries.coeff 0 (B i) * (ρ * p ^ m) ^ i)) :
     ∃ y : PowerSeries K, PowerSeries.coeff 0 y = 1 ∧
       ∑ i ∈ range (r + 1), PowerSeries.C (ρ ^ i) * (B i * PowerSeries.rescale (p ^ i) y) = 0 := by
   let G : ℕ → ℕ → K := fun a b =>
     ∑ i ∈ range (r + 1), PowerSeries.coeff a (B i) * ρ ^ i * (p ^ i) ^ b
   obtain ⟨Y, hY⟩ := exists_recursive_seq (K := K) fun m ih =>
-    if m = 0 then 1 else -(G 0 m)⁻¹ * ∑ ab ∈ antidiagonal m,
+    if m = 0 then 1 else -Ring.inverse (G 0 m) * ∑ ab ∈ antidiagonal m,
       if h : ab.2 < m then G ab.1 ab.2 * ih ab.2 h else 0
   have hY0 : Y 0 = 1 := by rw [hY 0]; simp
   refine ⟨PowerSeries.mk Y, by simpa using hY0, ?_⟩
@@ -54,8 +55,8 @@ theorem exists_scalar_solution (r : ℕ) (B : ℕ → PowerSeries K) (p ρ : K)
     refine sum_congr rfl fun ab _ => sum_congr rfl fun i _ => by ring
   rw [hc, map_zero]
   rcases Nat.eq_zero_or_pos m with rfl | hmpos
-  · simp only [antidiagonal_zero, sum_singleton, hY0, G, pow_zero, mul_one]; exact h0
-  · have hG : G 0 m ≠ 0 := by
+  · simp only [Finset.Nat.antidiagonal_zero, sum_singleton, hY0, G, pow_zero, mul_one]; exact h0
+  · have hG : IsUnit (G 0 m) := by
       have := hm m hmpos.ne'
       convert this using 2 with i
       rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm i m, mul_assoc]
@@ -63,7 +64,7 @@ theorem exists_scalar_solution (r : ℕ) (B : ℕ → PowerSeries K) (p ρ : K)
         if ab.2 < m then G ab.1 ab.2 * Y ab.2 else 0 := by
       conv_lhs => rw [hY m, if_neg hmpos.ne']
       simp only [dite_eq_ite]
-      rw [neg_mul, mul_neg, mul_inv_cancel_left₀ hG]
+      rw [neg_mul, mul_neg, ← mul_assoc, Ring.mul_inverse_cancel _ hG, one_mul]
     have hmem : ((0, m) : ℕ × ℕ) ∈ antidiagonal m := by simp
     rw [← add_sum_erase _ _ hmem, h1, ← add_sum_erase _ _ hmem]
     simp only [lt_irrefl, if_false, zero_add]
@@ -210,7 +211,7 @@ theorem exists_slope (r : ℕ) (l : ℕ → KhatR K) (h : ∃ j, 1 ≤ j ∧ j �
     have h4 : (s.num : ℚ) * i ≤ s.den * k := by
       rw [← hsnum]; nlinarith
     exact_mod_cast h4
-  · exact coeff_order_ne_zero hj2
+  · exact HahnSeries.coeff_order_eq_zero.not.2 hj2
   · have hjpos : (j : ℚ) ≠ 0 := by positivity
     have h3 : s * j = (l j).order := div_mul_cancel₀ _ hjpos
     have h4 : (s.num : ℚ) * j = s.den * (l j).order := by rw [← hsnum, ← h3]; ring

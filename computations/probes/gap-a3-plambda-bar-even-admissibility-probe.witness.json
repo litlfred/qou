@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:41:22.509903+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:37:56.323050+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "row_count_channels_bar_inadmissible",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 40,
+  "durationMs": 31,
   "computation": "gap-a3-plambda-bar-even-admissibility-probe",
   "scriptFile": "gap_a3_plambda_bar_even_admissibility_probe.py",
-  "scriptHash": "d4c6075a3327",
-  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "scriptHash": "11c28e2f23b1",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

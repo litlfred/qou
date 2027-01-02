@@ -164,8 +164,9 @@ theorem weierstrass_iff_point {α β γ : k} (hR : IsRoots 1 α β γ)
       ((isHyperflex_iff h30 hP0 hB).2 hij)
     refine ⟨τ⁻¹, (hasPoint_of_values hν hk hl hz hc hb).smul hν (inv_ne_zero hd) (fun i => ?_) hk⟩
     have := hτ (τ⁻¹ i)
-    rw [Equiv.Perm.apply_inv_self] at this
+    rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     rw [this, inv_mul_cancel_left₀ hd]
+    rfl
   · rintro ⟨τ, hτ⟩
     have hB := (hyperflexes h30 hR).2.1 τ
     have hP : (fun i => doublePoint 1 α β γ (τ i)) ≠ 0 := fun h0 => by

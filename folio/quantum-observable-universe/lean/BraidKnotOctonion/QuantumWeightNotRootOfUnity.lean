@@ -48,7 +48,7 @@ namespace PointRing
 variable {L : Type} [Field L] (c : Lˣ)
 
 /-- The polynomials that do not vanish at `c`. -/
-def S : Submonoid L[X] := (nonZeroDivisors L).comap (evalRingHom (c : L)).toMonoidHom
+noncomputable def S : Submonoid L[X] := (nonZeroDivisors L).comap (evalRingHom (c : L)).toMonoidHom
 
 variable {c}
 
@@ -68,7 +68,7 @@ instance : IsDomain (A c) := IsLocalization.isDomain_localization S_le
 instance : IsPrincipalIdealRing (A c) := ⟨fun J => by
   obtain ⟨g, hg⟩ := IsPrincipalIdealRing.principal (J.comap (algebraMap L[X] (A c)))
   refine ⟨algebraMap L[X] (A c) g, ?_⟩
-  rw [← IsLocalization.map_comap (S c) (A c) J, hg]
+  refine (IsLocalization.map_comap (S c) (A c) J).symm.trans ((congrArg (Ideal.map _) hg).trans ?_)
   change Ideal.map _ (Ideal.span {g}) = Ideal.span _
   rw [Ideal.map_span, Set.image_singleton]⟩
 

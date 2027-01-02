@@ -25,7 +25,7 @@ over an ordered commutative ring (owner ruling 2026-12-07: no fractions):
 `2 · W_eff i j ≤ Adj i j · (cap_i + cap_j)` gives `2 · Σ_{i<j} W_eff i j ≤ 3A`. -/
 theorem unorderedBondSum_le_three_halves
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {A : ℕ}
-    (Adj W_eff : Matrix (Fin A) (Fin A) K)
+    (Adj W_eff : Fin A → Fin A → K)
     (hAdjSym : ∀ i j, Adj i j = Adj j i) (hAdjNN : ∀ i j, 0 ≤ Adj i j)
     (hWSym : ∀ i j, W_eff i j = W_eff j i) (hWDiag : ∀ i, W_eff i i = 0)
     (hWDom : ∀ i j, 2 * W_eff i j ≤

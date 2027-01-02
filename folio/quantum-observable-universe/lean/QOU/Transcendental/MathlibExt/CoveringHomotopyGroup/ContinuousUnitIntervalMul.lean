@@ -1,18 +1,9 @@
-import MathlibExt.HomotopyGroupFunctor
-import Mathlib.Topology.Homotopy.Lifting
+import MathlibContrib.LowDimTopology.CoveringHomotopyGroup.ContinuousUnitIntervalMul
 
 /-!
-# CoveringHomotopyGroup: `continuous_unitInterval_mul`
+# `QOU.Transcendental.MathlibExt.CoveringHomotopyGroup.ContinuousUnitIntervalMul` (import shim)
 
-* `continuous_unitInterval_mul`
-
-Archimedean step: T3 `continuous_unitInterval_mul`
+This module moved to `MathlibContrib.LowDimTopology.CoveringHomotopyGroup.ContinuousUnitIntervalMul` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.CoveringHomotopyGroup.ContinuousUnitIntervalMul` lines keep working.
 -/
-
-open Topology unitInterval
-
-variable {N E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
-
-theorem continuous_unitInterval_mul {A : Type*} [TopologicalSpace A] {f g : A → I}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun a => f a * g a :=
-  Continuous.subtype_mk ((continuous_subtype_val.comp hf).mul (continuous_subtype_val.comp hg)) _

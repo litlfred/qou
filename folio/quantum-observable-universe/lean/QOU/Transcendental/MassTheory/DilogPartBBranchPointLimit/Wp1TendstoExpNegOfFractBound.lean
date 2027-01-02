@@ -74,9 +74,12 @@ theorem wp1_tendsto_expNeg_of_fractBound {A : ℝ} (hApos : 0 < A)
         tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
       exact h.congr (fun j => (hmR j).symm)
     have h1m0 : Tendsto (fun j => 1 / (m j : ℝ)) atTop (𝓝 0) := by
-      simpa [one_div] using hmT.inv_tendsto_atTop
+      simp only [one_div]
+      exact hmT.inv_tendsto_atTop
     have := (Real.continuous_exp.tendsto 0).comp h1m0
-    simpa [hq, Function.comp, Real.exp_zero] using this
+    rw [Real.exp_zero] at this
+    refine this.congr (fun j => ?_)
+    simp [hq, Function.comp]
   have hbelow : ∀ j, x * (q j) ^ (n j) < 1 := fun j => by
     rw [hxqn j]; exact Real.exp_lt_one_iff.mpr
       (neg_neg_of_pos (div_pos (hfr_pos j) (hm_pos j)))

@@ -86,7 +86,7 @@ theorem sum_wint_flags (h : G.WellFormed) {κ : (Fin 3 → ℝ) → ℂ} (hm : A
       have t3 := t2 _ _ n13 n23 (ne (show (1 : Fin 4) ≠ 2 by decide))
       have t4 := t2 _ _ n03 n23 (ne (show (0 : Fin 4) ≠ 2 by decide))
       have t5 := t2 _ _ n03 n13 (ne (show (0 : Fin 4) ≠ 1 by decide))
-      simp only [Matrix.cons_val, TilePt.map, Sym2.map_pair_eq] at t1 t3 t4 t5
+      simp only [Matrix.cons_val, TilePt.map, Sym2.map_mk] at t1 t3 t4 t5
       unfold MathlibExt.FlagTetrahedron.faceTerm
       beta_reduce
       rw [t1, t3, t4, t5]

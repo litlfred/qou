@@ -71,16 +71,16 @@ theorem photonChart_app (φ : R × R × R) (X : C) :
     ((photonChart R).operator C φ).app X
       = (PhotonNatural.photon C φ.1 φ.2.1 φ.2.2).app X := by
   have h0 : ((word C 1 (1 : BraidGroup 2)).hom.app X) = 𝟙 (X ⊗ (X ⊗ X)) := by
-    change (monodromyN X 1 1).hom = _; rw [map_one]; rfl
+    change (monodromyN X 1 1).asIso.hom = _; rw [map_one]; rfl
   have h1 : (word C 1 (σ 0)).hom.app X = (PhotonNatural.s₀ C).hom.app X := by
-    change (monodromyN X 1 (σ 0)).hom = _
+    change (monodromyN X 1 (σ 0)).asIso.hom = _
     rw [monodromyN_σ]; exact crossN_succ_zero X 0
   have h2 : (word C 1 (σ 1)).hom.app X = (PhotonNatural.s₁ C).hom.app X := by
-    change (monodromyN X 1 (σ 1)).hom = _
+    change (monodromyN X 1 (σ 1)).asIso.hom = _
     rw [monodromyN_σ]; exact crossN_succ_succ X 0 0
   have h2' : (word C 1 (σ 1)⁻¹).hom.app X = (PhotonNatural.s₁ C).inv.app X := by
-    have e : (monodromyN X 1 (σ 1)) = (PhotonNatural.s₁ C).app X := Iso.ext h2
-    change (monodromyN X 1 (σ 1)⁻¹).hom = _
+    have e : (monodromyN X 1 (σ 1)) = Aut.of ((PhotonNatural.s₁ C).app X) := Aut.ext (Iso.ext h2)
+    change (monodromyN X 1 (σ 1)⁻¹).asIso.hom = _
     rw [map_inv, e]; rfl
   have h3 : (word C 1 ((σ 1)⁻¹ * σ 0)).hom.app X = (PhotonNatural.vertex C).app X := by
     rw [word_mul, Iso.trans_hom, NatTrans.comp_app, h1, h2']; rfl
@@ -100,7 +100,7 @@ theorem natural_operators {D : Type*} [Category D] [MonoidalCategory D] [Preaddi
     [MonoidalPreadditive D] [MonoidalLinear R D] (F : C ⥤ D) [F.Braided] [F.Additive]
     [F.Linear R] :
     (∀ {X Y : C} (g : X ⟶ Y) (n : ℕ) (b : BraidGroup (n + 1)),
-      copyMap g (n + 1) ≫ (monodromyN Y n b).hom = (monodromyN X n b).hom ≫ copyMap g (n + 1)) ∧
+      copyMap g (n + 1) ≫ (monodromyN Y n b).asIso.hom = (monodromyN X n b).asIso.hom ≫ copyMap g (n + 1)) ∧
     (∀ {X Y : C} (g : X ⟶ Y) (M : Fin 2 → Fin 2 → R),
       (g ⊗ₘ (g ⊗ₘ g)) ≫ (mixed C M).app Y = (mixed C M).app X ≫ (g ⊗ₘ (g ⊗ₘ g))) ∧
     (∀ (M : Fin 2 → Fin 2 → R) (X : C),

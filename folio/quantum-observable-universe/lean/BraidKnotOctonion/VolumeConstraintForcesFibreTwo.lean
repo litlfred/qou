@@ -37,7 +37,7 @@ both the prose and the formalisation.
 ## What actually forces the rank
 
 The framework definition already contains the statement that does the work.
-`def:quantum-observable-universe` condition (v), the **categorical volume
+`def:quantum-observable-universe` axiom W2, the **categorical volume
 constraint**, posits
 
     a non-degenerate epimorphism  ε : Λ²V → 𝟙  on the fundamental object V,
@@ -56,7 +56,7 @@ stronger one forces anything:
 `exteriorSquareDim_ne_zero_iff` and `exteriorSquareDim_eq_one_iff` below are
 those two rows. The forcing argument consumes the second.
 
-This is also the reading under which condition (v) does the job the corpus
+This is also the reading under which axiom W2 does the job the corpus
 proof asks of it. `det(g)` is the scalar by which `g` acts on the **top**
 exterior power `Λ^N V`; a constraint imposed on `Λ²V` is a determinant
 constraint exactly when `2 = N`. Under the weak reading `ε` constrains the
@@ -70,7 +70,7 @@ from a citation with no formal content. That is strictly better sourcing, and
 it is independent of any measured quantity — nothing here mentions a numerical
 substrate value or compares against one.
 
-It is **not** a proof that the physical mass channel satisfies condition (v)
+It is **not** a proof that the physical mass channel satisfies axiom W2
 under the strong reading. `def:quantum-observable-universe` writes
 "non-degenerate epimorphism"; whether the author intends iso is an editorial
 question this file cannot settle.
@@ -85,7 +85,7 @@ with nothing tying `exteriorSquare` to `Λ²(fundamentalObj)` and no
 non-degeneracy, epi, or invariance hypothesis on `volumeForm`. Since
 `QuantumUniverse` carries a `HasZeroMorphisms C` instance (it is needed for
 block orthogonality), `volumeForm := 0` inhabits the field for **any**
-`exteriorSquare`, so the formalised condition (v) constrains nothing
+`exteriorSquare`, so the formalised axiom W2 constrains nothing
 whatever. `QOU.SU2Emergence` takes `exteriorSquare` as an unconstrained
 parameter for the same reason. Both are honest placeholders rather than
 errors — but a placeholder cannot be the source of a rank.
@@ -127,7 +127,7 @@ def exteriorSquareDim (N : ℕ) : ℕ := N.choose 2
 
 @[simp] theorem exteriorSquareDim_three : exteriorSquareDim 3 = 3 := rfl
 
-/-- **Weak reading of condition (v): `ε` is onto.**
+/-- **Weak reading of axiom W2: `ε` is onto.**
 
 If `Λ²V → 𝟙` hits its target then `Λ²V` is nonzero, which says only `N ≥ 2`.
 Recorded to make precise how much of the volume constraint is *not* enough:
@@ -138,7 +138,7 @@ theorem exteriorSquareDim_ne_zero_iff (N : ℕ) : exteriorSquareDim N ≠ 0 ↔ 
   rw [Ne, Nat.choose_eq_zero_iff]
   omega
 
-/-- **Strong reading of condition (v): `ε` is an isomorphism `Λ²V ≅ 𝟙`.**
+/-- **Strong reading of axiom W2: `ε` is an isomorphism `Λ²V ≅ 𝟙`.**
 
 `C(N,2) = 1` has the unique solution `N = 2`: below it the exterior square
 vanishes, above it the exterior square is at least three-dimensional and can
@@ -158,7 +158,7 @@ theorem exteriorSquareDim_eq_one_iff (N : ℕ) : exteriorSquareDim N = 1 ↔ N =
 
 /-- **The volume constraint excludes the colour fibre.**
 
-At `N = 3` the exterior square is three-dimensional, so condition (v) under
+At `N = 3` the exterior square is three-dimensional, so axiom W2 under
 the strong reading fails. This is the formal counterpart of the observation
 in bean `qou-n1dj` that the mass chain does not inherit the eightfold
 chapter's `N = 3` construction: the two channels are constrained by the same
@@ -221,7 +221,7 @@ sibling file), so under the weak reading the alternating channel need not
 vanish and nothing forces convention D.
 
 This is the anti-vacuity check for the distinction this file draws: the two
-readings of condition (v) are genuinely different in consequence, not two
+readings of axiom W2 are genuinely different in consequence, not two
 phrasings of one thing. -/
 theorem weak_volume_reading_admits_three :
     exteriorSquareDim 3 ≠ 0 ∧ exteriorSquareDim 3 ≠ 1 := by

@@ -113,9 +113,10 @@ def main() -> int:
     a2f, a4f, a6f = extract_a246(mp.mpf(10) ** (-mp.mpf("2.5")))
     e2, e4 = mp.fabs(a2f - A2_PROVED), mp.fabs(a4f - A4_E1)
     e6_logcos = mp.fabs(a6f - A6_LOGCOS)
-    print(f"    a₂ vs proved: {float(e2):.2e}   a₄ vs E1: {float(e4):.2e}")
+    from decimal import Decimal
+    print(f"    a₂ vs proved: {mp.nstr(e2, 3)}   a₄ vs E1: {mp.nstr(e4, 3)}")
     print(f"\n[2] exact-form check: a₆ vs i·√3/90 (−(√3/2)i·log cos u): "
-          f"|Δ| = {float(e6_logcos):.2e}  (rel {float(e6_logcos/mp.fabs(A6_LOGCOS)):.2e})")
+          f"|Δ| = {mp.nstr(e6_logcos, 3)}  (rel {mp.nstr(e6_logcos/mp.fabs(A6_LOGCOS), 3)})")
 
     # [3] solve the bridge and test b⁶
     results = {}
@@ -125,18 +126,18 @@ def main() -> int:
         c3 = ((2 * mp.pi) ** 2 * KAPPA2 / Nc - a4f * c ** 4) / (2 * a2f * c)
         lhs = Nc * (a2f * c3 ** 2 + 4 * a4f * c ** 3 * c3 + a6f * c ** 6)
         rhs = (2 * mp.pi) ** 3 * KAPPA3
-        rel = float(mp.fabs(lhs - rhs) / mp.fabs(rhs))
+        rel = mp.fabs(lhs - rhs) / mp.fabs(rhs)
         results[N] = {"c": mp.nstr(c, 15), "c3": mp.nstr(c3, 15),
                       "lhs_b6": mp.nstr(lhs, 15), "rhs_b6": mp.nstr(rhs, 15),
-                      "rel_residual": mp.nstr(mp.mpf(rel), 6)}
+                      "rel_residual": mp.nstr(rel, 6)}
         print(f"\n[3] N={N}: c = {mp.nstr(c, 10)}")
         print(f"          c₃ = {mp.nstr(c3, 10)}")
         print(f"          b⁶: LHS = {mp.nstr(lhs, 10)}  vs (2π)³κ₃ = {mp.nstr(rhs, 10)}")
-        print(f"          relative residual = {rel:.4f}")
+        print(f"          relative residual = {Decimal(mp.nstr(rel, 15)):.4f}")
 
-    r1 = float(mp.mpf(results[1]["rel_residual"]))
-    r2 = float(mp.mpf(results[2]["rel_residual"]))
-    if min(r1, r2) < 0.05:
+    r1 = Decimal(results[1]["rel_residual"])
+    r2 = Decimal(results[2]["rel_residual"])
+    if min(r1, r2) < Decimal("0.05"):
         which = 1 if r1 <= r2 else 2
         verdict = (f"ODD-SERIES BRIDGE SURVIVES the b6 parameter-free test at "
                    f"N={which} (residual {min(r1, r2):.4f}); scale pinned at that "

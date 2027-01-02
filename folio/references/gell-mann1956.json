@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gell-mann1956",
+  "type": "article-journal",
+  "title": "The interpretation of the new particles as displaced charge multiplets",
+  "author": [
+    {
+      "family": "Gell-Mann",
+      "given": "M."
+    }
+  ],
+  "container-title": "Il Nuovo Cimento",
+  "volume": "4",
+  "issue": "S2",
+  "page": "848-866",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02748000",
+  "URL": "https://doi.org/10.1007/BF02748000",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

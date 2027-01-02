@@ -171,7 +171,7 @@ lemma mem_vals {z v : 𝕜} : v ∈ vals A B z ↔ ∃ g, SW (A z) (B z) g ∧ m
   simp
 
 lemma vals_sorted (z : 𝕜) : (vals A B z).Pairwise (· < ·) := by
-  have := Finset.sort_sorted_lt (((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image
+  have := List.sortedLT_iff_pairwise.mp <| Finset.sortedLT_sort (((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image
     (mt (A z) (B z))))
   unfold vals
   convert this

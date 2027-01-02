@@ -103,7 +103,7 @@ noncomputable def insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ 
   perm := B.perm
   pos_zero p := by rw [ins_le _ _ (by simp)]; exact B.pos_zero p
   pos_last p := by
-    rw [ins_gt _ _ (by simp; omega)]
+    rw [ins_gt _ _ (by simp <;> omega)]
     have e : (⟨(Fin.last (K + 1)).val - 1, by simp⟩ : Fin (K + 1)) = Fin.last K := Fin.ext (by simp)
     rw [e]; exact B.pos_last p
   pos_fst_le p i := by
@@ -124,7 +124,7 @@ variable (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1) (
 
 lemma insertAt_x_last : (B.insertAt j a ha c hc).x (Fin.last (K + 1)) = B.x (Fin.last K) := by
   show ins _ _ _ _ = _
-  rw [ins_gt _ _ (by simp; omega)]
+  rw [ins_gt _ _ (by simp <;> omega)]
   congr 1
 
 lemma pt_insertAt_le (p : Fin n) {k : ℕ} (hk : k ≤ j.val) :

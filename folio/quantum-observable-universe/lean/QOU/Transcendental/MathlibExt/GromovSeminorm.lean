@@ -43,7 +43,7 @@ namespace GromovNorm
 def toTopObjHomeo (x : SimplexCategory) : x.toTopObj ≃ₜ stdSimplex ℝ (Fin (x.len + 1)) where
   toFun f := ⟨fun i => (f i : ℝ), fun i => (f i).2, by
     simp only []; rw [← NNReal.coe_sum, show ∑ i, f i = 1 from f.2, NNReal.coe_one]⟩
-  invFun g := ⟨fun i => ⟨g.1 i, g.2.1 i⟩, NNReal.eq (by rw [NNReal.coe_sum]; simpa using g.2.2)⟩
+  invFun g := ⟨fun i => ⟨g.1 i, g.2.1 i⟩, NNReal.eq ((NNReal.coe_sum _ _).trans g.2.2)⟩
   left_inv f := by ext; rfl
   right_inv g := by ext; rfl
   continuous_toFun := by
@@ -57,8 +57,8 @@ instance (x : SimplexCategory) : ContractibleSpace x.toTopObj :=
   (toTopObjHomeo x).contractibleSpace_iff.mpr
     ((convex_stdSimplex ℝ _).contractibleSpace ⟨_, single_mem_stdSimplex ℝ 0⟩)
 
-instance (x : SimplexCategory) : LocPathConnectedSpace x.toTopObj :=
-  haveI : LocPathConnectedSpace (stdSimplex ℝ (Fin (x.len + 1))) :=
+instance (x : SimplexCategory) : LocallyPathConnectedSpace x.toTopObj :=
+  haveI : LocallyPathConnectedSpace (stdSimplex ℝ (Fin (x.len + 1))) :=
     (convex_stdSimplex ℝ (Fin (x.len + 1))).locPathConnectedSpace
   (toTopObjHomeo x).isOpenEmbedding.locPathConnectedSpace
 

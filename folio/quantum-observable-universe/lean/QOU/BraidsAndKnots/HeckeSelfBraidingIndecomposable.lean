@@ -22,7 +22,7 @@ Proof: put `P = e ⊗ (𝟙 - e)` and `Q = (𝟙 - e) ⊗ e`. Naturality of the 
 Read with a faithful monoidal fibre into free modules over a domain, `e ⊗ (𝟙 - e) = 0` forces
 `e = 0` or `e = 𝟙`: the object has no non-trivial direct-sum decomposition. This is the
 idempotent half of named choice N68 (`conj:fundamental-object-simple`), derived from a Hecke
-self-braiding; the existence witness of `prop:quantum-observable-universe-exists` escapes it
+self-braiding; the existence witness of `prop:weight-model` escapes it
 because its braiding on `V ⊗ V` has the extra eigenvalue `+q⁻¹` and is not Hecke.
 
 The same argument with `P = n ⊗ 𝟙`, `Q = 𝟙 ⊗ n` shows `n ≫ n = 0 → n ⊗ n = 0`

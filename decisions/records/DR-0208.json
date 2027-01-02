@@ -35,7 +35,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "`folio/quantum-observable-universe/identity.ts`; `folio/quantum-observable-universe/meqou-volumes.ts`"
+      "ref": "`folio/meqou-foundations/identity.ts`; `folio/meqou-foundations/meqou-volumes.ts`"
     }
   ],
   "decidedAt": "2026-11-28",

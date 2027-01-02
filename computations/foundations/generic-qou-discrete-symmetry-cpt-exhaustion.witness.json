@@ -1,0 +1,342 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:35:06.343192+00:00",
+  "commitSha": "7546468801e7eae9a761dfc13e4d58d4756cf3f1",
+  "assertions": [
+    {
+      "name": "sympy_exact_discrete_symmetry_and_cp_counting_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of Z_2^3, A_d* power sums (d=2..6), noncommutative q-plane CPT, chiral P_L, and CKM/Majorana phase counting"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "8.2023030950668768748e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 32 derived quantities (135-dps Arb vs 125-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "2.6121784341581809681e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 32 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 75,
+  "computation": "generic-qou-discrete-symmetry-cpt-exhaustion",
+  "scriptFile": "generic_qou_discrete_symmetry_cpt_exhaustion_probe.py",
+  "scriptHash": "b0faf6f067c7",
+  "scriptCommitSha": "7546468801e7eae9a761dfc13e4d58d4756cf3f1",
+  "precisionMetadata": {
+    "compute_dps": 125,
+    "output_dps": 60,
+    "guard_digits": 65,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/generic_qou_discrete_symmetry_cpt_exhaustion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/generic_qou_discrete_symmetry_cpt_exhaustion_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge",
+      "methodology": "Generic-QOU (d, r_V, r_W, N_g, q > 1) first-principles discrete-symmetry (Z_2^3: C, P, T, CPT & P_lat) exhaustion classifying every operator killed vs. provably preserved, with SM (4, 3, 2, 3) and SU(7)_dark as corollaries."
+    },
+    "sympy_exact_discrete_symmetry_certifications": {
+      "total_defects": 0,
+      "z2_cubed_defects": 0,
+      "aDStar_power_sum_inversion_defects": 0,
+      "noncommutative_qplane_cpt_defects": 0,
+      "chiral_projector_defects": 0,
+      "ckm_and_majorana_phase_defects": 0,
+      "generic_Ng_cp_phase_ladder": [
+        {
+          "N_g": "1",
+          "U_Ng_real_params": "1",
+          "Euler_angles": "0",
+          "CKM_Dirac_CP_phases": "0",
+          "unphysical_quark_rephasings": "1",
+          "PMNS_Majorana_total_CP_phases": "0",
+          "CP_violation_possible_quarks": "False"
+        },
+        {
+          "N_g": "2",
+          "U_Ng_real_params": "4",
+          "Euler_angles": "1",
+          "CKM_Dirac_CP_phases": "0",
+          "unphysical_quark_rephasings": "3",
+          "PMNS_Majorana_total_CP_phases": "1",
+          "CP_violation_possible_quarks": "False"
+        },
+        {
+          "N_g": "3",
+          "U_Ng_real_params": "9",
+          "Euler_angles": "3",
+          "CKM_Dirac_CP_phases": "1",
+          "unphysical_quark_rephasings": "5",
+          "PMNS_Majorana_total_CP_phases": "3",
+          "CP_violation_possible_quarks": "True"
+        },
+        {
+          "N_g": "4",
+          "U_Ng_real_params": "16",
+          "Euler_angles": "6",
+          "CKM_Dirac_CP_phases": "3",
+          "unphysical_quark_rephasings": "7",
+          "PMNS_Majorana_total_CP_phases": "6",
+          "CP_violation_possible_quarks": "True"
+        },
+        {
+          "N_g": "5",
+          "U_Ng_real_params": "25",
+          "Euler_angles": "10",
+          "CKM_Dirac_CP_phases": "6",
+          "unphysical_quark_rephasings": "9",
+          "PMNS_Majorana_total_CP_phases": "10",
+          "CP_violation_possible_quarks": "True"
+        },
+        {
+          "N_g": "6",
+          "U_Ng_real_params": "36",
+          "Euler_angles": "15",
+          "CKM_Dirac_CP_phases": "10",
+          "unphysical_quark_rephasings": "11",
+          "PMNS_Majorana_total_CP_phases": "15",
+          "CP_violation_possible_quarks": "True"
+        }
+      ]
+    },
+    "pillar1_z2_cubed_and_noncommutative_qplane_cpt": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "bare_T_rev_breaking_q_minus_qi_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "bare_T_rev_relative_breaking_15dps": "0.188346245634242",
+      "CPT_qplane_defect_exact": "0",
+      "operator_fate_matrix": [
+        {
+          "operator_class": "A_d* odd lattice invariants (e_3, e_5, ..., all d >= 2)",
+          "C": "+1",
+          "P_or_P_lat": "-1",
+          "T": "+1",
+          "CP": "-1",
+          "CPT": "-1",
+          "killed_by": "P_lat (Z_2 central inversion on A_d*)",
+          "status": "KILLED under S_{d+1} x Z_2; unavoidable without P_lat"
+        },
+        {
+          "operator_class": "A_d* even lattice invariants (e_2, e_4, e_6, ...)",
+          "C": "+1",
+          "P_or_P_lat": "+1",
+          "T": "+1",
+          "CP": "+1",
+          "CPT": "+1",
+          "killed_by": "NONE",
+          "status": "PRESERVED (e_2 isotropic + e_4 O((E/M_P)^2) anisotropy)"
+        },
+        {
+          "operator_class": "Strong-CP topological theta_a F_a F~_a (n_simple - 1 physical)",
+          "C": "+1",
+          "P_or_P_lat": "-1",
+          "T": "-1",
+          "CP": "-1",
+          "CPT": "+1",
+          "killed_by": "Real-q orientation (P/T/CP lock); NOT killed by CPT",
+          "status": "KILLED by real-q parity/orientation (theta_3 in SM; theta_3, theta_7 in SM x SU(7)_dark)"
+        },
+        {
+          "operator_class": "Chiral SU(r_W)_L gauge vertex (P_L = (1 - chi)/2)",
+          "C": "violated (maps L -> R*)",
+          "P_or_P_lat": "violated (P_L <-> P_R)",
+          "T": "preserved on real g_L",
+          "CP": "preserved on real g_L",
+          "CPT": "EXACT",
+          "killed_by": "NONE (maximally violates C and P individually)",
+          "status": "PRESERVED"
+        },
+        {
+          "operator_class": "CKM Jarlskog quark CP phase (N_CP = (N_g-1)(N_g-2)/2)",
+          "C": "violated",
+          "P_or_P_lat": "violated",
+          "T": "violated (N_g >= 3)",
+          "CP": "violated (N_g >= 3)",
+          "CPT": "EXACT (all N_g)",
+          "killed_by": "N_g <= 2 ONLY (strictly 0 for N_g=1,2; survives for ALL N_g >= 3)",
+          "status": "SURVIVES uniquely minimally at N_g = 3 (1 phase); CPT exact"
+        }
+      ]
+    },
+    "pillar2_aDStar_cubic_e3_suppression_and_cp_counting": {
+      "aDStar_e3_suppression_d2_to_d6": [
+        {
+          "dimension_d": "2",
+          "group": "S_3 vs S_3 x Z_2",
+          "H_pure_Sdplus1_85dps": "1.010897823170574679312812654909950873648963972807960895490649653213186216004091906654",
+          "H_inverted_Z2_85dps": "1.009915474671250874754804536850137346869788558928671251335599126144616427621198288126",
+          "killed_odd_weight_fraction_15dps": "0.000971758447597376"
+        },
+        {
+          "dimension_d": "3",
+          "group": "S_4 vs S_4 x Z_2",
+          "H_pure_Sdplus1_85dps": "1.010995260012274831922243895004395228824883526121429388282130317489900038228469243212",
+          "H_inverted_Z2_85dps": "1.01001281682787699803264697217408108140219163292751939486192878276225403809665603914",
+          "killed_odd_weight_fraction_15dps": "0.000971758447597376"
+        },
+        {
+          "dimension_d": "4",
+          "group": "S_5 vs S_5 x Z_2",
+          "H_pure_Sdplus1_85dps": "1.011004914313947402683407104594865712460621524202091460958999424408327281977076454611",
+          "H_inverted_Z2_85dps": "1.010012826301537137508085906927613853715568560144169209714488118617102400468133006955",
+          "killed_odd_weight_fraction_15dps": "0.000981289010927787"
+        },
+        {
+          "dimension_d": "5",
+          "group": "S_6 vs S_6 x Z_2",
+          "H_pure_Sdplus1_85dps": "1.011005870879629386913407765064704490129055825327749155692794748715260475421515905116",
+          "H_inverted_Z2_85dps": "1.01001378192855172977631777005855029874982719795939313748227910927623955766278111719",
+          "killed_odd_weight_fraction_15dps": "0.000981289010927787"
+        },
+        {
+          "dimension_d": "6",
+          "group": "S_7 vs S_7 x Z_2",
+          "H_pure_Sdplus1_85dps": "1.01100596565780755207116987319238302800170440427902005990903495676867499902789104727",
+          "H_inverted_Z2_85dps": "1.010013782021565382160781571764077329448727400963855361317338014898902606696949175729",
+          "killed_odd_weight_fraction_15dps": "0.000981382573342788"
+        }
+      ],
+      "generic_Ng_ckm_cp_fraction_ladder": [
+        {
+          "N_g": "2",
+          "physical_CKM_params": "1",
+          "CP_phases": "0",
+          "CP_phase_fraction_85dps": "0.0"
+        },
+        {
+          "N_g": "3",
+          "physical_CKM_params": "4",
+          "CP_phases": "1",
+          "CP_phase_fraction_85dps": "0.25"
+        },
+        {
+          "N_g": "4",
+          "physical_CKM_params": "9",
+          "CP_phases": "3",
+          "CP_phase_fraction_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+        },
+        {
+          "N_g": "5",
+          "physical_CKM_params": "16",
+          "CP_phases": "6",
+          "CP_phase_fraction_85dps": "0.375"
+        },
+        {
+          "N_g": "6",
+          "physical_CKM_params": "25",
+          "CP_phases": "10",
+          "CP_phase_fraction_85dps": "0.4"
+        }
+      ],
+      "strong_cp_fraction_SM_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "strong_cp_fraction_SM_plus_SU7dark_85dps": "0.5",
+      "honest_ir_quarantine": {
+        "P_lat_dynamical_origin": "Algebraic annihilation of e_3, e_5, ... is proved unconditionally under P_lat; the IR dynamical mechanism enforcing S_{d+1} x Z_2 orientation averaging / V <-> V* pairing over a bare single-simplex orientation remains explicitly quarantined (fake_retirements = 0).",
+        "Strong_CP_continuum_origin": "Real-q parity/orientation lock eliminates all n_simple - 1 physical Strong-CP angles algebraically; continuum non-perturbative matching remains explicitly quarantined (fake_retirements = 0)."
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 125,
+      "output_dps": 85,
+      "certified_quantity_count": 32,
+      "max_rel_diff_15dps": "8.20230309506688e-124",
+      "max_rel_diff_quantity": "d2_odd_frac",
+      "max_arb_rad_15dps": "2.61217843415818e-135",
+      "max_arb_rad_quantity": "d6_odd_excess",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published Fermi-LAT GRB 090510 Lorentz-invariance bounds, nEDM Strong-CP limits, and PDG 2024 CKM Jarlskog measurements enter strictly as post-derivation diagnostic comparison targets; zero measured literals enter any algebraic proof or derivation.",
+      "sources": {
+        "Luders_1954": "G. Luders, Dan. Mat. Fys. Medd. 28 (1954) 5; Pauli 1955",
+        "Wu_1957": "C. S. Wu et al., Phys. Rev. 105 (1957) 1413 (maximal parity violation in beta decay)",
+        "Kobayashi_Maskawa_1973": "M. Kobayashi and T. Maskawa, Prog. Theor. Phys. 49 (1973) 652-657",
+        "Jarlskog_1985": "C. Jarlskog, Phys. Rev. Lett. 55 (1985) 1039",
+        "Fermi_LAT_GRB090510_2009": "M. Ackermann et al. (Fermi-LAT), Nature 462 (2009) 331; V. Vasileiou et al., PRD 87 (2013) 122001",
+        "nEDM_2020": "C. Abel et al. (nEDM Collaboration), Phys. Rev. Lett. 124 (2020) 081803 (|theta_bar| < 1e-10)",
+        "PDG_2024": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001"
+      },
+      "benchmarks": {
+        "M_Planck_GeV": "12208900000000000000",
+        "Fermi_LAT_linear_LIV_lower_bound_M_QG1_over_M_P": "7.6",
+        "nEDM_theta_bar_upper_bound": "1e-10",
+        "PDG_2024_Jarlskog_J": "0.0000312",
+        "PDG_2024_Jarlskog_J_unc": "0.0000009"
+      },
+      "diagnostic_liv_cubic_vs_quartic_suppression": [
+        {
+          "scale": "proton_scale_1GeV",
+          "E_GeV": "1",
+          "unwanted_cubic_e3_E_over_MP_15dps": "8.1907460950618e-20",
+          "surviving_quartic_e4_E_over_MP_sq_15dps": "6.70883215937701e-39",
+          "P_lat_extra_suppression_factor_15dps": "8.1907460950618e-20"
+        },
+        {
+          "scale": "LHC_scale_10TeV",
+          "E_GeV": "10000",
+          "unwanted_cubic_e3_E_over_MP_15dps": "8.1907460950618e-16",
+          "surviving_quartic_e4_E_over_MP_sq_15dps": "6.70883215937701e-31",
+          "P_lat_extra_suppression_factor_15dps": "8.1907460950618e-16"
+        },
+        {
+          "scale": "GRB090510_photon_31GeV",
+          "E_GeV": "31",
+          "unwanted_cubic_e3_E_over_MP_15dps": "2.53913128946916e-18",
+          "surviving_quartic_e4_E_over_MP_sq_15dps": "6.44718770516131e-36",
+          "P_lat_extra_suppression_factor_15dps": "2.53913128946916e-18"
+        },
+        {
+          "scale": "UHECR_100EeV",
+          "E_GeV": "100000000000",
+          "unwanted_cubic_e3_E_over_MP_15dps": "8.1907460950618e-9",
+          "surviving_quartic_e4_E_over_MP_sq_15dps": "6.70883215937701e-17",
+          "P_lat_extra_suppression_factor_15dps": "8.1907460950618e-9"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); noncommutative q-plane T_rev breaking and A_d* odd-sector suppression evaluated strictly at proton-anchored q_0."
+}

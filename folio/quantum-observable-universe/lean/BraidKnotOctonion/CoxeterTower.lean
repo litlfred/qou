@@ -6,6 +6,7 @@ import BraidKnotOctonion.CoxeterCarrierEquiv
 import BraidKnotOctonion.HeckeColimitTensorTrace
 import MathlibExt.AlgebraTowerColimit
 
+
 /-!
 # The Coxeter-presentation Hecke tower, and its braided Markov trace
 
@@ -13,16 +14,16 @@ Bean `qou-0fmb`, titled *"wire the IwahoriHecke algebra to the BraidedTower theo
 
 `QOU.IwahoriHecke.CoxeterCarrier.skeinBalancedEquiv` identifies each level of the skein
 tower `QOU.SchurWeyl.Hecke K q q⁻¹ n` with the **Coxeter-presentation** Iwahori–Hecke
-algebra `HeckeAlgebra K (q*q) (Aₙ n)` (= `Balanced.BalancedHecke (Aₙ n) q`, the algebra
-`QOU/IwahoriHecke/` is built on, over Mathlib's `CoxeterMatrix.Aₙ`). It did not supply
+algebra `HeckeAlgebra K (q*q) (CoxeterMatrix.A n)` (= `Balanced.BalancedHecke (CoxeterMatrix.A n) q`, the algebra
+`QOU/IwahoriHecke/` is built on, over Mathlib's `CoxeterMatrix.A`). It did not supply
 what a tower needs: an inclusion between the levels on the Coxeter side. This file
 supplies it and transports the braided Markov trace across.
 
 ## What is proved (sorry-free)
 
-* `coxIncl Q n : HeckeAlgebra K Q (Aₙ n) →ₐ[K] HeckeAlgebra K Q (Aₙ (n+1))`, `Tᵢ ↦ T_{i}`
+* `coxIncl Q n : HeckeAlgebra K Q (CoxeterMatrix.A n) →ₐ[K] HeckeAlgebra K Q (CoxeterMatrix.A (n+1))`, `Tᵢ ↦ T_{i}`
   (`castSucc`), by the universal property; the braid clause transfers because the
-  `Aₙ` entries depend only on index values (`AMat_castSucc`). Any `CommRing K`, any `Q`.
+  `CoxeterMatrix.A` entries depend only on index values (`AMat_castSucc`). Any `CommRing K`, any `Q`.
 * `skeinBalancedEquiv_σ` — the equivalence sends `σᵢ ↦ q⁻¹ • Tᵢ`.
 * `skeinBalancedEquiv_heckeIncl` — **the inclusions agree**:
   `e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n` (and `skeinBalancedEquiv_inclLE` for the
@@ -47,7 +48,7 @@ Hypotheses: `[CommRing K]`, `q` and `q² + 1` units; `q⁻¹` is `Ring.inverse q
 * Faithfulness (the tensor-model trace is the two-row quotient; not faithful).
 * Injectivity of the level maps into `CoxLim` (`H n` is an image).
 * Anything about the `Set.univ`-indexed `QOU.IwahoriHecke.Defn.IwahoriHecke` or
-  `TypeA.IwahoriHeckeOfSn`; this is the `HeckeAlgebra K Q (Aₙ n)` family only.
+  `TypeA.IwahoriHeckeOfSn`; this is the `HeckeAlgebra K Q (CoxeterMatrix.A n)` family only.
 -/
 
 namespace QOU.IwahoriHecke.CoxeterTower
@@ -113,14 +114,14 @@ end Transport
 
 /-! ## The level inclusion on the Coxeter side -/
 
-/-- The `Aₙ` entries depend only on index values, so they are stable under `castSucc`. -/
+/-- The `CoxeterMatrix.A` entries depend only on index values, so they are stable under `castSucc`. -/
 theorem AMat_castSucc (n : ℕ) (i j : Fin n) :
     AMat (n + 1) i.castSucc j.castSucc = AMat n i j := by
-  simp only [AMat, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.castSucc_inj, Fin.coe_castSucc]
+  simp only [AMat, CoxeterMatrix.A, Matrix.of_apply, Fin.castSucc_inj, Fin.coe_castSucc]
 
 variable (K : Type*) [CommRing K]
 
-/-- **The Coxeter-side tower map** `HeckeAlgebra K Q (Aₙ n) →ₐ HeckeAlgebra K Q (Aₙ (n+1))`,
+/-- **The Coxeter-side tower map** `HeckeAlgebra K Q (CoxeterMatrix.A n) →ₐ HeckeAlgebra K Q (CoxeterMatrix.A (n+1))`,
 `Tᵢ ↦ T_{castSucc i}`. -/
 noncomputable def coxIncl (Q : K) (n : ℕ) :
     HeckeAlgebra K Q (AMat n) →ₐ[K] HeckeAlgebra K Q (AMat (n + 1)) :=
@@ -156,7 +157,7 @@ theorem skeinBalancedEquiv_heckeIncl {K : Type*} [CommRing K] (q : K) (hq : IsUn
       = (coxIncl K (q * q) n).comp (skeinBalancedEquiv q hq n).toAlgHom := by
     apply QOU.SchurWeyl.Hecke.hom_ext
     intro i
-    simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+    simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
       QOU.SchurWeyl.HeckeInclusion.heckeIncl_σ, skeinBalancedEquiv_σ, map_smul, coxIncl_T]
   exact AlgHom.congr_fun h x
 
@@ -166,7 +167,7 @@ section Colimit
 
 variable {K : Type*} [CommRing K] (q : K)
 
-/-- The levels of the Coxeter tower, `HeckeAlgebra K (q*q) (Aₙ n)` (= `BalancedHecke`). -/
+/-- The levels of the Coxeter tower, `HeckeAlgebra K (q*q) (CoxeterMatrix.A n)` (= `BalancedHecke`). -/
 abbrev CoxLevel (n : ℕ) : Type _ := HeckeAlgebra K (q * q) (AMat n)
 
 /-- The colimit of the Coxeter-presentation Hecke tower. -/
@@ -298,7 +299,7 @@ theorem coxeterMarkovTrace_H (n : ℕ) :
     rw [colimEquiv_ofLim, AlgEquiv.apply_symm_apply]
     rfl
 
-/-- `g n` is the §7a balanced generator `σ_n = q⁻¹·T_n` of `HeckeAlgebra K (q*q) (Aₙ (n+1))`. -/
+/-- `g n` is the §7a balanced generator `σ_n = q⁻¹·T_n` of `HeckeAlgebra K (q*q) (CoxeterMatrix.A (n+1))`. -/
 theorem coxeterMarkovTrace_g (n : ℕ) :
     (coxeterMarkovTrace hq hq1).g n
       = ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) (n + 1)

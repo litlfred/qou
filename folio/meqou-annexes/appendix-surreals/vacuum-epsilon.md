@@ -1,0 +1,7 @@
+*This remark is a reading, not a result.* The unknot has [mass](#meqou-geometry-and-mass:def:mass-identity) $1$, so its energy $E(\unknot) = -q\,\partial_q \log \mathfrak{m}(\unknot)$ is $0$: the vacuum loop carries no energy. That is a theorem of the model and it is not in question.
+
+Over the surreals one may consider a different normalisation, in which each vacuum loop is assigned a positive infinitesimal energy $\varepsilon$. This is a choice of a new energy function, not a consequence of the model, and it is not yet a definition: one has to say how many loops a given closure $\mathfrak{H}$ contributes, that is, fix a count $c_{\mathfrak{H}}$ and put $E_\varepsilon(\mathfrak{H}) = E(\mathfrak{H}) + \varepsilon\, c_{\mathfrak{H}}$.
+
+Two things can be said before that choice is made. If $c_{\mathfrak{H}}$ is finite, then $\mathrm{st}\, E_\varepsilon(\mathfrak{H}) = \mathrm{st}\, E(\mathfrak{H})$, because $\varepsilon\, c_{\mathfrak{H}}$ is infinitesimal: no archimedean value changes. If the count is infinite, the product can have a non-zero standard part (for $\varepsilon = \omega^{-1}$, $\omega \cdot \varepsilon = 1$), and this is the only way such a normalisation could be seen.
+
+The open question is whether the diagonal subtraction in the Möbius energy equals the $\varepsilon$-term for a stated count and a stated $\varepsilon$. It cannot be settled until the count is defined.

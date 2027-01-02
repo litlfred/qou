@@ -15,7 +15,7 @@ for `r > 0`. Here `R` is this ring over any domain `k` of characteristic zero, t
 `k[s][v]` at the monoid `den k`. The row idempotents exist over it, and the elements `Q_{λ,μ}` are linearly
 independent (`hadji_morton_independent`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.4
 -/
 
@@ -56,7 +56,7 @@ universe r u
 variable (k : Type u) [CommRing k]
 
 /-- the denominators: products of `s`, `v` and `s ^ (2 r) - 1` for `r > 0` -/
-def den : Submonoid k[X][X] :=
+noncomputable def den : Submonoid k[X][X] :=
   Submonoid.closure ({C X, X} ∪ Set.range fun r : ℕ => C (X ^ (2 * (r + 1)) - 1))
 
 /-- the evaluation `s ↦ s`, `v ↦ s ^ (2 m)` in Laurent series -/
@@ -105,7 +105,8 @@ variable {R : Type r} [CommRing R] [Algebra k[X][X] R] [IsLocalization (den k) R
 noncomputable def psi (m : ℕ) : R →+* Laurent k := IsLocalization.lift (M := den k) (ev2_unit m)
 
 theorem psi_ne_zero (r : R) (hr : r ≠ 0) (M₀ : ℕ) : ∃ m ≥ M₀, psi (k := k) m r ≠ 0 := by
-  obtain ⟨p, y, rfl⟩ := IsLocalization.mk'_surjective (den k) r
+  obtain ⟨⟨p, y⟩, rfl⟩ := IsLocalization.mk'_surjective (den k) r
+  change IsLocalization.mk' R p y ≠ 0 at hr
   have hp : p ≠ 0 := by rintro rfl; exact hr (IsLocalization.mk'_zero y)
   obtain ⟨m, hm, h⟩ := ev2_ne_zero p hp M₀
   refine ⟨m, hm, fun h1 => h ?_⟩

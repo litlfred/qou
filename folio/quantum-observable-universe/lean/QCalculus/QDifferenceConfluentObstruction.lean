@@ -184,22 +184,21 @@ theorem qlift_normalized_kernel_exists_ring {R : Type*} [CommRing R] (q : R)
     Ring.inverse (qint q (n + 1)) * h2 + f n * Ring.inverse (qfact q n) * h1
 
 /-- **The q-lift exists (probe `qlift_kernel_candidate_crosscheck` → proved).**
-    Over any field with nonvanishing q-integers, any sequence satisfying the
+    Over any commutative ring with unit q-integers, any sequence satisfying the
     q-involution recurrence `f(n+2) = f(n+1) + [n+1]_q·f(n)` has, on the
-    q-factorial-normalized carrier `b_n = f_n/[n]_q!`, the EXACT depth-2
+    q-factorial-normalized carrier `b_n = f_n · ([n]_q!)⁻¹`, the EXACT depth-2
     q-difference kernel `[n+2]_q·b_{n+2} = b_{n+1} + b_n` — the q-lift of
     `normalized_classical_kernel_exists` with `c(q) = 1`, no free constant.
     At `q = 1` (`qint 1 k = k`) this specializes to the classical fibre.
     The identification of THIS kernel with the GGM eq-49 / prolongation-
     symbol carrier remains open (`conj:qdifference-kernel-prolongation-
     symbol`); the diagonal-gauge comparison is the sibling probe's scope. -/
-theorem qlift_normalized_kernel_exists {K : Type*} [Field K] (q : K)
-    (f : ℕ → K) (hq : ∀ k, 1 ≤ k → qint q k ≠ 0)
+theorem qlift_normalized_kernel_exists {K : Type*} [CommRing K] (q : K)
+    (f : ℕ → K) (hq : ∀ k, 1 ≤ k → IsUnit (qint q k))
     (hrec : ∀ n, f (n + 2) = f (n + 1) + qint q (n + 1) * f n) (n : ℕ) :
-    qint q (n + 2) * (f (n + 2) / qfact q (n + 2))
-      = f (n + 1) / qfact q (n + 1) + f n / qfact q n := by
-  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
-    qlift_normalized_kernel_exists_ring q f (fun k hk => (hq k hk).isUnit) hrec n
+    qint q (n + 2) * (f (n + 2) * Ring.inverse (qfact q (n + 2)))
+      = f (n + 1) * Ring.inverse (qfact q (n + 1)) + f n * Ring.inverse (qfact q n) :=
+  qlift_normalized_kernel_exists_ring q f hq hrec n
 
 /-! ### Keystone bridge: the binding period is the C1 carrier, factorial-stripped
 
@@ -288,7 +287,7 @@ theorem dp_period_carrier_strip {A : Type*} [CommRing A] {I : Ideal A}
 the divided-power involution series `Σ I(n) γ_n(a) Xⁿ` satisfies `F' = (a + a² X) F` over `[CommRing A]`. -/
 theorem dp_involution_series_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {a : A} (ha : a ∈ I) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a) =
+    PowerSeries.derivative (DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a) =
       (PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X) *
         DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a :=
   DividedPowers.involution_ode hI ha

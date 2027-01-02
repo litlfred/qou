@@ -244,7 +244,7 @@ def _audit_charge_radius_moments_and_shapes(q0: mp.mpf) -> dict[str, Any]:
         },
         "bozejko_speicher_q_gt_1_obstruction_across_patches": patch_skein_records,
         "proton_radius_puzzle_block_audit": {
-            "block": "folio/quantum-observable-universe/observations/proton-radius-puzzle.ts",
+            "block": "folio/meqou-empirics/observations/proton-radius-puzzle.ts",
             "kind": "remark",
             "status": (
                 "Qualitative O(hbar_q) Reeb harmonic interpretation remark; carries zero numeric "

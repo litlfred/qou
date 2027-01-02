@@ -30,6 +30,7 @@ theorem isKZSolOn_G₁ (A B : R) (H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGa
   have h := hw.scomp z hc
   unfold G₁
   convert h using 1
+  all_goals try (funext z; rfl)
   rw [neg_one_smul, ← neg_mul]
   congr 1
   unfold kzΩ

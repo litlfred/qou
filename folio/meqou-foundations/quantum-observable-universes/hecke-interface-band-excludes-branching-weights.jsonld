@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/cor-hecke-interface-band-excludes-branching-weights",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:hecke-interface-band-excludes-branching-weights",
+  "kind": "corollary",
+  "title": "Strict separation between the affine Hecke interface interval $[z - h, z]$ and the two-strand branching weights",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-h2-h3-bratteli-branching-weights"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-interface-band-excludes-branching-weights"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "bratteli-diagram",
+    "ordered-ring",
+    "impossibility",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
+  "text": "hecke-interface-band-excludes-branching-weights.md",
+  "provenance": "authored"
+}

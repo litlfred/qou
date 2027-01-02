@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-levi-sign-involution",
+  "kind": "proposition",
+  "title": "Parity involution and balanced Levi sign asymmetry on a split $(3, 2)$ bundle",
+  "tags": [
+    "algebra",
+    "split-strand-bundle",
+    "balanced-levi-grading",
+    "combinatorics"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign",
+  "text": "split-bundle-levi-sign-involution.md",
+  "provenance": "authored"
+}

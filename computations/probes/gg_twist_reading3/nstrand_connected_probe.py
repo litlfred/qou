@@ -24,8 +24,14 @@ import itertools
 import sys
 import time
 from fractions import Fraction
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 import mpmath as mp
 

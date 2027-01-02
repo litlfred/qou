@@ -182,7 +182,7 @@ def _main() -> int:
     # tr_M(sigma_1^2) = (q-q^-1)*z + 1 with z = 1/(q^{1/2}+q^{-1/2}).
     hecke_val = (Q0 - 1 / Q0) * z_factor(Q0) + 1
     w.add_assertion("trM_sigma1sq_closedform_eq_hecke", str(trhopf), str(hecke_val),
-                    tolerance=1e-50)
+                    tolerance="1e-50")
 
     # --- 4. Strand-count summary: which group acts on which n ---
     # Borromean baryon lives in H_3 (3 strands); the S5/SO(3) fiber lives on
@@ -246,7 +246,10 @@ def _main() -> int:
         "claims. NOT wired. Ref: docs/audits/2026-08-10-writhe-level-of-definition.md."
     )
 
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Markov stabilization factor z(q0) and tr_M(sigma_1^2)(q0) at proton-anchored substrate reference q0",
+    })
     elapsed = time.time() - START
     print(f"[knot-operator-census] wrote {path} in {elapsed:.2f}s")
     print(f"  z(q0) = {z}")

@@ -23,16 +23,16 @@ variable {ι K : Type*} [CommRing K] (P : Subring K)
 /-- The polynomials with coefficients in `P` whose monomials have degree at most `3 m` and of the
 parity of `m`. -/
 def layer (m : ℕ) : AddSubgroup (MvPolynomial ι K) where
-  carrier := {a | ∀ s, coeff s a ∈ P ∧ (coeff s a ≠ 0 → s.degree ≤ 3 * m ∧ s.degree % 2 = m % 2)}
+  carrier := {a | ∀ s : ι →₀ ℕ, a.coeff s ∈ P ∧ (a.coeff s ≠ 0 → s.degree ≤ 3 * m ∧ s.degree % 2 = m % 2)}
   zero_mem' s := by simp [P.zero_mem]
   add_mem' {a b} ha hb s := by
-    refine ⟨by rw [coeff_add]; exact P.add_mem (ha s).1 (hb s).1, fun h => ?_⟩
-    by_cases h1 : coeff s a = 0
-    · rw [coeff_add, h1, zero_add] at h
+    refine ⟨by rw [MvPolynomial.coeff_add]; exact P.add_mem (ha s).1 (hb s).1, fun h => ?_⟩
+    by_cases h1 : a.coeff s = 0
+    · rw [MvPolynomial.coeff_add, h1, zero_add] at h
       exact (hb s).2 h
     · exact (ha s).2 h1
   neg_mem' {a} ha s := by
-    rw [coeff_neg]
+    rw [MvPolynomial.coeff_neg]
     exact ⟨P.neg_mem (ha s).1, fun h => (ha s).2 (neg_ne_zero.1 h)⟩
 
 variable {P}
@@ -42,8 +42,8 @@ theorem monomial_mem_layer {m : ℕ} {s : ι →₀ ℕ} {c : K} (hc : c ∈ P) 
   intro t
   by_cases h : s = t
   · subst h
-    exact ⟨by rwa [show coeff s (monomial s c) = c from Finsupp.single_eq_same], fun _ => ⟨h1, h2⟩⟩
-  · have h3 : coeff t (monomial s c) = 0 := Finsupp.single_eq_of_ne (Ne.symm h)
+    exact ⟨by rwa [show (monomial s c).coeff s = c from Finsupp.single_eq_same], fun _ => ⟨h1, h2⟩⟩
+  · have h3 : (monomial s c).coeff t = 0 := Finsupp.single_eq_of_ne (Ne.symm h)
     exact ⟨by rw [h3]; exact P.zero_mem, fun h4 => absurd h3 h4⟩
 
 theorem mul_mem_layer {m n : ℕ} {a b : MvPolynomial ι K} (ha : a ∈ layer P m) (hb : b ∈ layer P n) :
@@ -53,7 +53,7 @@ theorem mul_mem_layer {m n : ℕ} {a b : MvPolynomial ι K} (ha : a ∈ layer P 
   obtain ⟨h1, h2⟩ := (ha s).2 (mem_support_iff.1 hs)
   obtain ⟨h3, h4⟩ := (hb t).2 (mem_support_iff.1 ht)
   refine monomial_mem_layer (P.mul_mem (ha s).1 (hb t).1) ?_ ?_ <;>
-    rw [Finsupp.degree_add] <;> omega
+    rw [map_add Finsupp.degree] <;> omega
 
 variable (ι P) in
 /-- The power series in `t` whose coefficient of `t^m` is in `layer P m`. -/
@@ -102,7 +102,7 @@ theorem IsAverage.graded_mem (hE : IsAverage H E) (hG : IsInverse H G) {d : K} (
     (∀ n, E (PowerSeries.coeff (2 * n + 1) g) = 0) ∧
       ∀ n, d ^ (3 * n) * E (PowerSeries.coeff (2 * n) g) ∈ P := by
   have key : ∀ m, E (PowerSeries.coeff m g) = ∑ s ∈ (PowerSeries.coeff m g).support,
-      coeff s (PowerSeries.coeff m g) * E (monomial s 1) := by
+      (PowerSeries.coeff m g).coeff s * E (monomial s 1) := by
     intro m
     conv_lhs => rw [(PowerSeries.coeff m g).as_sum]
     rw [map_sum]

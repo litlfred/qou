@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-reeb-decomposition",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:reeb-decomposition",
+  "kind": "example",
+  "title": "Reeb decomposition",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-c-quantum-universe",
+    "papers/meqou-foundations/blocks/def-categorical-reeb",
+    "papers/meqou-foundations/blocks/def-weight-decomposition"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-reeb",
+  "tags": [
+    "reeb",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.ReebDecomposition",
+  "text": "reeb-decomposition.md",
+  "leanSource": "reeb-decomposition.lean",
+  "provenance": "authored"
+}

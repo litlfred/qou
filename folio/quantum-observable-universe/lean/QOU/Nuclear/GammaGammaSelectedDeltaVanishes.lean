@@ -100,11 +100,11 @@ theorem oneDim_annihilates_gammaGamma_difference {R : Type*} [CommRing R]
       unit_on_vertices_eq_one hnil hmul hvert hv, sub_self]
 
 /-- The `(1³)` alternating character satisfies the hypotheses. -/
-theorem altChar_nil {R : Type*} [Field R] (q : R) : altChar q [] = 1 := by
+theorem altChar_nil {R : Type*} [CommRing R] (q : R) : altChar q [] = 1 := by
   simp [altChar]
 
 /-- **Instantiation: the alternating block cannot see a γγ difference.** -/
-theorem altChar_difference_vanishes {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
+theorem altChar_difference_vanishes {R : Type*} [CommRing R] {q : R} (hq : IsUnit q)
     {u v : Word} (hu : GammaGammaWord u) (hv : GammaGammaWord v) :
     altChar q u - altChar q v = 0 :=
   oneDim_annihilates_gammaGamma_difference (altChar_nil q) (altChar_append q)
@@ -127,7 +127,7 @@ theorem scaled_oneDim_annihilates {R : Type*} [CommRing R] {f : Word → R}
 /-- **The Borromean core is γγ-produced**, so it is one of the words this prune
 covers — recorded because it is the word `GammaGammaSelectorH3` selects as the
 minimal non-zero survivor, and therefore the one a reader would reach for. -/
-theorem borromean_is_covered {R : Type*} [Field R] {q : R} (hq : q ≠ 0) :
+theorem borromean_is_covered {R : Type*} [CommRing R] {q : R} (hq : IsUnit q) :
     altChar q borromean - altChar q borromean = 0 :=
   altChar_difference_vanishes hq borromean_gammaGamma borromean_gammaGamma
 

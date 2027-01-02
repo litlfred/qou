@@ -124,7 +124,6 @@ theorem weightIdeal_step (h : QIntUnits (R := R) q (m + 1)) {μ : Fin d → ℕ}
         rw [one_smul]
         obtain ⟨s, hs'⟩ := hq.exists_left_inv
         have hr' := congrArg (fun v => s • v) hr
-        simp only at hr'
         rw [smul_smul, smul_smul, hs', one_smul, one_smul] at hr'
         push_cast at hr'
         rw [sub_zero] at hr'

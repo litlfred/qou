@@ -13,6 +13,6 @@ export default corollary({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.spectral_half_line_package",
     validation: "not_checked",
   },
-  uses: ["quantum-observable-universe:thm:hasse-weil-bound", "quantum-observable-universe:def:categorical-reeb-derivation", "quantum-observable-universe:def:local-q-zeta-function"],
+  uses: ["meqou-foundations:thm:hasse-weil-bound", "meqou-foundations:def:categorical-reeb-derivation", "meqou-foundations:def:local-q-zeta-function"],
   tags: ["critical-line", "spectral", "half-line", "reeb-spectrum"],
 });

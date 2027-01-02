@@ -28,11 +28,11 @@ omit [ChartedSpace H M] [IsManifold I ∞ M] in
 lemma measurable_indicator_chart (k : OpenPartialHomeomorph M R3) (r : ℝ) :
     Measurable ((chartCBall k r).indicator k) := by
   refine measurable_of_restrict_of_restrict_compl (measurableSet_chartCBall k r) ?_ ?_
-  · have h3 : (chartCBall k r).restrict ((chartCBall k r).indicator k) =
-        (chartCBall k r).restrict k := funext fun x => indicator_of_mem x.2 _
+  · have h3 : (chartCBall k r).domRestrict ((chartCBall k r).indicator k) =
+        (chartCBall k r).domRestrict k := funext fun x => indicator_of_mem x.2 _
     rw [h3]
-    exact (k.continuousOn.mono inter_subset_left).restrict.measurable
-  · have h3 : (chartCBall k r)ᶜ.restrict ((chartCBall k r).indicator k) = fun _ => 0 :=
+    exact (k.continuousOn.mono inter_subset_left).domRestrict.measurable
+  · have h3 : (chartCBall k r)ᶜ.domRestrict ((chartCBall k r).indicator k) = fun _ => 0 :=
       funext fun x => indicator_of_notMem x.2 _
     rw [h3]
     exact measurable_const

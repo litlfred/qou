@@ -14,9 +14,12 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluates kappa at q0 = Q_50_DIGIT_STR (proton pin)",
-  "engine": "python",
-  "computedAt": "2026-12-22T18:57:57.926321+00:00",
   "scriptFile": "lamb_pa_norm_probe.py",
-  "scriptHash": "8c49d89b9deb",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "4004328bb575",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:23:47.117080+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

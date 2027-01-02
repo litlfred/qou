@@ -16,4 +16,7 @@ out["ratio_ex1_over_ex2"] = str(sp.simplify(sp.simplify(-q / W("ssS")) / sp.simp
 assert out["H1_ptr_sigma_minus_q2"] == "0" and out["H1_ptr_sigmainv_minus_qm2"] == "0"
 assert out["ex1"]["S_minus_zD"] == "0" and out["ex2"]["S_minus_tau_e"] == "0" and out["ratio_ex1_over_ex2"] == "q**2"
 assert out["ex1"]["closing_residual"] == "0" and out["ex2"]["closing_residual"] == "0"
-print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(H, "writhe-framing.witness.json"), q0_stamped(out, "independent", 'exact sympy identities in the symbol q; no pin is read'), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "independent", "exact sympy identities in the symbol q; no pin is read")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(H, "writhe-framing.witness.json"), _payload, indent=1)

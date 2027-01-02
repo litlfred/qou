@@ -98,7 +98,7 @@ theorem kohnoTEnd_one : kohnoTEnd (R := R) (ι := ι) 1 = flipEnd := by
   rw [kohnoTEnd_apply]
   simp only [flipEnd, LinearMap.pi_apply, LinearMap.proj_apply]
   split_ifs with h1 h2
-  · simp only at h1; subst h1; rfl
+  · subst h1; rfl
   · ring
   · simp
 
@@ -142,7 +142,7 @@ def rev2 : Fin d × Fin d ≃ Fin d × Fin d := Equiv.prodCongr Fin.revPerm Fin.
 theorem kohnoT_eq_rCheckN {q : ℂ} (hq : q ≠ 0) :
     kohnoT (d := d) q = q • (rCheckN (d := d) q⁻¹ q).submatrix rev2 rev2 := by
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [kohnoT_apply, smul_apply, submatrix_apply, rCheckN_apply, rev2,
+  simp only [kohnoT_apply, smul_apply (r := _) (A := _), submatrix_apply, rCheckN_apply, rev2,
     Equiv.prodCongr_apply, Prod.map, Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj,
     Fin.rev_lt_rev, smul_eq_mul, ne_eq]
   by_cases hab : a1 = b1 ∧ a2 = b2
@@ -218,8 +218,7 @@ open QOU.SchurWeyl.KohnoUq (kohnoAtE kohnoAtE_δ)
 
 theorem toMatrix'_apply_δ {n : ℕ} (f : Module.End ℂ ((Fin n → Fin d) → ℂ))
     (a b : Fin n → Fin d) : LinearMap.toMatrix' f a b = f (Pi.single b 1) a := by
-  rw [LinearMap.toMatrix'_apply, show (fun x => if x = b then (1 : ℂ) else 0) = Pi.single b 1
-    from by funext x; simp [Pi.single_apply]]
+  rw [LinearMap.toMatrix'_apply]
 
 /-- Commuting operators have commuting word-basis tables. -/
 theorem commute_toMatrix' {n : ℕ} {f g : Module.End ℂ ((Fin n → Fin d) → ℂ)}

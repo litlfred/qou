@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-defect-legendrian-knot",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:defect-legendrian-knot",
+  "kind": "remark",
+  "title": "Reading the unit defect as a Legendrian knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-unit-particle-state",
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-unit-particle-state",
+  "cites": [
+    "references/geiges2008"
+  ],
+  "tags": [
+    "legendrian",
+    "knot",
+    "contact-geometry",
+    "torsion-leaf"
+  ],
+  "text": "defect-legendrian-knot.md",
+  "provenance": "authored"
+}
