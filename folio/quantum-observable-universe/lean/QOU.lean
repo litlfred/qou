@@ -5429,6 +5429,11 @@ import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonCover
 import QOU.MassTheory.GrushkoFolding
+import QOU.MassTheory.BridgeATensorPowerSector
+import QOU.Nuclear.StokesBridgeSign
+import QOU.Transcendental.MathlibExt.PolylogWeight
+import MathlibExt.CyclotomicDimensionOnePair
+import MathlibExt.WeightFiltration
 import QOU.MassTheory.NuclearWordColourRank
 import QOU.MassTheory.NuclearWordMeridians
 import QOU.MassTheory.NuclearWordWirtinger
