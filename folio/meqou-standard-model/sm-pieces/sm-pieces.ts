@@ -39,7 +39,7 @@ export default chapter({
     section({
       title: "Volume form, neutral composites and laws",
       label: "sec:pieces-volume-form",
-      blocks: ["pieces-volume-form", "matter-without-roots", "matter-without-roots-proof", "strength-of-the-line", "strength-of-the-line-proof", "strength-of-the-line-reading"],
+      blocks: ["pieces-volume-form", "matter-without-roots", "matter-without-roots-proof", "strength-of-the-line", "strength-of-the-line-proof", "strength-of-the-line-reading", "field-of-light"],
     }),
     section({
       title: "Phase and force",

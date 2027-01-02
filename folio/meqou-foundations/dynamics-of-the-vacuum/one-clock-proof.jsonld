@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-one-clock",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:one-clock",
+  "kind": "proof",
+  "title": "Proof that strands bound to a line share one clock",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-one-clock",
+    "papers/meqou-foundations/blocks/prop-categorical-time-calculus",
+    "papers/meqou-foundations/blocks/def-categorical-time"
+  ],
+  "text": "one-clock-proof.md",
+  "provenance": "authored"
+}
