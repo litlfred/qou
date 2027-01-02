@@ -113,9 +113,11 @@ theorem sum_dim_hookContent_of_generic {Q : F} (hQ0 : Q ≠ 0)
       intro h0
       rw [h0, mul_zero, sub_eq_zero] at hs
       exact hgen ((r + 1 : ℕ) : ℤ) (by omega) (by rw [zpow_natCast]; exact hs.symm)
+    have hgenU : ∀ m : ℕ, 0 < m → IsUnit (1 - Q ^ m) := fun m hm =>
+      (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (m : ℤ) (by exact_mod_cast hm.ne')))).isUnit
     rw [heval]
     simp only [hookContent_pow hQ0]
-    rw [sum_dim_schurPrincipal Q hQ0 hgen hbr hQ1 n, ← mul_pow, ← hs, sub_self]
+    rw [sum_dim_schurPrincipal Q hQ0.isUnit hgenU hbr.isUnit n, ← mul_pow, ← hs, sub_self]
   have := heval X
   rw [hP, eval_zero] at this
   exact (sub_eq_zero.1 this.symm)
