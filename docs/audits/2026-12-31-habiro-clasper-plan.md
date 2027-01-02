@@ -122,3 +122,22 @@ stays cited with its exact reference and a named premise; the bean records it.
 `2(A−1)` of the quantum-trace deficit of the nested commutator); `HeckeFourStrandBrunnian`;
 `HeckeSecondOrderThreeStrands` (#22221, approved, in the merge queue: degree-2 symbol of every pure three-strand word);
 `ThreeStrandPureBraidMilnor` (Artin representation, longitudes, `mag2`).
+
+## 6. Progress, 2027-01-01: the augmentation-ideal instance (part of S3)
+
+`QOU/BraidsAndKnots/Clasper/AugmentationFiltration.lean` (sorry-free, lean-direct):
+
+- `idealPow J n`, the powers of a two-sided ideal given as an additive subgroup, and
+  `idealPowFiltration`: they form a `RingFiltration`. Built by hand from
+  `AddSubgroup.closure`, so that it works in a non-commutative ring.
+- `kerFiltration ε` for a ring homomorphism `ε : A →+* B`; `kerFiltration_one`: its first term
+  is `ker ε`.
+- `lcs_le_kerFiltration`: for `ρ : G →* Aˣ` with `ε (ρ g) = 1` for all `g`, `g ∈ Γ_n` gives
+  `ρ g − 1 ∈ (ker ε)^(n+1)`.
+- `CkRel.sub_mem_kerFiltration`: `C_k`-equivalent elements have
+  `ρ a − ρ b ∈ (ker ε)^k`.
+
+With `A = ℤ[G]`, `ρ` the inclusion and `ε` the augmentation this is the group-level form of S3.
+Not done: the specialisation to `MonoidAlgebra ℤ G` is not written out as its own statement
+(the theorem takes any `A`, `ρ`, `ε`), and the statement that `I^k` is spanned by `k`-fold
+resolutions of singular braids is still open.
