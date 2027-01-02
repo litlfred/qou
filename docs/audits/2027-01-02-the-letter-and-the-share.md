@@ -10,9 +10,9 @@ Questions of the swarm manager: (1) is "one V joins them" the strand of an obser
 
 ## 1. Answer
 
-1. **The letter: the pages give `q⁻¹`, as a convention of the pages and not as a theorem.** The Higgs strand of the pages is V with its charge, not the dual. Its neutral letter is the lower one, with weight `q⁻¹`. This uses the page's sign of the charge and its side for closing the trace.
+1. **The letter: with the conventions of the pages it is `q⁻¹`. This is not a theorem.** The Higgs strand of the pages is V with its charge, not the dual. Its neutral letter is the lower one, with weight `q⁻¹`. This uses the page's sign of `T₃` and its side for closing the trace.
 2. **One V: a reading, not a reason.** The Higgs value of the pages lies in one strand V. That puts "one V" and "which letter" in one statement: *the strand between the loops is the Higgs strand in its vacuum value.* No page says that two vacuum loops join to it. For the observer on the sphere I found no page.
-3. **The share is a divider, and needs no light on faces.** It is the product of two shares on main: the strongest of `n` parallel wires and the weakest of `n+1`. But no page says that this divider is the one of the vacuum. The gap is the same as before.
+3. **The share is a divider, and needs no light on faces.** It is the product of two shares on main: the strongest of `n` parallel wires and the weakest of `n+1`. This is a different state from the one in item 2, with the same share. But no page says that this divider is the one of the vacuum. The gap is the same as before.
 
 ## 2. The letter (question 2)
 
@@ -26,11 +26,11 @@ Questions of the swarm manager: (1) is "one V joins them" the strand of an obser
 
 So the neutral letter of H has the weight `q⁻¹`. The last two rows agree: the charged letter is the particle, the neutral one the hole.
 
-**The sign trap.** For the opposite charge the neutral letter has the weight `q`. This is the dual of H, and also the lepton doublet `V ⊗ L^(-y)`, whose neutral letter is the neutrino, up. The pages put the vacuum value in H (`higgs-value`, `∅ → H`), not in its dual.
+**The sign trap.** For the opposite charge the neutral letter has the weight `q`. This is the dual of H, and also the lepton doublet `V ⊗ L^(-y)`, whose neutral letter is the neutrino, up. The Higgs value (defined in `sm-neutrino`, item 3, `∅ → H`) lies in H, not in its dual.
 
 **How firm is it?** It rests on conventions of the pages, not on a theorem:
 
-- `field-of-light` only says that *one letter* becomes the vacuum. That it is the lower one comes from `Q = T₃ + Y` with `Y = +1/2` for H. Calling `L` its own dual changes the sign.
+- `field-of-light` only says that *one letter* becomes the vacuum. `sm-neutrino` says that no basis of V is chosen, so the Higgs value may lie in either letter of weight. That it is the lower one comes from `Q = T₃ + Y`. If it lies in the upper one, the unbroken charge is `Q = -T₃ + Y`, and the neutral letter has the weight `q`. The sign of `Y` is no freedom: `sm-charge` fixes the unit so that H has `+1/2`.
 - The trace is closed on the right. Closed on the left, or with `q → 1/q`, the two weights change places.
 - After the choice of the vacuum, loop values are *new data* (`field-of-light`). So the weight `q⁻¹` is the one before that choice. That it survives is not stated.
 
@@ -58,7 +58,7 @@ So the neutral letter of H has the weight `q⁻¹`. The last two rows agree: the
 
 > `1/(q[n][n+1]) = p₁(n) · p_{n+1}(n+1)`.
 
-`p₁(n)` is the share of the strongest of `n` wires, and `p_{n+1}(n+1)` that of the weakest of `n+1`. This is the neutral state "top letter in the loop of `n-1` strands, bottom letter in the loop of `n` strands", `w = (n-1) - n = -1`. So the two loops side by side are two dividers, one after the other, with `n(n+1)` ways in all. The same number is the step of the chain of curves, as shown there.
+`p₁(n)` is the share of the strongest of `n` wires, and `p_{n+1}(n+1)` that of the weakest of `n+1`. This is the product state "top letter in the loop of `n-1` strands, bottom letter in the loop of `n` strands". It is *one of `n`* neutral product states: all `n` pairs of letters with `w = -1` have the same share. So the divider singles out nothing either (`2027-01-02-what-the-circuit-says.md` says the same of its mirror ways). And it is not the state of section 3: a product state is spread over the colours `x`, while the Higgs reading needs `x = 1`. The same share, two different states. The same number is the step of the chain of curves, as shown there.
 
 - **The trace is a divider on a page:** `stationary-measure-is-pivotal-trace` makes `K^{⊗n}/[2]^n` a probability. The shares here are the same kind of thing for two loops.
 - **My objection, half answered.** A share is a ratio. It does not change if all conductances get a common factor. So it exists without a strength of light on faces, and the "strength zero" of the flip is no obstacle to the *number*.
@@ -87,8 +87,8 @@ Idea of the swarm manager, read here as an opponent: `n` points on the sphere `P
 ## 6. Choices, counted again
 
 1. Two loops apart, with opposite charges, the larger with the charge of H.
-2. The state between them is the Higgs value: one V, in its neutral letter.
+2. The state between them is the Higgs value: one V, one of `n` colours, in its neutral letter.
 3. 8 strands (then 9).
 4. The share is the strength: one neutral wire is one quantum, and all wires together are the vacuum.
 
-Four instead of five, because the letter and the single V are now one reading. None is derived. Choices 3 and 4 are the two walls. Nothing here gives `q`.
+Beside these stands one convention: the sign of `T₃` together with the side of the trace, which decides between `q⁻¹` and `q`. So it is four choices and one convention, instead of five, because the letter and the single V are now one reading. None is derived. Choices 3 and 4 are the two walls. Nothing here gives `q`.
