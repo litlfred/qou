@@ -5773,6 +5773,7 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
@@ -6234,6 +6235,8 @@ import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Nuclear.QuartetBondSumHalf
 import QOU.Nuclear.QuartetCellShareInvariant
+import QOU.Nuclear.QuartetCellTwoEnded
+import QOU.Nuclear.QuartetClosedReadout
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
@@ -7133,6 +7136,7 @@ import QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonCloudyBagRadii
 import QOU.StandardModel.NucleonCovariantAxial
+import QOU.StandardModel.AxialTwoStrandCurrent
 import QOU.StandardModel.NucleonEMAxialRadiiAndOctetSumRulesBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndBaldinSumRuleBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
