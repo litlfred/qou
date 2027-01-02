@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T19:10:20Z
+updated_at: 2027-01-02T19:51:41Z
 parent: qou-x2v3
 ---
 
@@ -1220,3 +1220,5 @@ W-FSC pointed out, verified on main: CoulombVacuumRing.jackson_coulomb (Lean): t
 ## 2027-01-02, about 22:10Z, swarm manager #2
 
 #23033 (the strip) open at 4dbd9ca2c8f6, with the checker, NOT read. The strip and light share a picture, not an object: the strip's mass condition fixes the RATIO of its two weights (for light: the speed), Kenyon's weights have PRODUCT 1, and for light the product is Z0/2, which carries alpha. So the strip explains the leak without a charged pair and gives no admittance of the vacuum. No page fixes the colour of the vacuum loop; nine is put in by hand. The linked-loop questions are next with session_01EucfRpmx5vQ5s5BZrP4uTV, the nine steps with session_01EucfRqUgHj8WssG2gQj3in.
+
+_2027-01-02T19:51:41Z_ — #23012 merged at e424f867eb (2027-01-02 19:44Z): def:face-weight, prop:one-clock with Lean, def:field-of-light, and the clock condition as a further assumption on sm-axioms-account. Commit c068de2b41 on the branch came after the merge and is not on main; the one-common-weight sentence under Sizes is W-FSC's own follow-up. Item stays open.
