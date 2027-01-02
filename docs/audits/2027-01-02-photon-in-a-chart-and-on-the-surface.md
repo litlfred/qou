@@ -22,3 +22,88 @@ Known or expected before the checks: the manager's order 18 in homology; by hand
 
 - **E7.** A page of the book gives the hole, for the whole surface and for the chart, by one reason.
 - **E8.** The twist along the hole, with the book's crossing and the winding -6 of the cone, gives the factor q. Any other power is reported as it comes.
+
+## 2. Answer
+
+**Selected, not derived. But nine strands now have a place in the geometry of Bring's surface.**
+
+Bring's surface has 20 shortest closed curves. Two of them that meet span a torus with one hole. The book already uses this torus (`rem:bring-systole-torus-skein`). Its braid group has **three** strands, as the photon of the book. The longest chain of shortest curves has **eight** curves, and its braid group has **nine** strands. No chain has nine curves. So "three in a chart, nine on the whole" comes from one rule, and no hole has to be put in:
+
+> n = 1 + the number of curves in a longest chain of shortest curves of the piece.
+
+*Honest label:* I found this rule after the rules of section 1, and after nine was known as the target. It is a rule that fits, and not a prediction.
+
+It is not a derivation of the coupling. The twists of the surface do not carry the free parameter q, the chain is not symmetric under S_5, and the factor q and the choice of the entry remain.
+
+| Rule | Result |
+|---|---|
+| E1, a page ties them | fails; one page cites it as a reading, for three strands |
+| E2, one rule gives 3 and 9 | holds, for one hole and for shortest curves |
+| E3, the photon's relation with q free | **fails** in homology: q² = −1 |
+| E4, true in genus 1 and in genus 4 | **fails** |
+| E5, one rule gives both surfaces | holds as part and whole; fails for the formula g_N |
+| E6, trace, entry and q from one source | fails |
+| E7, a page gives the hole | fails as stated; for shortest curves the hole is not needed |
+| E8, the hole gives the factor q | **fails** |
+
+## 3. The curves (E2)
+
+Exact, script `computations/probes/ribbon_genus_four/systole_chain.py`. The number 20 and the length are known in the corpus (`computations/probes/bring_length_spectrum`). That shortest curves are simple and that two of them meet at most once is cited (Farb and Margalit, *A Primer on Mapping Class Groups*, from memory). With it the intersection numbers follow from homology.
+
+- Each shortest curve meets six others, once each. S_5 moves any one to any other.
+- 60 pairs meet. They form one family under S_5. This is the chart.
+- Chains of eight: 1320, in 11 families under S_5. Chains of nine: none.
+- The straight curves of the tiling {5,4} contain no such chain (`2027-01-02-light-counts-crossings.md`). That note says that the tiling names no A8 *as far as tested*. The shortest curves do contain A8, and E8 as well (1920 trees).
+
+*The hole.* The owner's remark is right: on a closed surface of genus g ≥ 2 a chain can have 2g + 1 curves, which gives 2g + 2 = 10 strands. The ninth curve is then not a shortest one. A neighbourhood of a chain of eight has one hole by itself, and the rest of the surface is a disc. So with the rule above the hole follows from the chain.
+
+*The chart.* On a torus without a hole the third curve of a chain is parallel to the first. So a closed torus too has only two different curves, and three strands. This answers the question about the colour cubic, which has no hole.
+
+*Which of the 1320 chains?* For the number this does not matter: the entry depends only on the algebra, and a chain has its order along the line. (An order was the objection in section 7 of the earlier note.) For the operator it matters, see section 5.
+
+## 4. What the book says (E1, E5, E7)
+
+- `rem:vol41-from-connector` sends the photon's vertex σ₀σ₁⁻¹ to the torus with one hole. It says that this step "is cited, not proved", and it uses it for the muon. `computations/probes/bring_surface_braids` lets the same vertex act on the torus of two shortest curves.
+- `torus-genus-index-reading` already has the rule N = 2g + 1 with [3][4] for genus 1 and [9][10] for genus 4. It calls it "a reading, not a derivation", found with both targets known. There N is the label of a knot, here it is the number of strands of the photon.
+- No page lets the photon act on nine strands of a surface. So this is a new identification.
+- The family 2g_N − 2 = N!(1/2 − 1/(N−1) − 1/N) never gives a torus (**Lean** `torus_not_in_family`). The chart is a part of the surface and not a smaller member of the family.
+- The point p in `def:observation` is a map from the empty strand to the algebra A (`def:categorical-point`). It is not a point of Bring's surface. So "an observer's point makes the hole" would be one more identification.
+- *The cone.* `bring-and-exceptional-divisor` says that blowing up the tip of the cone gives Bring's surface, with Euler number −6. A bundle with that number has no section over the closed surface and has one after a point is removed. That is correct. But no page asks for a section. And for a closed torus the number is 0, so this reason gives no hole there. The chart inside Bring's surface does have a hole, because it is a part.
+
+## 5. What fails
+
+*E3, the parameter q.* A twist acts on homology as 1 + n with n² = 0. If a multiple of it satisfies the photon's relation (s − q)(s + 1/q) = 0, then q² = −1 (**Lean** `twist_forces_root`). There [4] = 0 and [10] = 0 (`four_vanishes`, `ten_vanishes`), and 1/([3][4]) and 1/([9][10]) have no value. So the surface gives the braid group of nine strands but not its parameter. To put the photon's q on it is a choice, in genus 1 as well.
+
+*E4, the symmetries.* In genus 1 the two twists of the chain generate all symmetries of the torus with one hole (cited). In genus 4 the eight twists do not: modulo 2 they give a group of 9! = 362880 elements, and all symmetries give 47377612800. All 20 shortest curves together give more than the chain. They keep one quadratic form modulo 2, with 136 zeros. The set of 20 is symmetric under S_5, but its algebra is not the one of nine strands, and the entry 1/([n][n+1]) is not defined for it.
+
+*The double cover.* Nine strands are the branch points of a double cover, with the hole as the tenth. Its involution commutes with all twists of the chain. It is not in S_5, since it acts as −1 on homology, and in S_5 only the identity commutes with everything (**Lean** `five_letters_no_center`). So it is a cover of the bare surface and not of Bring's curve. The price: each of the 1320 chains breaks S_5 completely.
+
+*E8, the twist along the hole.* It is the full twist taken twice, (s_0 ... s_7)^18. With the book's crossing, eigenvalues q and −1/q, it acts on the part with rows (n − k, k) by q^(4c), where c is the sum of the contents:
+
+| n | k = 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 3 | q^12 | 1 | | | |
+| 9 | q^144 | q^108 | q^80 | q^60 | q^48 |
+
+Every exponent is a multiple of 4, and a winding of −6 multiplies it by a whole number. So the factor q does not come from here.
+
+*Is [9] "open" and [10] "closed"?* No. Both are closed values: [10] of the projector on nine strands, and [9] of the projector on eight, which enters when one strand is taken off.
+
+## 6. Choices that remain
+
+1. The surface has genus 4. (The other session.)
+2. The photon's strands are those of a longest chain of shortest curves.
+3. The coupling is read on the whole and not in the chart. In the chart it would be 1/([3][4]).
+4. The photon's q is put on the twists. Homology has q² = −1.
+5. The loop trace and the basis of diagrams.
+6. The entry between "nothing" and "each neighbour once".
+7. The factor q.
+8. The result is the coupling.
+
+Before there were ten. What is no longer needed: a knot with the genus of the surface, positive braids, strand number equal to degree, and a separate reason for the *product*. [9][10] is now one entry. Two are new, 2 and 3. The chain itself is a ninth choice for the operator, but not for the number.
+
+*For general strands:* g_N and n = 2g_N + 1 give [2g+1][2g+2]. That is the product of the two crossing numbers of section 3 in the note before, for every datum with degrees 2 and 3. Whether the shortest curves give a chain of 2g curves for other N is not checked.
+
+## 7. Limits
+
+Lean: `QOU/Electromagnetism/PhotonSurface.lean`, no `sorry`; it has the algebra and no topology. Cited from memory and not opened: Birman and Hilden; Farb and Margalit; Humphries. E3 is shown in homology only. In other representations of the surface a twist usually has more than two eigenvalues; this is by hand and not checked. By hand: the table in section 5, and that the rest of a chain of eight is a disc (Euler numbers −6 and −7).
