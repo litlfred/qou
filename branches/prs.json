@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:05:31Z",
- "generatedBy": "preview-index.yml run 53314595267",
+ "generatedAt": "2027-01-02T15:08:34Z",
+ "generatedBy": "preview-index.yml run 53314915507",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,107 @@
  },
  "prs": [
   {
+   "number": 22896,
+   "title": "Notes and Lean: duration of a meeting, strength at a length, Bohr's atom",
+   "stage": "draft",
+   "labels": [],
+   "head": "38bbd2eabf2869a3405d2a170d181b39e60254cf",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T15:08:14Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22864,
+   "title": "Foundations: a probe around a whole body does not see its inside",
+   "stage": "draft",
+   "labels": [],
+   "head": "3437568fe3694a1f82c018fa1a51b95dd9eda7de",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T15:08:05Z",
+   "createdAt": "2027-01-02T12:14:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22870,
+   "title": "Draft: bind V and W to the line L in S1",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "9fe771925ba1fd7e986b3742daf89a98129c48c3",
+   "branch": "claude/strands-bound-to-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T15:07:56Z",
+   "createdAt": "2027-01-02T12:39:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22904,
+   "title": "Note: can a condition from matter fix the light term's coefficient? (option M)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ba6f956c2e98034b33b8c4970c309e595d104bf0",
+   "branch": "claude/k-from-matter-2027-01-02",
+   "updatedAt": "2027-01-02T15:07:40Z",
+   "createdAt": "2027-01-02T14:56:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22911,
+   "title": "The fewest crossings make every bond neutral",
+   "stage": "ready",
+   "labels": [],
+   "head": "59c73a56a1a9ebd7959f78331f94e82e88b60474",
+   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
+   "updatedAt": "2027-01-02T15:07:37Z",
+   "createdAt": "2027-01-02T15:04:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22869,
+   "title": "Note: from the meeting of two charges to a coupling",
+   "stage": "draft",
+   "labels": [],
+   "head": "f5530b50894ef93bb88a14e5c2ce69475ce18a49",
+   "branch": "claude/meeting-to-coupling-2027-01-02",
+   "updatedAt": "2027-01-02T15:07:01Z",
+   "createdAt": "2027-01-02T12:26:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22895,
+   "title": "The port cap becomes a definition; rows that use it name it",
+   "stage": "ready",
+   "labels": [],
+   "head": "b83e778c88f1cad1a709ddb26628c9d1ec6a66cf",
+   "branch": "claude/port-cap-definition-2027-01-02",
+   "updatedAt": "2027-01-02T15:06:37Z",
+   "createdAt": "2027-01-02T14:40:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22908,
    "title": "Note: a Koszul bicomplex for light and matter (option K)",
    "stage": "draft",
@@ -70,36 +171,6 @@
    "createdAt": "2027-01-02T15:01:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22911,
-   "title": "The fewest crossings make every bond neutral",
-   "stage": "ready",
-   "labels": [],
-   "head": "015e60c9975ff044f3bbf351ef321b2dda5b7a7b",
-   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
-   "updatedAt": "2027-01-02T15:04:50Z",
-   "createdAt": "2027-01-02T15:04:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22864,
-   "title": "Foundations: a probe around a whole body does not see its inside",
-   "stage": "draft",
-   "labels": [],
-   "head": "46dfea1bc0b98e8d1d76abd002cc7ba2b6c939d9",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T15:04:24Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22910,
@@ -117,36 +188,6 @@
    }
   },
   {
-   "number": 22896,
-   "title": "Notes and Lean: duration of a meeting, strength at a length, Bohr's atom",
-   "stage": "draft",
-   "labels": [],
-   "head": "e289fbf5269c01aa2382e2ce5198f7f4c19999e0",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:03:05Z",
-   "createdAt": "2027-01-02T14:41:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22895,
-   "title": "The port cap becomes a definition; rows that use it name it",
-   "stage": "ready",
-   "labels": [],
-   "head": "95c53207dba8c3c829a29feaead1eb11cc6ebf56",
-   "branch": "claude/port-cap-definition-2027-01-02",
-   "updatedAt": "2027-01-02T15:02:26Z",
-   "createdAt": "2027-01-02T14:40:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
    "number": 22906,
    "title": "Few-body nuclei move to the speculations (eighth cut)",
    "stage": "draft",
@@ -157,21 +198,6 @@
    "createdAt": "2027-01-02T15:00:59Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22900,
-   "title": "Lean for the Hecke monodromy, the nucleon link's bridge number and the master pentagon",
-   "stage": "ready",
-   "labels": [],
-   "head": "0e3e9d53026a1b0efad504bf3070c55a8bdbf035",
-   "branch": "claude/pentagon-and-bridge-gaps-2027-01-02",
-   "updatedAt": "2027-01-02T15:01:12Z",
-   "createdAt": "2027-01-02T14:49:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
   },
   {
    "number": 22907,
@@ -194,18 +220,6 @@
    "branch": "claude/where-a-length-enters-2027-01-02",
    "updatedAt": "2027-01-02T14:59:57Z",
    "createdAt": "2027-01-02T14:59:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22904,
-   "title": "Note: can a condition from matter fix the light term's coefficient? (option M)",
-   "stage": "draft",
-   "labels": [],
-   "head": "283b15107985a8886efedf9dbc07bbb07ff2ee06",
-   "branch": "claude/k-from-matter-2027-01-02",
-   "updatedAt": "2027-01-02T14:58:22Z",
-   "createdAt": "2027-01-02T14:56:52Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -237,23 +251,6 @@
    }
   },
   {
-   "number": 22870,
-   "title": "Draft: bind V and W to the line L in S1",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "101af13265a40804d21075b420c590d805a24bea",
-   "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T14:52:24Z",
-   "createdAt": "2027-01-02T12:39:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
    "number": 22902,
    "title": "q-Langlands: property 1 over \u039b\u266f with Whittaker normalisation; classical limit; Tannaka\u2013Krein premises",
    "stage": "ready",
@@ -262,18 +259,6 @@
    "branch": "claude/q-langlands-twist-property-2027-01-02",
    "updatedAt": "2027-01-02T14:51:03Z",
    "createdAt": "2027-01-02T14:51:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22869,
-   "title": "Note: from the meeting of two charges to a coupling",
-   "stage": "draft",
-   "labels": [],
-   "head": "87deb20658ea8ecd4b2f55ca234cc42c0ac6430b",
-   "branch": "claude/meeting-to-coupling-2027-01-02",
-   "updatedAt": "2027-01-02T14:48:48Z",
-   "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
   },
