@@ -38,6 +38,7 @@ The calculation that the page cited as verified reports `claim1_supported: false
 - `prop:framing-spin-orbit-belt-scale` and its proof cited shell closure and demand stability for the numbers 2, 8, 20, 28, 50, 82, 126. Neither page contains them. They now cite `prop:shell-transition-knot`, which proves these closures.
 - "Uses" entries without a use in the text are dropped: `rem:confinement-nucleon-unit`, `prop:nucleon-ordering-factorization`, `tm-inductive-construction`, `prop:confinement-phase-stratification`.
 - Two introductions of the nuclear chapter.
+- `rem:dressed-particle-properties` (chapter on knots, particles and confinement): its paragraph on stability repeated the closed claim, that the index rises towards the noble gases and that these are end points of the chain. It goes; the title follows.
 - `conj:confinement-phase-boundaries` (open, bean qou-cpb4) took the index from the removed page. It now defines it. Its item 4 is unchanged and gets a note that two of its three parts need a new wording: the trace is unchanged also on the boundary, and the rise was argued for only under assumptions that exclude it. One sentence of the supporting argument goes, because the proofs it refers to use no active support.
 - `rem:phase-scoped-applicability`: the same two parts leave its list.
 
