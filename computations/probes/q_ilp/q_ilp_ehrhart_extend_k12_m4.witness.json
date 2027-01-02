@@ -8910,15 +8910,15 @@
    12
   ]
  ],
- "durationSeconds": 83.9,
+ "durationSeconds": 106.5,
  "q0Anchor": "proton",
  "q0AnchorReason": "sign tests at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)",
  "scriptFile": "q_ilp_ehrhart_extend.py",
  "scriptHash": "3a5594c78f15",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "41973aeef5dfc08b0481643a0c193d69a21f8c7c",
+ "scriptCommitSha": "f545cd5cfed4f043a3f9a03226abb7bb47bf2009",
+ "commitSha": "33f63df4d35932b36468df476bd8bb3247db1763",
  "engine": "python",
- "computedAt": "2026-12-19T17:19:40.105603+00:00",
+ "computedAt": "2027-01-02T16:37:04.575263+00:00",
  "durationMs": 0,
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
