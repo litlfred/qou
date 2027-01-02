@@ -4745,6 +4745,7 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
+import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase

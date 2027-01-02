@@ -20,3 +20,100 @@ General model: letters `i` (all letters of all strands), each with a whole line 
 3. A rule must give a strength for every model, not only for the degrees 2 and 3.
 4. If a result needs a statement that the axioms do not give, it is a premise and is called one.
 5. Nothing is compared with a measured number.
+
+## Answer in short
+
+`κ` is the strength of the line: two hypercharges cross by `q^(κ Y Y')`. Degrees `d` of `V` and `e` of `W`. In the Standard Model `d = 2`, `e = 3`.
+
+1. **Duality with the connecting pair gives exactly the one-scale value.** The pair is a letter of `V` with a dual letter of `W`. It is exterior with nothing left over exactly for `κ = de/(d + e)`, here 6/5. That is the value with `sin²θ_W = 3/8` on [the page](../../folio/meqou-annexes/appendix-standard-model/weak-mixing-angle-what-is-missing.md).
+2. **But this is not a theorem of the axioms.** The pair has a charge that no matter of one generation has. The exterior object of axiom S1 exists for every strength. So rule D for this pair is a premise, for `d ≠ e` the same one as "one scale" at positive `q`.
+3. **Duality with the matter itself cannot hold for all of it.** For real `q` different matter strands ask for different strengths.
+4. **Loops give the same ratio, if one counts plainly.** All strands and the line induced with one common constant give `κ = de/(d + e)` for every model. The plain count and the common constant are premises. The category's own trace gives another ratio.
+5. **"The line's strength is what its loops induce" is not a rule for the strength.** Exactly it has no solution. To second order it has one, but that depends on the number of loops, the sign and the trace.
+
+So no rule without a choice was found. Three premises meet in one value: one scale, the connecting pair, the plain count.
+
+## 1. Rule D: duality with matter
+
+Write all scales as powers of `q`, with trivial determinants: `V` crosses itself with the scale `q^(−1/d)`, `W` with `q^(−1/e)`, and the line with `q^t`. The charges are `e` on `V` and `−d` on `W`. For `d = 2`, `e = 3` one line has hypercharge 1/6, and `κ = 36t`. In general the letters have `Y = 1/d` and `−1/e`, and `κ = (de)² t`.
+
+**What is left over.** For two strands each made of a letter of `V` and a letter of `W`, the states with `σ ⊗ σ = −1` are symmetric in one letter and antisymmetric in the other. Both kinds have the same crossing, `−q^(−1/d − 1/e)` times the line. I checked the manager's computation: it is right, also for a dual letter.
+
+| Exterior state asked of | Condition | Standard Model |
+|---|---|---|
+| the connecting pair, `V` with dual `W` | `t = 1/(de(d + e))`, `κ = de/(d + e)` | `κ = 6/5` |
+| the pair `V W`, in the Standard Model the quark doublet | `κ = de(d + e)/(d − e)²`, none if `d = e` | 30 |
+| a letter of `V` | `κ = d(d + 1)` | 6 |
+| a letter of `W` | `κ = e(e + 1)` | 12 |
+
+| Statement | Lean |
+|---|---|
+| The connecting pair gives `de(d + e)t = 1` | `connecting_iff` |
+| For `d ≠ e`, so does one scale for `V` and `W` | `one_scale_iff` |
+| Letters of `V` and letters of `W` together ask for `d = e`, and then the pair `V W` fails for every `t` | `no_line_for_all` |
+| For coprime degrees, the charge `±(d + e)` of the connecting pair is no charge of `Λ^i W ⊗ Λ^j V` | `connecting_not_matter` |
+| If the crossing of `V + W` only swaps unlike letters, it has two factors `a`, `b` only if `a + b = 0` | `no_trading` |
+
+**Which strand does the book mean?** [Quantum skew Howe duality](../../folio/meqou-foundations/braids-and-knots/quantum-skew-howe-duality.md) takes any two modules of the Hecke algebra. It names no strands and does not say that one is dual. In axiom S1 the exterior square of `W_x + V_y` contains the pair `W_x V_y`, both as they stand. The connecting pair is not in the generation.
+
+**Is one scale a theorem of the exterior object of `V + W`? No, refuted.**
+- The book's [exterior states of a sum](../../folio/meqou-foundations/dynamics-of-the-vacuum/exterior-states-of-a-sum.md) allow two scalars, one for each strand. Unlike letters are carried past each other in one fixed direction. These states are `Λ^i X ⊗ Λ^j Y` for any scalars (`sum_splits` in `ExteriorStatesOfASum.lean`). So the strength of the line is free there.
+- [Matter without roots](../../folio/meqou-standard-model/sm-pieces/matter-without-roots.md) already says that one scale is not a consequence of the axioms.
+- Asking the rule in both directions is a stronger condition. Then the full turn of `V_y` and `W_x` must be 1. For real `q` this makes the line transparent, `κ = 0`.
+- Asking that the crossing of the sum has two factors, as on one strand, is impossible at `q² ≠ 1` unless the crossing trades letters. A category in which `V` and `W` are two different strands has no such trading.
+
+So the connecting pair is the right strand if one wants one exterior strand of five letters. That is the further datum the page names, in another form.
+
+## 2. Rule F: loops of matter around the line
+
+| Statement | Lean |
+|---|---|
+| For all matter, the loops do not tell the line from its antiline, if charges and weights balance. So there is no first order | `loops_symmetric` |
+| One generation alone, in the quantum trace, has a first order proportional to `([2] − 2)([3] − 3)` | `one_generation_first_order` |
+| Over all matter the squares of the charge add up to `2^(n−2) Σ c_i²`, `n` letters, if `Σ c_i = 0` | `squares_over_matter` |
+
+- **Test 1.** It is met by the whole exterior object, also with the quantum trace. It is not met by one generation with the quantum trace for `q ≠ 1`. There one needs the antimatter too.
+- **Rule R, plain count.** Strengths are one over the sums of squares (`induced_ratio`). One root direction of `V` has the sum 1/2 over its letters, and hypercharge has `1/d + 1/e`. So `κ = 1/(1/d + 1/e) = de/(d + e)`: for every model the one-scale value. This is the known trace of the charges over one generation, which the page cites.
+- **Rule R, quantum trace.** The ratio is another one. At `q = 3/2` the spreads of `Y` and `T` are `29677/152100` and `3/25`, a ratio of about 1.63 instead of 5/3. So the trace is a choice.
+- **Three strands on one line** cannot all have one scale (`no_one_scale_three`). The ratio rule still gives numbers there. So the two premises agree for two strands and part for three.
+
+## 3. Rule S: the line's strength is what its loops induce
+
+| Statement | Lean |
+|---|---|
+| For `u > 1`, finitely many loops with weights `≥ 0` never equal `u^(a²)` for all `a` | `no_exact_strength`, `loops_not_exact` |
+| To second order the condition is `t = N t²`, so `t = 0` or `N t = 1` | `second_order_condition` |
+
+Here `t = log u`. With `F(a)/F(0) = 1 + 2a²t²⟨Q²⟩ + …` and the line's own `1 + a²t + …`, `N = 2⟨Q²⟩`. With the plain count `⟨Q²⟩ = Σc²/4`, so `t = 2/(de(d + e))` for whole charges `e`, `−d`. A solution exists for every model. It fails test 2:
+
+- **Number of loops.** `k` loops divide `t` by `k`. Nothing in the rule gives `k`.
+- **Sign.** With a minus sign for each odd loop, `F(0) = 0` in the plain count, so nothing can be divided by it.
+- **Trace.** The quantum trace changes `⟨Q²⟩`.
+- **It ignores `q`.** The plain count fixes `u` as a number, not as a power of `q`. Then `κ` depends on `q`.
+
+So rule S is well-posed only to second order and is a new premise, with three choices inside.
+
+## Against the tests
+
+| | Test 1 | Test 2, no choice | Test 3, every model |
+|---|---|---|---|
+| D, connecting pair | – | fails: which strand | yes |
+| D, all matter | – | no choice | fails |
+| R, plain count | met | fails: trace, common constant | yes |
+| S | met | fails: loops, sign, trace | only to second order |
+
+## Literature
+
+Searched on the web; summaries only, no paper opened. Strengths that come only from loops of matter are the "compositeness condition" for induced gauge fields: the field has no term of its own (["Compositeness Condition"](https://arxiv.org/abs/hep-ph/9706442), ["A Scale Invariance due to Compositeness Condition in the Induced Gauge Theory"](https://arxiv.org/abs/hep-th/0312151)). By the summaries, there too the answer depends on the number of kinds of matter and on a cut-off. This agrees with section 3. In the corpus: [the response of charged strands](2026-12-29-charged-strand-response.md) computes another thing, a vacuum response with a named choice.
+
+## What is open
+
+- A reason for one of the three premises. The nearest to the owner's sentence is the connecting pair: the strand that turns a letter of `V` into a letter of `W` is exterior with nothing left over. By the owner's card the strength stays open until then.
+- For the induced strength: a rule for the number of loops and for the trace.
+
+## Checks
+
+- Lean: [`InducedLineStrength.lean`](../../folio/quantum-observable-universe/lean/QOU/Electromagnetism/InducedLineStrength.lean), no `sorry`, standard axioms.
+- By script, exact: the sums of squares for `(d, e) = (2,3), (2,5), (3,4), (3,5), (1,2)`, where one generation has half of the whole; the spreads at `q = 3/2`.
+- By hand: the crossing of the pair, `κ` in the table, the expansion of `F`.
+- No comparison with a measured number.
