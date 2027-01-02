@@ -226,10 +226,10 @@
  },
  "scriptFile": "check_dictionary.py",
  "scriptHash": "ff449c6a1a47",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "41973aeef5dfc08b0481643a0c193d69a21f8c7c",
+ "scriptCommitSha": "f545cd5cfed4f043a3f9a03226abb7bb47bf2009",
+ "commitSha": "928f4969760d46fc2ff5f18855328babd5a6ab03",
  "engine": "python",
- "computedAt": "2026-12-19T17:18:14.859893+00:00",
+ "computedAt": "2027-01-02T16:50:43.970149+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer reads no q0: braid-closure and knot-invariant data only"

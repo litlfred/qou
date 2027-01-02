@@ -10,7 +10,7 @@ This work tests whether elementary particles, gauge forces, masses, and nuclei c
 
 **Volume 1 — Geometry and Mass.**
 
-- **Bring's genus-$4$ state space (proved modulo Archimedean condition).** Realising the axioms over $\mathbb{R}$ singles out [Bring's surface](#meqou-geometry-and-mass:chap:brings-surface) (genus $4$, $S_5$ symmetry, Euler characteristic $-6$) as the canonical interaction manifold.
+- **Bring's genus-$4$ state space (proved from two named choices).** The axioms leave the genus of the base curve free. Two choices fix it: the curve carries the full symmetry $S_5$ of five letters, and it has the least genus that this allows ([steps 4 and 5 of the chain](#meqou-geometry-and-mass:ex:chi-minus-six-derivation)). They single out [Bring's surface](#meqou-geometry-and-mass:chap:brings-surface) (genus $4$, $S_5$ symmetry, Euler characteristic $-6$).
 
 - **Mass from traces and hyperbolic volume (proved; pinned in Volume 3).** Masses arise as Markov traces in $H_n(q)$ paired with hyperbolic volumes of $4_1$ and the Borromean link (three pairwise-unlinked strands). All outputs are exact rational functions of $q$.
 

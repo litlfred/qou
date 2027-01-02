@@ -1,7 +1,7 @@
 # Staging preview housekeeping (qou-uipv, UI milestone qou-ufju; owner card
 # 2026-12-11 "Previews (qou-uipv)").
 #
-# After every Site publish run, and when a pull request closes:
+# After every Site publish run, and twice an hour:
 #   1. a preview build that FAILED is reported on its pull request, once per run;
 #   2. gh-pages branches/index.jsonld lists the live previews (the review page
 #      /en/review/ reads it first; the pinned publisher never wrote it), and
@@ -16,8 +16,14 @@ on:
   workflow_run:
     workflows: ["Site publish"]
     types: [completed]
-  pull_request:
-    types: [closed]
+  # Twice an hour, not on every closed pull request. Each run pushes gh-pages,
+  # and pull requests close every few minutes: a push every 3 minutes. The main
+  # publish needs about 4 minutes from its clone of gh-pages to its push, and
+  # gives up after 3 tries, so it lost every race (run 53316215516, 2027-01-02)
+  # and the live site stood still. The board's page reads the open pull
+  # requests from GitHub itself when it opens, so it does not wait for this.
+  schedule:
+    - cron: "24,54 * * * *"
   workflow_dispatch:
 
 permissions:
