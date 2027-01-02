@@ -38,7 +38,7 @@ two eigenvalues of the crossing. For a Hecke strand, a = rq and b = rq⁻¹, so 
 separate weights for light and for matter: the count depends only on the total N. At q = r = 1 it is N, the
 swarm manager's λμ·(light + matter) with λμ = 1.
 
-**B2, the rescaling does not arise in the book, and no page gives a star on the pair.** In the book's pair,
+**B2, the rescaling does not arise in the book, and no page gives a star on the pair.** *(Corrected in §5, item 1.)* In the book's pair,
 the "light" (symmetric) and "matter" (exterior) letters are the same letters of Y, so x ↦ tx cannot be
 applied to one kind alone. The equal weight is forced by the construction, not by a star structure. What
 is left free is the overall scale: r in ⟨N⟩ = r^{N−1}[N]_q, the scale of the crossing. I found no page that
@@ -46,7 +46,7 @@ puts an inner product or a star on K^{p,j} making ∂ the adjoint of d (searched
 pages that mention both "Koszul" and "adjoint" or "star"). So B2's "which norm of x follows" has no answer
 on the pages, and the relative weight does not need one.
 
-**B3, neutral light: the theorem does not transfer.** `prop:koszul-dirac` needs a strand whose crossing has
+**B3, neutral light: the theorem does not transfer.** *(Corrected in §5, item 2.)* `prop:koszul-dirac` needs a strand whose crossing has
 two eigenvalues (`prop:two-eigenvalue-strand`).
 - V*⊗V = 1 ⊕ (adjoint) has a crossing with more than two eigenvalues, so the theorem does not apply to it.
   The equal weight for a neutral light object built this way is not given by the book.
@@ -64,7 +64,7 @@ curvature term to carry K. This agrees with today's re-gluing result (`d4-weight
 and option M (`k-from-matter`).
 
 **B5, the "exact electromagnetic coupling size" of the 2026-12-30 note is a choice, and internally
-inconsistent.**
+inconsistent.** *(Corrected in §5, item 3.)*
 - Its K_γ(p) = (1 − pV_γ)(1 − pV_γ⁻¹) contains the Koszul variable p, which is free.
 - Its charge-Q form, K_γ(Q; p) = (1 − p)² + Q²h²p, is stated *when* V_γ(Q) + V_γ(Q)⁻¹ = 2 − Q²h². That is an
   assumption: it chooses how a charge Q enters the vertex.
@@ -76,17 +76,14 @@ inconsistent.**
 
 ## 3. Answer
 
-Option K gives the relative weight of light and matter for free only when both are the symmetric and
-exterior parts of one strand. There the book's pair forces equal weight, with one q-number ⟨N⟩ of the total
-degree. It does not give it for a neutral light object, because the two-eigenvalue theorem does not apply.
-It fixes no norm of a light letter through a star (no page gives one), and any normalisation it gives
-would be at one place, with no length, so it is not K. The "exact coupling size" of the 2026-12-30 note is
-a choice of vertex, and its two formulas disagree at Q = 1. No number comes out, so no comparison is made
-(B6).
+Option K does not fix K. The square counts light and matter letters with equal weight in every basis, which
+says nothing about the size of a light letter. A map that exchanges one letter for one letter keeps the
+charge, so neutral light would need neutral matter. And nothing in the pair has a length or a curvature.
+No number comes out, so no comparison is made (B6). §5 gives the corrected reasons in detail.
 
 ## 4. Follow-ups (swarm manager, 2027-01-02)
 
-**(a) Neutral light, one letter of V and one of V\*.** A Koszul pair in which the light letter is the neutral
+**(a) Neutral light, one letter of V and one of V\*.** *(Corrected in §5, item 2.)* A Koszul pair in which the light letter is the neutral
 mixed part would need a crossing on Y = V*⊗V, or a bigraded complex of bidegree (k, k′), in which the
 symmetric and exterior parts are complementary.
 - `prop:koszul-dirac` rests on (β − a)(β + b) = 0. That quadratic relation is what makes the symmetriser and
@@ -99,7 +96,7 @@ symmetric and exterior parts are complementary.
   algebras of the adjoint (searched `INDEX.md` for "Zwicknagl", "braided symmetric", "quadratic algebra",
   "Koszul dual"). So: not given by the book, and not excluded here.
 
-**(b) The contradiction, in one line.** The same proposition, `twisted-koszul-and-parametric-width-pullback`
+**(b) The contradiction, in one line.** *(Corrected in §5, items 3 and 4.)* The same proposition, `twisted-koszul-and-parametric-width-pullback`
 (on main), gives in item 1 K(p; V, V⁻¹) − K(p; 1, 1) = (3 + h²)p = [3]_q p for the photon vertex V = σ₀σ₁⁻¹.
 In item 2 it gives K_ch(p, h, 1) − K_ch(p, h, 0) = h²p for "writhe-character weight" Q = 1. So the shift
 for one unit of charge is [3]_q p in item 1 and h²p in item 2.
