@@ -116,7 +116,8 @@ theorem unlike_between_braid (k l : R) (hb : s * t * s = t * s * t) :
   rw [← sub_eq_zero, e, neg_eq_zero]
 
 /-- **One kind always in front.** The letters `s` in one order of an unlike pair and `s - h = s⁻¹` in
-the other meet all three conditions: `k (k - h) = 0`, `l (l - h) = 0` and `k l = 0`. -/
+the other meet all three conditions: `k (k - h) = 0`, `l (l - h) = 0` and `k l = 0`. That these are
+the braid relations is `unlike_letter_braid` (for `k` and for `l`) and `unlike_between_braid`. -/
 theorem ordered_letters (s t : A) (h : R) :
     ((0 : R) * (0 - h)) • (s - t) = 0 ∧ (h * (h - h)) • (s - t) = 0 ∧ ((0 : R) * h) • (s - t) = 0 := by
   simp

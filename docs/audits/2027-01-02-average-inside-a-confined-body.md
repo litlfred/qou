@@ -72,9 +72,9 @@ The word of an atom has one letter between neighbouring nucleons. The general ru
 
 *What does the one letter between a proton and a neutron stand for?*
 
-- **1. Two whole nucleons passing (recommended).** The letter is `σ`, as for pp and nn. It is a crossing, and no inner state has to be chosen. The simple average is used only between neutral bodies, where it is automatic. Cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446), and the β baselines made from these letters become 0.
+- **1. Two whole nucleons passing (recommended).** The letter is `σ`, as for pp and nn. It is a crossing, and no inner state has to be chosen. The simple average is used only between neutral bodies, where it is automatic. Cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446; both with quarks by `σ`, the old value is 2.071), and the β baselines made from these letters become 0.
 - **2. One contact of two quarks, averaged over the inside.** The letter is `a + bσ`. It is not a crossing, and the inner state has to be fixed first. The effect on the numbers is not computed.
-- **3. Keep the present average as a named exception for proton-neutron pairs.** The numbers stay. This also holds while there is no answer.
+- **3. Keep the present average as a named exception for proton-neutron pairs.** The proton-neutron letter and its numbers stay as they are. This also holds while there is no answer.
 
 All of this assumes that the flavour label `F` of N71 crosses like `V`, and leaves out spin, place and charge. This question replaces the one in section 5 of the earlier note.
 

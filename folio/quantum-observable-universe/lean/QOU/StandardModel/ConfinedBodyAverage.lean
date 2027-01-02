@@ -35,11 +35,11 @@ section Inside
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 /-- **The average over the inside of a body is forced.** Here `P` is idempotent, `P T P = c P`, and
-`τ` is any trace. -/
-theorem inner_value_is_trace (τ : A →ₗ[R] R) (hτ : ∀ a b, τ (a * b) = τ (b * a)) {P T : A} {c : R}
-    (hP : P * P = P) (hT : P * T * P = c • P) : τ (P * T) = c * τ P := by
+`τ` is any function that respects scalars and is cyclic, in particular every trace. -/
+theorem inner_value_is_trace (τ : A → R) (hsmul : ∀ (r : R) a, τ (r • a) = r * τ a)
+    (hτ : ∀ a b, τ (a * b) = τ (b * a)) {P T : A} {c : R} (hP : P * P = P) (hT : P * T * P = c • P) : τ (P * T) = c * τ P := by
   have h1 : τ (P * T * P) = τ (P * T) := by rw [hτ, ← mul_assoc, hP]
-  rw [← h1, hT, map_smul, smul_eq_mul]
+  rw [← h1, hT, hsmul]
 
 /-- **One crossing and its inverse differ by `h` inside every body.** -/
 theorem direction_gap {P s : A} {h : R} (hP : P * P = P) :

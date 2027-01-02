@@ -115,7 +115,7 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 
 *Proton-neutron pairs in an atom are averaged between a crossing and its inverse. If the flavour label `F` of N71 crosses like `V`, and spin, place and charge are left out, the general rule gives the plain crossing for them. Which holds?*
 
-- **1. The general rule (recommended).** pn pairs cross by `σ`, like pp and nn. No rule is left that holds for nuclei only. The cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446), and the β baselines made from these letters become 0.
+- **1. The general rule (recommended).** pn pairs cross by `σ`, like pp and nn. No crossing letter is left that holds for nuclei only. The cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446; both with quarks by `σ`, the old value is 2.071), and the β baselines made from these letters become 0.
 - **2. Keep the average, as a named choice for nuclei.** The numbers stay. The book then says that it is an exception to the general rule and not a crossing.
 - **3. Leave it as it is for now.** This also holds while there is no answer.
 
