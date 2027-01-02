@@ -269,6 +269,8 @@ export default chapter({
         "figure-eight-complement-proof",
         "figure-eight-bloch-class",
         "two-three-move",
+        "one-loop-invariant-under-moves",
+        "one-loop-invariant-under-moves-proof",
         "whitehead-link-bloch-class",
         "m004-angle-structure-symmetric-optimum",
         "m004-angle-structure-symmetric-optimum-proof",
