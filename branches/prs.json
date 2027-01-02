@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:27:24Z",
- "generatedBy": "preview-index.yml run 53324435380",
+ "generatedAt": "2027-01-02T16:30:28Z",
+ "generatedBy": "preview-index.yml run 53324700013",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,21 @@
  },
  "prs": [
   {
+   "number": 21439,
+   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+   "stage": "draft",
+   "labels": [],
+   "head": "bfe6af7dce28a1e60ac07f103b28f838dc653775",
+   "branch": "claude/cup-cap-jones-2026-12-28",
+   "updatedAt": "2027-01-02T16:30:15Z",
+   "createdAt": "2026-12-28T22:26:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
    "number": 21360,
    "title": "The pairing of two particles, and the observation chapter",
    "stage": "draft",
@@ -68,7 +83,7 @@
    ],
    "head": "2f8410f2d0da205d701b0bee1dbe7a0c9ada0279",
    "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2027-01-02T16:27:07Z",
+   "updatedAt": "2027-01-02T16:27:22Z",
    "createdAt": "2026-12-28T17:51:59Z",
    "author": "litlfred",
    "thread": {
@@ -155,23 +170,6 @@
    }
   },
   {
-   "number": 22951,
-   "title": "lean(base-ring): Wave 22 \u2014 generalize 16 core modules to [CommRing] (323 \u2192 339 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ceb6b05c8b0526d6f54834ab0882277bbfdd6747",
-   "branch": "claude/base-ring-wave-22-2027-01-02",
-   "updatedAt": "2027-01-02T16:24:41Z",
-   "createdAt": "2027-01-02T16:24:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -202,21 +200,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 21439,
-   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
-   "stage": "draft",
-   "labels": [],
-   "head": "bfe6af7dce28a1e60ac07f103b28f838dc653775",
-   "branch": "claude/cup-cap-jones-2026-12-28",
-   "updatedAt": "2027-01-02T16:23:12Z",
-   "createdAt": "2026-12-28T22:26:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
   },
   {
