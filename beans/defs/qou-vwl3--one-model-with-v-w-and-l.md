@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:59:52Z
+updated_at: 2027-01-02T16:32:47Z
 parent: qou-x2v3
 ---
 
@@ -896,3 +896,5 @@ T(3,5) pages: draft #22956 at fb5248a53f, 25 pages, with the second reader. Open
 ## 2027-01-02, about 16:55Z, swarm manager #2
 
 LATTICE FACTOR, by the checker (by hand, consistent with the 4/5 of docs/audits/2026-12-26-form-of-the-coulomb-term.md). X = 2 pi/(c ln q) = 80.29. Hypercubic: 1/alpha = X. Star, photon alone: sqrt5 X = 179.5. Star with the action of star_plaquette_coulomb: (4/sqrt5) X = 143.6, with a massless fifth component. Neither is a result, and none may be chosen for being closer. On the book's lattice both lie above 137, and charged pairs only raise 1/alpha with length, so start plus screening fails there under the other four choices. The form predicts no alpha; the strength stays one free number unless a page fixes the turns per face.
+
+_2027-01-02T16:32:47Z_ — Vacuum loop round L, draft #22955: the sum with framing -1 gives U^(n^2) (Lean). As a cost it is refuted: a loop with non-negative weights and real linking favours charge (Lean). The cells give framing 0 and N+1 loops for 2N faces. A loop that measures the field through a face gives form A, with three named choices. No new number. Conjecture stays open.

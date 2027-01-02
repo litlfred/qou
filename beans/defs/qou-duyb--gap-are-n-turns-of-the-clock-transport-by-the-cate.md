@@ -1,5 +1,6 @@
 ---
 # qou-duyb
+$schema: bean/1.0.0
 title: 'GAP: are n turns of the clock transport by the categorical Dirac operator round a loop?'
 status: todo
 type: task

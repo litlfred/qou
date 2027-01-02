@@ -1,5 +1,6 @@
 ---
 # qou-lyoc
+$schema: bean/1.0.0
 title: Huygens' principle for the clock, and the q-spiral
 status: in-progress
 type: task
