@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:59:00Z",
- "generatedBy": "preview-index.yml run 53320830609",
+ "generatedAt": "2027-01-02T16:02:04Z",
+ "generatedBy": "preview-index.yml run 53321361160",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,55 @@
  },
  "prs": [
   {
+   "number": 22924,
+   "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
+   "stage": "draft",
+   "labels": [],
+   "head": "be4a48ad76e5c49337486f3ac84d339051a045ab",
+   "branch": "claude/fsc-derivation-leads-2027-01-02",
+   "updatedAt": "2027-01-02T16:00:25Z",
+   "createdAt": "2027-01-02T15:38:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22936,
+   "title": "The nuclear section on shell closure closes (eleventh cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d358c83514c6439b0b10cd9596075f9986babdfa",
+   "branch": "claude/close-shell-closure-section-2027-01-02",
+   "updatedAt": "2027-01-02T15:59:56Z",
+   "createdAt": "2027-01-02T15:56:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22926,
    "title": "Surface of the strands: the datum gives one linear equation, not Bring's curve (qou-vwl3)",
    "stage": "draft",
    "labels": [],
-   "head": "12ecc3967434aabd524ec994aef3887713338dad",
+   "head": "a781d28f4eec7ebc28df00e48862404d2779090d",
    "branch": "claude/surface-of-the-strands-2027-01-02",
-   "updatedAt": "2027-01-02T15:58:44Z",
+   "updatedAt": "2027-01-02T15:59:34Z",
    "createdAt": "2027-01-02T15:39:15Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
+  },
+  {
+   "number": 22927,
+   "title": "Quantum pressure with two braids: note, exact check, Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "4e3ad46c8ce4fcc0e45501cb23e06f389e6460c0",
+   "branch": "claude/pressure-two-braids-2027-01-02",
+   "updatedAt": "2027-01-02T15:59:27Z",
+   "createdAt": "2027-01-02T15:42:13Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22915,
@@ -102,33 +138,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22936,
-   "title": "The nuclear section on shell closure closes (eleventh cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7db5035657e9a2fb89a1bd2e64a6119a3ec82896",
-   "branch": "claude/close-shell-closure-section-2027-01-02",
-   "updatedAt": "2027-01-02T15:56:43Z",
-   "createdAt": "2027-01-02T15:56:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22925,
-   "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
-   "stage": "draft",
-   "labels": [],
-   "head": "2400461d557e26a712d7758c687b1c76058ae8b9",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:55:50Z",
-   "createdAt": "2027-01-02T15:39:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -223,30 +232,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
-  },
-  {
-   "number": 22927,
-   "title": "Quantum pressure with two braids: note, exact check, Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "28e3cec1ef84f96b3ce174449e5c648df3002558",
-   "branch": "claude/pressure-two-braids-2027-01-02",
-   "updatedAt": "2027-01-02T15:42:13Z",
-   "createdAt": "2027-01-02T15:42:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22924,
-   "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
-   "stage": "draft",
-   "labels": [],
-   "head": "477e703d35692d05111794d482f8d2dc01a41519",
-   "branch": "claude/fsc-derivation-leads-2027-01-02",
-   "updatedAt": "2027-01-02T15:38:06Z",
-   "createdAt": "2027-01-02T15:38:06Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22776,
