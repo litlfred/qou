@@ -172,13 +172,17 @@ def main() -> int:
         "geometry": "S = bar-odd projection of 4_1 NZ deformation phase",
         "open_single_link": "u(q0) complex meridian deformation = z->c_k evaluation map (PR #3458)"})
     wb.add_assertion("vol_4_1_eq_2_cl2_pi3", computed=fmt(mp.fabs(vol - 2 * cl2_pi3)),
-                     expected=0.0, tolerance=1e-30, source="Bloch-Wigner D(e^{iπ/3})=Cl₂(π/3); Vol(4₁)=2·Cl₂(π/3)=6·Λ(π/3)")
+                     expected=0.0, tolerance="1e-30", source="Bloch-Wigner D(e^{iπ/3})=Cl₂(π/3); Vol(4₁)=2·Cl₂(π/3)=6·Λ(π/3)")
     wb.add_assertion("cs_4_1_complete_zero", computed=fmt(mp.fabs(cs_complete)),
-                     expected=0.0, tolerance=1e-30, source="4₁ amphichiral: CS=0 at complete structure")
+                     expected=0.0, tolerance="1e-30", source="4₁ amphichiral: CS=0 at complete structure")
     wb.add_assertion("smooth_deformation_ratio_is_unity_not_minus4",
-                     computed=fmt(mp.fabs(ratio_smooth - 1)), expected=0.0, tolerance=1e-6,
+                     computed=fmt(mp.fabs(ratio_smooth - 1)), expected=0.0, tolerance="1e-06",
                      source="smooth real u(q0)∝log q0 gives ratio~1; measured is -4.08 -> phase channel")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Deliberate two-pin comparison of S = c_3 + Vol(4_1) between proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(Q_PROTON, 50), "muon": Q_MUON_LIVE_STR},
+    })
 
     print(f"\n  RESULT: {'ALL OK' if ok_all else 'CHECK'}  (gap sharpened, not fitted, not closed)")
     return 0 if ok_all else 1

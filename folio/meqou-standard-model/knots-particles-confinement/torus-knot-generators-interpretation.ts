@@ -11,6 +11,6 @@ export default remark({
     "meqou-geometry-and-mass:rem:color-tube-interpretation",
     "meqou-foundations:def:recursive-brane-tower",
     "ident:electroweak-higgs-torus-link-triplet",
-    "prop:one-variable-alexander-torus-links",
+    "meqou-foundations:prop:one-variable-alexander-torus",
   ],
 });

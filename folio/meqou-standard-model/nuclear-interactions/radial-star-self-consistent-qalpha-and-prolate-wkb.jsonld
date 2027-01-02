@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
     "papers/meqou-standard-model/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
-    "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding"
+    "papers/meqou-standard-model/blocks/def-star-homogenized-one-cell-kinetic-binding"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb"

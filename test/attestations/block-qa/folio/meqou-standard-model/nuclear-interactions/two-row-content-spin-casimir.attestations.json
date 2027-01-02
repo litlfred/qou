@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "fee2da2b9a5de3bae92550cba17e7b334a9257f3",
         "evidence": "Compared statement, proof and Lean again after this change, which only links the paper's own proof of quantum Schur-Weyl duality in an explanatory sentence outside the statement.  Lean jm_spectral is identity (b) for b <= a over a commutative ring with q a unit; casimir_eq_smul is (a) and jm_injective is (c), as stated."
+      },
+      {
+        "field_hash": {
+          "md": "d5171d51060a",
+          "ts": "8032876f0b96",
+          "lean": "80dd6b720974",
+          "lean_statement": "165bf0e31748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

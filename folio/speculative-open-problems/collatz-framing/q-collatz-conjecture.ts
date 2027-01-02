@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:q-collatz",
   title: "The $q$-Collatz conjecture on domain-stable Laurent polynomials",
-  tracking: ["qou-4atn", "qou-btil", "qou-4ocd"],
+  tracking: ["qcz7"],
   lean: {
     ref: "qou:QOU.Observations.collatz_syracuse_lift",
     validation: "not_checked",
@@ -13,8 +13,8 @@ export default conjecture({
     "rem:collatz-substrate-and-kummer-clearance",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
     "meqou-foundations:def:reeb-bundle",
-    "meqou-annexes:prop:q-syracuse-lift",
-    "meqou-annexes:prop:balanced-holonomy-exclusion",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
+    "meqou-foundations:prop:q-affine-balanced-holonomy",
     "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
   ],
   cites: [

@@ -7,6 +7,6 @@ export default remark({
   tags: ["bar-involution", "sinh-cosh", "complex-volume", "qbeta", "ck-ladder"],
   uses: [
     "meqou-foundations:prop:phi-b-bar-parity-decomposition",
-    "meqou-geometry-and-mass:conj:binding-qbeta-complex-volume",
+    "meqou-geometry-and-mass:rem:binding-qbeta-complex-volume",
   ],
 });

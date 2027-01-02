@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:51:36.604987+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2027-01-01T04:38:19.345911+00:00",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "assertions": [
     {
       "name": "E1_14C_weight_space_splitting_below_1e-6",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "weight-space-twist",
   "scriptFile": "weight_space_twist_probe.py",
-  "scriptHash": "7793eb1f1934",
-  "scriptCommitSha": "cd9054740ba3c586ae4c71ee39a2a0b21d7bd26e",
+  "scriptHash": "e24341d35d3e",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

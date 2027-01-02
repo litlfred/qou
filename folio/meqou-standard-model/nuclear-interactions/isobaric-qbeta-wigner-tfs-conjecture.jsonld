@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-isobaric-qbeta-wigner-tfs",
+  "@id": "papers/meqou-standard-model/blocks/def-isobaric-qbeta-wigner-tfs",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:isobaric-qbeta-wigner-tfs",
-  "kind": "conjecture",
-  "title": "Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator",
+  "label": "def:isobaric-qbeta-wigner-tfs",
+  "kind": "definition",
+  "title": "The model's choice of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement",
     "papers/meqou-standard-model/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",

@@ -3,7 +3,14 @@ import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
-import QOU.BringsSurface.TorusEvaluationBlockRank
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 
 /-!
@@ -55,6 +62,26 @@ structure TorusKnotRep where
   /-- Fiber degree k (s = p^k for prime p). -/
   fiberDegree : ℕ
 
+/-- **(iii) Rank bound.** The evaluation map sends a combination `(x, y)` of `a` two-strand knots
+and `b ≤ 2` three-strand knots to its values on the two irreducibles of `H₂(q)` and the three of
+`H₃(q)`. If two-strand knots have no value on `H₃(q)` and three-strand knots none on `H₂(q)`, its
+rank is at most `4`: it factors through `R² × Rᵇ`. -/
+theorem rank_le_four_of_block_support {R : Type*} [CommRing R] [Nontrivial R] {a b : ℕ}
+    (hb : b ≤ 2) (L : ((Fin a → R) × (Fin b → R)) →ₗ[R] ((Fin 2 → R) × (Fin 3 → R)))
+    (h23 : ∀ x, (L (x, 0)).2 = 0) (h32 : ∀ y, (L (0, y)).1 = 0) :
+    Module.finrank R (LinearMap.range L) ≤ 4 := by
+  let g : ((Fin 2 → R) × (Fin b → R)) →ₗ[R] ((Fin 2 → R) × (Fin 3 → R)) :=
+    LinearMap.prodMap LinearMap.id (LinearMap.snd R _ _ ∘ₗ L ∘ₗ LinearMap.inr R _ _)
+  have hle : LinearMap.range L ≤ LinearMap.range g := by
+    rintro _ ⟨⟨x, y⟩, rfl⟩
+    have hxy : L (x, y) = L (x, 0) + L (0, y) := by rw [← map_add]; simp
+    refine ⟨((L (x, 0)).1, y), Prod.ext ?_ ?_⟩
+    · simp [g, hxy, h32]
+    · simp [g, hxy, h23]
+  refine (Submodule.finrank_mono hle).trans ((LinearMap.finrank_range_le g).trans ?_)
+  rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_fin_fun]
+  omega
+
 /-- **Proposition (Cohomological Embedding).**
 
     (i)–(iv): The QOU axioms force genus g = 4, yielding exactly 6
@@ -84,15 +111,13 @@ structure CohomologicalEmbedding where
   knots : Fin 6 → TorusKnotRep
   /-- (i) Each knot satisfies the embeddability constraint. -/
   all_embeddable : ∀ i, embeddable (knots i).r (knots i).s genus
-  /-- (iii) **Rank bound** (corrected 2026-12-04, owner card). Any 6×5
-      evaluation matrix of the four `r = 2` and two `r = 3` knots on the
-      irreducibles of `H₂(q) ⊕ H₃(q)` with the block-support pattern has rank
-      at most 4, over every field, so it never spans the 5 irreps. The
-      previous field `spanning_rank := 5` was set by `rfl` and is false. -/
-  rank_le_four : ∀ (K : Type) [Field K]
-    (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) K),
-    (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) →
-    (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) → M.rank ≤ 4
+  /-- (iii) **Rank bound.** The evaluation map of the four `r = 2` and two `r = 3` knots on the
+      irreducibles of `H₂(q) ⊕ H₃(q)` with the block-support pattern has rank at most 4, over
+      every nontrivial commutative ring, so it never spans the 5 irreps. -/
+  rank_le_four : ∀ (R : Type) [CommRing R] [Nontrivial R]
+    (L : ((Fin 4 → R) × (Fin 2 → R)) →ₗ[R] ((Fin 2 → R) × (Fin 3 → R))),
+    (∀ x, (L (x, 0)).2 = 0) → (∀ y, (L (0, y)).1 = 0) →
+    Module.finrank R (LinearMap.range L) ≤ 4
 
 /-- **Existence of the cohomological embedding for the QOU.**
 
@@ -112,7 +137,7 @@ theorem cohomological_embedding :
   -- (1) QOU axioms → T_{2,3} and T_{2,9} must embed → g ≥ 4
   -- (2) T_{2,11} must NOT embed → g ≤ 4
   -- (3) the evaluation matrix is block-diagonal, so rank ≤ 4
-  --     (`TorusEvaluationBlockRank.rank_le_four_of_support`)
+  --     (`rank_le_four_of_block_support`)
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   refine ⟨{
     genus := 4
@@ -123,8 +148,7 @@ theorem cohomological_embedding :
       ⟨3, 4, by decide, seifertRank 3 4, 2⟩, ⟨3, 5, by decide, seifertRank 3 5, 1⟩]
     all_embeddable := by
       intro i; fin_cases i <;> exact ⟨by decide, by decide⟩
-    rank_le_four := fun _ _ M h23 h32 =>
-      QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32
+    rank_le_four := fun _ _ _ L h23 h32 => rank_le_four_of_block_support le_rfl L h23 h32
   }, rfl⟩
 
 /-- No additional torus knot embeds at genus 4: T_{2,11} has Seifert
@@ -183,18 +207,33 @@ theorem fiber_degree_monotone (r p : ℕ) (hp : 1 ≤ p) {k k' : ℕ} (h : k ≤
   exact Nat.div_le_div_right
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right (Nat.pow_le_pow_right hp h) 1))
 
+/-- **(iii) Which knots embed for `g ≤ 5`.** A torus knot on three strands that is admitted at
+genus `g ≤ 5` is `T_{3,4}` or `T_{3,5}`. -/
+theorem three_strand_embeddable {s g : ℕ} (hg : g ≤ 5) (hs : 3 < s) (h : embeddable 3 s g) :
+    s = 4 ∨ s = 5 := by
+  obtain ⟨hc, hr⟩ := h
+  unfold seifertRank at hr
+  have : s ≤ 6 := by omega
+  interval_cases s
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact absurd hc (by decide)
+
 /-- **`prop:cohomological-embedding`, (ii)–(iv).** -/
 theorem cohomological_embedding_statement :
     (∀ r p : ℕ, 1 ≤ p → ∀ {k k' : ℕ}, k ≤ k' → seifertRank r (p ^ k) ≤ seifertRank r (p ^ k'))
-    ∧ (∀ {R : Type} [Field R] (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) R),
-        (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) → (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) →
-        M.rank ≤ 4)
+    ∧ (∀ {R : Type} [CommRing R] [Nontrivial R] {a b : ℕ}, b ≤ 2 →
+        ∀ L : ((Fin a → R) × (Fin b → R)) →ₗ[R] ((Fin 2 → R) × (Fin 3 → R)),
+        (∀ x, (L (x, 0)).2 = 0) → (∀ y, (L (0, y)).1 = 0) →
+        Module.finrank R (LinearMap.range L) ≤ 4)
+    ∧ (∀ s g : ℕ, g ≤ 5 → 3 < s → embeddable 3 s g → s = 4 ∨ s = 5)
     ∧ (∀ g : ℕ, embeddable 2 3 g → embeddable 2 9 g → ¬ embeddable 2 11 g →
         g = 4 ∧ (2 : ℤ) - 2 * g = -6)
     ∧ (∀ r s : ℕ, 2 ≤ r → r < s → (embeddable r s 4 ↔
         (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)))) :=
   ⟨fun r p hp _ _ h => fiber_degree_monotone r p hp h,
-    fun M h23 h32 => QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32,
+    fun hb L h23 h32 => rank_le_four_of_block_support hb L h23 h32,
+    fun _ _ hg hs h => three_strand_embeddable hg hs h,
     genus_four_forced, embeddable_at_four_iff⟩
 
 end QOU.Archimedean

@@ -78,7 +78,14 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
-from math import factorial
+from decimal import Decimal
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -91,6 +98,10 @@ from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 HERE = pathlib.Path(__file__).resolve().parent
 BRANCH = HERE.parent / "sublemma-2-1-deuteron-branching.witness.json"
@@ -241,10 +252,10 @@ def main() -> int:
           f"{'B_AME':>10}{'ratio':>9}")
     for r in rows:
         print(f"{r['isotope']:<6}{r['A']:>2}{r['n']:>4}"
-              f"{float(mp.mpf(r['S_vN'])):>12.7f}"
-              f"{float(mp.mpf(r['E0_S_vN_MeV'])):>10.5f}"
-              f"{float(mp.mpf(r['B_AME_MeV'])):>10.5f}"
-              f"{float(mp.mpf(r['ratio'])):>8.4f}x")
+              f"{_d(r['S_vN']):>12.7f}"
+              f"{_d(r['E0_S_vN_MeV']):>10.5f}"
+              f"{_d(r['B_AME_MeV']):>10.5f}"
+              f"{_d(r['ratio']):>8.4f}x")
     print(f"\nS_vN spread across the chain : {mp.nstr(spread_S, 6)}")
     print(f"B_AME spans                  : {mp.nstr(b_span, 6)}x")
     print(f"ratio drifts                 : {mp.nstr(drift, 6)}x")
@@ -338,7 +349,10 @@ def main() -> int:
         "real bug during development -- a hard-coded row padding of 10 returned "
         "wrong coefficients for partitions with >10 rows (2 of 77 failures at "
         "n=12), invisible from the two-row blocks actually used here.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates one-nucleon Markov cut entropy at proton-anchored Q_MP from q_parameter",
+    })
     print("\nwitness written")
     return 0
 

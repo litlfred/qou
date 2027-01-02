@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:38:10.952966+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:40:21.981282+00:00",
+  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "assertions": [
     {
       "name": "diagonal_only_refuted",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 24,
   "computation": "phase1b-two-row-transfer-matrix",
   "scriptFile": "phase1b_two_row_closed_form_character.py",
-  "scriptHash": "792018eea12b",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "f04ca95267c6",
+  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -113,5 +114,8 @@
         "diagonal_exact": false
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 2-row Hecke transfer-matrix characters for 4He at proton-pinned Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

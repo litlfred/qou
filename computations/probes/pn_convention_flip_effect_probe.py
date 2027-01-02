@@ -94,7 +94,7 @@ def _run_main() -> int:
     delta = flavor_split_leading(q)
 
     f_blind = z - h / 2
-    h_f64 = float(h)
+    h_f64 = float(h)  # float64-ok: pyhecke.atom.D_PN float64 interface comparison
     f_canon = z - h * (mp.mpf(1) / 2 - delta / 4)
     predicted = f_canon / f_blind - 1
 
@@ -172,12 +172,12 @@ def _run_main() -> int:
         _canon_d, _blind_d = _A.D_PN, -h_f64 / 2
         for name, Z, N in [("proton", 1, 0), ("neutron", 0, 1)] + ATOMS[:5]:
             _A.D_PN = _blind_d
-            tb = float(_nf_tr(_A.build_atom_nf(Z, N)))
+            tb = float(_nf_tr(_A.build_atom_nf(Z, N)))  # float64-ok: pyhecke.atom normal-form float64 path
             _A.D_PN = _canon_d
-            tc = float(_nf_tr(_A.build_atom_nf(Z, N)))
+            tc = float(_nf_tr(_A.build_atom_nf(Z, N)))  # float64-ok: pyhecke.atom normal-form float64 path
             rel = (tc - tb) / tb if tb else 0.0
             print(f"{name:>8} {Z*N:>5} {tb:>20.15f} {tc:>20.15f} "
-                  f"{rel:>13.4e} {rel/float(predicted) if predicted else 0:>9.4f}")
+                  f"{rel:>13.4e} {mp.nstr(mp.mpf(rel)/predicted, 5) if predicted else '0':>9}")
             w.add_assertion(f"nf_{name}_shift", f"{rel:.6e}",
                             "0.0" if Z * N == 0 else f"{rel:.6e}",
                             tolerance="1e-30" if Z * N == 0 else None,

@@ -11,9 +11,9 @@ export default remark({
     "standard-part",
     "cross-reference",
   ],
-  interprets: "def:standard-part-functor",
+  interprets: "meqou-foundations:def:surreal-standard-part-functor",
   uses: [
-    "def:standard-part-functor",
+    "meqou-foundations:def:surreal-standard-part-functor",
   ],
   cites: ["conway1976", "robinson1966", "ehrlich2012"],
   authorNotes: [

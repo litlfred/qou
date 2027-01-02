@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
-    "papers/meqou-standard-model/blocks/conj-palindromicity-orbital-type"
+    "papers/meqou-standard-model/blocks/prop-palindromicity-orbital-type"
   ],
   "tags": [
     "mass-formula",

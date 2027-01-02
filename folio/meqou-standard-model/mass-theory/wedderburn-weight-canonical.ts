@@ -16,7 +16,7 @@ export default proposition({
   ],
   uses: [
     "prop:wedderburn-as-noncomm-fourier",
-    "prop:plancherel-weight-boundedness",
+    "meqou-foundations:prop:split-hecke-plancherel-weights",
   ],
   proofs: ["prf:wedderburn-weight-canonical"],
   cites: ["jones1985", "wenzl1988", "kassel1995", "orellana1998"],

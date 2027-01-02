@@ -130,7 +130,7 @@ def _run_main() -> int:
     d = w.get("witness", w)["data"]
     u_sub = mp.mpf(d["inputs"]["u_substrate"])
     vol_u_corpus = mp.mpf(str(d["inputs"]["Vol_u"]))
-    p_meas = mp.mpc(complex(d["stokes_safety"]["poles"][0]
+    p_meas = mp.mpc(complex(d["stokes_safety"]["poles"][0]  # float64-ok: parses upstream stringified complex pole repr (zero-drift)
                             .replace("(", "").replace(")", "")
                             .replace(" ", "")))
     im_vb = mp.mpf(d["resummation"]["Im_V_deformed_resummed"])

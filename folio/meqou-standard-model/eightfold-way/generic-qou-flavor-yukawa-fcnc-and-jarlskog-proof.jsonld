@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog"
+  ],
+  "text": "generic-qou-flavor-yukawa-fcnc-and-jarlskog-proof.md",
+  "provenance": "authored"
+}

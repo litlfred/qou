@@ -22,15 +22,6 @@ $$
     \mathrm{Vol}(\mathcal{B}_3)\bigr) = 0.
 $$
 
-If the conjecture holds, the physical coefficient ring of the Descartes
-universe forms $\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1),\allowbreak \mathrm{Vol}(5_2),\allowbreak
-\mathrm{Vol}(\mathcal{B}_3)]$. This defines a polynomial ring in three
-transcendentals over the ground ring. The specialisation map
-$\iota \colon \mathbb{Z}[q, q^{-1}] \to \mathbb{R}$ sending
-$q \mapsto q_0$ extends to an embedding of this ring into $\mathbb{R}$.
-The three volumes remain algebraically independent over
-$\mathbb{Q}(q_0)$.
-
 *Remark.* The irrationality of a single hyperbolic 3-manifold volume remains an open problem. The Borel--Zagier conjecture concerns only
 $\mathbb{Q}$-linear independence of volumes of non-commensurable
 manifolds. This presents a strictly weaker, yet unresolved, claim.
@@ -53,12 +44,12 @@ $$
 $$
 
 represent recognised open problems in transcendental
-number theory. The framework specifies only the choice of the three knots $4_1, 5_2, \mathcal{B}_3$. The mathematical hardness is entirely external.
+number theory. The framework specifies only the three knots $4_1, 5_2, \mathcal{B}_3$; establishing their transcendence or algebraic independence lies in transcendental number theory.
 
 The conjecture serves as an ideal statement. It guarantees the predicted spectrum arises from no
 algebraic coincidence. The mass predictions
-and the categorical derivation live entirely over $\mathbb{Z}[q, q^{-1}]$. They function independently of whether the volumes are transcendental, algebraic, or
-rational.
+and the categorical derivation live over $\mathbb{Z}[q, q^{-1}]$. They function independently of whether the volumes are transcendental or
+algebraic.
 
 **Transcendence over $\mathbb{Q}$.** For every complex root $z$ of $z^3 - z^2 + 1$ with
 positive imaginary part, the three real numbers $2\,\mathrm{Cl}_2(\pi/3)$,

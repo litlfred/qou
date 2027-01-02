@@ -2,12 +2,12 @@ The shell energy scale $\lambda_{\mathrm{shell}}$ ([Skein shell correction](#rem
 
 **Setup.**
 
-The Skein relation at a single crossing change is
+The Skein relation at a single crossing change (writing $\check{q}^2 = q$) is
 
 $$
   q  [L_+] -  q^{-1} [L_-]
   = 
-  (q^{1/2} - q^{-1/2})  [L_0].
+  (\check{q} - \check{q}^{-1})  [L_0].
 $$
 
 In :refterm[beta decay]{#meqou-standard-model:beta-decay-skein} $\mathcal{N}(Z, N) \to \mathcal{N}(p\!+\!1, n\!-\!1)$, a :refterm[neutron]{#meqou-standard-model:categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ becomes a :refterm[proton]{#meqou-standard-model:categorical-proton} $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$. This operates as a Skein crossing change on the $\mathfrak{d} \to \mathfrak{u}$ quark strand inside one nucleon. The terms in the Skein relation evaluate as follows.
@@ -46,7 +46,7 @@ The Skein resolution at the beta-decay vertex carries two levels.
 
 *Level 1: Internal (Borromean).*
 
-The crossing change $\mathfrak{d} \to \mathfrak{u}$ inside $\mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$ is a Skein resolution at the $d$-$d$ crossing of the Borromean link. Smoothing one crossing in $\mathcal{B}_3$ produces the Hopf link $\mathcal{L}_H$. In the Temperley--Lieb algebra $TL_3(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$, the smoothing is the generator $e_i$. Its Markov trace involves the quantum integer ratio:
+The crossing change $\mathfrak{d} \to \mathfrak{u}$ inside $\mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$ is a Skein resolution at the $d$-$d$ crossing of the Borromean link. Smoothing one crossing in $\mathcal{B}_3$ produces the Hopf link $\mathcal{L}_H$. In the Temperley--Lieb algebra $TL_3(\delta)$ with $\delta = -(\check{q} + \check{q}^{-1})$ ($\check{q}^2 = q$), the smoothing is the generator $e_i$. Its Markov trace involves the quantum integer ratio:
 
 $$
   \frac{\mathrm{tr}(L_0^{\mathrm{int}})}{\mathrm{tr}(e_i^{\mathrm{free}})}

@@ -10,7 +10,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidKnot.AtomWord",
     validation: "leanok",
   },
-  uses: ["def:confinement-level", "lem:pn-crossing-trace-average", "def:borromean-baryon"],
+  uses: ["lem:pn-crossing-trace-average", "def:borromean-baryon"],
   cites: [],
   tags: [
     "atom",

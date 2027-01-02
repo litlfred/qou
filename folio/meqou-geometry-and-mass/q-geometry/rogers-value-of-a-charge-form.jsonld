@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-rogers-value-of-a-charge-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rogers-value-of-a-charge-form",
+  "kind": "proposition",
+  "title": "The Rogers value of a charge form is the critical value of its potential",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-charge-form-gives-a-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-rogers-value-of-a-charge-form"
+  ],
+  "cites": [
+    "references/neumann2004",
+    "references/nahm2007"
+  ],
+  "tags": [
+    "bloch-group",
+    "rogers-dilogarithm",
+    "nahm-equation",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:ExtendedBloch.critical_value_eq_rogers",
+  "text": "rogers-value-of-a-charge-form.md",
+  "provenance": "authored"
+}

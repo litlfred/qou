@@ -665,6 +665,21 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.md:62 still contains the 63-word sentence with a 41-word triple-hyphen em-dash interruption between subject and verb."
+      },
+      {
+        "field_hash": {
+          "md": "81c599341e90",
+          "ts": "20152df66352",
+          "lean": "b89a55c6375d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Split the 63-word sentence with its 41-word triple-hyphen interruption at line 62 into two clear sentences and removed remaining em-dashes / triple-hyphens."
       }
     ]
   }

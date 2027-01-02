@@ -72,6 +72,20 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Stated for an N-dilation-invariant linear evaluation E, matching orbit_sum_all_depths over DirichletEval; real series is the proof's specialisation."
+      },
+      {
+        "field_hash": {
+          "md": "14a8583d72ba",
+          "ts": "7b778e86fe43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [

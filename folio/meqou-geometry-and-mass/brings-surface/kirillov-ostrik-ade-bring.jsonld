@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-klein-bring-icosahedral-bridge",
+    "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
     "papers/meqou-geometry-and-mass/blocks/prop-separable-algebras-level-k",
     "papers/meqou-geometry-and-mass/blocks/prop-type-d-algebra-level-k",
     "papers/meqou-geometry-and-mass/blocks/prop-exceptional-algebras-level-k",

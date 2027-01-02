@@ -120,7 +120,7 @@ def _get_flint_gens(shape, dps: int):
     res = _FLINT_GENS.get(key)
     if res is not None:
         return res
-    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    _flint.ctx.prec = max(256, (dps * 333) // 100 + 80)
     cg_all, dim = kct.cols(list(shape))
     arb = _flint.arb
     f_cols = []
@@ -207,7 +207,7 @@ def _word_key(word):
 def _word_cols_flint(word, shape, dps: int):
     """Build list of dim arb_mat(dim, 1) columns for `word` via O(dim^2) sparse stepping + prefix cache."""
     f_cols, f_plans, dim = _get_flint_gens(shape, dps)
-    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    _flint.ctx.prec = max(256, (dps * 333) // 100 + 80)
     w_key = _word_key(word)
     # Reuse longest cached prefix of w_key
     start_idx = 0
@@ -246,7 +246,7 @@ def _sparse_word_flint(word, shape, dps: int):
     if cached is not None:
         return cached
     f_cols, _, dim = _get_flint_gens(shape, dps)
-    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    _flint.ctx.prec = max(256, (dps * 333) // 100 + 80)
     arb = _flint.arb
     one_a = arb(1)
     zero_a = arb(0)
@@ -328,7 +328,7 @@ def diag_of(word, n, prefix=None):
             P = prefix[lam]
             if isinstance(P, tuple) and P[0] == "flint_cols":
                 cols_f = P[1]
-                _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+                _flint.ctx.prec = max(256, (dps * 333) // 100 + 80)
                 Kf = _sparse_word_flint(word, lam, dps)
                 dim = len(cols_f)
                 vals = []

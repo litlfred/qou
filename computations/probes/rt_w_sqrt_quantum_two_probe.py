@@ -25,6 +25,12 @@ Status: EXPLORATORY.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -90,14 +96,14 @@ def main():
     # The conjectured correction factor
     bracket_2_q0 = abs(quantum_integer(2, Q_0))
     sqrt_bracket_2 = mp.sqrt(bracket_2_q0)
-    print(f"\n[2]_q at q_0 = {float(bracket_2_q0):.8f}")
-    print(f"√[2]_q at q_0 = {float(sqrt_bracket_2):.8f}")
-    print(f"√2 (pure)    = {float(mp.sqrt(2)):.8f}")
-    print(f"Δ (sqrt[2]_q - √2) = {float(sqrt_bracket_2 - mp.sqrt(2)):+.8f}")
+    print(f"\n[2]_q at q_0 = {_df(bracket_2_q0):.8f}")
+    print(f"√[2]_q at q_0 = {_df(sqrt_bracket_2):.8f}")
+    print(f"√2 (pure)    = {_df(mp.sqrt(2)):.8f}")
+    print(f"Δ (sqrt[2]_q - √2) = {_df(sqrt_bracket_2 - mp.sqrt(2)):+.8f}")
 
     # Test at multiple N
     N_values = [2, 3, 4, 5, 6]
-    print(f"\nTesting correction factor C_W = √[2]_q ≈ {float(sqrt_bracket_2):.4f} on W only")
+    print(f"\nTesting correction factor C_W = √[2]_q ≈ {_df(sqrt_bracket_2):.4f} on W only")
     print("=" * 80)
 
     results = []

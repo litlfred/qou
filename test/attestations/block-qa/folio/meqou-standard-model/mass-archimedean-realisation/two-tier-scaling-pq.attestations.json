@@ -670,6 +670,20 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: two-tier-scaling-pq.md:48-56 still retains unsourced 'm_e is the most precisely measured particle mass in the Standard Model' and misclassifies the dimensionful splitting 'm_n - m_p' as an anchor-independent dimensionless ratio."
+      },
+      {
+        "field_hash": {
+          "md": "d7c27f841c96",
+          "ts": "65b880487e90"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced unsourced 'most precisely measured particle mass in the Standard Model', corrected dimensionful 'm_n - m_p' to dimensionless '(m_n - m_p)/m_e', and removed spaced em-dashes."
       }
     ],
     "trap-nonspeakable": [

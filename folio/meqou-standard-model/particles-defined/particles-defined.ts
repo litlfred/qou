@@ -40,7 +40,7 @@ export default chapter({
     section({
       title: "The photon",
       label: "sec:particles-defined-photon",
-      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class", "pd-photon-mode-norm-intro", "photon-mode-norm"],
+      blocks: ["pd-photon-guide", "photon", "photon-representative", "particle-conjugacy-class", "pd-photon-mode-norm-intro", "photon-mode-norm"],
     }),
     section({
       title: "The photon in the Hecke algebra",
@@ -84,6 +84,8 @@ export default chapter({
         "trivial-knot-photon-interpretation-table3-data",
         "trivial-knot-photon-interpretation-table2-data",
         "trivial-knot-photon-interpretation-table1-data",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger-proof",
       ],
     }),
     section({
@@ -131,6 +133,7 @@ export default chapter({
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "lepton-layers-on-bring-handle",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
         "muon-cone-bloch-mass",
@@ -161,8 +164,6 @@ export default chapter({
       label: "sec:particles-defined-weak-higgs",
       blocks: [
         "pd-weak-bosons-guide",
-        "weak-triplet-vertex",
-        "weak-triplet-vertex-proof",
         "w-boson",
         "z-boson",
         "pd-higgs-guide",

@@ -10,7 +10,7 @@ it is odd at every monomial, and distinct monomials carry distinct labels.*
 single-fibre tower, $u$ with $I_3 = +\tfrac12$ and $d$ with $I_3 = -\tfrac12$,
 and $\mathrm{Sym}^3 V$ is the fully symmetric channel, partition $\lambda = (3)$, of the
 Schur--Weyl decomposition of $V^{\otimes 3}$ at $N = 2$
-([Proposition](#prop:schur-weyl-eightfold)).  Its four basis monomials are
+([Proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)).  Its four basis monomials are
 named the **$\Delta$ quartet**:
 
 | State | Monomial | $(n_u, n_d)$ | $2I_3$ |

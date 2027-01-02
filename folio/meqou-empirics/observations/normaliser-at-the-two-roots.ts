@@ -5,8 +5,8 @@ export default proposition({
   title: "The powers $q^{-3}$ and $q^3$ are one normaliser at the two roots",
   lean: { ref: "qou:QOU.PreTranscription.T2NormaliserRoot.normaliser_root" },
   uses: [
-    "conj:muon-lepton-relation",
-    "meqou-standard-model:conj:proton-borromean-assembly",
+    "def:muon-lepton-relation",
+    "meqou-standard-model:def:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",
     "meqou-standard-model:def:labelled-mass-trace",
     "meqou-foundations:def:quantum-planck-constant",

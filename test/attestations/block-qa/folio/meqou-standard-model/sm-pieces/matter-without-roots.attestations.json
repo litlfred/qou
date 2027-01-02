@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/sm-pieces/matter-without-roots",
+    "path": "folio/meqou-standard-model/sm-pieces/matter-without-roots"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dcf0fb8a4c1e",
+          "ts": "22ece9ff8de4",
+          "lean": "1bb93b13b964",
+          "lean_statement": "3b1f2f2ecbe0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-one-q-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "bd87718863d8e8ae3ff7eec710bdc15c3208778d",
+        "evidence": "Read the page against the Lean file statement by statement; every item of the statement is an item of the theorem and the narrative proof gives the reason for each step. Lean compiled, standard axioms, no sorry."
+      }
+    ]
+  }
+}

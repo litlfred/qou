@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-jucys-murphy-central-spectrum",
+  "kind": "proposition",
+  "title": "Elementary symmetric polynomials in multiplicative Jucys--Murphy elements are central in $H_n(q)$ with closed-form content spectrum",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-jucys-murphy-central-spectrum"
+  ],
+  "cites": [
+    "references/murphy1992",
+    "references/jucys1974",
+    "references/kassel1995",
+    "references/mathas1999"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "central-element",
+    "hecke-algebra",
+    "wedderburn-block",
+    "cell-content"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum",
+  "text": "hecke-jucys-murphy-central-spectrum.md",
+  "leanSource": "hecke-jucys-murphy-central-spectrum.lean",
+  "provenance": "authored"
+}

@@ -734,7 +734,9 @@ end KoideQuadraticResolvent
 
 section HeckeAndTemperleyLiebTests
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- **Classical Limit of the Ruled Chiral Photon Vertex (`QOU.Photon.vertex`):**
 on the 3D weight space $M_{+1} \cong V_{(3)} \oplus V_{(2,1)}$, `stepPlus q h` ($\rho_{M_{+1}}(\sigma_0 \sigma_1^{-1})$)
@@ -747,164 +749,168 @@ theorem stepPlus_at_one_eq_cyclicShift3 :
 /-- At $h = q - q^{-1}$, `stepPlus q (q - q⁻¹)` acquires non-zero trace $-(q - q^{-1})^2$
 (departing from traceless `cyclicShift3` whenever $q \neq \pm 1$). -/
 theorem trace_stepPlus_hecke (q : K) :
-    (stepPlus q (q - q⁻¹)).trace = -(q - q⁻¹) ^ 2 := by
+    (stepPlus q (q - ri q)).trace = -(q - ri q) ^ 2 := by
   simp [stepPlus, Matrix.trace_fin_three]
   ring
 
-/-- On the 2D doublet block $V_{(2,1)}$, `r21step q` ($\rho_{(2,1)}(\sigma_0 \sigma_1^{-1})$) has
+/-- On the 2D doublet block $V_{(2,1)}$, `r21stepR q` ($\rho_{(2,1)}(\sigma_0 \sigma_1^{-1})$) has
 exact determinant $1$ and trace $-1 - (q - q^{-1})^2$. -/
-theorem r21step_det_and_trace (q : K) (hq : q ≠ 0) :
-    (r21step q).det = 1 ∧ (r21step q).trace = -1 - (q - q⁻¹) ^ 2 := by
-  have e := mul_inv_cancel₀ hq
+theorem r21step_det_and_trace (q : K) (hq : IsUnit q) :
+    (r21stepR q).det = 1 ∧ (r21stepR q).trace = -1 - (q - ri q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
   refine ⟨?_, ?_⟩
-  · simp [r21step, Matrix.det_fin_two]
-    simp only [← inv_pow]
-    · linear_combination (q*q⁻¹ + 1) * e
-  · simp [r21step, Matrix.trace_fin_two]
-    simp only [← inv_pow]
-    · linear_combination (-2) * e
+  · simp [r21stepR, r21stepQ, Matrix.det_fin_two]
+    linear_combination (q * ri q + 1) * e
+  · simp [r21stepR, r21stepQ, Matrix.trace_fin_two]
+    linear_combination (-2) * e
 
-/-- Temperley–Lieb / Convention-D Ocneanu Wedderburn Koide ratio when the singlet norm squared is
-weighted by $w_{\mathrm{sing}}(q) = y_{(3)}(q) = 1 - 2/(q + q^{-1})^2$ and the doublet norm squared
-by $w_{\mathrm{doub}}(q) = 2 y_{(2,1)}(q) = 2/(q + q^{-1})^2$:
+/-- Temperley–Lieb / Convention-D Ocneanu Wedderburn Koide ratio over `[CommRing K]`:
 $Q_{\mathrm{TL3}}(q) = \frac{y_{(3)}(q) + 2 y_{(2,1)}(q)}{3 y_{(3)}(q)}$. -/
-def tl3KoideNormRatio (q : K) : K :=
-  (y3 q + 2 * y21 q) / (3 * y3 q)
+noncomputable def tl3KoideNormRatio (q : K) : K :=
+  (y3R q + 2 * y21R q) * ri (3 * y3R q)
 
 /-- Normalization identity $y_{(3)}(q) + 2 y_{(2,1)}(q) = 1$ in $TL_3(q)$. -/
 theorem y3_add_two_y21 (q : K) :
-    y3 q + 2 * y21 q = 1 := by
-  unfold y3 y21
+    y3R q + 2 * y21R q = 1 := by
+  unfold y3R y21R
   ring
 
 /-- **Exact Classical Singlet–Doublet Equipartition in $TL_3(1)$:**
 at $q = 1$, $y_{(3)}(1) = 1/2 = 2 y_{(2,1)}(1)$, producing **exact** Koide ratio
 $Q_{\mathrm{TL3}}(1) = 2/3$. -/
-theorem tl3_classical_equipartition_at_one (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
-    y3 (1 : K) = 1 / 2 ∧
-      2 * y21 (1 : K) = 1 / 2 ∧
-      tl3KoideNormRatio (1 : K) = 2 / 3 := by
-  have h4 : (4 : K) ≠ 0 := by
-    have e : (4 : K) = 2 * 2 := by norm_num
-    rw [e]; exact mul_ne_zero h2 h2
-  have e2 := mul_inv_cancel₀ h2
-  have e3 := mul_inv_cancel₀ h3
-  have hy3 : y3 (1 : K) = 1 / 2 := by
-    unfold y3
-    have e : ((1 : K) + 1⁻¹) ^ 2 = 2 * 2 := by norm_num
-    rw [e]
-    simp only [div_eq_mul_inv, mul_inv, one_mul]
-    linear_combination (-1 - (2 : K)⁻¹) * e2
-  have hy21 : 2 * y21 (1 : K) = 1 / 2 := by
-    unfold y21
-    have e : ((1 : K) + 1⁻¹) ^ 2 = 2 * 2 := by norm_num
-    rw [e]
-    simp only [div_eq_mul_inv, mul_inv, one_mul]
-    linear_combination (2 : K)⁻¹ * e2
+theorem tl3_classical_equipartition_at_one (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) :
+    y3R (1 : K) = ri 2 ∧
+      2 * y21R (1 : K) = ri 2 ∧
+      tl3KoideNormRatio (1 : K) = 2 * ri 3 := by
+  have e2 := Ring.mul_inverse_cancel (2 : K) h2
+  have e3 := Ring.mul_inverse_cancel (3 : K) h3
+  have h12 : ((1 : K) + ri 1) ^ 2 = 2 * 2 := by simp; ring
+  have hy3 : y3R (1 : K) = ri 2 := by
+    unfold y3R
+    rw [h12, Ring.mul_inverse_rev]
+    linear_combination (-1 - ri (2 : K)) * e2
+  have hy21 : 2 * y21R (1 : K) = ri 2 := by
+    unfold y21R
+    rw [h12, Ring.mul_inverse_rev]
+    linear_combination ri (2 : K) * e2
   refine ⟨hy3, hy21, ?_⟩
   unfold tl3KoideNormRatio
-  rw [hy3, hy21]
-  simp only [div_eq_mul_inv, mul_inv, inv_inv, one_mul]
-  linear_combination 2 * (3 : K)⁻¹ * e2
+  rw [hy3, hy21, Ring.mul_inverse_rev]
+  have hri2 : ri (ri (2 : K)) = 2 :=
+    Ring.inverse_unit ⟨ri 2, 2, Ring.inverse_mul_cancel _ h2, e2⟩
+  rw [hri2]
+  linear_combination 2 * ri (3 : K) * e2
 
 /-- **Exact Closed Form & Finite-$q$ Deficit of $Q_{\mathrm{TL3}}(q)$:**
 $Q_{\mathrm{TL3}}(q) = \frac{(q + q^{-1})^2}{3(q^2 + q^{-2})}$ and
 $\frac{2}{3} - Q_{\mathrm{TL3}}(q) = \frac{(q - q^{-1})^2}{3(q^2 + q^{-2})}$. -/
-theorem tl3KoideNormRatio_closed_form_and_deficit (q : K) (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) (hq4 : q ^ 4 + 1 ≠ 0) (h3 : (3 : K) ≠ 0) :
-    tl3KoideNormRatio q = (q + q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) ∧
-      2 / 3 - tl3KoideNormRatio q = (q - q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) := by
-  have e := mul_inv_cancel₀ hq
-  have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; linear_combination q * h - e
-  have hc : q ^ 2 + q⁻¹ ^ 2 ≠ 0 := by
-    intro h; apply hq4; linear_combination q ^ 2 * h - (q * q⁻¹ + 1) * e
-  have es := mul_inv_cancel₀ hs
-  have e2 := mul_inv_cancel₀ hq2
-  have e4 := mul_inv_cancel₀ hq4
-  have ec := mul_inv_cancel₀ hc
-  have e3 := mul_inv_cancel₀ h3
-  have hy3_eq : y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-    unfold y3
-    simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
-    generalize (q + q⁻¹)⁻¹ = T at *
-    generalize (q ^ 2 + 1)⁻¹ = A at *
-    generalize (q ^ 4 + 1)⁻¹ = B at *
-    generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
-    generalize (3 : K)⁻¹ = j at *
+theorem tl3KoideNormRatio_closed_form_and_deficit (q : K) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) (hq4 : IsUnit (q ^ 4 + 1)) (h3 : IsUnit (3 : K)) :
+    tl3KoideNormRatio q = (q + ri q) ^ 2 * ri (3 * (q ^ 2 + ri q ^ 2)) ∧
+      2 * ri 3 - tl3KoideNormRatio q = (q - ri q) ^ 2 * ri (3 * (q ^ 2 + ri q ^ 2)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hs : IsUnit (q + ri q) := by
+    have h : q + ri q = (q ^ 2 + 1) * ri q := by linear_combination (-q) * e
+    rw [h]; exact hq2.mul hq.ringInverse
+  have hc : IsUnit (q ^ 2 + ri q ^ 2) := by
+    have h : q ^ 2 + ri q ^ 2 = (q ^ 4 + 1) * ri q ^ 2 := by
+      linear_combination (-q ^ 2 * (q * ri q + 1)) * e
+    rw [h]; exact hq4.mul (hq.ringInverse.pow 2)
+  have es := Ring.mul_inverse_cancel _ hs
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e4 := Ring.mul_inverse_cancel _ hq4
+  have ec := Ring.mul_inverse_cancel _ hc
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have hy3_eq : y3R q = (q ^ 4 + 1) * ri ((q ^ 2 + 1) ^ 2) := by
+    unfold y3R
+    rw [← Ring.inverse_pow, ← Ring.inverse_pow]
+    generalize ri (q + ri q) = T at es ⊢
+    generalize ri (q ^ 2 + 1) = A at e2 ⊢
     linear_combination -((q ^ 2 + 1) * A + 1) * e2 + 2 * (q * A + T) * (T * A * e - q * A * es + T * e2)
-  have hy3_ne : y3 q ≠ 0 := by
-    rw [hy3_eq]
-    exact div_ne_zero hq4 (pow_ne_zero 2 hq2)
-  have hclosed : tl3KoideNormRatio q = (q + q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) := by
+  have hri2 : ri (ri ((q ^ 2 + 1) ^ 2)) = (q ^ 2 + 1) ^ 2 :=
+    Ring.inverse_unit ⟨ri ((q ^ 2 + 1) ^ 2), (q ^ 2 + 1) ^ 2,
+      Ring.inverse_mul_cancel _ (hq2.pow 2), Ring.mul_inverse_cancel _ (hq2.pow 2)⟩
+  have hclosed : tl3KoideNormRatio q = (q + ri q) ^ 2 * ri (3 * (q ^ 2 + ri q ^ 2)) := by
     unfold tl3KoideNormRatio
-    rw [y3_add_two_y21, hy3_eq]
-    simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
-    generalize (q + q⁻¹)⁻¹ = T at *
-    generalize (q ^ 2 + 1)⁻¹ = A at *
-    generalize (q ^ 4 + 1)⁻¹ = B at *
-    generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
-    generalize (3 : K)⁻¹ = j at *
-    linear_combination j * (-(q ^ 2 + 1) ^ 2 * B * ec + (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 2 * C * e4
-      - (q ^ 2 + 1) ^ 2 * B * C * q ^ 2 * (q * q⁻¹ + 1) * e
-      + (q ^ 2 * (q * q⁻¹ + 1) + 2 * q * q⁻¹) * C * e)
+    rw [y3_add_two_y21, hy3_eq, one_mul, Ring.mul_inverse_rev, Ring.mul_inverse_rev,
+      Ring.mul_inverse_rev, hri2]
+    generalize ri (q ^ 4 + 1) = B at e4 ⊢
+    generalize ri (q ^ 2 + ri q ^ 2) = C at ec ⊢
+    generalize ri (3 : K) = j at e3 ⊢
+    linear_combination j * (-(q ^ 2 + 1) ^ 2 * B * ec + (q ^ 2 + 1) ^ 2 * ri q ^ 2 * C * e4
+      - (q ^ 2 + 1) ^ 2 * B * C * q ^ 2 * (q * ri q + 1) * e
+      + (q ^ 2 * (q * ri q + 1) + 2 * q * ri q) * C * e)
   refine ⟨hclosed, ?_⟩
-  rw [hclosed]
-  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
-  generalize (q + q⁻¹)⁻¹ = T at *
-  generalize (q ^ 2 + 1)⁻¹ = A at *
-  generalize (q ^ 4 + 1)⁻¹ = B at *
-  generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
-  generalize (3 : K)⁻¹ = j at *
+  rw [hclosed, Ring.mul_inverse_rev]
+  generalize ri (q ^ 2 + ri q ^ 2) = C at ec ⊢
+  generalize ri (3 : K) = j at e3 ⊢
   linear_combination -2 * j * ec
 
 end HeckeAndTemperleyLiebTests
 
 section OrderedHeckeAndTemperleyLiebObstructions
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_pos_of_pos {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < ri x := by
+  refine lt_of_not_ge fun hle => ?_
+  have h : x * ri x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx.le hle
+  rw [Ring.mul_inverse_cancel x hu] at h
+  linarith
 
 /-- Across the cone window $0 < q - q^{-1} < 1$ (including $q_0 \approx 1.11$), the characteristic
-discriminant of `r21step q` is strictly negative, keeping both doublet eigenvalues of
+discriminant of `r21stepR q` is strictly negative, keeping both doublet eigenvalues of
 $\sigma_0 \sigma_1^{-1}$ strictly complex conjugates on the unit circle. -/
-theorem r21step_disc_neg_on_cone {q : K} (hq : q ≠ 0)
-    (hh0 : 0 < q - q⁻¹) (hh1 : q - q⁻¹ < 1) :
-    ((r21step q).trace) ^ 2 - 4 * (r21step q).det < 0 := by
+theorem r21step_disc_neg_on_cone {q : K} (hq : IsUnit q)
+    (hh0 : 0 < q - ri q) (hh1 : q - ri q < 1) :
+    ((r21stepR q).trace) ^ 2 - 4 * (r21stepR q).det < 0 := by
   rw [(r21step_det_and_trace q hq).1, (r21step_det_and_trace q hq).2]
-  have hsq_pos : 0 < (q - q⁻¹) ^ 2 := sq_pos_of_pos hh0
-  have hsq_lt : (q - q⁻¹) ^ 2 < 1 := by nlinarith
-  have hfac : (-1 - (q - q⁻¹) ^ 2) ^ 2 - 4 * 1 =
-      ((q - q⁻¹) ^ 2 - 1) * ((q - q⁻¹) ^ 2 + 3) := by ring
+  have hsq_pos : 0 < (q - ri q) ^ 2 := sq_pos_of_pos hh0
+  have hsq_lt : (q - ri q) ^ 2 < 1 := by nlinarith
+  have hfac : (-1 - (q - ri q) ^ 2) ^ 2 - 4 * 1 =
+      ((q - ri q) ^ 2 - 1) * ((q - ri q) ^ 2 + 3) := by ring
   rw [hfac]
   exact mul_neg_of_neg_of_pos (by linarith) (by linarith)
 
 /-- **Universal Finite-$q$ Departure Theorem for Un-Dressed $TL_3(q)$ Norm Weights:**
-for **every** $q > 1$ in any ordered field, $2 y_{(2,1)}(q) < y_{(3)}(q)$ and
-$Q_{\mathrm{TL3}}(q) < \frac{2}{3}$ strictly (with exact positive deficit
-$\frac{(q - q^{-1})^2}{3(q^2 + q^{-2})}$). -/
-theorem tl3_strict_departure_from_two_thirds {q : K} (hq1 : 1 < q) :
-    2 * y21 q < y3 q ∧ tl3KoideNormRatio q < 2 / 3 := by
+for **every** unit $q > 1$ in any ordered commutative ring (with $q^2+1$, $q^4+1$, $3$ units),
+$2 y_{(2,1)}(q) < y_{(3)}(q)$ and $Q_{\mathrm{TL3}}(q) < \frac{2}{3}$ strictly. -/
+theorem tl3_strict_departure_from_two_thirds {q : K} (hq1 : 1 < q)
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq4 : IsUnit (q ^ 4 + 1)) (h3 : IsUnit (3 : K)) :
+    2 * y21R q < y3R q ∧ tl3KoideNormRatio q < 2 * ri 3 := by
   have hq0 : 0 < q := by linarith
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq4 : q ^ 4 + 1 ≠ 0 := by positivity
-  have hinv_lt : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-  have hh_pos : 0 < q - q⁻¹ := by linarith
-  have hdiff_y : y3 q - 2 * y21 q = (q - q⁻¹) ^ 2 / (q + q⁻¹) ^ 2 := by
-    unfold y3 y21
-    have hs : q + q⁻¹ ≠ 0 := by positivity
-    have e := mul_inv_cancel₀ hq0.ne'
-    have es := mul_inv_cancel₀ hs
-    simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-    linear_combination -((q + q⁻¹) * (q + q⁻¹)⁻¹ + 1) * es + 4 * (q + q⁻¹)⁻¹ ^ 2 * e
-  have hy_lt : 2 * y21 q < y3 q := by
-    have hp : 0 < y3 q - 2 * y21 q := by rw [hdiff_y]; positivity
+  have hinv_pos : 0 < ri q := ri_pos_of_pos hq0 hq
+  have hinv_lt : ri q < 1 := by
+    have e := Ring.mul_inverse_cancel q hq
+    nlinarith
+  have hh_pos : 0 < q - ri q := by linarith
+  have hs : IsUnit (q + ri q) := by
+    have h : q + ri q = (q ^ 2 + 1) * ri q := by linear_combination (-q) * Ring.mul_inverse_cancel q hq
+    rw [h]; exact hq2.mul hq.ringInverse
+  have hdiff_y : y3R q - 2 * y21R q = (q - ri q) ^ 2 * ri ((q + ri q) ^ 2) := by
+    unfold y3R y21R
+    rw [← Ring.inverse_pow]
+    have e := Ring.mul_inverse_cancel q hq
+    have es := Ring.mul_inverse_cancel _ hs
+    linear_combination -((q + ri q) * ri (q + ri q) + 1) * es + 4 * ri (q + ri q) ^ 2 * e
+  have hy_lt : 2 * y21R q < y3R q := by
+    have hs_pos : 0 < (q + ri q) ^ 2 := by positivity
+    have hri_s : 0 < ri ((q + ri q) ^ 2) := ri_pos_of_pos hs_pos (hs.pow 2)
+    have hp : 0 < y3R q - 2 * y21R q := by rw [hdiff_y]; exact mul_pos (sq_pos_of_pos hh_pos) hri_s
     linarith
   refine ⟨hy_lt, ?_⟩
-  have hdef := (tl3KoideNormRatio_closed_form_and_deficit q hq0.ne' hq2 hq4 three_ne_zero).2
-  have hc_pos : 0 < 3 * (q ^ 2 + q⁻¹ ^ 2) := by positivity
-  have hdef_pos : 0 < 2 / 3 - tl3KoideNormRatio q := by
+  have hdef := (tl3KoideNormRatio_closed_form_and_deficit q hq hq2 hq4 h3).2
+  have hc : IsUnit (q ^ 2 + ri q ^ 2) := by
+    have h : q ^ 2 + ri q ^ 2 = (q ^ 4 + 1) * ri q ^ 2 := by
+      linear_combination (-q ^ 2 * (q * ri q + 1)) * Ring.mul_inverse_cancel q hq
+    rw [h]; exact hq4.mul (hq.ringInverse.pow 2)
+  have hc_pos : 0 < 3 * (q ^ 2 + ri q ^ 2) := by positivity
+  have hri_c : 0 < ri (3 * (q ^ 2 + ri q ^ 2)) := ri_pos_of_pos hc_pos (h3.mul hc)
+  have hdef_pos : 0 < 2 * ri 3 - tl3KoideNormRatio q := by
     rw [hdef]
-    positivity
+    exact mul_pos (sq_pos_of_pos hh_pos) hri_c
   linarith
 
 end OrderedHeckeAndTemperleyLiebObstructions

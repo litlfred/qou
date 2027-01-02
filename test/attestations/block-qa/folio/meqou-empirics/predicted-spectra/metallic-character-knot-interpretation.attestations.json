@@ -483,6 +483,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/metallic-character-knot-interpretation.md:48 still restates R = empty as the padded three-item list 'They lack residual sub-links, open linking sites, and delocalisation.' alongside two other three-item lists."
+      },
+      {
+        "field_hash": {
+          "md": "95bd65c1b728",
+          "ts": "3aaa56d8bc06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Replaced padded three-item restatement 'They lack residual sub-links, open linking sites, and delocalisation.' with one direct clause."
       }
     ],
     "trap-closing-aphorism": [

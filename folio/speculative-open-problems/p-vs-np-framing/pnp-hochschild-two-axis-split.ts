@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "conj:p-vs-np-boundary",
     "meqou-geometry-and-mass:prop:block-rigidity",
-    "meqou-standard-model:prop:cocenter-trace-and-outer-derivation-wall",
+    "meqou-foundations:prop:hochschild-cocenter-cyclic-trace-factorisation",
   ],
   cites: ["geckpfeiffer2000"],
   tags: ["P-vs-NP", "hochschild", "cocenter", "outer-derivations", "roots-of-unity", "rung-1b"],

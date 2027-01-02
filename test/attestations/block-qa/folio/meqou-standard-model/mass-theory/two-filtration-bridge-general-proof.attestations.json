@@ -688,6 +688,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: while two of the three 'non-by definition' sweep garbles were fixed and the block was demoted to rem:two-filtration-bridge-general-argument ('not a proof'), two-filtration-bridge-general-proof.md:68 still retains the third sweep-substituted phrase 'The bar-symmetric part pairs by definition with depth-2 of a chiral knot' (contradicting .md:77-80, which notes the pairing matching is an unproved assumption), alongside headings '**Proof — bar-eigenspace argument**' (.md:1) and '**Generality of the proof**' (.md:89)."
+      },
+      {
+        "field_hash": {
+          "md": "34dc587b98ae",
+          "ts": "22e99684db54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Renamed 'Proof'/'Generality of the proof' headings to 'Heuristic bar-eigenspace argument'/'Scope of the heuristic', replaced 'pairs by definition' sweep garble with conditional matching phrasing, and cleared prose em-dashes."
       }
     ],
     "trap-nonspeakable": [

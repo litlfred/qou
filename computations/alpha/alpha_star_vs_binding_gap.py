@@ -56,11 +56,11 @@ def spearman_rho_n4(x: list[float], y: list[float]) -> float:
     if len(x) != len(y) or len(x) < 2:
         return 0.0
 
-    def ranks(v: list[float]) -> list[float]:
+    def ranks(v: list[float]) -> list[int]:
         s = sorted(range(len(v)), key=lambda i: v[i])
-        r = [0.0] * len(v)
+        r = [0] * len(v)
         for rk, i in enumerate(s):
-            r[i] = float(rk)
+            r[i] = rk
         return r
 
     rx, ry = ranks(x), ranks(y)
@@ -105,8 +105,8 @@ def main() -> int:
         if row is None or row.get("B_pred_MeV") is None:
             continue
         a = alphas[cert_name]
-        bame = float(row["B_AME_MeV"])
-        bpred = float(row["B_pred_MeV"])
+        bame = float(row["B_AME_MeV"])  # float64-ok: frozen witness JSON float from mass-table-ppb
+        bpred = float(row["B_pred_MeV"])  # float64-ok: frozen witness JSON float from mass-table-ppb
         err = bpred - bame
         per_atom.append({
             "name": cert_name,
@@ -122,6 +122,8 @@ def main() -> int:
             "formula": row.get("formula"),
         })
 
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     out = WitnessBuilder("alpha-star-vs-binding-gap", engine="python")
     out.set_description(
         "Tests whether the PSD-cone obstruction depth (1 − α*) per "
@@ -170,7 +172,8 @@ def main() -> int:
         # missing dominant-block correction, expected gap ≈ (1 − α*) · B_AME
         expected_gap_if_obstruction_eq_gap = he4["one_minus_alpha_star"] * he4["B_AME_MeV"]
         observed_gap = he4["abs_err_MeV"]
-        ratio = observed_gap / expected_gap_if_obstruction_eq_gap if expected_gap_if_obstruction_eq_gap else float("inf")
+        from mpmath import inf as _MP_INF
+        ratio = observed_gap / expected_gap_if_obstruction_eq_gap if expected_gap_if_obstruction_eq_gap else _MP_INF
         print(f"⁴He: (1−α*)·B_AME = {expected_gap_if_obstruction_eq_gap:.4f} MeV, observed |err| = {observed_gap:.4f} MeV, ratio = {ratio:.4f}")
         print(f"     (ratio ≈ 1 ⟹ obstruction depth predicts the gap magnitude up to constant)")
 
@@ -216,7 +219,10 @@ def main() -> int:
             "'obstruction = gap' hypothesis is falsified."
         )
 
-    out_path = out.save()
+    out_path = out.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "correlates proton-pinned joint-tower-sdp-rust alpha_star with mass-table-ppb binding gaps",
+    })
     print(f"\nWitness: {out_path}")
     return 0
 

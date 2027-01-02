@@ -115,7 +115,7 @@ def _main() -> None:
         "strand_1/3_2/3": (sp.Rational(1, 3), sp.Rational(2, 3)),
     }
     inv_alpha_em = q * qint(9) * qint(10)
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0) if HAVE_MP else sp.N(sp.Rational(str(Q0)), 50)
     split_data, all_consistent, values_distinct = {}, True, set()
     for name, (p, pp) in splits.items():
         lhs = (q ** p * qint(9)) * (q ** pp * qint(10))

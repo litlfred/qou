@@ -51,6 +51,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7794efe7476c",
+          "ts": "75ab242eae3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) ring-naming tightening from Z[q^{+-1/2}] to Z[q^{+-1}] per qou-ewqp; underlying Lean backing is generic over [CommRing R] / Z[q^{+-1}] with no half-power requirement, and mathematical statement/formulas are unchanged.",
+        "notes": "Refreshed field_hash.md after half-power Wave 1 class (a) ring-naming drain."
       }
     ],
     "proof-statement-integrity": [

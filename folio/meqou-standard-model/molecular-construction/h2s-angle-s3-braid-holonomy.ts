@@ -62,7 +62,7 @@ export default conjecture({
   },
   uses: [
     "prop:symmetric-block-domain-weight",
-    "prop:chirality-residue-mass-term",
+    "meqou-foundations:prop:partition-content-zero-stratified-split",
     "thm:row2-coulson-bent-and-bcs-alpha-preformation",
     "thm:core-valence-koszul-hybridization-and-bond-angles",
     "meqou-foundations:def:bar-involution",
@@ -79,6 +79,11 @@ export default conjecture({
     "q-Dirac-kernel",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "The rule that $\\ell$ is half the palindromic defect of a normal form is withdrawn: the histogram stays symmetric at the first $p$-electron (`prop:palindromicity-orbital-type`). Where a note below calls an $s$ pair self-dual and a $p$ pair chiral on that ground, this is now a choice. No number changes. Bean qou-cj07.",
+    },
     {
       kind: "caveat",
       date: "2026-11-28",

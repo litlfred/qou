@@ -58,6 +58,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from phi_b_evaluator import phi_b  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
 set_compute_dps()
 
@@ -227,7 +228,7 @@ def main() -> int:
     phase_rows, max_unimod = [], 0.0
     for z in (mp.mpf("0.10"), mp.mpf("0.20"), mp.mpf("0.30")):
         v = phi_b(z, b)
-        unimod = abs(float(mp.fabs(v)) - 1.0)
+        unimod = abs(float(mp.fabs(v)) - 1.0)  # float64-ok: frozen witness unimodularity abs_minus_1 string '0.000e+00' (zero-drift)
         max_unimod = max(max_unimod, unimod)
         arg = mp.arg(v)
         print(f"      z={mp.nstr(z,3)}:  |Φ_b|-1={unimod:.2e}   arg Φ_b={mp.nstr(arg,12)}")
@@ -274,9 +275,16 @@ def main() -> int:
         source="½[e_k(q,q³,…)−e_k(q⁻¹,q⁻³,…)] ≠ 0 (all k) — the bar-odd S carrier lives on the compact e_k, NOT the modular dual")
     wb.add_assertion(
         "fibre_saddle_unimodular",
-        computed=max_unimod, expected=0.0, tolerance=1e-20,
+        computed=max_unimod, expected=0.0, tolerance="1e-20",
         source="|Φ_b|=1 at real b (pure-phase bar-odd carrier; prop:phi-b-unitary-bar-odd)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": mp.nstr(q_muon_at(50), 50),
+            "proton": mp.nstr(q_at(50), 50),
+        },
+        "q0AnchorReason": "compares bar-odd tetraplectic S_TARGET at both canonical muon and proton pins via s_leak_targets()",
+    })
 
     print(f"\n  RESULT: {'ALL OK' if ok_all else 'CHECK FAILURES'}")
     print("  Structural: transpose (self-conjugate) = modular self-duality; the")

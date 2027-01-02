@@ -439,6 +439,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "minor",
         "evidence": "Cold re-review: markov-lambda-knot-operations.md:12 still repeats the classical/quantum split three times in succession, ending on 'The partition lambda serves as the classical label, and the SYT paths represent the quantum trajectories.'"
+      },
+      {
+        "field_hash": {
+          "md": "ad6ea3ddf846",
+          "ts": "2dc2176f966f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated markov-lambda-knot-operations.md:12: removed redundant classical/quantum split restatements in Section 3."
       }
     ],
     "trap-performed-warmth": [
@@ -490,6 +504,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "minor",
         "evidence": "Cold re-review: markov-lambda-knot-operations.md:7 still doubles the exclusivity quantifier ('Only the Markov II stabilization move changes lambda, and it does so exclusively by adding a single box...')."
+      },
+      {
+        "field_hash": {
+          "md": "ad6ea3ddf846",
+          "ts": "2dc2176f966f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated markov-lambda-knot-operations.md:7: removed doubled exclusivity quantifier ('Only ... exclusively')."
       }
     ],
     "trap-nonspeakable": [

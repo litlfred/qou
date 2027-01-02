@@ -10,4 +10,4 @@ The case $X = Y = \varnothing$ states that multiplication $\mathrm{End}(\varnoth
 
 Several families $S_1, \dots, S_n$ are independent when, for each $i < n$, the union $S_1 \cup \dots \cup S_i$ is independent of $S_{i+1}$. Strands are *independent* when their families are. Unlike [independent sectors](#def:strand-sector), this condition is a Hom-factorisation hypothesis and imposes nothing on the strands themselves: in particular, a [line](#def:strand-degree), representing an abelian charge, is permitted.
 
-For semisimple categories over a field, the criterion for two braided subcategories sharing only the unit to factorise cleanly goes back to Müger \cite{mueger2003-modular} and Drinfeld, Gelaki, Nikshych, and Ostrik \cite{dgno2010}.
+Here the Hom-factorisation criterion is formulated over an arbitrary commutative ring $R$ without semisimplicity; its classical semisimple precursor goes back to Müger \cite{mueger2003-modular} and Drinfeld, Gelaki, Nikshych, and Ostrik \cite{dgno2010}.

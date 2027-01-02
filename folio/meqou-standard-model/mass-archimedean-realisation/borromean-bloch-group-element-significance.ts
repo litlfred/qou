@@ -6,7 +6,7 @@ export default remark({
   title: "The Borromean complement as a Bloch-group class (cited facts)",
   uses: [
     "prop:borromean-bloch-group-element",
-    "meqou-annexes:thm:complex-volume-finite-volume",
+    "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
   ],
   cites: ["thurston1978", "neumann2004", "goncharov1999", "kegel2024"],
 });

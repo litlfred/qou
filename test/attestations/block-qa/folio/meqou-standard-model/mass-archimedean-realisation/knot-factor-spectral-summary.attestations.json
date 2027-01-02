@@ -687,6 +687,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-factor-spectral-summary.md:12 still closes 'It is bounded by Wedderburn completeness without truncation.'",
         "notes": "Cold re-review (qou-vstf Batch 14): garbled 'bounded by Wedderburn completeness without truncation' sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "3223e1272360",
+          "ts": "4b6706aa2eec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated knot-factor-spectral-summary.md:12: replaced 'bounded by Wedderburn completeness without truncation' with a plain statement of the finite Wedderburn-weighted sum."
       }
     ]
   }

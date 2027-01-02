@@ -20,8 +20,9 @@ open QOU.Observations.ElectronRingMassReading
 theorem uE_eq_neg_log_deriv (q : ℝ) (hq : 0 < q) :
     -(q * deriv (fun x : ℝ => qInt4 x / x ^ 3) q / (qInt4 q / q ^ 3)) = uE q := by
   have h4 : qInt4 q ≠ 0 := by unfold qInt4; simp only [Ring.inverse_eq_inv]; positivity
-  rw [(hasDerivAt_massE q hq.ne').deriv, q_mul_dMassE_div q hq.ne' h4]
-  rw [uE_eq_div]
+  have hmul := q_mul_dMassE q (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr h4)
+  simp only [Ring.inverse_eq_inv, ← div_eq_mul_inv] at hmul
+  rw [(hasDerivAt_massE q hq.ne').deriv, hmul, uE, Ring.inverse_eq_inv, ← div_eq_mul_inv]
   have : qInt4 q / q ^ 3 ≠ 0 := by positivity
   field_simp
   ring

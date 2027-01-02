@@ -72,6 +72,22 @@
         },
         "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
         "evidence": "Read against LPData.dfeas_transfer, primal_transfer and dual_var_invariant: the dual constraint is moved by sigma, y0 kept, prices permuted; statement and Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "37cd01e2be20",
+          "ts": "d78425f63416",
+          "lean": "12241c6569fe",
+          "lean_statement": "be3e98214eea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

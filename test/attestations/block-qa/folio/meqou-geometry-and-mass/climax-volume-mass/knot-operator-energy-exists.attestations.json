@@ -200,6 +200,23 @@
         "reviewed_at": "2026-12-11T19:52:19.886Z",
         "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
         "evidence": "r2 at 3d9f1eaab854: statement .md:1 (R comm ring, q unit, [k]_q! unit, abs value) matches knotOperatorEnergy_exists + knotShadowPrice_exists (knot-operator-energy-exists.lean:96-131): d unit from hook relation d*P=t*F, unique u with F*u=d-1, cleared form F*d*u=F*w-d, E in range abv. Proof .md:3 explains each step in that order. Compiles; axioms [propext, Quot.sound]. Note: the quantum hook-length formula enters as hypothesis hhook (stated in the proof, uncited)."
+      },
+      {
+        "field_hash": {
+          "md": "f7147623a4fa",
+          "ts": "6e529c487410",
+          "lean": "29e8cd48374f",
+          "lean_statement": "35d77b05a625"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling knot-operator-energy-exists.lean :: QOU.BraidKnot.knotOperatorEnergy_exists over [CommRing R] [Semiring S] [PartialOrder S] with AbsoluteValue R S: unique shadow-price magnitude E = abv(u) with F * u = d - 1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "proof-rater-strategy-clarity": [

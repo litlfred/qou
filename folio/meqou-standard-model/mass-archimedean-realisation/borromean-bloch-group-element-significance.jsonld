@@ -15,7 +15,7 @@
   "title": "The Borromean complement as a Bloch-group class (cited facts)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element",
   "cites": [

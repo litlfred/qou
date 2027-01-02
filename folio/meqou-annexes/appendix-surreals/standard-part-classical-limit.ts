@@ -11,6 +11,6 @@ export default remark({
     "jackson-derivative",
     "archimedean",
   ],
-  interprets: "def:standard-part-functor",
-  uses: ["def:birthday-grading"],
+  interprets: "meqou-foundations:def:surreal-standard-part-functor",
+  uses: ["meqou-foundations:def:surreal-birthday-grading"],
 });

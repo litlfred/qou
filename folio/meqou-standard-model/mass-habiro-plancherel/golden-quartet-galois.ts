@@ -25,6 +25,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:golden-skew-dual-node",
+    "meqou-foundations:prop:bar-dual-golden-node",
   ],
 });

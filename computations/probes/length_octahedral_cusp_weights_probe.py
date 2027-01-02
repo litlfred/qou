@@ -11,4 +11,4 @@ fam = {f"F={F},e={en}": lpi * q**(-F * e) for F in (4, 6, 8, 16) for en, e in es
 res = {"values_fm": {n: str(v)[:7] for n, v in fam.items()},
        "hits_1pct": [n for n, v in fam.items() if abs(v / tgt - 1) < mpf("0.01")]}
 print(res["hits_1pct"], sorted(((abs(v / tgt - 1), n) for n, v in fam.items()))[:3])
-json.dump(res, open("docs/audits/length-dimensional/2026-12-19-octahedral-cusp-weights-output.json", "w"), indent=1, default=_mpf_strict_json_default)
+atomic_write_json("docs/audits/length-dimensional/2026-12-19-octahedral-cusp-weights-output.json", res, indent=1, ensure_ascii=True)

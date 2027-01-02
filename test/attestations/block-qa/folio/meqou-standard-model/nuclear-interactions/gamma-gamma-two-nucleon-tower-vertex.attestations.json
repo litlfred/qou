@@ -25,6 +25,23 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "gamma-gamma-two-nucleon-tower-vertex.lean gamma_gamma_two_nucleon_tower_vertex_complete proves braid-word writhe homomorphism, C(N+1,2) component-pair writhe partition, linking-neutral pure-chiral reduction, cabled word writhe bounds [4c, 4c+2], +1-staircase group telescoping, Hecke V-trace, and H_12->H_6->H_3 Ocneanu descent (0 sorry).",
         "notes": "Formalized signed braid-word writhe and C(N+1,2) component partition; removed unused conjecture link from .md:32."
+      },
+      {
+        "field_hash": {
+          "md": "b61d7e3e6fc5",
+          "ts": "ace28ebe9111",
+          "lean": "3f3bce098a3d",
+          "lean_statement": "fc142501fbe1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified gamma-gamma-two-nucleon-tower-vertex.lean :: gamma_gamma_two_nucleon_tower_vertex_complete: complete multi-item commutative-ring proof.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -96,6 +113,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (fc142501fbe1) is unchanged since prior pass (agent:claude-opus-5-5:rename-review, md=94e0d5ae5560), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b61d7e3e6fc5",
+          "ts": "ace28ebe9111",
+          "lean": "3f3bce098a3d",
+          "lean_statement": "fc142501fbe1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling gamma-gamma-two-nucleon-tower-vertex.lean :: gamma_gamma_two_nucleon_tower_vertex_complete: writhe additivity, C(N+1,2) component partition, three-strand Hecke reduced-element Markov trace expansion of chiral vertex V = s_1 s_2^{-1}, and two-nucleon tower identities.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

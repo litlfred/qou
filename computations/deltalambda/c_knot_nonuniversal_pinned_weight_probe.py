@@ -71,9 +71,19 @@ diagnostic ratio, NEVER inverted into a canonical weight; free_parameters = 0; n
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import hashlib
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import subprocess
 import sys
 from pathlib import Path
@@ -122,7 +132,7 @@ def f_lambda(lam):
     p = 1
     for x in hs:
         p *= x
-    return math.factorial(sum(lam)) // p
+    return _factorial(sum(lam)) // p
 
 
 def n_stat(lam):
@@ -239,10 +249,10 @@ def main() -> int:
             "B_AME_MeV": mp.nstr(B, 8),
             "C_knot": mp.nstr(r["C_knot"], 8),
         }
-        print(f"  {name:>4} H_{r['n_strands']:<2} |S|={float(r['absS']):9.5f} "
-              f"Σyf={float(r['markov_norm_sum_yf']):.4f} "
-              f"B_naive={float(r['B_naive_MeV']):8.4f} B_AME={float(B):8.4f} "
-              f"C_knot={float(r['C_knot']):8.4f}")
+        print(f"  {name:>4} H_{r['n_strands']:<2} |S|={_df(r['absS']):9.5f} "
+              f"Σyf={_df(r['markov_norm_sum_yf']):.4f} "
+              f"B_naive={_df(r['B_naive_MeV']):8.4f} B_AME={_df(B):8.4f} "
+              f"C_knot={_df(r['C_knot']):8.4f}")
 
     cvals = {k: mpf(per[k]["C_knot"]) for k in per}
     spread = max(cvals.values()) / min(cvals.values())
@@ -318,12 +328,12 @@ def main() -> int:
     single_factor_refuted = bool(spread > mpf("1.2"))
     level_only_excluded = bool(same_n and mirror_ratio > mpf("1.1"))
 
-    print(f"\n  spread(C_knot) = {float(spread):.3f}×   "
-          f"T/³He (both H₉) = {float(mirror_ratio):.3f}  same_n={same_n}")
-    print(f"  deuteron-pinned scale α = {float(alpha):.4f} MeV (= {float(alpha/m_e):.3f} m_e); "
+    print(f"\n  spread(C_knot) = {_df(spread):.3f}×   "
+          f"T/³He (both H₉) = {_df(mirror_ratio):.3f}  same_n={same_n}")
+    print(f"  deuteron-pinned scale α = {_df(alpha):.4f} MeV (= {_df(alpha/m_e):.3f} m_e); "
           f"predicts T {pin_pred['T']['err_pct']}%, ³He {pin_pred['3He']['err_pct']}%, "
           f"⁴He {pin_pred['4He']['err_pct']}%")
-    print(f"\n  VERDICT scope-(a): single-universal-C_knot REFUTED (spread {float(spread):.2f}×). "
+    print(f"\n  VERDICT scope-(a): single-universal-C_knot REFUTED (spread {_df(spread):.2f}×). "
           f"scope-(b): level-only rescale g(n,q₀) excluded by T/³He mirror. Δ_λ OPEN (qou-3q7t).")
 
     this = Path(__file__).resolve()
@@ -436,7 +446,7 @@ def main() -> int:
     print(f"\nwitness -> {out.name}")
 
     # Assertions (fail-fast — the negative must be reproducible).
-    assert abs(float(per["D"]["markov_norm_sum_yf"]) - 1.0) < 1e-6, "Markov normalisation Σ y_λ f^λ = 1 broken"
+    assert abs(_mp_fmt.mpf(per["D"]["markov_norm_sum_yf"]) - 1) < _mp_fmt.mpf("1e-6"), "Markov normalisation Σ y_λ f^λ = 1 broken"
     assert single_factor_refuted, "spread must refute a single universal C_knot"
     assert level_only_excluded, "mirror pair must exclude a level-only rescale"
     return 0

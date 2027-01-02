@@ -300,6 +300,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76367ed88a71",
+          "ts": "966836cd3b99",
+          "lean": "076eedeeb8fb",
+          "lean_statement": "866e6470e87f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling knot-particle-correspondence.lean :: QOU.Braiding.knot_particle_correspondence: floor(n/2)+1 two-row partitions vs infinitely many link types of n-strand braid closures for n >= 2 (no surjection), and Jones polynomial character sum with nonzero weights on all two-row blocks and zero elsewhere.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -90,6 +90,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (a0ddb3124284) is unchanged since prior pass (agent:claude-opus-5-5:rename-review, md=e644ed52de2b), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b3fa399c0134",
+          "ts": "c9811bb874ec",
+          "lean": "5ab75cc8ecd7",
+          "lean_statement": "a0ddb3124284"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-check-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41e5e33aabb7d797434a8ec5c55dc1193ec78014",
+        "evidence": "Statement, proof and Lean unchanged since the earlier passing review (word diff against main 49eb153b): only link labels, and for the low-strand page one sentence of the conjectural reading, changed. The earlier verdict carries over."
       }
     ]
   }

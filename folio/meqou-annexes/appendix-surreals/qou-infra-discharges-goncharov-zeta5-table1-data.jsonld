@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Algebraic Hecke and Gröbner--Shirshov tools for depth-$3$ periods over $\\mathbb{Q}(\\zeta_5)$",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-qou-infra-discharges-goncharov-zeta5"
+    "papers/meqou-annexes/blocks/def-qou-infra-discharges-goncharov-zeta5"
   ],
   "tags": [
     "extracted-table"

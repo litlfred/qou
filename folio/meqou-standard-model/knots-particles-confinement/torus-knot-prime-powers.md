@@ -77,5 +77,3 @@ The three-fold cover $T_{2,9}$ has $n = 9 = 3^2$, a prime power in the $m = 2$ f
 |--------|---------------------|------------------------|
 | $m = 2$ | $T_{2,3}, T_{2,5}, T_{2,7}$ | $T_{2,9}$ ($n = 3^2$) |
 | $m = 3$ | $T_{3,2}, T_{3,4}$ ($n = 2^k$) | $T_{3,5}$ ($n = 5$) |
-
-Matter generators have lower genus. The saturating genus-4 generator stands apart. The genus-4 boundary separates matter from force across both winding families.

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/surreal-infinitesimal-power-series",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/surreal-infinitesimal-power-series"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "359bbea45614",
+          "ts": "0fa9ed5eb4cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:surreal-infinitesimal-power-series against QOU.AppendixSurreals.surreal_power_series: items 1-3 match all four conjuncts (existence & earliest-born uniqueness, nested interval characterization, invariance under |y|<epsilon^N, and existence of y>0 below all epsilon^N)."
+      },
+      {
+        "field_hash": {
+          "md": "75eeaab8fec1",
+          "ts": "da7391c0856b",
+          "lean": "d219340f0d87",
+          "lean_statement": "accbc512672b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      }
+    ]
+  }
+}

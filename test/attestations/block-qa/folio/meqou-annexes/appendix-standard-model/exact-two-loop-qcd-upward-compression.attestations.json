@@ -152,6 +152,22 @@
           "reviewed_at": "",
           "md": "32e08add377a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4c1b6ecf204f",
+          "ts": "b38996502693",
+          "lean": "57ac5b32bf00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/StandardModel/StrongCouplingBetaCascade.lean :: strong_coupling_beta_cascade_master over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]: exact cleared three-step upward logarithmic scale-parameter cascade across N_f = 3 -> 4 -> 5 and 2/23 heavy-quark threshold suppression.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

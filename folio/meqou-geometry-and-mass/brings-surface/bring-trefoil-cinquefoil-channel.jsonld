@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Trefoil and cinquefoil on $\\Sigma_4$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-geometry-and-mass/blocks/prop-genus-maximal-descent"
   ],
   "cites": [

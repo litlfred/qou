@@ -272,7 +272,7 @@ def main() -> int:
             for K_name, data in ranked[:5]:
                 Zn = data["Z_norm"]
                 n_part = len(data["chi_values"])
-                print(f"      {K_name:<8} |Z_norm| = {float(abs(Zn)):>12.4f}  "
+                print(f"      {K_name:<8} |Z_norm| = {mp.nstr(abs(Zn), 8):>12}  "
                       f"(over {n_part} depth-{k} partitions of {n})")
 
     builder.add_data("per_n_per_k_per_knot", _serialise(per_n))

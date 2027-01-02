@@ -52,8 +52,11 @@ for k in out:
     lv = nist[k]["levels_cm"]
     meas = (lv[2] - lv[1]) / (lv[1] - lv[0])
     rel = (Rational(2) - meas) / meas
-    s3[k] = {"measured_ratio": str(meas), "measured_ratio_float_display": f"{float(meas):.4f}",
-             "relative_residual_display": f"{float(rel) * 100:+.2f} %", "pass_25pct": bool(abs(rel) <= Rational(1, 4))}
+    from decimal import Decimal as _Dec
+    _meas_d = _Dec(int(meas.p)) / _Dec(int(meas.q))
+    _rel_d = _Dec(int(rel.p)) / _Dec(int(rel.q))
+    s3[k] = {"measured_ratio": str(meas), "measured_ratio_float_display": f"{_meas_d:.4f}",
+             "relative_residual_display": f"{_rel_d * 100:+.2f} %", "pass_25pct": bool(abs(rel) <= Rational(1, 4))}
 checks["S3_lande_not_blind"] = s3
 
 witness = {"probe": "p_shell_fs_sign_probe", "bean": "qou-zf1c", "preregistration_commit": "3f8c109ed2",

@@ -4,7 +4,7 @@ Lusztig, Hecke algebras with unequal parameters (arXiv math/0208154v2) §16.2, 1
 the folded algebra H(W, L), L = restriction of the ambient length, has quadratic relation
 (b_w0I - v^{l(w0I)})(b_w0I + v^{-l(w0I)}) = 0 with v the AMBIENT indeterminate.
 Reading A (H10): folded bulk generator has {q, -1/q}  => v = q^(1/2), wall Q = q^(1/2).
-Reading B (conj:type-b-folding-cpt folds the physical H_n(q), so v = q):
+Reading B (`type-b-folding-cpt` (retired; record docs/audits/2026-10-11-retired-label-records.md §F) folds the physical H_n(q), so v = q):
   folded bulk has {q^2, -q^-2}, wall has {q, -1/q}. D(s) then has bulk parameter q^2.
 """
 import sympy as sp

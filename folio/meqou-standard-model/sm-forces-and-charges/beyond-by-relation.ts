@@ -5,7 +5,7 @@ export default remark({
   title: "Beyond the Standard Model: which assumption changes",
   tags: ["assumptions", "scope", "beyond-standard-model"],
   interprets: "def:standard-model",
-  uses: ["def:standard-model", "prop:strands-joined", "prop:further-line", "meqou-foundations:prop:fundamental-strand-degree", "prop:sm-anomalies", "prop:sm-charge", "meqou-annexes:prop:one-more-strand-symmetry", "meqou-foundations:def:elementary-strand", "meqou-foundations:def:fundamental-object", "meqou-foundations:def:quantum-observable-universe", "rem:beyond-standard-model"],
+  uses: ["def:standard-model", "prop:strands-joined", "prop:further-line", "meqou-foundations:prop:fundamental-strand-degree", "prop:sm-anomalies", "prop:sm-charge", "meqou-foundations:prop:split-bundle-cross-symmetry-single-norm", "meqou-foundations:def:elementary-strand", "meqou-foundations:def:fundamental-object", "meqou-foundations:def:quantum-observable-universe", "rem:beyond-standard-model"],
   cites: ["georgi-glashow1974", "pati-salam1974", "fritzsch-minkowski1975", "frampton-glashow1987", "kobayashi-maskawa1973", "artin-tate-vandenbergh1991"],
   authorNotes: [
     { kind: "status", date: "2026-12-29", body: "Owner card tap 18:18:27Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMKs7SXzy2RDyhdv5upt8Y8A), option \"V and W: two eigenvalues\": S0 says that the crossings of V and of W with themselves have two eigenvalues; not elliptic then follows (over C, by hand with Ohn, arXiv math/0210244, Theorem B)." },

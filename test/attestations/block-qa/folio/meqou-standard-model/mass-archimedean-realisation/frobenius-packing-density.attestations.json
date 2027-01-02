@@ -528,6 +528,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-packing-density.md:26 still reads 'Mass computes as the geometric volume scaled by the discrete fractional volume occupied within the Wedderburn module.'",
         "notes": "Cold re-review (qou-vstf Batch 14): 'Mass computes as ... volume scaled by ... volume occupied within' remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "4c12a6a70aee",
+          "ts": "77cdb8127785"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced awkward intransitive 'Mass computes as ... scaled by the discrete fractional volume' with clear ansatz prose and replaced the spaced em-dash in line 28."
       }
     ]
   }

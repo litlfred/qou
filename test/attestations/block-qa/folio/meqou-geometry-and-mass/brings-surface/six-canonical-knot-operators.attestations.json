@@ -84,6 +84,23 @@
         "reviewed_at": "2026-12-11T16:30:15.999Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Statement conditional on the flow reading (md:2). six_canonical_knot_operators (lean/QOU/Core/SixCanonicalKnotOperators.lean): each table row = wordPerm of its word (letter-by-letter footprint, wordPerm_append = composition, letterPerm_involutive + wordPerm_braid_relation so it factors through B3), footprints injective and bijective, six distinct; exhaustion of S3 by cardinality (proof Step 3). Step 1 (uniqueness of the linear-flow trajectory) is the hypothesis/prose, stated as not in Lean. Compiled, axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "03b7d9b1cbbc",
+          "ts": "d3f36b4f6b4c",
+          "lean": "c111d3ef1b82",
+          "lean_statement": "04d67ecfcd41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-statement-integrity": [

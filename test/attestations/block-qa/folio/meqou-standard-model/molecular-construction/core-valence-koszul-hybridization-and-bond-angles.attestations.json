@@ -22,6 +22,21 @@
         },
         "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
         "evidence": "Cold-reviewed by subagent 0b4ef62b-4ae6-4bc3-b83c-12ae737e68fe: verified exact 1-to-1 equivalence across all 6 conjuncts of QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.core_valence_koszul_hybridization_and_cooperativity_package and Items 1-4 of thm/prf:core-valence-koszul-hybridization-and-bond-angles (0 omitted conjuncts, 0 extra Lean hypotheses, 0 sorry/custom axioms, 0 vacuity/RT-3, Milnor H4 symbol glosses and REQ-NPE-1 mechanism opening present)."
+      },
+      {
+        "field_hash": {
+          "md": "dccc9ce4e5bb",
+          "ts": "3da3273676e2",
+          "lean": "1b40761c85df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x78p-dangling-refs-w1-link-only",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Link/ref-only re-attestation (qou-x78p Wave 1): fixed broken relative .md link(s) or unqualified/dangling cross-volume :refterm anchor(s) only; mathematical statement, proof, and Lean theorem unchanged from prior verified PASS."
       }
     ]
   }

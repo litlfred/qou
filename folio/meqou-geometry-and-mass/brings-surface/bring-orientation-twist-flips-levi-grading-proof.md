@@ -1,0 +1,3 @@
+Items 1 and 2 follow by evaluating each coordinate $i \in \{0, 1, 2, 3, 4\}$: the swaps $(0\,1)$ and $(3\,4)$ permute equal entries of $Y = (-2, -2, -2, 3, 3)$ and have sign $-1$, whereas $(0\,1)(3\,4)$ also permutes equal entries and has sign $(-1)(-1) = +1$.
+
+For item 3, suppose $(0\,1) \cdot y = y$ and $(1\,2) \cdot y = y$. Because $\operatorname{sgn}((0\,1)) = -1$, evaluating $(0\,1) \cdot y = y$ at indices $0, 2, 3, 4$ yields $-y_1 = y_0$ and $-y_k = y_k$ for $k \in \{2, 3, 4\}$; evaluating $(1\,2) \cdot y = y$ at index $0$ yields $-y_0 = y_0$. In $R$, $-r = r$ implies $2r = 0$ and hence $r = 0$ by the non-zero-divisor hypothesis, giving $y_0 = y_2 = y_3 = y_4 = 0$ and $y_1 = -y_0 = 0$. $\square$

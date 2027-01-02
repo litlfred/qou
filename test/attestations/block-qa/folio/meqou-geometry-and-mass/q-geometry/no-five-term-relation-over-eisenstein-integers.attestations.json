@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/no-five-term-relation-over-eisenstein-integers",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/no-five-term-relation-over-eisenstein-integers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "24a6f822b884",
+          "ts": "0b8c07099fd3",
+          "lean": "74c0cec7330e",
+          "lean_statement": "ba1c0f33b96b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "decb776417a2b3f4b9b52a795a9b48977bdd7c6d",
+        "evidence": "An independent review agent compared part (a) with not_admissible, pentagonSubgroup_eq_bot and addOrderOf_gen_eq_zero, and part (b) with solEquiv, ringEquiv, blochClass_eq and preMap_fig8, and checked the proof and the examples by hand and by a script over Z/n. It found the mathematics correct. It asked for seven changes: the author note had to say that the Lean group has extra free generators and that the class statement is over the universal gluing ring; one sentence claimed too much (every ring); the comparison with the corollary lacked its reason; one letter had two meanings; and three smaller points. All were made afterwards and were not reviewed again. The Lean was not rebuilt."
+      },
+      {
+        "field_hash": {
+          "md": "c3f6cfff55d0",
+          "ts": "e414c0bd86f8",
+          "lean": "74c0cec7330e",
+          "lean_statement": "ba1c0f33b96b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "119826e49c45a39a9b9ab4606b26915e0b5086e1",
+        "evidence": "An independent review agent compared part (a) with not_admissible, pentagonSubgroup_eq_bot and addOrderOf_gen_eq_zero, and part (b) with solEquiv, ringEquiv, blochClass_eq and preMap_fig8, and checked the proof and the examples by hand and by a script over Z/n. It found the mathematics correct. It asked for seven changes: the author note had to say that the Lean group has extra free generators and that the class statement is over the universal gluing ring; one sentence claimed too much (every ring); the comparison with the corollary lacked its reason; one letter had two meanings; and three smaller points. All were made afterwards, and a sentence that links prop:figure-eight-quadratic was added; these changes were not reviewed again. The Lean was not rebuilt."
+      }
+    ]
+  }
+}

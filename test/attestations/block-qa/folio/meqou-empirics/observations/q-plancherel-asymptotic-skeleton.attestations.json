@@ -194,6 +194,20 @@
         },
         "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
         "evidence": "q-plancherel-asymptotic-skeleton.md 'What is still open': link to the retired conj replaced by prop:molien-weight-probability; the Molien weight f^lambda q^-kappa dim_q/[n]_q! is exactly w_lambda of that proposition and equals M_{n,q^2} by the block's own identification paragraph (line 30-38); 'has not yet been restated' history dropped. Lean of the conjecture untouched by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "d21781101327",
+          "ts": "97a84b118db0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ],
     "proof-rater-strategy-clarity": [

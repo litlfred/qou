@@ -78,12 +78,12 @@ The orbital shells in the table arise from the eigenvalues of the
 photon-electron transfer matrix $T_{\gamma e}(q)$
 ([shell structure eigenvalues](#meqou-empirics:prop:shell-structure-eigenvalues)).
 At the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$, the dominant eigenvalue
-$\lambda_+ = 1.1073$ governs shell energy scaling via the
+$\lambda_+ = q$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
 giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
 structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model; on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
-([shell--writhe correspondence](#meqou-empirics:conj:hydrogen-shell-writhe)), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.
+([shell--writhe correspondence](#meqou-empirics:prop:hydrogen-shell-writhe)), the orbital multiplicity $n^2$ follows from [the two-component Seifert surfaces](#meqou-standard-model:thm:two-component-seifert-orbital-and-spin-stats), and the $1/n^2$ energies are not derived.
 
 **:refterm[Beta decay]{#meqou-standard-model:beta-decay-skein} universality.**
 
@@ -125,7 +125,7 @@ $m_e \approx 0.51100$ MeV.
 |--------|---------|:-----:|
 | $\hbar_q$ | $1 - q_0^{-1}$ | $\approx 0.09908$ |
 | $\mathfrak{E}_{\times}$ | $\tfrac{1}{2}(q_0 - q_0^{-1})$ | $\approx 0.10453$ |
-| $s$ | $q_0^{1/2} - q_0^{-1/2}$ | $\approx 0.10439$ |
+| $s$ | $\check{q}_0 - \check{q}_0^{-1}$ ($\check{q}_0^2 = q_0$) | $\approx 0.10439$ |
 | $[2]_{q_0}$ | $q_0 + q_0^{-1}$ | $\approx 2.01090$ |
 
 **Knot-particle identification.** The torus-family constituents are

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jaffe-witten2006",
+  "type": "chapter",
+  "title": "Quantum Yang–Mills theory",
+  "author": [
+    {
+      "family": "Jaffe",
+      "given": "Arthur"
+    },
+    {
+      "family": "Witten",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "The Millennium Prize Problems",
+  "editor": [
+    {
+      "family": "Carlson",
+      "given": "James"
+    }
+  ],
+  "publisher": "American Mathematical Society; Clay Mathematics Institute",
+  "publisher-place": "Providence, RI",
+  "page": "129-152",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 1194.81002) on 2026-12-27: title, authors, book, publisher, pages and year. Not ingested into library/."
+}

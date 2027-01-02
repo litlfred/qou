@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "bb75a5235004f981f3d6d42f2d7ff2a39b7580c7",
         "evidence": "Statement unchanged; read with its proof, whose closing paragraph changed. Same three items as torus_knot_seifert_alexander."
+      },
+      {
+        "field_hash": {
+          "md": "90d9fb638c86",
+          "ts": "14084b66b487",
+          "lean": "99fbfb2ce70a",
+          "lean_statement": "da6fc925eafe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

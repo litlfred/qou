@@ -10,6 +10,7 @@ export default remark({
     "estimate-status-conditional",
     "estimate-status-identification",
     "estimate-status-selected",
+    "estimate-status-sm-axioms",
     "estimate-status-external-formula",
     "estimate-status-unclassified",
     "estimate-status-by-construction",
@@ -20,6 +21,11 @@ export default remark({
     "estimate-status-open",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2027-01-01",
+      body: "Owner ruling 2027-01-01 18:05Z, verbatim: \"selected from SM axioms should indicated SM axioms, not selected.\" Card tap 19:55Z, \"Relabel all 8, open the PR\": a value whose choices are fixed by the axioms of def:standard-model is labelled SM axioms and names them. This term is not yet a concept of the `estimate-status` SKOS scheme of folio-assistant-sci; adding it there is open.",
+    },
     {
       kind: "note",
       date: "2026-12-30",

@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "meqou-annexes:prop:bloch-group-quotient-construction",
+    "prop:pre-bloch-pentagon-quotient",
     "rem:q-dilog-habiro-ring",
   ],
   cites: ["suslin1991", "zagier-dilogarithm", "garoufalidis-scholze-wheeler-zagier2024"],
