@@ -304,3 +304,19 @@ Owner, verbatim, relayed by swarm manager #2:
 Note: docs/audits/2027-01-02-causal-past-and-kept-partners.md, with Lean MathlibExt/ForthAndBack.lean, branch claude/causal-past-partners-2027-01-02. No page is changed; the before/after texts wait for the owner's card. The earlier report's step "a state is a closed knot" is withdrawn.
 
 _2027-01-02T10:38:57Z_ — 2027-01-02, #22811: a charge line and any strand. Its turn around X is one process of X, commutes with every process, multiplies over composites, sees no channel (Lean ChargeLine). S0 leaves a sign for V and a cube root of 1 for W; Axioms sees only the self-crossings of V, W, L (Lean LineAroundStrands). In the smallest charges these roots act on matter like another value of u. Correction of the earlier claim that L goes around V and W trivially. One scale and one trace both give 3/8, already on the page rem:weak-mixing-angle-what-is-missing. Two readers on the first version; corrections in. New part unread.
+
+## 2027-01-02, 10:42Z: where nine and ten could come from; charge line (swarm manager #2)
+
+Merged: litlfred/qou#22799 (the pages say that q, 9 and 10 are assumptions), #22789, #22801.
+
+Owner, verbatim: "9 from the 3 generations and types of charges allowed?"; "or something from Furey?"; "observation, say phtoon interacting as cap/cup is not bisecting the strands or anything... it is like a lens on the strnads... hence the tangent.... its how we are cmoing in on the tetraheda (for example)..."; "what does charcter/degree/colors counting say for. the [3][3]?"; "generations = holonomies count?,   degree = | character |?"; "see if you can make general stmt on fundamental strnads interacting w/ a charge line...".
+
+Leads with session_01EucfRqUgHj8WssG2gQj3in, all found after the number, none checked:
+1. r sizes of charge (1/r .. 1) times N_g generations: 3 x 3 = 9 charged kinds, 10 with the neutral one. [9] = [3]_q [3]_(q^3) exactly; needs a cost q^3 per generation.
+2. Furey / End(W): 9 = 8 + 1, but [3]^2 = [1] + [3] + [5] is not [9].
+3. Directions: the q-Casimir on spin l is [l][l+1]; the first direction function that changes sign under mirrors has degree = number of mirrors: 6 for a tetrahedron, 9 for a tetrahedron with its mirror image on the same centre, 4 for two on a common face. Exact (sympy).
+4. Holonomies: a strand of degree d with trivial determinant has d of them; leptons (0 or 3 colour strands) do not see the third root; and in the smallest charge model the roots act like another value of u.
+
+Charge line (litlfred/qou#22811, head 37a8cd47bf, Lean, second part not read twice): a turn of an invertible line around X is exactly one process of X, natural and multiplicative; no channels seen; order N sees degree d only through gcd(N, d). The determinant rule for the charge does NOT follow from a turn of L: the photon also uses the weight inside V.
+
+Twisted Dirac (#22803): tr (d + d')^4 = 4 tr(d^2 d'^2) + 2 tr((d d')^2), Lean, any ring and cyclic trace. Response of matter: +1/16 sum theta^2 on the tetrahedron boundary, local by symmetry; not local and path dependent on the double; zero modes lift on the torus. The Koszul sum needs a degree weight t with |t| < 1/q; none found in the book.
