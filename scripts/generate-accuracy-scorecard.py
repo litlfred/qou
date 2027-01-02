@@ -2642,7 +2642,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _rmf_ck = rmfm["nonrelativistic_and_kenyon_comparison"]["kenyon_reeb_C_K_q0_crosscheck"]
     binding_3d_band_rows.append(
         f"| **Zero-fit Dirac–Walecka QHD-I RMF nuclear spin–orbit magic numbers (`N43`)** ($W_{{\\mathrm{{SO}}}} = {_fmt_fixed(_m(_rmf_qhd['W_SO_MeV']), 2)}\\;\\mathrm{{MeV}}$, $M^*/M_N = {_fmt_fixed(_m(_rmf_qhd['M_star_over_M_N']), 4)}$, $U_S = {_fmt_fixed(_m(_rmf_qhd['U_S_MeV']), 2)}\\;\\mathrm{{MeV}}$, $U_V = +{_fmt_fixed(_m(_rmf_qhd['U_V_MeV']), 2)}\\;\\mathrm{{MeV}}$, $C_{{\\mathrm{{SO}}}}^{{\\mathrm{{RMF}}}} = {_fmt_fixed(_m(_rmf_qhd['C_SO_RMF']), 5)}$ vs Kenyon–Reeb $C_K(q_0) = {_fmt_fixed(_m(_rmf_ck['C_K_q0']), 5)}$; `0` fit, `selected = none`; falsifies non-relativistic Thomas same-$W_{{\\mathrm{{SO}}}}$ $C_{{\\mathrm{{SO}}}} = {_fmt_fixed(_m(_rmf_nr['C_SO_nonrel']), 5)}$ and soft-RMF arms) | `7/7` magic (`0` FP) | — | — | "
-        f"**`7/7` exact (`{{2, 8, 20, 28, 50, 82, 126}}`)** | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.RelativisticMeanFieldMagicNumbers`, [witness](computations/nuclear/rmf-magic-numbers-n43.witness.json)) |"
+        f"**`7/7` exact (`{{2, 8, 20, 28, 50, 82, 126}}`)** | `0` | **[Selected]({gl_rel})** (`QOU.Nuclear.RelativisticMeanFieldMagicNumbers`, [witness](computations/nuclear/rmf-magic-numbers-n43.witness.json)) |"
     )
     _strut_rows["binding_3d_band_rows"].append(
         f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) Wave-2 HO CM recoil + deformed Nilsson AM–GM + Bohr–Wheeler Coulomb + 2-body Casimir binding** (`0` fit, `0` mass cutoffs, `selected = none`, cutting `0.434%` by **`{_fmt_fixed(_m(_w2_vc['collapse_factor_binding_wave1_to_arm3']), 2)}x`** and `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` by `142x`: "
@@ -2683,12 +2683,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _sh_rmf = shcr["superheavy_island_of_stability_45_subshells"]["walecka_qhd1_C_SO_RMF"]
     _sh_ck = shcr["superheavy_island_of_stability_45_subshells"]["kenyon_reeb_C_K_q0"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit superheavy island of stability (`45` subshells, $N \\le 330$): $Z = 126 / N = 184$ & universal $Z = 120$ exclusion** (`0` fit, `selected = none`: "
+        f"| **Zero-fit superheavy island of stability (`45` subshells, $N \\le 330$): $Z = 126 / N = 184$ & universal $Z = 120$ exclusion** (`0` fit: "
         f"both Walecka QHD-I $C_{{\\mathrm{{SO}}}}^{{\\mathrm{{RMF}}}}$ and Kenyon–Reeb $C_K(q_0)$ preserve `7/7` known magic numbers with `0` FP, predict spherical superheavy closures **$Z = 126$** and **$N = 184$** "
         f"with $\\Delta E_{{126}}/\\Delta E_{{114}} = {_fmt_fixed(_m(_sh_rmf['ratio_gap126_over_gap114']), 2)}$ RMF (`{_fmt_fixed(_m(_sh_ck['ratio_gap126_over_gap114']), 2)}` Kenyon–Reeb), "
         f"and universally exclude $Z = 120$ as a spherical closure because $E(2f_{{5/2}}) - E(3p_{{3/2}}) = +{_fmt_fixed(_m(_sh_rmf['z120_exclusion_margin_E2f5_minus_E3p3_over_hw']), 3)}\\,\\hbar\\omega > 0$ "
         f"(`+{_fmt_fixed(_m(_sh_ck['z120_exclusion_margin_E2f5_minus_E3p3_over_hw']), 3)}\\,\\hbar\\omega` Kenyon–Reeb)) | `45` subshells | — | — | "
-        f"**`$Z = 126, N = 184$`** (`Z = 120` excluded) | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.SuperheavyMagicAndChargeRadii`, [witness](computations/nuclear/superheavy-magic-and-charge-radii.witness.json)) |"
+        f"**`$Z = 126, N = 184$`** (`Z = 120` excluded) | `0` | **[Selected]({gl_rel})** (`QOU.Nuclear.SuperheavyMagicAndChargeRadii`, [witness](computations/nuclear/superheavy-magic-and-charge-radii.witness.json)) |"
     )
     _she_s = shea["arms"]["arm5_qhd1_rmf"]["she_alpha_emitters_summary"]
     _she_pb = shea["arms"]["arm5_qhd1_rmf"]["magic_Delta_2n_table"]["208Pb"]
@@ -2713,27 +2713,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _gr_n = _gr_d["nuclei"]
     _gr_m = grdp["isgmr_breathing_mode_arms"]["wave5_unified_h0_invq0"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit giant resonances (ISGMR / IVGDR) & nuclear electric dipole polarizabilities $\\alpha_D$** (`0` fit, `selected = none`: "
+        f"| **Zero-fit giant resonances (ISGMR / IVGDR) & nuclear electric dipole polarizabilities $\\alpha_D$** (`0` fit: "
         f"$2\\pi$-surface $\\alpha_D$ median error **`{_fmt_fixed(_m(_gr_d['median_abs_err_alpha_D_2pi_surf_pct']), 2)}%`** with pulls "
         f"${{}}^{{48}}\\mathrm{{Ca}}$ **`{_fmt_fixed(_m(_gr_n['48Ca']['pull_alpha_D_unif_sigma']), 2, signed=True)}σ`**, "
         f"${{}}^{{68}}\\mathrm{{Ni}}$ **`{_fmt_fixed(_m(_gr_n['68Ni']['pull_alpha_D_2pi_surf_sigma']), 2, signed=True)}σ`**, "
         f"${{}}^{{120}}\\mathrm{{Sn}}$ **`{_fmt_fixed(_m(_gr_n['120Sn']['pull_alpha_D_2pi_surf_sigma']), 2, signed=True)}σ`**, "
         f"${{}}^{{208}}\\mathrm{{Pb}}$ **`{_fmt_fixed(_m(_gr_n['208Pb']['pull_alpha_D_unif_sigma']), 2, signed=True)}σ`**; "
         f"ISGMR breathing-mode median **`{_fmt_fixed(_m(_gr_m['median_abs_err_2pi_surf_pct']), 2)}%`**) | `4` $\\alpha_D$ / ISGMR | — | — | "
-        f"**`{_fmt_fixed(_m(_gr_d['median_abs_err_alpha_D_2pi_surf_pct']), 2)}%`** ($\\alpha_D$) / **`{_fmt_fixed(_m(_gr_m['median_abs_err_2pi_surf_pct']), 2)}%`** (ISGMR) | `{_fmt_ppq(_m(_gr_d['median_abs_err_alpha_D_2pi_surf_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.GiantResonancesAndDipolePolarizability`, [witness](computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json)) |"
+        f"**`{_fmt_fixed(_m(_gr_d['median_abs_err_alpha_D_2pi_surf_pct']), 2)}%`** ($\\alpha_D$) / **`{_fmt_fixed(_m(_gr_m['median_abs_err_2pi_surf_pct']), 2)}%`** (ISGMR) | `{_fmt_ppq(_m(_gr_d['median_abs_err_alpha_D_2pi_surf_pct']) / HUNDRED)}` | **[Selected]({gl_rel})** (`QOU.Nuclear.GiantResonancesAndDipolePolarizability`, [witness](computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json)) |"
     )
     _bb_u = bbrm["arms"]["bb_vac_stable_zeta_h0_hp_invq0"]
     _bb_sat = _bb_u["saturation_85dps"]
     _bb_tov = _bb_u["tov_and_gw170817"]
     _ns_exp = nsrm["arms"]["exp_nonlinear_qou_rho"]["tov_and_gw170817"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit unified Boguta–Bodmer RMF EOS, `7/7` magic shells, neutron-star TOV & GW170817 tidal deformability** (`0` fit, `selected = none`: "
+        f"| **Zero-fit unified Boguta–Bodmer RMF EOS, `7/7` magic shells, neutron-star TOV & GW170817 tidal deformability** (`0` fit: "
         f"vacuum-stable cubic+quartic RMF preserves `7/7` magic numbers (`0` FP) with $K_\\infty = {_fmt_fixed(_m(_bb_sat['K_inf_MeV']), 1)}\\;\\mathrm{{MeV}}$, $L_{{\\mathrm{{sym}}}} = {_fmt_fixed(_m(_bb_sat['L_sym_MeV']), 1)}\\;\\mathrm{{MeV}}$, "
         f"$M_{{\\max}} = {_fmt_fixed(_m(_bb_tov['M_max_M_sun']), 3)}\\,M_\\odot$ (`{_fmt_fixed(_m(_bb_tov['PSR_J0740_z_score']), 2, signed=True)}σ` PSR J0740), "
         f"$R_{{1.4}} = {_fmt_fixed(_m(_bb_tov['R_1p4_km']), 2)}\\;\\mathrm{{km}}$ (`{_fmt_fixed(_m(_bb_tov['NICER_R1p4_z_score']), 2, signed=True)}σ` NICER), "
         f"$\\Lambda_{{1.4}} = {_fmt_fixed(_m(_bb_tov['Lambda_1p4']), 1)} < 580$ (GW170817); "
         f"exponential-nonlinear RMF corroborates $M_{{\\max}} = {_fmt_fixed(_m(_ns_exp['M_max_M_sun']), 3)}\\,M_\\odot$, $R_{{1.4}} = {_fmt_fixed(_m(_ns_exp['R_1p4_km']), 2)}\\;\\mathrm{{km}}$, $\\Lambda_{{1.4}} = {_fmt_fixed(_m(_ns_exp['Lambda_1p4']), 1)}$) | `6/6` constraints | — | — | "
-        f"**`$M_{{\\max}} = {_fmt_fixed(_m(_bb_tov['M_max_M_sun']), 3)}\\,M_\\odot$`** / **`$\\Lambda_{{1.4}} = {_fmt_fixed(_m(_bb_tov['Lambda_1p4']), 1)}$`** | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.BogutaBodmerUnifiedRMF`, `QOU.Nuclear.NeutronStarRMFEOSTOV`, [BB witness](computations/nuclear/boguta-bodmer-unified-rmf.witness.json), [TOV witness](computations/nuclear/neutron-star-rmf-eos-tov-gw170817.witness.json)) |"
+        f"**`$M_{{\\max}} = {_fmt_fixed(_m(_bb_tov['M_max_M_sun']), 3)}\\,M_\\odot$`** / **`$\\Lambda_{{1.4}} = {_fmt_fixed(_m(_bb_tov['Lambda_1p4']), 1)}$`** | `0` | **[Selected]({gl_rel})** (`QOU.Nuclear.BogutaBodmerUnifiedRMF`, `QOU.Nuclear.NeutronStarRMFEOSTOV`, [BB witness](computations/nuclear/boguta-bodmer-unified-rmf.witness.json), [TOV witness](computations/nuclear/neutron-star-rmf-eos-tov-gw170817.witness.json)) |"
     )
     _fiss_310 = fiss["superheavy_island"]["310[126]"]
     _strut_rows["binding_3d_band_rows"].append(
@@ -2765,11 +2765,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _lh_p3 = lhyp["pillar3_neutron_star_hyperon_puzzle_and_phi_stabilization"]["rmf_arms"]["bb_vac_stable_zeta_eta_hp_zm"]["modes"]["Lambda_SU6_phi_2over9"]
     _lh_so = lhyp["pillar1_lambda_rmf_potential_and_su6_tensor_so"]["spatially_integrated_1p_spin_orbit_splitting"]["13_Lambda_C"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit $\\Lambda$-hypernuclei (`25/25` levels), $SU(6)$ tensor spin-orbit, & Neutron-Star Hyperon Puzzle** (`0` fit, `selected = none`: "
+        f"| **Zero-fit $\\Lambda$-hypernuclei (`25/25` levels), $SU(6)$ tensor spin-orbit, & Neutron-Star Hyperon Puzzle** (`0` fit: "
         f"`{int(_lh_p2['bound_states_matched'])}/{int(_lh_p2['total_states_evaluated'])}` hypernuclear levels (`A = 5..208`) matched with **`{_fmt_fixed(_m(_lh_p2['mae_1s_MeV']), 3)} MeV`** $1s$ MAE (`{_fmt_fixed(_m(_lh_p2['mae_all_levels_MeV']), 3)} MeV` all levels), "
         f"$SU(6)$ tensor suppresses ${{}}^{{13}}_\\Lambda\\mathrm{{C}}$ $1p$ spin-orbit **`{_fmt_fixed(_m(_lh_so['suppression_factor_vs_nucleon']), 1)}x`** vs nucleons, "
         f"and $\\phi$-meson vector repulsion resolves the Hyperon Puzzle at **$M_{{\\max}} = {_fmt_fixed(_m(_lh_p3['M_max_Msun']), 3)}\\,M_\\odot$** (**`{_fmt_fixed(_m(_lh_p3['psr_j0740_sigma']), 2, signed=True)}σ`** PSR J0740, $R_{{1.4}} = {_fmt_fixed(_m(_lh_p3['R_14_km']), 2)}\\;\\mathrm{{km}}$, $\\Lambda_{{1.4}} = {_fmt_fixed(_m(_lh_p3['Lambda_14']), 1)}$)) | `25` levels + TOV | — | — | "
-        f"**`{_fmt_fixed(_m(_lh_p2['mae_1s_MeV']), 3)} MeV`** ($1s$ MAE) / **${_fmt_fixed(_m(_lh_p3['M_max_Msun']), 3)}\\,M_\\odot$** | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.LambdaHypernucleiAndHyperonPuzzle`, [witness](computations/nuclear/lambda-hypernuclei-and-hyperon-puzzle.witness.json)) |"
+        f"**`{_fmt_fixed(_m(_lh_p2['mae_1s_MeV']), 3)} MeV`** ($1s$ MAE) / **${_fmt_fixed(_m(_lh_p3['M_max_Msun']), 3)}\\,M_\\odot$** | `0` | **[Selected]({gl_rel})** (`QOU.Nuclear.LambdaHypernucleiAndHyperonPuzzle`, [witness](computations/nuclear/lambda-hypernuclei-and-hyperon-puzzle.witness.json)) |"
     )
     _gt_s = gtis["gtgr_ias_splitting_6_nuclei"]
     _gt_ik = gtis["ikeda_sum_rule_and_lorentz_lorenz_quenching"]
@@ -2785,11 +2785,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _dlx_xi = dlxh["pillar2_xi_hypernuclei_15XiC_and_12XiBe"]["arms"]["qou_half_zm_exact"]
     _dlx_ns = dlxh["pillar3_strange_octet_neutron_star_thresholds"]["rmf_arms"]["bb_vac_stable_zeta_eta_hp_zm"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit double-$\\Lambda$ Nagara (${{}}^{{6}}_{{\\Lambda\\Lambda}}\\mathrm{{He}}$), $\\Xi$-hypernuclei, & strange-octet NS onset** (`0` fit, `selected = none`: "
+        f"| **Zero-fit double-$\\Lambda$ Nagara (${{}}^{{6}}_{{\\Lambda\\Lambda}}\\mathrm{{He}}$), $\\Xi$-hypernuclei, & strange-octet NS onset** (`0` fit: "
         f"$B_\\Lambda({{}}^{{5}}_\\Lambda\\mathrm{{He}}) = {_fmt_fixed(_m(dlxh['pillar1_double_lambda_6LLHe_nagara']['B_Lambda_5He_1s_MeV']), 2)}\\;\\mathrm{{MeV}}$, "
         f"derived $U_\\Xi(\\rho_0) = {_fmt_fixed(_m(_dlx_xi['U_Xi_rho0_MeV_85dps']), 2)}\\;\\mathrm{{MeV}}$ inside empirical `[-22, -14] MeV` window, "
         f"and strict strange-octet neutron-star threshold ordering $n_\\Lambda = {_fmt_fixed(_m(_dlx_ns['n_Lambda_onset_over_rho0']), 2)}\\rho_0 < n_{{\\Xi^-}} = {_fmt_fixed(_m(_dlx_ns['n_Xi_minus_onset_over_rho0_QOU_mass']), 2)}\\rho_0$) | Nagara + $\\Xi$ + NS | — | — | "
-        f"**`{_fmt_fixed(_m(_dlx_xi['U_Xi_rho0_MeV_85dps']), 2)} MeV`** ($U_\\Xi$) / **`{_fmt_fixed(_m(_dlx_ns['n_Lambda_onset_over_rho0']), 2)}\\rho_0`** | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS`, [witness](computations/nuclear/double-lambda-xi-hypernuclei-and-octet-ns.witness.json)) |"
+        f"**`{_fmt_fixed(_m(_dlx_xi['U_Xi_rho0_MeV_85dps']), 2)} MeV`** ($U_\\Xi$) / **`{_fmt_fixed(_m(_dlx_ns['n_Lambda_onset_over_rho0']), 2)}\\rho_0`** | `0` | **[Selected]({gl_rel})** (`QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS`, [witness](computations/nuclear/double-lambda-xi-hypernuclei-and-octet-ns.witness.json)) |"
     )
     _gr_q = gris["isgqr_effective_mass_test"]
     _gr_d = gris["ivgdr_trk_closure_and_gt_sj_crossover"]
@@ -4506,7 +4506,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`0.121 ± 0.035 fm` (CREX ${{}}^{{48}}\\mathrm{{Ca}}$); `0.283 ± 0.071 fm` (PREX-2 ${{}}^{{208}}\\mathrm{{Pb}}$) | "
         f"**`{_fmt_fixed(_sh_r3_all, 3)}%`** med (`{_fmt_fixed(_sh_r3_ge12, 3)}%` $A\\ge 12$) | "
         f"`{_fmt_ppq(_sh_r3_all / HUNDRED)}` | **`{_fmt_fixed(_sh_ca48_pull, 2, signed=True)}σ`** CREX (`{_fmt_fixed(_sh_pb208_pull, 2, signed=True)}σ` PREX-2) | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.Nuclear.SuperheavyMagicAndChargeRadii`, [witness](computations/nuclear/superheavy-magic-and-charge-radii.witness.json)): "
+        f"**[Selected]({gl_rel})** (`0` fitted parameters, `QOU.Nuclear.SuperheavyMagicAndChargeRadii`, [witness](computations/nuclear/superheavy-magic-and-charge-radii.witness.json)): "
         f"continuum $2\\pi$-diffuseness + Sachs proton + Darwin–Foldy achieves **`{_fmt_fixed(_sh_r3_all, 3)}%`** median error across all `15` Angeli–Marinova benchmarks (`{_fmt_fixed(_sh_r3_ge12, 3)}%` for $A\\ge 12$, vs discrete FCC `{_fmt_fixed(_m(_sh_cr['arm_R1_discrete_FCC_median_abs_err_pct']), 2)}%`); "
         f"Myers–Swiatecki volume-conserving neutron skins give $\\Delta r_{{np}}({{}}^{{40}}\\mathrm{{Ca}}) = 0.0\\;\\mathrm{{fm}}$ exact, "
         f"$\\Delta r_{{np}}({{}}^{{48}}\\mathrm{{Ca}}) = {_fmt_fixed(_sh_ca48, 4)}\\;\\mathrm{{fm}}$ (**`{_fmt_fixed(_sh_ca48_pull, 2, signed=True)}σ`** CREX), "
@@ -6565,7 +6565,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`12 / 12` exothermic** on both tables (${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(b4_fm, 2)} MeV`, `+0.07%`; ${{}}^4\\mathrm{{He}}+{{}}^3\\mathrm{{He}}\\to{{}}^7\\mathrm{{Be}}+\\gamma$: `+1.55 MeV`) | "
             f"`12 / 12` exothermic (`AME2020` BBN & fuel tables) | "
             f"**Fuel med `{_fmt_fixed(_m(fm_fuel_sl['median_abs_rel_err_pct']), 2)}%`** (`{_fmt_fixed(_m(fm_fuel_rs['median_abs_rel_err_pct']), 2)}%` RS); **BBN med `{_fmt_fixed(_m(fm_bbn_sl['median_abs_rel_err_pct']), 2)}%`** (`{_fmt_fixed(_m(fm_bbn_rs['median_abs_rel_err_pct']), 2)}%` RS) | "
-            f"**[Conditional]({gl_rel})**: [`prop:fujita-miyazawa-3n-bbn-qvalues`](folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.md) (`0` fitted parameters, no arm selected) |"
+            f"**[Selected]({gl_rel})**: [`prop:fujita-miyazawa-3n-bbn-qvalues`](folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.md) (`0` fitted parameters, both versions are shown) |"
         ),
     ])
 

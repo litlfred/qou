@@ -113,7 +113,11 @@ RULES: list[tuple[str, str]] = [
     (r"^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"Davies–Nix", "PAIR EDGE EUNIT HOM LEN SPINORB SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
-    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB LEN"),
+    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB EUNIT CONTACT LEN FIBRE"),
+    # The bulk energy of these mean-field rows is the lattice energy at twelve bonds, where all caps are 1/4.
+    (r"RMF nuclear spin–orbit magic|superheavy island of stability|^giant resonances \(ISGMR|^unified Boguta|hypernuclei", "HALF LEN CAP"),
+    (r"nuclear charge radii", "LEN"),
+    (r"charge-symmetric cluster hinges|Sylvester–Blob|lattice-Coulomb binding|^3D Strong \+ Pion-Compton", "EUNIT LEN CAP CMEAN"),
     (r"topological regime splice", "TUBE HALF EDGE SPINORB HOM"),
     (r"^Colour-tube arm|^Otsuka", "TUBE EDGE HOM"),
     (r"^Free neutron, 9-strand amplitude", "NINE NSADD"),
@@ -140,7 +144,7 @@ RULES: list[tuple[str, str]] = [
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
-    (r"K_4 \\vee K_3", "LI6"),
+    (r"K_4 \\vee K_3", "LI6 EUNIT CAP CMEAN"),
     (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
     (r"Coulomb|Sylvester|branch split", "LEN"),
@@ -159,14 +163,14 @@ def codes_of(line: str) -> list[str] | None:
     cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
     head = " | ".join(cells[:2]).replace("*", "")
     if _SMOOTHING in line:
-        found = {"STRORD", "STRWID"}
-        if re.search(r"canted isovector", head, re.I):  # the same discrete lattice as the state-keyed rows
-            found |= {"HALF", "LEN", "CAP", "CMEAN"}
+        # Every probe behind these rows sums the cells of the same closed lattice as the state-keyed rows
+        # (`_eval_closed_td_fcc_95dps` and its variants).
+        found = {"STRORD", "STRWID", "HALF", "LEN"}
     else:
         found = next((set(c.split()) - {"-"} for rx, c in RULES if re.search(rx, head)), None)
         if found is None:
             return None
-    if found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head):
+    if "CAP" not in found and (found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head)):
         found |= {"CAP", "CMEAN"}  # every cell of the lattice carries the geometric mean of its corners' caps
     if "Selected input" in line and "Pathway A1" in line:
         found.add("A1")
