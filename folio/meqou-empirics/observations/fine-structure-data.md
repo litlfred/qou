@@ -9,10 +9,10 @@
 
 The bare coupling $q \cdot [9]_q \cdot [10]_q = 136.823$ captures the base holonomy of the electromagnetic endomorphism. The Chern-Simons invariants of the force-carrier torus knots provide the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction:
 
-| Force carrier      | CS invariant           | Value    |
+| Torus knot         | CS invariant           | Value    |
 | ------------------ | ---------------------- | -------- |
 | $T_{2,9}$ (strong) | $\pi^2 \cdot 10/9$     | $10.966$ |
-| $T_{3,5}$ (weak)   | $\pi^2 \cdot 16/15$    | $10.528$ |
+| $T_{3,5}$ (weak vertex) | $\pi^2 \cdot 16/15$    | $10.528$ |
 | Sum                | $\pi^2 (10/9 + 16/15)$ | $21.494$ |
 
 The correction enters as a geometric tower whose ratio carries the Gram-determinant factor $\kappa$, the $J^2$ self-dual damping of the Chern--Simons pairing $G_{\mathrm{CS}}$ (defined in [EM coupling Chern-Simons](#rem:em-coupling-chern-simons); see the disambiguation below for which matrix that is):

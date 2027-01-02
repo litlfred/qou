@@ -2,7 +2,7 @@ Interactive visualization of :refterm[beta decay]{#beta-decay-skein} as a $T_{3,
 
 **The $T_{3,5}$ weak vertex**
 
-The weak interaction is carried by the torus knot $T_{3,5}$. Its braid word has $10$ crossings. This simulator draws the full braid left-to-right. It shows strands flowing from the parent nucleon through the $T_{3,5}$ insertion to the daughter nucleon plus lepton pair.
+The vertex of beta decay is assumed to be the torus knot $T_{3,5}$. Its braid word has $10$ crossings. This simulator draws the full braid left-to-right. It shows strands flowing from the parent nucleon through the $T_{3,5}$ insertion to the daughter nucleon plus lepton pair.
 
 **Panels**
 
