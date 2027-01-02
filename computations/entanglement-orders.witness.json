@@ -1,7 +1,7 @@
 {
   "computation": "entanglement-orders",
   "description": "Entanglement energy tracked at all GB filtration orders (k = 0, 1, 2, ..., n_gens).  Each k-subset contribution weighted by z^(2\u00b7span) where span = max(i) - min(i) of the subset, reflecting the total number of crossings the k-entanglement spans.",
-  "timestamp": "2026-12-15T15:51:28.830447+00:00",
+  "timestamp": "2027-01-02T00:33:34.201753+00:00",
   "q_0": 1.1099785827513808,
   "z": 0.6126880371464652,
   "calibration_MeV_per_cat": "0.01222006591048228456671264069158442016066277914369908335793699372225606",
@@ -203,11 +203,11 @@
     }
   ],
   "scriptFile": "entanglement_orders.py",
-  "scriptHash": "456e64ac31b8",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+  "scriptHash": "0fa701d5d074",
+  "scriptCommitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
+  "commitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "engine": "python",
-  "computedAt": "2026-12-15T15:51:28.995273+00:00",
+  "computedAt": "2027-01-02T00:33:34.231915+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
