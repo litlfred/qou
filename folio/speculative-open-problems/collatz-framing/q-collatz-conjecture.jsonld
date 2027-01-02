@@ -20,7 +20,7 @@
     "papers/meqou-foundations/blocks/def-reeb-bundle",
     "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
     "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy",
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction"
   ],
   "cites": [
     "references/collatz1937",
