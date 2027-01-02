@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:41:31Z",
- "generatedBy": "preview-index.yml run 53224230273",
+ "generatedAt": "2027-01-02T00:44:57Z",
+ "generatedBy": "preview-index.yml run 53224700089",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,6 +65,21 @@
  },
  "prs": [
   {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "d80ce5cf559f6dd7b5ef3bfaa7782a1756e296b1",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-02T00:41:32Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+   }
+  },
+  {
    "number": 21508,
    "title": "Page: clock version of Huygens for the q-spiral",
    "stage": "draft",
@@ -92,21 +107,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "23f7a7aa854a6c4398e3f2bc36f4bc26e2ce89e3",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-02T00:29:10Z",
-   "createdAt": "2027-01-01T22:29:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
    }
   },
   {
