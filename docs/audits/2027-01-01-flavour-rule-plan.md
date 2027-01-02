@@ -10,7 +10,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). **Nothing here is ap
 
 1. One card for the owner: question 1, the new text of `def:typed-crossing-operator`, and the retirement of `prop:beta-decay-transfer-matrix` (below).
 2. The streamlining session decides which pages stay.
-3. Corrected text for those pages. ACCURACY.md rows that stay are recomputed in one run, with the ruled letters: column M of the audit where only nucleon pairs occur, and after the answer to question 1 where quark pairs occur.
+3. Corrected text for those pages. ACCURACY.md rows that stay are recomputed in one run, after the answer to question 1, from the column named in the audit's table "Which column holds".
 4. Lean: names and docstrings that say proton or neutron. No theorem changes. One definition does: `crossingTypeOf` in `typed-crossing-operator.lean` sends (down, down) to `sameDown`, documented as the inverse. It has to send like pairs to one type, or go. Nothing else in the repository's Lean uses it.
 
 ## For the card
@@ -19,8 +19,10 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). **Nothing here is ap
 
 The rulings settle equal quarks (`σ`) and proton-neutron pairs (the average). They do not settle an up-down quark pair.
 
-- **A (recommended). By `σ`, like every other pair.** This is what "up and down both carry positive crossings" and N71 say. Proton and neutron then have the same element `𝓑₃ σ₀² σ₁` and differ only in the flavour weights of their strands, in line with `prop:colour-factor-nucleon-blind`. Lost: every number that came from different quark letters.
-- **B. By the average, as a further named choice.** Then the element depends on the order in which the quarks are listed: `[u,u,d]` and `[d,d,u]` give the same one, `[u,d,d]` another (trace 0.5444, 0.5444, 0.6263 without the last two letters). The order becomes a second choice, and a difference between the two words is not a property of the particles.
+- **A (recommended). By `σ`, like two equal quarks.** This is what "up and down both carry positive crossings" and N71 say. Proton and neutron then have the same element `𝓑₃ σ₀² σ₁` and differ only in the flavour weights of their strands, in line with `prop:colour-factor-nucleon-blind`. Lost: every number that came from different quark letters. For example the single-wrap neutron Q value, 0.449 MeV, becomes 0, and the 1D chain value of ²H goes from 2.07 to 0.45 MeV.
+- **B. By the average, as a further named choice.** Then the element depends on the order in which the quarks are listed: `[u,u,d]` and `[d,d,u]` give the same one, `[u,d,d]` another (trace 0.5444, 0.5444, 0.6263 without the last two letters). The single-wrap Q value becomes 0 here too, and the 1D chain value of ²H goes to 1.89 MeV. The order becomes a second choice, and a difference between the two words is not a property of the particles.
+
+The numbers are listed so that the cost is visible. They are not a reason for A or B.
 
 Without an answer the pages with quark letters stay as they are.
 

@@ -49,7 +49,18 @@ S and M are defined in the result. `p = q` is used for sizes: named choice N71 t
 
 A neutron written `[d,d,u]` has the proton's element. So under M the difference between the nucleon words is a property of the chosen order, not of the two particles. In the β baselines it comes from the number and the places of the mixed pairs: in ³H and ³He two of the three pairs are mixed in both, and only their places differ.
 
-**Which rows are settled.** The β baselines, the census and the bond asymmetry use nucleon pairs only, so their column M is the ruled one. The single wrap, the fifteen crossings and the nucleon words use quark pairs, so S or M is open for them. `B_sym_1d`, the `Q_α` rows, `δB_α` and the typed nuclei use both kinds. Their column M averages both, and the case "proton-neutron averaged, quarks all `σ`" is not computed.
+**Which column holds.** Proton-neutron pairs keep the average in every case. What is open is the up-down quark pair: answer A (`σ`) or answer B (the average), question 1 of the plan.
+
+| Rows | If A | If B |
+|---|---|---|
+| β baselines, census, bond asymmetry (nucleon pairs only) | M | M |
+| `Q_α`, chain only (the quark letters cancel) | M | M |
+| `Q_α`, mixed (the proton-neutron letter cancels) | S | M |
+| single wrap, fifteen crossings, nucleon words, typed nuclei (quark letters only) | S | M |
+| `B_sym_1d` ²H, ³H, ³He, ⁴He, MeV (both kinds) | 0.446, 1.236, 1.236, 2.027 | M |
+| chain `δB_α`, MeV (both kinds) | −26.27 | M |
+
+The values in the column "If A" are printed by `--section chain` as "quarks sigma, pn averaged".
 
 ### In ACCURACY.md
 

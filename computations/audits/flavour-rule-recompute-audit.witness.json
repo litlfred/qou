@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2027-01-02T09:41:49.476528+00:00",
-  "commitSha": "e4013ca6c459caa5ee1de09ba334950388af4ac9",
+  "computedAt": "2027-01-02T09:58:14.493907+00:00",
+  "commitSha": "02ae352f11bf9144999cf524b2be3b6e59033ad4",
   "assertions": [
     {
       "name": "old letter at t=(1/2,1/2)",
@@ -237,11 +237,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 14,
   "computation": "flavour-rule-recompute-audit",
   "scriptFile": "flavour_rule_recompute_audit.py",
-  "scriptHash": "9cbcf5a66482",
-  "scriptCommitSha": "64b9988cbc1992c641f52336b29653707280329c",
+  "scriptHash": "a8be713eef71",
+  "scriptCommitSha": "02ae352f11bf9144999cf524b2be3b6e59033ad4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -475,6 +475,96 @@
         "old": 1051,
         "same_letter": 1051,
         "average_kept": 1051
+      }
+    ],
+    "chain_quarks_sigma_pn_averaged": [
+      {
+        "quantity": "B_sym_1d 2H [MeV]",
+        "value": "0.446137248052908495999469139345232680984432925958755557690456"
+      },
+      {
+        "quantity": "B_sym_1d 3H [MeV]",
+        "value": "1.23644877901889580844611647049190174543193895021734595613384"
+      },
+      {
+        "quantity": "B_sym_1d 3He [MeV]",
+        "value": "1.23644877901889580844611647049190174543193895021734595613384"
+      },
+      {
+        "quantity": "B_sym_1d 4He [MeV]",
+        "value": "2.02676030998488312089276380163857080987944497447593635457723"
+      },
+      {
+        "quantity": "N",
+        "value": "1051.00000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "quantity": "chain deltaB_alpha [MeV]",
+        "value": "-26.2689020900151168791072361983614291901205550255240636454228"
+      },
+      {
+        "quantity": "Q_alpha chain only: median Q [MeV]",
+        "value": "-1.13448581387906612889382552294810544791057912255842523919632"
+      },
+      {
+        "quantity": "Q_alpha chain only: median error [%]",
+        "value": "124.090778114874975450114064156553271500849380375282005549895"
+      },
+      {
+        "quantity": "Q_alpha chain only: mean error [%]",
+        "value": "139.234466357988529815612572925880619797175390276027470879815"
+      },
+      {
+        "quantity": "Q_alpha chain only: exothermic count",
+        "value": "0.0"
+      },
+      {
+        "quantity": "Q_alpha mixed 57<=A<=150: median Q [MeV]",
+        "value": "26.1678102630619757096541184800823794677069887676926384062265"
+      },
+      {
+        "quantity": "Q_alpha mixed 57<=A<=150: median error [%]",
+        "value": "1411.46252924460638416277575364433345187225982957183574991054"
+      },
+      {
+        "quantity": "Q_alpha mixed 57<=A<=150: mean error [%]",
+        "value": "1705.00425800019381682014799505804567064299851469899021770192"
+      },
+      {
+        "quantity": "Q_alpha mixed 57<=A<=150: exothermic count",
+        "value": "178.000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "quantity": "Q_alpha mixed A>=151: median Q [MeV]",
+        "value": "26.1678102630619757096541184800823794677069887676926384062265"
+      },
+      {
+        "quantity": "Q_alpha mixed A>=151: median error [%]",
+        "value": "383.485898427020134773856062094509789500246202450926895382698"
+      },
+      {
+        "quantity": "Q_alpha mixed A>=151: mean error [%]",
+        "value": "621.462576695950217323650225159663298072184253906740760561308"
+      },
+      {
+        "quantity": "Q_alpha mixed A>=151: exothermic count",
+        "value": "873.000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "quantity": "Q_alpha mixed, all: median Q [MeV]",
+        "value": "26.1678102630619757096541184800823794677069887676926384062265"
+      },
+      {
+        "quantity": "Q_alpha mixed, all: median error [%]",
+        "value": "455.672801799153992422811257596438203837648183341345397196526"
+      },
+      {
+        "quantity": "Q_alpha mixed, all: mean error [%]",
+        "value": "804.973917582872539598033291802776582865338334231213075852487"
+      },
+      {
+        "quantity": "Q_alpha mixed, all: exothermic count",
+        "value": "1051.00000000000000000000000000000000000000000000000000000000"
       }
     ],
     "beta": [
