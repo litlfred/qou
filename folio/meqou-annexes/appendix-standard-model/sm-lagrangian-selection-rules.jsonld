@@ -15,7 +15,7 @@
   "title": "The action functional as selection rule",
   "uses": [
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-foundations/blocks/rem-self-dual-2group",
     "papers/meqou-foundations/blocks/def-categorical-action"
   ],

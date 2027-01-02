@@ -18,7 +18,7 @@ export default definition({
   // Pure definition since 2026-11-20 (owner choice, bean qou-tm3c). The
   // factorisation claim that used to live here is
   // conj:three-calibration-inputs; the H^1(Bring) alignment is
-  // conj:calibration-cohomology-alignment. Neither is used by the definition.
+  // rem:calibration-cohomology-alignment. Neither is used by the definition.
   uses: [
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:def:quantum-planck-constant",
@@ -53,12 +53,18 @@ export default definition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "General QOU calibration-count theorem (Direct Owner Request #79): added N_cal(QOU) = 2 + k_conf^(light-quark) + (m_irr - 1), SM + Bring confining minimality (N_cal = 3), and pure-YM SU(7)_dark invariance (+0) backed by QOU.StandardModel.GeneralQouCalibrationCountBridge.",
+      see: "docs/audits/2026-12-30-general-qou-calibration-count-theorem.md",
+    },
     { kind: "status", date: "2026-12-27", body: "CAL-2 is stated with the proton ratio (owner card tap 2026-12-27 23:19:14Z, verbatim \"Fix both, merge when checks pass\", on \"Make both calibration pages say CAL 2 uses the proton?\"; it follows the 2026-11-28 proton-pin ruling). The definition used to be the root of $(1 - q^{-1})^2 = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$; that muon form is kept as the alternative on hold. The signed closed form of the Borromean trace is used, not its absolute value: with $|\\mathrm{tr}_M|$ the equation has a second root beyond the sign change. No producer and no value of $q_0$ changed. This note supersedes the CAL-2 wording of the older notes below." },
     { kind: "status", date: "2026-12-26", body: "Owner card taps by Carl, 2026-12-26: 13:12:03Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC), verbatim \"The doublet; h is its A+ part\" (the T(2,8) word carries the Higgs doublet H, the boson h is its bar-even A+ part, 4_1 is the Higgs mass mechanism); and 14:17:20Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1), verbatim \"Restate both definitions\" (def:higgs-boson is the A+ part of the T(2,8) word; def:higgs-field is the Higgs mass mechanism, symbol \\mathfrak{K}_H). Former wording: \"rederivation of the $4_1$ Higgs period coupling from\". Wording only: no number, statement, label or Lean changed." },
     {
       kind: "status",
       date: "2026-11-20",
-      body: "**Split into a definition and two conjectures (owner choice, 2026-11-20; bean qou-tm3c).** This block used to be a `definition` that also asserted that every hadronic mass factors as $m_e^{a} m_\\pi^{c} Q_X(q_0)$. That assertion is a universal claim, not a definition. Its Lean was a class whose headline theorem returned the assumed field `mass_factorisation`. The claim is now [conj:three-calibration-inputs](#conj:three-calibration-inputs), and the $H^1(\\mathrm{Bring})$ alignment is [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment). What remains here is definitional: the three inputs, and $q_0$ as the unique root $q > 1$ of the CAL-2 equation. Existence and uniqueness of that root are proved sorry-free in `QOU.Observations.CalibrationTriple.q0_spec` and `q0_unique`. The older notes below describe the block before the split.",
+      body: "**Split into a definition and two conjectures (owner choice, 2026-11-20; bean qou-tm3c).** This block used to be a `definition` that also asserted that every hadronic mass factors as $m_e^{a} m_\\pi^{c} Q_X(q_0)$. That assertion is a universal claim, not a definition. Its Lean was a class whose headline theorem returned the assumed field `mass_factorisation`. The claim is now [conj:three-calibration-inputs](#conj:three-calibration-inputs), and the $H^1(\\mathrm{Bring})$ alignment is [rem:calibration-cohomology-alignment](#rem:calibration-cohomology-alignment). What remains here is definitional: the three inputs, and $q_0$ as the unique root $q > 1$ of the CAL-2 equation. Existence and uniqueness of that root are proved sorry-free in `QOU.Observations.CalibrationTriple.q0_spec` and `q0_unique`. The older notes below describe the block before the split.",
     },
     {
       kind: "note",
@@ -69,7 +75,7 @@ export default definition({
     {
       kind: "caveat",
       date: "2026-05-25",
-      body: "**The cohomological mapping is structural; the calibration *choice* is independent.** The proposition maps $m_e \\leftrightarrow$ the $W$-plane scale, $q_0 \\leftrightarrow$ the $W$-plane modulus (anchored by the lepton ratio $m_\\mu/m_e$), and $m_\\pi \\leftrightarrow$ the orthogonal $\\mathrm{Vol}(\\mathrm{Hopf})=0$ meson class — the three real degrees of freedom of $H^1 = 2W$ (see [`conj:calibration-cohomology-alignment`](../mass-habiro-plancherel/calibration-cohomology-alignment.md)). These are categorically forced. That they are pinned by CODATA/PDG values *rather than derived structurally* is an independent stance. Open derivation work in flight: PR #1127 (CAL-3 net-ansatz finding), PR #1246 (CAL-2 self-referential critique), and the substrate-$q_0$ workplan (re-opened 2026-05-25). See [`rem:epistemic-status-of-calibrations`](../../meqou-empirics/observations/epistemic-status-of-calibrations.md) for the unified accounting per-CAL.",
+      body: "**The cohomological mapping is structural; the calibration *choice* is independent.** The proposition maps $m_e \\leftrightarrow$ the $W$-plane scale, $q_0 \\leftrightarrow$ the $W$-plane modulus (anchored by the lepton ratio $m_\\mu/m_e$), and $m_\\pi \\leftrightarrow$ the orthogonal $\\mathrm{Vol}(\\mathrm{Hopf})=0$ meson class — the three real degrees of freedom of $H^1 = 2W$ (see [`rem:calibration-cohomology-alignment`](../mass-habiro-plancherel/calibration-cohomology-alignment.md)). These are categorically forced. That they are pinned by CODATA/PDG values *rather than derived structurally* is an independent stance. Open derivation work in flight: PR #1127 (CAL-3 net-ansatz finding), PR #1246 (CAL-2 self-referential critique), and the substrate-$q_0$ workplan (re-opened 2026-05-25). See [`rem:epistemic-status-of-calibrations`](../../meqou-empirics/observations/epistemic-status-of-calibrations.md) for the unified accounting per-CAL.",
       see: "https://github.com/litlfred/qou/pull/1246",
     },
     {

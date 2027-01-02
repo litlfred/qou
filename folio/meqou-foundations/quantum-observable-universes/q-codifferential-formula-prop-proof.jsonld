@@ -15,8 +15,7 @@
   "title": "Proof of the closed formula for the q-codifferential",
   "uses": [
     "papers/meqou-foundations/blocks/prop-q-codifferential-formula",
-    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv",
-    "papers/meqou-foundations/blocks/ex-reeb-decomposition"
+    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv"
   ],
   "leanRef": "qou:QOU.QuantumGeometry.q_codifferential_every_item",
   "text": "q-codifferential-formula-prop-proof.md",

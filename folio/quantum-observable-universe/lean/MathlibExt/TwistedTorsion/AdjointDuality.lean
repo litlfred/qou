@@ -232,8 +232,8 @@ private abbrev EndRat (k : Type*) [CommRing k] [IsDomain k] := Module.End (RatFu
 /-- **The duality of the adjoint torsion of a link, with sign** (Dubois–Yamaguchi, Theorem 14 with equation (32)):
 `τ(t⁻¹) = (-1) ^ b t ^ m τ(t)` for a link with `b` components. For a knot the sign is `-1`, equation (33).
 
-Cited result: arxiv-0906.1500v4#theorem:14 (part; missing: the three-manifolds that are not exteriors of links in the
-three-sphere) -/
+Cited result: arxiv-0906.1500v4#theorem:14 (part; the three-manifolds that are not exteriors of links in the
+three-sphere are in `surgeryTorsion_inv`) -/
 theorem twistedTorsionDuality (k : Type*) [CommRing k] [IsDomain k] : TwistedTorsionDuality k := by
   intro h2 n w ρ e hρ he hpos
   set t : (RatFunc k)ˣ := tUnit k with ht

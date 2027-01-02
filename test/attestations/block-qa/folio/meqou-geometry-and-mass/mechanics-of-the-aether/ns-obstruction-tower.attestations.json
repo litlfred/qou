@@ -949,6 +949,22 @@
         "severity": "minor",
         "evidence": "~12 inflated sites: 'strictly occupy', 'unconditionally', 'strictly evades', 'forcibly restricted', 'rigid 4-dimensional space', 'successfully provide', 'deform safely toward zero', 'registers as nonzero strictly when', 'satisfies this identically', 'rigidly strengthened'",
         "notes": "structural: strip intensifiers ('rigid'/'strictly'/'forcibly'/'safely'/'successfully' carry no content here); no math edits needed"
+      },
+      {
+        "field_hash": {
+          "md": "e92df90579da",
+          "ts": "bf42b3262012",
+          "lean": "575df51d0100"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of ns-obstruction-tower.md: completely rewritten as conj:ns-obstruction-tower with sober cohomological scoping; all ~12 inflated adverbs ('strictly occupy', 'unconditionally', 'forcibly restricted', etc.) removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

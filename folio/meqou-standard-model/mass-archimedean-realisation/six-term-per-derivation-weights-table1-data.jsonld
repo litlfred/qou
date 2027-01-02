@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Energy-scale weights and categorical sources of the six mass-formula terms",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-six-term-per-derivation-weights"
+    "papers/meqou-standard-model/blocks/def-six-term-per-derivation-weights"
   ],
   "tags": [
     "extracted-table"

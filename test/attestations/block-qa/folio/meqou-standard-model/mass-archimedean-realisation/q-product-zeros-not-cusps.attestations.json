@@ -42,19 +42,19 @@
       },
       {
         "field_hash": {
-          "md": "e3effdac4298",
-          "ts": "9b6c9eadefce",
-          "lean": "868d8c49d52e",
-          "lean_statement": "c35af92a6b76"
+          "md": "1b94e6d03ab0",
+          "ts": "3f5ba3316ebc",
+          "lean": "0d1628a5fc66",
+          "lean_statement": "c010bbbdf748"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:vol2-pullup-t4-move",
           "version": "v1"
         },
-        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-substantive": [

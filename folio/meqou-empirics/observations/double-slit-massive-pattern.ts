@@ -16,7 +16,7 @@ export default remark({
   },
   title: "Massive-particle interference pattern",
   uses: [
-    "meqou-standard-model:def:double-slit-q-phase",
+    "meqou-foundations:def:double-slit-q-phase",
     "meqou-foundations:rem:q-laplacian-expansion",
     "meqou-foundations:def:q-hodge-star",
   ],

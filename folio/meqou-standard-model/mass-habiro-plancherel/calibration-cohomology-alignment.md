@@ -1,6 +1,6 @@
 By [Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family](#thm:equivariant-hodge-moduli-three-parameters), the :refterm[equivariant polarised Hodge data]{#equivariant-polarised-hodge-datum} on the first real cohomology of Bring's curve form a three-parameter family $\mathbb{R}^{\times} \times \mathbb{H}$: a scale $|\lambda|$ and the two real coordinates of one period $\tau$. If the real structure is fixed as well, $\operatorname{Re}\tau = 0$ and two parameters remain.
 
-It is conjectured that two of the three calibrations are Hodge data of this family:
+Two of the three calibrations are read as Hodge data of this family. This is an identification of measured inputs with parameters, not a mathematical claim: every scale and every period occur in the family, so the theorem neither forces nor excludes it.
 
 | Hodge datum | calibration |
 |---|---|

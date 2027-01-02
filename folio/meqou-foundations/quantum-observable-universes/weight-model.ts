@@ -16,6 +16,11 @@ export default proposition({
     "thm:comodule-universe",
     "thm:aether-filtration",
     "prop:objects-with-duals",
+    "def:fundamental-object",
+    "def:strand-degree",
+    "def:categorical-trace",
+    "def:categorical-time",
+    "def:universal-frame",
   ],
   proofs: ["prf:weight-model"],
   tags: [

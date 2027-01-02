@@ -3,10 +3,10 @@
   "description": "Derivation: the principal grading g_\u03c1 is the GS/jet-order filtration grading; n(\u03bb)=min maj(SYT(\u03bb)) is its bottom degree on V_\u03bb (fake-degree valuation). Grounds g_\u03c1 in the driver-level Gr\u00f6bner-Shirshov normal form; derives the \u0394_\u03bb sign carrier. Magnitude assembly + wiring remain.",
   "auditOnly": "docs/audits/2026-07-11-deltalambda-grho-jet-order-derivation.md",
   "tier": "symbolic-exact (SYT enumeration + classical fake-degree valuation)",
-  "computedAt": "2026-12-22T17:59:07.377542+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-02T13:31:40.504680+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "engineVersion": "3.13.18",
+  "engineVersion": "3.13.12",
   "scriptFile": "deltalambda_grho_jet_order_derivation_probe.py",
   "scriptHash": "96fa6eae3d57",
   "assertions": [
@@ -39,7 +39,7 @@
     "still_open": "magnitude assembly \u0394_\u03bb=tr(g_\u03c1) into B=m_e \u03a3 y_\u03bb \u03c7^\u03bb \u0394_\u03bb + wiring (full binding closure)",
     "gate": "Track-A (owner-reversed); derives the SIGN carrier; no fit; nothing wired"
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

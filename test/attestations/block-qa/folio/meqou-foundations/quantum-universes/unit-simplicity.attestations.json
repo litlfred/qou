@@ -431,6 +431,36 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/unit-simplicity.md (5 lines, kind=remark, title=\"Simplicity of the unit object and uniqueness of epsilon\"). Block ends 'Once chosen, the gauge symmetries lock it in place. The volume $\\epsilon$ is a structural morphism intrinsic to the observable universe.' - the final sentence is a placed quotable closer; 'structural morphism intrinsic to' asserts nothing the block derived, and 'the gauge symmetries lock it in place' names no gauge symmetry.",
         "notes": "PROPOSED (not applied - deleting would remove an asserted claim about the status of $\\epsilon$, which needs the author): either drop both sentences, or replace with a concrete statement, e.g. 'Any two choices of $\\epsilon$ therefore differ by a unit, so no observable depends on the choice.'"
+      },
+      {
+        "field_hash": {
+          "md": "59fa731868be",
+          "ts": "c38f993afa32"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "major",
+        "evidence": "folio/meqou-foundations/quantum-universes/unit-simplicity.md:5 still closes with 'Once chosen, the gauge symmetries lock it in place. The volume epsilon is a structural morphism intrinsic to the observable universe.'",
+        "notes": "Cold re-review (qou-vstf Batch 11): unsubstantiated closing aphorism remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "8002e956c500",
+          "ts": "c38f993afa32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Replaced unsubstantiated closing aphorism ('lock it in place. The volume epsilon is a structural morphism intrinsic to the observable universe.') with proved scaling by a unit c in R^x."
       }
     ],
     "trap-meta-commentary": [

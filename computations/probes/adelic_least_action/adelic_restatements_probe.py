@@ -110,8 +110,8 @@ def main():
         "R1_any_noncancelling": any(c["verdict"] in ("holds", "fails") for c in res["R1"].values()),
         "R2_on_S3": all(res["R2"]["S3 H4 (fresh)"][p]["verdict"] != "fails" for p in ("inf", "Phi4")),
     }
-    from qou_substrate.witness import q0_stamped  # noqa: E402
-    res = q0_stamped(res, "proton")
+    from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
+    res = _WB.stamp_staleness_metadata(q0_stamped(res, "proton"), script_path=__file__, engine=None, q0_anchor="proton")
     res["q0AnchorReason"] = "q symbolic; S2 reads reading3 flags from h2-ruled-electron.witness.json (proton pin)"
     (HERE / "adelic-restatements.witness.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str) + "\n")
     print(json.dumps(res["claims"]))

@@ -12,6 +12,7 @@ export default remark({
     "chae2013adss",
     "chae-wolf2016dss",
     "bradshaw-tsai2018survey",
+    "tao2016",
   ],
   tags: ["leray", "discretely-self-similar", "blowup-profile", "literature"],
 });

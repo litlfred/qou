@@ -34,6 +34,7 @@ some pairs (`eMinusMu_conserved`). That the textures do connect the generations 
 ## What stays open
 
 - That N34's joint form is to be read on labelled strands is a reading of N34. It is not a theorem.
+  (2027-01-01: settled by axioms S0 and S1 of the Standard Model, see `QOU/StandardModel/MajoranaFromAxioms.lean`.)
 - "Allowed" is not "nonzero". No coefficient and no scale for the Majorana mass follows.
 
 ## Text on main that this touches

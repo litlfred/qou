@@ -322,6 +322,20 @@
         "severity": "major",
         "evidence": "Full-context read of rem:anyon-observation-collapse (3-row ladder table + two prose paras). Judged all ten categories over the whole text including the table rows.",
         "notes": "Concessive assert-by-denial 'loses information at each step, yet it never abandons the categorical algebraic substrate'. FIXED -> 'loses information at each step, while the categorical algebraic substrate persists throughout.' Same claim, no 'never'."
+      },
+      {
+        "field_hash": {
+          "md": "28d9d73b5b43",
+          "ts": "8a7c5243852e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'yet it never abandons the categorical algebraic substrate' was replaced in .md:9 by 'while the categorical algebraic layer persists throughout'."
       }
     ],
     "trap-rhetorical-pivot": [

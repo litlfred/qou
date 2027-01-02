@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:wedderburn-mass-formula",
   uses: [
-    "prop:three-parameters-wedderburn",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
     "def:transfer-matrix-operator",
   ],
   cites: ["geckpfeiffer2000"],

@@ -38,6 +38,39 @@
         },
         "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
+      },
+      {
+        "field_hash": {
+          "md": "e03a7625f474",
+          "ts": "106645a5db80",
+          "lean": "6323ca4d0915",
+          "lean_statement": "c7b7ac8ed070"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:45.829Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "(1) MonoidPresheaf.units, units_res_inv; (2) units_binaryGluing glues x and its inverse and shows yy'=1=y'y by eq_of_res, same argument as the narrative; (3) toMonoidPresheaf_toPresheaf; (4) rootUnit, rootUnit_partner (inverse -u-delta), rootUnit_injective, rootUnit_res; (5) descent_both_levels. Declarations live in T0ChiralityPullback.lean under namespace T2CausalChiralitySheaf.VacuumPresheaf. No sorry."
+      },
+      {
+        "field_hash": {
+          "md": "b60759b6ed75",
+          "ts": "7ccd66d7db49",
+          "lean": "fb99c16a3b52",
+          "lean_statement": "cc9dae5ddb5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:chirality-pullback (.md, -proof.md, and QOU/PreTranscription/T0ChiralityPullback.lean): QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.chirality_pullback bundles all 5 numbered items over [DistribLattice alpha] [OrderBot alpha] — units MonoidPresheaf functoriality and inversion naturality, BinaryGluing for units, forgetful presheaf agreement and BinaryGluing equivalence, rootUnit partner-inverse/injectivity/naturality, and BinaryGluing transfer to both roots and units."
       }
     ]
   }

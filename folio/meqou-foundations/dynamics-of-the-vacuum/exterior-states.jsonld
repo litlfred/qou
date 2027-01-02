@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Exterior states and raising maps",
   "uses": [
-    "papers/meqou-foundations/blocks/def-strand-degree"
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category"
   ],
   "cites": [
     "references/furey2016",

@@ -26,19 +26,20 @@
       },
       {
         "field_hash": {
-          "md": "e07ac06e5f82",
-          "ts": "7a7f6836d5d5",
-          "lean": "7877ae3c76a4",
-          "lean_statement": "052650a570d3"
+          "md": "1912359f472e",
+          "ts": "2797781ebb4a",
+          "lean": "6990f0d8a5b7",
+          "lean_statement": "2fdad36f2ae0"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU/Nuclear/SpectralDualityTransfer.lean :: jmPow_spectral (and domain injectivity corollary) over {R : Type*} [CommRing R] (q : Rˣ): identity (q^{2k}-1) J_k(lambda) + 1 + q^{-2k} = q^{k(a+b-1)} D_k(C_{a-b}) and integral-domain equality criterion for q^{2k} != 1 match the Lean statements.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
       }
     ]
   }

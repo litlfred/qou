@@ -5,7 +5,7 @@ export default proposition({
   title: "A uniformly charged ball against separated point charges",
   lean: { ref: "qou:QOU.Nuclear.UniformSphereVersusSites.uniform_ball_every_item" },
   proofs: ["prf:uniform-ball-against-separated-charges"],
-  uses: ["conj:uniform-sphere-fcc-charge"],
+  uses: ["def:uniform-sphere-fcc-charge"],
   tags: ["coulomb", "fcc-lattice", "nuclear-radius"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.Nuclear.UniformSphereVersusSites.uniform_ball_every_item (QOU/Nuclear/UniformSphereEveryItem.lean); before, it named sphere_gt_sites only. Of the circle constant the theorem uses only that it lies between 3.14 and 3.15; the pair sum is taken over ordered pairs, which doubles both sides. Axioms propext, Classical.choice, Quot.sound at most. Issue #21324." },

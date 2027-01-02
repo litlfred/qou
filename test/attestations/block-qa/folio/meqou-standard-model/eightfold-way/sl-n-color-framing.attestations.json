@@ -62,19 +62,19 @@
       },
       {
         "field_hash": {
-          "md": "a7813e6d0f26",
-          "ts": "4d5474e9a149",
-          "lean": "3431eb1061ac",
-          "lean_statement": "9d8499e6a570"
+          "md": "a42252640c25",
+          "ts": "b5172e2850fe",
+          "lean": "a7d711aea75b",
+          "lean_statement": "792f1000f2c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
           "version": "v1"
         },
-        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

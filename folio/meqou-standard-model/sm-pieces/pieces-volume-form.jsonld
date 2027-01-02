@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-volume-form",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-volume-form",
+  "kind": "prose",
+  "title": "Volume form, neutral composites and laws",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q",
+    "papers/meqou-standard-model/blocks/prop-matter-without-roots",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line"
+  ],
+  "text": "pieces-volume-form.md",
+  "provenance": "authored"
+}

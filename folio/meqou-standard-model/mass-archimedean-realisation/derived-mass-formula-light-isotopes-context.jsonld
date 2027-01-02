@@ -12,7 +12,7 @@
   ],
   "label": "rem:derived-mass-formula-light-isotopes-context",
   "kind": "remark",
-  "title": "Scorecard, p-n splitting, and binding under-prediction for the derived mass formula",
+  "title": "Comparison table, p-n splitting, and binding under-prediction for the derived mass formula",
   "uses": [
     "papers/meqou-standard-model/blocks/def-derived-mass-formula-light-isotopes"
   ],

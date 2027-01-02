@@ -458,6 +458,20 @@
         "severity": "minor",
         "evidence": "'failed entirely to reproduce AME bindings' and 'The observed structural failure dictates that ...'. Both are de-hedged: 'entirely' is an unqualified maximum, and 'dictates' converts a scope-(a) numerical negative (these three truncations, alone, did not reproduce AME) into a structural necessity with no invariant cited - the exact move AGENTS.md section 'Before declaring refuted / ruled out' forbids in a durable artifact.",
         "notes": "proposed: 'failed entirely to reproduce' -> 'did not reproduce'; 'The observed structural failure dictates that the jet-level prefix formula must process' -> 'The pattern of failures points to the jet-level prefix formula needing'. Flagged rather than fixed inline because the second edit changes the claim's epistemic strength."
+      },
+      {
+        "field_hash": {
+          "md": "9ae8a84385fa",
+          "ts": "e450b2d28c98"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'failed entirely to reproduce' -> 'does not reproduce', and 'The observed structural failure dictates...' replaced by sober scope explanation."
       }
     ],
     "trap-nonspeakable": [

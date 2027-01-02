@@ -477,6 +477,20 @@
         "severity": "minor",
         "evidence": "Every sentence but the first ends in a trailing participial or gerund clause hung off an abstract subject: 'taking the V-hat-pair commutation trace as established alongside the pentagon material'; 'explicitly splits ... and applies this split to ...'; 'securing the substrate-flow inputs for the binding density evaluation'. Four of five sentences take an inanimate abstraction as agent ('This sub-section bridges', 'The sequence connects', 'It interprets', 'The closing blocks detail'), and the noun stacks ('the substrate-level Habiro evaluation', 'the Habiro residue expansion', 'the substrate-flow inputs for the binding density evaluation') run three and four nouns deep. It parses on the page and stalls aloud.",
         "notes": "Proposed (structural): convert the trailing participials to finite clauses and split the two 30-plus-word sentences. Note also 'substrate-flow', which appears here and in the chapter outro but is defined in neither."
+      },
+      {
+        "field_hash": {
+          "md": "cc7d17d13bae",
+          "ts": "27b74e3f959d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten into four direct paragraphs; trailing participial chains and 'substrate-flow' eliminated."
       }
     ]
   }

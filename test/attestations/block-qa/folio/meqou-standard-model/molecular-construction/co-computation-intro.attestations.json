@@ -625,6 +625,20 @@
         "severity": "major",
         "evidence": "Sentences 3-4 stated the same claim twice: 'The LP dual selects the triple bond as optimal for CO. It shows that the LP-optimal sharing pattern is the triple bond.' The second adds nothing; sentence 3 is verbatim the title of prop:co-lp-dual-binding's section claim.",
         "notes": "FIXED: deleted 'It shows that the LP-optimal sharing pattern is the triple bond.' | SEPARATE, NOT FIXED: the surviving claim 'the LP dual selects the triple bond' contradicts prop:co-lp-dual-binding, which selects a covalent active set of cardinality 2 with the third bond DATIVE (witness co-bond-order-active-set: co_active_set=2, covalent_matches_obs=false). Math, so flagged not edited."
+      },
+      {
+        "field_hash": {
+          "md": "6ef4de5cb530",
+          "ts": "1e785e93f515"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; both the duplicate sentence and the inaccurate 'selects the triple bond' claim were replaced in .md:5 by the exact two-covalent-plus-one-dative channel summary."
       }
     ],
     "trap-performed-warmth": [

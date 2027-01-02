@@ -44,19 +44,35 @@
       },
       {
         "field_hash": {
-          "md": "4d18854f18ab",
-          "ts": "29d2d1ff08cc",
-          "lean": "797d734eb146",
-          "lean_statement": "d29f9df55472"
+          "md": "6bdb8e84de11",
+          "ts": "8902df96ab81",
+          "lean": "75298924c88b",
+          "lean_statement": "7f0ce09f6851"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
           "version": "v1"
         },
-        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "6bdb8e84de11",
+          "ts": "ee79b3516623",
+          "lean": "eb8a0c539e9f",
+          "lean_statement": "1e9e4506cc6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

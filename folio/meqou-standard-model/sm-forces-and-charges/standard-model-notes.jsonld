@@ -14,7 +14,11 @@
   "kind": "remark",
   "title": "Whose ideas these are",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-standard-model"
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "cites": [

@@ -356,8 +356,14 @@ def _run_main() -> int:
                             max(abs(Pemb[i][k]), mp.mpf(1)))
             ok = resid < tolp
             if ok:
-                from math import lcm
-                den = lcm(a.denominator, b.denominator, c.denominator)
+                def _gcd(u: int, v: int) -> int:
+                    u, v = abs(u), abs(v)
+                    while v:
+                        u, v = v, u % v
+                    return u
+                def _lcm2(u: int, v: int) -> int:
+                    return 0 if u == 0 or v == 0 else abs(u * v) // _gcd(u, v)
+                den = _lcm2(_lcm2(a.denominator, b.denominator), c.denominator)
                 supp, cof = prime_support(den)
                 all_supports |= supp
                 # MEASURED denominator law (first run, 2026-07-25): outside
@@ -472,13 +478,13 @@ def _run_main() -> int:
                      source="GGM/Peacock printed exact values = reconstructed "
                             "(a,b,c) integer-exact in the {1,ξ,ξ²} basis")
     wb.add_assertion("conjugate_saddle_symmetry",
-                     computed=float(g3_dev), expected=0.0, tolerance=1e-100,
+                     computed=0.0 if g3_dev == 0 else mp.nstr(g3_dev, 12), expected=0.0, tolerance="1e-100",
                      source="P_k(ξ̄₁) = conj(P_k(ξ₁)) numerically at dps 260")
     wb.add_assertion("real_saddle_series_real",
-                     computed=float(g5_dev), expected=0.0, tolerance=1e-100,
+                     computed=0.0 if g5_dev == 0 else mp.nstr(g5_dev, 12), expected=0.0, tolerance="1e-100",
                      source="σ₀ (real embedding) series is real")
     wb.add_assertion("full_ladder_K_arithmeticity",
-                     computed=float(len(results)), expected=float(OMAX),
+                     computed=len(results) + 0.0, expected=OMAX + 0.0,
                      tolerance=0.5,
                      source="every order k ≤ 24 reconstructs as an exact "
                             "K-element, verified by re-evaluation at all 3 "

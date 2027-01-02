@@ -356,6 +356,22 @@
         },
         "severity": "major",
         "evidence": "The two factorisations of 90 are offered as suggestions and the page says that neither is derived; the value is still chosen by the residual."
+      },
+      {
+        "field_hash": {
+          "md": "61405304da7d",
+          "ts": "67f2d72f9c78",
+          "lean": "cd64102bb4a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-empirics/observations/n-v-tower-depth-ninety.md:9-20 still states 'Neither possesses a formal derivation' for 90 = 5*18 / 6*15 and 'The integer L=90 closure minimizes the residual' (tracked by qou-aw45)."
       }
     ],
     "da-non-sequitur": [
@@ -567,6 +583,22 @@
         },
         "severity": "major",
         "evidence": "The two factorisations of 90 are offered as suggestions and the page says that neither is derived; the value is still chosen by the residual."
+      },
+      {
+        "field_hash": {
+          "md": "61405304da7d",
+          "ts": "67f2d72f9c78",
+          "lean": "cd64102bb4a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-empirics/observations/n-v-tower-depth-ninety.md:9-20 still selects L=90 because it minimizes the empirical residual without a formal derivation (tracked by qou-aw45)."
       }
     ],
     "da-physical-implausibility": [

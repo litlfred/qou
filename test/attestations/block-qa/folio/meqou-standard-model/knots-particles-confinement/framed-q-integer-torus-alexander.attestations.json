@@ -74,19 +74,17 @@
       },
       {
         "field_hash": {
-          "md": "b0e00ffdb1ef",
-          "ts": "30a302b4504a",
-          "lean": "b555c650d4f2",
-          "lean_statement": "c627667aa001"
+          "md": "7083ce4cd2d3",
+          "ts": "c87120b76624"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:vol2-pullup-t1-repoint",
           "version": "v1"
         },
-        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

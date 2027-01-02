@@ -12,12 +12,12 @@
   ],
   "label": "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   "kind": "theorem",
-  "title": "Dimension-five Weinberg-operator coefficient identities: $mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
+  "title": "Dimension-five Weinberg-operator coefficient identities: $\\mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
-    "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic"
+    "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-weinberg-dim5-rg-and-chiral-ckm-alpha"

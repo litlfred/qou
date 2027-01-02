@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.EightfoldWay.PionKaonMassLaws.chiral_mass_laws_every_item",
   },
-  uses: ["conj:chiral-light-quark-mass-laws"],
+  uses: ["def:chiral-light-quark-mass-laws"],
   tags: ["eightfold-way", "meson", "mass-law", "exclusion"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.EightfoldWay.PionKaonMassLaws.chiral_mass_laws_every_item (QOU/EightfoldWay/ChiralMassLawsEveryItem.lean); before, it named laws_iff only. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },

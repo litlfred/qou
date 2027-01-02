@@ -174,6 +174,23 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "minimal_z5_classification.lean:53 hypothesis 'hg : g = 2' is returned verbatim as the first conjunct; remaining conjuncts are the definition branchCount g = 2g+2 unfolded. Hypothesis assumes the conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "de1a8640d728",
+          "ts": "346697aa225d",
+          "lean": "9bc23b5569b7",
+          "lean_statement": "d479d2c7e81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves (QOU/MathlibExt/Hyperelliptic/GenusTwo.lean:209-223) proves over any algebraically closed field k (2 != 0, 5 != 0) minimal genus g = 2 attained by Bolza curve y^2 = x^5 z - z^6, degree-2 function field Z_5 classification (exists_z5), and unconditional genus-2 order-5 automorphism classification y'^2 = x'^5 - 1 (bolza_of_genus_two via canonical pencil). Zero sorry."
       }
     ],
     "voice-statement-no-interpretation": [

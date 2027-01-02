@@ -5,12 +5,14 @@ export default remark({
   lean: { ref: "qou:QOU.MassTheory.AnnularLabelStrandCount.muon_label_ne_W" },
   title: "Telling the muon and tau from the W and Z on the same torus links",
   uses: [
+    "def:electron-knot",
     "def:annular-particle-label",
     "ident:electroweak-higgs-torus-link-triplet",
     "prop:three-generations-even-ladder",
   ],
   tags: ["lepton", "electroweak", "annulus", "named-choice", "conditional"],
   authorNotes: [
+    { kind: "note", date: "2027-01-02", body: "Owner card answer 2027-01-02, verbatim option \"On V, charge kept apart (Recommended)\": the writhe, linking number and winding of a lepton word are counted on V." },
     {
       kind: "status",
       date: "2026-12-07",

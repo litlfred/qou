@@ -2,6 +2,13 @@
 
 Exact sympy over Q(s), s = q^(1/2); mpmath only at the comparison step.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, os
 import sympy as sp
 from functools import reduce
@@ -146,5 +153,5 @@ out = {
 }
 pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qcg-state-derivation.witness.json")
 with open(pth, "w") as fh:
-    json.dump(out, fh, indent=2, default=str); fh.write("\n")
+    json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), fh, indent=2, default=str); fh.write("\n")
 print("wrote", pth)

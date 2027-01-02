@@ -235,7 +235,7 @@ def main() -> int:
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
 
     wb.add_assertion("sigma_pair_projection_consistent",
-                     computed=consA, expected=0.0, tolerance=1e-6,
+                     computed=consA, expected=0.0, tolerance="1e-6",
                      source="Im φ_σ1(x_sub): truncation = directional "
                             "resummation (both converged at |x| ≈ 0.104)")
     wb.add_assertion("tail_law_ranking_reproducible",
@@ -278,7 +278,13 @@ def main() -> int:
                  f"algebraic n^-theta at n <= 43, so the naive phi-side 3/2 "
                  f"exponent tie is untestable at this depth (scope-(a)). "
                  f"auditOnly." if ok else "A gate failed — inspect before use."))
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "confronts 5_2 odd two-route projection at canonical proton pin "
+            "t = log(q_at(50))"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-odd-two-route-confrontation.witness.json")

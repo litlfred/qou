@@ -44,7 +44,7 @@ namespace QOU.Hecke.TwistSplitSignDictionary
 
 open QOU.Hecke.TwistedChannelSplitting QOU.BraidKnot.Keystone
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 section SplitSign
 
@@ -71,33 +71,67 @@ end SplitSign
 
 section Eigenvalues
 
-theorem theta_three_three_pos (q : R) (hq : 0 < q) : 0 < theta q [3, 3] := by
-  unfold theta
-  exact zpow_pos hq _
+/-- Ring-level ribbon twist `q^{c(λ)}` on a partition `λ` using `QOU.QInteger.ringZpow`
+(agrees with `Keystone.theta q λ` over any field; on `[4,2]` and `[3,3]` equals `q⁵` and `q³`). -/
+noncomputable def thetaR (q : R) (l : List ℕ) : R :=
+  QOU.QInteger.ringZpow q (QOU.MathlibExt.QPartitionCombinatorics.contentSum l)
+
+theorem thetaR_four_two (q : R) : thetaR q [4, 2] = q ^ 5 := by
+  unfold thetaR
+  rw [contentSum_four_two, show (5 : ℤ) = ((5 : ℕ) : ℤ) from rfl, QOU.QInteger.ringZpow_natCast]
+
+theorem thetaR_three_three (q : R) : thetaR q [3, 3] = q ^ 3 := by
+  unfold thetaR
+  rw [contentSum_three_three, show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl, QOU.QInteger.ringZpow_natCast]
+
+theorem thetaR_four_two_eq_mul (q : R) : thetaR q [4, 2] = q ^ 2 * thetaR q [3, 3] := by
+  rw [thetaR_four_two, thetaR_three_three]; ring
+
+theorem theta_three_three_pos (q : R) (hq : 0 < q) : 0 < thetaR q [3, 3] := by
+  rw [thetaR_three_three]; exact pow_pos hq 3
+
+private theorem inverse_pos_of_pos {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a := by
+  by_contra h
+  have hle : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp h)
+  rw [Ring.mul_inverse_cancel _ hu] at hle
+  exact not_lt_of_ge hle zero_lt_one
 
 /-- For `q > 1`, the ribbon eigenvalue on `(4,2)` exceeds that on `(3,3)`, and so does every
 positive power `k` of it (`k = 1` ribbon, `k = 2` full twist). -/
 theorem theta_pow_lt (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0) :
-    theta q [3, 3] ^ k < theta q [4, 2] ^ k := by
+    thetaR q [3, 3] ^ k < thetaR q [4, 2] ^ k := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have ht := theta_three_three_pos q hq0
-  rw [theta_four_two q hq0.ne']
+  rw [thetaR_four_two_eq_mul q]
   have hq2 : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
-  have hlt : theta q [3, 3] < q ^ 2 * theta q [3, 3] := by
-    nlinarith
+  have hlt : thetaR q [3, 3] < q ^ 2 * thetaR q [3, 3] := by nlinarith
   exact pow_lt_pow_left₀ hlt ht.le hk
 
-/-- For `q > 1`, the inverse (negative-orientation) twist reverses the order. -/
-theorem theta_inv_pow_lt (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0) :
-    (theta q [4, 2])⁻¹ ^ k < (theta q [3, 3])⁻¹ ^ k := by
+/-- For `q > 1` with `q` a unit, the inverse (negative-orientation) twist reverses the order. -/
+theorem theta_inv_pow_lt (q : R) (hq : 1 < q) (hu : IsUnit q) (k : ℕ) (hk : k ≠ 0) :
+    Ring.inverse (thetaR q [4, 2]) ^ k < Ring.inverse (thetaR q [3, 3]) ^ k := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have h33 := theta_three_three_pos q hq0
-  have h42 : 0 < theta q [4, 2] := by
-    rw [theta_four_two q hq0.ne']; positivity
-  have hlt1 : theta q [3, 3] < theta q [4, 2] := by
-    simpa using theta_pow_lt q hq 1 one_ne_zero
-  have hinv : (theta q [4, 2])⁻¹ < (theta q [3, 3])⁻¹ := (inv_lt_inv₀ h42 h33).mpr hlt1
-  exact pow_lt_pow_left₀ hinv (inv_pos.mpr h42).le hk
+  have h42 : 0 < thetaR q [4, 2] := by rw [thetaR_four_two]; exact pow_pos hq0 5
+  have hu33 : IsUnit (thetaR q [3, 3]) := by rw [thetaR_three_three]; exact hu.pow 3
+  have hu42 : IsUnit (thetaR q [4, 2]) := by rw [thetaR_four_two]; exact hu.pow 5
+  have hlt1 : thetaR q [3, 3] < thetaR q [4, 2] := by simpa using theta_pow_lt q hq 1 one_ne_zero
+  have hi33 : 0 < Ring.inverse (thetaR q [3, 3]) := inverse_pos_of_pos h33 hu33
+  have hi42 : 0 < Ring.inverse (thetaR q [4, 2]) := inverse_pos_of_pos h42 hu42
+  have hinv : Ring.inverse (thetaR q [4, 2]) < Ring.inverse (thetaR q [3, 3]) := by
+    have hmul : thetaR q [3, 3] * (Ring.inverse (thetaR q [4, 2]) * Ring.inverse (thetaR q [3, 3]))
+        < thetaR q [4, 2] * (Ring.inverse (thetaR q [4, 2]) * Ring.inverse (thetaR q [3, 3])) :=
+      mul_lt_mul_of_pos_right hlt1 (mul_pos hi42 hi33)
+    have hL : thetaR q [3, 3] * (Ring.inverse (thetaR q [4, 2]) * Ring.inverse (thetaR q [3, 3]))
+        = Ring.inverse (thetaR q [4, 2]) := by
+      calc thetaR q [3, 3] * (Ring.inverse (thetaR q [4, 2]) * Ring.inverse (thetaR q [3, 3]))
+          = (thetaR q [3, 3] * Ring.inverse (thetaR q [3, 3])) * Ring.inverse (thetaR q [4, 2]) := by ring
+        _ = Ring.inverse (thetaR q [4, 2]) := by rw [Ring.mul_inverse_cancel _ hu33, one_mul]
+    have hR : thetaR q [4, 2] * (Ring.inverse (thetaR q [4, 2]) * Ring.inverse (thetaR q [3, 3]))
+        = Ring.inverse (thetaR q [3, 3]) := by
+      rw [← mul_assoc, Ring.mul_inverse_cancel _ hu42, one_mul]
+    rwa [hL, hR] at hmul
+  exact pow_lt_pow_left₀ hinv hi42.le hk
 
 end Eigenvalues
 
@@ -109,19 +143,20 @@ variable {A : Type*} [Ring A] [Algebra R A]
 channel trace the larger: `S < D`. -/
 theorem positive_twist_D_gt_S (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q)
     (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = theta q [4, 2] ^ k • p) (h' : θ * p' = theta q [3, 3] ^ k • p')
+    (h : θ * p = thetaR q [4, 2] ^ k • p) (h' : θ * p' = thetaR q [3, 3] ^ k • p')
     (htr : 0 < tr p * tr p') :
     tr (θ * p') * tr p < tr (θ * p) * tr p' :=
   split_pos_of_lt tr θ p p' _ _ h h' (theta_pow_lt q hq k hk) htr
 
 /-- **Negative orientation.**  A spin-only twist acting by `θ_λ^{−k}` makes the deuteron channel
 trace the smaller: `D < S`. -/
-theorem negative_twist_D_lt_S (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q)
+theorem negative_twist_D_lt_S (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (hu : IsUnit q)
     (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = (theta q [4, 2])⁻¹ ^ k • p) (h' : θ * p' = (theta q [3, 3])⁻¹ ^ k • p')
+    (h : θ * p = Ring.inverse (thetaR q [4, 2]) ^ k • p)
+    (h' : θ * p' = Ring.inverse (thetaR q [3, 3]) ^ k • p')
     (htr : 0 < tr p * tr p') :
     tr (θ * p) * tr p' < tr (θ * p') * tr p :=
-  split_neg_of_lt tr θ p p' _ _ h h' (theta_inv_pow_lt q hq k hk) htr
+  split_neg_of_lt tr θ p p' _ _ h h' (theta_inv_pow_lt q hq hu k hk) htr
 
 end Orientation
 
@@ -151,34 +186,36 @@ variable {A : Type*} [Ring A] [Algebra R A]
 /-- Cell (positive twist, antitone `B`): the deuteron binds **less** than the singlet. -/
 theorem positive_antitone_deuteron_binds_less (B : R → R) (hB : StrictAntiOn B (Set.Ioi 0))
     (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = theta q [4, 2] ^ k • p) (h' : θ * p' = theta q [3, 3] ^ k • p')
+    (h : θ * p = thetaR q [4, 2] ^ k • p) (h' : θ * p' = thetaR q [3, 3] ^ k • p')
     (htr : 0 < tr p * tr p') (hD : 0 < tr (θ * p) * tr p') (hS : 0 < tr (θ * p') * tr p) :
     B (tr (θ * p) * tr p') < B (tr (θ * p') * tr p) :=
   binds_less_of_antitone B hB hD hS (positive_twist_D_gt_S tr θ p p' q hq k hk h h' htr)
 
 /-- Cell (negative twist, antitone `B`): the deuteron binds **more** than the singlet. -/
 theorem negative_antitone_deuteron_binds_more (B : R → R) (hB : StrictAntiOn B (Set.Ioi 0))
-    (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = (theta q [4, 2])⁻¹ ^ k • p) (h' : θ * p' = (theta q [3, 3])⁻¹ ^ k • p')
+    (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (hu : IsUnit q) (k : ℕ) (hk : k ≠ 0)
+    (h : θ * p = Ring.inverse (thetaR q [4, 2]) ^ k • p)
+    (h' : θ * p' = Ring.inverse (thetaR q [3, 3]) ^ k • p')
     (htr : 0 < tr p * tr p') (hD : 0 < tr (θ * p) * tr p') (hS : 0 < tr (θ * p') * tr p) :
     B (tr (θ * p') * tr p) < B (tr (θ * p) * tr p') :=
-  binds_less_of_antitone B hB hS hD (negative_twist_D_lt_S tr θ p p' q hq k hk h h' htr)
+  binds_less_of_antitone B hB hS hD (negative_twist_D_lt_S tr θ p p' q hq hu k hk h h' htr)
 
 /-- Cell (positive twist, monotone `B`): the deuteron binds **more** than the singlet. -/
 theorem positive_monotone_deuteron_binds_more (B : R → R) (hB : StrictMonoOn B (Set.Ioi 0))
     (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = theta q [4, 2] ^ k • p) (h' : θ * p' = theta q [3, 3] ^ k • p')
+    (h : θ * p = thetaR q [4, 2] ^ k • p) (h' : θ * p' = thetaR q [3, 3] ^ k • p')
     (htr : 0 < tr p * tr p') (hD : 0 < tr (θ * p) * tr p') (hS : 0 < tr (θ * p') * tr p) :
     B (tr (θ * p') * tr p) < B (tr (θ * p) * tr p') :=
   binds_more_of_monotone B hB hD hS (positive_twist_D_gt_S tr θ p p' q hq k hk h h' htr)
 
 /-- Cell (negative twist, monotone `B`): the deuteron binds **less** than the singlet. -/
 theorem negative_monotone_deuteron_binds_less (B : R → R) (hB : StrictMonoOn B (Set.Ioi 0))
-    (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (k : ℕ) (hk : k ≠ 0)
-    (h : θ * p = (theta q [4, 2])⁻¹ ^ k • p) (h' : θ * p' = (theta q [3, 3])⁻¹ ^ k • p')
+    (tr : A →ₗ[R] R) (θ p p' : A) (q : R) (hq : 1 < q) (hu : IsUnit q) (k : ℕ) (hk : k ≠ 0)
+    (h : θ * p = Ring.inverse (thetaR q [4, 2]) ^ k • p)
+    (h' : θ * p' = Ring.inverse (thetaR q [3, 3]) ^ k • p')
     (htr : 0 < tr p * tr p') (hD : 0 < tr (θ * p) * tr p') (hS : 0 < tr (θ * p') * tr p) :
     B (tr (θ * p) * tr p') < B (tr (θ * p') * tr p) :=
-  binds_more_of_monotone B hB hS hD (negative_twist_D_lt_S tr θ p p' q hq k hk h h' htr)
+  binds_more_of_monotone B hB hS hD (negative_twist_D_lt_S tr θ p p' q hq hu k hk h h' htr)
 
 end Dictionary
 

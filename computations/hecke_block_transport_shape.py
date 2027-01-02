@@ -396,7 +396,7 @@ def main():
         "variant with u != [] for exactly that reason in the a > b regime, so "
         "the right-hand mirror may need one too. Not measurable here -- it is a "
         "property of the bystanding terms, not of the run.")
-    path = w.save()
+    path = w.save(extra={"q0Anchor": "independent", "q0AnchorReason": "symbolic SymPy far-commutation block transport in H_n(q) over indeterminate q; never reads q0"})
 
     print("  a   b  first  len  high  passed")
     for r in rows:

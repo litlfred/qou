@@ -15,7 +15,7 @@ Bend one strand of `b : E ⊗ U ⟶ V ⊗ E` around, using the pairing of `F` an
 `rot F b : U ⊗ F ⟶ F ⊗ V` crosses `F`. Rotation is natural (`rot_natural`), respects tensor
 products (`rot_tensor`), and turns the cup and cap (`cup_rot`, `rot_cap`).
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators
 -/
 
 namespace QOU.OrientedSkein.OS

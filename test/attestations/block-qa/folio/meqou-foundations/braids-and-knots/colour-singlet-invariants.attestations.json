@@ -27,19 +27,20 @@
       },
       {
         "field_hash": {
-          "md": "1ebdfb9dbaf9",
-          "ts": "865d7e6c696e",
-          "lean": "04880231f85b",
-          "lean_statement": "971c7a2fc538"
+          "md": "2857baea47ec",
+          "ts": "4313f1ff00fa",
+          "lean": "769c07a08fb7",
+          "lean_statement": "90b2d2149cb2"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "98c1aec3ca3d63b8212ba88c9d079842dfbfdcd6",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against BraidKnotOctonion/JimboGl3Invariants.lean :: invariants_eq_line over [CommRing R] with q * qi = 1: w in V^{\\otimes 3} is annihilated by DE3R i and DF3R i (i=0,1) iff w = w_{123} * epsR, requiring only invertibility of q in R^x.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

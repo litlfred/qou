@@ -1,6 +1,7 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.ExistsLawJones
 import QOU.Transcendental.Observations.QCltMarkovJonesSymmetric
 import QOU.Transcendental.Observations.QCltMarkovBerryEsseen
+import QOU.Observations.QCltMarkovJonesVariance
 
 /-!
 # Berry–Esseen for the Temperley–Lieb generator sum at the Jones parameter, `δ ≥ 2`
@@ -57,13 +58,9 @@ open QOU.Observations.QCltMarkovCumulantsGeneral QOU.Observations.QCltBerryEssee
 open QOU.Observations.QCltMarkovCumulantsAllOrders QOU.Observations.QCltMarkovCumulantBound
 open QOU.Observations.QCltMarkovTreeBound QOU.Observations.QCltMarkovTreeGraph
 
-theorem jones_variance_pos {δ : ℝ} (hδ : 2 ≤ δ) : 0 < δ * δ⁻¹ - δ⁻¹ ^ 2 := by
-  have h0 : δ ≠ 0 := by linarith
-  rw [mul_inv_cancel₀ h0]
-  have h1 : δ⁻¹ ≤ 1 / 2 := by
-    rw [inv_eq_one_div]; exact div_le_div_of_nonneg_left zero_le_one (by norm_num) hδ
-  have h2 : 0 < δ⁻¹ := inv_pos.2 (by linarith)
-  nlinarith
+/-! `jones_variance_pos` (`0 < δ·ε − ε²` for `2 ≤ δ`, `δ·ε = 1`) is in
+`QOU.Observations.QCltMarkovJonesVariance`, over an ordered commutative ring (strangler ratchet
+`transcendental-per-theorem`); at `ε = δ⁻¹` it is the variance `1 − δ⁻²` used below. -/
 
 /-- **`hpos` is discharged at the Jones parameter.** For real `q > 0`, `δ = q + q⁻¹`: whenever
 `S_n ∈ TL_{n+1}(δ)` is annihilated by `Π_{λ∈Λ}(X − λ)`, every spectral weight `τ_n(P_λ)` is `≥ 0`

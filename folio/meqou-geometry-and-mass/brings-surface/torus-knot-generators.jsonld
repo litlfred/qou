@@ -12,8 +12,10 @@
   ],
   "label": "prop:torus-knot-generators",
   "kind": "proposition",
-  "title": "Finiteness of the $T_{m,n}$ generator set",
+  "title": "Seifert surfaces that embed in Bring's surface",
   "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus",
     "papers/meqou-foundations/blocks/prop-euler-char-stability",
     "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots"
   ],

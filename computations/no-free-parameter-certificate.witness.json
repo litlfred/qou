@@ -195,11 +195,11 @@
     "adjudicated": []
   },
   "scriptFile": "no_free_parameter_certificate.py",
-  "scriptHash": "6f926bb1a47c",
-  "scriptCommitSha": "unknown",
-  "commitSha": "3bf117a742b956a56cf6be553cc0f7033b75a8bc",
+  "scriptHash": "5f33c62843c5",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "engine": "python",
-  "computedAt": "2026-12-27T23:51:25.930162+00:00",
+  "computedAt": "2027-01-02T01:54:14.189626+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

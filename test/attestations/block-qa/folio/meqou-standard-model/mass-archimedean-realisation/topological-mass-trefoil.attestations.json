@@ -585,6 +585,20 @@
         "severity": "minor",
         "evidence": "Three flat de-hedged assertions closing the block, the last a quotable one-liner: 'The figure-eight knot supplies the universal mass mechanism. It couples to all knot-particles with positive crossing numbers. The knot topology alone dictates the mass scale.'",
         "notes": "NOT FIXED: deleting the closer would also delete an exclusivity claim ('alone') that the block does not otherwise make, so this is a meaning change rather than a construction removal. Proposed: drop 'The knot topology alone dictates the mass scale.' and support the middle sentence, or move all three to a follow-on remark."
+      },
+      {
+        "field_hash": {
+          "md": "adf5c5e29f33",
+          "ts": "0d8eb9e78de8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: aphoristic closing triad ('The figure-eight knot supplies the universal mass mechanism... The knot topology alone dictates the mass scale.') removed."
       }
     ],
     "trap-meta-commentary": [
@@ -655,6 +669,20 @@
         "severity": "minor",
         "evidence": "'the universal mass mechanism', 'couples to ALL knot-particles with positive crossing numbers', 'topology ALONE dictates' - three maximum-strength claims in consecutive sentences, none qualified or cited.",
         "notes": "STRUCTURAL, same three sentences. Proposed as above."
+      },
+      {
+        "field_hash": {
+          "md": "adf5c5e29f33",
+          "ts": "0d8eb9e78de8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'the universal mass mechanism', 'couples to all knot-particles', and 'topology alone dictates' removed."
       }
     ],
     "trap-nonspeakable": [

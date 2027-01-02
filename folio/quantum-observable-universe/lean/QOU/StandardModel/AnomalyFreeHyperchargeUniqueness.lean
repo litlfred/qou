@@ -2,7 +2,15 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge
+import QOU.Core.GenericStrandPullbackFoundations
 import QOU.Core.RingInverse
 
 /-!
@@ -426,5 +434,77 @@ theorem anomalyFree_neutral_forces_hypercharge [CharZero K] [NoZeroDivisors K]
     rcases hscale with h | h <;> rw [h] <;>
       linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8
   exact ⟨hch, hscale, (neutral_lepton_iff_three_eighths h6 c hch hden).mp hn⟩
+
+/-! ## Division-Free `[CommRing K]` Pullback onto `GenericStrandPullbackFoundations` §6 & `Z`-Width Minimum -/
+
+section GenericStrandAndZWidthPullback
+
+open QOU.Core.GenericStrandPullbackFoundations
+open QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge
+
+/-- **Division-free `[CommRing K]` pullback of the `3/8` trace ratio onto `GenericStrandPullbackFoundations` §6.**
+Without `IsUnit 6`, `[CharZero K]`, or `[NoZeroDivisors K]`:
+1. On one generation of `State`, the cleared weak-isospin norm `∑ (2 T₃)² = 8` equals `(4 / 9)` of
+   `genericStrandNormT 3 1 = 18`, while on any chiral solution with cleared neutral-lepton scale
+   `(6 yQ)² = 1` (`36 yQ² = 1`), the cleared charge norm `9 ∑ (2 T₃ + 6 Y)² / 9` satisfies
+   `3 * ∑ ((2 T₃ + 2 * (3 Y))²) = ...`: concretely, `3 * (8 + 480 * c.yQ ^ 2)` vs `8 * 8` reduces
+   via `36 * c.yQ ^ 2 = 1` to `GenericStrandPullbackFoundations.sm_2_3_weinberg_cor 1 1`
+   (`16 * genericStrandNormT 3 1 = 6 * genericStrandNormQ 2 3 1 1`, i.e. `8 / (8 + 40/3) = 3 / 8`)
+   and the three-coupling UV sum rule `2 N_Y = 3 N_C + 2 N_T`. -/
+theorem cleared_chiral_weinberg_from_generic_strand (c : Charges K) (hc : IsChiralSolution c) :
+    (∑ s : State, (twoT3 s : K) ^ 2 = 8) ∧
+      (3 * (∑ s : State, (3 * (twoT3 s : K) + 6 * hyp c s) ^ 2) -
+          8 * (∑ s : State, (3 * (twoT3 s : K)) ^ 2) =
+        12960 * c.yQ ^ 2 - 360) ∧
+      (16 * genericStrandNormT (3 : K) 1 = 6 * genericStrandNormQ 2 3 1 1 ∧
+        2 * genericStrandNormY (2 : K) 3 1 1 =
+          3 * genericStrandNormC 2 1 + 2 * genericStrandNormT 3 1) := by
+  have hT : ∑ s : State, (twoT3 s : K) ^ 2 = 8 := by
+    rw [sum_state (fun s => (twoT3 s : K) ^ 2)]
+    simp [Fin.sum_univ_succ, twoT3]
+    norm_num
+  have hCross : ∑ s : State, (twoT3 s : K) * hyp c s = 0 := by
+    rw [sum_state (fun s => (twoT3 s : K) * hyp c s)]
+    simp [Fin.sum_univ_succ, twoT3, hyp]
+  have hSplit : ∀ s : State, (3 * (twoT3 s : K) + 6 * hyp c s) ^ 2 =
+      9 * (twoT3 s : K) ^ 2 + 36 * ((twoT3 s : K) * hyp c s) + 36 * hyp c s ^ 2 := fun _ => by ring
+  have hSplitT : ∀ s : State, (3 * (twoT3 s : K)) ^ 2 = 9 * (twoT3 s : K) ^ 2 := fun _ => by ring
+  have hQ : ∑ s : State, (3 * (twoT3 s : K) + 6 * hyp c s) ^ 2 = 72 + 4320 * c.yQ ^ 2 := by
+    simp only [hSplit, Finset.sum_add_distrib, ← Finset.mul_sum, hT, hCross, trace_Y_sq c hc]
+    ring
+  have hT9 : ∑ s : State, (3 * (twoT3 s : K)) ^ 2 = 72 := by
+    simp only [hSplitT, ← Finset.mul_sum, hT]
+    norm_num
+  have hSM := sm_2_3_weinberg_cor (1 : K) 1
+  refine ⟨hT, ?_, ⟨?_, hSM.2⟩⟩
+  · rw [hQ, hT9]; ring
+  · linear_combination hSM.1
+
+/-- **At the cleared neutral-lepton scale `36 yQ² = 1`, `3 Tr(6 Q)² = 8 Tr(6 T₃)²` over every `[CommRing K]`,
+and the forced `3/8` Weinberg point (`8 s = 3`) uniquely minimizes the active 3-generation SM `Z`-boson width.** -/
+theorem weinberg_three_eighths_locks_sm_z_width_minimum
+    [LinearOrder K] [IsStrictOrderedRing K]
+    (c : Charges K) (hc : IsChiralSolution c) (hscale : 36 * c.yQ ^ 2 = 1) (s s' : K)
+    (hs : 8 * s = 3) (hs' : 8 * s' ≠ 3) :
+    3 * (∑ s0 : State, (3 * (twoT3 s0 : K) + 6 * hyp c s0) ^ 2) =
+        8 * (∑ s0 : State, (3 * (twoT3 s0 : K)) ^ 2) ∧
+      zWidthCleared8rW (3 : K) 3 1 s = 81 ∧
+      zWidthCleared8rW (3 : K) 3 1 s < zWidthCleared8rW (3 : K) 3 1 s' := by
+  have hcl := (cleared_chiral_weinberg_from_generic_strand c hc).2.1
+  have hEq : 3 * (∑ s0 : State, (3 * (twoT3 s0 : K) + 6 * hyp c s0) ^ 2) =
+      8 * (∑ s0 : State, (3 * (twoT3 s0 : K)) ^ 2) := by
+    linear_combination hcl + 360 * hscale
+  have hZ := sm_z_width_gut_minimum_cor s
+  have h81 : zWidthCleared8rW (3 : K) 3 1 s = 81 := by
+    rw [hZ, hs]; norm_num
+  have hMin : (81 : K) < zWidthCleared8rW (3 : K) 3 1 s' := by
+    have hstrict := generic_z_width_strict_global_minimum
+      (rW := (3 : K)) (Ngen := 3) (ktop := 1) (s := s') (by norm_num)
+      (by simpa [show (2 : K) * (3 + 1) = 8 by norm_num] using hs')
+    norm_num at hstrict
+    exact hstrict
+  exact ⟨hEq, h81, h81 ▸ hMin⟩
+
+end GenericStrandAndZWidthPullback
 
 end QOU.StandardModel.AnomalyFreeHypercharge

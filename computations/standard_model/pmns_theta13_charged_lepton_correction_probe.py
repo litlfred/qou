@@ -44,8 +44,11 @@ def run():
            "q0": mp.nstr(q0, 30), "inputs": {"s_C_model": mp.nstr(s_c, 20), "Vol41": mp.nstr(vol41, 20),
                                               "hbar_q": mp.nstr(hbar, 20), "s_C_source": str(WIT.relative_to(_ROOT))},
            "arms": {k: {kk: mp.nstr(vv, 15) for kk, vv in v.items()} for k, v in arms.items()}}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
     with open(_HERE / "pmns-theta13-charged-lepton-correction.witness.json", "w") as f:
-        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(_payload, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 

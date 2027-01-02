@@ -4,5 +4,9 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-og-intro",
   title: "Reading guide",
+  uses: [
+    "cor:sm-completeness-from-generic-qou",
+    "meqou-foundations:sec:generic-qou-completeness",
+  ],
   cites: [],
 });

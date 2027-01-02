@@ -738,6 +738,23 @@
         "severity": "minor",
         "evidence": "Five prose dashes beyond the four heading separators; at least two append independent clauses ('--- same regulator in a different basis', '--- both Candidates 1 and 2 are special evaluations of it', '--- a sharp test of conj:joint-galois-braid-action').",
         "notes": "proposed: semicolons or full stops for the three appended clauses; keep the two true parentheticals ('--- a 2-dim complex, 4-dim real space ---')."
+      },
+      {
+        "field_hash": {
+          "md": "4195790dca03",
+          "ts": "d326db634972",
+          "lean": "7b5013565c25",
+          "lean_statement": "c33b4643d714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cl3-zeta5-geometric-realization.md: appended independent-clause dashes removed; only two parenthetical/appositive dashes remain across ~105 lines.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-triples": [
@@ -842,6 +859,23 @@
         "severity": "minor",
         "evidence": "'This strictly rules out torus knots as direct geometric realisations for this depth-3 period under Candidate 2.' The computation covers a seven-item list of torus knots (six distinct -- T(2,5) and T(5,2) are the same knot); the claim generalises to all torus knots.",
         "notes": "proposed per AGENTS 'Before declaring refuted': keep the structural exclusion but scope it -- 'rules out the seven Bring-natural torus-knot generators tested'; the rational-CS invariant argument does license a scope-(b) exclusion for knots whose CS is rational, which is the honest general form."
+      },
+      {
+        "field_hash": {
+          "md": "4195790dca03",
+          "ts": "d326db634972",
+          "lean": "7b5013565c25",
+          "lean_statement": "c33b4643d714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cl3-zeta5-geometric-realization.md: 'strictly rules out torus knots' replaced by the sober weight-2 Rogers-dilogarithm section ('no Chern-Simons invariant is expected to realise the weight-3 number Cl_3(2pi/5)').",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [
@@ -861,6 +895,23 @@
         "severity": "minor",
         "evidence": "'The witness formalism\\n(the canonical formalism)\\ncurrently records the algebraic value' -- the parenthetical is a token substitution occupying its own line where a script/link reference stood, leaving a sentence that cannot be read.",
         "notes": "proposed: restore the producer reference, e.g. '(computations/cl3_zeta5_orbit_sum.py)'. Not applied: the original target is not recoverable from the text."
+      },
+      {
+        "field_hash": {
+          "md": "4195790dca03",
+          "ts": "d326db634972",
+          "lean": "7b5013565c25",
+          "lean_statement": "c33b4643d714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cl3-zeta5-geometric-realization.md: stranded '(the canonical formalism)' line removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ]
   }

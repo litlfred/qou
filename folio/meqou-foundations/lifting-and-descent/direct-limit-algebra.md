@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with :refterm[aether deformation parameter]{#aether-parameter} $q$ and [recursive brane tower](#def:recursive-brane-tower) $\{A_n\}_{n \geq 0}$. The **:defterm[direct limit algebra]{#direct-limit-algebra}** of the quantum observable universe is the colimit in the category of associative $R$-algebras, not necessarily with a unit:
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a commutative ring $R$, with :refterm[aether deformation parameter]{#aether-parameter} $q$ and [recursive brane tower](#def:recursive-brane-tower) $\{A_n\}_{n \geq 0}$. The **:defterm[direct limit algebra]{#direct-limit-algebra}** of the brane tower is the colimit in the category of associative $R$-algebras, not necessarily with a unit:
 $$
   \mathcal{A}_\infty
   = 

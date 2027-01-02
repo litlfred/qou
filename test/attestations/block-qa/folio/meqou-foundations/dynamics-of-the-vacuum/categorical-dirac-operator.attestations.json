@@ -543,6 +543,23 @@
         "severity": "major",
         "evidence": "categorical-dirac-operator.md defines the Reeb term as a specific morphism, 'P = x- o x+ = mu o (1_A (x) iota) o nabla', for a chosen interior product iota. The Lean structure QOU.CategoricalDiracOperator (categorical-dirac-operator.lean) has no iota field and leaves 'reeb : fh.obj --> fh.obj' free; dirac_formula only pins dirac = qinv . nablaEndo + (1 - qinv) . reeb. So the Lean definition admits a Dirac operator with any Reeb term, while the narrative's has P determined by (nabla, iota). The link exists only in the sibling proposition (CategoricalDirac.exists, reebTerm_eq_even_laplacian), not in the definition. Fix options: add 'iota : connection.Omega1 --> fh.obj' and 'reeb_eq : reeb = CategoricalDirac.reebTerm connection iota' to the structure, or reword the definition so P is any endomorphism with the Reeb term as the named instance.",
         "notes": "Independent reviewer (did not author). The q-part agrees (q a unit, q*qinv = 1, the combination q^-1 N + (1 - q^-1) P). Not compiled here; read carefully."
+      },
+      {
+        "field_hash": {
+          "md": "44c97718d7b8",
+          "ts": "cce38f17c9f6",
+          "lean": "95769e93bb4c",
+          "lean_statement": "759a525534b4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:categorical-dirac-operator); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

@@ -74,7 +74,7 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 -- Ref: [drinfeld1990] V. G. Drinfeld, Leningrad Math. J. 1 (1990), 1419–1457
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987), 139–160
 -- Ref: [edge1978] W. L. Edge, Proc. Roy. Soc. Edinburgh Sect. A 89 (1981), 303–319; Math. Proc. Camb. Phil. Soc. 83 (1978), 19–29
--- Ref: [braden-disney-hogg-2024] H. W. Braden & L. Disney-Hogg, Eur. J. Math. 10 (2024), Art. 3
+-- Ref: [braden-disney-hogg-2022] H. W. Braden & L. Disney-Hogg, Eur. J. Math. 10 (2024), Art. 3
 -/
 
 namespace QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents

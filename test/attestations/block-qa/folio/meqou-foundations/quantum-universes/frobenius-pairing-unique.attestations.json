@@ -1111,6 +1111,23 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-unique.md (8 lines, kind=proposition, title=\"Uniqueness of the Frobenius pairing\"). Block opened 'The Frobenius pairing is canonical up to overall scale.' and closed 'The [Frobenius pairing](#def:frobenius-pairing) is unique up to global normalisation.' - the closing sentence restated the opening sentence and the displayed equation in new words.",
         "notes": "FIX APPLIED: 'The induced pairings $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ differ by the same scalar. The [Frobenius pairing](#def:frobenius-pairing) is unique up to global normalisation.' -> 'The induced [Frobenius pairings](#def:frobenius-pairing) $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ differ by the same scalar.' (cross-link preserved on the surviving sentence)"
+      },
+      {
+        "field_hash": {
+          "md": "d3e1d7c24b2d",
+          "ts": "e71b98d168b6",
+          "lean": "8563ede0018a",
+          "lean_statement": "32184984dc3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of frobenius-pairing-unique.md: trailing restatement ('The Frobenius pairing is unique up to global normalisation.') removed; closes on the induced pairings differing by the same unit scalar c.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-performed-warmth": [

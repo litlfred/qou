@@ -50,13 +50,13 @@ root lattice $\Lambda_R = \mathbb{Z}\alpha_1 \oplus \mathbb{Z}\alpha_2$, the wei
 lattice $\Lambda_W = \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2$ and the Weyl group
 $W(A_2) \cong S_3$ are the same for every $q$ by construction. The content is in the
 modules. For $q$ not a root of unity the
-[weight multiplicity theorem](#prop:quantum-weight-multiplicities) proves:
+[weight multiplicity theorem](#meqou-foundations:prop:quantum-group-weight-multiplicities) proves:
 
 - the finite-dimensional irreducible type-$1$ modules are the $L_q(\lambda)$, one for
   each dominant weight $\lambda$;
 - the weight multiplicities of $L_q(\lambda)$ are those of the irreducible
   $\mathfrak{g}$-module $L(\lambda)$, and they are invariant under $W$;
-- tensor products decompose with the same multiplicities as for $\mathfrak{g}$.
+- tensor products decompose with the same multiplicities as for $\mathfrak{g}$ (in type $A$, the Littlewood--Richardson multiplicities governed combinatorially by the honeycomb model and saturation theorem \cite{knutson-tao1999}).
 
 The two categories of modules are nevertheless
 [not tensor-equivalent](#prop:quantum-modules-no-symmetry): the modules of

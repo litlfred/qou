@@ -94,6 +94,38 @@
         "reviewed_tree": "d4daecbe33c67f4ebed93869ccdc37510b05b922",
         "evidence": "quantum_weyl_colour_swap: [CommRing K], IsUnit q; (1) Tw commutes with R12 and R23, (2) Tw (eps q) = eps q, (3) Tw = c * swapT for a scalar c implies q^2 = 1. Item 3 in Lean needs no unit hypothesis. The narrative checks identities of Laurent polynomials in q and reads one coordinate, 1 - q^2 = 0, both valid over a commutative ring.",
         "notes": "Re-review after 'field' became 'commutative ring' and 'nonzero' became 'unit'. Same agent that made the wording change, so not an independent review. Lean compiled with no error on 2026-12-23."
+      },
+      {
+        "field_hash": {
+          "md": "00fd119150d8",
+          "ts": "df2e9459f3ca",
+          "lean": "96ef3adc21d8",
+          "lean_statement": "a7b193773e73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:quantum-weyl-colour-swap (.md, -proof.md, and BraidKnotOctonion/QuantumWeylColourSwap.lean): verified all 27 basis-coordinate entries of Tw on V^{otimes 3} (V = K^3) match the .md table entry-for-entry over [CommRing K], and QOU.Braiding.QuantumWeylColourSwap.quantum_weyl_colour_swap bundles all 3 numbered items for IsUnit q — commutation with Jimbo braidings R12 and R23, singlet invariance Tw q (eps q) = eps q, and scalar-multiple-of-bare-swap exclusion implying q^2 = 1."
+      },
+      {
+        "field_hash": {
+          "md": "defaa4234aa2",
+          "ts": "df2e9459f3ca",
+          "lean": "96ef3adc21d8",
+          "lean_statement": "a7b193773e73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

@@ -508,6 +508,35 @@
         "severity": "minor",
         "evidence": "Item 1 stalls aloud: 'The rotation $t \\mapsto it$ converting the Laplace half-plane to the Fourier half-plane flips upon $i \\mapsto -i$.' The subject 'The rotation' is separated from its verb 'flips' by a nine-word participial, and 'flips upon' leaves it ambiguous whether the rotation, the correspondence, or the half-plane is what flips. Items 2 and 3 also carry substituted verbs that read as written-for-the-eye ('secures the CR orientation', 'equates to flipping').",
         "notes": "NOT FIXED (the ambiguity in 'flips upon' means any rewrite risks choosing a meaning the author did not intend). PROPOSED, if the intended reading is that the correspondence reverses: 'The Wick rotation t -> it carries the Laplace half-plane to the Fourier half-plane; replacing i by -i reverses that correspondence.' Also suggest 'fixes the CR orientation' for 'secures' and 'amounts to' for 'equates to'. SEPARATE FLAG: item 2 writes a BARE J ('The operator J : H -> H'), the third bare-J site I have hit in this chapter (with rem:generating-functions-solve-reeb-flow and prop:heisenberg-commutator); notation-collisions.md says 'We never write bare J'."
+      },
+      {
+        "field_hash": {
+          "md": "bcbcf81aba2c",
+          "ts": "a9cc9445cf3d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/quantum-observable-universes/i-as-braiding-orientation.md:3-4 still retains 'The rotation t |-> it converting the Laplace half-plane to the Fourier half-plane flips upon i |-> -i.' and 'The operator J : H -> H secures the CR orientation.'"
+      },
+      {
+        "field_hash": {
+          "md": "1de51f97b70d",
+          "ts": "a9cc9445cf3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Rewrote items 1-2 cleanly to remove awkward 'flips upon' and 'secures the CR orientation'."
       }
     ]
   }

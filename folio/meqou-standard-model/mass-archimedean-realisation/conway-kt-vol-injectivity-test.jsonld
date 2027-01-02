@@ -19,7 +19,9 @@
   ],
   "interprets": "papers/meqou-annexes/blocks/rem-transcendental-accounting",
   "cites": [
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/dimofte-gaiotto-gukov2013",
+    "references/livingston-moore-knotinfo"
   ],
   "tags": [
     "mutant-pair",

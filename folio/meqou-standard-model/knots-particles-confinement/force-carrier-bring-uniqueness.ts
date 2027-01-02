@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-genus-four-unique", "meqou-geometry-and-mass:lem:bring-map-euler-characteristic"],
+  uses: ["meqou-geometry-and-mass:prop:torus-knot-generators", "meqou-geometry-and-mass:lem:bring-map-euler-characteristic"],
   tags: [
     "force-carrier",
     "torus-knot",

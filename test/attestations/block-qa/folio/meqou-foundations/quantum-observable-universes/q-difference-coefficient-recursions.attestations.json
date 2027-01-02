@@ -1,0 +1,58 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/q-difference-coefficient-recursions",
+    "path": "folio/meqou-foundations/quantum-observable-universes/q-difference-coefficient-recursions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cb8726035a6a",
+          "ts": "2beec923d824",
+          "lean": "4f6887b1784a",
+          "lean_statement": "8165fe0756d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2fc8648c287d2eb07c0b65c7125b4c631cf3643a",
+        "evidence": "QOU.QBeta.QDifferenceLadder.ladder_recursions: rescale_eq_mul_iff, exists_ladder_without_recursion, weightedPowerSum_recursion",
+        "notes": "Items 1-3 of the narrative are the three conjuncts; the proof steps are back_steps, eq_zero_of_unit_differences and the evaluation at 1, and Vieta."
+      },
+      {
+        "field_hash": {
+          "md": "20c8f9bc7b3b",
+          "ts": "53abca7d718f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.QBeta.QDifferenceLadder.ladder_recursions: matches [CommRing R] exact (q^k-p_0)c_k identity, no constant-coefficient recursion for F(q xi)=(1-xi)F(xi), and finite-mode normalized recursion."
+      },
+      {
+        "field_hash": {
+          "md": "5c1d689b5351",
+          "ts": "c4bd31a09013"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

@@ -605,6 +605,23 @@
         "severity": "major",
         "evidence": "The block ends on a balanced two-clause summary placed as a closer: 'The rigid structure provides the integration; the Lagrangian endomorphism encodes the dynamics.' Both halves are already stated above ('Composing them with an inserted endomorphism produces the categorical trace', and Phi is introduced as 'the Lagrangian endomorphism'), so the sentence adds cadence rather than content.",
         "notes": "Proposed (not applied - the role-assignment reading may be wanted, and this is a definition block where the author's framing matters): drop the sentence and let the string-diagram sentence close the block; or, if the point is that no spacetime measure enters, say that directly, as sec:categorical-action-intro already does ('The rigid duality supplies the trace; no spacetime measure is invoked') - as it stands the two blocks carry the same aphorism twice."
+      },
+      {
+        "field_hash": {
+          "md": "3593da577686",
+          "ts": "6060e1dd8b98",
+          "lean": "0f66706add9d",
+          "lean_statement": "a6ac4b3b9d27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): the aphoristic closer 'The rigid structure provides the integration; the Lagrangian endomorphism encodes the dynamics.' was replaced by the finite-rank truncation clause (2026-12-28, qou-z3rb)."
       }
     ],
     "trap-meta-commentary": [

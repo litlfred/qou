@@ -15,7 +15,7 @@
   "title": "Seifert genera of the trefoil and the cinquefoil",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel",
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "text": "bring-trefoil-cinquefoil-channel-proof.md",
   "provenance": "authored"

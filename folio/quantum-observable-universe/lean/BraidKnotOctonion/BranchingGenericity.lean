@@ -188,9 +188,19 @@ theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
     · rw [if_pos hadd, addCellOrSelf_of hadd]
       have hrν : (addCell μ (a, μ.rowLen a) hadd).colLen 0 ≤ r :=
         le_trans (colLen_zero_addCell_le hadd) (by simp only [max_le_iff]; omega)
-      exact schurPrincipal_addCell_eq Q hQ0 hadd hi hrμ hrν
-        (hookProd_ne_zero hgen μ) (hookProd_ne_zero hgen _)
-        (levelConst_ne_zero hgen r) (rowColProd_ne_zero hgen hi μ)
+      have hadd_eq := schurPrincipal_addCell_eq Q hQ0.isUnit hadd hi hrμ hrν
+        (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
+        (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
+        (levelConst_ne_zero hgen r).isUnit
+        (fun j hj => (one_sub_pow_ne_zero hgen (by
+          dsimp only at hj ⊢
+          rw [Finset.mem_Ico] at hj
+          have := betaR_lt (μ := μ) (r := r) (by omega : a < j) hj.2; omega)).isUnit)
+        (fun j hj => (one_sub_pow_ne_zero hgen (by
+          dsimp only at hj ⊢
+          rw [Finset.mem_range] at hj
+          have := betaR_lt (μ := μ) (r := r) hj hi; omega)).isUnit)
+      simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hadd_eq
     · rw [if_neg hadd]
       obtain ⟨hpos, heq⟩ := not_isAddableCell_rowEnd μ hadd
       rw [Finset.prod_div_distrib, qratio_prod_eq_zero_of_not_addable Q hpos hi heq,

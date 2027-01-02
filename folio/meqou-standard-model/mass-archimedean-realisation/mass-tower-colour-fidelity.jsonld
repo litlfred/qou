@@ -12,11 +12,12 @@
   ],
   "label": "def:mass-tower-colour-fidelity",
   "kind": "definition",
-  "title": "The mass tower in the colour--fidelity chart",
+  "title": "The binding cost in the colour--fidelity chart",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
     "papers/meqou-standard-model/blocks/prop-mtower-verma-origin",
-    "papers/meqou-standard-model/blocks/def-mtower-slot-ratio"
+    "papers/meqou-standard-model/blocks/def-mtower-slot-ratio",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "tags": [
     "mass-tower",

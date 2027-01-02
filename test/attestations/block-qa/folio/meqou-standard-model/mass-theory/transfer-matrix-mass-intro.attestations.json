@@ -477,6 +477,20 @@
         "severity": "minor",
         "evidence": "Block titles are used as bare noun adjuncts, producing chains that parse on the page and stall aloud: \"The Charge-mass duality via the Frobenius pairing remark records the resulting Frobenius duality\"; \"The Topological ansatz and field character remark records mass behaviour under change of knot ansatz\"; \"The Constituent and composite Markov-trace agreement lemma establishes the coincidence between the two factorisations\". In each the reader must find the head noun (remark / lemma) at the end of a five-to-eight-word title before the sentence resolves.",
         "notes": "Structural (a whole paragraph, and the titles are cross-references). Proposed: quote or link the titles rather than inlining them as adjuncts - e.g. \"The remark on charge-mass duality via the Frobenius pairing records ...\" - which restores the head noun to the front of each clause."
+      },
+      {
+        "field_hash": {
+          "md": "c7a3d76974a2",
+          "ts": "c9cb42fa47c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten into fluent section prose with properly linked head nouns; all bare-title-as-adjunct noun chains were removed."
       }
     ]
   }

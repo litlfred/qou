@@ -8,10 +8,10 @@ $$
   = 136.823.
 $$
 
-The force-carrier generators $T_{2,9}$ and $T_{3,5}$ ([force identification](#meqou-standard-model:rem:force-knot-identification)) dictate the crossing numbers $9$ and $10$. The Descartes aether deformation parameter fixes the $q$-integers.
+The crossing numbers $9$ and $10$ are those of $T_{2,9}$ and $T_{3,5}$, the two torus knots of genus $4$; that these knots set the coupling is an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}). The Descartes aether deformation parameter fixes the $q$-integers.
 
 **Conjectured correction.**
-The leading correction to the bare formula is additive. Conditionally on the conjectured identification of the :refterm[photon]{#meqou-standard-model:photon} infrared zero-mode on :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)), it is the zero-mode density of Bring's surface:
+The leading correction to the bare formula is additive. Conditionally on the conjectured identification of the :refterm[photon]{#meqou-standard-model:photon} infrared zero-mode on :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([photon IR zero-mode](#rem:photon-ir-zero-mode-bring)), it is the zero-mode density of Bring's surface:
 
 $$
   \alpha_{\mathrm{EM}}^{-1}(q) = q \cdot [9]_q \cdot [10]_q + \frac{2}{3\pi},
@@ -63,3 +63,5 @@ At $q = q_0$, this derivative is approximately $-20$. A $1\%$ shift in $q$ drive
 See [Table 2](#tbl:fine-structure-observation-table2-data).
 
 The aether deformation parameter $q_0$ is overdetermined: the electromagnetic coupling, the mass ratios and the decay rates each determine it independently. They do not converge on an identical value, and the residual spread is informative rather than noise. The electromagnetic and proton-mass determinations agree to sub-ppb, while the muon ratio sits some $11.5$ ppb away, a discrepancy far larger than either determination's own precision, and the reason the experimental pin is taken on the proton.
+
+**Quasar many-multiplet and molecular $\mathrm{H}_2/\mathrm{CH}_3\mathrm{OH}$ coupled drift bounds.** Because $\alpha_{\mathrm{EM}}(q)$ and the proton-to-electron mass ratio $\mu(q) = m_p/m_e$ both descend from the single parameter $q$, any cosmological drift $\Delta q/q_0$ forces the rigid coupled slope ratio $R_{\mathrm{QOU}} = \kappa_\mu / \kappa_\alpha = +3.0727$. Across quasar absorption systems ($z = 0.685\text{--}7.085$), combining VLT/ESPRESSO many-multiplet bounds with molecular $\mathrm{H}_2$ and $\mathrm{CH}_3\mathrm{OH}$ radio/optical transitions locks $|\Delta q/q_0| < 5.13 \times 10^{-9}$ ($1{,}071\times$ sharper than JWST optical lines) and falsifies the historical Webb--King spatial dipole by a factor of $55\times$ to $201\times$ in the molecular channel.

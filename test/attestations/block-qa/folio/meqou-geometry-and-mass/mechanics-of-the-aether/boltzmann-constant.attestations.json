@@ -93,6 +93,23 @@
         "severity": "major",
         "evidence": "k_B T_{\\mathrm{phys}} \\;=\\; \\hbar_q \\;=\\; \\frac{q-1}{q}",
         "notes": "The proposition mixes a definitional statement with an interpretative physical equivalence between thermal energy and the quantum deformation parameter."
+      },
+      {
+        "field_hash": {
+          "md": "10f705c7c192",
+          "ts": "5d68519a030e",
+          "lean": "926be6391827",
+          "lean_statement": "428018a70e43"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): .ts manifest is kind definition (def:boltzmann-constant, motivation moved to rem:boltzmann-constant-motivation); voice-statement-no-interpretation has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "fit-section-chapter": [
@@ -219,6 +236,23 @@
         "severity": "minor",
         "notes": "Proposition has no corresponding proof block.",
         "evidence": "Proposition has no corresponding proof block."
+      },
+      {
+        "field_hash": {
+          "md": "10f705c7c192",
+          "ts": "5d68519a030e",
+          "lean": "926be6391827",
+          "lean_statement": "428018a70e43"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): .ts manifest is kind definition (def:boltzmann-constant, filed as definition by owner ruling 2026-11-15); wall-side-proof has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-narrative-lean-equiv": [

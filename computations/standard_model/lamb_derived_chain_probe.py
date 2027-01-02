@@ -80,6 +80,7 @@ def main() -> None:
     }
     out = {
         "q0Anchor": "independent",
+        "q0AnchorReason": "pure QED/python-flint H 2S1/2-2P1/2 Lamb-shift derived chain at classical coupling; never reads q0",
         "description": "H 2S1/2-2P1/2 Lamb shift: derived chain, leading order plus the alpha(Z alpha)^5 "
                        "vacuum-polarisation (5 pi/48) and real-state self-energy ((139/32 - 2 ln 2) pi) terms",
         "producer": "computations/standard_model/lamb_derived_chain_probe.py",
@@ -121,7 +122,7 @@ def main() -> None:
         "checks": {k: bool(v) for k, v in checks.items()},
         "allPassed": all(checks.values()),
     }
-    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python-flint", q0_anchor="independent")
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python-flint", q0_anchor="independent", q0_anchor_reason=out["q0AnchorReason"])
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(out, indent=2, ensure_ascii=False))
 

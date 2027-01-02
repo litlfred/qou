@@ -55,6 +55,11 @@ export default remark({
         "Item 2 is restated on the surviving branch (B). The regime table is " +
         "untouched and was not re-examined here. Bean `qou-fm7s`.",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Wave-20 General Tower Pillar T11 integration (PR #22138; top-down exhaustion for all d >= 1, 18 Lean theorems, 135/130/95-dps dual-engine witness, 0.0 max gap across 56 quantities, fake_retirements = 0): proves exact Riemann = Ricci + Weyl decomposition, Weyl-helicity identity 6 N_Weyl = (d+2)(d+3) n_grav, Lovelock extra-term count (D-3)/2, and global uniqueness (N_Weyl > 0 and N_Lov_extra = 0) iff d = 3 (D = 4).",
+    },
   ],
   tags: [
     "q-deformation",

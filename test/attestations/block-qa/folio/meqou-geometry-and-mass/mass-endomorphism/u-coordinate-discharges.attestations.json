@@ -657,6 +657,23 @@
         "severity": "minor",
         "evidence": "The block offers 'the relation q . (q - q^{-1}) = u - 1 constitutes a NON-TRIVIAL rational identity closed by field_simp + ring' as its worked example of substantive (as against vacuous) content. Under the block's own substitution u = q^2 that identity is q^2 - 1 = q^2 - 1. Calling it non-trivial is the kind of claim the vacuity discipline exists to catch, and it is the example the block chose to lead with.",
         "notes": "proposed: drop 'non-trivial', or lead with b^2 = (u^2+u+1)/(u+1)^2, which genuinely requires the substitution to state without a square root. Not applied - it recharacterises the block's own claim."
+      },
+      {
+        "field_hash": {
+          "md": "e30420e0a12a",
+          "ts": "0024d5c5ef16",
+          "lean": "7877cebb8f74",
+          "lean_statement": "b52b50f44c38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of u-coordinate-discharges.md: rewritten soberly ('The reason it vanishes is the relation q * (q - q^{-1}) = u - 1.'); 'constitutes a non-trivial rational identity' removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

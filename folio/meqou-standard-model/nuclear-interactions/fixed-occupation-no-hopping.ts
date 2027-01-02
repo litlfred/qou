@@ -5,7 +5,7 @@ export default proposition({
   title: "If one site has a fixed number of nucleons, a hop to it has no component between such states",
   lean: { ref: "qou:QOU.Nuclear.PackedNetwork.fixed_occupation_every_item" },
   proofs: ["prf:fixed-occupation-no-hopping"],
-  uses: ["conj:site-packed-charge"],
+  uses: ["def:site-packed-charge"],
   tags: ["bond-network", "fermion", "hopping", "exchange"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.Nuclear.PackedNetwork.fixed_occupation_every_item (QOU/Nuclear/FixedOccupationEveryItem.lean); before, it named hop_compression only. Axioms propext, Classical.choice, Quot.sound at most. Issue #21324." },

@@ -19,7 +19,7 @@ $$
          \;\subseteq\; \mathcal{P}_n,\;}
 $$
 
-*and the inclusion is sharp at every depth — for each $n \geq 1$
+*and the inclusion is sharp at every depth: for each $n \geq 1$
 there exists a grouplike $g \in G^{(n)} \setminus G^{(n-1)}$ whose
 $\tau_{\mathrm{arch}}$-image generates a non-trivial class in
 $\mathcal{P}_n / \mathcal{P}_{n-1}$.*
@@ -54,25 +54,25 @@ $n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
 part of the weight-$n$ periods spanned by classical polylogarithms and their
 products.
 
+**What is known.** For $n = 1$ the number-theoretic input of sharpness is classical: $\log 2$ is transcendental by Lindemann, and
+Baker's theorem gives the independence over $\overline{\mathbb{Q}}$ of logarithms of algebraic numbers that are
+independent over $\mathbb{Q}$. For $n \ge 2$ sharpness is open. Not even the irrationality of most of the values is
+known.
+
+**An open point in the inclusion.** The filtration contains $\exp_q$. Its classical values at algebraic numbers
+other than $0$ are transcendental, and $e$ is not expected to be a period. So the inclusion can hold only if
+$\tau_{\mathrm{arch}}$ does not produce such values from $\exp_q$, and this has to be part of the definition.
+
 **Structural content of the statement**
 
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
-into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#meqou-foundations:prop:categorical-laplace-unique),
-[`q-resolvent`](#meqou-foundations:def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
-What it does *not* yet pin down is **which algebraic relations on
-$\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
-present conjecture supplies the structural answer:
-
-- A relation $R(g_1,\dots,g_m) = 0$ among grouplikes survives
-  $\tau_{\mathrm{arch}}$ iff *all $g_i$ live in the same depth $G^{(n)}$
-  and the relation is an algebraic identity in the cellular structure of
-  $H_n(q)$* (provable over $\mathbb{Z}[q^{\pm 1}]$).
-- A relation that crosses depth or invokes a transcendental
-  identity among periods (e.g. the Bloch–Wigner 5-term relation,
-  hyperbolic gluing equations) is an **archimedean accident** — it
-  holds only in $\mathbb{R}$, not over $\mathcal{H}_q$ generically.
+into algebra. The categorical analog already in this paper ([Uniqueness of the categorical Laplace transform](#meqou-foundations:prop:categorical-laplace-unique),
+[`q-resolvent`](#meqou-foundations:def:q-resolvent)) does exactly this for $\mathcal{H}_q$.
+An algebraic identity over $\mathbb{Z}[q^{\pm 1}]$ holds in every realisation. A further question, not part of the
+conjecture, is which relations among the real values come from relations in $\mathcal{H}_q$. Identities that look
+archimedean can have such a source. The five-term relation of the dilogarithm is the limit $q \to 1$ of a
+[pentagon that holds for generic $q$](#prop:dim-master-pentagon).
 
 **Surreal envelope**
 
@@ -86,7 +86,7 @@ $$
 $$
 
 Surreal infinitesimals $1/\omega^k$ sit at depth $k$ as *literal*
-infinitesimal scaling factors — there is no recourse to distributions
+infinitesimal scaling factors; there is no recourse to distributions
 or limits. The "delta at depth $n$" of graded Mikusiński is the
 surreal element $1/\omega^n$, and $\mathrm{std}$ collapses each layer
 to its archimedean image.
@@ -123,10 +123,10 @@ period theory:
   $Z(H_n(q))$ directly by the partition maximum hook length
   $\max_{\square \in \lambda} h(\square)$ gives a filtration on central
   idempotents that is separate both from the word-level curvature rank,
-  which [gives every standard basis word rank $\infty$](#prop:curvature-rank-no-gb-stratification)
+  which [gives every standard basis word rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank)
   and so indexes no filtration of $H_n(q)$, and from the iterated-integral depth $G^{(n)}$ used
-  here. Their precise relationship — e.g. whether amphichiral
-  self-conjugate cells correspond to *even* iterated-integral depths —
+  here. Their precise relationship (for instance, whether amphichiral
+  self-conjugate cells correspond to *even* iterated-integral depths)
   remains open.
 - *Graded Titchmarsh.* At which iterated-integral depth does the
   $*_q$-product on $\mathcal{H}_q$ first acquire zero divisors?

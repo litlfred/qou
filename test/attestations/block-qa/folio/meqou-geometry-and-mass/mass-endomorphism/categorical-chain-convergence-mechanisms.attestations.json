@@ -100,6 +100,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[full review 2026-11-21; md changed] The md now opens with a conditional banner, 'conditional on exponential decay of the archimedean brane-tower truncation remainder' (conj:archimedean-remainder-exponential-decay). That is the right shape, but section 3b-cond is not met. The conjecture is not in uses[] (only prop:q-beta-categorical-precision-ladder is), and the Lean carries no class hypothesis for it. The Lean is unchanged. Mechanism 1 is still only the geometric-ratio algebra of a defined bound. Mechanism 2 still defines stab as t -> t*z and concludes tr(K1 disjoint K2) = tr(K1) tr(K2) z^k, which contradicts the statement's tr(K1) tr(K2): the normalised Ocneanu trace is multiplicative with no z^k."
+      },
+      {
+        "field_hash": {
+          "md": "b8b9de3f240b",
+          "ts": "be8f82bc2f80",
+          "lean": "ff48574414e9",
+          "lean_statement": "496c9ffa6e5f"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:categorical-chain-convergence-mechanisms); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

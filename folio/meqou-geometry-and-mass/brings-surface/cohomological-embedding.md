@@ -1,6 +1,6 @@
 Which torus knots embed on the moduli surface $\Sigma_g$ is decided by their Seifert genus. Under the admissibility hypotheses in (iv) this forces $g = 4$, with six embeddable knots whose evaluations span at most $4$ of the $5$ irreducible characters of $H_2(q) \oplus H_3(q)$.
 
-**(i)** *Embeddability criterion.* A torus knot $T_{r,s}$ with $\gcd(r, s) = 1$ is called embeddable on $\Sigma_g$, and admits a representation in $\mathbf{C}$, when the genus of its minimal Seifert surface does not exceed the genus of $\Sigma_g$:
+**(i)** *Embeddability criterion.* A torus knot $T_{r,s}$ with $\gcd(r, s) = 1$ is called embeddable on $\Sigma_g$, and admits a representation in $\mathbf{C}$, when a Seifert surface of smallest genus embeds in $\Sigma_g$. [This holds exactly when](#prop:torus-knot-generators)
 $$
   g\bigl(\mathrm{Seifert}(T_{r,s})\bigr)
   =  \frac{(r-1)(s-1)}{2}  \leq  g .

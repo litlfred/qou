@@ -53,6 +53,23 @@
         },
         "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
         "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "aa28ec002cb1",
+          "ts": "f952785c9556",
+          "lean": "22f675655fcc",
+          "lean_statement": "c157a80a6e67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against HeckeTemperleyLieb/TLExceptionalStatement.lean :: exceptional_algebras over {K : Type u} [CommRing K]: under invertible q, iota^2 = -1, delta = q^2 + q^{-2}, invertible [1]..[k+1] and 2(k+2), [k+2]=0, and (-q^2)^{k+2}=-1, constructs commutative separable algebras V_0 + V_6 at k=10 (E_6) and V_0 + V_10 + V_18 + V_28 at k=28 (E_8).",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
       }
     ]
   }

@@ -10,7 +10,7 @@ export default theorem({
   uses: [
     "prop:seniority-alpha-preformation-and-qalpha-split",
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
-    "conj:star-homogenized-one-cell-kinetic-binding",
+    "def:star-homogenized-one-cell-kinetic-binding",
   ],
   cites: [
     "gamow1928",

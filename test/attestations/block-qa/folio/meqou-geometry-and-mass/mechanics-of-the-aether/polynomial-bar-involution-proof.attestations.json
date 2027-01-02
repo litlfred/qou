@@ -610,6 +610,21 @@
         "severity": "minor",
         "evidence": "Closing paragraph opens 'Polynomial-level work is **complete** - every theorem here has a narrative proof above and a sorry-free Lean proof in the sibling.' This is a status announcement about the work rather than mathematics, and it duplicates the .ts authorNotes entry ('Polynomial-level truncation work is sorry-free') - AGENTS.md 4d puts status in authorNotes, not prose.",
         "notes": "PROPOSED (not applied - the following 'Future extensions' sentence depends on the paragraph): delete the first sentence, keep 'Future extensions: ...'."
+      },
+      {
+        "field_hash": {
+          "md": "db6e0487c3e9",
+          "ts": "3e364d1406e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of polynomial-bar-involution-proof.md: rewritten into a 4-step mathematical narrative proof; 'Polynomial-level work is complete...' status announcement moved to authorNotes.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

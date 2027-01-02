@@ -352,19 +352,19 @@
       },
       {
         "field_hash": {
-          "md": "bc5e99b3dd18",
-          "ts": "8572212507e0",
+          "md": "6c56bdfa4ab0",
+          "ts": "eaf206dc5364",
           "lean": "fbe541aeb661",
           "lean_statement": "1be8232da3c7"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:agreement-rereview-22488",
           "version": "v1"
         },
-        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Only the name changed: weak ratio and coordinates -> pair ratio and coordinates. The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

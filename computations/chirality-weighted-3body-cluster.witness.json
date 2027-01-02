@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:54.791497+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T22:54:10.664264+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "durationMs": 0,
   "computation": "chirality-weighted-3body-cluster",
   "scriptFile": "chirality_weighted_3body_cluster_probe.py",
-  "scriptHash": "e3c28980673d",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "3c66ad7ac71a",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

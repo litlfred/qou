@@ -176,6 +176,20 @@
         "severity": "minor",
         "evidence": "'The substrate-level mass machinery has been assembled in full.' — an unqualified completeness claim closing a chapter whose own corpus status has open items (per AGENTS.md the Delta_lambda many-body MAGNITUDE is open, the c_k ladder is un-re-derived under the canonical convention D, and 1 of 5 scoreable L2 targets is met). 'In full' is the strongest word available and the least supported.",
         "notes": "FIXED INLINE (prose only, one sentence, no math): 'The substrate-level mass machinery has been assembled in full.' -> 'The substrate-level mass machinery has been assembled.' A trailing space at that line end was removed with it. The claim that remains is what the chapter supports. Delimiter balance re-checked: 0 display delimiters, even."
+      },
+      {
+        "field_hash": {
+          "md": "fd53656295e9",
+          "ts": "ed699459f356"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten into two sober chapter-closing paragraphs; 'assembled in full' removed."
       }
     ],
     "trap-nonspeakable": [

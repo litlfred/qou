@@ -29,9 +29,15 @@ the deformation-gap audit proved is not a combinatorial object (beaned separatel
 from __future__ import annotations
 
 import hashlib
-import json
 import subprocess
+import sys
 from pathlib import Path
+
+for _qou_anc in Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -157,12 +163,12 @@ def main() -> None:
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    _atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nverdict: {witness['verdict']}")
     print(f"witness: {out}")
     if not all_ok:

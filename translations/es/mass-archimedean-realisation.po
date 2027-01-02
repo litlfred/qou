@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.849Z\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr "Resumación de $\\varphi_q$, estructura de polos despejados y descomposiciones graduadas de residuos"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:409
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr "Configuración de ligadura en el éter, inserción del trébol y cierres canónicos de cadenas tóricas"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:16
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr "Realización arquimediana ($\\tau_{\\mathrm{arch}}$) y volumen hiperbólico de Kashaev"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:472
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr "Cierres canónicos de enlaces y recursión de cumulantes por subconjuntos"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:746
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr "Compléments sur la filtration de Vassiliev: Complementos sobre torres de masa"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:818
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
+msgstr "Compléments sur les bases cristallines: Complementos sobre bases cristalinas"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:780
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr "Compléments sur les éléments de Jucys-Murphy: Complementos sobre duales de programación lineal"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:152
+msgctxt "title"
+msgid "Crossings, monodromy and cocentre descent"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:394
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr "Duplicación ciclotómica de hebras y el testigo de Verlinde de nivel dos en $\\zeta_8$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:357
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr "Partes imaginarias del trilogaritmo ciclotómico y sumas orbitales de Clausen"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:451
+msgctxt "title"
+msgid "Deformed Exchange Criticality and Frobenius LP-Dual Extraction"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:89
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr "Invariancia de la torre de color enmarcada y estados de masa con valores en $K_0$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:338
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr "Equivalencia entre Habiro y residuos, factorización borromea en $h^4$ y puentes de Pochhammer"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:708
+msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr "Cocientes mesónicos de Hecke–Seifert y el conector muon–electrón en $B_3$ de Artin"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:119
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr "Pegado de tetraedros ideales, cuerpos de formas y concavidad de Rivin"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:432
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr "Factores de nudo filtrados por jets, apareamiento de Wigner y comparaciones de masas de isótopos ligeros"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:184
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr "Cotas de cola de la torre de jets, conmutación de pares trazados y residuos uniformes"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:547
+msgctxt "title"
+msgid "Joint-tower confinement and nucleon addition"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:376
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr "Racionalidad de Tate–Jonquière y síntesis de dimensiones ciclotómicas a toda profundidad"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:204
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr "Rejilla de convolución indizada por nudos e inversión de Fourier no conmutativa"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:263
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr "Pesos de fibra de Koide, la torre de masas leptónicas y paridad de Donaldson–Thomas"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:483
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
+msgstr "Invariancia del dual de PL y elementos centrales de Jucys–Murphy"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:64
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr "Cocientes de ranura en la torre de Markov, logaritmos de trazas de Jackson e identidades de Rothe bilaterales"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:251
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr "Resumación de cocientes de trazas de Markov y ascenso recursivo"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:733
+msgctxt "title"
+msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
+msgstr "Problemas abiertos: estructura de la torre de masas y base cristalina"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:627
+msgctxt "title"
+msgid "Parity Classification, Atomic Atlas, and Discrepancy Resolution"
+msgstr "Clasificación por paridad, atlas atómico y resolución de discrepancias"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:42
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr "Factorización de períodos a través de $\\tau_{\\mathrm{arch}}$ y testigos estratificados por profundidad"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:687
+msgctxt "title"
+msgid "Physical Spectrum: Hadron Masses, Binding ($\\operatorname{Re}\\mathfrak{V}$), and Decay ($\\operatorname{Im}\\mathfrak{V}$)"
+msgstr "Espectro físico: masas hadrónicas, enlace ($\\operatorname{Re}\\mathfrak{V}$) y desintegración ($\\operatorname{Im}\\mathfrak{V}$)"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:223
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr "Desplazamientos fotónicos de Pieri, límites dilogarítmicos y cierre de Bloch borromeo"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:507
+msgctxt "title"
+msgid "Plancherel Knot-Factor and Mass-Tower Closure"
+msgstr "Factor de nudo de Plancherel y clausura de la torre de masas"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:4
+msgctxt "title"
+msgid "Post-Wall Archimedean Period and Three-Calibration Realisation"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:616
+msgctxt "title"
+msgid "Pre-Archimedean Mass and Binding Derivation Synthesis"
+msgstr "Síntesis prearquimediana de la derivación de la masa y del enlace"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:134
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr "Identidades de cinco términos de Rogers–Abel, residuos de integrales de estados y poli-jets"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:300
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr "Positividad de masas de Schur–Weyl y sumas de residuos ciclotómicos"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:666
+msgctxt "title"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
+msgstr "Fórmula de masa de seis términos, isoespín cristalino y dualidad de antípoda"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "The $\\alpha_k$ Derivation Procedure"
+msgstr "El procedimiento de derivación de $\\alpha_k$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:598
+msgctxt "title"
+msgid "The Littlewood–Richardson Tensor Character Bridge"
+msgstr "El puente de caracteres tensoriales de Littlewood–Richardson"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:646
+msgctxt "title"
+msgid "The Partition-Sum Proton Residual and Pair-Graph Regimes"
+msgstr "El residuo protónico de la suma sobre particiones y los regímenes de grafos de pares"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:719
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr "Ligadura de tres canales en la torre de branas y el atlas de masas para $Z = 1$–$20$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:562
+msgctxt "title"
+msgid "Wenzl Bridge, Cyclotomic Factorisation, and Explicit $\\alpha_k$"
+msgstr "Puente de Wenzl, factorización ciclotómica y $\\alpha_k$ explícito"

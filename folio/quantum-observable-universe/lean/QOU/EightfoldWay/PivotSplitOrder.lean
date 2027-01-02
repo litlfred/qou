@@ -8,11 +8,11 @@ import Mathlib.Tactic.LinearCombination
 Target: Step 2 of `prf:flavor-split-aether`
 (`mass-theory/flavor-split-substrate-proof.md`), which sets
 
-    (μ_d − μ_u) / μ_avg  ≈  h² · ħ_q / √q,      h = q − q⁻¹,  ħ_q = (q − 1)/q,
+    (μ_d − μ_u) / μ_avg  ≈  h² · ħ_q · t⁻¹,      h = q − q⁻¹,  ħ_q = (q − 1)/q,
 
-as a fitted ansatz (selection against the target). This file asks whether the
-corpus already derives that quantity. It does **not**; the file records why, in
-three exact statements. No measured number appears.
+with `t` a unit and `t² = q`, as a fitted ansatz (selection against the target).
+This file asks whether the corpus already derives that quantity. It does **not**;
+the file records why, in three exact statements. No measured number appears.
 
 Setting (all on main):
 
@@ -31,8 +31,8 @@ Setting (all on main):
    `m_p = ρ · m_n`, then `(μ_d − μ_u)/μ_avg = 6(1 − ρ)/(1 + ρ)` exactly.
    With the pivot ratio `ρ = q^{±2}` this is `∓6 (q² − 1)/(q² + 1)`.
 2. `pivotSplit_bar_odd` — that split is **exactly** bar-odd, `g(q⁻¹) = −g(q)`.
-   `ansatz_bar` — the ansatz is not: `f(q⁻¹) = −q² f(q)` (in `t = √q`:
-   `f(t⁻¹) = −t⁴ f(t)`). This settles condition (a) of Step 2 in Lean.
+   `ansatz_bar` — the ansatz is not: with `f` as in 3 and `t` a unit with `t² = q`,
+   `f(t⁻¹) = −t⁴ f(t)`. This settles condition (a) of Step 2 in Lean.
 3. `ansatz_ne_pivotSplit` — **no pivot power gives the ansatz.** For every
    `c ≠ 0` and every `m ≥ 1`, the rational functions `c (t^m − 1)/(t^m + 1)`
    and `f(t) = (t⁴ − 1)²(t² − 1)/t⁷` differ. Reason: the ansatz has a triple
@@ -104,7 +104,7 @@ theorem pivotSplit_bar_oddR (q : K) (hq : IsUnit q) (hq2 : IsUnit (1 + q ^ 2)) :
   rw [hw]
   linear_combination (-6 * ri (1 + q ^ 2) * (q * ri q + 1)) * e
 
-/-- The Step-2 ansatz in `t = √q`: `h² ħ_q /√q = (t⁴ − 1)²(t² − 1)/t⁷`, with the
+/-- The Step-2 ansatz in `t`, a unit with `t² = q`: `h² ħ_q t⁻¹ = (t⁴ − 1)²(t² − 1)/t⁷`, with the
 division read as `Ring.inverse`. -/
 noncomputable def ansatz (t : K) : K :=
   (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) * ri (t ^ 7)
@@ -129,54 +129,6 @@ theorem ansatz_barR (t : K) (ht : IsUnit t) :
     + ri t^7)) * e
 
 end RingForms
-
-/-! ### The same statements over a field -/
-
-section FieldForms
-
-variable {K : Type*} [Field K]
-
-theorem pivotSplit_eq_div (q : K) : pivotSplit q = 6 * (1 - q ^ 2) / (1 + q ^ 2) := by
-  rw [pivotSplit, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-theorem ansatz_eq_div (t : K) : ansatz t = (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) / t ^ 7 := by
-  rw [ansatz, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- From a nucleon ratio `m_p = ρ · m_n` and additive strands, the per-quark
-split is `6(1 − ρ)/(1 + ρ)`. -/
-theorem perQuark_split_of_nucleon_ratio [CharZero K]
-    (U D A ρ : K) (hp : 2 * U + D = ρ * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hρ : 1 + ρ ≠ 0) :
-    (D - U) / ((U + D) / 2) = 6 * (1 - ρ) / (1 + ρ) := by
-  have h := perQuark_split_of_nucleon_ratioR U D A ρ hp hn hA.isUnit hρ.isUnit
-  simp only [Ring.inverse_eq_inv'] at h
-  rw [div_div_eq_mul_div, div_eq_mul_inv, div_eq_mul_inv]
-  exact h
-
-/-- Pivot ratio `ρ = q²` substituted into the inversion. -/
-theorem perQuark_split_pivot [CharZero K]
-    (U D A q : K) (hp : 2 * U + D = q ^ 2 * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hq2 : 1 + q ^ 2 ≠ 0) :
-    (D - U) / ((U + D) / 2) = pivotSplit q :=
-  (perQuark_split_of_nucleon_ratio U D A (q ^ 2) hp hn hA hq2).trans (pivotSplit_eq_div q).symm
-
-/-- The pivot split is exactly bar-odd. -/
-theorem pivotSplit_bar_odd (q : K) (hq : q ≠ 0)
-    (hq2 : 1 + q ^ 2 ≠ 0) : pivotSplit q⁻¹ = -pivotSplit q := by
-  simpa only [Ring.inverse_eq_inv'] using pivotSplit_bar_oddR q hq.isUnit hq2.isUnit
-
-/-- The ansatz written from its factors: `h = (t⁴−1)/t²`, `ħ_q = (t²−1)/t²`. -/
-theorem ansatz_eq_factors (t : K) (_ht : t ≠ 0) :
-    ansatz t = ((t ^ 4 - 1) / t ^ 2) ^ 2 * ((t ^ 2 - 1) / t ^ 2) / t := by
-  rw [ansatz_eq_factorsR]
-  simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- Condition (a) of Step 2 fails: the ansatz is bar-odd only up to `t⁴ = q²`. -/
-theorem ansatz_bar (t : K) (ht : t ≠ 0) :
-    ansatz t⁻¹ = -(t ^ 4) * ansatz t := by
-  simpa only [Ring.inverse_eq_inv'] using ansatz_barR t ht.isUnit
-
-end FieldForms
 
 /-! ## 3. Order of vanishing at `t = 1` -/
 

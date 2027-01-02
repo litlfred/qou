@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The full photon-to-atom derivation chain",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon"
+    "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon",
+  "interprets": "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon",
   "tags": [
     "derivation-chain",
     "summary",

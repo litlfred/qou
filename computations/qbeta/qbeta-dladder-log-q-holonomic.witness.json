@@ -536,12 +536,14 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "2c3b6a630ee9",
-  "scriptCommitSha": "649f38233cf48a21108edf833579df29cd98f085",
-  "commitSha": "649f38233cf48a21108edf833579df29cd98f085",
+  "scriptFile": "qbeta_dladder_log_q_holonomic_probe.py",
+  "scriptHash": "fa294ada953d",
+  "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "engine": "sympy",
-  "computedAt": "2026-07-14T01:25:56.025419+00:00",
-  "durationMs": 84207,
+  "computedAt": "2027-01-02T14:57:36.643196+00:00",
+  "durationMs": 10100,
   "engineVersion": "sympy 1.14.0",
-  "scriptFile": "qbeta_dladder_log_q_holonomic_probe.py"
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

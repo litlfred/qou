@@ -1,7 +1,7 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -24,12 +24,15 @@ import Mathlib.Tactic.Ring
    *Reading, not proved here:* in the Fukuma–Hosono–Kawai lattice state sum (triangles carry the
    trace of a product, dual edges carry the inverse pairing), a 1 → 3 split inserts this element
    (Lauda–Pfeiffer's window element). Snyder proves 1 → 3 invariance from the normalisation
-   `Tr(1) = dim A`, which is the case `t_λ ∝ d_λ`. Linear algebra over a field; no physical input.
+   `Tr(1) = dim A`, which is the case `t_λ ∝ d_λ`. Ring-first kernel sum over a commutative ring;
+   no physical input.
 
 ## References
 * M. Fukuma, S. Hosono, H. Kawai, Commun. Math. Phys. 161 (1994) 157–176, arXiv:hep-th/9212154.
 * N. Snyder, *Mednykh's formula via lattice topological quantum field theories*, arXiv:math/0703073.
 -/
+
+set_option autoImplicit false
 
 namespace MathlibExt.Electrical.TetFlipWindow
 
@@ -97,26 +100,66 @@ theorem fold_hinge_spine_opposite : ({1, 2} : Finset (Fin 4))ᶜ = {0, 3} := by 
 
 /-! ## 2. The window element -/
 
+section Window
+
 variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Matrix unit `E_ij`. -/
-def unit (i j : n) : Matrix n n K := Matrix.of fun a b => if a = i ∧ b = j then 1 else 0
+/-- Basis unit kernel `E_{i,j} : n → n → K` taking `1` at `(i, j)` and `0` elsewhere. -/
+def unit (i j : n) (a b : n) : K := if a = i ∧ b = j then 1 else 0
 
-/-- **Window element of `Mat(n)` for the trace `t · tr`**, with `u = t⁻¹`. -/
-theorem window_eq (u : K) :
-    ∑ i : n, ∑ j : n, unit i j * (u • unit j i) = ((Fintype.card n : K) * u) • (1 : Matrix n n K) := by
-  ext a b
-  simp only [Matrix.sum_apply, Matrix.mul_apply, Matrix.smul_apply, unit, Matrix.of_apply,
-    Matrix.one_apply, smul_eq_mul]
+/-- Identity kernel `δ_{a,b} : n → n → K`. -/
+def kernelId (a b : n) : K := if a = b then 1 else 0
+
+/-- Convolution product `(X ⋆ Y)(a, b) = ∑ k, X a k * Y k b` of two `n × n` kernels over `K`. -/
+def kernelMul (X Y : n → n → K) (a b : n) : K := ∑ k : n, X a k * Y k b
+
+/-- **Entrywise window element of an `n × n` block for the trace `t · tr`**, with `u = t⁻¹`:
+summing `E_{i,j} ⋆ (u · E_{j,i})` over all `(i, j)` yields `(|n| · u) · δ_{a,b}` over any
+`[CommRing K]`. -/
+theorem window_apply_eq (u : K) (a b : n) :
+    (∑ i : n, ∑ j : n, kernelMul (unit (K := K) i j) (fun r s => u * unit j i r s) a b) =
+      ((Fintype.card n : K) * u) * kernelId a b := by
+  simp only [kernelMul, unit, kernelId]
   by_cases hab : a = b
   · subst hab
-    simp only [mul_ite, mul_one, mul_zero, ite_mul, zero_mul, ite_and, Finset.sum_ite_eq,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ,
-      nsmul_eq_mul]
-    ring
-  · simp only [mul_ite, mul_one, mul_zero, ite_mul, zero_mul, ite_and,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, if_neg hab]
-    simp [hab]
+    simp only [ite_true, mul_one]
+    have hinner : ∀ (i j : n),
+        (∑ k : n, (if a = i ∧ k = j then (1 : K) else 0) *
+          (u * if k = j ∧ a = i then 1 else 0)) =
+        if a = i then u else 0 := by
+      intro i j
+      rw [Finset.sum_eq_single j]
+      · by_cases hai : a = i <;> simp [hai]
+      · intro k _ hkj
+        simp [hkj]
+      · intro hj
+        exact absurd (Finset.mem_univ j) hj
+    simp_rw [hinner]
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [Finset.sum_eq_single a]
+    · simp [mul_comm]
+    · intro i _ hia
+      have hne : a ≠ i := fun h => hia h.symm
+      simp [hne]
+    · intro ha
+      exact absurd (Finset.mem_univ a) ha
+  · simp only [hab, ite_false, mul_zero]
+    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ =>
+      Finset.sum_eq_zero fun k _ => ?_
+    by_cases hai : a = i
+    · subst hai
+      have hba : b ≠ a := Ne.symm hab
+      simp [hba]
+    · simp [hai]
+
+/-- **Window element of an `n × n` block for the trace `t · tr`**, with `u = t⁻¹`,
+stated as an equality of `n → n → K` kernels over any `[CommRing K]`. -/
+theorem window_eq (u : K) :
+    (fun a b : n =>
+      ∑ i : n, ∑ j : n, kernelMul (unit (K := K) i j) (fun r s => u * unit j i r s) a b) =
+    (fun a b : n => ((Fintype.card n : K) * u) * kernelId a b) := by
+  funext a b
+  exact window_apply_eq u a b
 
 /-- **The window is a scalar across blocks iff the trace weights are proportional to the block
 dimensions.** The ratios `d λ / t λ` all agree, in the cross-multiplied form
@@ -134,6 +177,8 @@ theorem window_scalar_iff {ι : Type*} (d t : ι → K) {l₀ : ι} (hd : IsUnit
   · rintro ⟨k, hk⟩ l m
     rw [hk l, hk m]
     ring
+
+end Window
 
 
 /-! ## Face-count changes of the complement moves

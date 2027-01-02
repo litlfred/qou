@@ -1,0 +1,195 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:14:01.270784+00:00",
+  "commitSha": "213fc9703e48ba7634b272a119911815004d6a7b",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_sep_two_planet_j2_and_gdot_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "4.3988677131e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "two_planet_mercury_mars_CGR_CJ2_separation_exact",
+      "computed": "1.26532983429e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "mercury_perihelion_42p98_and_planetary_ordering_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "j2_over_gr_suppression_strictly_monotone_in_orbit_radius",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "llr_nordtvedt_beta_transfer_and_cosmic_q0_drift_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "sep-nordtvedt-gdot-and-mercury-perihelion",
+  "scriptFile": "standard_model/sep_nordtvedt_gdot_and_mercury_perihelion_probe.py",
+  "scriptHash": "6e035a364002",
+  "scriptCommitSha": "213fc9703e48ba7634b272a119911815004d6a7b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sep_nordtvedt_gdot_and_mercury_perihelion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sep_nordtvedt_gdot_and_mercury_perihelion_probe.py"
+  },
+  "description": "120-dps dual-engine (FLINT arb + mpmath + SymPy) zero-fit certification of the Strong Equivalence Principle (LLR Nordtvedt eta_N), Mercury perihelion precession and exact 2x2 two-planet (beta, gamma) vs solar oblateness J_2 separation, and secular Gdot/G stability (LLR & MESSENGER solar mass-loss decomposition) -> q_0-drift bounds.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Nordtvedt SEP eta_N = 4 beta - gamma - 3, two-planet (C_GR, C_J2) separation, and Kepler secular Gdot/G orbit/period drift are exact metric-gravity identities independent of q_0; cosmic q_0-drift bounds report unit elasticity and #21859 QCD dimensional-transmutation elasticity side-by-side (selected = none).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.StrongEquivalenceNordtvedtGdotAndMercuryPerihelionBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean certifies pure [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] SEP Nordtvedt, two-planet J_2 separation, and secular Gdot/G drift theorems. Identifying QOU's 4D A_4^* continuum metric with PPN (beta = gamma = 1, Gdot = 0) and evaluating kappa_MPl from #21859 QCD dimensional transmutation remain explicit Tier-2 continuum bridge premises.",
+  "symbolic_stage_t2_verification": {
+    "all_identities_exact": true,
+    "identities_detail": {
+      "nordtvedt_gr_zero_exact": true,
+      "nordtvedt_beta_deviation_exact": true,
+      "perihelion_nordtvedt_beta_elimination_exact": true,
+      "two_planet_C_GR_separation_exact": true,
+      "two_planet_C_J2_separation_exact": true,
+      "secular_kepler_period_drift_exact": true
+    }
+  },
+  "pillar1_sep_llr_nordtvedt_bounds": {
+    "earth_uniform_self_energy_fraction": "-4.176764751955112901144708157287991704651483791457066898451906408758140093823955336402e-10",
+    "moon_uniform_self_energy_fraction": "-1.883884229856538787430163970236017405371959064984800116800013727022250710546028606662e-11",
+    "Delta_EM_uniform": "3.988376328969459022401691760264389964114287884958586886771905036055915022769352475736e-10",
+    "Delta_EM_PREM_differentiated": "4.451000000000000000000000000000000000000000000000000000000000000000000000000000000000e-10",
+    "nordtvedt_range_m_per_eta_uniform": "11.73779153615711790292817885045809966438834924543312120776971652111255791201020433609",
+    "nordtvedt_range_m_per_eta_PREM": "13.09929300000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "LLR_eta_N_bound": "0.0004400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "LLR_nordtvedt_oscillation_ceiling_mm": "5.763688920000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "beta_PPN_minus_1_from_LLR_gamma1": "0.0001100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "beta_PPN_minus_1_from_LLR_plus_Cassini": "0.0001157500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "pillar2_planetary_perihelion_and_j2_separation": {
+    "J2_sun_reference": "2.250000000000000000000000000000000000000000000000000000000000000000000000000000000000e-7",
+    "planets": {
+      "Mercury": {
+        "semi_latus_rectum_p_m": "55460545213.26083853372315980068890000000000000000000000000000000000000000000000000000",
+        "orbits_per_julian_century": "415.2018698987079088322867158011804055591830223142614470416636575661881513902066945956",
+        "dw_GR_arcsec_per_century": "42.98051851397367975204845916223735337675185761496707935221701740848995953048664963107",
+        "dw_J2_arcsec_per_century": "0.02857681457394328266711051981239155600813523734536754870509465885773614989364073191606",
+        "dw_total_arcsec_per_century": "43.00909532854762303471556968204974493275999285231244690092211206734769568038029036298",
+        "j2_over_gr_ratio": "0.0006648783114296884545287491735985765770219739625143856153900082829791660716584992960277",
+        "dw_tot_rad_per_orbit": "5.021990347131866371008207175048115525714037029115211410868612622289039129607900388625e-7"
+      },
+      "Venus": {
+        "semi_latus_rectum_p_m": "108203961250.7718162666858934197003000000000000000000000000000000000000000000000000000",
+        "orbits_per_julian_century": "162.5494885945604159119910761837654312905741163656195739631691017178038500080418183036",
+        "dw_GR_arcsec_per_century": "8.624599396556371372659107341253201972402242156291405042007195177303833408549953684842",
+        "dw_J2_arcsec_per_century": "0.002939152176299913669383124990072857808668428312796554052186806579019886620389173957202",
+        "dw_total_arcsec_per_century": "8.627538548732671286328490466243274830210910584604201596059381983882853295170342858800",
+        "j2_over_gr_ratio": "0.0003407870952792842606133354610033043360433682937867061948303358960308578273931410042821",
+        "dw_tot_rad_per_orbit": "2.573215553546492352520095768701638133411802159713689162496992015001279906438348798567e-7"
+      },
+      "Earth": {
+        "semi_latus_rectum_p_m": "149556114720.4520606793157364215932000000000000000000000000000000000000000000000000000",
+        "orbits_per_julian_century": "99.99825793479744791813745954735756420432453833304664933836570398815074765459293862974",
+        "dw_GR_arcsec_per_century": "3.838705053717404451962819536460486630487423382809756836535010056931572387751552085301",
+        "dw_J2_arcsec_per_century": "0.0009464700401938101336815657834813151590779468406014499296610667948620494399585771635926",
+        "dw_total_arcsec_per_century": "3.839651523757598262096501102243967945646501329650358286464671123726434437191510662464",
+        "j2_over_gr_ratio": "0.0002465597192150118269172511906110261189963638442176958712293618781890320086548527203716",
+        "dw_tot_rad_per_orbit": "1.861548018791024365985577077783338031769749310517508250320649423531385056709413600631e-7"
+      },
+      "Mars": {
+        "semi_latus_rectum_p_m": "225947693282.3207986318061861961387000000000000000000000000000000000000000000000000000",
+        "orbits_per_julian_century": "53.16751872932182277819851007598914446869592198751243854100672484043895954143227766035",
+        "dw_GR_arcsec_per_century": "1.350936591666782733623212514195102793448440240894716597701421532074314504955704864122",
+        "dw_J2_arcsec_per_century": "0.0002204719555629601962691324475152482414724386545918051799063633332159746850222437627438",
+        "dw_total_arcsec_per_century": "1.351157063622345693819481646642618041689912679549308402881327895407530479640727107885",
+        "j2_over_gr_ratio": "0.0001631993366105676061878490886890203357026909178884028078649358003584618698360545070851",
+        "dw_tot_rad_per_orbit": "1.232066956343848432571555427428812977509519665157179620668280346856999415886347130023e-7"
+      }
+    },
+    "two_planet_Mercury_Mars_CGR_CJ2_max_rel_err": "1.26532983429e-118"
+  },
+  "pillar3_secular_gdot_and_cosmic_q0_drift": {
+    "solar_radiative_mass_loss_yr_inv": "-6.759718022228011568727046964407718631487135715053492057076343494635051866058523497323e-14",
+    "solar_total_mass_loss_rad_plus_wind_yr_inv": "-9.059718022228011568727046964407718631487135715053492057076343494635051866058523497323e-14",
+    "MESSENGER_implied_Gdot_over_G_central_yr_inv": "2.929718022228011568727046964407718631487135715053492057076343494635051866058523497323e-14",
+    "LLR_Gdot_over_G_bound_yr_inv": "7.100000000000000000000000000000000000000000000000000000000000000000000000000000000000e-14",
+    "LLR_implied_adot_over_a_bound_yr_inv": "7.100000000000000000000000000000000000000000000000000000000000000000000000000000000000e-14",
+    "LLR_implied_Pdot_over_P_bound_yr_inv": "1.420000000000000000000000000000000000000000000000000000000000000000000000000000000000e-13",
+    "cosmic_q0_drift_bounds_yr_inv": {
+      "LLR_unit_kappa_1": "3.550000000000000000000000000000000000000000000000000000000000000000000000000000000000e-14",
+      "MESSENGER_unit_kappa_1": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-14",
+      "LLR_QOU_QCD_kappa_124": "2.862903225806451612903225806451612903225806451612903225806451612903225806451612903226e-16",
+      "MESSENGER_QOU_QCD_kappa_124": "1.612903225806451612903225806451612903225806451612903225806451612903225806451612903226e-16"
+    }
+  },
+  "dual_engine_parity_summary": {
+    "quantities_checked": 46,
+    "max_rel_diff": "4.3988677131e-119",
+    "worst_quantity": "planet.Venus.dw_total_arcsec_per_century",
+    "two_planet_separation_max_rel_err": "1.26532983429e-118"
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical solar-system and cross-mission benchmarks ONLY. Never used to fit parameters, select arms (selected = none), or gate mathematical assertions.",
+    "LLR_Hofmann_Muller_2018_and_Viswanathan_2018": {
+      "nordtvedt_eta_N": "|eta_N| < 4.4e-4 (=> |beta - 1| < 1.1e-4 at gamma = 1)",
+      "secular_Gdot_over_G": "|Gdot / G| < 7.1e-14 yr^-1"
+    },
+    "MESSENGER_Genova_2018_Nature_Comm": {
+      "mercury_perihelion_GR": "42.9799 +/- 0.0009 arcsec/century",
+      "beta_PPN_minus_1": "(-2.7 +/- 3.9) x 10^-5",
+      "solar_J2": "(2.25 +/- 0.09) x 10^-7",
+      "GMdot_over_GM": "(-6.13 +/- 1.47) x 10^-14 yr^-1 (incl. solar mass loss ~ -9.1e-14 yr^-1)"
+    },
+    "cross_mission_honest_comparison": {
+      "WEP_MICROSCOPE_PR21943": "|eta_EP| < 1.5e-15 (completes WEP leg of Equivalence-Principle triad)",
+      "LPI_Galileo_Cassini_PR22010": "|alpha_LPI| <= 2.5e-5, gamma - 1 = (2.1 +/- 2.3)e-5 (LPI & null-geodesic leg)",
+      "Th229_optical_clocks_PR21889": "|alpha_dot/alpha| ~ 10^-18 yr^-1 constrains electromagnetic drift ~100x tighter than Gdot/G on q_0",
+      "BBN_primordial_helium_PR21978": "|Delta G / G| < ~0.1 over 13.8 Gyr (~7e-12 yr^-1 cosmic average) complements present-day LLR/MESSENGER bounds"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl": "OPEN",
+    "fake_retirements": 0,
+    "reason": "G_N and GM_sun enter as continuum inputs. LLR SEP and MESSENGER Gdot/G confirm nonlinear metric universality (beta = gamma = 1) and cosmic constancy of G_N to < 10^-13 yr^-1 without deriving the absolute value of G_N from first principles."
+  }
+}

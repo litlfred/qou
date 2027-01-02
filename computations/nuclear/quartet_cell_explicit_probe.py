@@ -94,6 +94,7 @@ def main() -> int:
         "F5_E3_mid_band_below_E0": mid["E3_all_exact_to_44"] < mid[e0],
     }
 
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
 
     keep = ("binding_2542_median_pct", "binding_2542_signed_median_pct", "band_A_2_16_median_pct",
@@ -126,7 +127,7 @@ def main() -> int:
     })
     wb.add_assertion("F1_heavy_unchanged", 1 if preds["F1_heavy_unchanged"] else 0, 1, 0,
                      source="exact counts are used only at A <= 44, so the A 151-270 band cannot move")
-    out = wb.save()
+    out = wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"Wrote {out}")
     for a in arms:
         print(f"  {a:26s} light={mp.nstr(light[a], 5)}% A17-56={mp.nstr(mid[a], 4)}% "

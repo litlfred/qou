@@ -14,9 +14,9 @@
   "kind": "example",
   "title": "Birthday of the aether deformation parameters $c_q$, $\\hbar_q$, $d_H(q)$ at $q = 1 + \\varepsilon$",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-birthday-grading",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
   "tags": [
     "surreal-numbers",
     "birthday",

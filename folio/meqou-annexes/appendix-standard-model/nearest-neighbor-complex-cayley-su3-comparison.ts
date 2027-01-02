@@ -4,10 +4,11 @@ export default remark({
   label: "rem:nearest-neighbor-complex-cayley-su3-comparison",
   title:
     "Empirical comparison of $\\bar{\\theta}_{\\mathrm{tree}} = 0$, $z_{13} \\neq 0$ triangle-loop exclusion, common-scale Jarlskog CP violation, and the Ellis--Gaillard three-loop neutron-EDM bound",
-  interprets: "thm:nearest-neighbor-complex-cayley-su3",
+  interprets: "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
   uses: [
-    "thm:nearest-neighbor-complex-cayley-su3",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
     "ident:strong-cp-nearest-neighbor-su3-coupling",
+    "meqou-standard-model:def:standard-model",
   ],
   computation: {
     engine: "mpmath",

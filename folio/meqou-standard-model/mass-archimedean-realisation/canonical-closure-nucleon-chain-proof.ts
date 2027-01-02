@@ -7,7 +7,8 @@ export default proof({
     "prop:canonical-closure-nucleon-chain",
     "def:canonical-braid-interface-composition",
     "meqou-foundations:prop:closed-braid-connected-sum",
+    "prop:nucleon-link-cover-nonabelian",
   ],
-  cites: ["birman1974", "baader-blair-kjuchukova2021"],
+  cites: ["birman1974", "baader-blair-kjuchukova2021", "grushko1940", "stallings1965"],
   citedSteps: [{ cite: "birman1974" }],
 });

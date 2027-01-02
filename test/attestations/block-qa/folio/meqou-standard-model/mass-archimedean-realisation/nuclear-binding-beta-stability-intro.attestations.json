@@ -584,6 +584,20 @@
         "severity": "minor",
         "evidence": "Two three-item lists inside consecutive sentences of the final paragraph: 'the Schur-Weyl decomposition, the generating function structure, and the exact pole behavior of the mass trace' then 'magic-shell corrections, Borromean composites, and Pauli exclusions'. Paragraph 2 adds a third implicit triad (decomposition / pivot / spectrum, one per sentence). Concentration, not presence, is the tell here.",
         "notes": "Proposed (structural, not applied): the two lists enumerate real downstream blocks, so keep the content but break the parallelism \u2014 fold the second list into a sentence naming what the synthesis produces rather than listing three nouns, or merge the two sentences so only one triad carries the roadmap."
+      },
+      {
+        "field_hash": {
+          "md": "5f26aa05d218",
+          "ts": "8cc29cbd2ba6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten into four sober paragraphs; stacked rhetorical triads removed."
       }
     ],
     "trap-closing-aphorism": [
@@ -671,6 +685,20 @@
         "severity": "minor",
         "evidence": "Unqualified strength claims stacked in a single sentence: 'replaces seven disparate mass-formula corrections with a single unified framework, projecting the beta-stability valley naturally as the level set'. 'disparate', 'single unified', 'naturally' each inflate; 'translating the categorical trace cleanly' and 'links ... directly' repeat the pattern. The count 'seven' is asserted with no cross-reference (the Bethe-Weizsaecker form the block modifies has five terms), so the strongest word in the sentence is also the least supported.",
         "notes": "Proposed (structural \u2014 the sentence carries a load-bearing numeric claim, so not fixed inline): either cite the seven corrections being replaced or drop the count; and reduce 'a single unified framework' to 'one recursion'. Also drop 'naturally' and 'cleanly', which assert ease rather than result."
+      },
+      {
+        "field_hash": {
+          "md": "5f26aa05d218",
+          "ts": "8cc29cbd2ba6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: 'replaces seven disparate mass-formula corrections with a single unified framework' removed."
       }
     ],
     "trap-nonspeakable": [
@@ -690,6 +718,20 @@
         "severity": "minor",
         "evidence": "Sustained noun-and-participle chains that stall aloud: 'A character-ratio decomposition per jet level drives the binding mechanism'; 'the decomposition coefficient represents the LP-dual variable of a Frobenius-positivity constraint, driven by the elementary symmetric polynomials in the Jucys-Murphy elements'; 'explicitly tracking the Wedderburn volume deviations across jet levels'; 'deploying the Macdonald hook telescope to explicitize the coefficients'. Six of the block's nine sentences end in a trailing participial clause, and 'explicitize' is not a word in the corpus's register.",
         "notes": "Proposed (structural): give the participial tails finite verbs and split the 40-word sentences; replace 'explicitize' with 'make explicit'."
+      },
+      {
+        "field_hash": {
+          "md": "5f26aa05d218",
+          "ts": "8cc29cbd2ba6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: trailing participial chains and non-standard 'explicitize' removed."
       }
     ]
   }

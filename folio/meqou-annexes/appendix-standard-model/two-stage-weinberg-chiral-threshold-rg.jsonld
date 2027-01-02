@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/prop-magnetic-axial-joint-closure",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical"
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-two-stage-weinberg-chiral-threshold-rg"

@@ -45,5 +45,5 @@ This holds for every positive unit $q$ of the ring, in particular over real $q >
 
 **Cross-references**
 
-- [Coulomb charge of a knot composite](#meqou-standard-model:def:coulomb-charge) — introduces the $h = q - q^{-1}$ structure at the per-crossing level.
+- [Coulomb charge of a knot composite](#meqou-foundations:def:writhe-character) — introduces the $h = q - q^{-1}$ structure at the per-crossing level.
 - [Coulomb/strong ratio $\tanh(\ln q)$ is the q-rational $(q^2-1)/(q^2+1)$](#meqou-standard-model:prop:coulomb-strong-ratio-q-rational) — companion identity proving $\tanh(\ln q) = (q^2-1)/(q^2+1)$ over real $q > 0$.

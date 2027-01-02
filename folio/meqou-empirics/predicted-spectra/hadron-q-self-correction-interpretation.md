@@ -1,4 +1,4 @@
-The signed-crossing excess $\binom{p}{2} - \binom{n}{2}$ acts as a topological self-deformation of the :refterm[aether]{#meqou-annexes:aether} field. Nuclear linking density $\ell_{\mathrm{net}}/A^2$ drives this. This provides a geometric mechanism for nuclear self-correction.
+The signed-crossing excess $\binom{p}{2} - \binom{n}{2}$ deforms the :refterm[aether]{#meqou-annexes:aether} parameter in proportion to the nuclear linking density $\ell_{\mathrm{net}}/A^2$, yielding a geometric self-correction.
 
 **Effect on beta decay: the differential shift**
 
@@ -14,13 +14,13 @@ $$
 
 This shift is strictly positive. The daughter acquires one more proton and thus more positive crossings, yielding a higher effective $q$; a higher $q$ increases the crossing asymmetry, giving a larger $Q$-value ([transition energy](#meqou-standard-model:def:Q-value-transition)) than predicted by the background alone. The Sargent rule $f(Q) \propto Q^5$ applies, so the enlarged $Q$-value increases the decay rate and shortens the half-life.
 
-The shift $\Delta q_{\mathrm{eff}}$ is exactly the $q$-anomaly $\delta_q$ of the transition energy: the daughter is evaluated at the shifted $q + \Delta q_{\mathrm{eff}}$, not the background $q$. This embodies $q$-deformed energy balance, overriding classical conservation.
+The shift $\Delta q_{\mathrm{eff}}$ equals the $q$-anomaly $\delta_q$ of the transition energy: the daughter is evaluated at the shifted parameter $q + \Delta q_{\mathrm{eff}}$ rather than the background $q$, so the transition energy incorporates this self-deformation shift.
 
 **Effect on the decay rate**
 
-The differential shift $\Delta q_{\mathrm{eff}}$ modifies the effective aether deformation parameter at the converting nucleon. A shift of $\Delta q / q_0 \sim 0.1$--$0.4\%$ induces a measurable change in the decay rate.
+The differential shift $\Delta q_{\mathrm{eff}}$ modifies the effective aether deformation parameter at the converting nucleon. Bounded above by $\Delta q_{\mathrm{eff}} / q_0 = \hbar_q^2 / (4 q_0) \approx 0.221\%$ (attained at $A = 2$), shifts of order $0.05$--$0.22\%$ induce a measurable change in the decay rate.
 
-For ${}^{3}\mathrm{H}$ ($A = 3$), the shift $\Delta q_{\mathrm{eff}} = (2/9) \times \hbar_q^2 \approx 0.00218$ is the maximum correction. This categorical quantity derives directly from $q$, $A$, and the linking structure of the nuclear braid.
+For ${}^{3}\mathrm{H}$ ($A = 3$), the lightest beta-decaying nucleus, the shift $\Delta q_{\mathrm{eff}} = (2/9)\,\hbar_q^2 \approx 0.00218$ ($\Delta q_{\mathrm{eff}} / q_0 \approx 0.20\%$) is the largest correction among $A \ge 3$ transitions, while $(A - 1)/A^2$ achieves its algebraic maximum $1/4$ at $A = 2$. This categorical quantity derives directly from $q$, $A$, and the linking structure of the nuclear braid.
 
 **Universality**
 

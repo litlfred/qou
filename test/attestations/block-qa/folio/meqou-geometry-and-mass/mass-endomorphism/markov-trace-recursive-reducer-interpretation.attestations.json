@@ -661,6 +661,21 @@
         "severity": "minor",
         "evidence": "\"Both routes agree on values.\" Unqualified, and contradicted by a sibling in the same chapter: markov-trace-axiomatic-closed-form-proof.md reports the axiomatic route at 1.63315357 against the seminormal char_fast route at 1.6334, a 1.5e-4 relative discrepancy which it attributes (wrongly) to float64 roundoff. So the corpus's own comparison of these two routes does NOT show agreement to the precision the sentence implies. Two lesser items in the same block: \"This yields an asymptotic speed-up proportional to the duplication factor across atoms\" is true by construction of caching and carries no information; and \"the cache hit rate exceeds 50% on the proton+neutron+deuteron sweep\" is an empirical number with no witness cited.",
         "notes": "STRUCTURAL / math-adjacent, not edited. Proposed: \"Both routes compute the same rational function; the numerical comparison in prf:markov-trace-axiomatic-closed-form shows a residual 1.5e-4 discrepancy whose source is not yet identified.\" VERIFIED AND CORRECT so a later pass need not re-flag: \"Each S_n has n! basis elements\" and the Wedderburn form H_n(q) = direct-sum M_{f^lambda} with f^lambda the SYT count are both right as written."
+      },
+      {
+        "field_hash": {
+          "md": "a796d8e61ee2",
+          "ts": "fe12c3f1c397"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of markov-trace-recursive-reducer-interpretation.md: sibling prf:markov-trace-axiomatic-closed-form was rewritten symbolically over Z[q, q^{-1}] removing the former 1.5e-4 float64 discrepancy, so 'Both routes agree on values.' is consistent and zero superlative intensifiers appear.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-nonspeakable": [

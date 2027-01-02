@@ -849,6 +849,21 @@
         "severity": "major",
         "evidence": "The counting claims are all correct but the self-conjugacy claim is false. VERIFIED CORRECT: ",
         "notes": "Lambda^2(n)| = floor(n/2) + 1, so 7 for n = 12, and the listed set {(12),(11,1),(10,2),(9,3),(8,4),(7,5),(6,6)} has exactly those 7 members; p(12) = 77 and 77 - 7 = 70, matching \"the 70 partitions of 12 with ell(lambda) > 2\"; (n-1,1) has dimension n-1; partitions with more than two rows die under Schur-Weyl for V = C^2. FALSE: \"Self-conjugate lambda in Lambda^2(n): this is only (n/2, n/2) for even n. For n = 12, this is (6,6).\" I transposed it - (6,6)' = (2,2,2,2,2,2), which is not (6,6). More generally (n/2, n/2)' = (2,2,...,2) with n/2 parts, self-conjugate only at n = 4. The only self-conjugate partitions with at most two rows are (1) and (2,1), so for n = 12 the stratum contains none, and the bolded \"balanced two-row\" partition (6,6) is not the self-conjugate cell. This propagates into the next paragraph, which first says the non-self-conjugate (n-k,k) \"form mirror pairs under the bar involution\" and then says \"each (n-k,k) pairs with itself under the involution\" - two incompatible statements about the same set, and both use the transpose involution while naming the bar involution q -> q^-1.|Reported, not edited (mathematical). Route: replace the self-conjugacy bullet with the correct statement - Lambda^2(n) contains a self-conjugate partition only for n = 1 and n = 3 - and decide what role (6,6) was meant to play, since \"balanced\" is a real property of it but self-conjugacy is not; then rewrite the mirror-pair paragraph to say which involution is meant. Separately: the final sentence still says \"The dominant block for each atom always lies in Lambda^2(3A)\", which is the dominance reading the block withdraws two paragraphs earlier."
+      },
+      {
+        "field_hash": {
+          "md": "086196b98e16",
+          "ts": "45c0698087b7",
+          "lean": "dd6c07cafc6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: trimmed to the 11-line definition of Lambda^2(n) and z = q^3/(q^2+1) vanishing of ell(lambda) >= 3; the false (6,6) self-conjugacy bullet and 'entirely within Lambda^2(n)' emphasis were removed."
       }
     ],
     "trap-nonspeakable": [

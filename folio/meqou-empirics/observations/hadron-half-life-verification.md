@@ -2,7 +2,7 @@ The beta-decay framework ([hadron half-life](#meqou-standard-model:def:hadron-ha
 
 **Quantities from $q$ and $\mu_0$**
 
-Apart from the nuclear matrix element and the inputs listed in [Table 6](#tbl:hadron-half-life-verification-table6-data), the half-life formula depends on $q$ and $\mu_0$; the predicted half-lives below take the CODATA value of $G_F^2 m_e^5$ as the dimensional input. The remaining factors are functions of $q$ ([hadron half-life](#meqou-standard-model:def:hadron-half-life)); $m_e$ is a calibration input and $N_v$ is open (Table 1):
+Apart from the nuclear matrix element and the inputs listed in [Table 6](#tbl:hadron-half-life-verification-table6-data), the half-life formula depends on $q$ and $\mu_0$; the predicted half-lives below take the CODATA \cite{codata2022} value of $G_F^2 m_e^5$ as the dimensional input. The remaining factors are functions of $q$ ([hadron half-life](#meqou-standard-model:def:hadron-half-life)); $m_e$ is a calibration input and $N_v$ is open (Table 1):
 
 See [Table 1](#tbl:hadron-half-life-verification-table1-data).
 
@@ -13,12 +13,12 @@ From $q$ and $\mu_0$, the following are determined:
 3. **Trace ratio**: $\prod_i |\hat{V}_i^{\mathrm{par}} / \hat{V}_i^{\mathrm{dau}}|^2$, which is not the matrix element.
 4. **Sensitivity**: $\partial \ln \Gamma / \partial \ln q \approx 48$.
 5. **Self-deformation**: $\Delta q_{\mathrm{eff}} = (A-1)/A^2 \cdot \hbar_q^2$.
-6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#conj:deuteron-counit-skein-binding).
+6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#def:deuteron-counit-skein-binding).
 7. **Parity violation**: Automatic for $q \neq 1$.
 
 **Open computations**
 
-1. **Weak scale crossing count $N_v$.** $N_v := 3v/m_e$, with target $v \approx 246$ GeV; open ([leading-order derivation](#conj:n-v-leading-order-derivation)).
+1. **Weak scale crossing count $N_v$.** $N_v := 3v/m_e$, with target $v \approx 246$ GeV; open ([a selected closed form](#rem:n-v-leading-order-derivation)).
 2. **$Q$-values for $A > 4$.** Open. The degeneracy factors used in Table 5 are fixed constants evaluated at an auxiliary parameter, not at the Markov parameter ([$Q$-value observation](#rem:qvalue-observation)).
 3. **Axial coupling $g_A$.** Not derived. The value $g_A(q_0) \approx 1.277$
    carries the imported naive-quark-model factor $5/3$ and a colour average
@@ -29,7 +29,7 @@ From $q$ and $\mu_0$, the following are determined:
 4. **Fine structure constant $\alpha_{\mathrm{EM}}$.** Not derived in this block.
 5. **Shell correction energy scale $\lambda_{\mathrm{shell}}$.** The binding energy of the alpha particle.
 
-**Observed half-lives (NNDC/ENSDF)**
+**Observed half-lives (NNDC \cite{nndc2024}/ENSDF)**
 
 See [Table 2](#tbl:hadron-half-life-verification-table2-data).
 

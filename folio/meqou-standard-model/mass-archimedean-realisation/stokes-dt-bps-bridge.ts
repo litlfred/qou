@@ -16,7 +16,7 @@ export default conjecture({
   },
   uses: ["rem:im-q-physical-role"],
   cites: [
-    "garoufalidis2013",
+    "garoufalidis-kashaev2017",
     "bridgeland2016",
     "garoufalidis-gu-marino2023peacock",
     "gukov-pei-putrov-vafa2017",

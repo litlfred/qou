@@ -28,5 +28,10 @@ export default remark({
       body:
         "Owner card 2026-12-26 16:36Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMXQq2xvGKxAi8VmsG3ZmPiL, \"Lean PR + remark, d stays chosen\"). Lean: `BraidKnotOctonion/QuantumPlaneLogWeylDimension.lean` (`eig_le`, `modes_window`, `window_gap`, `mode_count_box`): the mode count is quartic in log_q Λ at every q > 1. Recorded, not adopted as the dimension of the gauge field: choosing a spectral notion because it gives 4 would be selection against the target.",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Wave-20 General Tower Pillar T18 integration (PR #22145; top-down exhaustion across d = 1..6, 6 Lean theorems, 128/120/85-dps dual-engine witness, 7.62e-119 parity, fake_retirements = 0): proves Derrick pure-scalar no-go for all d >= 2, unique d = 3 E_2 + E_4 soliton/Skyrmion/Hopfion/monopole stabilization window matching bulk [2]_{q_0} - 2, exact d = 4 BPST conformal invariance (S_BPST = 859.686), unconditional collapse for d >= 5, and exact Bogomol'nyi BPS completions.",
+    },
   ],
 });

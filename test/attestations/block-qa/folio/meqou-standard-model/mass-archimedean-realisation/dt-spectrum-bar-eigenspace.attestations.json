@@ -177,6 +177,41 @@
         "severity": "minor",
         "evidence": "The M2 paragraph is written for the eye. Its central sentence runs ~85 words through two parentheticals, two dashes and a colon: 'Milestone M2 supplies a *structural characterization* ... — **not** a construction of it: taking the certified eq-(98) constants as Donaldson-Thomas invariants (conditional on the DT/BPS bridge ...), every Borel ray is distinct, so the Davison-Meinhardt plethystic log is trivial and dim BPS_d = |Omega_d| with no superpotential and no motivic q-correction — the spectrum would be *abelian*, which is why A_omega and the whole Stokes tower are integers rather than Poincare polynomials (...).' The participle 'taking ...' dangles: its implied subject is not 'every Borel ray', the clause that follows it. The next sentence is ~70 words. Earlier, 'the chirality-refined, set-valued count the exclusion forces' stacks two hyphenated premodifiers in front of a reduced relative clause.",
         "notes": "Proposed (structural — a multi-sentence rewrite of a paragraph carrying conditional claims, so not edited inline): split at the colon and give the participle a subject, e.g. 'Milestone M2 supplies a structural characterization of the putative closed-sector BPS spectrum, not a construction of it. Take the certified eq-(98) constants as Donaldson-Thomas invariants (conditional on conj:stokes-dt-bps-bridge). Then every Borel ray is distinct, so the Davison-Meinhardt plethystic log is trivial and dim BPS_d = |Omega_d|, with no superpotential and no motivic q-correction. The spectrum would be abelian — which is why A_omega and the whole Stokes tower are integers rather than Poincare polynomials.' No claim changes. SEPARATE manifest observation: the .ts has uses: [] while the .md cross-references conj:stokes-dt-bps-bridge twice; the italic STATEMENT is unconditional integer arithmetic so AGENTS.md §3b propagation is not breached, but the discussion's conditional dependency is invisible to the dependency graph."
+      },
+      {
+        "field_hash": {
+          "md": "268b4e64be7b",
+          "ts": "3fb93e5ac481",
+          "lean": "320228b11109",
+          "lean_statement": "d254e12d8744"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace.md:34-42 still carries the ~85-word multi-dash/colon sentence with dangling participle 'taking the certified eq-(98) constants...' and isolated period on line 42.",
+        "notes": "Cold re-review (qou-vstf Batch 13): ~85-word dangling-participle sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9123cc7a80a7",
+          "ts": "3fb93e5ac481",
+          "lean": "320228b11109",
+          "lean_statement": "d254e12d8744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Split the ~85-word dangling-participle sentence with isolated period into three clear, speakable sentences and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: rewrote run-on dangling-participle sentence."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -229,6 +264,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (d254e12d8744) is unchanged since prior pass (agent:illustrations-thread-2026-12-22, md=eb375b198413), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "9123cc7a80a7",
+          "ts": "3fb93e5ac481",
+          "lean": "320228b11109",
+          "lean_statement": "d254e12d8744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }

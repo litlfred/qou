@@ -555,6 +555,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Lean shell_closure_terminality matches the three facts of step 3, but claim 1's key inequality u0Prev <= u0Next is a field of class ShellClosureMonotone (self-assuming); the narrative derives it from block domination. Gap: needs an SDP dual-lift formalisation.",
         "notes": "Lean shell_closure_terminality matches the three facts of step 3, but claim 1's key inequality u0Prev <= u0Next is a field of class ShellClosureMonotone (self-assuming); the narrative derives it from block domination. Gap: needs an SDP dual-lift formalisation."
+      },
+      {
+        "field_hash": {
+          "md": "f0db3ae04266",
+          "ts": "c58f4ab81760"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:shell-closure-stability, companion proof block for prop:shell-closure-stability); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

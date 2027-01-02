@@ -5,7 +5,7 @@ export default remark({
   title: "Pairing across the waist and the block-wise positivity cone",
   lean: { ref: "qou:QOU.Brings.TraceRelaxation.paired_sum_nonneg", validation: "not_checked" },
   tags: ["ilp", "positivity", "hecke", "waist", "relaxation"],
-  uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity"],
+  uses: ["prop:operator-selection-lp", "meqou-foundations:prop:hecke-wedderburn-trace-normalisation"],
   authorNotes: [
     {
       kind: "note",

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "If one site has a fixed number of nucleons, a hop to it has no component between such states",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-site-packed-charge"
+    "papers/meqou-standard-model/blocks/def-site-packed-charge"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-fixed-occupation-no-hopping"

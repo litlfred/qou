@@ -26,8 +26,8 @@ export default remark({
   tags: ["path-integral", "feynman", "dictionary", "categorical-trace"],
   uses: [
     "def:categorical-transfer-matrix",
-    "thm:feynman-history-vs-spectral-collapse",
-    "conj:feynman-classical-limit",
+    "meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse",
+    "prop:feynman-classical-limit",
   ],
   cites: [
     "reshetikhin-turaev1990",

@@ -1,4 +1,4 @@
-*Let $X$ and $Y$ be two particles in a ring $A$ that commute with each other, and let both commute with one spin strand $S = (E, F, H)$. Write $X + Y$ for the particle whose operators are the sums, $\mathcal{A}$ for the Dirac symbol of the [super time](#def:super-time) of a particle, and $K$ for its doubled Casimir.*
+*Let $X$ and $Y$ be two particles in a ring $A$ that commute with each other, and let both commute with one spin strand $S = (E, F, H)$. Write $X + Y$ for the particle whose operators are the sums, $\mathcal{A}$ for the Dirac symbol of the [Dirac clock generator](#def:super-time) of a particle, and $K$ for its doubled Casimir.*
 
 1. ***(Additivity.)*** $\mathcal{A}_{X+Y} = \mathcal{A}_X + \mathcal{A}_Y$.
 

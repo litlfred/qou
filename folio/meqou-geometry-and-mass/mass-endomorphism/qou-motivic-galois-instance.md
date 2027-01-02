@@ -1,32 +1,12 @@
-**QOU MotivicGaloisCharacter instance via Habiro evaluation**
-
-The QOU brane-tower aether carries a concrete instance of [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#meqou-foundations:def:motivic-galois-character) constructed by the Habiro evaluation map:
+*This is a reading, not a theorem.* One would like the :refterm[aether]{#meqou-annexes:aether} of the brane tower to carry an instance of the [motivic Galois character](#meqou-foundations:def:motivic-galois-character) in which the Frobenius element at a prime $p$ is the value of the atomic Markov trace at $u = \zeta_{2p}$, $u^2 = q$:
 
 $$
-  \mathrm{Frob}_p \;=\; f(u) \big|_{u = \zeta_{2p}}
+  \mathrm{Frob}_p \;=\; \mathrm{tr}_M(T_w)\big|_{u = \zeta_{2p}}
   \;\in\; \mathbb{Z}[\zeta_{2p}].
 $$
 
-Here $f(u) = \sum_{m \geq 0} a_m(u) (u; u)_m$ represents the Habiro cyclotomic expansion of the atomic Markov trace $\mathrm{tr}_M(T_w, q)$ and $u = q^{1/2}$. The cyclotomic Pochhammer $(u; u)_m$ vanishes for $m \geq 2p$. This forces the sum to terminate after a finite number of terms.
+**What is proved.** For odd $p$ these values exist and are the images of one element under ring homomorphisms; for $p = 2$ there is no value in $\mathbb{Z}[i]$ ([values at roots of unity](#prop:markov-trace-at-roots-of-unity)). In general the trace itself has no expansion $\sum_m a_m(u)\,(u;u)_m$ in the Habiro ring. Its product with a power of $u^4+1$ has one, and $(u;u)_m$ vanishes at $u = \zeta_{2p}$ for $m \ge 2p$, so that sum is finite there.
 
-The finite-place compatibility checks, the
-downstream consumers, and cross-prime coherence are recorded in
-[the follow-on remark](#rem:qou-motivic-galois-instance-verification);
-the per-cell $\mathrm{Frob}_p$ data appears in
-[the accompanying example](#ex:qou-motivic-galois-instance-per-cell).
+**What is missing.** The definition asks for one function from the primes to the completed motivic ring $\widehat{\mathcal{M}}$. No map from the rings $\mathbb{Z}[\zeta_{2p}]$ to $\widehat{\mathcal{M}}$ is constructed, so the instance is not a statement that could be proved or refuted as it stands. The derivation of the perpetual obstruction from the prime-ideal collapse ($C = a_0(-1) + 2 a_1(-1)$) does not use it.
 
-**Conjectural status.** The formula above
-specifies $\mathrm{Frob}_p$ in $\mathbb{Z}[\zeta_{2p}]$, one prime at a
-time. What [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#meqou-foundations:def:motivic-galois-character)
-asks for is a single $\mathrm{frobenius\_at} \colon \mathrm{Primes} \to
-\widehat{M}$, so the content of the claim is that these per-prime
-evaluations *cohere* into one $\widehat{M}$-valued function. The
-follow-on remark argues that coherence structurally from the Habiro
-theorem; it is not proved. Calling this a definition
-would assert the construction was already in hand.
-
-**Status.** No construction of this instance is available. The
-derivation of the perpetual obstruction from the prime-ideal collapse
-($C = a_0(-1) + 2 a_1(-1)$) proves statements about the perpetual
-obstruction and constructs no motivic Galois character; it is a
-different result.
+Numerical values for each prime and atom are in [the accompanying example](#ex:qou-motivic-galois-instance-per-cell), and the checks and consumers in [the follow-on remark](#rem:qou-motivic-galois-instance-verification).

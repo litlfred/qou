@@ -72,6 +72,45 @@
         },
         "reviewed_tree": "976c8e43525881fa4bf5c16d6186a5b906b989ce",
         "evidence": "Link repointed to prop:kaplan-manohar-ellipse-chain only; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "5b0983a47e61",
+          "ts": "f6732fad7371",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "90b0ca988001",
+          "ts": "f6732fad7371",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-fn-phase2-vol35-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:24:40.104289Z",
+        "reviewed_sha": "9bbca4d972b3124e5d5654a6da19ea6a2e26497c",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: Phase 2B F/N retirement replaced only retired anchor 'whose (3,4) pair is the Selected row :refterm[N40]{#named-choice-n40}' with 'evaluated at the selected $(3, 4)$ fusion pair $\\sqrt{[3]_q[4]_q}$'; all GMOR equations and theorem conclusions are byte-identical.",
+        "carried_from": {
+          "reviewer": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "reviewed_at": "2026-12-31T12:01:00.000Z",
+          "md": "5b0983a47e61"
+        }
       }
     ]
   }

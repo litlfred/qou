@@ -3,11 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:perpetual-obstruction-depth-omega",
   title: "The perpetual obstruction is not a single surreal grade",
-  interprets: "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
-  lean: { ref: "qou:MathlibExt.HahnOmega.depth_omega_every_item" },
+  interprets: "meqou-foundations:thm:qu-to-qou",
   uses: [
-    "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:thm:qu-to-qou",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:conway-normal-form",
     "meqou-geometry-and-mass:rem:tangent-tower-evaluation",
   ],
@@ -20,4 +19,5 @@ export default remark({
         "Re-scoped 2026-11-15 (owner decision, PR #7747, bean qou-lx8f): the previous text read: \"asserts that the obstruction $\\kappa_n$ is non-trivial at\n*every* finite tower level $n$.\"",
     },
   ],
+  lean: { ref: "qou:MathlibExt.HahnOmega.depth_omega_every_item" },
 });

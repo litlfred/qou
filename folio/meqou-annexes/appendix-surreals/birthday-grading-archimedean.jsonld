@@ -12,12 +12,11 @@
   ],
   "label": "rem:birthday-grading-archimedean",
   "kind": "remark",
-  "title": "Birthday grading as a depth gauge and the rings of coefficients that replace it",
+  "title": "Birthday grading as a depth gauge and its archimedean sub-category",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading",
-    "papers/meqou-annexes/blocks/rem-birthday-grading-remark"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-birthday-grading",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
   "tags": [
     "surreal-numbers",
     "birthday",
@@ -25,7 +24,6 @@
     "grading",
     "filtration"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-archimedean.md",
   "provenance": "authored"
 }

@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "cc236698106afa62f1463a194738292387080c0b",
         "evidence": "Re-read after eigenvectors were restated in the block algebra (no module). Items 1-6 match photon_polarization: disc_conj and eigen_conj (1), disc_photon (2), eigenlines and no_eigenvector (3), linear_of_no_vertex (4), circular_iff and circular_exists (5), disc_vertex (6); the proof says how a vector is read in the algebra."
+      },
+      {
+        "field_hash": {
+          "md": "fb68529b6aa1",
+          "ts": "3555953cff3f",
+          "lean": "208862eeef3e",
+          "lean_statement": "ef852744f7ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

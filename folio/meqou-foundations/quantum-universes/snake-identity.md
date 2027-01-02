@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \otimes, \emptystrand)$ be a :refterm[monoidal category]{#meqou-annexes:monoidal-category}. Let $V$ be an object with dual $V^{\vee}$, evaluation $\mathrm{ev} \colon V \otimes V^{\vee} \to \emptystrand$, and coevaluation $\mathrm{coev} \colon \emptystrand \to V^{\vee} \otimes V$. The **snake identities** are the equations making $(\mathrm{ev}, \mathrm{coev})$ exhibit $V^{\vee}$ as a :refterm[right dual]{#meqou-annexes:right-dual} of $V$:
+Let $(\mathbf{C}, \otimes, \emptystrand)$ be a :refterm[monoidal category]{#meqou-annexes:monoidal-category}. Let $V$ be an object with dual $V^{\vee}$, evaluation $\mathrm{ev} \colon V \otimes V^{\vee} \to \emptystrand$, and coevaluation $\mathrm{coev} \colon \emptystrand \to V^{\vee} \otimes V$. The **snake identities** are the two equations making $(\mathrm{ev}, \mathrm{coev})$ exhibit $V^{\vee}$ as a :refterm[right dual]{#meqou-annexes:right-dual} of $V$:
 
 ```tex
 \begin{equation}\label{eq:snake-identities}
@@ -32,4 +32,4 @@ Let $(\mathbf{C}, \otimes, \emptystrand)$ be a :refterm[monoidal category]{#meqo
 \end{equation}
 ```
 
-The pair forms an :defterm[exact pairing]{#exact-pairing}.
+Together, $(\mathrm{ev}, \mathrm{coev})$ form an :defterm[exact pairing]{#exact-pairing}.

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hyperreal-standard-part-transfer",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hyperreal-standard-part-transfer",
+  "kind": "proof",
+  "title": "Proof of hyperreal standard-part limit transfer and order preservation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperreal-standard-part-transfer"
+  ],
+  "cites": [
+    "references/robinson1966"
+  ],
+  "leanVerified": true,
+  "text": "hyperreal-standard-part-transfer-proof.md",
+  "provenance": "authored"
+}

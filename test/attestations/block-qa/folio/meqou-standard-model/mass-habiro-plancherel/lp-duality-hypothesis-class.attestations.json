@@ -1086,6 +1086,20 @@
         "severity": "minor",
         "evidence": "'This isolates standard LP-theory proofs—currently awaiting a full finite-dimensional LP Mathlib module—into cleanly defined conditional fields.' uses an UNSPACED em-dash pair to bury a scope caveat inside the sentence that states the definition's purpose. The caveat is the most consequential thing in the paragraph (the class is unproved pending Mathlib) and it is the part in dashes.",
         "notes": "proposed: 'This isolates standard LP-theory proofs into conditional fields. Mathlib has no finite-dimensional LP-duality module yet, so the class is currently unproved.' Not applied inline: promoting the caveat to its own sentence changes the block's epistemic emphasis, which is an author call."
+      },
+      {
+        "field_hash": {
+          "md": "6f763b17e72d",
+          "ts": "5a7f1c0d8d84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: rewritten with zero em-dashes, giving the Farkas feasibility/lower-boundedness characterization."
       }
     ],
     "trap-triples": [
@@ -1190,6 +1204,20 @@
         "severity": "minor",
         "evidence": "'a trivial model substitution will UNCONDITIONALLY discharge the class requirements WITHOUT ALTERING ANY downstream mathematical commitments' — two maximum-strength quantifiers on a promise about a Mathlib module that does not exist. Neither is checkable today, and 'cleanly defined conditional fields' adds a third unearned qualifier.",
         "notes": "proposed: 'once Mathlib provides finite-dimensional LP duality, the class can be discharged and no downstream statement need change.'"
+      },
+      {
+        "field_hash": {
+          "md": "6f763b17e72d",
+          "ts": "5a7f1c0d8d84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'UNCONDITIONALLY discharge ... WITHOUT ALTERING ANY' and 'cleanly defined' removed from prose."
       }
     ],
     "trap-nonspeakable": [

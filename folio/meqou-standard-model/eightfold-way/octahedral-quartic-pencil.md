@@ -9,11 +9,11 @@ $$
 $$
   8\,(t+1)(t+2)(t-2)^2\,x^7 = 0,
 $$
-*and the same holds for $y$ and $z$. So over a field in which $2 \neq 0$ the curve $C_t : f_t = 0$ is smooth if $t \notin \{-1, -2, 2\}$. The other three curves are singular: $C_{-1}$ at $(1:1:1)$, and*
+*and the same holds for $y$ and $z$. Consequently, if $R$ is reduced and $2$, $t + 1$, $t + 2$, and $t - 2$ are units of $R$, the only common zero $(x, y, z) \in R^3$ of the three partial derivatives of $f_t$ is $(0, 0, 0)$ (so $C_t : f_t = 0$ is smooth over $\operatorname{Spec} R$). The other three values give singular quartics: $C_{-1}$ at $(1:1:1)$, and*
 $$
   f_2 = (x^2+y^2+z^2)^2, \qquad f_{-2} = -(x+y+z)(-x+y+z)(x-y+z)(x+y-z),
 $$
 *so $C_2$ is a conic counted twice and $C_{-2}$ is a union of four lines.*
 3. *Let $v, w \in R^3$. Suppose that the quarter turn $(x,y,z) \mapsto (-y,x,z)$ and the cyclic permutation each preserve the pair of lines $Rv$, $Rw$: each of them multiplies $v$ and $w$ by scalars, or sends $v$ to a multiple of $w$ and $w$ to a multiple of $v$. Then $2v = 0$ and $2w = 0$.*
 
-Over a field in which $2 \neq 0$, item 3 says that $S_4$ has no orbit with one or two points on the projective plane. In particular the representation has no invariant line, over any extension of the field.
+Whenever $2$ is not a zero divisor in $R$, item 3 says that no nonzero vector $v \in R^3$ and no pair of nonzero vectors $v, w \in R^3$ can satisfy $2v = 0$ and $2w = 0$; in particular $S_4$ preserves no free rank-one line and no pair of free rank-one lines over any commutative $R$-algebra in which $2$ is regular.

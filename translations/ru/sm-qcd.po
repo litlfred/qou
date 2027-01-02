@@ -1,0 +1,39 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.804Z\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:22
+msgctxt "title"
+msgid "Colour"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:27
+msgctxt "title"
+msgid "Confinement"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:37
+msgctxt "title"
+msgid "Further reading"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:32
+msgctxt "title"
+msgid "In this paper"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:4
+msgctxt "title"
+msgid "QCD"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-qcd/sm-qcd.ts:17
+msgctxt "title"
+msgid "Reading guide"
+msgstr ""

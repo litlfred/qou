@@ -26,9 +26,12 @@ export default theorem({
   // variant `QOU.su2_emergence_rank_forced` is kept as its companion.
   // REPOINTED 2026-12-27: the rank comes from the axioms (thm:channel-ranks),
   // so the ref is `QOU.su2_emergence_of_chiral` (same file).
-  lean: { ref: "qou:QOU.su2_emergence_of_chiral", validation: "not_checked" },
+  // REPOINTED 2027-01-02: that theorem assumes a Noetherian vacuum algebra, which the page
+  // does not; `QOU.su2_emergence_of_fundamental_strand` (same file) uses the strand axioms only.
+  lean: { ref: "qou:QOU.su2_emergence_of_fundamental_strand", validation: "leanok" },
   title: "Emergence of the gauge group",
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "The Lean now has the hypotheses of the page: a fundamental strand of degree two (N0, N1, N2, W2, W3) and a free fibre over any commutative ring with involution. `QOU.su2_emergence_of_fundamental_strand` takes the rank from `MathlibExt.Noether.fundamental_strand_degree`. The former ref `QOU.su2_emergence_of_chiral` used the field `vacuumNoetherian`, hence a Noetherian ring; it is kept. The claim that a strand of degree k is the exact threshold is deleted, and the sentence on the coordinate Hopf algebra is restricted to degree two. Owner card answer 2027-01-02, relayed by the swarm manager. Still assumed: that G acts by the stated matrices." },
     { kind: "status", date: "2026-12-28", body: "Bean qou-yoqw: the two single-field classes named in the note of 2026-08-16 were retired. The lemmas they stood for are proved: `QOU.StandardModel.su2_emergence_volume_determinant_of_preserves` over any commutative ring, `QOU.su2_emergence_dagger_unitarity` over any commutative ring with involution." },
     { kind: "status", date: "2026-12-27", body: "The rank is no longer a hypothesis. Owner card tap 2026-12-27 01:02Z, verbatim \"Replace the conjecture\" on \"Replace the conjecture on channel ranks by a proved theorem?\". The former hypotheses (1) volume and (3) rank naturality are replaced by the axioms of the universe and a free fibre of finite rank; the matrices are over any commutative ring with an involution, and G is any group of tensor automorphisms that satisfies (2), because the full group of points is not unitary away from the symmetric braiding. Lean: QOU.su2_emergence_of_chiral, with two-strand chirality as a hypothesis, since the Lean structure does not carry it. The realisation hypothesis (2) stays. Supersedes the notes below on conj:fibre-rank-naturality, which is retired." },
     { kind: "note", date: "2026-12-19", body: "Named choice N46 (`conj:fibre-polynomial-growth`) now has the carrier class `FibrePolynomialGrowth N d` (owner card answer 2026-12-19, \"Yes, add the carrier class\"). `FibrePolynomialGrowth.rankNaturality` turns an instance into the `RankNaturality N s 1` hypothesis this theorem takes, and `FibrePolynomialGrowth.eq_two` gives `N = 2` directly. lean.ref is unchanged." },
@@ -112,7 +115,7 @@ export default theorem({
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
-  uses: ["thm:channel-ranks", "def:quantum-observable-universe"],
+  uses: ["thm:channel-ranks", "def:quantum-observable-universe", "def:fundamental-object", "def:strand-degree", "prop:fundamental-strand-degree", "def:frobenius-pairing"],
   proofs: ["prf:su2-emergence"],
   examples: ["ex:su2-emergence"],
   tags: ["emergence", "gauge-group", "su2"],

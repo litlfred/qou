@@ -1187,9 +1187,6 @@
 "computations/probes/qbeta_c8_c10_closed_form_predictions.py": {
 "precision": 1
 },
-"computations/probes/qbeta_closed_form_wiring_n4_to_n10.py": {
-"precision": 1
-},
 "computations/probes/qbeta_clx8_route23_slit_radial_probe.py": {
 "quadrature": 5
 },

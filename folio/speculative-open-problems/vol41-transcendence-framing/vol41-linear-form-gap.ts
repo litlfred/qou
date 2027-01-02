@@ -7,7 +7,7 @@ export default remark({
     "calegari-dimitrov-tang2024",
     "apery1979",
     "beukers1979",
-    "garoufalidis-zagier2021",
+    "garoufalidis-zagier-2024",
     "garoufalidis-gu-marino2021",
     "detcherry-kalfagianni-yang2018",
   ],

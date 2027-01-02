@@ -1,5 +1,4 @@
 {
- "scriptFile": "probe.py",
  "lam_fm": "1.41381693065413086543642960373",
  "d_cook_fm": "2.02622977137761762483454413642",
  "d_over_lam": "1.43316275781203272884538099683",
@@ -36,5 +35,13 @@
   "rel": "-0.0696567252634348596974793309475"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "q0 appears only as a hardcoded comparison literal for candidate d/lambda ratios; the anchor is not read"
+ "q0AnchorReason": "q0 appears only as a hardcoded comparison literal for candidate d/lambda ratios; the anchor is not read",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:10:20.198574+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "0fc9fa397882",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

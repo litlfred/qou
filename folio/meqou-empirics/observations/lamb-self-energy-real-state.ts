@@ -9,7 +9,7 @@ export default conjecture({
   label: "conj:lamb-self-energy-real-state",
   title: "The Lamb self-energy term from real states",
   lean: { ref: "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity" },
-  uses: ["prop:lamb-literature-cut-moment"],
+  uses: ["thm:lamb-real-state-cut", "prop:lamb-literature-cut-moment"],
   cites: ["eides-grotch-shelyuto2001-light-hydrogenlike", "codata2022", "bethe1947"],
   computation: {
     script: "computations/standard_model/lamb_derived_chain_probe.py",
@@ -19,6 +19,7 @@ export default conjecture({
   },
   tags: ["lamb-shift", "hydrogen", "radiative-shifts", "real-states"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:58:00Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMJp6JHeuBVshZ4dqPV1qFFy), option \"Yes, all nine pages\". The mathematical part, g = g_lit, is proved and is now thm:lamb-real-state-cut. What stays a conjecture is the list of physical premises the page already named. No number changes. The former text is in the Recycle Bin (fsh-guts/retired-blocks/one-rule-2027-01-02-observations-spectra/)." },
     {
       kind: "status",
       date: "2026-12-27",

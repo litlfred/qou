@@ -653,6 +653,21 @@
         "severity": "minor",
         "evidence": "Four de-hedged tokens: 'is EXACTLY a volume x density product'; 'The hyperbolic volume SIMPLY describes the asymptotic scaling'; 'operates PRECISELY at the non-asymptotic substrate value q_0 approx 1.11'; 'avoiding the N -> infinity continuum idealization ENTIRELY'.",
         "notes": "proposed: drop 'exactly', 'simply', 'precisely', 'entirely'. But see the contradiction note - 'entirely' cannot simply be dropped, the sentence needs rewriting."
+      },
+      {
+        "field_hash": {
+          "md": "9142ba0cc898",
+          "ts": "30ae86c69acd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of kashaev-volume-density.md: all four flagged intensifiers ('exactly', 'simply', 'precisely', 'entirely') removed and Kashaev substitution explicitly conditioned on the volume conjecture.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

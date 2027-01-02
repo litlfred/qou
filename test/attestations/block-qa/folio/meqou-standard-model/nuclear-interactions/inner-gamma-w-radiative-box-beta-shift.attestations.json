@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-09T01:05:35.727Z",
         "reviewed_sha": "0e515ce3aee7b05c6db0607f680d5d8a113e53ee",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:inner-gamma-w-radiative-box-beta-shift (and prf:inner-gamma-w-radiative-box-beta-shift) and the four conjuncts of QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 [Module], 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "61f4775fa9f7",
+          "ts": "d1638efef56b",
+          "lean": "5ce22bc738cb",
+          "lean_statement": "dc28c963f790"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against inner-gamma-w-radiative-box-beta-shift.lean :: prop_inner_gamma_w_radiative_box_beta_shift over strictly ordered commutative ring R: cleared radiative-dressed neutron decay factorization absorbing V^2(1 + Delta_R^V) into Gamma_{0+ -> 0+}, strict Ft ordering, hypercharge/box factor, and atomic electron-binding beta shift.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

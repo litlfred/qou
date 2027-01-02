@@ -1,4 +1,4 @@
-*Let $e, f, h$ be a particle and $E, F, H$ a spin strand in a ring $A$, with [super time](#def:super-time) $\mathcal{D}$ and doubled Casimir $K$.*
+*Let $e, f, h$ be a particle and $E, F, H$ a spin strand in a ring $A$, with [Dirac clock generator](#def:super-time) $\mathcal{D}$ and doubled Casimir $K$.*
 
 1. ***(The square.)*** *No spin operator is left in the square:*
 

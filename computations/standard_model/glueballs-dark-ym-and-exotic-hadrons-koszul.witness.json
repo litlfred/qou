@@ -1,0 +1,320 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:56:15.725678+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 6 algebraic pillars of GlueballsDarkYMAndExoticHadronsKoszulBridge.lean"
+    },
+    {
+      "name": "f0_3x3_mixing_flint_arb_mat_and_repulsion_certification",
+      "computed": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000026612249000050941999",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Max residual across flint.arb_mat vs mp.eigh 3x3 eigenvalues, Rayleigh residuals, and +18 z^2 level-repulsion identity"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014932593918747042812",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 54 pure derived quantities (120-dps FLINT arb vs 115-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "6.7109411101740401375e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max certified relative FLINT Arb ball radius across all 54 pure derived quantities"
+    },
+    {
+      "name": "pure_mathematical_ordering_certificates",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2 < 49/24 < 25/12 < 9/4, sig_K < sig_YM, f0 level repulsion > 0, m_B_dark < M_0++_dark, dE(T_bb-) < 0 & < dE(T_cc+), P_c4312 < partner < P_c4440"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "glueballs-dark-ym-and-exotic-hadrons-koszul",
+  "scriptFile": "glueballs_dark_ym_and_exotic_hadrons_koszul_probe.py",
+  "scriptHash": "95d9e284c088",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/glueballs_dark_ym_and_exotic_hadrons_koszul_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/glueballs_dark_ym_and_exotic_hadrons_koszul_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.GlueballsDarkYMAndExoticHadronsKoszulBridge: pure-glue adjoint Casimir scaling (SU(3) 9/4 -> SU(7)_dark 49/24 -> 2), QCD 0++/2++/0-+ glueballs & f_0(1370)/f_0(1500)/f_0(1710) 3x3 mixing, SU(7)_dark dark-glueball DM ladder (#21810/#21833), and exotic multi-quark thresholds (X(3872), LHCb T_cc+(3875), falsifiable T_bb-, and LHCb P_c(4312/4440/4457) + Sigma_c* Dbar partner) (0 fitted parameters, selected='none', fake_retirements=0).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "flint_dps": 120,
+      "mpmath_work_dps": 115,
+      "output_dps": 85,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/MassTheory/GlueballsDarkYMAndExoticHadronsKoszulBridge.lean",
+      "audit_doc": "docs/audits/2026-12-30-glueballs-dark-ym-and-exotic-hadrons-audit.md",
+      "upstream_bridges": [
+        "#21770",
+        "#21804",
+        "#21810",
+        "#21818",
+        "#21833",
+        "#21834",
+        "#21860",
+        "#21876"
+      ]
+    },
+    "sympy_stage_t2_verification": {
+      "total_defects": 0,
+      "identities": {
+        "p1_casimir_scaling_and_monotonicity": 0,
+        "p1_ym_unscreening_and_adj_excess": 0,
+        "p1_f0_3x3_mixing_repulsion": 0,
+        "p2_karliner_rosner_tbb_vs_tcc": 0,
+        "p2_ope_isospin_contrast": 0,
+        "p2_hqss_pentaquark_triplet": 0
+      }
+    },
+    "dual_engine_certification_audit": {
+      "derived_quantities_count": 54,
+      "max_flint_vs_mpmath_rel_diff": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014932593918747042812",
+      "max_flint_arb_rel_radius": "6.7109411101740401375e-118",
+      "f0_3x3_eig_diff": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028587376855523472851",
+      "f0_3x3_rayleigh_residual": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000036352685770885198334",
+      "f0_repulsion_18z2_residual": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000026612249000050941999"
+    },
+    "pillar1a_tier1_casimir_regge_einbein_glueballs_85dps": {
+      "R_adj_SU3_9over4": "2.25",
+      "R_adj_SU5_25over12": "2.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "R_adj_SU7_49over24": "2.041666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "sqrt_sigma_K_MeV": "430.2762693823578082310992205720905690500702492985459628807958721123433137224108340543",
+      "sqrt_sigma_adj_SU3_MeV": "645.4144040735367123466488308581358535751053739478189443211938081685149705836162510814",
+      "sqrt_sigma_YM_K_MeV": "475.6883139117220055485186137909817202825147311775145319023023846879731587838792935468",
+      "sqrt_sigma_YM_rho_MeV": "483.5886013692066494342015908179686951384436125850243809406444402316896240091143496451",
+      "Pomeron_M_2pp_3sqrt_dM0_MeV": "2287.934491860057832105686846060024793722838796813061231329660310389429038542366230114",
+      "Pomeron_M_2pp_3mrho_MeV": "2325.932776957603720848308552550205977054783232382338400431636152413456819314817067087",
+      "Einbein_linear_2g_S_wave_MeV": "2141.440675625323060376220863636016692277774624240936465912544958637317160939772084099",
+      "Einbein_linear_2g_P_wave_MeV": "2811.471944902065905811400354754537210269893678146752457355747730410890858823148281045"
+    },
+    "pillar1a_tier2_lattice_at20_qcd_glueballs_85dps": {
+      "tier2_lattice_ratios": {
+        "0pp_over_sqrt_sigma": "3.405",
+        "2pp_over_sqrt_sigma": "4.73",
+        "0mp_over_sqrt_sigma": "5.12",
+        "large_N_0pp_c0": "3.072",
+        "large_N_0pp_c2": "3.02",
+        "large_N_2pp_c0": "4.828",
+        "large_N_2pp_c2": "-0.87",
+        "large_N_0mp_c0": "4.76",
+        "large_N_0mp_c2": "3.2"
+      },
+      "arms": {
+        "G1_bare_QCD_ssigK": {
+          "sqrt_sigma_MeV_85dps": "430.2762693823578082310992205720905690500702492985459628807958721123433137224108340543",
+          "M_0pp_MeV_85dps": "1465.090697246928337026892846047968387615489198861549003609109944542528983224808889955",
+          "M_2pp_MeV_85dps": "2035.206754178552432933099313305988391606832279182122404426164475091383873907003245077",
+          "M_0mp_MeV_85dps": "2203.014499237671978143228009329103713536359676408555329949674865215197766258743470358"
+        },
+        "G2_pureYM_11over9_ssigK": {
+          "sqrt_sigma_MeV_85dps": "475.6883139117220055485186137909817202825147311775145319023023846879731587838792935468",
+          "M_0pp_MeV_85dps": "1619.718708869413428892705879958292757561962659659436981127339619862548605659108994527",
+          "M_2pp_MeV_85dps": "2250.005724802445086244493043231343536936294678469643735897890279574113041047749058476",
+          "M_0mp_MeV_85dps": "2435.52416722801666840841530260982640784647542362887440333978820960242257297346198296"
+        },
+        "G3_pureYM_11over9_ssigRho": {
+          "sqrt_sigma_MeV_85dps": "483.5886013692066494342015908179686951384436125850243809406444402316896240091143496451",
+          "M_0pp_MeV_85dps": "1646.619187662148641323456416735183406946400500852008017102894318988903169751034360542",
+          "M_2pp_MeV_85dps": "2287.374084476347451823773524568991928004838287527165321849248202295891921563110873821",
+          "M_0mp_MeV_85dps": "2475.973639010338045103112144987999719108831296435324830416099533986250874926665470183"
+        }
+      }
+    },
+    "pillar1b_f0_3x3_glueball_meson_mixing_85dps": {
+      "bare_mN_Koszul_Pwave_MeV_85dps": "1328.292628444148890988508764445596177936843725070296203509505708287789868459962684698",
+      "bare_mS_ideal_nonet_MeV_85dps": "1488.867847970921017385434969507573074774652359920987686290265758665056908284689228771",
+      "bare_mG_0pp_YM_MeV_85dps": "1619.718708869413428892705879958292757561962659659436981127339619862548605659108994527",
+      "mixing_z_fpi_MeV_85dps": "92.96561817975993202273556109375747384727491402194434756213490109795579532321055214143",
+      "f0_1370_MeV_85dps": "1272.121316748416299283369775903404456189474240816056655646479779263548918315150761092",
+      "f0_1370_glueball_frac_85dps": "0.1500991167725204454221201329877036565739060604558212685587171482393256899699660055962",
+      "f0_1500_MeV_85dps": "1459.305215328332835592960144903247161022183342553071885933783673846889944834603526407",
+      "f0_1500_glueball_frac_85dps": "0.08406056810576618246648164325882979165543289821883883686284126974255074143307095232454",
+      "f0_1710_MeV_85dps": "1705.452653207734202390319693104810393061801161281592329346847633704956519254006620497",
+      "f0_1710_glueball_frac_85dps": "0.7658403151217133721113982237534665517706610413253398945784415820181235685969630420792",
+      "flint_vs_mpmath_3x3_eig_diff": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000285873768555235",
+      "flint_3x3_rayleigh_residual": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000363526857708852",
+      "level_repulsion_18z2_residual": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000266122490000509"
+    },
+    "pillar1c_su7_dark_ym_glueball_dm_ladder_85dps": {
+      "D1_equal_Lambda_k1": {
+        "scale_factor_k_85dps": "1.0",
+        "sqrt_sigma_dark_GeV_85dps": "0.4302762693823578082310992205720905690500702492985459628807958721123433137224108340543",
+        "m_B_dark_ADM_GeV_85dps": "0.93827208942732424736394",
+        "M_0pp_dark_GeV_85dps": "1.348327767573924015066710675926599238704085441618227255273886623900124308886708954028",
+        "M_2pp_dark_GeV_85dps": "2.069734229509397961544623438515977373596727712248283276386313237727011096551013845067",
+        "M_0mp_dark_GeV_85dps": "2.076214716995197554656348973715614166248951219268330764561946449025356185643404440894",
+        "dark_baryon_stable_against_glueball_decay": "true"
+      },
+      "D2_ADM_cover_14over3": {
+        "scale_factor_k_85dps": "4.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "sqrt_sigma_dark_GeV_85dps": "2.00795592378433643841179636266975598890032783005988116011038073652426879737125055892",
+        "m_B_dark_ADM_GeV_85dps": "4.37860308399417982103172",
+        "M_0pp_dark_GeV_85dps": "6.292196248678312070311316487657463113952398727551727191278137578200580108137975118797",
+        "M_2pp_dark_GeV_85dps": "9.658759737710523820541576046407894410118062657158655289802795109392718450571397943644",
+        "M_0mp_dark_GeV_85dps": "9.689002012644255255062961877339532775828439023252210234622416762118328866335887390837",
+        "dark_baryon_stable_against_glueball_decay": "true"
+      },
+      "D3_ADM_q0_cover_2q7_over_q3": {
+        "scale_factor_k_85dps": "5.010563851084720261606460791103266894840642141763663599710293294410031062220462199719",
+        "sqrt_sigma_dark_GeV_85dps": "2.155926721346833249175461357624106311151655980475384092091363809350259845936085545271",
+        "m_B_dark_ADM_GeV_85dps": "4.701272213766280822371863289325451804048955789845955331927364784929770097965962021153",
+        "M_0pp_dark_GeV_85dps": "6.755882371619664321314157970213597466626825969184372991274382248941095894363144149088",
+        "M_2pp_dark_GeV_85dps": "10.37053551173247531626846107989218583165444118183691798518609454268316216748627010595",
+        "M_0mp_dark_GeV_85dps": "10.40300640806622966193971598768660604507546000048162887212412365475051914230873604743",
+        "dark_baryon_stable_against_glueball_decay": "true"
+      },
+      "D4_ADM_flux_dimadj_6": {
+        "scale_factor_k_85dps": "6.0",
+        "sqrt_sigma_dark_GeV_85dps": "2.581657616294146849386595323432543414300421495791275777284775232674059882334465004326",
+        "m_B_dark_ADM_GeV_85dps": "5.62963253656394548418364",
+        "M_0pp_dark_GeV_85dps": "8.089966605443544090400264055559595432224512649709363531643319743400745853320253724167",
+        "M_2pp_dark_GeV_85dps": "12.4184053770563877692677406310958642415803662734896996583178794263620665793060830704",
+        "M_0mp_dark_GeV_85dps": "12.45728830197118532793809384229368499749370731560998458737167869415213711386042664536",
+        "dark_baryon_stable_against_glueball_decay": "true"
+      }
+    },
+    "pillar2_exotic_multiquark_thresholds_85dps": {
+      "Delta_b_baryon_minus_meson_MeV": "53.29941767069558701904205114258694125711639530391330111171332946655591381960564485129",
+      "B_cc_KR_color_half_MeV": "132.676851711662221212057169429503627792953853994632661769082542645787399902805189203",
+      "B_bb_KR_color_half_MeV": "263.9291192901884275995086772513796372324360839393155294225838788982736346966452199168",
+      "T_cc_pp_KR_compact_MeV": "3887.34088080218046331670344741616680597595024914228698122261916692822925737379935223",
+      "T_bb_minus_KR_compact_MeV": "10393.16462496680436350282656825231002838478325553773716143348914663999891246531841589",
+      "DeltaE_T_cc_KR_MeV": "10.58338395746689471252429068523546190458183959770049136023336366490514866209010559898",
+      "DeltaE_T_bb_KR_MeV": "-210.6168215433016626410285224105848371773724829828721956443445333036090304407093385125",
+      "X3872_QOU_D0_Dbarstar0_thresh_MeV": "3872.279095990186705091483731997122478695372833157457894236897636337349279463940776794",
+      "Tcc_QOU_D0_Dstarp_thresh_MeV": "3876.757496844713568604179156730931344071368409544586489862385803263324108711709246631",
+      "Tbb_QOU_Bminus_Bstar0_thresh_MeV": "10603.7814465101060261438550906628948655621557385206093570778336799436079429060277544",
+      "Sigma_c_H1_QOU_MeV": "2453.051631509197600369638150146057067141417915181625794041154093175223860059789148364",
+      "Sigma_c_star_H1_QOU_MeV": "2511.122124250720146724692546736239417754735763439681252546122079912974113606531678966",
+      "Pc4312_QOU_Sigmac_Dbar_thresh_MeV": "4320.301631509197600369638150146057067141417915181625794041154093175223860059789148364",
+      "Pc4440_4457_QOU_Sigmac_Dstarbar_thresh_MeV": "4462.72973036231940902270057727997428620707220547056406274444330571642104714846278646",
+      "Pc_partner_QOU_SigmacStar_Dbar_thresh_MeV": "4378.372124250720146724692546736239417754735763439681252546122079912974113606531678966",
+      "QOU_Dstar_minus_D_split_MeV": "142.4280988531218086530624271339172190656542902889382687032892125411971870886736380958"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: PDG 2024, LHCb, BESIII, and lattice QCD references enter strictly as post-derivation comparison targets; zero external targets enter any algebraic proof, arm selection, or pass/fail gate.",
+      "sources": {
+        "AT20_Lattice_YM": {
+          "citation": "A. Athenodorou and M. Teper, JHEP 11 (2020) 172 [arXiv:2007.06422]",
+          "sqrt_sigma_YM_MeV": "485.0",
+          "M_0pp_MeV": "1653.0",
+          "M_0pp_unc_MeV": "26.0",
+          "M_2pp_MeV": "2294.0",
+          "M_2pp_unc_MeV": "35.0",
+          "M_0mp_MeV": "2483.0",
+          "M_0mp_unc_MeV": "50.0"
+        },
+        "Chen_2006_Lattice_YM": {
+          "citation": "Y. Chen et al., Phys. Rev. D 73, 014516 (2006)",
+          "M_0pp_MeV": "1710.0",
+          "M_0pp_unc_MeV": "80.0",
+          "M_2pp_MeV": "2390.0",
+          "M_2pp_unc_MeV": "120.0",
+          "M_0mp_MeV": "2560.0",
+          "M_0mp_unc_MeV": "120.0"
+        },
+        "PDG_2024_BESIII_LHCb": {
+          "citation": "S. Navas et al. (PDG 2024), Phys. Rev. D 110, 030001 (2024); M. Ablikim et al. (BESIII), Phys. Rev. Lett. 132, 181901 (2024); R. Aaij et al. (LHCb), Phys. Rev. Lett. 122, 222001 (2019); Nature Phys. 18, 751 (2022)",
+          "M_f0_1500_MeV": "1506.0",
+          "M_f0_1710_MeV": "1710.0",
+          "M_f0_1710_unc_MeV": "6.0",
+          "M_X2370_BESIII_MeV": "2395.0",
+          "M_X3872_MeV": "3871.65",
+          "M_Tcc_LHCb_MeV": "3874.74",
+          "M_D0_MeV": "1864.84",
+          "M_Dp_MeV": "1869.66",
+          "M_Dstar0_MeV": "2006.85",
+          "M_Dstarp_MeV": "2010.26",
+          "M_Bminus_MeV": "5279.34",
+          "M_Bstar0_MeV": "5324.71",
+          "M_1S_ccbar_avg_MeV": "3068.6",
+          "M_1S_bbbar_avg_MeV": "9445.0",
+          "M_Pc4312_MeV": "4311.9",
+          "M_Pc4440_MeV": "4440.3",
+          "M_Pc4457_MeV": "4457.3",
+          "KR17_Tbb_pred_MeV": "10389.0",
+          "KR17_Tbb_unc_MeV": "12.0",
+          "Planck_Omega_DM_over_b": "5.36",
+          "Planck_Omega_DM_over_b_unc": "0.08"
+        }
+      },
+      "diagnostic_pillar1_glueballs_and_f0_mixing": {
+        "G3_ssig_YM_rho_rel_vs_AT20_485_pct": "-0.29101",
+        "G3_0pp_pull_AT20_sigma": "-0.2454",
+        "G3_2pp_pull_AT20_sigma": "-0.1893",
+        "G3_0mp_pull_AT20_sigma": "-0.1405",
+        "Pomeron_3mrho_pull_Chen06_sigma": "-0.5339",
+        "f0_1710_rel_vs_PDG_pct": "-0.26593",
+        "f0_1500_rel_vs_PDG_pct": "-3.1006",
+        "f0_1710_glueball_pct": "76.58"
+      },
+      "diagnostic_pillar2_exotics_and_pentaquarks": {
+        "X3872_QOU_threshold_MeV": "3872.279",
+        "X3872_threshold_rel_pct": "0.016249",
+        "Tcc_QOU_threshold_MeV": "3876.757",
+        "Tcc_threshold_rel_pct": "0.052068",
+        "Tcc_KR_compact_MeV": "3887.341",
+        "Tcc_KR_binding_MeV": "10.583",
+        "Tbb_KR_compact_MeV": "10393.16",
+        "Tbb_KR_binding_MeV": "-210.617",
+        "Tbb_KR_pull_KR17_sigma": "0.3471",
+        "Pc4312_QOU_thresh_MeV": "4320.302",
+        "Pc4312_binding_MeV": "8.4016",
+        "Pc4440_4457_QOU_thresh_MeV": "4462.73",
+        "Pc4440_binding_MeV": "22.43",
+        "Pc4457_binding_MeV": "5.4297",
+        "HQSS_spin_avg_split_LHCb_MeV": "139.733",
+        "HQSS_split_QOU_Dstar_D_rel_pct": "1.9285",
+        "falsifiable_Pc_SigmacStar_Dbar_pred_MeV": "4369.97"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates glueball, dark YM, and exotic hadron Koszul probe at proton-pinned substrate q0.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

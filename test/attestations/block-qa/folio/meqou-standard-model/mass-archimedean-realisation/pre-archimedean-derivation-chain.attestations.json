@@ -376,6 +376,35 @@
         "severity": "minor",
         "evidence": "Paragraph-level triple rhythm: 8 of the 11 step paragraphs are exactly three sentences (Steps 1,2,3,4,6,7,9,10; Step 5 has five, Steps 8 and 11 have two). The content does not come in threes - Step 8's two sentences and Step 5's five show the natural sizes - so the uniform three-beat is imposed rather than found.",
         "notes": "PROPOSED (not applied - restructuring 8 paragraphs is well past the mechanical bar): let each step run to its own length. Steps 4 and 10 in particular pad to three by splitting one claim across two sentences ('...admits exactly six independent crossing operators. The H_3(q) basis ... supplies them.')."
+      },
+      {
+        "field_hash": {
+          "md": "8c740a8e5e59",
+          "ts": "e2442524a9c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: pre-archimedean-derivation-chain.md still follows an imposed uniform 3-sentence template across 8 of its 11 numbered step paragraphs."
+      },
+      {
+        "field_hash": {
+          "md": "9a6555eca41e",
+          "ts": "e2442524a9c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced the uniform three-sentence step template across Steps 1-11 with varied, natural sentence cadence and removed prose em-dashes."
       }
     ],
     "trap-closing-aphorism": [
@@ -464,6 +493,20 @@
         "severity": "minor",
         "evidence": "Two unearned intensifiers: 'The Wedderburn summands ... perfectly mirror the curve's automorphism Prym decomposition' (Step 4) and 'completely avoiding infinite-series divergence' (Step 7).",
         "notes": "FIXED inline (adverb deletion only, no math, no meaning change): 'perfectly mirror' -> 'mirror'; 'completely avoiding' -> 'avoiding'. $$ count re-checked even. NOT touched, verified correct: 'exactly six independent crossing operators' in Step 4 - dim H_3(q) = 3! = 6, so 'exactly' is earned."
+      },
+      {
+        "field_hash": {
+          "md": "8c740a8e5e59",
+          "ts": "e2442524a9c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: 'perfectly mirror' -> 'mirror' and 'completely avoiding' -> 'avoiding'; remaining prose avoids promotional superlatives."
       }
     ],
     "trap-nonspeakable": [
@@ -483,6 +526,35 @@
         "severity": "minor",
         "evidence": "Step 10's closer stalls aloud on a four-noun object: 'The dual shadow prices explicitly recover the binding energy block saturation.'",
         "notes": "PROPOSED (not applied - names the LP dual's role, so rewording is math-adjacent): 'The dual shadow prices identify which Wedderburn blocks the bound state saturates.' Compare AGENTS.md SS'LP / SDP duals', which states that content directly."
+      },
+      {
+        "field_hash": {
+          "md": "8c740a8e5e59",
+          "ts": "e2442524a9c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: pre-archimedean-derivation-chain.md:35 Step 10 still closes with noun-pile jargon ('The dual shadow prices explicitly recover the binding energy block saturation.')."
+      },
+      {
+        "field_hash": {
+          "md": "9a6555eca41e",
+          "ts": "e2442524a9c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Rewrote Step 10 to replace the noun pile 'binding energy block saturation' with direct clause phrasing."
       }
     ]
   }

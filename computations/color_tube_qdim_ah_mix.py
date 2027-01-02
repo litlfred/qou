@@ -90,9 +90,9 @@ def main() -> int:
         wH = _mp.mpf(str(sp.N(wH_sym.subs(q, q0), 50)))
         n1 = _mp.mpf(str(sp.N(qint(1).subs(q, q0), 50)))
         n5 = _mp.mpf(str(sp.N(qint(5).subs(q, q0), 50)))
-    print(f"\nAt the substrate q0:  [1]_q = {float(n1):.12f}   [5]_q = {float(n5):.12f}")
-    print(f"  I=0 (deuteron) channel mix:  W_A = {float(wA):.12f}   W_H = {float(wH):.12f}")
-    print(f"  (sum = {float(wA + wH):.12f})")
+    print(f"\nAt the substrate q0:  [1]_q = {_mp.nstr(n1, 13)}   [5]_q = {_mp.nstr(n5, 13)}")
+    print(f"  I=0 (deuteron) channel mix:  W_A = {_mp.nstr(wA, 13)}   W_H = {_mp.nstr(wH, 13)}")
+    print(f"  (sum = {_mp.nstr(wA + wH, 13)})")
 
     # ── the falsifiable classical-limit check ───────────────────────────────
     wA_1 = sp.simplify(sp.limit(wA_sym, q, 1))

@@ -690,6 +690,21 @@
         "severity": "minor",
         "evidence": "Two unqualified maximum-strength claims. (1) 'The systematic binding under-prediction is the formula's principal limitation' — contradicted by the block's own sibling table (tbl:derived-mass-formula-light-isotopes-table2-data): the deuteron is OVER-predicted, B_pred +3.14 vs AME +2.22 (+41%). Under-prediction holds for 5 of 6 tabulated isotopes, not systematically. (2) 'The atomic mass agreement to sub-percent across A = 1 to 7 ... is **predictive**, not calibrated' — the quantity scored is dominated by the CODATA baseline Z*m_p + N*m_n + Z*m_e, which the same proof calls 'CODATA inputs'; recomputing from Table 1, the 4He 'sub-percent' error 0.576% IS the 21.5 MeV binding shortfall divided by 3728.40 MeV, so sub-percent-on-the-total is arithmetically equivalent to 'binding is under 1% of the mass' and carries no predictive content of its own.",
         "notes": "Proposed (structural, not applied — both are factual corrections): (1) 'The binding under-prediction for A >= 3 (32% to 76%) is the formula's principal limitation; the deuteron is over-predicted by 41%.' (2) Scope the predictive claim to what is actually scoreable: the binding energies and the p-n splitting, not the absolute atomic mass in MeV — per the absolute-mass excision (AGENTS.md 2026-08-11) and the calibration-input correction (2026-08-18). As written the paragraph scores a calibration pass-through."
+      },
+      {
+        "field_hash": {
+          "md": "1d6dc5c23ade",
+          "ts": "8525f280749c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of derived-mass-formula-light-isotopes-proof.md: rewritten as rem:derived-mass-formula-light-isotopes-provenance; both 'systematic binding under-prediction' and 'sub-percent ... is predictive, not calibrated' claims removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

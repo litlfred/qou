@@ -346,6 +346,23 @@
         },
         "reviewed_tree": "caa87b489b0dbf0c132f9d81ded14524b4d2ebae",
         "evidence": "Clarifying sentence added after the second reading; Lean theorem unchanged, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "0cc56a372b32",
+          "ts": "50f6a4cb881c",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

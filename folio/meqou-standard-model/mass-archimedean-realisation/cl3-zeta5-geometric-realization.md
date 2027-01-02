@@ -1,13 +1,13 @@
-The depth-3 canonical witness
-[Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness)
-established that
+In the reading
+[The trilogarithm at $\zeta_5$ as a depth-3 value](#rem:bring-trilog-depth-3-witness)
+the number
 
 $$
   \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) \;=\; \mathrm{Re}\,\mathrm{Li}_3(\zeta_5)
   \;=\; 0.18936791501083168387944480476641361363127422974423\ldots
 $$
 
-is a depth-3 grouplike value of $\mathcal{H}_q$ at the
+is taken as a depth-3 grouplike value of $\mathcal{H}_q$ at the
 $S_5$-Bring-natural input $\zeta_5$ — i.e. an element of
 $\mathcal{P}_3 / \mathcal{P}_2$ in Goncharov's period filtration.
 **Open question**: which geometric or topological invariant
@@ -63,7 +63,7 @@ $\gamma$ and form $\omega$.
 
 **Not a candidate: Chern–Simons invariants of knots**
 
-For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-annexes:thm:complex-volume-finite-volume).
+For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume).
 Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
 the volume, whatever the shape parameters are; for torus knots it is a rational
 multiple of $\pi^2$. Since periods of different weights are expected to be

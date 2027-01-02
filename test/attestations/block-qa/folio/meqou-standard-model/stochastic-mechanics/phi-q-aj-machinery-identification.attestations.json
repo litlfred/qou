@@ -190,6 +190,23 @@
         "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
         "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). Pre-existing, identical to main's entry (re-stamp): this PR adds only the prose 'Sources for the two readings' paragraph, which ends 'none of them discharges those inputs'; the Lean/narrative gap is unchanged.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "f790bef436b8",
+          "ts": "310631121cc6",
+          "lean": "413ccb2fc11f",
+          "lean_statement": "0535eff2e150"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:phi-q-aj-machinery-identification, renamed from prop:phi-q-aj-machinery-identification); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

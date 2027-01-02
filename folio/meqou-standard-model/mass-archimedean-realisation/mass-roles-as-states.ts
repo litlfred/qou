@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:mass-roles-as-states",
-  title: "Which state each role of the mass tower uses",
+  title: "Which state each role uses: binding cost, colour slot and Koide balance",
   interprets: "prop:mass-states-classification",
   uses: ["prop:mass-states-classification", "def:mass-tower-su-q2-valued", "def:mass-tower-colour-fidelity", "meqou-foundations:prop:transcription-fibre-rank-two"],
   tags: ["mass-tower", "quantum-group"],

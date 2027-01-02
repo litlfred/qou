@@ -648,6 +648,38 @@
         "severity": "minor",
         "evidence": "The kappa sentence is 63 words with a 41-word em-dash interruption between subject and verb: 'The determinant ratio $\\kappa = \\det G^{cl}/\\det G^{q}$ --- of the 2x2 Chern--Simons pairing displayed above, **not** of the 6x6 Markov--Gram tr_M(b_i b_j) of [Frobenius Gram matrix], which is a different matrix and is singular under the production trace convention --- is conjectured to capture the self-dual damping at the J^2 level, with numerical value kappa approx 1.722.' It parses on the page and stalls aloud. Sole instance; severity minor.",
         "notes": "Structural (math-adjacent), not edited. Proposed fix: split into two sentences - 'The determinant ratio $\\kappa = \\det G^{cl}_{CS}/\\det G^{q}_{CS}$ of the $2\\times2$ Chern--Simons pairing displayed above is conjectured to capture the self-dual damping at the $J^2$ level, with numerical value $\\kappa \\approx 1.722$.' then 'This is not the $6\\times6$ Markov--Gram $\\mathrm{tr}_M(b_i b_j)$ of [Frobenius Gram matrix](#prop:frobenius-gram-matrix), which is a different matrix and is singular under the production trace convention.' Keeps the disambiguation, drops the interruption."
+      },
+      {
+        "field_hash": {
+          "md": "8036eda839ac",
+          "ts": "20152df66352",
+          "lean": "b89a55c6375d",
+          "lean_statement": "e0683487dab2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.md:62 still contains the 63-word sentence with a 41-word triple-hyphen em-dash interruption between subject and verb."
+      },
+      {
+        "field_hash": {
+          "md": "81c599341e90",
+          "ts": "20152df66352",
+          "lean": "b89a55c6375d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Split the 63-word sentence with its 41-word triple-hyphen interruption at line 62 into two clear sentences and removed remaining em-dashes / triple-hyphens."
       }
     ]
   }

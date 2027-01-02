@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "93eb570e0cdcee9b109944320669b64166369432",
         "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Bounds checked numerically for all s <= M < 80. Only the author note had a wrong module name, corrected."
+      },
+      {
+        "field_hash": {
+          "md": "5097950f0923",
+          "ts": "25bde3041f94",
+          "lean": "b9eceba45dd6",
+          "lean_statement": "29797ad623b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/Nuclear/IsospinCountLogShape.lean :: log_like_weight_bounds: exact upper and lower quadratic secant bounds on L(C(2M, M-s) / C(2M, M)) for all s <= M over strict ordered fields.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

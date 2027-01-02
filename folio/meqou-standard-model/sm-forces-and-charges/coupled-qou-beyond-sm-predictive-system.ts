@@ -16,6 +16,7 @@ export default theorem({
     "antusch-drees-kersten-lindner-ratz2001",
     "thomas1927-tf",
     "scott1952",
+    "schwinger1981",
   ],
   computation: {
     engine: "mpmath",

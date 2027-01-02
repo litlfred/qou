@@ -274,52 +274,18 @@ Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for every negat
    `0 < wall6ColourDisc12 s`, and `dJ * (256 * (wall6ColourP4 s) ^ 3) ≠ nJ * wall6ColourDisc12 s`. -/
 theorem split_tate_and_colour_curve_disjoint_from_negative_rational_j
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {nJ dJ qT : R} (hnJ : nJ < 0) (hdJ : 0 < dJ)
-    (hqT_pos : 0 < qT) (hqT_lt1 : qT < 1) (M : Nat) (s : R) :
+    {nJ dJ : R} (hnJ : nJ < 0) (hdJ : 0 < dJ) :
     (∀ W : WeierstrassCurve R, 0 < W.disc →
       1728 * W.disc ≤ W.c4 ^ 3 ∧ dJ * W.c4 ^ 3 ≠ nJ * W.disc) ∧
-    (0 < tateDiscPartial qT M ∧
+    (∀ (qT : R), 0 < qT → qT < 1 → ∀ (M : Nat),
+      0 < tateDiscPartial qT M ∧
       1 ≤ tateE4Partial qT M ∧
       dJ * (tateE4Partial qT M) ^ 3 ≠ nJ * tateDiscPartial qT M) ∧
-    (0 < wall6ColourP4 s ∧
+    (∀ s : R,
+      0 < wall6ColourP4 s ∧
       0 < wall6ColourDisc12 s ∧
       dJ * (256 * (wall6ColourP4 s) ^ 3) ≠ nJ * wall6ColourDisc12 s) := by
   have h1 : (0 : R) < 1 := zero_lt_one
-  have hpow_bounds : ∀ k : Nat, 0 < qT ^ (k + 1) ∧ qT ^ (k + 1) < 1 := by
-    intro k
-    induction k with
-    | zero => simpa using ⟨hqT_pos, hqT_lt1⟩
-    | succ r ih =>
-      rw [pow_succ]
-      refine ⟨mul_pos ih.1 hqT_pos, ?_⟩
-      have hm : qT ^ (r + 1) * qT < 1 * 1 :=
-        mul_lt_mul ih.2 (le_of_lt hqT_lt1) hqT_pos (le_of_lt h1)
-      simpa only [mul_one] using hm
-  have htate_disc_pos : ∀ k : Nat, 0 < tateDiscPartial qT k := by
-    intro k
-    induction k with
-    | zero => simpa [tateDiscPartial] using hqT_pos
-    | succ r ih =>
-      simp only [tateDiscPartial]
-      have hsub : 0 < 1 - qT ^ (r + 1) := sub_pos.mpr (hpow_bounds r).2
-      exact mul_pos ih (pow_pos hsub 24)
-  have htate_e4_ge1 : ∀ k : Nat, 1 ≤ tateE4Partial qT k := by
-    intro k
-    induction k with
-    | zero => simp [tateE4Partial]
-    | succ r ih =>
-      simp only [tateE4Partial]
-      have hnat_nn : (0 : R) ≤ ((r + 1 : Nat) : R) := Nat.cast_nonneg (r + 1)
-      have hterm_nn : 0 ≤ 240 * ((r + 1 : Nat) : R) ^ 3 * qT ^ (r + 1) :=
-        mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hnat_nn 3))
-          (le_of_lt (hpow_bounds r).1)
-      linarith
-  have hp4_pos : 0 < wall6ColourP4 s := by
-    have h32 := wall6ColourP4_times_32_sum_of_squares s
-    have hsq1 : 0 ≤ (8 * s ^ 2 + 2 * s - 5) ^ 2 := sq_nonneg _
-    have hsq2 : 0 ≤ (2 * s - 1) ^ 2 := sq_nonneg _
-    linarith
-  have hn12_pos : 0 < wall6ColourDisc12 s := wall6ColourDisc12_pos s
   refine ⟨?_, ?_, ?_⟩
   · intro W hW
     have hsyz : W.c4 ^ 3 - W.c6 ^ 2 = 1728 * W.disc := W.c4_cubed_sub_c6_sq
@@ -329,16 +295,73 @@ theorem split_tate_and_colour_curve_disjoint_from_negative_rational_j
     have hlhs_pos : 0 < dJ * W.c4 ^ 3 := mul_pos hdJ hc4_pos
     have hrhs_neg : nJ * W.disc < 0 := mul_neg_of_neg_of_pos hnJ hW
     exact ⟨hge, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
-  · have hdp := htate_disc_pos M
+  · intro qT hqT_pos hqT_lt1 M
+    have hpow_bounds : ∀ k : Nat, 0 < qT ^ (k + 1) ∧ qT ^ (k + 1) < 1 := by
+      intro k
+      induction k with
+      | zero => simpa using ⟨hqT_pos, hqT_lt1⟩
+      | succ r ih =>
+        rw [pow_succ]
+        refine ⟨mul_pos ih.1 hqT_pos, ?_⟩
+        have hm : qT ^ (r + 1) * qT < 1 * 1 :=
+          mul_lt_mul ih.2 (le_of_lt hqT_lt1) hqT_pos (le_of_lt h1)
+        simpa only [mul_one] using hm
+    have htate_disc_pos : ∀ k : Nat, 0 < tateDiscPartial qT k := by
+      intro k
+      induction k with
+      | zero => simpa [tateDiscPartial] using hqT_pos
+      | succ r ih =>
+        simp only [tateDiscPartial]
+        have hsub : 0 < 1 - qT ^ (r + 1) := sub_pos.mpr (hpow_bounds r).2
+        exact mul_pos ih (pow_pos hsub 24)
+    have htate_e4_ge1 : ∀ k : Nat, 1 ≤ tateE4Partial qT k := by
+      intro k
+      induction k with
+      | zero => simp [tateE4Partial]
+      | succ r ih =>
+        simp only [tateE4Partial]
+        have hnat_nn : (0 : R) ≤ ((r + 1 : Nat) : R) := Nat.cast_nonneg (r + 1)
+        have hterm_nn : 0 ≤ 240 * ((r + 1 : Nat) : R) ^ 3 * qT ^ (r + 1) :=
+          mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hnat_nn 3))
+            (le_of_lt (hpow_bounds r).1)
+        linarith
+    have hdp := htate_disc_pos M
     have he4 := htate_e4_ge1 M
     have he4_pos : 0 < (tateE4Partial qT M) ^ 3 := pow_pos (lt_of_lt_of_le h1 he4) 3
     have hlhs_pos : 0 < dJ * (tateE4Partial qT M) ^ 3 := mul_pos hdJ he4_pos
     have hrhs_neg : nJ * tateDiscPartial qT M < 0 := mul_neg_of_neg_of_pos hnJ hdp
     exact ⟨hdp, he4, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
-  · have hlhs_pos : 0 < dJ * (256 * (wall6ColourP4 s) ^ 3) :=
+  · intro s
+    have hp4_pos : 0 < wall6ColourP4 s := by
+      have h32 := wall6ColourP4_times_32_sum_of_squares s
+      have hsq1 : 0 ≤ (8 * s ^ 2 + 2 * s - 5) ^ 2 := sq_nonneg _
+      have hsq2 : 0 ≤ (2 * s - 1) ^ 2 := sq_nonneg _
+      linarith
+    have hn12_pos : 0 < wall6ColourDisc12 s := wall6ColourDisc12_pos s
+    have hlhs_pos : 0 < dJ * (256 * (wall6ColourP4 s) ^ 3) :=
       mul_pos hdJ (mul_pos (by norm_num) (pow_pos hp4_pos 3))
     have hrhs_neg : nJ * wall6ColourDisc12 s < 0 := mul_neg_of_neg_of_pos hnJ hn12_pos
     exact ⟨hp4_pos, hn12_pos, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
+
+/-- **Non-vacuity witness over discrete `R = ℤ` (`qou-ub6z`).** Instantiating
+`split_tate_and_colour_curve_disjoint_from_negative_rational_j` on `R = ℤ` at Klein `49a1`'s
+negative target `(nJ, dJ) = (-3375, 1)` applies directly to `W = ⟨0, 0, 0, -1, 0⟩`
+(`y² = x³ - x`, `disc = 64 > 0`, `c₄ = 48`) in Item 1 and to every `s : ℤ` in Item 3. -/
+theorem split_tate_and_colour_curve_disjoint_int_nonvacuous :
+    let W : WeierstrassCurve ℤ := ⟨0, 0, 0, -1, 0⟩
+    0 < W.disc ∧
+    (1728 * W.disc ≤ W.c4 ^ 3 ∧ (1 : ℤ) * W.c4 ^ 3 ≠ (-3375 : ℤ) * W.disc) ∧
+    (∀ s : ℤ,
+      0 < wall6ColourP4 s ∧
+      0 < wall6ColourDisc12 s ∧
+      (1 : ℤ) * (256 * (wall6ColourP4 s) ^ 3) ≠ (-3375 : ℤ) * wall6ColourDisc12 s) := by
+  have h := split_tate_and_colour_curve_disjoint_from_negative_rational_j
+    (R := ℤ) (nJ := -3375) (dJ := 1) (by decide) (by decide)
+  have hW : (0 : ℤ) < (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℤ).disc := by
+    dsimp [WeierstrassCurve.disc, WeierstrassCurve.b2, WeierstrassCurve.b4,
+      WeierstrassCurve.b6, WeierstrassCurve.b8]
+    decide
+  exact ⟨hW, h.1 ⟨0, 0, 0, -1, 0⟩ hW, h.2.2⟩
 
 /-- Quadratic aether extension polynomial `X² - δ X + 1` (`k_{q(x)} = k[X]/(X² - δ(x) X + 1)`,
 `δ(x) = q(x) + q(x)⁻¹`). -/
@@ -1150,7 +1173,8 @@ theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
       klein_and_bring_elliptic_quotients_negative_rational_j R
     exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
   · intro R _ _ _ nJ dJ qT hnJ hdJ hqT0 hqT1 M s
-    exact split_tate_and_colour_curve_disjoint_from_negative_rational_j hnJ hdJ hqT0 hqT1 M s
+    have h := split_tate_and_colour_curve_disjoint_from_negative_rational_j hnJ hdJ
+    exact ⟨h.1, h.2.1 qT hqT0 hqT1 M, h.2.2 s⟩
   · intro R _ _ _ q1 qi1 q2 qi2 q3 nJ dJ hq1 hq12 hq23 hinv1 hinv2 hdJ
     obtain ⟨hA, -, -, -, hD, hP, -⟩ :=
       patch_variation_obstruction_and_aether_quadratic_extension (nJ := nJ)

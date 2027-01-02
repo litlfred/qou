@@ -183,6 +183,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "hecke-convergence-bound.lean:16-19 fitted `convergenceRate : ℝ := 4.0`, `baseError : ℝ := 0.001`; :29-30 `theorem hecke_convergence_bound : predictedMAE 11 < 2e-8` — single numeric instance of a fitted model; the truncation bound |tr_M(W) − Σ_𝒜 …| ≤ C q^{−Δ} (.md:3-7) is unencoded; .ts:8 title states a different (MAE) claim",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "6944755710d5",
+          "ts": "5ab785cb557f",
+          "lean": "23023ff55dfd",
+          "lean_statement": "4ae39ae97855"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:hecke-convergence-bound, reclassified 2026-12-07 from proposition); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

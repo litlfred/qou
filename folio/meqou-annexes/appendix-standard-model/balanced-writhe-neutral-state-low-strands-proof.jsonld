@@ -14,9 +14,9 @@
   "kind": "proof",
   "title": "Proof that no balanced-writhe neutral state exists on two or three strands",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-annexes/blocks/prop-balanced-writhe-neutral-state-low-strands",
-    "papers/meqou-annexes/blocks/conj-gauge-hecke-realization"
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization"
   ],
   "cites": [
     "references/magnus-peluso1969"

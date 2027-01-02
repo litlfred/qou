@@ -23,6 +23,7 @@ from codata_constants import (
     M_N_MEV_VALIDATION,
     M_P_MEV_VALIDATION  # noqa: E402 (codata sweep,
 )
+from decimal import Decimal
 import json, time
 from q_parameter import Q_50_DIGIT_STR
 from pathlib import Path
@@ -31,6 +32,10 @@ from mpmath import mp, mpf, fabs
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 q0 = mpf(Q_50_DIGIT_STR)
 qi = 1/q0
@@ -141,9 +146,9 @@ for name, parts, chis, n_strands, Z, N in atoms:
     # So Σ y·χ·Δ = (M_atom/m_e - ρ_LO) × |tr_M|
     # For now: just report the sums and what C_knot would be needed
 
-    print(f"  Σ y^S · χ · (-1)^n(λ)·dim_q = {float(sum_signed_dimq):>12.6f}")
-    print(f"  Σ y^S · χ · dim_q (unsigned) = {float(sum_dimq):>12.6f}")
-    print(f"  Σ y^S · χ (no Δ)             = {float(sum_yc):>12.6f}")
+    print(f"  Σ y^S · χ · (-1)^n(λ)·dim_q = {_d(sum_signed_dimq):>12.6f}")
+    print(f"  Σ y^S · χ · dim_q (unsigned) = {_d(sum_dimq):>12.6f}")
+    print(f"  Σ y^S · χ (no Δ)             = {_d(sum_yc):>12.6f}")
 
     # If Δ_λ = C × (-1)^{n(λ)} × dim_q, then binding = f(C).
     # The binding equation at leading order:
@@ -152,12 +157,12 @@ for name, parts, chis, n_strands, Z, N in atoms:
     # B_naive = m_e × |sum_signed_dimq|  (very rough)
     B_naive = m_e * fabs(sum_signed_dimq)
 
-    print(f"  B_naive (C=1, no |tr_M| correction) = {float(B_naive):.4f} MeV")
-    print(f"  B_AME                                = {float(B_AME[name]):.4f} MeV")
+    print(f"  B_naive (C=1, no |tr_M| correction) = {_d(B_naive):.4f} MeV")
+    print(f"  B_AME                                = {_d(B_AME[name]):.4f} MeV")
 
     if B_naive > 0:
         ratio = B_AME[name] / B_naive
-        print(f"  C_knot needed = B_AME/B_naive = {float(ratio):.4f}")
+        print(f"  C_knot needed = B_AME/B_naive = {_d(ratio):.4f}")
     else:
         ratio = mpf(0)
         print(f"  C_knot: sum is zero — signed dim_q cancels exactly")
@@ -180,15 +185,15 @@ if len(c_values) >= 2:
     avg_c = mp.fsum(c_values) / len(c_values)
     spread = max(c_values) - min(c_values)
     rel_spread = spread / avg_c if avg_c != 0 else mpf(0)
-    print(f"  C_knot values: {[f'{float(c):.4f}' for c in c_values]}")
-    print(f"  Average: {float(avg_c):.4f}")
-    print(f"  Spread:  {float(spread):.4f} ({float(rel_spread)*100:.1f}% relative)")
+    print(f"  C_knot values: {[f'{_d(c):.4f}' for c in c_values]}")
+    print(f"  Average: {_d(avg_c):.4f}")
+    print(f"  Spread:  {_d(spread):.4f} ({_d(rel_spread * 100):.1f}% relative)")
     if rel_spread < mpf("0.1"):
         print(f"  → CONSISTENT (< 10% spread): C_knot is universal!")
     elif rel_spread < mpf("0.5"):
-        print(f"  → PARTIALLY consistent ({float(rel_spread)*100:.0f}% spread)")
+        print(f"  → PARTIALLY consistent ({_d(rel_spread * 100):.0f}% spread)")
     else:
-        print(f"  → NOT consistent ({float(rel_spread)*100:.0f}% spread): C_knot is knot-dependent")
+        print(f"  → NOT consistent ({_d(rel_spread * 100):.0f}% spread): C_knot is knot-dependent")
 
 # Witness
 witness = {
@@ -209,6 +214,9 @@ witness = {
 }
 
 import os as _os, sys as _sys  # noqa: E402
+_sub_py = str(HERE.parent / "tools" / "qou-substrate" / "python")
+if _sub_py not in _sys.path:
+    _sys.path.insert(0, _sub_py)
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 # Payload carries a top-level `assertions` mapping → stamp (not wrap_legacy) preserves it.

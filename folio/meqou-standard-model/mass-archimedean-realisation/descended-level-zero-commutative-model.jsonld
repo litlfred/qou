@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-descended-counted-once",
     "papers/meqou-foundations/blocks/prop-jet-prolongation",
     "papers/meqou-foundations/blocks/lem-descent",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
   ],
   "tags": [
     "descent",

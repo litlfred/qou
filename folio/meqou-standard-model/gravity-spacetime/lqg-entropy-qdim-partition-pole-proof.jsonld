@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-lqg-entropy-qdim-partition-pole",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lqg-entropy-qdim-partition-pole",
+  "kind": "proof",
+  "title": "Proof of the horizon partition-function pole",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-lqg-entropy-qdim-partition-pole"
+  ],
+  "text": "lqg-entropy-qdim-partition-pole-proof.md",
+  "provenance": "authored"
+}

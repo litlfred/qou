@@ -5,6 +5,13 @@ Exact arithmetic: integer braid data, Laurent polynomials in sympy (Kauffman bra
 reduced Burau / Alexander). SnapPy only for component knot types. No measured values.
 Letters: +i = sigma_{i-1} in paper indexing (sigma_0 = letter 1).
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, subprocess, sys, pathlib
 import sympy as sp
 
@@ -223,7 +230,7 @@ def main():
     # q0 anchor: symbolic braid data only (Laurent polynomials in A, t); never reads q0.
     RES["q0Anchor"] = "independent"
     RES["q0AnchorReason"] = "symbolic braid invariants (Kauffman bracket, Jones); never evaluates at q0"
-    pathlib.Path(__file__).with_name("higgs-carrier-criterion.witness.json").write_text(json.dumps(RES, indent=1))
+    pathlib.Path(__file__).with_name("higgs-carrier-criterion.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(RES, script_path=__file__, engine="sympy", q0_anchor=False), indent=1))
 
 
 if __name__ == "__main__":

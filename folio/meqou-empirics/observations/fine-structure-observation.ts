@@ -28,4 +28,16 @@ export default remark({
     witness: "computations/alpha-em-schwinger-ladder.witness.json",
     status: "verified",
   },
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-11 integration of PR #22011 (QOU.StandardModel.QuasarManyMultipletH2CoupledQVariationBridge; " +
+        "witness quasar-many-multiplet-h2-coupled-q-variation.witness.json): rigid coupled ratio " +
+        "R_QOU = kappa_mu / kappa_alpha = +3.0727, VLT/ESPRESSO + H_2/CH_3OH bound |Delta q/q_0| " +
+        "< 5.13e-9 (1,071x tighter than JWST), and 55x-201x molecular falsification of the " +
+        "historical Webb/King spatial dipole.",
+    },
+  ],
 });

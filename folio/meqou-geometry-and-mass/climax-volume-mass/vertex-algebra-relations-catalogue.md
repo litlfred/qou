@@ -1,4 +1,4 @@
-Each QU and QUO axiom is a statement about the braided category $\mathbf{C}$, and two functors carry the category into braid words: the Hecke representation $\rho_n\colon B_n \to H_n(R, q)$ sends each crossing to a Hecke generator, and the fibre functor sends each closed diagram to its Markov trace ([Jones--Markov trace](#meqou-foundations:thm:jones-markov-trace)). An axiom that equates two morphisms therefore becomes an identity among Hecke words, and an axiom about closed diagrams becomes an identity under $\mathrm{tr}_M$. This remark records the resulting relations in **knot coordinates**: braid words in $\sigma_i$, the affine coordinate $z$ on $\mathcal{S}_p$, the Markov trace $\mathrm{tr}_M$, and cup/cap morphisms $\cup\colon \emptystrand \to V^{\vee} \otimes V$, $\cap\colon V \otimes V^{\vee} \to \emptystrand$, coupled with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. There are **25 relations**, 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10), collected in [Table 2](#tbl:vertex-algebra-relations-table2-data) and [Table 3](#tbl:vertex-algebra-relations-table3-data). Two of them are proved here, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), in [the proposition](#prop:vertex-algebra-relations); the others are recorded as the translation of the axioms and are pending. That the 25 relations present the vertex algebra of a QUO is conjectural.
+Each QU and QUO axiom is a statement about the braided category $\mathbf{C}$, and two functors carry the category into braid words: the Hecke representation $\rho_n\colon B_n \to H_n(R, q)$ sends each crossing to a Hecke generator, and the fibre functor sends each closed diagram to its Markov trace ([Jones--Markov trace](#meqou-foundations:thm:jones-markov-trace)). An axiom that equates two morphisms therefore becomes an identity among Hecke words, and an axiom about closed diagrams becomes an identity under $\mathrm{tr}_M$. This remark records the resulting relations in **knot coordinates**: braid words in $\sigma_i$, the affine coordinate $z$ on $\mathcal{S}_p$, the Markov trace $\mathrm{tr}_M$, and cup/cap morphisms $\cup\colon \emptystrand \to V^{\vee} \otimes V$, $\cap\colon V \otimes V^{\vee} \to \emptystrand$, coupled with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. There are **25 relations**, 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10), collected in [Table 2](#tbl:vertex-algebra-relations-table2-data) and [Table 3](#tbl:vertex-algebra-relations-table3-data). Two of them are proved here, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), in [the proposition](#prop:vertex-algebra-relations); the others are recorded as the translation of the axioms and are pending. That the sixteen equational relations present the vertex algebra of a QUO is conjectural.
 
 On the Wedderburn blocks: at generic $q$ the algebra $H_n(q)$ is split semisimple, so a central element, in particular an adjoint invariant, acts on each block $\mathrm{End}(V_\lambda)$ as a scalar, and is a combination $\sum_\lambda c_\lambda e_\lambda$ of the central idempotents.
 
@@ -285,7 +285,7 @@ where $[\sigma_i, \sigma_j] = \sigma_i \sigma_j - \sigma_j \sigma_i$ and $\dagge
 
 **QUO-4: Categorical volume constraint**
 
-The exterior power $\Lambda^2 V$ maps onto $\emptystrand$ via a non-degenerate epimorphism $\epsilon$ preserved by gauge automorphisms. The antisymmetriser in $H_2(R, q)$ is:
+The exterior power $\Lambda^2 V$ maps onto $\emptystrand$ via a non-degenerate epimorphism $\epsilon$, which every gauge automorphism preserves by naturality. The antisymmetriser in $H_2(R, q)$ is:
 
 $$
   \mathrm{Alt}_2
@@ -304,7 +304,7 @@ $$
   \colon V^{\otimes 2} \to \emptystrand,
 $$
 
-and for every gauge automorphism $g \in \mathrm{Aut}^{\otimes}(\tau)$:
+and, by naturality of $g$ at $\epsilon \colon \Lambda^2 V \to \emptystrand$ (where $g_{\emptystrand} = \mathrm{id}$), every gauge automorphism $g \in \mathrm{Aut}^{\otimes}(\tau)$ satisfies:
 
 $$
   \epsilon \circ (\Lambda^2 g_V) =  \epsilon.
@@ -599,7 +599,7 @@ See [Table 1](#tbl:vertex-algebra-relations-table1-data).
 
 **C-10: Čech--Yekutieli :refterm[descent]{#meqou-foundations:descent} cocycle**
 
-The level-wise Čech data of the brane tower (the Yekutieli triples at each level $n$, not the cosimplicial identities between levels, which are [conjectural](#meqou-foundations:conj:cosimplicial-crossed-groupoid)) provide a Čech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
+The level-wise Čech data of the brane tower (the Yekutieli triples at each level $n$, not the cosimplicial identities between levels, which are [proved separately](#meqou-foundations:prop:cosimplicial-crossed-groupoid)) provide a Čech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
 
 $$
   d\!\bigl(g^{(n)}_{ijk}\bigr)
@@ -633,4 +633,4 @@ See [Table 2](#tbl:vertex-algebra-relations-table2-data).
 
 See [Table 3](#tbl:vertex-algebra-relations-table3-data).
 
-These **25 relations** (13 structural + 12 cohomological), coupled with the Hecke--Skein dictionary $T \leftrightarrow L_+$, $T^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$, are conjectured to supply a complete presentation of the QOU vertex algebra in knot coordinates. They encode both algebraic structure and cohomological topology using the single language of braid words and the Markov trace.
+Of these 25 entries, sixteen are equations among the generators and define the algebra of [the presentation](#conj:vertex-algebra-presentation); the other nine (QUO-1, QUO-2, C-3, C-4a, C-5, C-6, C-8, C-9 and the normalisation C-4b) state properties of it. The braid part, QU-1a to QU-1d, QU-3a and QU-3b, holds on every tensor power of $V_0$ with kernel the radical of the trace form ([the braid part](#prop:vertex-algebra-braid-action)). They encode both algebraic structure and cohomological topology using the single language of braid words and the Markov trace.

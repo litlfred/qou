@@ -1,7 +1,6 @@
 import MathlibExt.Electrical.CitedStarTriangle
 import Mathlib.Algebra.Tropical.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -51,7 +50,7 @@ This file proves, with no physical input:
 | `arxiv-1208.1586v4#equation:2.41` | tetrahedron equation of the combinatorial R | proved on `ℤ⁶` (`combR_tetrahedron`) |
 | `arxiv-1208.1586v4#equation:2.40` | tetrahedron equation of the quantum R (2.20) | statement `KOQuantumTetrahedron` below; proved over every commutative ring with a unit `q` in `QuantumRClosedForm` (`QuantumR.quantumTetrahedron`, matrix elements (2.20) by `QuantumR.col_apply`) |
 | `arxiv-1208.1586v4#theorem:2.3` | the quantum R is the unique solution of the intertwining relation (2.15), with matrix elements (2.19), (2.20) | proved in `QuantumRIntertwiner` (`QuantumR.theorem_2_3`) over every commutative ring in which no `qⁿ − 1`, `n ≥ 1`, is a zero divisor |
-| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`); the other types are open here |
+| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`). For the types `A` to `G` the intertwiner exists, is unique, and has the matrix `γ`: `existsUnique_phi`, `gamma_eq_phi` in `MathlibExt/QuantumCoordinate/GammaPhi.lean`, over a commutative ring in which `q − q⁻¹` and the quantum integers are units; types `C₂` and `G₂` with explicit labels in `QuantumCoordinate/GammaPhiC2.lean` and `QuantumCoordinate/GammaPhiG2.lean` |
 
 ## References
 
@@ -77,20 +76,27 @@ Ref: [kuniba-okado2012] eq. (2.42), §2.5, p. 11. Cited result: arxiv-1208.1586v
 def birR {S : Type*} [Add S] [Mul S] [Div S] (x : S × S × S) : S × S × S :=
   (x.1 * x.2.1 / (x.1 + x.2.2), x.1 + x.2.2, x.2.1 * x.2.2 / (x.1 + x.2.2))
 
-section Field
+/-- KO's birational 3D R over any commutative ring via `Ring.inverse` (agrees with `birR` on every
+field). -/
+noncomputable def birRR {K : Type*} [CommRing K] (x : K × K × K) : K × K × K :=
+  (x.1 * x.2.1 * Ring.inverse (x.1 + x.2.2), x.1 + x.2.2, x.2.1 * x.2.2 * Ring.inverse (x.1 + x.2.2))
 
-variable {K : Type*} [Field K]
+section CommRing
 
-/-- **KO: `R⁻¹ = R`.** The birational 3D R is an involution where defined.
+variable {K : Type*} [CommRing K]
+
+/-- **KO: `R⁻¹ = R`.** The birational 3D R is an involution wherever `x₁ + x₃` and `x₂` are units.
 Cited result: arxiv-1208.1586v4#equation:2.42 -/
-theorem birR_involutive (x₁ x₂ x₃ : K) (hS : x₁ + x₃ ≠ 0) (h₂ : x₂ ≠ 0) :
-    birR (birR (x₁, x₂, x₃)) = (x₁, x₂, x₃) := by
-  have hsum : x₁ * x₂ / (x₁ + x₃) + x₂ * x₃ / (x₁ + x₃) = x₂ := by
-    simp only [div_eq_mul_inv]
-    linear_combination x₂ * mul_inv_cancel₀ hS
-  simp only [birR, hsum, Prod.mk.injEq]
-  refine ⟨?_, trivial, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (x₁) * (mul_inv_cancel₀ hS) + (x₁*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂)) | (linear_combination (norm := ring1) (x₃) * (mul_inv_cancel₀ hS) + (x₃*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂))
+theorem birR_involutive (x₁ x₂ x₃ : K) (hS : IsUnit (x₁ + x₃)) (h₂ : IsUnit x₂) :
+    birRR (birRR (x₁, x₂, x₃)) = (x₁, x₂, x₃) := by
+  have eS := Ring.mul_inverse_cancel _ hS
+  have e2 := Ring.mul_inverse_cancel _ h₂
+  have hsum : x₁ * x₂ * Ring.inverse (x₁ + x₃) + x₂ * x₃ * Ring.inverse (x₁ + x₃) = x₂ := by
+    linear_combination x₂ * eS
+  simp only [birRR, hsum, Prod.mk.injEq]
+  refine ⟨?_, trivial, ?_⟩
+  · linear_combination x₁ * eS + x₁ * Ring.inverse (x₁ + x₃) * (x₁ + x₃) * e2
+  · linear_combination x₃ * eS + x₃ * Ring.inverse (x₁ + x₃) * (x₁ + x₃) * e2
 
 /-- The unipotent generator `G₁(x) = 1 + x E₁₂` of `SL₃`. -/
 def G₁ (x : K) : Matrix (Fin 3) (Fin 3) K := !![1, x, 0; 0, 1, 0; 0, 0, 1]
@@ -98,22 +104,29 @@ def G₁ (x : K) : Matrix (Fin 3) (Fin 3) K := !![1, x, 0; 0, 1, 0; 0, 0, 1]
 /-- The unipotent generator `G₂(x) = 1 + x E₂₃` of `SL₃`. -/
 def G₂ (x : K) : Matrix (Fin 3) (Fin 3) K := !![1, 0, 0; 0, 1, x; 0, 0, 1]
 
-/-- **KO eq. (2.43), `(i,j) = (1,2)`.** With `(ã, b̃, c̃) = birR (c, b, a)`,
+/-- **KO eq. (2.43), `(i,j) = (1,2)`.** With `(ã, b̃, c̃) = birRR (c, b, a)`,
 `G₁(a) G₂(b) G₁(c) = G₂(ã) G₁(b̃) G₂(c̃)`: the birational R is the braid move of the unipotent
-subgroup. Cited result: arxiv-1208.1586v4#equation:2.43 -/
-theorem unipotent_braid_move (a b c : K) (hS : c + a ≠ 0) :
+subgroup over any commutative ring with `c + a` a unit.
+Cited result: arxiv-1208.1586v4#equation:2.43 -/
+theorem unipotent_braid_move (a b c : K) (hS : IsUnit (c + a)) :
     G₁ a * G₂ b * G₁ c
-      = G₂ (birR (c, b, a)).1 * G₁ (birR (c, b, a)).2.1 * G₂ (birR (c, b, a)).2.2 := by
-  simp only [birR, G₁, G₂]
+      = G₂ (birRR (c, b, a)).1 * G₁ (birRR (c, b, a)).2.1 * G₂ (birRR (c, b, a)).2.2 := by
+  have eS := Ring.mul_inverse_cancel _ hS
+  simp only [birRR, G₁, G₂]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (-a*b) * (mul_inv_cancel₀ hS)) | (linear_combination (norm := ring1) (-b) * (mul_inv_cancel₀ hS))
+    simp [Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals first
+    | ring1
+    | linear_combination (-a * b) * eS
+    | linear_combination (-b) * eS
 
 /-- **Uniqueness in (2.43).** If `G₁(a)G₂(b)G₁(c) = G₂(u)G₁(v)G₂(w)` then `(u,v,w)` is the
-birational R of `(c,b,a)`. Cited result: arxiv-1208.1586v4#equation:2.43 -/
-theorem unipotent_braid_move_unique (a b c u v w : K) (hS : c + a ≠ 0)
-    (h : G₁ a * G₂ b * G₁ c = G₂ u * G₁ v * G₂ w) : (u, v, w) = birR (c, b, a) := by
+birational R of `(c,b,a)` over any commutative ring with `c + a` a unit.
+Cited result: arxiv-1208.1586v4#equation:2.43 -/
+theorem unipotent_braid_move_unique (a b c u v w : K) (hS : IsUnit (c + a))
+    (h : G₁ a * G₂ b * G₁ c = G₂ u * G₁ v * G₂ w) : (u, v, w) = birRR (c, b, a) := by
+  have eS := Ring.mul_inverse_cancel _ hS
   have h01 := congrFun (congrFun h 0) 1
   have h02 := congrFun (congrFun h 0) 2
   have h12 := congrFun (congrFun h 1) 2
@@ -121,12 +134,14 @@ theorem unipotent_braid_move_unique (a b c u v w : K) (hS : c + a ≠ 0)
   have hv : v = c + a := h01.symm
   subst hv
   have hw' : w * (c + a) = b * a := by linear_combination -h02
-  have hw : w = b * a / (c + a) := by rw [eq_div_iff hS]; exact hw'
-  have hu : u = c * b / (c + a) := by
-    rw [eq_div_iff hS]; linear_combination (-(c + a)) * h12 - hw'
-  simp [birR, hu, hw]
+  have hw : w = b * a * Ring.inverse (c + a) := by
+    linear_combination Ring.inverse (c + a) * hw' - w * eS
+  have hu' : u * (c + a) = c * b := by linear_combination -(c + a) * h12 - hw'
+  have hu : u = c * b * Ring.inverse (c + a) := by
+    linear_combination Ring.inverse (c + a) * hu' - u * eS
+  simp [birRR, hu, hw]
 
-end Field
+end CommRing
 
 /-! ## 2. The combinatorial R and its tetrahedron equation (KO (2.32), (2.41)) -/
 
@@ -184,10 +199,11 @@ def kksGen {S : Type*} [Add S] [Mul S] [Div S] (x : S × S × S) : S × S × S :
   (x.1 * x.2.1 / (x.1 + x.2.2 + x.1 * x.2.1 * x.2.2), x.1 + x.2.2 + x.1 * x.2.1 * x.2.2,
     x.2.1 * x.2.2 / (x.1 + x.2.2 + x.1 * x.2.1 * x.2.2))
 
-/-- Over a field `kksGen` is the corpus electric map `Cited.kksR`. -/
-theorem kksGen_eq_kksR {K : Type*} [Field K] (x : K × K × K) :
+/-- Over any commutative ring with division matching `Ring.inverse`, `kksGen` is `Cited.kksR`. -/
+theorem kksGen_eq_kksR {K : Type*} [CommRing K] [Div K]
+    (hdiv : ∀ a b : K, a / b = a * Ring.inverse b) (x : K × K × K) :
     kksGen x = MathlibExt.Electrical.Cited.kksR x := by
-  simp only [kksGen, MathlibExt.Electrical.Cited.kksR, Ring.inverse_eq_inv', div_eq_mul_inv]
+  simp only [kksGen, MathlibExt.Electrical.Cited.kksR, hdiv]
 
 /-- **Bridge: the tropical electric map is the combinatorial 3D R on non-negative data.**
 The cubic term `x₁x₂x₃` of the KKS denominator tropicalises to `i + j + k`, which never beats
@@ -217,7 +233,8 @@ theorem combR_KOQuantumTetrahedron_shape : KOQuantumTetrahedron R6 := combR_tetr
 /-- **KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two
 reduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated
 index identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in
-`QuantumR.koy_gamma_eq_phi`.
+`QuantumR.koy_gamma_eq_phi`. For all types `A` to `G` see `MathlibExt/QuantumCoordinate/GammaPhi.lean`; there the labels of the
+two words have different types, so the statement does not use this definition.
 Ref: [kuniba-okado-yamada2013] Thm 5. Cited result: arxiv-1302.6298v3#theorem:5 -/
 def KOYGammaEqPhi {I C : Type*} (γ Φ : I → I → C) (ι : I → I) : Prop :=
   ∀ A B, γ A B = Φ (ι A) B

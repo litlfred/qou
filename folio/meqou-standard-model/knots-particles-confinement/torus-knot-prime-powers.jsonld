@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-foundations/blocks/prop-positive-braid-genus"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [
     "torus-knot",
     "prime-power",

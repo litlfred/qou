@@ -1,7 +1,7 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1107",
-  "status": "raised",
+  "status": "decided",
   "kind": "named-choice",
   "milestone": "qou-nt00",
   "title": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
@@ -39,6 +39,35 @@
       "kind": "issue",
       "ref": "#15375",
       "url": "https://github.com/litlfred/qou/issues/15375"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md 2026-12-31 (DR-1107: N18 and N20 both stay, narrowed)",
+      "quote": "1 Record and close (Recommended)"
+    },
+    {
+      "kind": "commit",
+      "ref": "9b001817c9"
+    },
+    {
+      "kind": "commit",
+      "ref": "4732e28262"
+    },
+    {
+      "kind": "commit",
+      "ref": "9828daa192"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/PreTranscription/T2TraceEnergyRule.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/PreTranscription/T2SlotLevelExtensivity.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/MathlibExt/HeckeLineDegree.lean"
     }
   ],
   "history": [
@@ -62,6 +91,13 @@
       "by": "agent:w4-named-choices",
       "task": "Process_DecisionLog#Task_Triage",
       "note": "Cross-linked thm:braiding-naturality-simplicity-and-euler-divided-powers under N20 totality (issue #15375; active count 16 preserved)."
+    },
+    {
+      "at": "2026-12-31",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide",
+      "note": "Both stay, narrowed. Card tap in the coordinator session, relayed to the N-table worker, which did not see the card. N18 cannot be dropped (thm:trace-energy-rule); N20 is one choice (finite degree of a slot level), totality derived."
     }
   ],
   "extensions": {
@@ -82,7 +118,7 @@
   "context": "Rests on or refers to N15, N17, N24.",
   "workItem": "qou-nq18",
   "summary": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
-  "createdAt": "2026-12-11",
+  "createdAt": "2026-12-31",
   "priority": "high",
   "origin": "human",
   "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L13",
@@ -114,5 +150,27 @@
         "id": "qou-nq18"
       }
     ]
-  }
+  },
+  "authority": "own-tap",
+  "decidedAt": "2026-12-31",
+  "outcome": "stays-narrowed",
+  "options": [
+    {
+      "label": "1 Record and close (Recommended)",
+      "does": "DR-1107 decided 'both stay, narrowed'; bean qou-nq18 closes.",
+      "recommended": true,
+      "chosen": true
+    },
+    {
+      "label": "Keep open",
+      "does": "Leave DR-1107 raised for a further derivation attempt.",
+      "chosen": false
+    },
+    {
+      "label": "Close bean only",
+      "does": "Close qou-nq18 and leave DR-1107 raised.",
+      "chosen": false
+    }
+  ],
+  "updatedAt": "2026-12-31"
 }

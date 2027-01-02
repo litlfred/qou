@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-basis-of-the-operators-that-commute-with-all-crossings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:basis-of-the-operators-that-commute-with-all-crossings",
+  "kind": "proposition",
+  "title": "A basis of the operators that commute with all crossings",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-basis-of-the-operators-that-commute-with-all-crossings"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/dipper-james1989",
+    "references/dipper-james1991"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "q-schur-algebra",
+    "roots-of-unity",
+    "schur-weyl-duality",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QSchurStandardBasis.qSchur_standard_basis",
+  "text": "basis-of-the-operators-that-commute-with-all-crossings.md",
+  "provenance": "authored"
+}

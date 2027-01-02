@@ -51,7 +51,10 @@ def main():
     p4 = all(len(res["C(k,2)"][N]) == 0 for N in (4, 6, 8, 10))
     chk = {"P1": bool(p1), "P2": bool(p2), "P3": bool(p3), "P4": bool(p4)}
     print(chk, "ln(9/2)=", mp.nstr(r3, 10))
-    (_HERE / "cluster-min.witness.json").write_text(json.dumps(q0_stamped({"id": "bond-cluster-expansion-minimum", "minima_r_over_lam": res, "ln_9_over_2": mp.nstr(r3, 20), "checks": chk, "note": "units eps=lam=1, mpmath 40 dps, no datum read"}, "independent", "pure polynomial minima in units eps=lam=1; never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"id": "bond-cluster-expansion-minimum", "minima_r_over_lam": res, "ln_9_over_2": mp.nstr(r3, 20), "checks": chk, "note": "units eps=lam=1, mpmath 40 dps, no datum read"}, "independent", "pure polynomial minima in units eps=lam=1; never reads q0")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="independent")
+    (_HERE / "cluster-min.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 main()

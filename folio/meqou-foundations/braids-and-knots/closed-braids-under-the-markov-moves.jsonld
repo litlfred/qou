@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-closed-braids-under-the-markov-moves",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-braids-under-the-markov-moves",
+  "kind": "proposition",
+  "title": "Markov moves do not change the closed braid",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-theorem",
+    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-closed-braids-under-the-markov-moves"
+  ],
+  "cites": [
+    "references/markov1936",
+    "references/birman1974",
+    "references/kassel-turaev2008"
+  ],
+  "tags": [
+    "braid-group",
+    "markov-moves",
+    "reidemeister-moves",
+    "link-diagram"
+  ],
+  "leanRef": "qou:PLDiagram.reidemeisterEquiv_of_markovEquiv",
+  "text": "closed-braids-under-the-markov-moves.md",
+  "provenance": "authored"
+}

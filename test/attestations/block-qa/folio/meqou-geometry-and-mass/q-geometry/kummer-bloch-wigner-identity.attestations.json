@@ -303,6 +303,41 @@
         "severity": "minor",
         "evidence": "\"The hypothesis Im z > 0 is genuine and not removable\" is an unqualified maximum-strength claim, and the block's own next sentence undercuts it (\"On real shapes both sides vanish\"). I evaluated the right-hand side Im Li_2(x) + log",
         "notes": "x| arg(1-x) at x = 0.3, -1, 2, 5 at 30 dps: it is 0 at all four, and D(x) = 0 for all real x is the neighbouring theorem in this same batch - so as an identity the statement extends to the real axis and the hypothesis is removable. What is genuinely true is narrower: the RHS is branch-sensitive because arg(1-z) jumps across the real axis, and the radial-rigidity proof given here needs Im z > 0.|Reported, not edited (the sentence is a scope claim; meaning is at stake). Proposed: \"The hypothesis Im z > 0 is what the proof uses: arg(1-z) jumps across the real axis, so the radial argument does not transport across it. On real shapes both sides vanish anyway - see the flat-tetrahedron statement.\" The Lean sibling QOU.Knot.KummerRadial.kummer carries hz : 0 < z.im and uses it, which is consistent with the narrower reading."
+      },
+      {
+        "field_hash": {
+          "md": "bfb94b10599c",
+          "ts": "19a831f4f4eb",
+          "lean": "849e4b1f5d01",
+          "lean_statement": "43583f79fb00"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "minor",
+        "evidence": "folio/meqou-geometry-and-mass/q-geometry/kummer-bloch-wigner-identity.md:25 still asserts 'The hypothesis Im z > 0 is genuine and not removable' immediately before noting 'On real shapes both sides vanish' (Im z > 0 is needed for the radial-derivative proof and branch smoothness, not for truth of the identity on real x).",
+        "notes": "Cold re-review (qou-vstf Batch 12): 'not removable' overclaim in Scope paragraph remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "dfaa55bb6690",
+          "ts": "19a831f4f4eb",
+          "lean": "849e4b1f5d01",
+          "lean_statement": "43583f79fb00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced the 'genuine and not removable' overclaim on Im z > 0 with an accurate explanation that Im z > 0 is used by the radial-derivative proof to stay off the [1, infinity) branch cut, while real shapes vanish by the flat-tetrahedron argument.",
+        "notes": "Wave 1 block-QA drain: fixed Scope overclaim."
       }
     ],
     "trap-nonspeakable": [
@@ -392,6 +427,23 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Knot.KummerRadial.kummer (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/Kummer.lean). Lean: for Im z > 0, D(z) = Im Li2(z) + log|z| arg(1 - z). The edit retitles the proof paragraph ('The idea of the proof'), drops 'in disguise', and changes a dash to 'given in'; the hypothesis Im z > 0 and the radial argument are unchanged.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "dfaa55bb6690",
+          "ts": "19a831f4f4eb",
+          "lean": "849e4b1f5d01",
+          "lean_statement": "43583f79fb00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }

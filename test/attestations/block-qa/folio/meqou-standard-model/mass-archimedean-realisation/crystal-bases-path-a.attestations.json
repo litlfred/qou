@@ -390,6 +390,21 @@
         "severity": "major",
         "evidence": "Block-final line is a reframing flourish rather than a statement: 'A small sub-leading anomaly at A = 1 exposes the limits of the leading-order expansion.'",
         "notes": "Proposed: 'The leading-order expansion has a small sub-leading anomaly at A = 1.' Not applied: A = 1 is also outside the stated domain A >= 2 while Table 2's proton row is marked matching, so the sentence needs a factual reconciliation, not just de-rhetoricising."
+      },
+      {
+        "field_hash": {
+          "md": "4a08ed65ee74",
+          "ts": "491353498d61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of crystal-bases-path-a.md: rewritten to the proved 12Z + 20N + 14 closed form; 'A small sub-leading anomaly at A = 1 exposes the limits...' removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -460,6 +475,36 @@
         "severity": "minor",
         "evidence": "Intensifier cluster, two members of which its own tables contradict: 'speeds up ... dramatically'; 'the evaluation time drops from hours to milliseconds' (Table 3 records 13.7 s for 4He, i.e. seconds); 'enables immediate verification ... across the entire valid domain A >= 2' (Table 2 marks 5Li and 6Li '(open)' / '_pending_').",
         "notes": "Proposed: drop 'dramatically'; 'from hours to seconds'; 'verified for A = 2..4, with 5Li and 6Li still open'. Not applied - each edit changes a factual claim."
+      },
+      {
+        "field_hash": {
+          "md": "4a08ed65ee74",
+          "ts": "491353498d61"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/crystal-bases-path-a.md:3 still claims 'and the evaluation time drops from hours to milliseconds', whereas the block's own .ts status note records 13.7 s for 4He.",
+        "notes": "Cold re-review (qou-vstf Batch 13): 'drops from hours to milliseconds' overstatement (13.7 s in status note) remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "5a7729a7ee5a",
+          "ts": "491353498d61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated crystal-bases-path-a.md:3: replaced 'hours to milliseconds' with the recorded 13.7 s at H_12 for 4He vs >600 s direct symbolic timeout."
       }
     ],
     "trap-nonspeakable": [

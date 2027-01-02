@@ -48,7 +48,7 @@ Rewritten to assert the **structural** claim this proposition actually makes —
     ref: "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item",
     validation: "not_checked",
   },
-  uses: ["prop:y-lambda-closed-form-wenzl-bridge"],
+  uses: ["meqou-foundations:prop:wenzl-markov-trace-weights"],
   cites: ["wenzl1988", "macdonald1995"],
   tags: [
     "y-lambda",

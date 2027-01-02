@@ -8,3 +8,6 @@ The denominator of the fine structure constant is therefore a topological invari
 
 **Strong and weak labelling.**
 The lower crossing number dominates gauge boson exchange. The assignment pairs $T_{2,9}$ to the strong force and $T_{3,5}$ to the weak force. This labelling does not affect the product $[9]_q \cdot [10]_q$. It identifies which torus knot mediates which sector.
+
+**Thermal photon radiation and relativistic $7/8$ statistics.**
+Summing the two transverse massless photon polarisations fixes the exact Stefan--Boltzmann constant via $\sigma_{\mathrm{SB}} = \pi^2 k_B^4 / (60 \hbar^3 c^2)$, sets the $7/8$ relativistic Fermi-to-Bose energy-density ratio via $\eta(4) = \tfrac{7}{8}\zeta(4)$, and separates the wavelength-space and frequency-space Wien maxima by the exact factor $1.76\times$ (matching the $2.72548\;\mathrm{K}$ cosmic microwave background and the $502\;\mathrm{nm}$ versus $883\;\mathrm{nm}$ Solar photosphere peak split to $3.87 \times 10^{-151}$ numerical agreement).

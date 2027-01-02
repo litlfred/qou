@@ -491,6 +491,21 @@
         "severity": "minor",
         "evidence": "'This splitting establishes the geometric origin of spin-statistics directly from the categorical structure.' The weight splitting supplies a spin GRADING (integer vs half-integer); it does not establish spin-statistics, and 'directly' inflates the gap.",
         "notes": "proposed: 'This splitting is the categorical origin of the integer/half-integer spin grading.' Not applied: strength of the claim is at stake, not phrasing."
+      },
+      {
+        "field_hash": {
+          "md": "0cd699935f4f",
+          "ts": "54254d25c35e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of weight-decomposition-intro.md: rewritten into two sober roadmap paragraphs noting explicitly that the Z-grading extension on forms is taken as given; spin-statistics overclaim removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route38_hej_pair_wrap_probe.py",
   "probe": "qbeta_5two_route38_hej_pair_wrap",
   "bean": "qou-glbl",
   "dps": 70,
@@ -199,5 +198,14 @@
     "trap": "the tree's four sign facts are NOT uniform -- two carry `cos phi < 0` and the `fst` multiplicative one measurably fails without it (G3). The failure region is regime 1, where the OPPOSITE sign is what supplies the bound.",
     "endpoint": "S = 2*pi at Ypair.2 when phi = pi, so `he_j` is FALSE there (G15) -- the same endpoint, and the same cause, as VSide's failure. `envelopeS_total` needs the derivative only on `Ico 0 pi`.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route38_hej_pair_wrap_probe.py",
+  "scriptHash": "ba08ae3e3071",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+  "engine": "python",
+  "computedAt": "2027-01-02T13:59:31.136854+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure 5_2 algebraic curve four-regime argument-wrap analysis; never reads q0"
 }

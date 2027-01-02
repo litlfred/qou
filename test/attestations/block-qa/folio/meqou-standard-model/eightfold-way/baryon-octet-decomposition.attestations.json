@@ -308,6 +308,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Eightfold.BaryonOctet.baryon_octet_decomposition (read from folio/quantum-observable-universe/lean/QOU/EightfoldWay/BaryonOctetDecomposition.lean). Lean: weights of 3x3x3 = 10 + 8 + 8 + 1, decuplet weights Nodup, octet (0,0) count 2 and all other counts 1, no function of the weight separates entries 3 and 4, isospin not a function of the weight, and the H_3(q) matrices. The edit fixes stray line-broken punctuation, replaces em-dash asides by commas/colons and drops the intensifiers 'demonstrably' and 'precisely'; every claim (pairwise distinct, one collision at the origin, isospin not a function of the weight) is unchanged.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "8b44044d7f53",
+          "ts": "07c63edc2c9d",
+          "lean": "e929b4ad21f7",
+          "lean_statement": "6d4bf5cebb37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-substantive": [

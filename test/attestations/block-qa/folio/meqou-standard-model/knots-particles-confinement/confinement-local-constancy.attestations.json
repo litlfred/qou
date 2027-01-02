@@ -131,19 +131,19 @@
       },
       {
         "field_hash": {
-          "md": "0f82be35fee6",
-          "ts": "f9c7e836916f",
+          "md": "639236eae04b",
+          "ts": "ef4700797ff6",
           "lean": "d37f53d88293",
           "lean_statement": "1eb66754d264"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:restore-standard-words-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "63cbe879e82b7b9cc04d13b9ef7642de07d79824",
+        "notes": "Only the symbol for the image of the braid K changes, T_w to x_K, in the statement and its proof page. Read against QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq, which mentions no element, only the terms and energy indices. It assumes that the energy indices stabilise and that no nonzero term vanishes nearby; Steps 1 and 2 of the narrative supply these off B and Z_K, and Step 3 is the Lean conclusion."
       }
     ],
     "proof-statement-integrity": [

@@ -6,7 +6,7 @@ export default conjecture({
   conjectureKind: "identification",
   uses: [
     "meqou-standard-model:thm:gabriels-horn-differential-redshift",
-    "conj:tilting-module-rigidity",
+    "rem:tilting-module-rigidity",
   ],
   cites: ["matthee2024", "greene2024"],
   tags: [

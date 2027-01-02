@@ -184,12 +184,18 @@ try {
   }
   const bibSync = run(["bun", "run", "scripts/check-references-bib.ts"]);
   if (bibSync.code !== 0) {
-    console.error("  ✗ references.bib is not what folio/schema/references.ts generates (the PDF build copies it):");
-    console.error(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
-    console.error("    fix: bun run scripts/check-references-bib.ts --write");
-    process.exit(1);
+    // Align with scripts/paper-preflight.sh lines 84-90 (owner ruling 2026-12-19:
+    // "Biblio is not supposed to be merge gate. Only qa") so content validation
+    // still executes on main when references.bib carries a queued bib-sync diff.
+    const strictBib = args.includes("--strict-bib");
+    const icon = strictBib ? "✗" : "⚠";
+    console.warn(`  ${icon} references.bib drifts from folio/schema/references.ts (QA warning${strictBib ? "; --strict-bib set" : ", not a gate"}):`);
+    console.warn(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    console.warn("    fix: bun run scripts/check-references-bib.ts --write\n");
+    if (strictBib) process.exit(1);
+  } else {
+    console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
   }
-  console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
 }
 
 const result = await validateObjects(dir, { strict });

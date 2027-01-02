@@ -5,7 +5,7 @@
   "title": "Search for heavy Majorana or Dirac neutrinos and right-handed $W$ gauge bosons in final states with charged leptons and jets in $pp$ collisions at $\\sqrt{s} = 13$ TeV with the ATLAS detector",
   "author": [
     {
-      "family": "ATLAS Collaboration"
+      "literal": "ATLAS Collaboration"
     }
   ],
   "container-title": "European Physical Journal C",
@@ -19,5 +19,6 @@
   "volume": "83",
   "page": "1164",
   "DOI": "10.1140/epjc/s10052-023-12021-9",
-  "note": "arXiv:2304.09553 [hep-ex]"
+  "note": "arXiv:2304.09553 [hep-ex]",
+  "issue": "12"
 }

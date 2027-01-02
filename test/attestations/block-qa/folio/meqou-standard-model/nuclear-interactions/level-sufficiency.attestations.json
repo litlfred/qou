@@ -211,6 +211,23 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2898462c5e5d",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226",
+          "lean_statement": "917562690eea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling level-sufficiency.lean :: markovTrace_unfold_eq_of_unique: uniqueness and inclusion compatibility of MarkovTraceFamily give S.tr n_1 (incl x) = T.tr n_0 x between coarse and fine levels.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1032,6 +1049,23 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2898462c5e5d",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226",
+          "lean_statement": "917562690eea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified level-sufficiency.lean :: markovTrace_unfold_eq_of_unique: sorry-free uniqueness + inclusion proof across strand levels n_0 <= n_1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

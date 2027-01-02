@@ -15,9 +15,9 @@
   "title": "Flavor charge assignments and the hypercharge gap",
   "uses": [
     "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
-    "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant",
+    "papers/meqou-foundations/blocks/prop-framed-braid-levi-grading-invariant",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-a2-from-three-strands",

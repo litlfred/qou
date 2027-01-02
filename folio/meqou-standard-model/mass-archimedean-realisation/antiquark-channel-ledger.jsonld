@@ -12,7 +12,7 @@
   ],
   "label": "rem:antiquark-channel-ledger",
   "kind": "remark",
-  "title": "The antiquark ledger: the meson channel that step 2 leaves out",
+  "title": "The antiquark catalogue: the meson channel that step 2 leaves out",
   "uses": [
     "papers/meqou-standard-model/blocks/def-derived-atom",
     "papers/meqou-standard-model/blocks/def-categorical-meson",

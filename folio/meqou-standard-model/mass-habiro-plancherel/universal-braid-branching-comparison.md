@@ -17,6 +17,6 @@ $[2]_q^2 \approx 4.04$ is the concentration rate.  Each additional
 Hecke level gains a factor $\sim 4\times$ in precision.
 
 The precision floor is set by the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter}
-uncertainty $\delta q \approx 1.4 \times 10^{-9}$ (from CODATA \cite{codata2022}
-$m_\mu/m_e$), giving $\delta M/M \sim 10^{-7}\%$, reached at
+uncertainty (for example $\delta q \approx 1.4 \times 10^{-9}$ when quoted under the on-hold ideal-layer CODATA \cite{codata2022}
+$m_\mu/m_e$ pin), giving $\delta M/M \sim 10^{-7}\%$, reached at
 $k \approx 13$.

@@ -6,11 +6,11 @@ Tritium $\mathcal{N}(1, 2)$ decays to Helium-3 $\mathcal{N}(2, 1)$. Both have $A
 One :refterm[neutron]{#meqou-standard-model:categorical-neutron} converts to a :refterm[proton]{#meqou-standard-model:categorical-proton}. This changes the quark content, occurring at a $d$-$d$ crossing. The knot equation is:
 
 $$
-  q  [\mathcal{N}(1, 2)]
+  [\mathcal{N}(1, 2)]
   - 
-  q^{-1} [\mathcal{N}(2, 1)]
+  [\mathcal{N}(2, 1)]
   = 
-  (q^{1/2} - q^{-1/2})
+  (q - q^{-1})
   \left[
     T_{2,3} \sqcup \unknot
   \right]

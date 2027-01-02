@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "lebed2013-braided-systems",
-  "type": "article",
+  "type": "article-journal",
   "title": "Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations",
   "author": [
     {
@@ -14,8 +14,13 @@
   "issued": {
     "date-parts": [
       [
-        2013
+        2017
       ]
     ]
-  }
+  },
+  "container-title": "Homology, Homotopy and Applications",
+  "volume": "19",
+  "issue": "2",
+  "page": "141-174",
+  "DOI": "10.4310/HHA.2017.v19.n2.a9"
 }

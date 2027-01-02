@@ -156,6 +156,23 @@
         "reviewed_at": "2026-12-26T13:39:13.748570Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Five identities (md:1-37) over CommRing with q a unit = three-halves-structural-factor.lean: three_plus_h_sq_eq_bracket3, two_plus_h_sq_times_bracket2_eq_bracket4, three_halves_factor_cross_mul, bracket6_eq_bracket2_bracket3_times_one_plus_h_sq, bracket5_bracket3_cross_mul (q : R units, bracket defs match symmetric q-integers); field ratio forms = three_halves_factor_eq_q_brackets (lean.ref) and bracket5_bracket3_div_bracket6 with the stated nonzero denominators. Proof explains the balanced-trinomial / difference-of-squares mechanism behind each linear_combination. Compiled exit 0; axioms propext, Classical.choice, Quot.sound for the ref and the two tau identities. Note: lean.ref names only the muon ratio form; the other four identities are in the same sibling file."
+      },
+      {
+        "field_hash": {
+          "md": "c6e8f37a13ac",
+          "ts": "1b8c71f762df",
+          "lean": "1e7bbb0b65df",
+          "lean_statement": "08197018c87a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-statement-integrity": [

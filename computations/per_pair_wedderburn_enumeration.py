@@ -262,6 +262,8 @@ def main() -> int:
             "markov_trace_via_wenzl_lr.py).",
         ],
     }
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     wb = WitnessBuilder.wrap_legacy(
         name="per-pair-wedderburn-enumeration",
         payload=payload,
@@ -290,6 +292,8 @@ def _save_silent_witness(_wb):
                     _payload[_k] = _v
         except Exception:
             pass
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = "exact integer partition enumeration of Wedderburn blocks; reads no numerical q0"
     if not _payload.get("assertions"):
         _payload.pop("allPassed", None)
         _payload.pop("assertions", None)

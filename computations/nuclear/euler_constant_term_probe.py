@@ -126,6 +126,7 @@ def main() -> int:
             poly_ok &= all(rr < mp.mpf("1e-40") for t, rr in zip(chk, res) if t >= exact_from)
     spread = max(consts) - min(consts)
 
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
 
     wb = WitnessBuilder("euler-constant-term", engine="mpmath", output_dir=HERE)
@@ -146,7 +147,7 @@ def main() -> int:
     wb.add_assertion("energy_exact_cubic_quasipolynomial", 1 if poly_ok else 0, 1, 0, source="held-out t")
     wb.add_assertion("constant_term_shape_independent", 1 if spread < mp.mpf("1e-6") else 0, 0, 0,
                      source="verdict: 0 means the A^0 term is NOT topological")
-    wb.save()
+    wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     for k, v in table.items():
         print(k, v)
     print("spread", mp.nstr(spread, 8), "euler_ok", euler_ok, "poly_ok", poly_ok)

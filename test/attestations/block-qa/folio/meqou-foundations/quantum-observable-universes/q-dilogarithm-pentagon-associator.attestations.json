@@ -392,6 +392,21 @@
         "severity": "minor",
         "evidence": "Five spaced dashes, every one an unpaired clause-joiner or trailing appositive rather than a bracketing parenthetical: '... the Mac Lane pentagon coherence -- the five reassociations of a fourfold tensor commute.'; '... rather than merely constraining it -- the dilogarithm is the unique scalar shadow of the associator.'; '... the compact dilogarithm Phi_q / Li_2^q -- the bar-even face that drives mass and binding.'; '... Phi_b = Phi_{1/b} (with q = e^{2 pi i b^2}) -- the bar-odd face carrying the decay observable.'; '... away from the roots of unity -- that datum is genuinely resurgent and remains open.' Name dashes (Faddeev--Kashaev, Hopf--Drinfeld, shuffle--associator) were excluded. Five in one block is the density signal category 3 is about.",
         "notes": "NOT fixed -- structural: five sites, each adjacent to a mathematical identification, and three of them are the block's only statement of what the appositive names. Proposed: convert the two that follow a bolded term into full sentences ('The Mac Lane pentagon coherence says the five reassociations of a fourfold tensor commute.'), and turn the two 'face' appositives into a colon or a separate clause."
+      },
+      {
+        "field_hash": {
+          "md": "1a60c5f3da02",
+          "ts": "811dd53935eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-dilogarithm-pentagon-associator.md: clause-joining em-dashes converted to colons and separate sentences; only two parenthetical appositives remain across ~750 words.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-triples": [
@@ -429,6 +444,21 @@
         "severity": "major",
         "evidence": "Full read: the longest block in the batch, four paragraphs plus two displays. Paragraph 1 ended 'The pentagon has to be solved by something, and the something is $\\Phi$.' -- a quotable closer in informal register ('the something'), placed after the paragraph had already said, in technical form, that the quantum dilogarithm is the quantum associator and satisfies the operator pentagon. It carried no content the display and the preceding sentence did not.",
         "notes": "FIXED. before: '... is the same coherence read as a fusion move. The pentagon has to be solved by something, and the something is $\\Phi$.' -> after: '... is the same coherence read as a fusion move.' Pure deletion, no math touched; delimiters re-verified after the edit (4 display markers, 48 dollar signs, both even)."
+      },
+      {
+        "field_hash": {
+          "md": "1a60c5f3da02",
+          "ts": "811dd53935eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-dilogarithm-pentagon-associator.md: block-final aphorism ('The pentagon has to be solved by something, and the something is Phi.') removed; ends directly on the classical limit Phi -> 1.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

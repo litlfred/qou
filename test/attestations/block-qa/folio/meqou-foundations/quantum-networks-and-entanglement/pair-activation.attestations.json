@@ -24,6 +24,22 @@
         "reviewed_tree": "567015f9dabf40329b3568d8a39739092979b973",
         "evidence": "Independent read at c10f41ae41. Items 1 to 4 are the conjuncts of pair_activation_all, for N+1 >= 1, q a unit and [N] a unit. The table operators cross and sing are the stated maps on basis vectors. The case q^2 = 1 and the values for N = 2, 3 are specialisations. Proof steps checked by hand. Compiled; axioms propext, Classical.choice, Quot.sound.",
         "notes": "Hashes: md 64a64feeaf5d, proof md 87c5d08ff823, ts 57e89d35c4fe, PairActivation.lean f633668d71af, CrossingSinglet.lean dc6d6c5bed17."
+      },
+      {
+        "field_hash": {
+          "md": "ca5ab888234f",
+          "ts": "57e89d35c4fe",
+          "lean": "f633668d71af",
+          "lean_statement": "f46c3aaa996e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

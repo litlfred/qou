@@ -11,7 +11,7 @@ export default remark({
     "meqou-standard-model:prop:confinement-sdp",
     "meqou-standard-model:prop:fermion-boson-knot-link",
   ],
-  cites: ["wenzl1988", "ame2020", "pdg2024"],
+  cites: ["wenzl1988", "ame2020", "pdg2024", "codata2022"],
   computation: {
     engine: "mpmath",
     script: "computations/q_pinning_50_digit.py",

@@ -578,6 +578,21 @@
         "severity": "major",
         "evidence": "'What follows sits on the archimedean side of the substrate wall.'",
         "notes": "Nothing follows. Flagged with the other two."
+      },
+      {
+        "field_hash": {
+          "md": "69e04ca3ebcf",
+          "ts": "9a670db4a339",
+          "lean": "c2d3dacc6a23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the orphaned 'Archimedean specialisation. What follows...' banner was moved out of lp-stable.md into authorNotes."
       }
     ],
     "trap-thesis-restatement": [
@@ -654,6 +669,21 @@
         "severity": "minor",
         "evidence": "Same orphaned 'Archimedean specialisation' banner, here in its long form ('...real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$').",
         "notes": "ORPHANED: the block ends there. The definition it trails is the Gram-positivity condition Gx >= 0 over a six-element NF basis -- no q_0 evaluation, no transcendental constant. Grouped with lp-confined.md and n-equals-1-vacuous-magic.md."
+      },
+      {
+        "field_hash": {
+          "md": "69e04ca3ebcf",
+          "ts": "9a670db4a339",
+          "lean": "c2d3dacc6a23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: lp-stable.md is now a clean single-sentence definition of component-wise Gram non-negativity Gx >= 0."
       }
     ]
   }

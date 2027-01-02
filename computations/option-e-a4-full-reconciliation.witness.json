@@ -28,10 +28,10 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "2c6982f092e0",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "computedAt": "2026-12-16T03:39:22.650584+00:00",
+  "scriptHash": "125ac3b8fa5e",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
+  "computedAt": "2027-01-01T02:37:54.967137+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

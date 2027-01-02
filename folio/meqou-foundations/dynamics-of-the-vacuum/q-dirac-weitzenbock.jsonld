@@ -16,8 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-dq-square-varying-parameter",
     "papers/meqou-foundations/blocks/def-odd-dirac-operator",
-    "papers/meqou-foundations/blocks/thm-odd-dirac-square-laplacian",
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-lichnerowicz"
+    "papers/meqou-foundations/blocks/thm-odd-dirac-square-laplacian"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-q-dirac-weitzenbock"

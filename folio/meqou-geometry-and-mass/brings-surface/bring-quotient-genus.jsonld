@@ -31,7 +31,7 @@
     "quotient",
     "genus"
   ],
-  "leanRef": "qou:RiemannSurfaceField.bring_quotient_genus",
+  "leanRef": "qou:RiemannSurfaceField.bring_quotient_genus_complete",
   "text": "bring-quotient-genus.md",
   "provenance": "authored"
 }

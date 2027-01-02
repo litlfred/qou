@@ -53,6 +53,39 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "9fb32b32ef1d",
+          "ts": "8450caa66ef4",
+          "lean": "a619e9f1baa2",
+          "lean_statement": "1cf2c393dec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/BraidsAndKnots/GradedTraceResidueSplit.lean :: graded_trace_residue_split_of_section: for any R-linear section s of J_0 / J_1 -> J_0 and trace functional tau, x - s([x]) in J_1 and tau(x) = tau(s([x])) + tau(x - s([x])).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      },
+      {
+        "field_hash": {
+          "md": "9fb32b32ef1d",
+          "ts": "2f5665929e95",
+          "lean": "a619e9f1baa2",
+          "lean_statement": "1cf2c393dec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

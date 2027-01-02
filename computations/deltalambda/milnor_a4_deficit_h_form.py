@@ -354,6 +354,8 @@ def main():
         "outcome_b_means": "D_4 genuinely depends on s=sqrt(q) (NOT the case here)",
     }
     out.update(report)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy+mpmath", q0_anchor="proton")
     atomic_write_json(HERE / "milnor-a4-deficit-h-form.witness.json", out, indent=1, ensure_ascii=True)
     print(f"\nOUTCOME ({outcome}).  wrote milnor-a4-deficit-h-form.witness.json")
     return 0

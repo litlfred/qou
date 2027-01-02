@@ -198,6 +198,21 @@
         "severity": "minor",
         "evidence": "The $n=2$ self-energy structures into three sectors: substrate $H$, archimedean $\\pi$, and topological $b_1$. Nominalised verb \"structures into\"; stalls aloud and matches the recorded sweep-damage verb-substitution family.",
         "notes": "FIXED: \"structures into\" -> \"decomposes into\". No other change; the three named sectors are substantive and were left alone."
+      },
+      {
+        "field_hash": {
+          "md": "10ff703928fc",
+          "ts": "3de834aa0092"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): 'structures into three sectors' was replaced by 'decomposes into three sectors'."
       }
     ]
   }

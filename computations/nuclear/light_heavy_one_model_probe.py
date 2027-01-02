@@ -166,6 +166,7 @@ def main() -> int:
     }
 
     from _precision import fmt  # noqa: E402
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
 
     keep = (
@@ -203,7 +204,7 @@ def main() -> int:
     })
     wb.add_assertion("P0_L0_reproduces_arm_2", 1 if preds["P0_L0_reproduces_arm_2"] else 0, 1, 0,
                      source="L0 equals the committed wave-2 arm_2 binding median")
-    out = wb.save()
+    out = wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"Wrote {out} in {t_ms} ms")
     for a in arms:
         print(f"  {a:36s} light={fmt(light[a], 5)}% heavy={fmt(heavy[a], 4)}% all={fmt(allm[a], 4)}% "

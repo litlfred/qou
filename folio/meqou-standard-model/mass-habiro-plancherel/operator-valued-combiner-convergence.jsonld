@@ -28,7 +28,7 @@
     "markov-trace",
     "atom-trace-factorisation"
   ],
-  "leanRef": "qou:QOU.Mass.CombinerRecursion.tr_atomWord_succ_colimit",
+  "leanRef": "qou:QOU.Mass.CombinerRecursion.operator_valued_combiner_convergence",
   "text": "operator-valued-combiner-convergence.md",
   "provenance": "authored"
 }

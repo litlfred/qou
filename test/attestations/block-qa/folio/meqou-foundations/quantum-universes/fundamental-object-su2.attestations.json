@@ -3,40 +3,25 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-universes/fundamental-object-su2",
-    "path": "folio/quantum-observable-universe/quantum-universes/fundamental-object-su2"
+    "id": "folio/meqou-foundations/quantum-universes/fundamental-object-su2",
+    "path": "folio/meqou-foundations/quantum-universes/fundamental-object-su2"
   },
   "criteria": {
-    "proof-narrative-lean-equiv": [
+    "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "64b5112b9661",
-          "ts": "30066b7b2dd3",
-          "lean": "82bde9f1f385",
-          "lean_statement": "ba00639efd93"
+          "md": "98758a2541c2",
+          "ts": "eaac69f21028"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "9d2a3930c964d5f7fc78991eb26158b41dc5456f",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
-      },
-      {
-        "field_hash": {
-          "md": "64b5112b9661",
-          "ts": "ff8ec478de88"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "a6fb0dd9ef342dbbdf8c8abdb017dbb7017a1f98",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of ex:fundamental-object-su2 against def:fundamental-object and def:snake-identity (SU(2) determinant pairing on C^2 and ring-level Vac(R^2) = R[x, y] Noetherianity via Hilbert's basis theorem).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ]
   }

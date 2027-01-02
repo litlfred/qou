@@ -14,11 +14,8 @@ LaTeX label: `lem:bar-involution-parity-decomposition`.
 **Scope.** These are generic facts, true of every element of every module with
 an involution. They do NOT establish that the binding trace and the `Q_β`
 residue are the even and odd parts of one fibre element. That claim is the
-conjecture `conj:bar-parity-split`, which uses this lemma but is not proved by
-it. Until 2026-11-15 this file carried the label `prop:bar-parity-split` and a
-docstring stating the identification as if proved; it was demoted because the
-Lean is generic and no `Q_β` functional on record is bar-odd
-(`docs/audits/2026-11-15-one-sided-weak-vertex.md` §4).
+reading `rem:bar-parity-split-reading`, which uses this lemma but is not proved by
+it; `prop:bar-parity-split` gives the exact condition under identity readouts.
 
 **Ground ring**: generic `[CommRing R]`. See `GroundRingAnnotations.lean`.
 -/

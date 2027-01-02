@@ -528,6 +528,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b9cc82811e80) is unchanged since prior pass (agent:claude-opus-5-6, md=bf9ac5dd2207), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b3d96ec30d4a",
+          "ts": "4a4fb1dbe5cb",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-no-decide-masking": [
@@ -820,6 +836,23 @@
         "evidence": "Full read of markov-trace-frobenius-selection.md at 68ebfb21a05. #8889 adds to Proof Step 4: 'whose dimension is Catalan(n) \\cite{kimlee2018}' and a sentence pointing to Webster-Williamson Cor. 13 for a two-parameter geometric trace whose character expansion uses Lusztig's Fourier transform. Checked: Kim-Lee 2018 Prop. 2.9 gives dim TL_n = C_n; the held WW copy (library/arxiv-0911.4494v2, sec. 5) discusses the character expansion via Lusztig's Fourier transform and mixed Poincare polynomials. Content-bearing 'not non-degeneracy' contrasts are the block's thesis, not reflex.",
         "notes": "Appending dashes remain ('-- and in particular does not fix z', '-- every other character is annihilated --', '-- uniqueness is on the nose'). Pre-existing (2026-08-21 fail minor); the #8889 additions add none.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "341a415bca80",
+          "ts": "be2c566c1435",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of markov-trace-frobenius-selection.md: all three flagged appending double-dashes removed and converted to clean clauses (0 em-dashes or '--' clause appendages remain).",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-triples": [

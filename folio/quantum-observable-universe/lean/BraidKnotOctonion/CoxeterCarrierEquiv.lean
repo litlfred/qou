@@ -284,11 +284,11 @@ This is the statement bean `qou-0fmb` wants. The algebra on the left is the one 
 the proved-unique Ocneanu trace (`QOU.SchurWeyl.MarkovTraceInstance.wtrace`); the algebra
 on the right is the one `QOU/IwahoriHecke/` is built on. -/
 
-/-- **`H^skein_n(q) ≃ₐ HeckeAlgebra K q² (CoxeterMatrix.A n)`** over a field, for `q ≠ 0`.
-The form over a commutative ring, for `q * qi = 1`, is `TLKernelEquality.skeinCoxeterEquivOf`. -/
-noncomputable def skeinCoxeterEquiv {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
-    QOU.SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] HeckeAlgebra K (q ^ 2) (AMat n) :=
-  (QOU.SchurWeyl.skeinIwahoriEquiv (mul_inv_cancel₀ hq) n).trans (coxeterCarrierEquiv K (q ^ 2) n)
+/-- **`H^skein_n(q) ≃ₐ HeckeAlgebra K q² (CoxeterMatrix.A n)`** over any commutative ring,
+for `q * qi = 1`. -/
+noncomputable def skeinCoxeterEquiv {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1) (n : ℕ) :
+    QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] HeckeAlgebra K (q ^ 2) (AMat n) :=
+  (QOU.SchurWeyl.skeinIwahoriEquiv hqi n).trans (coxeterCarrierEquiv K (q ^ 2) n)
 
 /-- **The target is *literally* `Balanced.BalancedHecke`**, not merely isomorphic to it.
 
@@ -307,12 +307,12 @@ noncomputable def skeinBalancedEquiv {K : Type*} [CommRing K] (q : K) (hq : IsUn
       (by have h := Ring.mul_inverse_cancel q hq; grind)).trans
     (coxeterCarrierEquiv K (q * q) n)
 
-/-- The composite sends the skein generator `σ_i` to `q⁻¹ • T_i` — the §7a rescaling,
+/-- The composite sends the skein generator `σ_i` to `qi • T_i` — the §7a rescaling,
     now landing in the Coxeter presentation. -/
-@[simp] theorem skeinCoxeterEquiv_σ {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ)
+@[simp] theorem skeinCoxeterEquiv_σ {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1) (n : ℕ)
     (i : Fin n) :
-    skeinCoxeterEquiv q hq n (QOU.SchurWeyl.Hecke.σ K q q⁻¹ n i)
-      = q⁻¹ • T K (q ^ 2) (AMat n) i := by
+    skeinCoxeterEquiv hqi n (QOU.SchurWeyl.Hecke.σ K q qi n i)
+      = qi • T K (q ^ 2) (AMat n) i := by
   simp only [skeinCoxeterEquiv, AlgEquiv.trans_apply, QOU.SchurWeyl.skeinIwahoriEquiv,
     QOU.SchurWeyl.carrierEquiv, AlgEquiv.ofAlgHom_apply, QOU.SchurWeyl.toIwahori,
     QOU.SchurWeyl.Hecke.lift_σ, map_smul, coxeterCarrierEquiv_σ]

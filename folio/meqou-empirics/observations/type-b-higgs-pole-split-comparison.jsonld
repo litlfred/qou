@@ -12,7 +12,7 @@
   ],
   "label": "rem:type-b-higgs-pole-split-comparison",
   "kind": "remark",
-  "title": "Strong $n\\text{--}p$ isospin splitting, proton--muon Type-B boundary counterterm, and dimensional unit audit at the comparison boundary",
+  "title": "Strong $n\\text{--}p$ isospin splitting, proton--muon Type-B boundary counterterm, and dimensional unit verification at the comparison boundary",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-type-b-higgs-pole-split",
     "papers/meqou-standard-model/blocks/prop-neutron-proton-isospin-two-row-em-bridge",

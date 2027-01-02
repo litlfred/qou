@@ -26,19 +26,20 @@
       },
       {
         "field_hash": {
-          "md": "907b1d31b3c6",
-          "ts": "8fcfb5a23068",
-          "lean": "cd95197ceeb3",
-          "lean_statement": "fabc49c8dae1"
+          "md": "b155e6f51187",
+          "ts": "572afa05cb9f",
+          "lean": "768d97bd5505",
+          "lean_statement": "65edd686cf5c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "a6cf245d5a59ecd983952723d2f1b6010d05e201",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against HeckeTemperleyLieb/SpechtRecognition.lean :: iso_specht_of_signVec_ring over [CommRing R] with IsUnit (n.factorial : R): column sign vector v with linear retraction l(v) = 1, vanishing of strictly dominating column sign vectors, and quotient map from S^mu yield S_n-equivariant isomorphism V ~= S^mu sending v to e_t.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ]
   }

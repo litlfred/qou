@@ -59,6 +59,23 @@
         },
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "notes": "Fresh referee 2026-12-25: discrete_quantum_pressure conjuncts match (a)-(g); CommRing+IsUnit more general than prose. Notes: (f) needs d_n units; constancy-on-components sentence not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "f8cfb5583343",
+          "ts": "63d3e43a7e0d",
+          "lean": "4dbb538da2b9",
+          "lean_statement": "38135f4541de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (q-hacek^2 = q / u^2 = q) or expanded Laurent identity -(q - 2 + q^-1); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 3 cleanup."
       }
     ]
   }

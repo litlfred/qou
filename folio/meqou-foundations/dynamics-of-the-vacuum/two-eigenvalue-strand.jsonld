@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "The antisymmetriser and the coform of a strand of degree k",
   "uses": [
-    "papers/meqou-foundations/blocks/def-strand-degree"
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-hecke-strand"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-two-eigenvalue-strand"

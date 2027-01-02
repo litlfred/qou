@@ -39,7 +39,7 @@ COMP = REPO / "computations"
 _CK_UPSTREAM = json.loads(
     (Path(__file__).resolve().parent / "vol-t-he3-snappy.witness.json").read_text(encoding="utf-8")
 )["inputs"]["C_knot_master_formula"]
-C_KNOT = {"T": float(_CK_UPSTREAM["T"]), "3He": float(_CK_UPSTREAM["3He"])}
+C_KNOT = {"T": float(_CK_UPSTREAM["T"]), "3He": float(_CK_UPSTREAM["3He"])}  # float64-ok: frozen witness float64 upstream readout
 
 WIT = {
     "T": COMP / "chi-tritium-h9-at-q0-50dps.witness.json",
@@ -51,7 +51,7 @@ def tr_M(path: Path) -> float:
     """ρ_per_block(K) = tr_M(K) = Σ_λ y_λ χ^λ (density_per_block)."""
     doc = json.load(open(path))
     bp = doc.get("by_partition") or doc.get("data", {}).get("by_partition") or []
-    return sum(float(e["y_lambda"]) * float(e.get("chi_lambda", e.get("chi"))) for e in bp)
+    return sum(float(e["y_lambda"]) * float(e.get("chi_lambda", e.get("chi"))) for e in bp)  # float64-ok: frozen witness float64 upstream readout
 
 
 def main() -> int:

@@ -127,7 +127,7 @@ if ok:
         },
         "checks": {n: bool(c) for n, c in checks},
     }
-    from qou_substrate.witness import atomic_write_json
-    atomic_write_json(WITNESS, payload, default=str)
+    from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB
+    atomic_write_json(WITNESS, _WB.stamp_staleness_metadata(payload, script_path=__file__, engine="mpmath", q0_anchor="proton"), default=str)
     print("wrote", WITNESS.relative_to(COMP.parent))
 sys.exit(0 if ok else 1)

@@ -70,6 +70,20 @@
         "severity": "minor",
         "evidence": "Seven em-dashes in 237 words \u2014 30 per 1000, the highest density in this batch by a factor of three. Four are load-bearing (the appositive 'any element \u2014 in particular log Phi_b'; the two bullet glosses '\u2014 the hyperbolic volume / mass face' and '\u2014 the Chern-Simons / decay face'), but the run in the opening paragraph ('... which the compact form also has') and the trailing '\u2014 so the ladder element factors as F = F_even * F_odd' both append a clause where a full stop belongs, and the last of those carries the section's conclusion.",
         "notes": "Proposed (structural \u2014 the sentences are math-adjacent): give the ladder factorisation its own sentence rather than dash-appending it to the two-rung evidence, and make the compact-dilogarithm contrast a separate sentence."
+      },
+      {
+        "field_hash": {
+          "md": "8ea5dc6df6a4",
+          "ts": "d078f4c20cb7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: reduced from 7 em-dashes to 2 bullet-definition glosses; clause-appending dashes in opening and closing paragraphs converted to commas, colons, and full stops."
       }
     ],
     "trap-triples": [

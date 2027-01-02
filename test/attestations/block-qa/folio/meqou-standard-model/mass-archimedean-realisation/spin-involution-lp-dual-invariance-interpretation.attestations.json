@@ -517,6 +517,20 @@
         "severity": "minor",
         "evidence": "Opening asserted by denying the opposite, with the positive claim supplied only by the following sentence: 'Isospin is not exclusive to nucleons. It is the Z/2 grading attached to any Frobenius algebra equipped with a spin involution.'",
         "notes": "FIXED: merged to the positive form - 'Isospin is the $\\mathbb{Z}/2$ grading attached to any Frobenius algebra equipped with a spin involution; nucleons are one instance.' Separately PASS: 'The proof does not invoke Lie theory or SU(2) symmetries' is a substantive scope statement about the proof and was kept."
+      },
+      {
+        "field_hash": {
+          "md": "624bb780364a",
+          "ts": "a98e6e52a59f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: opening negation-contrast ('Isospin is not exclusive to nucleons...') merged into positive form ('Isospin is the Z/2 grading attached to any Frobenius algebra equipped with a spin involution; nucleons are one instance.')."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -587,6 +601,20 @@
         "severity": "minor",
         "evidence": "Quotable-sounding final line: 'The Wigner-energy phenomenology is the LP-dual shadow of the categorical Z/2 grading.'",
         "notes": "FIXED: sentence removed. Its content is already carried by the earlier 'The Wigner energy term ~|Z-N|/A in the BW formula is the T_3-projection of this grading.'"
+      },
+      {
+        "field_hash": {
+          "md": "624bb780364a",
+          "ts": "a98e6e52a59f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: closing aphorism ('The Wigner-energy phenomenology is the LP-dual shadow of the categorical Z/2 grading.') removed."
       }
     ],
     "trap-meta-commentary": [
@@ -623,6 +651,20 @@
         "severity": "minor",
         "evidence": "The same removed final line restated the block's thesis, already established two sentences earlier.",
         "notes": "FIXED with the closing-aphorism removal above - one sentence, both categories fired on it."
+      },
+      {
+        "field_hash": {
+          "md": "624bb780364a",
+          "ts": "a98e6e52a59f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: redundant block-final thesis restatement removed."
       }
     ],
     "trap-performed-warmth": [

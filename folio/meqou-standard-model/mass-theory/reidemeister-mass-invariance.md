@@ -1,13 +1,13 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
-The bare mass is a knot invariant (R-I, R-II,
-R-III).  The binding energy of linked particles is an
-embedding invariant (R-II, R-III but not R-I).  Shell
-transitions are R-I moves on the embedding. *(Bare-mass invariance holds because the hyperbolic volume and the
-framing-corrected Markov trace are invariants of the knot or link type. The
-shell-transition R-I reading is the conjectural part. The cited Lean,
-`identity_preserved_by_shell_transition`, proves only bare-mass R-I
-invariance on a (writhe, crossing number) record, under the class
-`ReidemeisterMassInvariance`.)*
+*This is a reading, not a theorem.* One reads the mass of a particle as an invariant of
+its knot or link type (R-I, R-II, R-III), its binding energy as an invariant of
+the embedding (R-II, R-III but not R-I), and a shell transition as a pair of R-I
+moves on the embedding. It assumes
+[quarks as Borromean-linked unknots over the exceptional divisor](#def:borromean-quark).
+
+**What is proved.** The Markov trace with the writhe correction is
+[invariant under the Markov moves](#prop:writhe-normalised-markov-invariance), so
+it depends only on the link type of the closure. The hyperbolic volume is an
+invariant of the link by definition. Nothing below about shells is proved.
 
 **The three Reidemeister moves.**
 
@@ -30,7 +30,7 @@ $$
    \text{ is invariant under R-I, R-II, R-III.}
 $$
 
-The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (setting the overall mass scale, since torus closures have zero hyperbolic volume) is a property of the class, so in the conjectural shell reading it does not change when the electron is excited. The :refterm[proton]{#categorical-proton} mass does not change when the atom is ionised. Mass is a property of the **knot or link type**, not the diagram.
+The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (setting the overall mass scale, since torus closures have zero hyperbolic volume) is a property of the class, so in the shell reading it does not change when the electron is excited. The :refterm[proton]{#categorical-proton} mass does not change when the atom is ionised. Mass is a property of the **knot or link type**, not the diagram.
 
 **Binding energy: invariant under R-II and R-III only.**
 
@@ -91,7 +91,7 @@ $$
 
 The bare mass $\mathfrak{m}_e$ is unchanged (it is a knot or link
 invariant, so R-I leaves it fixed). The binding energy $E_n$ changes
-(the crossing energy changes under R-I).  In this conjectural reading
+(the crossing energy changes under R-I).  In this reading
 the difference $\Delta E = E_{n+1} - E_n$ is the photon energy.
 
 **Summary.**

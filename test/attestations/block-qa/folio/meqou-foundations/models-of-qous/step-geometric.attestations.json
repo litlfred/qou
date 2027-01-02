@@ -619,6 +619,35 @@
         "severity": "minor",
         "evidence": "The closing 'Geometric step' paragraph re-states two bullets from the block's own 'Structural facts' list and then summarises them: bullet 4 already says 'The cohomological defect of Sigma_4 ... supplies the origin of the three-colour SU(3) charge of QCD', and the paragraph repeats 'The cohomological defect of Sigma_4 supplies the three-colour charge' followed by 'The surface fixes both the mass and the colour structure' - a two-sentence recap of material three lines above it.",
         "notes": "PROPOSED (not applied - deleting the recap leaves the paragraph's last sentence as the transition, which is a structural judgement): drop 'The cohomological defect of Sigma_4 supplies the three-colour charge. The surface fixes both the mass and the colour structure.' and let the 'We derive ...' sentence close the block, as it does in every other step-* block in this arc."
+      },
+      {
+        "field_hash": {
+          "md": "5b6651ca5c5a",
+          "ts": "c508bf98b85b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/step-geometric.md:16 still repeats 'The cohomological defect of Sigma_4 supplies the three-colour charge. The surface fixes both the mass and the colour structure.' three lines after bullet 4."
+      },
+      {
+        "field_hash": {
+          "md": "25e907636b9d",
+          "ts": "c508bf98b85b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed duplicate cohomological-defect sentences from paragraph 16 that repeated bullet 4 three lines above."
       }
     ],
     "trap-performed-warmth": [

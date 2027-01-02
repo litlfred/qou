@@ -12,13 +12,11 @@
   ],
   "label": "rem:standard-part-classical-limit",
   "kind": "remark",
-  "title": "The standard part of the Jackson derivative and of rational functions",
+  "title": "Standard-part as the exact classical-limit substitute",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading",
-    "papers/meqou-annexes/blocks/def-standard-part-functor",
-    "papers/meqou-annexes/blocks/rem-birthday-grading-remark"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-standard-part-functor",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
   "tags": [
     "archimedean-bridge",
     "surreal-numbers",
@@ -27,7 +25,6 @@
     "jackson-derivative",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.difference_quotient_every_item",
   "text": "standard-part-classical-limit.md",
   "provenance": "authored"
 }

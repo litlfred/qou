@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange"
   ],
   "cites": [
-    "references/bjornerbrenti2005",
+    "references/bjorner-brenti2005",
     "references/humphreys1990"
   ],
   "leanRef": "qou:QOU.Machinery.CoxeterParabolic.strong_exchange",

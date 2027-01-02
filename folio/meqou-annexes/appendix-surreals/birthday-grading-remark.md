@@ -1,4 +1,4 @@
-The [birthday](#def:birthday-grading) $b(x)$ is the length of the sign sequence of $x$, by [the theorem on sign expansions](#thm:conway-gonshor-sign-expansion). Let $\varepsilon = 1/\omega$. Then
+The [birthday](#meqou-foundations:def:surreal-birthday-grading) $b(x)$ is the length of the sign sequence of $x$, by [the theorem on sign expansions](#meqou-foundations:thm:surreal-conway-gonshor-expansion). Let $\varepsilon = 1/\omega$. Then
 
 $$
   b(0) = 0, \qquad b(n) = n \text{ for } n \in \mathbb{N}, \qquad b(\tfrac12) = 2, \qquad b(\pi) = b(\varepsilon) = b(\omega) = \omega,

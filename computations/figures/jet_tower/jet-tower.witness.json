@@ -1,5 +1,4 @@
 {
- "scriptFile": "jet_tower.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "illustrative q = 3/2 only; q0 is not read",
@@ -52,5 +51,13 @@
     "1"
    ]
   }
- ]
+ ],
+ "scriptFile": "jet_tower.py",
+ "scriptHash": "25d7e9fae684",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:48.087186+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

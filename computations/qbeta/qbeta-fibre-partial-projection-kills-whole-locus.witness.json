@@ -62,9 +62,13 @@
     }
   ],
   "allPassed": true,
-  "engine": "python",
-  "computedAt": "2026-12-23T06:51:03.112036+00:00",
   "scriptFile": "qbeta_fibre_partial_projection_kills_whole_locus_probe.py",
-  "scriptHash": "42fa2eed72e8",
-  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c"
+  "scriptHash": "dbfb5e039440",
+  "scriptCommitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
+  "commitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
+  "engine": "sympy",
+  "computedAt": "2027-01-01T01:27:49.637989+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

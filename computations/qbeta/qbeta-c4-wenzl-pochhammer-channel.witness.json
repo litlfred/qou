@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:53:15.004088+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T15:41:07.961629+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "WP1_wenzl_boundaries_exist",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 152,
+  "durationMs": 36,
   "computation": "qbeta-c4-wenzl-pochhammer-channel",
   "scriptFile": "qbeta_c4_wenzl_pochhammer_channel_probe.py",
-  "scriptHash": "30cf9b3ab8a4",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "aff2afdf69ea",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -100,20 +100,22 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-ck-sseries-exact-rational.witness.json",
-        "sha256": "e74246319b69e4d1653f59dd38fd1067315609411afbbcba5f8aee7014367985",
-        "size_bytes": 4529,
-        "commitSha": "e318402e04f5793259c3c8849028c7b3bcce9a34",
-        "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
-        "computedAt": "2026-12-15T13:58:46.416756+00:00"
+        "sha256": "3403b434b97b3a36f9732a2d95954807ba6a7298acce00e87677dd051dcefa88",
+        "size_bytes": 4730,
+        "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+        "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+        "computedAt": "2026-12-31T23:05:44.529175+00:00"
       },
       {
         "path": "qbeta-c6-c10-crossanchor-falsification.witness.json",
-        "sha256": "59f4b684b5a10aa388a48f27c2baf69c77373af78ddf0e086b426d5b79a9c1e9",
-        "size_bytes": 4983,
-        "commitSha": "2fad630739c6882ba174a44e1027ac1825aa1d91",
-        "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
-        "computedAt": "2026-08-29T08:14:42.920771+00:00"
+        "sha256": "a4a0e91ad82ca43b46937f79e410e8d7aad9011bdad50accd9493f554e4d3c23",
+        "size_bytes": 5178,
+        "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+        "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+        "computedAt": "2027-01-01T00:19:02.381353+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure symbolic/algebraic Wenzl-Pochhammer channel identity; reads no value of q0."
 }

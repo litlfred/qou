@@ -34,7 +34,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, atomic_write_json
 
 set_compute_dps()
 
@@ -147,7 +147,7 @@ if __name__ == "__main__":
            "assertions": [{"name": "W_par_below_mu_over_2", "passed": wp <= LIMIT},
                           {"name": "W_perp_R2_below_mu_over_2", "passed": wq <= LIMIT}]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: exact rational H2+ H_pos bound on R >= 61/10 in atomic units"), indent=2, default=_mpf_strict_json_default) + "\n")
-    print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "tail", "allPassed")}, indent=2, default=_mpf_strict_json_default))
+    atomic_write_json(WIT, q0_stamped(out, "independent",
+        reason="reads no value of q0: exact rational H2+ H_pos bound on R >= 61/10 in atomic units"), indent=2, ensure_ascii=True)
+    print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "tail", "allPassed")}, indent=2))
     sys.exit(0 if ok else 1)

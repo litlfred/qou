@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:36:26.098308+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "computedAt": "2027-01-02T14:52:29.703078+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "offset_angle_is_not_an_invariant_under_D",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "sdp-offset-quotient-reposing",
   "scriptFile": "sdp_offset_quotient_reposing_probe.py",
   "scriptHash": "8c3a776fcdd4",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

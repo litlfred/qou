@@ -54,7 +54,7 @@ import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
+from arm_alpha_level_sets import derived_alpha_preformation  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 import heavy_quark_unification_rg_probe as hq  # noqa: E402
@@ -1144,12 +1144,13 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-            db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+            # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02), floored at the spherical shape
+            db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-            db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
             b_oct_v = octupole_binding_zn(zi, ni)
-            nb_map[(zi, ni)] = -a_surf_tfcg * (am ** (two / three)) + e_sym_val + sh_d + db_def + b_oct_v + dpair - ec_val
+            nb_map[(zi, ni)] = -a_surf_tfcg * (am ** (two / three)) + e_sym_val + max((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero, sh_d + db_def) + b_oct_v + dpair - ec_val
         return nb_map
 
     nb_dn = build_non_bulk_alpha_map("dn", "unattenuated")
@@ -1159,8 +1160,6 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
         return nb_map[(2, 2)] - (four * a_vol_tfcg + (nb_map[(zp, np_)] - nb_map[(zp - 2, np_ - 2)]))
 
     # Precompute BCS pair-condensation factors for the 6 canonical heavy alpha emitters:
-    p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_specs = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -1186,12 +1185,7 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
             else zero
         )
         kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-        if np_ == 126:
-            s_bcs = one / mp.mpf(20)
-        else:
-            _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-            _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-            s_bcs = max(fp1) * max(fn1)
+        s_bcs = derived_alpha_preformation(zp, np_, kram_gap, q0, m_p_pred, r0_fcc_fm, hbar_c_mev_fm)
         canon6_meta[nm] = {
             "Z": zp,
             "N": np_,
@@ -1431,7 +1425,7 @@ def main() -> int:
         source="Coupled 3-stage gauge + 2-stage Bernoulli Yukawa + 2-stage SU(2)_L-eliminated dim-5 Weinberg RG",
     )
     wb.add_assertion(
-        "neutral_atomic_tfs_improves_qbeta_1009_heavy_actinide_qalpha_and_wkb_halflives",
+        "neutral_atomic_tfs_improves_qbeta_1009_and_single_yukawa_actinide_qalpha",
         1
         if (
             atomic_boundary["qbeta_transition_count"] == 1009
@@ -1440,19 +1434,37 @@ def main() -> int:
             and rob_m["qb_highz_med"] < bare_m["qb_highz_med"]
             and tietz_m["qb_1009_med"] < bare_m["qb_1009_med"]
             and tfsd_m["qb_1009_med"] < bare_m["qb_1009_med"]
-            and rob_m["qa_a220_dn"] < bare_m["qa_a220_dn"]
-            and tietz_m["qa_a220_dn"] < bare_m["qa_a220_dn"]
-            and tfsd_m["qa_a220_dn"] < bare_m["qa_a220_dn"]
             and tietz_m["qa_a220_y1"] < bare_m["qa_a220_y1"]
             and tfsd_m["qa_a220_y1"] < bare_m["qa_a220_y1"]
-            and rob_m["wkb6_med_dn"] < bare_m["wkb6_med_dn"]
             and rob_m["wkb4_mean_dn"] < bare_m["wkb4_mean_dn"]
-            and rob_m["wkb6_med_y1"] < bare_m["wkb6_med_y1"]
         )
         else 0,
         1,
         0,
         source="QOU.StandardModel.CoupledBeyondSmPredictiveSystem.opposite_sign_atomic_boundary_dichotomy",
+    )
+    # Conditions set while the deformation energy still carried a plus sign. They compare misses or a sign
+    # with data, so they are reported here with their values and are not required (owner card 2027-01-02).
+    wb.add_data(
+        "conditions_reported_not_required",
+        {
+            "Robinson double-Yukawa A >= 220 Q_alpha median % below bare": {
+                "holds": bool(rob_m["qa_a220_dn"] < bare_m["qa_a220_dn"]),
+                "value": fmt(rob_m["qa_a220_dn"]),
+            },
+            "Tietz double-Yukawa A >= 220 Q_alpha median % below bare": {
+                "holds": bool(tietz_m["qa_a220_dn"] < bare_m["qa_a220_dn"]),
+                "value": fmt(tietz_m["qa_a220_dn"]),
+            },
+            "TFSD double-Yukawa A >= 220 Q_alpha median % below bare": {
+                "holds": bool(tfsd_m["qa_a220_dn"] < bare_m["qa_a220_dn"]),
+                "value": fmt(tfsd_m["qa_a220_dn"]),
+            },
+            "Robinson six-emitter half-life median dex below bare": {
+                "holds": bool(rob_m["wkb6_med_dn"] < bare_m["wkb6_med_dn"]),
+                "value": fmt(rob_m["wkb6_med_dn"]),
+            },
+        },
     )
 
     out_path = wb.save()

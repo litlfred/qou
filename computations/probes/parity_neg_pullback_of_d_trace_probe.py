@@ -22,6 +22,13 @@ trace is built from its defining recursion; the pulled-back functional is
 evaluated on every T_w and compared against Ocneanu traces of H_n(q).
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import itertools
 import json
@@ -228,11 +235,11 @@ def main():
     print(json.dumps(checks))
     out = pathlib.Path(__file__).with_suffix("").name.replace("_probe", "").replace("_", "-") + ".witness.json"
     pathlib.Path(__file__).with_name(out).write_text(
-        json.dumps({"description": __doc__.strip().splitlines()[0], "results": {str(k): v for k, v in results.items()},
+        json.dumps(_WB.stamp_staleness_metadata({"description": __doc__.strip().splitlines()[0], "results": {str(k): v for k, v in results.items()},
                     "checks": checks, "exact": True,
                     "q0Anchor": "independent",
                     "q0AnchorReason": "exact symbolic computation over Q(q) in sympy; q stays a "
-                                      "symbol and no q0 pin is ever read"}, indent=2, ensure_ascii=False) + "\n")
+                                      "symbol and no q0 pin is ever read"}, script_path=__file__, engine="sympy", q0_anchor=False), indent=2, ensure_ascii=False) + "\n")
     return 0 if all(checks.values()) else 1
 
 

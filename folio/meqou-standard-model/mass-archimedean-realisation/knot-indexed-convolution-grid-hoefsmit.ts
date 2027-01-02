@@ -6,7 +6,7 @@ export default proposition({
   title: "Placement of the Hoefsmit pairing at depth 0 of the bi-filtration grid",
   uses: [
     "prop:knot-indexed-convolution-grid",
-    "def:hq-bi-filtration",
+    "meqou-geometry-and-mass:def:hq-bi-filtration",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
   ],
   cites: ["hoefsmit1974"],

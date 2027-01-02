@@ -638,6 +638,21 @@
         "severity": "major",
         "evidence": "Drafting narration left in the published proof: a displayed formula is emitted, annotated '\\quad \\text{(?)}' inside the display, and then walked back in prose beginning 'Wait - the formula applies at zeta_n with n = K/gcd(j, K).' The reader is shown the author's reasoning process instead of the argument.",
         "notes": "Structural, not applied. Proposed: delete the '(?)' display and the 'Wait -' sentence and state the correct instance directly. The correct closed form is Im Li_3(zeta_K^j) = pi^3 j(K-j)(K-2j)/(3K^3) (from sum_m sin(m theta)/m^3 = pi^2 theta/6 - pi theta^2/4 + theta^3/12 at theta = 2 pi j/K); this is manifestly in pi^3 Q for every j, which is exactly what Step 2 needs. As it stands Step 2 instead cites a magnitude BOUND and attributes the Tate-rationality to 'Step 1 above', which only counted generators - so the step does not establish its conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "e345eaed4ec9",
+          "ts": "feb454606e35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cyclotomic-depth3-dimension-synthesis-proof.md: Step 2 '(?)' display and 'Wait -' drafting narration replaced by the exact Fourier-series closed form j(K-j)(K-2j)pi^3/(3K^3).",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-thesis-restatement": [
@@ -692,6 +707,21 @@
         "severity": "minor",
         "evidence": "'Extending the PSLQ certificate to K >= 11 is straightforward (the same formalism works); each test takes ~30 seconds at 50 dps' - unhedged ease claim for work the block's own Table 2 marks '(untested)' at K = 11, 13, 17, 19, 23.",
         "notes": "Proposed: 'has not been run' / 'is expected to be routine'. Not applied - it is a factual claim about untried compute."
+      },
+      {
+        "field_hash": {
+          "md": "e345eaed4ec9",
+          "ts": "feb454606e35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cyclotomic-depth3-dimension-synthesis-proof.md: 'Extending the PSLQ certificate to K >= 11 is straightforward' removed; bounded integer-relation search explicitly scoped as evidence rather than proof.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

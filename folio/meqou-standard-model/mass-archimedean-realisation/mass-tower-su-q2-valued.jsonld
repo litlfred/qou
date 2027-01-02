@@ -12,7 +12,7 @@
   ],
   "label": "def:mass-tower-su-q2-valued",
   "kind": "definition",
-  "title": "The mass tower as an element of $K_0(\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2))$",
+  "title": "The binding cost as an element of $K_0(\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2))$",
   "uses": [
     "papers/meqou-standard-model/blocks/def-mass-tower-colour-fidelity"
   ],

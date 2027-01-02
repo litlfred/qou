@@ -398,6 +398,20 @@
         "severity": "major",
         "evidence": "Full-context read of rem:alpha-wigner-supermultiplet-context. Verified dim Lambda^4(C^4)=1 and dim Lambda^A(C^4)=0 for A>4 (correct); 2 spin x 2 isospin = SU(4) fundamental (correct); Wigner-term description matches Satula1997 (W(A)|N-Z| vanishes at N=Z, separate delta_{N,Z} cusp term supplies the even-even extra binding).",
         "notes": "Block-final chiastic flourish 'What nuclear phenomenology encodes in the Wigner term, we read off the SU(4) structure of the A=4 shell.' FIXED in place -> 'The binding that nuclear phenomenology supplies through the Wigner term is here fixed by the SU(4) structure of the A = 4 shell.' Content kept, inverted quotable syntax removed."
+      },
+      {
+        "field_hash": {
+          "md": "59f37d839654",
+          "ts": "2d0723d77785"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the inverted chiastic closer ('What nuclear phenomenology encodes..., we read off...') was rewritten in .md:5 into direct declarative prose."
       }
     ],
     "trap-meta-commentary": [

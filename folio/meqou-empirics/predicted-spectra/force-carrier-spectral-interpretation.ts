@@ -12,4 +12,15 @@ export default remark({
     "topological-invariant",
     "no-fitting",
   ],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-11 integration of PR #22009 (QOU.StandardModel.PlanckBlackbodyWienAndRelativisticStatisticsBridge; " +
+        "witness planck-blackbody-wien-and-relativistic-statistics.witness.json): Stefan-Boltzmann " +
+        "pi^2/60, Wien 1.76x peak shift, 7/8 Fermi/Bose statistics, and 3.87e-151 dual-engine " +
+        "precision on CMB (2.72548 K) and Solar photosphere (502 nm vs 883 nm).",
+    },
+  ],
 });

@@ -612,6 +612,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "782c120b289a",
+          "ts": "9653bef34fca",
+          "lean": "fe0e620899a8",
+          "lean_statement": "7d14bd0d1ea9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling molecular-braid.lean :: QOU.Molecular.MolecularBraid (numAtoms, totalStrands, numBonds, bondOrder, sharedElectrons) and Hecke product M = prod_i iota_i(A_i) * prod_{i<j} C_mol * prod_b L_b in H_{N_mol}(q) with binding energy E_bind = alpha * (sum_i Phi_1(A_i) - Phi_1(M)).",
+        "notes": "Scoped Grobner-Shirshov rewriting as computational word reduction leaving the algebra product in H_{N_mol}(q) unchanged (qou-x2v3 Wave 1, issue #22423)."
       }
     ],
     "proof-statement-integrity": [

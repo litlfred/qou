@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:46:59.054248+00:00",
-  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T15:40:22.421121+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "combiner_exact_vs_seminormal_1_2",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 177,
+  "durationMs": 26,
   "computation": "a-operator-recursive-a3-h9",
   "scriptFile": "a_operator_recursive_a3_crosscheck.py",
-  "scriptHash": "c6699fdf4a2d",
-  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "scriptHash": "d28e3f16a4a4",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,13 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -94,5 +96,8 @@
       "trM_transfer": "0.0585962536544363802",
       "rel_trM": "2.317173e-50"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "validates A=3 (H_9) recursion-kernel A-operator at canonical proton anchor a_operator_categorical.q0_mp (Q_50_DIGIT_STR)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

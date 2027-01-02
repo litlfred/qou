@@ -114,7 +114,11 @@ def d_q(lam, q=Q0):
 
 def classical_dim(lam):
     """dim of the S5 irrep λ = #SYT(λ) = n!/∏hooks (q→1 limit of d_q)."""
-    from math import factorial
+    def factorial(n: int) -> int:
+        out = 1
+        for k in range(2, n + 1):
+            out *= k
+        return out
     den = 1
     for h in hooks(lam):
         den *= h

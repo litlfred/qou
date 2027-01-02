@@ -10,7 +10,7 @@
     "sections": 62,
     "arxiv": "hep-ph/0601023v3"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Proton Stability in Grand Unified Theories, in Strings and in Branes",
   "author": [
     {
@@ -25,10 +25,15 @@
   "issued": {
     "date-parts": [
       [
-        2006
+        2007
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/hep-ph/0601023",
-  "note": "PDF library/arxiv-hep-ph-0601023v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Year is the arXiv submission year the identifier encodes; the copy held is v3, stamped 23 Apr 2007. A 258-page review of proton decay across non-SUSY, SUSY/SUGRA, extra-dimensional and string/M-theory unification."
+  "note": "PDF library/arxiv-hep-ph-0601023v3/ — arXiv:hep-ph/0601023 (2006; held copy v3 stamped 23 Apr 2007); published in Physics Reports 441(5-6) (2007), 191-317, DOI 10.1016/j.physrep.2007.02.010 (verified 2026-12-30). Review of proton decay across non-SUSY, SUSY/SUGRA, extra-dimensional and string/M-theory unification.",
+  "container-title": "Physics Reports",
+  "volume": "441",
+  "issue": "5-6",
+  "page": "191-317",
+  "DOI": "10.1016/j.physrep.2007.02.010"
 }

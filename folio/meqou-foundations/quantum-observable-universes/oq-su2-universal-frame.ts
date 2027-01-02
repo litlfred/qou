@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.strand_facts",
     validation: "leanok",
   },
-  uses: ["def:universal-frame", "prop:strands-determine-aether", "thm:comodule-universe", "prop:haar-pairing-time"],
+  uses: ["def:universal-frame", "prop:strands-determine-aether", "thm:comodule-universe", "prop:haar-pairing-time", "def:categorical-time", "prop:haar-integral-facts", "def:quantum-universe", "def:quantum-observable-universe"],
   cites: ["majid1995", "lyubashenko1995"],
   proofs: ["prf:oq-su2-universal-frame"],
   tags: ["frame", "coend", "quantum-group", "transmutation", "time-operator"],

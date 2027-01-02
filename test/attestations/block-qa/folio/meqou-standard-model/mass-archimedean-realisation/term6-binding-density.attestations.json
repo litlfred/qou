@@ -498,6 +498,20 @@
         "severity": "minor",
         "evidence": "De-hedged closing claim: 'The decomposition structure strictly derives from the spectral sequence and Hecke factorization, isolating the empirical inputs exclusively to the calibration scalars and operator-level magic-shell enhancements' - 'strictly', 'exclusively', plus 'intrinsic' and 'proper' earlier, all unqualified.",
         "notes": "STRUCTURAL (the claim is the sentence). Proposed: 'The decomposition follows from the spectral sequence and the Hecke factorisation; the empirical inputs are alpha, beta and the magic-shell corrections.' NOTE the sentence is also self-undercutting - it concedes empirical inputs beyond CAL-1/2/3, which rem:three-calibration-inputs-context explicitly forbids ('Coefficient fits to AME ... must be derived to symbolic Q(q_0) form, not retained as fits')."
+      },
+      {
+        "field_hash": {
+          "md": "19ad62781662",
+          "ts": "39fd2fe73da4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'strictly derives', 'isolating ... exclusively', and 'proper' removed; alpha and beta explicitly identified as AME calibration constants on this remark block."
       }
     ],
     "trap-nonspeakable": [
@@ -517,6 +531,20 @@
         "severity": "minor",
         "evidence": "'isolating the empirical inputs exclusively to the calibration scalars and operator-level magic-shell enhancements' is a noun chain that stalls aloud; 'Dividing by A^3 constructs the proper intensive density' uses 'constructs' where 'gives' is meant.",
         "notes": "STRUCTURAL. RECOMPUTED CONTRADICTION for the report: the prose says 'T_6 enumerates ordered triples of nucleons, generating an intrinsic ~A^3 scaling', but the block's own table tbl:term6-binding-density-table1-data gives UNORDERED counts C(Z,3), C(Z,2)N, Z C(N,2), C(N,3), whose sum is C(A,3) = A^3/6, not A(A-1)(A-2). Prose and table differ by a factor of 6, which the fitted alpha absorbs silently."
+      },
+      {
+        "field_hash": {
+          "md": "19ad62781662",
+          "ts": "39fd2fe73da4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'constructs the proper intensive density' and trailing participial noun chain rewritten into plain clauses at line 15."
       }
     ]
   }

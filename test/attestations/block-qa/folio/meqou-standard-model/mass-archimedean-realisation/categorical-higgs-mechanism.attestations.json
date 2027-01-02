@@ -812,6 +812,23 @@
         "severity": "major",
         "evidence": "Block-final sentence 'Categorical linking supplies the precise operation that differentiates massive force-links from massless matter-knots.' restates what paragraphs 2-3 already established (three bosons become 2-component links, the photon stays a 1-component knot, mass = Markov trace of the link).",
         "notes": "proposed (not applied, since a reader may read it as the conjecture's significance claim rather than a restatement): delete the sentence, or move it to a follow-on remark with `interprets: conj:categorical-higgs-mechanism`."
+      },
+      {
+        "field_hash": {
+          "md": "ec2d3e98af6a",
+          "ts": "9da504eeafef",
+          "lean": "232e67b3baea",
+          "lean_statement": "dc15bf1fe04a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of categorical-higgs-mechanism.md: rewritten separating The count, The conjecture, and Open questions; trailing restatement ('Categorical linking supplies the precise operation...') removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-performed-warmth": [

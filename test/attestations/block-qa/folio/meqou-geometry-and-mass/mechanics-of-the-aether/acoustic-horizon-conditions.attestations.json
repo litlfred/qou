@@ -93,6 +93,23 @@
         "severity": "major",
         "evidence": "Lean: Mach = 1 from `ctx.transonic` (\\|v\\|= c_s), a tautology. The sound-speed formula, its limits (c_s → ∞ as ρ → 0) and item 3 (\"ρ > 0 and Q ≥ 0 automatically guarantee the null energy condition\") are unproved; positivity of T₀₀ does not imply T_μν k^μ k^ν ≥ 0",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "3befdcf2526d",
+          "ts": "d73fff39daab",
+          "lean": "27a56a5a3dbb",
+          "lean_statement": "e53b1df29d74"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:acoustic-horizon-conditions, renamed from prop:acoustic-horizon-conditions); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

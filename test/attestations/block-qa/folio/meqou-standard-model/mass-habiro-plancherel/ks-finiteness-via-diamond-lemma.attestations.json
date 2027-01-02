@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "Four unqualified intensifiers in five sentences, all doing the same rhetorical work (QOU beats Kontsevich\u2013Soibelman): 'avoids this assumption COMPLETELY', 'construct finite-dimensional schemes IMMEDIATELY', 'extracts RIGOROUS finiteness DIRECTLY'. Each sentence's claim is intact without its adverb; the concentration is the tell.",
         "notes": "proposed: 'The QOU framework does not need this assumption. Gr\u00f6bner\u2013Shirshov confluent normal forms give a finite basis of standard monomials at every length, so the length slices are finite-dimensional schemes and finiteness follows from the Diamond Lemma.' Not applied inline: it is a 5-sentence rewrite of the whole block, above the 2-sentence inline threshold."
+      },
+      {
+        "field_hash": {
+          "md": "55a885fde6ad",
+          "ts": "bda97fb84b43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'avoids this assumption COMPLETELY', 'IMMEDIATELY', and 'RIGOROUS finiteness DIRECTLY' stripped in 4-sentence rewrite."
       }
     ],
     "trap-nonspeakable": [
@@ -672,6 +686,20 @@
         "severity": "minor",
         "evidence": "'The length slices construct finite-dimensional schemes immediately' and 'The topological structure extracts rigorous finiteness directly from the Diamond Lemma' both give the agent role to an abstraction that cannot construct or extract anything; read aloud, neither sentence has a doer. Same de-agentive shape flagged in conj:knot-factor-frobenius-pairing this batch.",
         "notes": "proposed: 'the length slices ARE finite-dimensional schemes'; 'finiteness follows from the Diamond Lemma'."
+      },
+      {
+        "field_hash": {
+          "md": "55a885fde6ad",
+          "ts": "bda97fb84b43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'construct finite-dimensional schemes immediately' -> 'each length slice is a finite-dimensional scheme'; 'extracts rigorous finiteness directly' -> 'Finiteness therefore follows from the Diamond Lemma.'"
       }
     ]
   }

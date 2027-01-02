@@ -71,6 +71,22 @@
         "severity": "minor",
         "evidence": "6 spaced em-dashes in 452 words; two append rather than punctuate and the appended content repeats: '... BPS degeneracies\" - proved by Garoufalidis-Gu-Marino for the figure-eight'; '... conditional on it downstream (thm:aomega-fourone-dt-count) - a theorem for 4_1, conjectural in general'; and 'the general statement is open - it is a theorem for 4_1' says the same thing again eight lines later.",
         "notes": "STRUCTURAL. Proposed: comma for the attribution dash; keep 'a theorem for 4_1, conjectural in general' once (in the adoption sentence) and drop the repeat in the Lean section."
+      },
+      {
+        "field_hash": {
+          "md": "e64a256e33e5",
+          "ts": "aaf55c581214",
+          "lean": "711da89dc2f8",
+          "lean_statement": "4c0d67b5ff1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: all 6 spaced em-dashes and the contradictory 'theorem for 4_1' repetition removed."
       }
     ],
     "trap-triples": [
@@ -193,6 +209,22 @@
         "severity": "minor",
         "evidence": "Duplicated citation token made the sentence ungrammatical: 'The first equality is [garoufalidis-gu-marino2023peacock] peacock Conjecture 3(d)'. The key legitimately ends in 'peacock' (references.ts:5572); the bare repeat was a copy artifact.",
         "notes": "FIXED: removed the stray word - '...2023peacock`] peacock Conjecture 3(d)' -> '...2023peacock`] Conjecture 3(d)'."
+      },
+      {
+        "field_hash": {
+          "md": "e64a256e33e5",
+          "ts": "aaf55c581214",
+          "lean": "711da89dc2f8",
+          "lean_statement": "4c0d67b5ff1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: duplicated 'peacock' token removed in line 18."
       }
     ]
   }

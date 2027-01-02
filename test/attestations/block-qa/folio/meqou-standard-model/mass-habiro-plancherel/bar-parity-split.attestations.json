@@ -166,6 +166,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dca3e7fe3145",
+          "ts": "70b17b7f4169",
+          "lean": "5bb432de9980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2027-01-01-bar-parity",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T04:20:00.000Z",
+        "evidence": "PASS. Statement vs QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff: abelian group = [AddCommGroup V]; 'x + x = 0 implies x = 0' = h2 verbatim; additive sigma = V ->+ V; sigma^2 = id = hsigma; a, b arbitrary; conclusion (exists F, F + sigma F = a + a and F - sigma F = b + b) <-> (sigma a = a and sigma b = -b), with 2a, 2b written a + a, b + b. 'F = a + b is such an element' is the Lean witness of the reverse direction. Closing sentence accurate: the cited lemma's parts are un-normalised and no division appears; 2 is cancelled only through h2. Mathematics rederived in both directions; the narrative proof follows the Lean route (ha, hb, doubled differences, h2) and explains each step; h2 is used only for 1 to 2.",
+        "notes": "Independent adversarial review, not the author; Lean read, not built by the reviewer (the author compiled it lean-direct, v4.35.0, exit 0). Proof .md sha12 4db45b7a67d6, proof .ts 6a02d4cb29a4. Non-blocking: the proof's opening sentence is loosely worded; the proof .ts lists its own proposition in uses; the cited lemma is stated for R-modules (read with R = Z)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -898,6 +914,20 @@
         "severity": "major",
         "evidence": "Block-final 'Mapping this algebraic decomposition to the physical dichotomy of binding and decay provides a rigorous interpretive framework for the Quantum Observable Universe.' - adds no mathematics, names the framework in its own closing line, and follows a paragraph that had already completed the argument (the complex-volume correspondence and the two projections).",
         "notes": "NOT fixed - the sentence asserts rigor, which is an epistemic claim, so deleting it is a meaning change outside the mechanical-fix budget. proposed: delete the sentence; the block ends correctly on 'The additive projections $x \\mapsto x \\pm \\sigma x$ permit a single identity on $\\mathfrak{V}$ to descend to both channels simultaneously.' Same shape as the closer flagged in alpha-k-derivation-procedure-proof.md, and the same disposition applies (delete, or migrate to authorNotes per AGENTS.md section 4d)."
+      },
+      {
+        "field_hash": {
+          "md": "c97e9243e757",
+          "ts": "888e0a374b12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten as conj:bar-parity-split with explicit failure diagnostics; 'Mapping this algebraic decomposition ... provides a rigorous interpretive framework for the Quantum Observable Universe.' removed."
       }
     ],
     "trap-meta-commentary": [
@@ -969,6 +999,20 @@
         "severity": "minor",
         "evidence": "Same sentence: 'provides a rigorous interpretive framework' - 'rigorous' is asserted of an interpretation, not of a proof, and nothing in the block bears on rigor.",
         "notes": "NOT fixed - same sentence as the trap-closing-aphorism finding; the proposed deletion resolves both."
+      },
+      {
+        "field_hash": {
+          "md": "c97e9243e757",
+          "ts": "888e0a374b12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 'provides a rigorous interpretive framework' removed; remaining prose is sober and exact."
       }
     ],
     "trap-nonspeakable": [

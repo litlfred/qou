@@ -394,6 +394,21 @@
         "severity": "minor",
         "evidence": "Block ended on the quotable one-liner 'The classical limit cannot avoid the obstruction.', which adds nothing to the two sentences before it.",
         "notes": "FIXED: sentence deleted; the paragraph now ends on the density-1 statement."
+      },
+      {
+        "field_hash": {
+          "md": "f93705355eaa",
+          "ts": "2ef54a1074a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of qou-obstruction-reduction-interpretation.md: trailing one-liner ('The classical limit cannot avoid the obstruction.') removed; ends on the density-1 statement.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -431,6 +446,21 @@
         "severity": "minor",
         "evidence": "That same closer restated sentence 1 of the same paragraph ('must pass through infinitely many Kummer levels where the obstruction is nonzero').",
         "notes": "FIXED by the same deletion."
+      },
+      {
+        "field_hash": {
+          "md": "f93705355eaa",
+          "ts": "2ef54a1074a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of qou-obstruction-reduction-interpretation.md: redundant closing restatement removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-performed-warmth": [

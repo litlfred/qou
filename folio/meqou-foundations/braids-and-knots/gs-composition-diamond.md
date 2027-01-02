@@ -8,4 +8,4 @@
 
 *In particular, let $A$ be an $R$-algebra with an element $\varphi(x)$ for each $x \in X$, such that the relations of $S$ hold in $A$. If the products of $\varphi$ along the normal-form words are linearly independent over $R$, then $S$ is a Gröbner--Shirshov basis.*
 
-The equivalence of 1, 2 and 5 is the composition--diamond lemma, which Bokut, Chen and Li \cite{bokutchenli2011}, Thm. 4.4, prove for small categories over a field (the ring version with unit leading coefficients is Bergman's \cite{bergman1978}). The last statement replaces the examination of all compositions by one computation in a known algebra.
+The equivalence of 1, 2 and 5 is the composition--diamond lemma with unit leading coefficients over a commutative ring $R$, following Bergman \cite{bergman1978} (cf.\ Bokut, Chen and Li \cite{bokutchenli2011}, Thm. 4.4, for the small-category formulation). The last statement replaces the examination of all compositions by one computation in a known algebra.

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:covariant-q-laplacian-central",
   title: "The covariant $q$-Laplacian commutes with $\\mathcal{U}_q(\\mathfrak{sl}_2)$",
   lean: { ref: "qou:QOU.QuantumGroup.CovariantQLaplacian.laplacian_central_every_item",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:covariant-q-laplacian"],
   proofs: ["prf:covariant-q-laplacian-central"],

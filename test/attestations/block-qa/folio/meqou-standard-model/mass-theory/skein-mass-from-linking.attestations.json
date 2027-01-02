@@ -328,6 +328,21 @@
         "severity": "critical",
         "evidence": "lean/QOU/BraidsKnots/skein_mass_from_linking.lean does not establish the .md claim, and its module docstring asserted the opposite. Before this branch the docstring read \"It does not carry the Skein mass identity as a projected field\" and \"states the real manuscript identity as a theorem ... it is unproved (sorry + manuscript citation)\". Both were false: SkeinMassFromLinkingContext carried the identity as the field mass_identity, and the theorem body was ctx.mass_identity - a projection, no sorry (AGENTS.md 3b-cond item 5). Only the rename claim_skein_mass_from_linking -> mass_identity had happened; the class docstring recorded that honestly while the module docstring above it did not.",
         "notes": "Repaired to AGENTS.md 1a disposition 3 (name the claim over parameters, assert nothing). A sorry would have been wrong and that is now proved in-file: not_skeinMassDecomposition_of_free_data refutes the decomposition at mass=1, Q=mass_Hopf=0, n=0. Two things make disposition 3 recover real content here, unlike the six-term formula: hbarQ q = 1 - q inverse is a definition rather than a data field with a constraint, so the manuscript relation holds by construction; and skein_mass_torus_constituents is DERIVED from the named Prop as a hypothesis, so the file carries a real implication rather than only a schema. Verdict stays fail: the mass functional, the terminal Skein resolution, and Q being the Skein polynomial (it is a real number here, not a Laurent polynomial) are unencoded. Note the manuscript proof block asserts the decomposition too and derives only the torus case, so the gap is the manuscript version, not this file. Verified lean-direct exit 0, sorry-free. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "b3a9aa50ec03",
+          "ts": "55abaa748bb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.BraidsKnots.skein_mass_from_linking_of_resolution (MathlibContrib/LowDimTopology/SkeinMassFromLinking.lean:179-188) proves sorry-free from the stated hypotheses (T) H = Q • L_Hopf + sum_{i<n} K_i in real module M, (L) linear mass : M ->_R R, and (V) mass (K_i) = Vol_K i / hbarQ q ^ 2 (.md:3-12) the decomposition mass H = Q * mass L_Hopf + sum_{i<n} Vol_K i / (1 - q^-1)^2, replacing retired self-assuming SkeinMassFromLinkingContext."
       }
     ],
     "proof-no-self-assuming-projection": [

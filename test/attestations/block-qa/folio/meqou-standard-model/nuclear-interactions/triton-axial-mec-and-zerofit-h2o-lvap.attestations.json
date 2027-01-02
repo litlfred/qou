@@ -22,6 +22,38 @@
         "reviewed_at": "2026-12-09T16:59:04.593Z",
         "reviewed_sha": "f6d804539f8e917d6bc0577a74f75f746b7ff8c3",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:triton-axial-mec-and-zerofit-h2o-lvap (and prf:triton-axial-mec-and-zerofit-h2o-lvap) and all four conjuncts of QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.triton_axial_mec_and_row2_bond_energy_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R/C/Q)."
+      },
+      {
+        "field_hash": {
+          "md": "c04f371e7930",
+          "ts": "cfae36514fd8",
+          "lean": "cdf5278adb0c",
+          "lean_statement": "d23cbe448775"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "e7b311ed241c",
+          "ts": "c57ef66242ee"
+        },
+        "result": "pass",
+        "evidence": "MATCH (statement and proof). Same hypotheses, same four items. I rebuilt the 64-state operators from Pauli matrices, independently of the Lean: -6, -12, -48, 216, -1152, all as printed. Lean read, not compiled.",
+        "notes": "Independent read at fe79a6f6aa; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T15:09:25.000Z",
+        "reviewed_sha": "fe79a6f6aa8f5f105fcdeae07d5e2fe399dae4cc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

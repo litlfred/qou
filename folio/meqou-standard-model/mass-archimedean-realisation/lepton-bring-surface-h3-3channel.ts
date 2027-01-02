@@ -8,7 +8,6 @@ export default identification({
   uses: [
     "prop:h3-character-sum-of-sigma-power",
     "meqou-foundations:def:bar-involution",
-    "conj:per-braid-mass-tower",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-16", body: "Split (owner card tap 2026-12-16T11:03Z, \"Yes, one draft math PR\", thread \"Add an Identification block kind\"; kind ruling 2026-12-15). The character identities and the weighted sum are now prop:h3-character-sum-of-sigma-power, which carries the Lean (lepton_V_hat_eq_character_sum). What is left here is the reading that the lepton volume V̂_ℓ is that sum, an identification that still rests on conj:per-braid-mass-tower." },
@@ -18,7 +17,7 @@ export default identification({
       kind: "status",
       date: "2026-05-25",
       body:
-        "**Theorem (algebraic identity).** The $\hat{V}_e$ ≈ 0.594 paper convention " +
+        "**Theorem (algebraic identity).** The $\\hat{V}_e$ ≈ 0.594 paper convention " +
         "(`mass-endomorphism-tower.md:351`) is computed via the H_3 3-channel " +
         "formula in `tools/pyhecke/python/pyhecke/constants.py:156` " +
         "(V_HAT_ELECTRON). This proposition states the closed-form algebraic " +
@@ -45,8 +44,8 @@ export default identification({
       date: "2026-05-25",
       body:
         "**T6 status — gap (a) RESOLVED, gap (c) IMPLICATED.** This proposition " +
-        "documents the $\hat{V}_\ell$ convention (closing T6 gap (a)). But applying the " +
-        "Li_2^q canonical mass tower to $\hat{V}_{\mu_{T(2,5)}}$ = 0.834 gives mass ratio " +
+        "documents the $\\hat{V}_\\ell$ convention (closing T6 gap (a)). But applying the " +
+        "Li_2^q canonical mass tower to $\\hat{V}_{\\mu_{T(2,5)}}$ = 0.834 gives mass ratio " +
         "1.36, vs CODATA m_μ/m_e = 206.77 — a 99% shortfall. The missing " +
         "factor 206.77/1.36 = 152.04 ≈ (3/2) · (1/ℏ_q²) IS the SUPERSEDED " +
         "scalar substrate density. This implies the framework's canonical " +

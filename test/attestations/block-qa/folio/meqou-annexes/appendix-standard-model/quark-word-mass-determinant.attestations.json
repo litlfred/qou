@@ -108,19 +108,17 @@
       },
       {
         "field_hash": {
-          "md": "4f78491088ce",
-          "ts": "88adaa8d8c20",
-          "lean": "b1438160da88",
-          "lean_statement": "9ab9e3831aa4"
+          "md": "830434f9e6af",
+          "ts": "147ff8573ca9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:x78p-dangling-refs-w1-link-only",
           "version": "v1"
         },
-        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Link/ref-only re-attestation (qou-x78p Wave 1): fixed broken relative .md link(s) or unqualified/dangling cross-volume :refterm anchor(s) only; mathematical statement, proof, and Lean theorem unchanged from prior verified PASS."
       }
     ]
   }

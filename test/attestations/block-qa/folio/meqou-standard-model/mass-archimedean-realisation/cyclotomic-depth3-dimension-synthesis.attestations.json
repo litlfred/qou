@@ -261,6 +261,21 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. lean.ref dimension_synthesis_upper_bound does not exist (only mentioned in a docstring); the file defines just the predicate dimensionSynthesisHolds and says the upper bound is upstream and the lower bound Beilinson-conditional. The md says the equality holds unconditionally, which nothing in Lean supports. The ref is dangling, so this verdict cannot carry a lean hash."
+      },
+      {
+        "field_hash": {
+          "md": "773bd8bf24b2",
+          "ts": "c84163f57f8d"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:cyclotomic-depth3-dimension-synthesis, demoted 2026-11-21); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

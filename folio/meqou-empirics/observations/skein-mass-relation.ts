@@ -5,10 +5,10 @@ export default remark({
   label: "rem:skein-mass-relation",
   title: "The trace mass obeys the skein relation; a mass proportional to volume does not",
   uses: [
-    "prop:no-skein-mass-relation",
+    "meqou-geometry-and-mass:prop:hyperbolic-volume-no-linear-skein-relation",
     "meqou-standard-model:rem:skein-decomposition",
     "meqou-foundations:thm:weight-decomposition-exists",
-    "meqou-foundations:conj:categorical-reeb-exists",
+    "meqou-foundations:prop:categorical-reeb-exists",
     "meqou-foundations:thm:aether-parameter-exists",
   ],
   computation: {

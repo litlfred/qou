@@ -707,17 +707,17 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "fa682c37b4e6",
-          "ts": "68b24c022e29"
+          "md": "2f76d8bdb8ff",
+          "ts": "b9cf9fa5f43e"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:qou-vol2-pullup-t9-move",
           "version": "v1"
         },
-        "reviewed_tree": "96c1fc2c061059a54b3595247fdde481b0acb056",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

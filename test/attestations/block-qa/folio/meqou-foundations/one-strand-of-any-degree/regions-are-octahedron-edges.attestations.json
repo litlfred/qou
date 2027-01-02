@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/regions-are-octahedron-edges",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/regions-are-octahedron-edges"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "12b8457b8010",
+          "ts": "ea2db32daa6d",
+          "lean": "fff5ed6dbc39",
+          "lean_statement": "f1e1d80f8c91"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "984bd7c15a63abf49f2d2cfa9e32191b9db03618",
+        "evidence": "An independent second reader (a separate Claude agent that did not write the page) compared statement, proof and regions_iff_edges, corners, tet_faces, run_eq_one, and checked all 14 edge products symbolically. Agree; the topology of the gluing is cited."
+      },
+      {
+        "field_hash": {
+          "md": "be3565d78b00",
+          "ts": "ea2db32daa6d",
+          "lean": "fff5ed6dbc39",
+          "lean_statement": "f1e1d80f8c91"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f5b951e49d02b77e2e4403493eca4246ae35309",
+        "evidence": "Only the last sentence of the closing remark changed (it now links thm:glued-octahedra-have-the-link-group and says what stays by hand or cited). A second reader, a separate agent, read that paragraph and confirmed it. Statement, proof and Lean are unchanged since the earlier pass."
+      }
+    ]
+  }
+}

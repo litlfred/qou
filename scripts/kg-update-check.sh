@@ -59,8 +59,14 @@ args=(); for p in "${papers[@]}"; do args+=(--paper "$p"); done
 if [ "$check" -eq 0 ]; then
   bash scripts/gen-block-jsonld.sh "${args[@]}"; rc=$?
   [ "$rc" -eq 3 ] || [ "$rc" -eq 4 ] && exit "$rc"
+  if [ -f "cat-harness-tools/pipeline/gen-composite-jsonld.ts" ]; then
+    bun run cat-harness-tools/pipeline/gen-composite-jsonld.ts || exit 1
+  fi
 fi
 bash scripts/gen-block-jsonld.sh --check "${args[@]}"; rc=$?
+if [ "$rc" -eq 0 ] && [ -f "cat-harness-tools/pipeline/gen-composite-jsonld.ts" ]; then
+  bun run cat-harness-tools/pipeline/gen-composite-jsonld.ts --check; rc=$?
+fi
 
 head=$(git rev-parse --short=12 HEAD)
 nodes=$(git status --porcelain -- 'folio/*.jsonld' | wc -l | tr -d ' ')

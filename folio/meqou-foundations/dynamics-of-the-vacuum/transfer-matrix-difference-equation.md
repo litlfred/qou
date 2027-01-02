@@ -18,4 +18,4 @@ For the roots, take $h = q - q^{-1}$. Then $x = q$ and $x = -q^{-1}$ both satisf
 
 For $T = \sigma$ the solution is $\sigma^n = a_n\sigma + a_{n-1}$ for $n \ge 1$, where $a_0 = 0$, $a_1 = 1$ and $a_{n+1} = h\,a_n + a_{n-1}$. Its closed form, in cleared form, is $(q + q^{-1})\,a_n = q^n - (-q^{-1})^n$; both hold over any commutative ring, by induction on $n$ from $\sigma^2 = h\sigma + 1$ and $h = q - q^{-1}$. A transfer matrix is therefore a finite-step operator in the sense of difference equations: its powers are fixed by two initial values and the two Hecke eigenvalues.
 
-After transcription, $T$ is the [transfer matrix](#meqou-standard-model:def:transfer-matrix-operator) of the mass theory, the image of the transfer element in the regular representation.
+In the regular representation on the basis $(\sigma, 1)$, $T$ is the ring-first [Hecke transfer matrix operator](#def:hecke-transfer-matrix-operator) $T(h; c, d)$.

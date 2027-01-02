@@ -58,6 +58,27 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "bae7ccf7a617",
+          "ts": "d33b6ad4ad75",
+          "lean": "e3c21a8d2752"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-vol45-editorial-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.007275Z",
+        "reviewed_sha": "34f97f8230def299b417fd2dfe2da6ec6504dcec",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: editorial prose cleanup updated only visible link label '[the lepton-word gauge ledger]' -> '[the lepton-word gauge register]' while preserving anchor #rem:lepton-word-gauge-ledger and all algebraic statements identically.",
+        "carried_from": {
+          "reviewer": "agent:claude-opus-5-5:rename-review",
+          "reviewed_at": "",
+          "md": "d55b994997ff"
+        }
       }
     ]
   }

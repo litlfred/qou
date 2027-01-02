@@ -88,6 +88,9 @@ out["U4"] = {"family_x^k_vs_6.11pct": fam, "within_25pct": within, "of": len(fam
              "chance_level_expected_hits": "about 0.5 per parameter x 12 = see within/of",
              "rungs_needed_from_6.11pct_to_required_binding": rungs}
 print(json.dumps(out, indent=1, default=_mpfj))
-_awj(Path(__file__).with_name("boost-tiering.witness.json"), {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
-           "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "F_req, production binding error, required-binding column only",
-           "result": out}, indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
+            "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "F_req, production binding error, required-binding column only",
+            "result": out}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+_awj(Path(__file__).with_name("boost-tiering.witness.json"), _payload, indent=1)

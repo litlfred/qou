@@ -77,20 +77,18 @@ def main() -> int:
     L = N // 2
     p, qd = mp.pade(b, L, L)
 
-    import numpy as _np
     # Exact analytic level-1/2 Borel-Laplace integral of the [L/L] Pade rational:
     #   int_0^inf e^{-u} [c_0 + sum_k (r_k/alpha)/(sqrt(u) - xi_k/alpha)] du
     #   = c_0 + sum_k (r_k/alpha) * [sqrt(pi) + v_k e^{-v_k^2} (E_1(-v_k^2) + i pi sgn(Im v_k) erfc(-i sgn(Im v_k) v_k))].
-    _C = _np.zeros((L, L), dtype=float)
+    _C = mp.zeros(L, L)
     for _i in range(1, L):
-        _C[_i, _i - 1] = 1.0
-    _qlead = float(qd[L])
+        _C[_i, _i - 1] = mp.mpf(1)
+    _qlead = qd[L]
     for _i in range(L):
-        _C[_i, L - 1] = -float(qd[_i]) / _qlead
+        _C[_i, L - 1] = -qd[_i] / _qlead
     _qdp = [k * qd[k] for k in range(1, L + 1)]
     _poles_xi = []
-    for _e in _np.linalg.eigvals(_C):
-        _z = mp.mpc(float(_e.real), float(_e.imag))
+    for _z in mp.eig(_C, left=False, right=False):
         for _ in range(8):
             _z -= mp.polyval(qd[::-1], _z) / mp.polyval(_qdp[::-1], _z)
         _poles_xi.append(_z)

@@ -50,7 +50,7 @@ The **median resummation** $\mathcal{L}^{\mathrm{med}}$ is the
 canonical average of the two lateral sums across a Stokes ray — in
 the simplest one-singularity case
 $\tfrac{1}{2}\bigl(\mathcal{L}^{\theta^+} + \mathcal{L}^{\theta^-}\bigr)$,
-and in general the composition of a lateral sum with the half-power
+and in general the composition of a lateral sum with the square root
 of the Stokes automorphism \cite{ecalle1981}. For a series with real
 coefficients whose Stokes ray is the positive real axis, the median
 sum is the unique **real and single-valued** resummation.

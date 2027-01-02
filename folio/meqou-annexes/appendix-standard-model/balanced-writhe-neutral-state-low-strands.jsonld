@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "No balanced-writhe neutral state on two or three strands",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful"
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-balanced-writhe-neutral-state-low-strands"

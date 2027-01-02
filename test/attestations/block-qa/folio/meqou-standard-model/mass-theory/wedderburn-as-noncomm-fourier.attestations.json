@@ -725,6 +725,21 @@
         "severity": "minor",
         "evidence": "The proposition asserts that the character expansion \"operates identically to the inverse non-commutative Fourier transform\". \"operates identically to\" is an intensifier standing where a copula belongs, and as written the statement is not falsifiable - it claims a resemblance, not an identity.",
         "notes": "proposed (not applied - changing it changes the claim strength, which is the author's call): either \"is the inverse non-commutative Fourier transform on $H_n(q)$\" (if that is the intended claim) or a stated isomorphism."
+      },
+      {
+        "field_hash": {
+          "md": "cadf5c7e595f",
+          "ts": "0c6d77fc0613",
+          "lean": "e8d2da5b437b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved around the explicit Wedderburn isomorphism F : H_n(q) -> bigoplus End(S^lambda); 'operates identically to' was replaced by the exact inverse Fourier trace formula."
       }
     ],
     "trap-nonspeakable": [

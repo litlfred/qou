@@ -16,4 +16,4 @@ under the same hypotheses: the core proton functional equals $r_p$, the pair
 $(r_p, r_\mu)$ satisfies $2\,r_\mu\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = r_p$, and
 $2$, $r_\mu$ and $F_{\mathrm{Bor}}(q)$ are units. Nothing in Item 1 depends on
 this choice: a derived offset, once available, enters the same identity in
-place of $12$.
+place of $12$. [The cusp-neutral Koszul augmentation theorem](#thm:proton-twelve-koszul-augmentation-and-cusp-neutrality) derives the subtractive sign, automatic $(1 - p)^2$ pole cancellation, degree-zero $q$-independence, and $(0, 12)$ lepton-versus-baryon rank selection from a split cusp-boundary exact sequence, reducing the offset to the single conditional premise of unit electron weight per canonical Borromean mapping-torus tetrahedron ([tested at $q_0$ in Volume III](#meqou-empirics:rem:proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison)).

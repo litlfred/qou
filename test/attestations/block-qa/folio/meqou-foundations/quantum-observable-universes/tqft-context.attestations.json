@@ -406,6 +406,21 @@
         "severity": "minor",
         "evidence": "'It ensures irreducibility of the associated 3d TQFT, non-degeneracy of the pairing across cobordisms, and full dualisability.' One vanishing condition Hom(1, Ad(A)) = 0 is made to yield three consequences; only the first (no infinitesimal automorphisms) follows from it, and full dualisability is an independent cobordism-hypothesis condition.",
         "notes": "proposed: keep the supported consequence, state the other two as separate conditions or drop them. Not applied: the change is a claim change, not a construction change."
+      },
+      {
+        "field_hash": {
+          "md": "1e9907ae067b",
+          "ts": "18687e221380"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of tqft-context.md: three-item list broken up so irreducibility of the associated 3d TQFT is separated and qualified in its own sentence; no reflex three-item list remains.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-closing-aphorism": [

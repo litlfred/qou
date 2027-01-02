@@ -64,7 +64,7 @@ def heckeIrreps : ℕ → ℕ
 theorem total_irreps : heckeIrreps 2 + heckeIrreps 3 = 5 := by rfl
 
 /-- A torus knot T_{m,n} embeds in genus g iff (m-1)(n-1) ≤ 2g. -/
--- Ref: [leitner2026] §6/torus-embeddable-complete
+-- Ref: [leitner2026] §6/torus-knot-generators
 def torusEmbeddable (m n g : ℕ) : Prop :=
   (m - 1) * (n - 1) ≤ 2 * g
 

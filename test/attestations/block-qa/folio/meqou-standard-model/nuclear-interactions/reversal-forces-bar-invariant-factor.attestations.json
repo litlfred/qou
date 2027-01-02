@@ -26,19 +26,31 @@
       },
       {
         "field_hash": {
-          "md": "9e10bd624213",
-          "ts": "2f4c912e6f68",
-          "lean": "f9b40bb6758c",
-          "lean_statement": "e9fb5d60909a"
+          "md": "e939c7b1f699",
+          "ts": "8ad9542edb99"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:independent-review-one-rule-dtg4-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "a0684e3d1678c887a41481944a6b5d308a4bf6f0",
+        "evidence": "(a) matches static_factor_bar_invariant exactly; (b) is the special case o=(q−q⁻¹)/[2] of factor_split/factor_bar (Lean assumes only o·(q+qi)=q−qi); (c) matches inv_part_ge_one with qi=q⁻¹; the proof's three steps are the Lean's arguments in words. Wording to fix, not a Lean mismatch: the statement still says 'because the conjecture does not assume the symmetry' although def:decay-energy-scale is now a definition."
+      },
+      {
+        "field_hash": {
+          "md": "f86c1b8e8588",
+          "ts": "8ad9542edb99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-one-rule-dtg4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0684e3d1678c887a41481944a6b5d308a4bf6f0",
+        "evidence": "Re-review after fix: (a) matches static_factor_bar_invariant exactly; (b) is the special case o=(q−q⁻¹)/[2] of factor_split/factor_bar; (c) matches inv_part_ge_one with qi=q⁻¹; the proof's three steps are the Lean arguments in words, and the stale 'the conjecture' now reads 'the definition', consistent with def:decay-energy-scale."
       }
     ]
   }

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/tritium-mirror-coulomb-closure",
+    "path": "folio/meqou-empirics/observations/tritium-mirror-coulomb-closure"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8ba935ea683",
+          "ts": "a677e9b08785",
+          "lean": "dcf7e5ec020d",
+          "lean_statement": "d41a01ae13a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "71912f609c5dd08c4653ea9865a38d51f040e0e4",
+        "evidence": "Independent agent review 2027-01-01, two passes, text against the Lean statements. First pass: no wrong theorem or constant; wording findings fixed. Second pass on the final text: PASS."
+      },
+      {
+        "field_hash": {
+          "md": "9445e65f0761",
+          "ts": "a677e9b08785",
+          "lean": "ef44bf41761e",
+          "lean_statement": "f550171e1bb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5f1a68a9ddfda473b450ac098cdb01962db672e",
+        "evidence": "Independent agent review 2027-01-01, three passes, text against the Lean statements. First pass: no wrong theorem or constant; wording findings fixed. Third pass, after the Lean was restated to pass the strangler checks, on the final text: PASS."
+      }
+    ]
+  }
+}

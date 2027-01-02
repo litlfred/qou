@@ -11,7 +11,7 @@ By Item 1 of the [proposition](#meqou-standard-model:prop:proton-muon-stokes-aha
 ([offset-12 instance](#meqou-standard-model:rem:proton-muon-subtraction-offset-twelve-instance)),
 exact reconciliation at $q_0$ corresponds to
 $12 - k_{\mathrm{req}} \approx 3.9034 \times 10^{-4}$
-($k_{\mathrm{req}} \approx 11.99960966$).
+($k_{\mathrm{req}} \approx 11.99960966$; see [the cusp-neutral Koszul augmentation comparison](#rem:proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison) for the conserved-sum evaluation of [the cusp-neutral Koszul augmentation theorem](#meqou-standard-model:thm:proton-twelve-koszul-augmentation-and-cusp-neutrality) and Form-C sensitivity to non-degree-zero offsets).
 
 **Figure-eight carrier candidates (Item 2).** At $X = \ln q_0 \approx 0.10434072$,
 $\widehat{A}(\ln q_0)^{2} \approx 0.99909324$ ($-906.76\;\mathrm{ppm}$ from $1$).

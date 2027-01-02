@@ -74,6 +74,7 @@ EXPLORATORY — audit + witness only; no production wiring, no fit, no AME inver
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import os
 import sys
@@ -84,7 +85,7 @@ import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_HERE)):
+for _p in (str(_COMP.parent / "tools" / "qou-substrate" / "python"), str(_COMP), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 from _li_2_q_util import load_q_50dps  # noqa: E402
@@ -98,6 +99,10 @@ from codata_constants import (
 
 set_compute_dps()
 COMP = str(_COMP)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # ── Derived-elsewhere inputs (consumed, NOT recomputed, NOT fitted) ──────────
 B_AME = {  # AME2020 connected binding MeV (from #3943 committed witness)
@@ -364,18 +369,18 @@ def main() -> int:
 
     # ── console report ──
     print("=== Delta_lambda saturation / det-ceiling probe (isospin-even cumulant) ===")
-    print(f"  q0={float(q):.6f}  E0={float(E0):.4f} MeV  g_reeb={float(g_reeb):.6f}  1/sqrt5={float(ceiling):.6f}")
+    print(f"  q0={_d(q):.6f}  E0={_d(E0):.4f} MeV  g_reeb={_d(g_reeb):.6f}  1/sqrt5={_d(ceiling):.6f}")
     print(f"  PART0 closed-form det=(1+(A-1)m)(1-m)^(A-1) matches mp.det A=2..12: {all_match}")
-    print(f"  PART1 SATURATION at m=g_reeb: plateau -ln(1-m)={float(plateau):.5f} ; b_A/A rises then flattens:")
+    print(f"  PART1 SATURATION at m=g_reeb: plateau -ln(1-m)={_d(plateau):.5f} ; b_A/A rises then flattens:")
     for r in sat_curve:
         if r["A"] in (2, 3, 4, 6, 12, 20):
-            print(f"        A={r['A']:>2}  b_A/A={float(mp.mpf(r['b_A/A'])):.5f}  ({float(mp.mpf(r['frac_of_plateau']))*100:.1f}% of plateau)")
-    print(f"        model per-nucleon rise A2->inf = {float(model_rise):.3f}x ; empirical B/A rise 2H->56Fe = {float(emp_rise):.3f}x")
+            print(f"        A={r['A']:>2}  b_A/A={_d(mp.mpf(r['b_A/A'])):.5f}  ({_d(mp.mpf(r['frac_of_plateau']) * 100):.1f}% of plateau)")
+    print(f"        model per-nucleon rise A2->inf = {_d(model_rise):.3f}x ; empirical B/A rise 2H->56Fe = {_d(emp_rise):.3f}x")
     print(f"  PART2 PROVED cap rho_A <= C(A,2):")
     for A in ("A3", "A4"):
         c = cap_check[A]
-        print(f"        {A}: cap={c['C(A,2)_cap']}  rho in [{float(mp.mpf(c['rho_min_over_sweep'])):.3f},{float(mp.mpf(c['rho_max_over_sweep'])):.3f}]  below_cap={c['all_below_cap']}  strictly_decr={c['strictly_decreasing_in_m']}")
-    print(f"  PART3 strong targets: rho_strong(3)={float(rho_strong_3):.3f} (cap 3)  rho_strong(4)={float(rho_strong_4):.3f} (cap 6)  raw rho_4={float(rho_raw['4He']):.3f}")
+        print(f"        {A}: cap={c['C(A,2)_cap']}  rho in [{_d(mp.mpf(c['rho_min_over_sweep'])):.3f},{_d(mp.mpf(c['rho_max_over_sweep'])):.3f}]  below_cap={c['all_below_cap']}  strictly_decr={c['strictly_decreasing_in_m']}")
+    print(f"  PART3 strong targets: rho_strong(3)={_d(rho_strong_3):.3f} (cap 3)  rho_strong(4)={_d(rho_strong_4):.3f} (cap 6)  raw rho_4={_d(rho_raw['4He']):.3f}")
     print(f"        target3>cap: {target3_exceeds_cap}   target4>cap: {target4_exceeds_cap}   raw4>cap: {raw4_exceeds_cap}")
     print(f"  PART4 FORWARD (parameter-free m -> predicted rho):")
     for name, f in forward.items():

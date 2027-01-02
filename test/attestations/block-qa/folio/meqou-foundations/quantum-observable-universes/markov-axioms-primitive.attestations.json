@@ -407,6 +407,21 @@
         "severity": "major",
         "evidence": "Prose narrates the block's own revision history: 'this is where an earlier version of this remark was weaker than the mathematics allows'; 'This remark previously fixed z = 1/(q^{1/2}+q^{-1/2}) and said so honestly...'; 'the Jones-Markov name is now accurate, where under C it was not.'",
         "notes": "proposed: migrate the revision-history sentences to authorNotes ({kind: 'refined-framing', date: '2026-08-09'}) per AGENTS.md sec 4d, keeping in prose only the mathematical selection argument (row cap forces y_(1^3)=0; MarkovTraceTLUniqueness gives z=q^3/(q^2+1)) plus the registry/audit links. Structural: multi-paragraph dated owner-ruling record with anti-flip-flop value — must be preserved in metadata, not deleted; no edit applied."
+      },
+      {
+        "field_hash": {
+          "md": "0836afd65c86",
+          "ts": "f3242e5e1990"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of markov-axioms-primitive.md: revision-history narration ('this is where an earlier version of this remark was weaker...', 'This remark previously fixed z = ...') has been completely removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

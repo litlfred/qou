@@ -29,7 +29,7 @@ export default proposition({
         "`rem:hyperbolic-overlap-saturation`, `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
         "`rem:observability-independent-motivation` (+ its table), " +
-        "`conj:ns-obstruction-tower` (proof step (d) withdrawn) and " +
+        "`rem:ns-obstruction-tower` (proof step (d) withdrawn) and " +
         "`rem:ns-obstruction-tower-summary`. In Lean, " +
         "`levi_growth_trichotomy.lean` now carries `GrowthExponent` (no Levi " +
         "reading, no branch fields) and `levi_pair_channel_branch_b.lean` keeps " +
@@ -60,7 +60,7 @@ export default proposition({
         "quantum-pressure bound $\\mathrm{cond} \\le 1 + C_0\\hbar_q^2$ for " +
         "$q > 1$, and (e) a $q = 1$ degeneration clause. It carried a " +
         "conditional banner on `conj:q-aubin-lions`, `conj:ns-counterexample`, " +
-        "`conj:critical-exponent`, `def:blowup-yekutieli` and " +
+        "`prop:critical-exponent`, `def:blowup-yekutieli` and " +
         "`conj:regularity-breakdown`, and `uses` " +
         "`conj:vorticity-lower-bound`, `rem:c-aether-via-levi`. **All of " +
         "(a)–(e) are removed.** In dimension $3$ a plane field has complex rank " +
@@ -83,7 +83,7 @@ export default proposition({
         "`rem:hyperbolic-overlap-saturation` (branch (A), \"both eigenvalues stay " +
         "bounded away from zero\"), `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
-        "`rem:observability-independent-motivation`, `conj:ns-obstruction-tower`, " +
+        "`rem:observability-independent-motivation`, `rem:ns-obstruction-tower`, " +
         "`rem:ns-obstruction-tower-summary`, and the trichotomy library files " +
         "`levi_growth_trichotomy.lean` / `levi_pair_channel_branch_b.lean`. " +
         "None is edited here. " +

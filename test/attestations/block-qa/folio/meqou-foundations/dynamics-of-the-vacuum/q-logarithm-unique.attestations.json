@@ -950,6 +950,23 @@
         "severity": "major",
         "evidence": "Same boilerplate as prop:q-exponential-unique: 'The primitive $\\log_q$ is unique.' followed by 'This property is required for consistency across the theoretical framework.' - a content-free closer, one of 6 verbatim corpus-wide occurrences.",
         "notes": "FIXED. before: 'The primitive $\\log_q$ is unique.\\n This property is required for consistency across the theoretical framework.' -> after: 'The primitive $\\log_q$ is unique.' Matches the one-line form of the sibling prop:q-dilogarithm-unique. Math delimiters re-checked, balanced."
+      },
+      {
+        "field_hash": {
+          "md": "eb48ba5c7d1e",
+          "ts": "de7b8c558e9c",
+          "lean": "0896ba62164f",
+          "lean_statement": "dee80915e957"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): proved over GradedCompletion A (qou-y3q5); boilerplate 'This property is required for consistency across the theoretical framework.' was removed."
       }
     ],
     "trap-meta-commentary": [

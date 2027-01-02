@@ -17,7 +17,7 @@ export default proposition({
     ref: "qou:QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume",
   },
   proofs: ["prf:self-dual-higgs-real-volume"],
-  uses: ["meqou-annexes:prop:figure-eight-chern-simons-zero"],
+  uses: ["meqou-geometry-and-mass:prop:figure-eight-cs-vanishing"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "CS(4_1) = 0 is now a theorem of the paper (prop:figure-eight-chern-simons-zero, Lean `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`). It replaces the citation of the value computed by Neumann and Zagier, and item 2 no longer needs the mirror image." },
     { kind: "status", date: "2026-12-26", body: "That the figure-eight knot is isotopic to its mirror image is `QOU.MathlibExt.PL.GeomBraid.figureEight_amphichiral`, for knots in space. This replaces the citation of Rolfsen's table." },

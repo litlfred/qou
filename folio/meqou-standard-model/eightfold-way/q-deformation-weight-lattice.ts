@@ -20,9 +20,10 @@ export default remark({
   uses: [
     "meqou-foundations:prop:a2-from-three-strands",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
-    "prop:quantum-weight-multiplicities",
+    "meqou-foundations:prop:quantum-group-weight-multiplicities",
     "prop:quantum-modules-no-symmetry",
   ],
+  cites: ["knutson-tao1999"],
   // The ref now names a DECLARATION, not the module.
   // `cartan_fixed_while_qSerre_moves` is the conjunction the file's own
   // docstring calls "the file's actual claim" — the Cartan datum constant in

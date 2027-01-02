@@ -407,6 +407,21 @@
         "severity": "major",
         "evidence": "'We emphasize that this physical fibre is distinct from the categorical fibre functor' \u2014 narrated emphasis; disambiguation is load-bearing and kept as a direct statement.",
         "notes": "fixed: 'We emphasize that this physical \"fibre\" is distinct...' -> 'This physical \"fibre\" is distinct from the categorical fibre functor tau.'"
+      },
+      {
+        "field_hash": {
+          "md": "99d985af3319",
+          "ts": "64b200f5493a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of optical-fibre-intro.md: rewritten into three direct paragraphs stating 'The physical \"fibre\" here is a waveguide, distinct from the fibre functor tau.'; 'We emphasize that...' removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Pre-fibre $\\Lambda_{\\mathrm{FCC}}$ few-body $\\alpha$-cluster simplicial census, touching-tetrahedra $2\\alpha$ dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and ${}^6\\mathrm{Li} / {}^{12}\\mathrm{C} / {}^{16}\\mathrm{O}$ hinge scaling",
   uses: [
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
     "prop:level-3a-two-row-isobaric-parabola",
     "prop:seniority-alpha-preformation-and-qalpha-split",
   ],

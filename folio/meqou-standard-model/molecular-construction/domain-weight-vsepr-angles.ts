@@ -10,7 +10,12 @@ export default remark({
   label: "rem:domain-weight-vsepr-angles",
   title: "Bond angles from the $q^{\\ell}$ domain weight",
   interprets: "prop:symmetric-block-domain-weight",
-  uses: ["def:h2o-molecular-braid", "prop:h2o-bond-angle-shift"],
+  uses: [
+    "def:h2o-molecular-braid",
+    "prop:h2o-bond-angle-shift",
+    "prop:kutzelnigg-hybridization-and-zero-fit-lvap",
+    "thm:core-valence-koszul-hybridization-and-bond-angles",
+  ],
   computation: {
     engine: "python",
     status: "verified",

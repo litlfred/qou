@@ -57,7 +57,7 @@ CITE_RE_TS = re.compile(r"cites\s*:\s*\[([^\]]*)\]", re.S)
 CITE_RE_JLD = re.compile(r'"cites"\s*:\s*\[([^\]]*)\]', re.S)
 CITE_RE_REF = re.compile(r"--\s*Ref:\s*\[([^\]]+)\]")
 ARXIV_ID_RE = re.compile(
-    r"(?:arXiv[:/\s]+|arxiv\.org/(?:abs|pdf)/)"
+    r"(?:arXiv(?:\s+(?:preprint|e-?print|record))?[:/\s]+|arxiv\.org/(?:abs|pdf)/)"
     r"((?:[a-z-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?)",
     re.I,
 )
@@ -1190,7 +1190,7 @@ def render_markdown_tables(res: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         "The complete per-reference index of these works, grouped by publisher or "
-        "owner, is in [the closed-access reference index](#app:closed-access-index)."
+        "owner, is in [the closed-access reference index](#meqou-annexes:app:closed-access-index)."
     )
     lines.append("")
     lines.append(END_MARKER)

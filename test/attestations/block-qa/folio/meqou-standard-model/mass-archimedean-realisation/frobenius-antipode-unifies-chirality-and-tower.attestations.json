@@ -603,6 +603,22 @@
         "severity": "major",
         "evidence": "The opening states This antipode unifies two critical derivations; after the two items the block closes THE SINGLE OPERATOR S SPANS BOTH the parity splitting and the mass correction - the same claim in different words, adding nothing the numbered list did not already carry.",
         "notes": "STRUCTURAL (italic statement text of a theorem; deleting changes what is asserted). Proposed: drop the sentence, or move the unification reading to a follow-on remark per the statement-purity convention."
+      },
+      {
+        "field_hash": {
+          "md": "a28aaaf73953",
+          "ts": "8121c3113920",
+          "lean": "8381b3a16174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-antipode-unifies-chirality-and-tower.md: rewritten as ident:frobenius-antipode-unifies-chirality-and-tower separating the proved bar-anti-involution algebra from the physical identification.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -639,6 +655,22 @@
         "severity": "minor",
         "evidence": "Five de-hedges in four sentences, none measured: two CRITICAL derivations, a_K DIRECTLY measures, the EXACT Frobenius symmetrization, preserves the averaged interface pairs EXACTLY, the PURE crossing topologies.",
         "notes": "STRUCTURAL. Proposed: drop critical and directly; keep exact only where an identity is actually stated (the symmetrization is a definition, so exact is vacuous there)."
+      },
+      {
+        "field_hash": {
+          "md": "a28aaaf73953",
+          "ts": "8121c3113920",
+          "lean": "8381b3a16174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-antipode-unifies-chirality-and-tower.md: all five flagged intensifiers ('two critical derivations', 'directly measures', 'exact Frobenius symmetrization', 'preserves ... exactly', 'pure crossing topologies') removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

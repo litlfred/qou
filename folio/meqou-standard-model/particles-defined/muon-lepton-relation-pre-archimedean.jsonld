@@ -32,7 +32,7 @@
     "pre-archimedean",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.MassTheory.MuonRelation.MuonBlochRelation.toLeptonRelation",
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.muon_lepton_relation_pre_archimedean",
   "text": "muon-lepton-relation-pre-archimedean.md",
   "provenance": "authored"
 }

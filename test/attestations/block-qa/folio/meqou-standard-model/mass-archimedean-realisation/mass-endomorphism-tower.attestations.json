@@ -56,6 +56,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Improved: Pre.pairSum (lean:~70) now sums over all pairs p.1<p.2, matching md:10-12 (0<=i<j<=n-2); the Li2q sign hypothesis MassPositivityHyp.li2q_nonpos_on_neg is now restricted to [0,rho) with ArgumentsBelow, removing the earlier false global sign assumption; the md Fin n vs n-1 indexing is now documented. Remains: the md's claim is the evaluation formula for m(rho); the Lean takes that formula as the definition Pre.massPoly and the ref mass_endomorphism_positive proves positivity, a proposition the md never states. No theorem derives the formula or the z^2 pair weight 'from the Markov-trace factorization' (md:20). V i, frobeniusNorm and li2q are abstract data, and the sign on [0,rho) and rho itself are hypotheses. The Lean module docstring still carries the empirical 'refuted ... isospin symmetry; mirror-nucleus pathologies' sentence (comment only). No photon/electron ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "d6abdfaf3615",
+          "ts": "81b829f2c20c",
+          "lean": "bc4215fc66e7",
+          "lean_statement": "37ac4aa539dd"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind identification (ident:mass-endomorphism-tower); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -675,6 +692,22 @@
         "severity": "minor",
         "evidence": "Three unearned intensifiers in one 55-word paragraph — a de-hedging flood: 'The weight z^2 for pairs STRICTLY follows'; 'created MASSIVE mirror-nucleus pathologies' (also an unintended pun in a mass chapter); 'evaluates SECURELY to Li_2^q' (semantically empty — an integral does not evaluate securely). Adjacent: 'The substitution ... is canonical' as a bare predicate.",
         "notes": "Proposed: 'The weight z^2 for pairs follows from the Markov-trace factorization.' / 'created mirror-nucleus pathologies' (or state the size) / 'evaluates to Li_2^q'. Not applied inline because 'evaluates securely' and 'is canonical' look like substituted tokens rather than authored words, so the original wording should be recovered from history rather than guessed."
+      },
+      {
+        "field_hash": {
+          "md": "d6abdfaf3615",
+          "ts": "81b829f2c20c",
+          "lean": "bc4215fc66e7",
+          "lean_statement": "37ac4aa539dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten as ident:mass-endomorphism-tower with explicit non-derivation and non-invariance caveats; 'strictly follows', 'massive mirror-nucleus pathologies', and 'evaluates securely' removed."
       }
     ],
     "trap-nonspeakable": [

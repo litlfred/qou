@@ -102,6 +102,7 @@ def main() -> int:
         "P4_constant_window_stable_2MeV": max(abs(consts["W44"] - consts["S1"]), abs(consts["W300"] - consts["S1"])) < 2,
         "P5_S1_all_below_L1": al[s1] < al["L1_no_recoil"],
     }
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
     wb = WitnessBuilder("smoothed-constant-term", engine="mpmath", output_dir=HERE)
     wb.set_description("Target 5 step 5 (preregistered): constant term of the radial fill smoothed over every A in [68,340]; arms S1-S3, no recoil.")
@@ -118,7 +119,7 @@ def main() -> int:
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, v in preds.items():
         wb.add_assertion(k, "1" if v else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
-    wb.save()
+    wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(preds)
     print("elapsed_s", (time.monotonic_ns() - t0) / 1e9)
     return 0

@@ -171,16 +171,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/audits/brundan_kleshchev_audit.py",
-      "witnesses": [
-        "computations/audits/brundan-kleshchev-audit.witness.json"
-      ],
-      "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/bar-involution-plancherel.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/audits/dimq_regularisation_schemes_probe.py",
       "witnesses": [
         "computations/audits/dimq-regularisation-schemes.witness.json"
@@ -763,16 +753,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/delta_lambda_z_coefficient_and_slope.py",
-      "witnesses": [
-        "computations/delta-lambda-z-coefficient-and-slope.witness.json"
-      ],
-      "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/mirror-baseline-cancellation.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/delta_q_decoration.py",
       "witnesses": [
         "computations/delta-q-decoration.witness.json"
@@ -1236,7 +1216,7 @@
         "computations/gram-h3-symbolic-regression.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
@@ -1246,8 +1226,8 @@
         "computations/gram-matrix-dual.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts",
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts"
       ],
       "scriptExists": true
     },
@@ -1287,9 +1267,7 @@
       "witnesses": [
         "computations/h2s-bring-residual-mixing.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1297,9 +1275,7 @@
       "witnesses": [
         "computations/h2s-chiral-residue-bar-antisymmetric.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1307,9 +1283,7 @@
       "witnesses": [
         "computations/h2s-chirality-residue-s3-holonomy.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1901,8 +1875,8 @@
         "computations/nuclear/deuteron-triton-coupled-tensor.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/deuteron-and-hall-post-three-body.ts",
-        "folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.ts"
+        "folio/speculative-open-problems/nuclear-questions/deuteron-and-hall-post-three-body.ts",
+        "folio/speculative-open-problems/nuclear-questions/few-body-tensor-hall-post-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1922,8 +1896,8 @@
         "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts",
-        "folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
+        "folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues.ts",
+        "folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2235,7 +2209,7 @@
         "computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/measurement-observation/adiabatic-boundary-observational-uncertainty.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/adiabatic-boundary-observational-uncertainty.ts"
       ],
       "scriptExists": true
     },
@@ -2644,7 +2618,7 @@
       ],
       "blocks": [
         "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
-        "folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit.ts"
+        "folio/speculative-open-problems/nuclear-questions/light-nuclei-v3-bond-deficit.ts"
       ],
       "scriptExists": true
     },
@@ -2714,7 +2688,7 @@
         "computations/probes/gram-h3-convention-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
@@ -2867,7 +2841,7 @@
         "computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts"
+        "folio/speculative-open-problems/nuclear-questions/kirchhoff-tellegen-ckm-light-binding.ts"
       ],
       "scriptExists": true
     },
@@ -3715,7 +3689,7 @@
         "computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.ts"
+        "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.ts"
       ],
       "scriptExists": true
     },

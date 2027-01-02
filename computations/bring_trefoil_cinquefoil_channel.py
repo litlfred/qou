@@ -40,8 +40,14 @@ conj:h2s-angle-s3-braid-holonomy; washington1997 (quadratic Gauss sum).
 from __future__ import annotations
 
 import sys
-from math import gcd
 from pathlib import Path
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -64,7 +70,7 @@ def embeddable_pairs() -> list[tuple[int, int]]:
     out = []
     for m in range(2, 12):
         for n in range(m + 1, 30):
-            if gcd(m, n) == 1 and torus_knot_genus(m, n) <= BRINGS_GENUS:
+            if _gcd(m, n) == 1 and torus_knot_genus(m, n) <= BRINGS_GENUS:
                 out.append((m, n))
     return out
 
@@ -190,7 +196,10 @@ def _main() -> None:
         "√5 and the Bring constant is 1/√5. The exact ζ₅-residue normalisation "
         "(=1/√5) is the conjecture's open monodromy computation.",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "torus-knot Seifert genus <= 4 enumeration and zeta_5 quadratic Gauss sum; never reads q0",
+    })
     print("\nDone. Witness saved (bring-trefoil-cinquefoil-channel).")
 
 

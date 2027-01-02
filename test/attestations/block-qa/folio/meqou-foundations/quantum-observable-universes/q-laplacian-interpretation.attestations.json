@@ -632,6 +632,21 @@
         "severity": "major",
         "evidence": "The block opens 'Delta_q ... weights the horizontal (spatial) and vertical (Reeb/spin) directions differently' and closes 'The substrate parameter $q$ tunes the relative weight of spatial diffusion versus internal spin.' The closer re-states the opening claim in synonyms after the two limit cases have already demonstrated it; nothing between the two sentences is added by the second. The script scanner passed all ten criteria on this block, so this is an agent-layer finding.",
         "notes": "NOT FIXED (structural). PROPOSED: delete the final sentence, ending the block on 'A $q$-harmonic form ($\\Delta_q \\alpha = 0$) is a particle: a field configuration in $q$-equilibrium with its twisted geometric environment.' Left unfixed because the same fix should be taken together with the 'perfect equilibrium' duplication this block shares with rem:q-harmonic-particle (see trap-superlative), which is a two-block edit."
+      },
+      {
+        "field_hash": {
+          "md": "588b07129f3c",
+          "ts": "2726ce5706b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-laplacian-interpretation.md: relative-weight characterization stated once in paragraph 1 and block closes on the eigenform specialization Delta_q alpha = lambda alpha without restating paragraph 1.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -669,6 +684,21 @@
         "severity": "minor",
         "evidence": "Two unqualified maximum-strength phrases: (i) 'The geometric twist precisely counterbalances the spatial diffusion' - stated as a general property of Delta_q, but the counterbalance holds only on ker Delta_q, i.e. only for the harmonic forms the next bullet pair is about; (ii) 'a field configuration in perfect $q$-equilibrium', where 'perfect' adds nothing to the exact condition Delta_q alpha = 0. Phrase (ii) is duplicated in rem:q-harmonic-particle ('in perfect equilibrium'), which is the concentration signal this criterion measures.",
         "notes": "NOT FIXED (i is math-adjacent: the scope of 'precisely counterbalances' is a mathematical claim, not a register choice). PROPOSED: (i) 'The geometric twist counterbalances the spatial diffusion exactly when $\\Delta_q\\alpha = 0$'; (ii) drop 'perfect' here and in rem:q-harmonic-particle in one edit."
+      },
+      {
+        "field_hash": {
+          "md": "588b07129f3c",
+          "ts": "2726ce5706b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-laplacian-interpretation.md: 'precisely counterbalances' and 'in perfect q-equilibrium' removed ('is in equilibrium between its spatial environment and its internal spin').",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

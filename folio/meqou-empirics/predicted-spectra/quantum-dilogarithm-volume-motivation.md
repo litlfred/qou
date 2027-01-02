@@ -1,4 +1,4 @@
-The Markov trace of a nuclear word is a product of generator volumes $\prod_i \hat{V}_i$ ([factorization theorem](#meqou-standard-model:thm:markov-trace-factorization)), so its logarithm $\Phi_q$ is a sum with one term for each generator.
+The Markov trace of a nuclear word is a product of generator volumes $\prod_i \hat{V}_i$ ([factorization theorem](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)), so its logarithm $\Phi_q$ is a sum with one term for each generator.
 
 **Three volumes of a knot.**
 

@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Hadji–Morton in the Homfly skein of the annulus
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus
 -/
 
 namespace QOU.OrientedSkein.OS

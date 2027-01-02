@@ -655,6 +655,23 @@
         "severity": "minor",
         "evidence": "The closing pair loses both its verb and its subject: 'The recursive ascent path BOUNDEDLY EVALUATES the trace without materialising UNWIELDY symbolic matrix representations' \u2014 'boundedly evaluates' is not English (an evaluation is bounded, it does not evaluate boundedly), and a 'path' does not evaluate. 'The PRODUCTION IMPLEMENTATION completes the \u2026' then names no script, although the .ts wires computations/markov/markov_peel.py.",
         "notes": "proposed: 'The recursion evaluates the trace in bounded space, without materialising the symbolic matrix representations. `computations/markov/markov_peel.py` completes the ${}^4He$ run end-to-end in ~60 s.'|note for the excision axis, not a trap: 'the ${}^4He$ MASS derivation' \u2014 since 2026-08-11 an absolute MeV mass is not a framework prediction; if the run produces a binding or a ratio, say which."
+      },
+      {
+        "field_hash": {
+          "md": "260de960b0ae",
+          "ts": "7afbf3ec7c6a",
+          "lean": "128bec25b494",
+          "lean_statement": "f851f00e8604"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of markov-axiom-recursive-ascent.md: trailing 'boundedly evaluates ... without materialising unwieldy symbolic matrix representations' paragraph removed; pure 4-step definition remains.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ]
   }

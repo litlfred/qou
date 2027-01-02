@@ -68,8 +68,14 @@ resolves).
 """
 
 import json
-import math
 import sys
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 P5 = 5
 W = 8
@@ -245,7 +251,7 @@ all_teich_ok = True
 law_ok = True
 eps_classes = {}
 for m in MS:
-    g = math.gcd(m, 24)
+    g = _gcd(m, 24)
     step = 24 // m
     for j in SYMBOLS:
         roots = [t for t in range(24) if (t * m) % 24 == j % 24]
@@ -286,7 +292,7 @@ checks["root_difference_law"] = law_ok
 # mu_24); recorded as the structural finding, next Kummer level queued.
 xi_classes = {}
 for m in MS:
-    g = math.gcd(m, 24)
+    g = _gcd(m, 24)
     keys = {j: f"m{m}_sym{j}" for j in SYMBOLS}
     if not all(k in eps_classes for k in keys.values()):
         continue
@@ -341,11 +347,23 @@ witness = {
 # witness directly, so nothing else records which script made
 # it -- and a re-run of an unstamped producer DELETES the
 # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+_QOU_SUB = next(
+    (_p / "tools" / "qou-substrate" / "python" for _p in _PathW(__file__).resolve().parents
+     if (_p / "tools" / "qou-substrate" / "python").is_dir()),
+    None,
+)
+if _QOU_SUB is not None and str(_QOU_SUB) not in sys.path:
+    sys.path.insert(0, str(_QOU_SUB))
 from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness,
+    script_path=__file__,
+    engine=None,
+    q0_anchor="independent",
+    q0_anchor_reason="exact 5-adic Q_25 cyclic quantum dilogarithm Teichmuller unit classes; never reads q0",
+)
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     _HERE_W / "gswz_epsm_5adic_cyclic_qdilog.witness.json",

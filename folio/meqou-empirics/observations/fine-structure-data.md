@@ -2,8 +2,8 @@
 
 * **CODATA 2022** \cite{codata2022} (NIST, current recommended): $\alpha^{-1} \approx 137.035999177(21)$ (relative uncertainty $1.5 \times 10^{-10}$). Determined from the :refterm[electron]{#meqou-standard-model:electron-knot} $g - 2$ (with tenth-order QED) together with the Rb and Cs atom-recoil measurements. This is the value the comparison table below uses.
 * **CODATA 2018** \cite{codata2018} (NIST, superseded): $\alpha^{-1} \approx 137.035999084(21)$. Kept as a comparison vintage only; it is not the current value. The $2018 \to 2022$ shift is $9.3 \times 10^{-8}$, or $0.679\;\mathrm{ppb}$.
-* **Cs-133 recoil** (Parker et al., 2018): $\alpha^{-1} \approx 137.035999046(27)$. Independent of $g - 2$.
-* **Rb-87 recoil** (Morel et al., 2020): $\alpha^{-1} \approx 137.035999206(11)$. The most precise determination to date.
+* **Cs-133 recoil** \cite{parker2018}: $\alpha^{-1} \approx 137.035999046(27)$. Independent of $g - 2$.
+* **Rb-87 recoil** \cite{morel2020}: $\alpha^{-1} \approx 137.035999206(11)$. The most precise determination to date.
 
 **Chern-Simons correction: :refterm[descent]{#meqou-foundations:descent} decomposition of the coupling.**
 

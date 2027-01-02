@@ -48,7 +48,10 @@ def main():
         out["arms"][arm] = res
         print(arm, {k: v for k, v in res.items() if k != "c_eff"})
         print("  c_eff:", res["c_eff"])
-    (_HERE / "c-eff.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "c-eff.witness.json").write_text(json.dumps(_payload, indent=1, ensure_ascii=False) + "\n")
 
 
 main()

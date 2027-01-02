@@ -19,6 +19,8 @@
     "papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes"
   ],
   "cites": [
+    "references/garside1969",
+    "references/dehornoy2015",
     "references/ivanov1992",
     "references/birman-lubotzky-mccarthy1983",
     "references/paris-rolfsen2000",
@@ -31,6 +33,7 @@
     "equivariance",
     "conjectural-framing"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass",
   "text": "bring-equivariant-braid-labellings.md",
   "provenance": "authored"
 }

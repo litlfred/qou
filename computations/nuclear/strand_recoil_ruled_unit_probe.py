@@ -15,6 +15,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE.parent.parent / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
@@ -121,7 +123,7 @@ def main() -> int:
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, x in preds.items():
         wb.add_assertion(k, "1" if x else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton", "q0Value": str(q)})
     for k, t in table.items():
         print(f"{k:48s} {t['A_2_16']:>9} {t['A_17_56']:>9} {t['A_57_150']:>9} {t['A_151_270']:>9} {t['all']:>9}")
     print(preds, p4)

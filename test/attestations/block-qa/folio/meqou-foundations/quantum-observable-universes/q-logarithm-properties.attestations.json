@@ -683,6 +683,36 @@
         "severity": "minor",
         "evidence": "'It measures the cosmological displacement in Hopf-algebraic units as the infinitesimal generator of the Reeb-flow holonomy.' Three stacked prepositional noun phrases with no verb between them after 'measures', and the subject 'It' has two available antecedents in the previous sentence (the adjoint pair, or log_q alone). The sentence parses on the page and stalls aloud.",
         "notes": "NOT FIXED (the referent must be settled by the author before the sentence can be split). PROPOSED: '$\\log_q$ is the infinitesimal generator of the Reeb-flow holonomy; it measures cosmological displacement in Hopf-algebraic units.' Separately: the .ts title promises four items ('base ring, three contexts, Habiro ring, and Reeb-flow rapidity') but the body has no 'three contexts' (F_p / Q_p / C_p, which are in uses[]) and no 'rapidity' - a title/body mismatch worth the author's eye."
+      },
+      {
+        "field_hash": {
+          "md": "dee235bb4a19",
+          "ts": "42a53974b563"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/q-logarithm-properties.md:1 still opens paragraph 1's second sentence with 'It measures the cosmological displacement in Hopf-algebraic units as the infinitesimal generator of the Reeb-flow holonomy' (ambiguous 'It' across log_q, delta, and displacement).",
+        "notes": "Cold re-review (qou-vstf Batch 10): ambiguous 'It' sentence unchanged in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "82698a1b5afc",
+          "ts": "42a53974b563"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Resolved ambiguous 'It' pronoun by explicitly naming '\\log_q' as the subject."
       }
     ]
   }

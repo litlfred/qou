@@ -49,9 +49,17 @@ three hypotheses are instances *of* it, with the right arguments. The 5_2 sum
 rule remains **verified to 80 dps, unproved**.
 """
 
-import json
+import os as _os
 import pathlib
+import sys as _qou_sys
 from fractions import Fraction as F
+
+for _qou_anc in pathlib.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
 
 # w^3 = -1 + w + 2w^2, i.e. the min poly is w^3 - 2w^2 - w + 1
 MOD = [F(-1), F(1), F(2)]
@@ -246,16 +254,10 @@ def main() -> int:
     }
     dest = (pathlib.Path(__file__).resolve().parents[1]
             / "qbeta-5two-route14-fiveterm-arguments-exact.witness.json")
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+        out, script_path=__file__, engine="python-fractions", q0_anchor=False)
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:88]}")
     print(f"\nwitness -> {dest}")

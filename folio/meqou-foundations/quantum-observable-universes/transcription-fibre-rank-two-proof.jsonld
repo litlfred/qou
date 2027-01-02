@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/lem-su2-emergence-dagger-unitarity",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "leanRef": "qou:MathlibExt.ExteriorSquareRank.transcription_fibre_every_item",
   "text": "transcription-fibre-rank-two-proof.md",

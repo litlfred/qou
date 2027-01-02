@@ -227,12 +227,21 @@ def main():
         return all(c["verdict"] != "fails" for c in cells.values())
     res["claims"]["A1"] = ok(gcells)
     res["claims"]["A2"] = all(ok(b["cells"]) for b in res["bond"].values())
-    res["allPassed"] = all(res["claims"].values())
-    from qou_substrate.witness import q0_stamped  # noqa: E402
+    res["preregistered_all_claims_held"] = all(res["claims"].values())
+    res["scriptFile"] = "computations/probes/adelic_least_action/adelic_least_action_probe.py"
+    from qou_substrate.witness import WitnessBuilder, atomic_write_json, q0_stamped  # noqa: E402
     res = q0_stamped(res, "proton")
     res["q0AnchorReason"] = ("q stays symbolic; the bond feasible sets read reading3_every_level flags from "
                              "h2-ruled-electron.witness.json, computed at the proton pin")
-    (HERE / "adelic-least-action.witness.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str) + "\n")
+    WitnessBuilder.stamp_staleness_metadata(
+        res, script_path=__file__, engine="python", q0_anchor=False
+    )
+    atomic_write_json(
+        HERE / "adelic-least-action.witness.json",
+        res,
+        indent=1,
+        ensure_ascii=False,
+    )
     print(json.dumps(res["claims"]))
     for name, cells in [("gluon", gcells)] + [(f"bond {k}", v["cells"]) for k, v in res["bond"].items()]:
         print(name)

@@ -298,7 +298,7 @@ theorem baez_huerta_z6_congruence_iff (tau w w' T : ℤ) (hw : (2 : ℤ) ∣ (w 
 
 section ChargeFreeColemanGlashow
 
-variable (K : Type*) [Field K]
+variable (K : Type*) [CommRing K]
 
 /-- **Rule-13a Open Conjecture Carrier (`qou-qvpl` Open Check A), restated 2026-11-27.**
 
@@ -325,14 +325,14 @@ class CategoricalRibbonHyperchargeDerivationHypothesis [CharZero K] where
 variable {K}
 
 /-- What Check A would buy: an instance of the carrier forces the Standard Model hypercharge
-ratios, `yQ = ± 1/6`, and the `3/8` trace ratio. -/
-theorem hypercharge_of_ribbon [CharZero K]
+ratios, `yQ = ± 1/6`, and the `3/8` trace ratio (`1/6` as `Ring.inverse 6`). -/
+theorem hypercharge_of_ribbon [CharZero K] [IsDomain K] (h6 : IsUnit (6 : K))
     [h : CategoricalRibbonHyperchargeDerivationHypothesis K] :
     QOU.StandardModel.AnomalyFreeHypercharge.IsChiralSolution h.ribbonCharges ∧
-      (h.ribbonCharges.yQ = 1 / 6 ∨ h.ribbonCharges.yQ = -1 / 6) :=
+      (h.ribbonCharges.yQ = Ring.inverse (6 : K) ∨ h.ribbonCharges.yQ = -Ring.inverse (6 : K)) :=
   let r := QOU.StandardModel.AnomalyFreeHypercharge.anomalyFree_neutral_forces_hypercharge
-    (isUnit_iff_ne_zero.mpr (by norm_num)) h.ribbonCharges h.anomalyFree h.neutral
-  ⟨r.1, by simpa only [Ring.inverse_eq_inv, one_div, one_mul, neg_mul, neg_div] using r.2.1⟩
+    h6 h.ribbonCharges h.anomalyFree h.neutral
+  ⟨r.1, by simpa only [one_mul, neg_mul] using r.2.1⟩
 
 /-! ## Section 4: Charge-Value-Free U-Spin Coleman–Glashow Theorem (`qou-pwz4`, `qou-krgl`) -/
 
@@ -384,24 +384,25 @@ theorem QAdjABB_same_eq_scalar (qd : K) :
 
 /-- Connected Borromean `V³` trace functional on an `(a, a, b)` baryon with arbitrary quark charges
 `(qa, qb)` (subtracting the static average `(1/3) tr(QAdjAAB qa qb) = (1/3)(2 qa² + 4 qa qb)`). -/
-def trConnBorAAB (qa qb q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjAAB qa qb * borromeanV3A q) -
-    ((2 * qa * qa + 4 * qa * qb) / 3) * trace (borromeanV3A q))
+noncomputable def trConnBorAAB (qa qb q : K) : K :=
+  Ring.inverse (3 : K) * (trace (QAdjAAB qa qb * borromeanV3A q) -
+    ((2 * qa * qa + 4 * qa * qb) * Ring.inverse (3 : K)) * trace (borromeanV3A q))
 
 /-- Connected Borromean `V³` trace functional on an `(a, b, b)` baryon with arbitrary quark charges
 `(qa, qb)` (subtracting the static average `(1/3) tr(QAdjABB qa qb) = (1/3)(4 qa qb + 2 qb²)`). -/
-def trConnBorABB (qa qb q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjABB qa qb * borromeanV3B q) -
-    ((4 * qa * qb + 2 * qb * qb) / 3) * trace (borromeanV3B q))
+noncomputable def trConnBorABB (qa qb q : K) : K :=
+  Ring.inverse (3 : K) * (trace (QAdjABB qa qb * borromeanV3B q) -
+    ((4 * qa * qb + 2 * qb * qb) * Ring.inverse (3 : K)) * trace (borromeanV3B q))
 
 /-- On `Σ⁻ = (d, d, s)` (`AAB`) and `Ξ⁻ = (d, s, s)` (`ABB`), when `qd = qs`, both connected
 traces vanish identically for **any** `qd, q : K`. -/
-theorem trConnBor_equal_charge_eq_zero (qd q : K) (h3 : (3 : K) ≠ 0) :
+theorem trConnBor_equal_charge_eq_zero (qd q : K) (h3 : IsUnit (3 : K)) :
     trConnBorAAB qd qd q = 0 ∧ trConnBorABB qd qd q = 0 := by
-  have hscalar : (2 * qd * qd + 4 * qd * qd) / 3 = 2 * qd ^ 2 := by
-    rw [show 2 * qd * qd + 4 * qd * qd = 3 * (2 * qd ^ 2) by ring, mul_div_cancel_left₀ _ h3]
-  have hscalarB : (4 * qd * qd + 2 * qd * qd) / 3 = 2 * qd ^ 2 := by
-    rw [show 4 * qd * qd + 2 * qd * qd = 3 * (2 * qd ^ 2) by ring, mul_div_cancel_left₀ _ h3]
+  have e3 := Ring.mul_inverse_cancel (3 : K) h3
+  have hscalar : (2 * qd * qd + 4 * qd * qd) * Ring.inverse (3 : K) = 2 * qd ^ 2 := by
+    linear_combination (2 * qd ^ 2) * e3
+  have hscalarB : (4 * qd * qd + 2 * qd * qd) * Ring.inverse (3 : K) = 2 * qd ^ 2 := by
+    linear_combination (2 * qd ^ 2) * e3
   refine ⟨?_, ?_⟩
   · unfold trConnBorAAB
     rw [QAdjAAB_same_eq_scalar, hscalar, Matrix.smul_mul, Matrix.one_mul,
@@ -411,11 +412,11 @@ theorem trConnBor_equal_charge_eq_zero (qd q : K) (h3 : (3 : K) ≠ 0) :
       Matrix.trace_smul, smul_eq_mul, sub_self, mul_zero]
 
 /-- **Charge-Value-Free U-Spin Coleman–Glashow Theorem (`owner-rulings.md` row 59 Compliant):**
-For **any** `[Field K]` (`3 ≠ 0`), **any** substrate parameter `q : K`, and **any** quark charges
+For **any** `[CommRing K]` (`IsUnit (3 : K)`), **any** substrate parameter `q : K`, and **any** quark charges
 `qu, qd, qs : K` satisfying U-spin charge equality `qd = qs` (without adopting `qu = +2/3` or
 `qd = -1/3`), the alternating connected Borromean `V³` Coleman–Glashow combination
 `(Δ_EM(p) - Δ_EM(n)) - (Δ_EM(Σ⁺) - Δ_EM(Σ⁻)) + (Δ_EM(Ξ⁰) - Δ_EM(Ξ⁻))` vanishes identically. -/
-theorem coleman_glashow_borromeanV3_any_charges (qu qd qs q : K) (h3 : (3 : K) ≠ 0)
+theorem coleman_glashow_borromeanV3_any_charges (qu qd qs q : K) (h3 : IsUnit (3 : K))
     (huSpin : qd = qs) :
     (trConnBorAAB qu qd q - trConnBorABB qu qd q) -
       (trConnBorAAB qu qs q - trConnBorAAB qd qs q) +

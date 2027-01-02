@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:36.087718+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2026-12-30T20:04:34.361055+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "pslq_no_q_linear_relation_across_3_weight3_bases",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 52,
   "computation": "cl3-zeta5-pslq-search",
   "scriptFile": "cl3_zeta5_pslq_search.py",
-  "scriptHash": "acd154f45762",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "ac7709ddcb75",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,7 +43,7 @@
     "reproduce": "python3 -u computations/cl3_zeta5_pslq_search.py"
   },
   "description": "PSLQ relation search at 70 decimal digits of mpmath precision for the antisymmetric depth-3 generator X = Cl_3(2π/5) - Cl_3(4π/5) against three candidate bases of weight-3 periods. PSLQ tolerance 1e-65, max integer coefficient norm 1e8. No relation found in any basis — certifies X is INDEPENDENT of standard depth-3 constants (ζ(3), π³, π·log²(φ), log³(φ), etc.) up to the search bound. Strong evidence that X is the genuinely-new depth-3 generator at ζ_5 over Q(ζ_5).",
-  "timestamp": "2026-12-16T07:30:36.063631+00:00",
+  "timestamp": "2026-12-30T20:04:34.312265+00:00",
   "precision_decimal_digits": 70,
   "pslq_tolerance": "1e-65",
   "max_coefficient_norm": "1e8",
@@ -83,5 +83,7 @@
     "relation": null,
     "found": false
   },
-  "conclusion": "No ℚ-linear relation found in any candidate basis up to coefficient norm 1e8. X is numerically certified independent of the standard depth-3 weight-3 period basis. This is strong evidence (not proof) that X represents the genuinely-new 1-dim depth-3 generator of K_5^ind(Q(ζ_5)) ⊗ Q's regulator image, modulo the ζ(3)-line."
+  "conclusion": "No ℚ-linear relation found in any candidate basis up to coefficient norm 1e8. X is numerically certified independent of the standard depth-3 weight-3 period basis. This is strong evidence (not proof) that X represents the genuinely-new 1-dim depth-3 generator of K_5^ind(Q(ζ_5)) ⊗ Q's regulator image, modulo the ζ(3)-line.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "70-dps PSLQ linear-independence search on Cl_3(2*pi/5) - Cl_3(4*pi/5); never reads q0"
 }

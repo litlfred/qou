@@ -659,6 +659,21 @@
         "severity": "minor",
         "evidence": "Sentence 2 is self-referential and does not parse to a claim: 'The trace ratio identity determines the substrate-flow value from the $\\\\alpha_{EM}$ categorical-trace ratio.' - subject and prepositional object name the same object, so the sentence says the identity determines a value from itself. 'substrate-flow' also occurs in all three sentences, which is what leaves the paragraph without an argument to follow aloud.",
         "notes": "SWEEP DAMAGE suspected, structural. Proposed fix: 'prop:alpha-em-categorical-trace-ratio expresses alpha_EM as h^2 over the product of the two force-carrier categorical traces; rem:alpha-em-shift-multiplicative-chain-significance and the q-chromaticity blocks then fix its behaviour at the substrate parameter q_0.' Not fixed inline: recovering the intended claim requires deciding what 'the substrate-flow value' was meant to name, which is a meaning judgement."
+      },
+      {
+        "field_hash": {
+          "md": "22f477bc9f5f",
+          "ts": "2a7ec49bb6ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): rewritten into clear three-paragraph section prose removing the self-referential 'substrate-flow' sentences."
       }
     ]
   }

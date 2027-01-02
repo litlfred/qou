@@ -24,7 +24,19 @@ This is the first PROVED-shaped instance of (TAIL) [nu_v >= 0 for large v]:
 the extreme value v = n, in closed form. Exact verification: carriers,
 formula (Fraction equality), and nonnegativity, n <= 25.
 """
-import math
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for _i in range(1, k + 1):
+        r = r * (n - k + _i) // _i
+    return r
 import sys
 import time
 from fractions import Fraction
@@ -64,7 +76,7 @@ def main():
     rows = []
     all_ok = True
     for n in range(3, N_MAX + 1):
-        fact = math.factorial(n)
+        fact = _fact(n)
         C2 = n * (n - 1) // 2
         nu_n = Fraction(0)
         carriers_ok = True
@@ -83,7 +95,7 @@ def main():
                 if not (is_hook and cells_n == [(0, 0)]):
                     carriers_ok = False
             nu_n += w * len(cells_n) * om
-        closed = Fraction(n * (n - 2) * (n - 3) * math.comb(2 * n - 4, n - 2),
+        closed = Fraction(n * (n - 2) * (n - 3) * _comb(2 * n - 4, n - 2),
                           3 * fact)
         ok = carriers_ok and (nu_n == closed) and (nu_n >= 0)
         all_ok = all_ok and ok

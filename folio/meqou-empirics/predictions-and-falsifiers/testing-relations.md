@@ -16,12 +16,14 @@ A decay that is seen would show a process beyond the three forces. It would not 
 
 | Theory | What to look for | What is measured |
 |---|---|---|
-| Pati and Salam, F19 | $K_L \to \mu e$ | None seen. The comparison is in [the next remark](#rem:beyond-standard-model-evidence). |
+| Pati--Salam leptoquark | $K_L \to \mu e$ | None seen. The comparison is in [the next remark](#rem:beyond-standard-model-evidence). |
 | $\mathrm{SO}(10)$ | Proton decay, and a heavy partner of the neutrino | As for $\mathrm{SU}(5)$. |
-| Left and right, F6 | The boson $W_R$ | None seen, [with limits](#rem:w-r-searches) that depend on the mass of the heavy neutrino. |
+| Left--right gauge boson | The boson $W_R$ | None seen, [with limits](#rem:w-r-searches) that depend on the mass of the heavy neutrino. |
 | Chiral colour | A heavy partner of the gluon that decays to two jets | None seen. Masses from $1.8$ to $6.6\;\mathrm{TeV}$ are excluded at $95\%$ confidence in the benchmark model \cite{cms2020-dijet}. |
 | Elliptic colour | Colour conserved only modulo $3$, and gluons with a mass | No sign of either. The strong force is described by exact $\mathrm{SU}(3)$ with eight massless gluons \cite{pdg2024}. |
 | A further line | A $Z'$ boson that decays to two leptons | None seen. Masses below $4.8\;\mathrm{TeV}$ are excluded for the benchmark $Z'_\chi$ \cite{atlas2019-dilepton}. The limit falls with the coupling, so a hidden line stays possible. |
 | A fourth generation | A fourth light neutrino in the decay of the $Z$ boson | The number of light neutrinos is $2.9963(74)$ \cite{janot-jadach2020}. This excludes a fourth generation with a light neutrino, not one with a heavy neutrino. |
-| Heavy neutrino mass, F10 | Double beta decay without neutrinos | None seen: a half-life above $3.8 \times 10^{26}$ years for $^{136}\mathrm{Xe}$ at $90\%$ confidence \cite{kamlandzen2024}. |
-| Equal weights, F8 | $\sin^2\theta_W$ at the $Z$ mass | In [the next remark](#rem:beyond-standard-model-evidence). |
+| Heavy Majorana neutrino scale | Double beta decay without neutrinos | None seen: a half-life above $3.8 \times 10^{26}$ years for $^{136}\mathrm{Xe}$ at $90\%$ confidence \cite{kamlandzen2024}. |
+| Equal weak--colour weights | $\sin^2\theta_W$ at the $Z$ mass | In [the next remark](#rem:beyond-standard-model-evidence). |
+
+**Extragalactic spectroscopy constancy bounds.** Scaling the single-grating James Webb Space Telescope $3 \times 3$ Wronskian test to $254$ spectra across $10$ all-sky fields together with high-density GOODS-S ($N = 68$) and Abell 2744 ($N = 18$) patches breaks the $10\;\mathrm{meV}$ barrier on chromatic quantum-pressure dispersion: ultra-high-resolution G395H Paschen $\mathrm{Pa}\alpha\text{--}\mathrm{Pa}\beta$ measurements yield $\hbar\Omega_{\mathrm{QP}} < 0.0099\;\mathrm{eV}$ ($+0.45\sigma$, $95\%$ confidence), all-sky Balmer+$[\mathrm{O\,III}]$ spectroscopy ($N = 200$) sharpens to $\hbar\Omega_{\mathrm{QP}} < 0.0294\;\mathrm{eV}$ ($-0.29\sigma$), and the all-sky $[\mathrm{O\,III}]$ doublet ratio constrains cosmological drift to $|\Delta\alpha/\alpha| < 3.76 \times 10^{-5}$ and $|\Delta q/q_0| < 5.51 \times 10^{-6}$ alongside a pure isotropic null across all-sky dipole and dense-patch angular correlation tests.

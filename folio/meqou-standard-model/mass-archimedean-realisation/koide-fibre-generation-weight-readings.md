@@ -15,3 +15,5 @@ $$
 Q_{\mathrm{piv}}(q) = \frac{[2]_q^{\,2}}{3\,[2]_{q^2}} = \frac{1}{3\,\operatorname{Tr}(\rho_K^2)} \in \bigl(\tfrac13, \tfrac23\bigr],
 $$
 which equals $\tfrac13\bigl(1 + \operatorname{sech}(2\ln q)\bigr)$ at $q = e^\lambda$ and reaches $2/3$ only at $q = 1$. The same post-transcription module trace $\operatorname{tr}_R$ is the one behind $\sin^2\theta_W(0) = 3/8$, $N_c = 3$ and the factor $1/\dim\tau(V) = 1/2$ in the electroweak scale.
+
+**Sharp single-volume-rule obstruction.** Over any ordered ring, the Koide balance $3(m_e + m_\mu + m_\tau) = 2(\sqrt{m_e} + \sqrt{m_\mu} + \sqrt{m_\tau})^2$ enforces the strict lower bound $m_\tau > 13.927824\,m_\mu$ (approaching the algebraic asymptote $(2 + \sqrt{3})^2 = 7 + 4\sqrt{3}$ as $m_e / m_\mu \to 0$). Because a single volume rule across rungs $2$ and $3$ is bounded above by $m_\tau \le 2 m_\mu$, the Koide balance lies more than a factor of $6.9639$ above any single-volume-rule hierarchy, proving sharply why the two charged-lepton mass rules cannot collapse to one volume-only law.

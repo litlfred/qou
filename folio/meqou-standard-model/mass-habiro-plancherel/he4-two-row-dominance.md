@@ -25,7 +25,7 @@ The proposition does not say how the trace is shared among the seven blocks. At 
 | 7 | $(7, 5)$ | 297 | $+6.9619\,e{-4}$ | $+0.424982$ | $+2.9587\,e{-4}$ | $2.633$ |
 |   | **all $\Lambda^2(12)$** |     |                |          | $+1.1237\,e{-2}$ | $\mathbf{100.000}$ |
 
-The trivial representation $(12)$ is the single largest block at $85.398\,\%$. Two blocks enter with the opposite sign — $(11, 1)$ at $-40.890\,\%$ and $(8, 4)$ at $-31.659\,\%$ — so the trace is a partial cancellation *within* the stratum: the positive blocks sum to $172.549\,\%$ of it and the negative to $-72.549\,\%$. The five blocks of largest magnitude sum to $88.715\,\%$.
+The trivial representation $(12)$ is the single largest block at $85.398\,\%$. Two blocks enter with the opposite sign ($(11, 1)$ at $-40.890\,\%$ and $(8, 4)$ at $-31.659\,\%$), so the trace is a partial cancellation *within* the stratum: the positive blocks sum to $172.549\,\%$ of it and the negative to $-72.549\,\%$. The five blocks of largest magnitude sum to $88.715\,\%$.
 
 **Structural interpretation**
 

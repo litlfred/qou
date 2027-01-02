@@ -21,7 +21,11 @@
     "papers/meqou-foundations/blocks/lem-qou-exists-axiom-1",
     "papers/meqou-foundations/blocks/lem-qou-exists-axiom-3",
     "papers/meqou-foundations/blocks/def-quantum-universe",
-    "papers/meqou-foundations/blocks/prop-component-vacuum-sheaf"
+    "papers/meqou-foundations/blocks/prop-component-vacuum-sheaf",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/def-universal-frame",
+    "papers/meqou-foundations/blocks/prop-left-trace-equals-right-trace",
+    "papers/meqou-foundations/blocks/rem-yekutieli-stokes"
   ],
   "foreshadows": [
     "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame"

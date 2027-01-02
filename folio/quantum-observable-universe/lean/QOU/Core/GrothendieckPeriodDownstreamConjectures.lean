@@ -48,7 +48,7 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
      `[BringFigureEightDepth2Witness figureEightVolume grouplikeStd]` with GPC to prove
      `Transcendental ℚ grouplikeStd ∧ Irrational grouplikeStd`.
 
-4. **`conj:bring-trilog-depth-3-witness` (`cj3fb`) & `conj:qou-infra-discharges-goncharov-zeta5` (`cj4df`):**
+4. **`conj:bring-trilog-depth-3-witness` (`cj3fb`) & `def:qou-infra-discharges-goncharov-zeta5` (formerly `conj:`; `cj4df`):**
    - `goncharov_zeta5_from_parity_and_linearIndependent` (unconditional `ℚ`-linear bridge in any
      `ℚ`-module `V`): whenever `li3 : Fin 4 → V` satisfies conjugate parity `li3 3 = li3 0` and
      `li3 2 = li3 1` (forced modulo `ℚ·π³` by Jonquière's collapse `jonquiereS3_fifth`) and

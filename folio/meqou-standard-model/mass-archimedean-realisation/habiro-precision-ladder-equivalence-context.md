@@ -1,4 +1,4 @@
-While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the finite nature of this algebraic ladder to eliminate arbitrary truncation choices in evaluating physical mass differences, anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.
+For each word in the Markov-trace pipeline, the denominator-cleared numerator $p_w(u)$ of the Markov trace $\mathrm{tr}_M(T_w) = p_w(u)/d_w(u)$ has a Habiro expansion with integer coefficients $a_m(u) \in \mathbb{Z}[u]$ terminating at finite order $M$. Because this numerator expansion terminates, evaluating $p_w(u)$ (and hence the rational trace $p_w(u)/d_w(u)$) at $q = q_0$ requires no truncation choice.
 
 **Proton Habiro coefficients (verified integral)**
 
@@ -38,7 +38,7 @@ $\mathrm{tr}_M$ at $q_0$ is determined.
 
 **Scope of the exact evaluation**
 
-Since the Habiro expansion is **finite** ($M = 8$ for proton), the
+Since the numerator Habiro expansion is **finite** ($M = 8$ for proton), the
 evaluation $\mathrm{tr}_M(\beta_K, q_0)$ is **exact**: a
 well-defined element of $\mathbb{Q}(q_0)$, not a truncated series.
 
@@ -49,7 +49,7 @@ q_0)$, and the exact Habiro evaluation of that map lands at the
 aether's *intrinsic* accuracy (improving once the derived low-order
 $\mathrm{tr}_M$ corrections of the [asymptotic representation-theoretic $\mathrm{tr}_M$ expansion](#conj:tau-M-asymptotic-rep-theory) are
 included; specific intrinsic-accuracy and ladder-correction figures
-live in the archimedean witness ledger, not here).
+belong to the archimedean numerical record, not here).
 Reaching experiment-grade precision requires higher-order
 corrections that are **not** currently derived from the $a_m$;
 attempts to read them off as a "precision ladder" tuned the

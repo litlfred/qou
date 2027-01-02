@@ -586,6 +586,23 @@
         "severity": "major",
         "evidence": "same byte-identical filler closer as qou-exists-axiom-1: 'This property is required for consistency across the theoretical framework.'",
         "notes": "FIXED. before: 'The realization over $\\mathrm{SU}(2)$ natively implements the QOU conditions.\\n This property is required...' after: 'The realization over $\\mathrm{SU}(2)$ satisfies the QOU conditions.' (filler deleted; 'natively implements' -> 'satisfies', a copula restoration)."
+      },
+      {
+        "field_hash": {
+          "md": "91ea49aa32fe",
+          "ts": "378cdf736f64",
+          "lean": "b198c71b5d47",
+          "lean_statement": "f7e3cfc55ff8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of qou-su2.md: single direct sentence ('The realisation over SU(2) satisfies all axioms of a quantum observable universe except W3: its braiding is the flip, and beta^2 = id.'); filler closer and 'natively implements' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

@@ -15,7 +15,9 @@
   "title": "Sector of a strand, independent sectors",
   "uses": [
     "papers/meqou-foundations/blocks/def-strand-force",
-    "papers/meqou-foundations/blocks/def-strand-degree"
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category"
   ],
   "cites": [
     "references/doplicher-haag-roberts1971"

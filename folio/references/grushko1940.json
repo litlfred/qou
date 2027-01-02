@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grushko1940",
+  "type": "article-journal",
+  "title": "Über die Basen eines freien Produktes von Gruppen",
+  "author": [
+    {
+      "family": "Gruschko",
+      "given": "I."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1940
+      ]
+    ]
+  },
+  "container-title": "Matematicheskii Sbornik",
+  "volume": "8(50)",
+  "issue": "1",
+  "page": "169-182",
+  "note": "Grushko's theorem: the least number of generators of a free product is the sum of the least numbers for the factors. The printed paper was not read."
+}

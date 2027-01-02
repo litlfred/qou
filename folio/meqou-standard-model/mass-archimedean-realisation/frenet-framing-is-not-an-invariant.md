@@ -1,6 +1,6 @@
-*The [chain conjecture](#conj:canonical-closure-torus-chain) fixes the curvature
-half of Călugăreanu for the canonical closure, if it holds: Milnor's infimum of total
-curvature over the isotopy class is then $2\pi(2A+1)$. The binding gap is taken to
+*The [bridge number of the canonical closure](#prop:canonical-closure-torus-chain) fixes the curvature
+half of Călugăreanu: Milnor's infimum of total
+curvature over the isotopy class is $2\pi(2A+1)$. The binding gap is taken to
 need the* other *half: a fractional framing
 scalar, i.e. twist, which the osculating circle is blind to. This remark says
 what that half can and cannot be, on a realisation of the component knots.*
@@ -18,7 +18,7 @@ $$
 $$
 
 *of $T(2,q)$, $q \in \{3, 5, 7\}$, along $r \in \{0.45, \dots, 0.02\}$
-(mpmath quadrature, 24 digits): $\int\kappa\, ds$ decreases monotonically to
+(24-digit numerical quadrature): $\int\kappa\, ds$ decreases monotonically to
 $4\pi$ ($\int\kappa/4\pi$ from $1.34$, $2.26$, $3.27$ down to $1.0003$,
 $1.003$, $1.014$), the infimum approached and never attained; $\oint\tau\, ds$
 and $\mathrm{Wr}$ both move across the family; and $\mathrm{Wr} +

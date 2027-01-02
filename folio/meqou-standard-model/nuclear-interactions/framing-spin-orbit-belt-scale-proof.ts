@@ -9,7 +9,6 @@ export default proof({
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:categorical-lagrangian",
     "prop:shell-closure-stability",
-    "prop:light-nuclei-v3-bond-deficit",
     "prop:demand-stability",
   ],
   lean: {

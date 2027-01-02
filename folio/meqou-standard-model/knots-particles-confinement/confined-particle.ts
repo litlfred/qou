@@ -14,7 +14,7 @@ export default definition({
     "meqou-foundations:def:q-step",
     "tbl:knot-particle-dictionary-table1-data",
     "def:borromean-baryon",
-    "prop:brunnian-property-of-borromean",
+    "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
     "def:confinement-level",
   ],
   tags: [
@@ -37,6 +37,12 @@ export default definition({
         "Algebraic `(2,1)` character identities and deconfinement window proved over `[CommRing R]` " +
         "in `QOU/BraidsAndKnots/TLBlockCatalan.lean` (`electron_garside_trace_zero`, " +
         "`coxeter_step_trace_neg_one`, `borromean_step_trace`, `nucleon_core_trace_window`).",
+    },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Vol 2/3 Koszul consolidation (#21842 blueprint): unified GS confinement predicate chi_{(2,1)}(V_0^3; q) >= 0 with Koszul determinant bound det_{(2,1)}(I - V_gamma) = [3]_q <= 2 + sqrt(3) and added consolidated four-level ladder (l = 0..3) backed by QOU.GrobnerShirshov.GSConfinementKoszulUnification (#21842), QOU.GrobnerShirshov.AnickKoszulUnification (#21838), and QOU.GrobnerShirshov.Vol23KoszulApplicationCorollaries.",
+      see: "docs/audits/2026-12-30-gs-confinement-koszul-unification-and-vol23-consolidation.md",
     },
   ],
 });

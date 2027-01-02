@@ -341,24 +341,24 @@ def main() -> int:
         uEM_exp = arb(bm["inv_alpha_EM_MZ_MSbar"]["value"])
         alpha_s_exp = arb(bm["alpha_s_MZ"]["value"])
         alpha_s_unc = arb(bm["alpha_s_MZ"]["uncertainty"])
-        mZ_exp = arb(_QOU_MZ_STR)  # name kept; two-stage M_Z
+        mZ_qou = arb(_QOU_MZ_STR)  # two-stage on-shell M_Z
         u2_exp = uEM_exp * sW_exp
         u3_exp = arb(1) / alpha_s_exp
 
         # 1-loop single-desert evaluations at all five 4D F5 candidates (post-hoc using PDG u_EM(M_Z))
-        def _sW_desert(t_val: arb) -> arb:
+        def _compare_sW_desert(t_val: arb) -> arb:
             return (arb(9) * uEM_exp - arb(109) * t_val) / (arb(24) * uEM_exp)
 
-        def _u3_desert(t_val: arb) -> arb:
+        def _compare_u3_desert(t_val: arb) -> arb:
             return (arb(3) * uEM_exp - arb(67) * t_val) / arb(8)
 
-        sW_G_a = _sW_desert(t_G_a)
-        sW_211_a = _sW_desert(t_211_a)
-        sW_22_a = _sW_desert(t_22_a)
-        sW_F_a = _sW_desert(t_F_a)
-        sW_Q_a = _sW_desert(t_Q_a)
-        u3_F_desert_a = _u3_desert(t_F_a)
-        alpha_s_F_desert_a = arb(1) / u3_F_desert_a
+        sW_G_vs_exp = _compare_sW_desert(t_G_a)
+        sW_211_vs_exp = _compare_sW_desert(t_211_a)
+        sW_22_vs_exp = _compare_sW_desert(t_22_a)
+        sW_F_vs_exp = _compare_sW_desert(t_F_a)
+        sW_Q_vs_exp = _compare_sW_desert(t_Q_a)
+        u3_F_desert_vs_exp = _compare_u3_desert(t_F_a)
+        alpha_s_F_desert_vs_exp = arb(1) / u3_F_desert_vs_exp
 
         # Exact single-desert periods inferred independently from sin^2 theta_W and alpha_s
         t_W_1L_exp = (arb(9) * uEM_exp - arb(24) * u2_exp) / arb(109)
@@ -366,11 +366,11 @@ def main() -> int:
         desert_period_gap = t_s_1L_exp - t_W_1L_exp
 
         # Z-scores of F5 candidates and collapsed Hoefsmit no-go vs PDG 2024 sin^2 theta_W
-        z_tF_1L = abs(sW_F_a - sW_exp) / sW_unc
-        z_tG_1L = abs(sW_G_a - sW_exp) / sW_unc
-        z_tQ_1L = abs(sW_Q_a - sW_exp) / sW_unc
+        z_tF_1L = abs(sW_F_vs_exp - sW_exp) / sW_unc
+        z_tG_1L = abs(sW_G_vs_exp - sW_exp) / sW_unc
+        z_tQ_1L = abs(sW_Q_vs_exp - sW_exp) / sW_unc
         z_hoefsmit = abs(s_hecke_a - sW_exp) / sW_unc
-        z_alphas_desert_tF = abs(alpha_s_F_desert_a - alpha_s_exp) / alpha_s_unc
+        z_alphas_desert_tF = abs(alpha_s_F_desert_vs_exp - alpha_s_exp) / alpha_s_unc
 
         # Exact 571-cleared two-stage Left-Right (1,1,0) inversion at PDG 2024 (u_EM, u_2, u_3)
         L_UV_inv_a = (arb(402) * u2_exp - arb(69) * uEM_exp - arb(218) * u3_exp) / arb(571)
@@ -381,13 +381,13 @@ def main() -> int:
         inv_res_W = abs(L_eff_W_check - t_W_1L_exp)
         inv_res_s = abs(L_eff_s_check - t_s_1L_exp)
         two_pi_a = arb(2) * arb.pi()
-        M_R_inv_GeV = mZ_exp * (two_pi_a * L_IR_inv_a).exp()
-        M_U_inv_GeV = mZ_exp * (two_pi_a * L_tot_inv_a).exp()
+        M_R_inv_vs_exp_GeV = mZ_qou * (two_pi_a * L_IR_inv_a).exp()
+        M_U_inv_vs_exp_GeV = mZ_qou * (two_pi_a * L_tot_inv_a).exp()
 
         # Compare against QOU F2 Sweedler rung k_R = 14: M_R^(14) = M_Z * (q_0^2 - 1)^(-14)
         s_sweedler_a = q0_a**2 - arb(1)
         L_IR_k14_a = (arb(14) * (arb(1) / s_sweedler_a).log()) / two_pi_a
-        M_R_k14_GeV = mZ_exp * (s_sweedler_a ** (-14))
+        M_R_k14_GeV = mZ_qou * (s_sweedler_a ** (-14))
         rel_diff_tF_vs_tW_exp = abs(t_F_a - t_W_1L_exp) / t_W_1L_exp
 
         # === Independent mpmath (115 dps) cross-check ===
@@ -621,16 +621,16 @@ def main() -> int:
                 },
                 "post_hoc_comparison_vs_pdg2024": {
                     "note": "Post-hoc experimental comparison using PDG 2024 inputs strictly from comparison_boundary_experimental",
-                    "sW_1L_desert_tG": _arb_str(sW_G_a, 10),
-                    "sW_1L_desert_t211": _arb_str(sW_211_a, 10),
-                    "sW_1L_desert_t22": _arb_str(sW_22_a, 10),
-                    "sW_1L_desert_tF": _arb_str(sW_F_a, 10),
-                    "sW_1L_desert_tQ": _arb_str(sW_Q_a, 10),
+                    "sW_1L_desert_tG": _arb_str(sW_G_vs_exp, 10),
+                    "sW_1L_desert_t211": _arb_str(sW_211_vs_exp, 10),
+                    "sW_1L_desert_t22": _arb_str(sW_22_vs_exp, 10),
+                    "sW_1L_desert_tF": _arb_str(sW_F_vs_exp, 10),
+                    "sW_1L_desert_tQ": _arb_str(sW_Q_vs_exp, 10),
                     "z_score_tF_1L_vs_pdg2024_sW": _arb_str(z_tF_1L, 6),
                     "z_score_tG_1L_vs_pdg2024_sW": _arb_str(z_tG_1L, 6),
                     "z_score_tQ_1L_vs_pdg2024_sW": _arb_str(z_tQ_1L, 6),
                     "z_score_hoefsmit_collapse_vs_pdg2024_sW": _arb_str(z_hoefsmit, 8),
-                    "alpha_s_1L_desert_at_tF": _arb_str(alpha_s_F_desert_a, 10),
+                    "alpha_s_1L_desert_at_tF": _arb_str(alpha_s_F_desert_vs_exp, 10),
                     "z_score_alpha_s_desert_tF_vs_pdg2024": _arb_str(
                         z_alphas_desert_tF, 6
                     ),
@@ -643,8 +643,8 @@ def main() -> int:
                     "two_stage_lr_571_L_IR": _arb_str(L_IR_inv_a, 10),
                     "two_stage_lr_571_L_UV": _arb_str(L_UV_inv_a, 10),
                     "two_stage_lr_571_L_tot": _arb_str(L_tot_inv_a, 10),
-                    "two_stage_lr_571_M_R_GeV": _arb_sci(M_R_inv_GeV, 8),
-                    "two_stage_lr_571_M_U_GeV": _arb_sci(M_U_inv_GeV, 8),
+                    "two_stage_lr_571_M_R_GeV": _arb_sci(M_R_inv_vs_exp_GeV, 8),
+                    "two_stage_lr_571_M_U_GeV": _arb_sci(M_U_inv_vs_exp_GeV, 8),
                     "F2_kR14_L_IR_comparison": _arb_str(L_IR_k14_a, 10),
                     "F2_kR14_M_R_GeV_comparison": _arb_sci(M_R_k14_GeV, 8),
                 },
@@ -695,14 +695,14 @@ def main() -> int:
                 wb.description = wb.description.replace(_zf, "")
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_str_85})
         print(
-            f"t_F = {_arb_str(t_F_a, 14)}, sW_1L(t_F) = {_arb_str(sW_F_a, 8)}, "
-            f"alpha_s_desert(t_F) = {_arb_str(alpha_s_F_desert_a, 8)}, "
+            f"t_F = {_arb_str(t_F_a, 14)}, sW_1L(t_F) = {_arb_str(sW_F_vs_exp, 8)}, "
+            f"alpha_s_desert(t_F) = {_arb_str(alpha_s_F_desert_vs_exp, 8)}, "
             f"s_Hecke = {_arb_str(s_hecke_a, 8)}"
         )
         print(
             f"Two-stage LR (1,1,0) 571-inversion: L_IR = {_arb_str(L_IR_inv_a, 8)}, "
-            f"L_UV = {_arb_str(L_UV_inv_a, 8)}, M_R = {_arb_sci(M_R_inv_GeV, 6)} GeV, "
-            f"M_U = {_arb_sci(M_U_inv_GeV, 6)} GeV"
+            f"L_UV = {_arb_str(L_UV_inv_a, 8)}, M_R = {_arb_sci(M_R_inv_vs_exp_GeV, 6)} GeV, "
+            f"M_U = {_arb_sci(M_U_inv_vs_exp_GeV, 6)} GeV"
         )
         print(f"FLINT vs mpmath max rel diff: {mp.nstr(max_rel_diff, 10)}")
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")

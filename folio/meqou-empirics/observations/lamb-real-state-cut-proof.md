@@ -1,0 +1,9 @@
+Each average is an integral over $c$ of a rational function. The interval is symmetric, so the part that is odd in $c$ drops out. This is also why the sum is real, although the momenta on the cut are imaginary.
+
+**Electron and photon.** The off-shell propagators depend on $c$ only through the photon energy, which is a constant times $1 + iwc$. So the even part of the integrand is a polynomial in $c$ plus multiples of $1/(1 + w^2c^2)$ and of its square. Their integrals over $[-1,1]$ are rational in $w$, apart from $2\arctan(w)/w$. The self-energy diagram has no angle left to integrate and adds a rational term. Collecting the three diagrams, the coefficient of $\arctan(\sqrt t)/\sqrt t$ is $-t\,c(t)$ with $c(t) = \tfrac12 - \tfrac t8 + \tfrac2t$, and the rational part is $t\bigl(\tfrac12 - \tfrac{t}{8(1+t)} + \tfrac2t\bigr)$. This is the bracket of $g_{\mathrm{lit}}$ that is present for all $t$.
+
+**Electron and positron.** The propagator is $1/(1 + M - 2irc)$, so the even part of the integrand integrates to a rational function of $r$ and a multiple of $\arctan\bigl(2r/(1+M)\bigr)$. This gives both $A_{N_v}$ and $A_{N_s}$ in closed form.
+
+The closed form of $A_{N_s}$ holds for all $M$ near $1$, so it can be differentiated there, with $r'(1) = -1/(4r(1))$. This is the contribution of the double pole.
+
+At $M = 1$ the momentum is $r = \tfrac12\sqrt{t-4}$, and $2r/(1+M) = r$. So the arctangent is the one in the second bracket of $g_{\mathrm{lit}}$, and its coefficient adds up to $t\,c(t)/\sqrt t$. The terms without an arctangent are all multiples of $r$, hence of $\sqrt{(t-4)/t}$. Their sum is $t\bigl(-\tfrac12 + \tfrac{1}{4-t} - \tfrac{3}{2t}\bigr)\sqrt{(t-4)/t}$; the pole at $t = 4$ comes from $1/r$ in the derivative. For $t \le 4$ there is no pair, and both sides have no second bracket. $\square$

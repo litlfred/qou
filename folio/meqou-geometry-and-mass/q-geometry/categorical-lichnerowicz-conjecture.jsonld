@@ -19,7 +19,8 @@
     "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
     "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace",
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-clifford-weitzenbock",
-    "papers/meqou-foundations/blocks/def-categorical-module-connection"
+    "papers/meqou-foundations/blocks/def-categorical-module-connection",
+    "papers/meqou-geometry-and-mass/blocks/prop-suq2-left-laplacian"
   ],
   "cites": [
     "references/lichnerowicz1963",
@@ -32,6 +33,7 @@
     "categorical-dirac",
     "spin-geometry"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass",
   "text": "categorical-lichnerowicz-conjecture.md",
   "leanSource": "categorical-lichnerowicz-conjecture.lean",
   "provenance": "authored"

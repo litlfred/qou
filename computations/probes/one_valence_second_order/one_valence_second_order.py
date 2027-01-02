@@ -36,7 +36,7 @@ from one_valence_route_z import (  # noqa: E402  exact rational kernel
     C_coeff, CORE_1s, L_LETTER, mul, integrate, observed, radial, slater, CODATA,
 )
 from sympy.physics.wigner import wigner_3j  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, atomic_write_json  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mpm.mp.dps = 80
@@ -446,9 +446,9 @@ def main():
                     "delta_second_order": s(n - zion / mpm.sqrt(2 * ip2), 5),
                 })
             w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
-    print(json.dumps(w, indent=1, default=_mpf_strict_json_default))
+    print(json.dumps(w, indent=1))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
+        atomic_write_json(WITNESS, q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

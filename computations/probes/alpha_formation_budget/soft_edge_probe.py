@@ -20,7 +20,7 @@ from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     load_ame2020_by_za, solve_form_c_alpha_inv)
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, atomic_write_json  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 30
@@ -122,9 +122,8 @@ def main() -> int:
                   "F4_spread_below_0.4": max(at) - min(at) < mp.mpf("0.4")}
         out = {"id": "alpha-needed-S-soft-edge", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-soft-edge.md",
                "half_pion_fm": mp.nstr(half_pion, 8), "rows": rows, "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "soft-edge.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+        atomic_write_json(_HERE / "soft-edge.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
+        print(json.dumps(out, indent=1))
         return 0
 
 if __name__ == "__main__":

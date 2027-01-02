@@ -1,155 +1,219 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.963Z\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:62
 msgctxt "title"
-msgid "Physical Observations"
-msgstr "الأرصاد الفيزيائية"
+msgid "Aether Deformation Parameter from Lepton Masses"
+msgstr ""
 
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "The Aether Consistency Window"
-msgstr "نافذة اتساق الأثير"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Particle Identification Conjectures"
-msgstr "حدسيات تعيين هوية الجسيمات"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Double-slit experiment"
-msgstr "تجربة الشقّين"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Aether Parameter from Lepton Masses"
-msgstr "وسيط الأثير من كتل اللبتونات"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions: methodology and validation"
-msgstr "تنبؤات الكتلة: المنهجية والتحقّق"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
-msgstr "فرضيات مشروطة: سلّم طيّات باولي وهندسة كولوم المكعّبة متمركزة الوجوه (FCC)"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
-msgstr "فرضيات مشروطة: النقاط الثابتة الكهروضعيفة وسروج التخليق النووي الابتدائي (BBN) تساعية الخيوط"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
-msgstr "فرضيات مشروطة: ميزانيات المنافذ، والدالّيات الضعيفة $\\beta$، وعلاقات اللبتونات"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
-msgstr "فرضيات مشروطة: انشطار اللفّ النظائري للنوكليون، وروابط الديوترون، والإزاحات الإشعاعية"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions vs Feynman amplitudes"
-msgstr "تنبؤات الكتلة مقابل سعات فاينمان"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions: per-particle derivations"
-msgstr "تنبؤات الكتلة: اشتقاقات لكل جسيم"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Terminal resolution"
-msgstr "التحليل النهائي"
-
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:299
 msgctxt "title"
 msgid "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium"
 msgstr "اضمحلال بيتا بوصفه $\\operatorname{Im}\\mathfrak{V}$: قيم $Q$، وعمر النصف، والتريتيوم"
 
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Half-life regimes and the $N_V$ tower"
-msgstr "أنظمة عمر النصف وبرج $N_V$"
-
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:332
 msgctxt "title"
 msgid "Beta decay: magic-shell structure and complex-volume consequences"
 msgstr "اضمحلال بيتا: بنية القشرات السحرية وعواقب الحجم العقدي"
 
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Magic numbers and the $k=12$ barrier"
-msgstr "الأعداد السحرية وحاجز $k=12$"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Large-Scale Observations"
-msgstr "الأرصاد الواسعة النطاق"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Nuclear Stability"
-msgstr "الاستقرار النووي"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
-msgstr "طاقة التقاطع للغريبات الصغيرة وفكّ حصر ثنائي الكوارك لهوبف"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Colour-flavour-locked equation of state and neutron-star signatures"
-msgstr "معادلة الحالة مقفلة اللون–النكهة وبصمات النجوم النيوترونية"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Precision Tests"
-msgstr "اختبارات الدقة"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
-msgstr "نصف قطر البروتون، واختبارات الجاذبية، وكتلة البوزون $W$"
-
-#: folio/meqou-empirics/observations/observations.ts
-msgctxt "title"
-msgid "Crystal Resonance Experiments"
-msgstr "تجارب الرنين البلّوري"
-
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:499
 msgctxt "title"
 msgid "Breit--Wheeler Pair Creation"
 msgstr "إنتاج الأزواج وفق برايت–ويلر"
 
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:592
+msgctxt "title"
+msgid "Comparisons: Bring's Surface"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:747
+msgctxt "title"
+msgid "Comparisons: Fluid Dynamics of the Brane"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:618
+msgctxt "title"
+msgid "Comparisons: Knots, Particles, and Confinement"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:647
+msgctxt "title"
+msgid "Comparisons: Mass Analysis"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:736
+msgctxt "title"
+msgid "Comparisons: Mechanics of the Aether"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:710
+msgctxt "title"
+msgid "Comparisons: Molecular Construction from Nucleon Braids"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:668
+msgctxt "title"
+msgid "Comparisons: Nuclear Interactions and Binding"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:722
+msgctxt "title"
+msgid "Comparisons: Organic Chemistry from Hopf Chains"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:581
+msgctxt "title"
+msgid "Comparisons: Quantum Networks and Entanglement"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:631
+msgctxt "title"
+msgid "Comparisons: The Eightfold Way and Flavor Structure"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:603
+msgctxt "title"
+msgid "Comparisons: The Mass Endomorphism"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:509
 msgctxt "title"
 msgid "Complexity and Interpretation"
 msgstr "التعقيد والتفسير"
 
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:168
 msgctxt "title"
-msgid "Markov-trace GNS subfactor and centred Hecke variance"
-msgstr "العامل الجزئي لـ GNS لأثر ماركوف وتباين هيكه المتمركز"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr "فرضيات مشروطة: النقاط الثابتة الكهروضعيفة وسروج التخليق النووي الابتدائي (BBN) تساعية الخيوط"
 
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:222
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
+msgstr "فرضيات مشروطة: انشطار اللفّ النظائري للنوكليون، وروابط الديوترون، والإزاحات الإشعاعية"
+
+#: folio/meqou-empirics/observations/observations.ts:122
+msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr "فرضيات مشروطة: سلّم طيّات باولي وهندسة كولوم المكعّبة متمركزة الوجوه (FCC)"
+
+#: folio/meqou-empirics/observations/observations.ts:191
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr "فرضيات مشروطة: ميزانيات المنافذ، والدالّيات الضعيفة $\\beta$، وعلاقات اللبتونات"
+
+#: folio/meqou-empirics/observations/observations.ts:479
+msgctxt "title"
+msgid "Crystal Resonance Experiments"
+msgstr "تجارب الرنين البلّوري"
+
+#: folio/meqou-empirics/observations/observations.ts:46
+msgctxt "title"
+msgid "Double-slit experiment"
+msgstr "تجربة الشقّين"
+
+#: folio/meqou-empirics/observations/observations.ts:316
+msgctxt "title"
+msgid "Half-life regimes and the $N_V$ tower"
+msgstr "أنظمة عمر النصف وبرج $N_V$"
+
+#: folio/meqou-empirics/observations/observations.ts:564
+msgctxt "title"
+msgid "Interactive Simulations"
+msgstr "المحاكاة التفاعلية"
+
+#: folio/meqou-empirics/observations/observations.ts:370
+msgctxt "title"
+msgid "Large-Scale Observations"
+msgstr "الأرصاد الواسعة النطاق"
+
+#: folio/meqou-empirics/observations/observations.ts:548
 msgctxt "title"
 msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
 msgstr "الطمس الغاوسي العياني، واضمحلال برج الأغشية، وبصمات التسامي"
 
-#: folio/meqou-empirics/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:346
 msgctxt "title"
-msgid "Interactive Simulations"
-msgstr "المحاكاة التفاعلية"
+msgid "Magic numbers and the $k=12$ barrier"
+msgstr "الأعداد السحرية وحاجز $k=12$"
+
+#: folio/meqou-empirics/observations/observations.ts:530
+msgctxt "title"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
+msgstr "العامل الجزئي لـ GNS لأثر ماركوف وتباين هيكه المتمركز"
+
+#: folio/meqou-empirics/observations/observations.ts:247
+msgctxt "title"
+msgid "Mass predictions vs Feynman amplitudes"
+msgstr "تنبؤات الكتلة مقابل سعات فاينمان"
+
+#: folio/meqou-empirics/observations/observations.ts:95
+msgctxt "title"
+msgid "Mass predictions: methodology and validation"
+msgstr "تنبؤات الكتلة: المنهجية والتحقّق"
+
+#: folio/meqou-empirics/observations/observations.ts:268
+msgctxt "title"
+msgid "Mass predictions: per-particle derivations"
+msgstr "تنبؤات الكتلة: اشتقاقات لكل جسيم"
+
+#: folio/meqou-empirics/observations/observations.ts:385
+msgctxt "title"
+msgid "Nuclear Stability"
+msgstr "الاستقرار النووي"
+
+#: folio/meqou-empirics/observations/observations.ts:38
+msgctxt "title"
+msgid "Particle Identification Conjectures"
+msgstr "حدسيات تعيين هوية الجسيمات"
+
+#: folio/meqou-empirics/observations/observations.ts:4
+msgctxt "title"
+msgid "Physical Observations"
+msgstr "الأرصاد الفيزيائية"
+
+#: folio/meqou-empirics/observations/observations.ts:436
+msgctxt "title"
+msgid "Precision Tests"
+msgstr "اختبارات الدقة"
+
+#: folio/meqou-empirics/observations/observations.ts:456
+msgctxt "title"
+msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
+msgstr "نصف قطر البروتون، واختبارات الجاذبية، وكتلة البوزون $W$"
+
+#: folio/meqou-empirics/observations/observations.ts:410
+msgctxt "title"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr "طاقة التقاطع للغريبات الصغيرة وفكّ حصر ثنائي الكوارك لهوبف"
+
+#: folio/meqou-empirics/observations/observations.ts:422
+msgctxt "title"
+msgid "Strangelets in neutron-star mergers"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:282
+msgctxt "title"
+msgid "Terminal resolution"
+msgstr "التحليل النهائي"
+
+#: folio/meqou-empirics/observations/observations.ts:17
+msgctxt "title"
+msgid "The Aether Consistency Window"
+msgstr "نافذة اتساق الأثير"
+
+#~ msgctxt "title"
+#~ msgid "Aether Parameter from Lepton Masses"
+#~ msgstr "وسيط الأثير من كتل اللبتونات"
+
+#~ msgctxt "title"
+#~ msgid "Colour-flavour-locked equation of state and neutron-star signatures"
+#~ msgstr "معادلة الحالة مقفلة اللون–النكهة وبصمات النجوم النيوترونية"
 
 #~ msgctxt "title"
 #~ msgid "Strangelet Stability and Deconfinement"

@@ -92,6 +92,23 @@
         "reviewed_tree": "d5562579d79d72b1fbf68c2e01c187b94997d242",
         "evidence": "Re-read statement, proof and jimbo_weight_trace_mirror_q. The Lean is stated on the weight (number of 1s minus number of 0s) and never names an isospin, so naming the weight 2I3 (up to sign) changes nothing it proves. Same matrices, same hypothesis (q a unit), same conclusion for every weight m.",
         "notes": "The reviewer also wrote the change: only the name of the label moved from T3 to the nuclear isospin I3."
+      },
+      {
+        "field_hash": {
+          "md": "f9026d36e688",
+          "ts": "122ee5b2f931",
+          "lean": "5ee179d2c1d6",
+          "lean_statement": "ccdce2151c85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-one-rule-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "0051539257484da55c98aeda517c7e0aeb0ac895",
+        "evidence": "Statement agrees: jimbo_weight_trace_mirror_q (q : Rˣ, any CommRing R, any A, m : ℤ, X ∈ Algebra.adjoin R (genE (q - q⁻¹) q A '' {i | i < A - 1})) concludes 'LinearMap.trace R _ (op (wproj A m) * X) = LinearMap.trace R _ (op (wproj A (-m)) * X)', which is the .md's tr(P_m X) = tr(P_{-m} X) with rloc giving R(00)=q 00, R(11)=q 11, R(01)=10, R(10)=01+(q-q⁻¹)10 and wt = #true - #false; only hypothesis is q a unit, X = 1 admissible, no sorry in either Lean file. The proof .md explains the Lean route (flip-reverse F via rloc_flip/flipRevMat_mul_gen/flipRevMat_mul_wproj, Garside half twist delta_mul with cyc_shift and cyc_sq, jimboHecke_of for braid relation and invertibility, Y = Δ⁻¹F and the cyclic-trace chain of trace_weight_mirror). The one changed sentence ('This proves strong charge symmetry (def:strong-charge-symmetric) for that reading') is consistent: the link target exists, that definition states the mirror property and itself says it holds for the plain weight-space trace, and the next sentence still excludes the production placement.",
+        "notes": "Read-only review (Lean not compiled, per task); statement .md changed in one sentence since the 14961d pass, proof .md and Lean statement unchanged. Advisory: the .ts status note of 2026-12-15 still names conj:strong-charge-symmetric (now def:, renamedFrom covers it)."
       }
     ]
   }

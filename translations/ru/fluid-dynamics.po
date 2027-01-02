@@ -1,80 +1,94 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.715Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Dynamics, Information, Emergence"
-msgstr "Динамика, информация, эмерджентность"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Fluid Dynamics of the Brane"
-msgstr "Гидродинамика браны"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:19
 msgctxt "title"
 msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
 msgstr "$q$-деформированная гидродинамика и симплициальное квантовое давление"
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:176
 msgctxt "title"
-msgid "Madelung acoustic geometry and geodesic vortex phase flow"
-msgstr "Акустическая геометрия Маделунга и геодезический фазовый поток вихрей"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
+msgstr "Столкновение антипараллельных вихревых нитей, насыщение деформации Био--Савара и изотропия контактной кометрики"
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:45
 msgctxt "title"
-msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
-msgstr "Система $q$-Навье--Стокса и двухвихревые каналы рассеяния"
+msgid "Energy budgets and triads on $\\mathcal{O}_q(\\mathrm{SU}(2))$"
+msgstr ""
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:4
 msgctxt "title"
-msgid "Vortex spectrum and helicity"
-msgstr "Спектр вихрей и спиральность"
+msgid "Fluid Dynamics of the Brane"
+msgstr "Гидродинамика браны"
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:67
 msgctxt "title"
-msgid "Turbulence and acoustics"
-msgstr "Турбулентность и акустика"
+msgid "Little $q$-Legendre modes: which triads couple, and how far"
+msgstr ""
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Global regularity for $q > 1$"
-msgstr "Глобальная регулярность при $q > 1$"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Levi vorticity twist and NS-regular observability"
-msgstr "Закрутка завихренности Леви и NS-регулярная наблюдаемость"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
-msgstr "Дифференциальное расслоение $\\mathbb{G}_m$, поверхностное препятствие Эйлера и подъём в локальных когомологиях"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
-msgstr "Башня препятствий, специализация Куммера и потоки Риба--Бельтрами"
-
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:133
 msgctxt "title"
 msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
 msgstr "Наблюдаемые модулярные тензорные категории и несимметрическое сплетение в корнях из единицы"
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:155
 msgctxt "title"
-msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
-msgstr "Единичные слои, схлопывание оболочечных хвостов, профили Лере и универсальность критических показателей"
+msgid "Regularity breakdown and critical-exponent universality"
+msgstr ""
 
-#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:122
 msgctxt "title"
-msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
-msgstr "Столкновение антипараллельных вихревых нитей, насыщение деформации Био--Савара и изотропия контактной кометрики"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
+msgstr "Дифференциальное расслоение $\\mathbb{G}_m$, поверхностное препятствие Эйлера и подъём в локальных когомологиях"
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:35
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
+msgstr "Система $q$-Навье--Стокса и двухвихревые каналы рассеяния"
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:109
+msgctxt "title"
+msgid "Turbulence and the $q$-cascade"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:85
+msgctxt "title"
+msgid "Vortex spectrum and helicity"
+msgstr "Спектр вихрей и спиральность"
+
+#~ msgctxt "title"
+#~ msgid "Dynamics, Information, Emergence"
+#~ msgstr "Динамика, информация, эмерджентность"
+
+#~ msgctxt "title"
+#~ msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+#~ msgstr "Акустическая геометрия Маделунга и геодезический фазовый поток вихрей"
+
+#~ msgctxt "title"
+#~ msgid "Turbulence and acoustics"
+#~ msgstr "Турбулентность и акустика"
+
+#~ msgctxt "title"
+#~ msgid "Global regularity for $q > 1$"
+#~ msgstr "Глобальная регулярность при $q > 1$"
+
+#~ msgctxt "title"
+#~ msgid "Levi vorticity twist and NS-regular observability"
+#~ msgstr "Закрутка завихренности Леви и NS-регулярная наблюдаемость"
+
+#~ msgctxt "title"
+#~ msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+#~ msgstr "Башня препятствий, специализация Куммера и потоки Риба--Бельтрами"
+
+#~ msgctxt "title"
+#~ msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+#~ msgstr "Единичные слои, схлопывание оболочечных хвостов, профили Лере и универсальность критических показателей"
 
 #~ msgctxt "title"
 #~ msgid "$q$-deformed hydrodynamics"

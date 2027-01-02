@@ -177,6 +177,21 @@
         "severity": "minor",
         "evidence": "'but is an intrinsic topological invariant of the category'. The proposition it interprets (prop:categorical-fourier-unique) gives uniqueness up to natural monoidal isomorphism - a categorical invariant. Nothing topological is in play: no space, no homotopy, no topological invariance is claimed or proved anywhere in the Fourier cluster. 'topological' is unearned strength on a claim that is already sound without it.",
         "notes": "Proposed: 'intrinsic invariant of the category' (drop 'topological'). Not applied because deleting a word from a claim is a content edit, not a construction removal - but this is the single most concrete fix in the batch."
+      },
+      {
+        "field_hash": {
+          "md": "25275e03f13f",
+          "ts": "d51b7faaf89b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): rewritten cleanly; 'intrinsic topological invariant of the category' was removed."
       }
     ],
     "trap-nonspeakable": [

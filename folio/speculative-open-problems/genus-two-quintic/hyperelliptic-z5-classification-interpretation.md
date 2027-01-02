@@ -1,0 +1,3 @@
+1. **Fixed-point symmetry.** The two $\mathbb{Z}_5$-fixed points $0$ and $\infty$ of $\mathbb{P}^1$ play symmetric roles. Either can serve as the sixth branch point. The resulting curves are canonically isomorphic.
+2. **The minimality is tight.** Dropping minimality permits higher branch counts, yielding the genera $4, 5, 7, \ldots$. Bring's curve is not one of these curves, because it is not hyperelliptic.
+3. **No inheritance from Bring.** Condition (ii) requires only a faithful $\mathbb{Z}_5$. It does not require this $\mathbb{Z}_5$ to be a Sylow subgroup of a larger symmetry group. It is not inherited from Bring's $S_5$ either: [$\mathcal{X}_5$ is not a quotient of Bring's surface](#rem:bring-z5-descent).

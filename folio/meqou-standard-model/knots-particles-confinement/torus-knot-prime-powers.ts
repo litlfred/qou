@@ -4,7 +4,7 @@ export default remark({
   label: "rem:torus-knot-prime-powers",
   lean: { ref: "qou:QOU.MathlibExt.PL.GeomBraid.torus_prime_powers_every_item" },
   title: "Prime-power structure of $T_{3,p^k}$ generators",
-  interprets: "meqou-geometry-and-mass:prop:torus-embeddable-complete",
+  interprets: "meqou-geometry-and-mass:prop:torus-knot-generators",
   tags: [
     "torus-knot",
     "prime-power",

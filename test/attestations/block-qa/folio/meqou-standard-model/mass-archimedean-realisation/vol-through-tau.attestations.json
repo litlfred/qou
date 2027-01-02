@@ -106,6 +106,22 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "841f5e7436d4",
+          "ts": "30f75979a984",
+          "lean": "11fe614516c1",
+          "lean_statement": "4eebd236c495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "84b4762be15314aa4bba889b95e85d6a27059de6",
+        "evidence": "Compared with vol_through_tau_of_volumeConjecture: link K = closure of b with HasHyperbolicVolume v, VolumeConjectureFor K and (C) as the limit hC give v = tau_arch(algVol); second conjunct is the Borromean sentence with 8G."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -724,6 +740,23 @@
         "severity": "major",
         "evidence": "Two unqualified exclusion claims. Inside the italic proposition statement: \"*There is no other archimedean route.*\" (L12). In the Identification paragraph: \"The fibre functor $\\tau$ is the exclusive bridge to the laboratory continuum.\" (L15). Neither carries a cited invariant, and the Sketch supports only a Tannaka-Krein uniqueness-up-to-isomorphism, which is weaker.",
         "notes": "proposed (structural, not applied - meaning at stake): re-scope to what the sketch supports, e.g. \"Any tensor- and duality-preserving archimedean realisation is isomorphic to $\\tau$\", and move the interpretive \"exclusive bridge\" sentence to a follow-on remark per clarity-stmt-pure."
+      },
+      {
+        "field_hash": {
+          "md": "fd18dd2414da",
+          "ts": "41edb7ea8146",
+          "lean": "2cc6910b2901",
+          "lean_statement": "18c9d7972630"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: while the explicit exclusion sentences were relocated to rem:vol-through-tau-exclusivity, vol-through-tau.ts:6 and vol-through-tau.md:2 still retain the undefined intensifier 'factors strictly through' in the proposition title and italic statement."
       }
     ],
     "trap-nonspeakable": [

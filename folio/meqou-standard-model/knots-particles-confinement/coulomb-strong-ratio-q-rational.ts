@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.Braiding.coulomb_strong_ratio_every_item",
     validation: "not_checked",
   },
-  uses: ["def:coulomb-charge"],
+  uses: ["meqou-foundations:def:writhe-character"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Braiding.coulomb_strong_ratio_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21254." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): Lean checks the identity as `QOU.Braiding.coulomb_strong_ratio_q_rational` for every real $q > 0$, and the cancellation, in the form cleared of denominators, as `coulomb_strong_ratio_positive_closure` over any commutative ring with $q\\,q^{-1} = 1$." },

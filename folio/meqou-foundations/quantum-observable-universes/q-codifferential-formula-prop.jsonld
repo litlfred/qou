@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Closed formula for the $q$-codifferential $\\delta_q$",
   "uses": [
-    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv",
-    "papers/meqou-foundations/blocks/ex-reeb-decomposition"
+    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-q-codifferential-formula"

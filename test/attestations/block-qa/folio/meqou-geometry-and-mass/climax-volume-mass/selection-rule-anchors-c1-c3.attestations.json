@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3",
-    "path": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3"
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/selection-rule-anchors-c1-c3",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/selection-rule-anchors-c1-c3"
   },
   "criteria": {
     "voice-scholarly-default": [
@@ -167,56 +167,6 @@
       },
       {
         "field_hash": {
-          "md": "d68f63fa56b9",
-          "ts": "ec8c6e074e90",
-          "lean": "a0c374ae84e7",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-27T14:08:23.000Z",
-        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
-        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Mass.selection_rule_c3_anchor_derived (with selection_rule_c1_anchor_derived) (read from folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3.lean). Lean states both anchors for 0 < q in an ordered field. The edit retitles 'q-usage discipline' as 'Range of $q$', sets c=1 in math mode and drops the parenthesis 'an infinite set of constraints'; the range q > 0 and both identities are unchanged, so the narrative still states exactly the Lean claim.",
-        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
-      },
-      {
-        "field_hash": {
-          "md": "a1d478f86335",
-          "ts": "03f6d2e0d533",
-          "lean": "a0c374ae84e7",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
-      },
-      {
-        "field_hash": {
-          "md": "d835093a326a",
-          "ts": "03f6d2e0d533",
-          "lean": "a0c374ae84e7",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "437afd2d661e1b7c97abf1b8aa627d12461e47b7",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
-      },
-      {
-        "field_hash": {
           "md": "9ad1fd9ebddd",
           "ts": "ec8c6e074e90",
           "lean": "a0c374ae84e7",
@@ -232,6 +182,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Mass.selection_rule_c3_anchor_derived (with selection_rule_c1_anchor_derived) (read from folio/meqou-geometry-and-mass/climax-volume-mass/selection-rule-anchors-c1-c3.lean). Lean states both anchors for 0 < q in an ordered field. The edit retitles 'q-usage discipline' as 'Range of $q$', sets c=1 in math mode and drops the parenthesis 'an infinite set of constraints'; the range q > 0 and both identities are unchanged, so the narrative still states exactly the Lean claim.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "a6d6177fc206",
+          "ts": "34ca2f650069",
+          "lean": "a0c374ae84e7",
+          "lean_statement": "e755cff696a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ],
     "proof-statement-integrity": [

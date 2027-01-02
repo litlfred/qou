@@ -458,6 +458,20 @@
         "severity": "minor",
         "evidence": "'The $c_2 = -1$ coefficient is Taylor-exact' is a maximum-strength claim the corpus explicitly retracted: AGENTS.md's 2026-08-16 correction records that 'Taylor' is under-specified here (c_2 = -1 is the u^2 coefficient of the explicit-factor product, while the normalised model gives -9/8) and that the compression to a proved/exact claim 'happened here, not there'.",
         "notes": "proposed: 'The $c_2 = -1$ coefficient is structural (no fit, no CODATA, no q_0), being the $u^2$ coefficient of the explicit-factor product $\\prod_{k\\ge2}(1 + c_k u^k)$.' Not applied: naming the right series is a claim-level edit. Also reported: the whole ladder is convention-C-frame (bean qou-cds1) and the intro carries no C-conditional scope label."
+      },
+      {
+        "field_hash": {
+          "md": "d4c5ba5ea2bf",
+          "ts": "0f81f056b3b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten into a 4-paragraph section introduction; retracted 'The c_2 = -1 coefficient is Taylor-exact' claim removed."
       }
     ],
     "trap-nonspeakable": [

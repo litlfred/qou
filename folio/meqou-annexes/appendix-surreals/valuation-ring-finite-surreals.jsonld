@@ -14,12 +14,9 @@
   "kind": "remark",
   "title": "Standard-part as valuation-ring projection $\\mathcal{O} \\twoheadrightarrow \\mathcal{O}/\\mathfrak{m} \\cong \\mathbb{R}$",
   "uses": [
-    "papers/meqou-annexes/blocks/def-standard-part-functor"
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor"
   ],
-  "foreshadows": [
-    "papers/meqou-annexes/blocks/sec-surreal-appendix-conclusion"
-  ],
-  "interprets": "papers/meqou-annexes/blocks/def-standard-part-functor",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
   "cites": [
     "references/conway1976",
     "references/robinson1966",
@@ -32,7 +29,6 @@
     "standard-part",
     "cross-reference"
   ],
-  "leanRef": "qou:QOU.BraidKnot.FiniteSurrealValuation.finite_surreals_every_item",
   "text": "valuation-ring-finite-surreals.md",
   "provenance": "authored"
 }

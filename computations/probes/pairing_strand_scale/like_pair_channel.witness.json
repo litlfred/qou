@@ -28,5 +28,11 @@
   "27": "1"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "exact Fraction group-theory count; reads no q0"
+ "q0AnchorReason": "exact Fraction group-theory count; reads no q0",
+ "engine": "python",
+ "computedAt": "2027-01-02T03:00:07.869396+00:00",
+ "scriptHash": "7fa9f3b9dcd8",
+ "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "durationMs": 0
 }

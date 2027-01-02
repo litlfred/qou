@@ -134,6 +134,7 @@ def main() -> int:
         "Q3_W2_light_below_15": g("W2_full_wulff_expansion", keys[0]) < 15,
         "Q4_W2_all_worse_than_L1": g("W2_full_wulff_expansion", keys[4]) > g("L1_no_recoil", keys[4]),
     }
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
     wb = WitnessBuilder("wulff-shape-constant", engine="mpmath", output_dir=HERE)
     wb.set_description("Target 5 step 6 (preregistered): the model's Wulff (equilibrium) shape, its exact four-term "
@@ -155,7 +156,7 @@ def main() -> int:
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, v in preds.items():
         wb.add_assertion(k, "1" if v else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
-    wb.save()
+    wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print("wulff total coeffs", [mpx.nstr(x, 8) for x in tot], "holdout", mp.nstr(max(chk.values()), 3))
     for a, v in table.items():
         print(a, {k: str(x)[:7] for k, x in v.items()})

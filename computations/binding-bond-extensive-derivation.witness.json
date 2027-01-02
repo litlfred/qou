@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:47:02.344797+00:00",
-  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T20:04:31.545110+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "unbonded_ghost_cross_term_vanishes",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 82,
+  "durationMs": 14,
   "computation": "binding-bond-extensive-derivation",
   "scriptFile": "binding_bond_extensive_derivation.py",
-  "scriptHash": "c105901a34b2",
-  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "scriptHash": "7bdffd326be8",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -47,13 +47,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -69,5 +71,7 @@
       "tr_M_exact": "0",
       "self_gram_norm_60dps": "-0.3763510566259827007968897"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "rational Markov-trace tr_M difference over Q across H_n bond graphs; never reads q0"
 }

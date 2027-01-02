@@ -1,105 +1,111 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.818Z\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Knots, Particles, and Confinement"
-msgstr "Nœuds, particules et confinement"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Interactions are pairwise"
-msgstr "Les interactions se font par paires"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Nucleon derivation from pair production"
-msgstr "Dérivation des nucléons à partir de la création de paires"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Hadron Algebra and Knot Factorisation"
-msgstr "Algèbre des hadrons et factorisation en nœuds"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Skein Generation and Particle Correspondence"
-msgstr "Génération par écheveaux et correspondance avec les particules"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
-msgstr "Dictionnaire des particules par nœuds premiers et correspondance de Schur–Weyl"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
-msgstr "Vecteurs électrofaibles, composites baryoniques légers et échelle de tresses leptoniques"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Borromean Baryons and Reidemeister Invariance"
-msgstr "Baryons borroméens et invariance de Reidemeister"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Confinement level and the cemetery group"
-msgstr "Niveau de confinement et groupe cimetière"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Lepton–meson structural parallel"
-msgstr "Parallèle structurel lepton–méson"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
-msgstr "Involution de spin, entrelacs toriques commutant à distance et contenu électrofaible de Hoefsmit"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
-msgstr "Attribution électrofaible de charge et de spin, obstructions de créneaux et idempotents du vide"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
-msgstr "Particules confinées, écarts de collision et séparation de Dirichlet"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
-msgctxt "title"
-msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
-msgstr "La catégorie de confinement, les atomes habillés en couches et les $q$-normales de paires de photons"
-
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:404
 msgctxt "title"
 msgid "Atom and isotope words"
 msgstr "Mots d'atomes et d'isotopes"
 
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:192
 msgctxt "title"
-msgid "Magic shells and the $\\\\kappa$ coupling"
-msgstr "Couches magiques et couplage $\\\\kappa$"
+msgid "Borromean Baryons and Reidemeister Invariance"
+msgstr "Baryons borroméens et invariance de Reidemeister"
 
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:457
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr "Neutron et méson catégoriques"
 
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:360
 msgctxt "title"
-msgid "Задачи: Hecke elements and normal form of the proton and neutron"
-msgstr "Задачи : éléments de Hecke et forme normale du proton et du neutron"
+msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
+msgstr "Particules confinées, écarts de collision et séparation de Dirichlet"
 
-#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:234
+msgctxt "title"
+msgid "Confinement level and the cemetery group"
+msgstr "Niveau de confinement et groupe cimetière"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:154
+msgctxt "title"
+msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
+msgstr "Vecteurs électrofaibles, composites baryoniques légers et échelle de tresses leptoniques"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:320
+msgctxt "title"
+msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
+msgstr "Attribution électrofaible de charge et de spin, obstructions de créneaux et idempotents du vide"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:104
+msgctxt "title"
+msgid "Hadron Algebra and Knot Factorisation"
+msgstr "Algèbre des hadrons et factorisation en nœuds"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:23
+msgctxt "title"
+msgid "Interactions are pairwise"
+msgstr "Les interactions se font par paires"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:4
+msgctxt "title"
+msgid "Knots, Particles, and Confinement"
+msgstr "Nœuds, particules et confinement"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:257
+msgctxt "title"
+msgid "Lepton–meson structural parallel"
+msgstr "Parallèle structurel lepton–méson"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:436
+msgctxt "title"
+msgid "Magic shells and the $\\\\kappa$ coupling"
+msgstr "Couches magiques et couplage $\\\\kappa$"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:512
 msgctxt "title"
 msgid "Notes et remarques: quarks, hadrons and binding knots"
 msgstr "Notes et remarques : quarks, hadrons et nœuds de liaison"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:41
+msgctxt "title"
+msgid "Nucleon derivation from pair production"
+msgstr "Dérivation des nucléons à partir de la création de paires"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:139
+msgctxt "title"
+msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
+msgstr "Dictionnaire des particules par nœuds premiers et correspondance de Schur–Weyl"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:122
+msgctxt "title"
+msgid "Skein Generation and Particle Correspondence"
+msgstr "Génération par écheveaux et correspondance avec les particules"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:287
+msgctxt "title"
+msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
+msgstr "Involution de spin, entrelacs toriques commutant à distance et contenu électrofaible de Hoefsmit"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:383
+msgctxt "title"
+msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
+msgstr "La catégorie de confinement, les atomes habillés en couches et les $q$-normales de paires de photons"
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:487
+msgctxt "title"
+msgid "Torus Links, Crossing Coefficients, and Composite Stability"
+msgstr ""
+
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts:501
+msgctxt "title"
+msgid "Задачи: Hecke elements and normal form of the proton and neutron"
+msgstr "Задачи : éléments de Hecke et forme normale du proton et du neutron"
 
 #~ msgctxt "title"
 #~ msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"

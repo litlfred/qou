@@ -58,6 +58,23 @@
         "reviewed_tree": "21e3f9d3ce04e2d411db4c089da02416281a6f41",
         "evidence": "Both conjuncts of dolbeault_reading match the .md statement and proof step for step; no sorry/axiom; hypotheses satisfiable (e.g. E=C[dx,dy]).",
         "notes": "Part 1: c•dirac A A' with dirac(x,y)=(A'y,Ax) is exactly 𝔇(x,y)=c(A†y,Ax); conclusion ((2)•A'(Ax),0) equals 𝔇²(x,0)=(2A†Ax,0); proof via map_smul/smul_smul/hc mirrors the narrative's c·c=2 step and the oddness argument (snd = 0 by simp). Part 2: ∂x,∂y,i,½ live in a commutative ring E (narrative: only these need commute), mapped by a ring hom φ into an arbitrary noncommutative ring S; ρ⁻¹ is an arbitrary r∈S kept on the left, so the non-commuting conformal factor is modelled faithfully, not by a commutativity shortcut. Statement -(rφ(dx²+dy²)) = 2(-(2rφ(dz·dzbar))) is Δ_d=2Δ_∂̄ with the narrative's definitions; proof is 4∂z∂z̄=∂x²+∂y² (i²=-1, 2h=1) then left multiplication, as narrated. Δ_∂̄ is defined as -2ρ⁻¹∂z∂z̄ in both; its identification with ∂̄*∂̄ is a cited parenthetical. The A=∂̄, A†=∂̄* reading, the L² adjoint and the Chern-connection hypothesis are explicitly marked not part of the formal statement, matching the Lean docstring's 'not proved' list. The two conjuncts are logically independent; the narrative does not claim a formal link. Narrative proof is explanatory. No overclaim found."
+      },
+      {
+        "field_hash": {
+          "md": "59ea9355796c",
+          "ts": "06557d5957b1",
+          "lean": "36203c5f103e",
+          "lean_statement": "7d33b266e846"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.Lichnerowicz.DolbeaultDirac.dolbeault_reading: for odd operator D(x,y) = c(A^dagger y, A x) with c^2 = 2, D^2(x,0) = (2 A^dagger A x, 0), and conformal complex-dimension-1 Laplacian identity Delta_d = 2 Delta_{dbar}.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

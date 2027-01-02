@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "Intensifier flood in a 6-sentence block: 'drastically undershoots', 'relies purely on', 'completely avoiding', 'problematic ... approximations' (an unsupported pejorative), alongside 'entirely' and two 'directly'. Signature de-hedging density.",
         "notes": "FIXED INLINE (prose only, no math or meaning change): 'drastically undershoots the neutron mass' -> 'undershoots the neutron mass'; 'It relies purely on the topological trace, completely avoiding the problematic single-generator Kashaev approximations.' -> 'It relies on the topological trace alone, avoiding the single-generator Kashaev approximations.' Left in place: 'Bypassing the per-nucleon evaluation entirely' and the two 'directly', which carry method content. Delimiter balance re-checked (0 $$ pairs unchanged, even)."
+      },
+      {
+        "field_hash": {
+          "md": "c9bc364627d3",
+          "ts": "382cffacd2f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: 'drastically undershoots', 'relies purely on', 'completely avoiding', and 'problematic' removed; +19.98% miss explicitly scoped as unscored comparison."
       }
     ],
     "trap-nonspeakable": [

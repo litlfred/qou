@@ -1,6 +1,7 @@
 #
 msgid ""
 msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.985Z\n"
 "Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
@@ -127,7 +128,8 @@ msgstr "{code0} по допустимым парам Роджерса"
 msgid "{code0} proof comparing with $1/k^2$ series (requires adapting Mathlib's {code1} analogues)."
 msgstr "Доказательство {code0} сравнением с рядом $1/k^2$ (требует адаптации аналогов {code1} из Mathlib)."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:4 folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:4
+#: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:5
 #, python-brace-format
 msgid "{code0} quotient"
 msgstr "Фактор {code0}"
@@ -169,8 +171,8 @@ msgstr "{code0} — класс типов для восходящего клас
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:34
 #, python-brace-format
-msgid "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
-msgstr "{code0} — класс типов с одним полем, постулирующим соотношение пятиугольника при этом условии. Он населён {code1} ({code2}). Этот экземпляр ограничивает доказанное пятичленное соотношение функции Блоха–Вигнера $D$ на единичную окружность, где $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
+msgid "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$. The closure condition leaves one free angle, and the relation is then <a0>the duplication formula of $\\mathrm{Cl}_2$</a0>."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:33
 #, python-brace-format
@@ -179,12 +181,12 @@ msgstr "{code0} — это условие замыкания в виде опр�
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:3
 #, python-brace-format
-msgid "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
-msgstr "**Башни кос Артина, $A$-полиномиальные аннуляторы и бар-чётность $q$-Цайльбергера (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Формализует индуктивные группы кос Артина $B_n$, классы марковской эквивалентности, неоднородные $q$-голономные рекуррентные соотношения для раскрашенного многочлена Джонса для $3_1$ и $4_1$, амфихиральную чётность относительно :refterm[бар-инволюции]{#bar-involution} для $q$-сертификатов Цайльбергера над {code0} и формулы порядка полюса для торических узлов $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
+msgid "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#meqou-foundations:bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:5
-msgid "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer."
-msgstr "**Кривая Бринга рода четыре $\\Sigma_4$ и октонионная цветовая алгебра $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Формализует полное пересечение $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ в $\\mathbb{P}^4$, его действие автоморфизмами $S_5/A_5$, эйлерову характеристику по Риману--Гурвицу $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$) и восьмимерную :refterm[алгебру октонионов]{#octonion-algebra} Кэли--Диксона $\\mathbb{O}$ над общими кольцами с алгеброй дифференцирований $\\mathfrak{g}_2$ и стабилизатором мнимых единиц $\\mathfrak{su}(3)$."
+msgid "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#meqou-standard-model:octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:5
 #, python-brace-format
@@ -192,8 +194,8 @@ msgid "**Constructive rational cuts without classical real collapse (StagedSurre
 msgstr "**Конструктивные рациональные сечения без классического вещественного коллапса (StagedSurrealLawvereCut).** Над {code0}, следуя Ловеру (<a0>lawvere1973</a0>) и Конвею (<a1>conway1976</a1>), {code1} упаковывает градуированные по ресурсам рациональные дедекиндовы скобки {code2} в {code3} вместе с циклотомической степенью, сюрреальным днём рождения и метаданными логарифмического дома. Межэтапная корректность {code4}, рациональное исключение корней Лиувилля и несуществование морфизмов искажения из $W_0$ сечений торических узлов ($O(\\ln N)$) в $W_2$ сечения гиперболических узлов ($O(N)$) ({code5}, {code6}) выполняются конструктивно над $\\mathbb{Q}$. Проекция в $\\mathbb{R}$ через классическую дедекиндову полноту стирает как градуировку Конвея $\\omega^{\\pm k}$ по лорановым полюсным джетам в {code7}, так и разделение по сложности $(w_N, H_N)$ ({code8})."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md:4
-msgid "**Coordinate :refterm[quantum group]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$."
-msgstr "**Координатная :refterm[квантовая группа]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, положительность Хаара и базис малых $q$-многочленов Якоби (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Строит базис Пуанкаре--Биркгофа--Витта, коассоциативное копроизведение, $\\ast$-инволюцию, единственное лево-/правоинвариантное состояние Хаара, положительно определённые ганкелевы матрицы моментов, ортогональные матричные коэффициенты малых $q$-многочленов Якоби, скрученные дифференцирования Вороновича и модулярные автоморфизмы Накаямы для $O_q(\\mathrm{SU}(2))$."
+msgid "**Coordinate :refterm[quantum group]{#meqou-foundations:quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:4
 #, python-brace-format
@@ -209,8 +211,8 @@ msgid "**Finite Rieffel Lipschitz seminorms and GNS radical quotients (FiniteRie
 msgstr "**Конечные липшицевы полунормы Риффеля и радикальные факторы ГНС (FiniteRieffelQuantumMetric, AlgebraicGnsEmbedding, DerivationRankNullity).** Определяет пространства с порядковой единицей, снабжённые липшицевой полунормой $L$, ядро которой равно скалярным кратным $\\mathbb{F}\\cdot\\mathbf{1}$, доказывает ограниченность метрики Монжа--Канторовича на состояниях $d_L(\\varphi, \\psi)$, когда $A / \\mathbb{F}\\mathbf{1}$ имеет конечный радиус, и доказывает, что ГНС-вложения вырожденных следов канонически факторизуются через $A / \\mathrm{rad}\\,\\tau$."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-q-calculus.md:4
-msgid "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities."
-msgstr "**Гомоморфизмы циклотомических колец Хабиро и ньютоновы лестницы (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Формализует восходящие $q$-идеалы Похгаммера $(q;q)_m$, точную специализацию рядов Хабиро $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ гомоморфизмом колец в каждом корне из единицы посредством аннулирования полиномиальных хвостов, ньютоновы интерполяционные лестницы и тождества чётности относительно :refterm[бар-инволюции]{#bar-involution} ($q \\leftrightarrow q^{-1}$)."
+msgid "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#meqou-foundations:bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-toric-conic-opt.md:4
 #, python-brace-format
@@ -300,7 +302,8 @@ msgstr "$\\sum_{k \\geq 1} z^{k+1}/(k+1)^2$ через {code0}"
 msgid "$\\sum_{k\\geq 1}\\sin(k\\theta)/k^2$ via {code0}"
 msgstr "$\\sum_{k\\geq 1}\\sin(k\\theta)/k^2$ через {code0}"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5 folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+#: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
 msgid "$0$ unresolved goals, standard axioms"
 msgstr "$0$ неразрешённых целей, стандартные аксиомы"
 
@@ -309,18 +312,18 @@ msgid "$2\\,\\mathrm{Cl}_2(\\pi/3)$ carrier"
 msgstr "Носитель $2\\,\\mathrm{Cl}_2(\\pi/3)$"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:7
-msgid "$8\\,\\mathrm{Cl}_2(\\pi/4)$ carrier"
-msgstr "Носитель $8\\,\\mathrm{Cl}_2(\\pi/4)$"
+msgid "$8\\,\\mathrm{Cl}_2(\\pi/2)$ carrier"
+msgstr ""
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:13
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:33
 msgid "$f_1 = y(x-1)/(1-y) = (-1)\\cdot y\\cdot(1-x)\\cdot(1-y)^{-1}$, and $1 - f_1 = (1-xy)(1-y)^{-1}$, because $1 - y + y - xy = 1 - xy$;"
 msgstr "$f_1 = y(x-1)/(1-y) = (-1)\\cdot y\\cdot(1-x)\\cdot(1-y)^{-1}$ и $1 - f_1 = (1-xy)(1-y)^{-1}$, поскольку $1 - y + y - xy = 1 - xy$;"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:14
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:34
 msgid "$f_2 = y/(y-1) = (-1)\\cdot y\\cdot(1-y)^{-1}$, and $1 - f_2 = (1-y)^{-1}$;"
 msgstr "$f_2 = y/(y-1) = (-1)\\cdot y\\cdot(1-y)^{-1}$ и $1 - f_2 = (1-y)^{-1}$;"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:15
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:35
 msgid "$f_3 = xy$, and $1 - f_3 = 1 - xy$."
 msgstr "$f_3 = xy$ и $1 - f_3 = 1 - xy$."
 
@@ -332,10 +335,6 @@ msgstr "Носитель $G = \\mathrm{Cl}_2(\\pi/2)$"
 #, python-brace-format
 msgid "$R$-module bigraded pages {code0} with $d_r \\circ d_r = 0$, subquotient page-turning isomorphisms $E_{r+1} \\cong \\ker d_r / \\mathrm{im}\\,d_r$, and stabilization theorem {code1}"
 msgstr "Биградуированные страницы $R$-модулей {code0} с $d_r \\circ d_r = 0$, изоморфизмы перелистывания страниц через подфакторы $E_{r+1} \\cong \\ker d_r / \\mathrm{im}\\,d_r$ и теорема стабилизации {code1}"
-
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:16
-msgid "$S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, and $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. So the proposition is the symbol-level form of the classical weight-$2$ depth reduction"
-msgstr "$S(x,y)$ есть знакопеременный символ $\\mathrm{Li}_{1,1}(x,y)$, а $\\delta[u]$ есть знакопеременный символ $\\mathrm{Li}_2(u)$. Таким образом, предложение и есть форма на уровне символов той самой классической редукции глубины веса $2$"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:4
 #, python-brace-format
@@ -362,7 +361,7 @@ msgstr "Синтезирующий класс {code0} собирает все т
 msgid "Absolute convergence of {code0} on $\\lvert z\\rvert \\leq 1$"
 msgstr "Абсолютная сходимость {code0} на $\\lvert z\\rvert \\leq 1$"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:7
 #, python-brace-format
 msgid "Across $5{,}416$ Lean 4 modules in the main Lake workspace ($4{,}511$ library modules across eight {code0} targets sharing {code1} plus $905$ content-block sibling modules in {code2}), together with $47$ modules in the companion non-commutative Gröbner--Shirshov package {code3} and $4$ formal-group modules in {code4}, every declaration sits inside a strict four-tier directed acyclic graph so that reusable pure mathematics never imports physical interpretations or numerical constants:"
 msgstr "Во всех $5{,}416$ модулях Lean 4 основного рабочего пространства Lake ($4{,}511$ библиотечных модулей в восьми целях {code0}, разделяющих {code1}, плюс $905$ родственных модулей блоков содержания в {code2}), вместе с $47$ модулями в сопутствующем некоммутативном пакете Грёбнера--Ширшова {code3} и $4$ модулями формальных групп в {code4}, каждое объявление находится внутри строгого четырёхуровневого ориентированного ациклического графа, так что многократно используемая чистая математика никогда не импортирует физические интерпретации или численные константы:"
@@ -388,6 +387,14 @@ msgstr "AlienDerivation, AlienBridgeEquation, BorelWatsonTransport, CauchyBinet"
 msgid "All $1{,}760$ Tier-A and Tier-B modules compile as pure-mathematics libraries independent of physical model definitions"
 msgstr "Все $1{,}760$ модулей уровней A и B компилируются как библиотеки чистой математики, независимые от определений физической модели"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md:7
+msgid "All five lie on the unit circle if and only if $|x| = 1$ and $y = x^{-1}$. They are then $x,\\ x^{-1},\\ x^{-2},\\ -x^{-1},\\ -x$, with $x^2 \\neq 1$."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:1
+msgid "All three items rest on the same three complements. With $f_1 = y(x-1)/(1-y)$, $f_2 = y/(y-1)$ and $f_3 = xy$,"
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:45
 msgid "along $q \\to 1$, $n \\to \\infty$, and $n(1-q) \\to \\infty$. The file adds:"
 msgstr "вдоль $q \\to 1$, $n \\to \\infty$ и $n(1-q) \\to \\infty$. Файл добавляет:"
@@ -411,13 +418,17 @@ msgstr "Аналогично {code0}, но с использованием {code
 msgid "Analysis.Asymptotics / LinearAlgebra.ExteriorAlgebra"
 msgstr "Analysis.Asymptotics / LinearAlgebra.ExteriorAlgebra"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:14
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:21
 msgid "and $2\\cdot\\bigl((-1)\\wedge(1-xy)\\bigr) = 0$, so the identity is exact in $R^\\times \\wedge R^\\times \\otimes \\mathbb{Q}$."
 msgstr "и $2\\cdot\\bigl((-1)\\wedge(1-xy)\\bigr) = 0$, так что тождество точно в $R^\\times \\wedge R^\\times \\otimes \\mathbb{Q}$."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.md:13
 msgid "and the bar image of this ratio is $-q^{3}$ times the ratio. In particular the ratio is not bar-invariant."
 msgstr "а бар-образ этого отношения равен $-q^{3}$, умноженному на это отношение. В частности, отношение не бар-инвариантно."
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md:15
+msgid "and they add up to the right-hand side. $\\square$"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:6
 #, python-brace-format
@@ -436,6 +447,10 @@ msgstr "Архимедова специализация. Общая $\\mathrm{Bl
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md:33
 msgid "Artin braid towers, $A$-polynomial and $q$-Zeilberger bar-parity recurrences, Vassiliev chord diagrams and Bar-Natan four-term ($4T$) weight systems, Bring's genus-$4$ curve $\\Sigma_4$ ($\\chi_{\\mathrm{eu}} = -6$, $S_5/A_5$), octonionic $G_2 / \\mathrm{SU}(3)$ stabilizer algebra"
 msgstr "Башни кос Артина, $A$-полиномиальные рекуррентные соотношения и рекуррентные соотношения бар-чётности $q$-Цайльбергера, хордовые диаграммы Васильева и четырёхчленные ($4T$) весовые системы Бар-Натана, кривая Бринга рода $4$ $\\Sigma_4$ ($\\chi_{\\mathrm{eu}} = -6$, $S_5/A_5$), октонионная стабилизаторная алгебра $G_2 / \\mathrm{SU}(3)$"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:17
+msgid "At $y = 0$, where these quotients are not defined, $\\mathrm{Li}_2'(0) = 1$ gives $(x-1) + 1 - x = 0$, the same value. Both sides of the identity vanish at $y = 0$ and have the same derivative, so they agree."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:20
 #, python-brace-format
@@ -461,10 +476,14 @@ msgstr "Аксиомы и статус"
 msgid "Banded Čech 2-cocycles {code0}, central extensions of twisted cochains, and Yekutieli's obstruction 2-cocycle {code1}; Grothendieck-site $(C, J)$ descent {code2}, torsor groupoid theorem {code3}, band equivalence {code4}, and {code5}"
 msgstr "Ленточные 2-коциклы Чеха {code0}, центральные расширения скрученных коцепей и 2-коцикл препятствия Екутиэли {code1}; спуск по сайту Гротендика $(C, J)$ {code2}, теорема о группоиде торсоров {code3}, эквивалентность лент {code4} и {code5}"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:11
+msgid "because the inner sum collects every pair $(j, m)$ with $j + m = n - 1$."
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/intro-lean-community-libraries.md:1
 #, python-brace-format
-msgid "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries—covering Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry—each packaged with zero dependencies on physics-facing modules."
-msgstr "Между {code0} и предметными главами монографии располагаются шесть самостоятельных библиотек сообщества Lean 4, охватывающих переписывание Ивахори--Гекке, Накаяма-скрученные алгебры Фробениуса--Хопфа, коническую двойственность над упорядоченными полями, компактные квантовые метрики Риффеля, $q$-исчисление Джексона и геометрию кос и октонионов, — каждая упакована без каких-либо зависимостей от модулей, обращённых к физике."
+msgid "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries. They cover Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry. None of them depends on a physics-facing module."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:1
 msgid "Beyond the dilogarithm, Clausen, and Bloch--Wigner infrastructure catalogued in the preceding remarks, the Tier-A extension layer contains two self-contained algebraic and geometric modules engineered for direct upstreaming into Mathlib4:"
@@ -476,8 +495,8 @@ msgstr "Блох–Вигнер $D$ на $\\mathbb{C}\\setminus\\{0,1\\}$"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
 #, python-brace-format
-msgid "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a2$ elliptic $j$-invariants"
-msgstr "Ранг рациональной $K$-группы Бореля {code0} для сигнатур $(r_1, r_2)$ (противопоставляя $\\mathbb{Q}(\\sqrt{5})$ веса $2$ ранга $0$ $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$ и кубическому $(1,1)$ ранга $1$), значения Жонкьера $B_3$ в корнях пятой степени, пятиступенчатая фильтрация {code1} и нецелочисленность эллиптических $j$-инвариантов $50a1/50a2$"
+msgid "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a3$ elliptic $j$-invariants"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:4
 msgid "Borromean rings $\\mathcal{B}_3$ (per ideal regular octahedron $= 4$ tetrahedra of shape $i$)"
@@ -554,9 +573,17 @@ msgstr "усл."
 msgid "constrained 5-term Suslin--Rogers generator $(x, y, y/x, (1-x^{-1})/(1-y^{-1}), (1-x)/(1-y))$"
 msgstr "пятичленный образующий Суслина--Роджерса с ограничениями $(x, y, y/x, (1-x^{-1})/(1-y^{-1}), (1-x)/(1-y))$"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
 msgid "Content"
 msgstr "Содержание"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md:9
+msgid "Conversely, these five points lie on the circle if $x$ does."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
 msgid "Core formalised result"
@@ -570,7 +597,9 @@ msgstr "Основной математический охват"
 msgid "Definition"
 msgstr "Определение"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1
 msgid "Definition / theorem"
 msgstr "Определение / теорема"
 
@@ -614,10 +643,6 @@ msgstr "Каждое тождество является полиномиаль�
 msgid "Each Mathlib gap forms a scoped task. The $\\mathrm{Cl}_2$ filler defines a single function as a {code0}. It provides two unconditional boundary lemmas. Four sketched extensions require Fourier-series infrastructure. This pattern extends to:"
 msgstr "Каждый пробел Mathlib образует ограниченную задачу. Заполнитель для $\\mathrm{Cl}_2$ определяет единственную функцию как {code0}. Он даёт две безусловные граничные леммы. Четыре намеченных расширения требуют инфраструктуры рядов Фурье. Эта схема распространяется на:"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:9
-msgid "Each term $\\log a \\cdot d\\log b$ contributes $a \\otimes b$ to the symbol. Alternating gives $a \\wedge b$, and the four terms give $S(x,y)$. The same rule applied to $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ gives $u \\wedge (1-u) = \\delta[u]$, which is why $\\delta$ is the right map to compare against."
-msgstr "Каждый член $\\log a \\cdot d\\log b$ вносит в символ $a \\otimes b$. Альтернирование даёт $a \\wedge b$, а четыре члена дают $S(x,y)$. То же правило, применённое к $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$, даёт $u \\wedge (1-u) = \\delta[u]$; именно поэтому $\\delta$ — правильное отображение для сравнения."
-
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:11
 msgid "Écalle alien-derivation Leibniz rules, Borel--Watson sectorial Laplace transport bounds, and generic commutative-ring Cauchy--Binet determinant identities"
 msgstr "Правила Лейбница для чужеродных дифференцирований Экаля, оценки секториального переноса Лапласа Бореля--Ватсона и тождества Коши--Бине для определителей над произвольными коммутативными кольцами"
@@ -638,10 +663,10 @@ msgstr "Каждая закрытая теорема сводится в ядр�
 msgid "Every downstream conditional theorem exposes its exact assumptions in its type signature and admits explicit refutation lemmas when a gate fails"
 msgstr "Каждая последующая условная теорема раскрывает свои точные предположения в сигнатуре типа и допускает явные леммы опровержения, когда проверка не проходит"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:3
 #, python-brace-format
-msgid "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 904 of 920 (98.3%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 205 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 120 (58.5%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>."
-msgstr "Каждое доказательство в этой работе имеет соответствующую формализацию в Lean 4, за исключением случаев явной ссылки на внешние источники для крупных предшествующих результатов. 904 из 920 (98,3%) доказуемых утверждений (теорем, лемм, предложений, следствий) снабжены полными доказательствами в Lean; остальные несут маркер {code0} с явной библиографической ссылкой. В работе поставлено 205 собственных первичных открытых гипотез — известные внешние открытые проблемы, с которыми она связана, и гипотезы, условные относительно этих первичных, учитываются отдельно, — из которых 120 (58,5%) аксиоматизированы классами в Lean по соглашению об условных классах. Это позволяет последующим результатам сохраняться как полностью верифицированные условные теоремы. Исходные файлы Lean находятся по адресу <a0>https://github.com/litlfred/qou</a0>."
+msgid "Every proof in this paper has a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 1086 of 1101 (98.6%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 191 primary open conjectures of its own, of which 111 (58.1%) are class-axiomatised in Lean using the conditional-class convention; famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately. Downstream results then remain fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>. The Lean modules that no part of this paper names are listed, by subject, at <a1>https://litlfred.github.io/qou/en/lean/without-blocks/</a1>."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
 #, python-brace-format
@@ -673,11 +698,19 @@ msgstr "Конечные компактные квантовые метриче�
 msgid "for $(\\alpha, \\beta, \\gamma, \\delta, \\varepsilon)$ satisfying the pentagon closure relation: the five points $e^{i\\alpha}, \\dots, e^{i\\varepsilon}$ are the five arguments $x,\\ y,\\ y/x,\\ (1-x^{-1})/(1-y^{-1}),\\ (1-x)/(1-y)$ of Suslin's five-term relation. The file provides:"
 msgstr "для $(\\alpha, \\beta, \\gamma, \\delta, \\varepsilon)$, удовлетворяющих соотношению замыкания пятиугольника: пять точек $e^{i\\alpha}, \\dots, e^{i\\varepsilon}$ являются пятью аргументами $x,\\ y,\\ y/x,\\ (1-x^{-1})/(1-y^{-1}),\\ (1-x)/(1-y)$ пятичленного соотношения Суслина. Файл предоставляет:"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
-msgid "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
-msgstr "Формализует конечные полигональные вложения в $\\mathbb{R}^3$, элементарные $\\Delta$-движения (объемлющая изотопия Рейдемейстера для треугольников), геометрические замыкания кос и перекрученные ленточные кольца, отображения :refterm[аффинного конуса]{#bring-cone-tetraplectic-structure} и инварианты степени нерва Чеха для накрытий поверхностей рода $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:7
+msgid "For $x \\neq 0, 1$ the total differential of $\\mathrm{Li}_{1,1}$ is"
+msgstr ""
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:3
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:3
+msgid "For complex $x$, $y$ with $|y| < 1$ and $|xy| < 1$, none of the three arguments below lies on the cut, and"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+msgid "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#meqou-geometry-and-mass:bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:5
 msgid "Four-tier knowledge-graph directed acyclic graph"
 msgstr "Четырёхуровневый ориентированный ациклический граф знаний"
 
@@ -700,8 +733,12 @@ msgstr "Общий {code0}"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md:1
 #, python-brace-format
-msgid "General-purpose definitions and theorems that depend only on {code0}—with zero imports from project-specific physical or phenomenological namespaces—live in the standalone {code1} tier so each subgraph can be upstreamed independently."
-msgstr "Определения и теоремы общего назначения, зависящие только от {code0} — без единого импорта из проектных физических или феноменологических пространств имён, — располагаются в отдельном уровне {code1}, чтобы каждый подграф можно было независимо передать в основной репозиторий."
+msgid "General-purpose definitions and theorems that depend only on {code0} live in the standalone {code1} tier. They import nothing from the project's physical or phenomenological namespaces, so each subgraph can be upstreamed independently."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md:5
+msgid "Geometrically, two points of the circle at the same distance from $1$ are equal or conjugate. Since $x \\neq y$, it follows that $y = x^{-1}$, and $x^2 \\neq 1$. The third point is $x^{-2}$. The last two are"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:3
 msgid "Ground-ring / site generality"
@@ -742,6 +779,42 @@ msgstr "унаследовано от {code0}"
 msgid "involutive"
 msgstr "инволютивный"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:6
+msgid "Item 1, the derivative in $y$. Let $|y| < 1$ and $|xy| < 1$. Near such a $y$ the series converges uniformly, so it can be differentiated term by term:"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:13
+msgid "Item 1, the identity. The numbers $1 - y$ and $1 - xy$ have positive real part. So the arguments of two such numbers differ by less than $\\pi$, their quotient is never a negative real number or $0$, and the logarithm of the quotient is the difference of the logarithms. Hence no $f_i$ lies on the cut, and the right side is a differentiable function of $y$ on the convex set $|y| < 1$, $|xy| < 1$. Its derivative follows from $\\mathrm{Li}_2'(u) = -\\log(1-u)/u$. Since $f_1'/f_1 = f_2'/f_2 = \\frac{1}{y(1-y)}$ and $f_3'/f_3 = \\frac1y$, it is"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:19
+msgid "Item 1, the total differential. The $y$-derivative above is the coefficient of $dy$. For the coefficient of $dx$, differentiate the identity in $x$. Here $f_2$ does not depend on $x$, and $\\partial_x f_1/f_1 = \\frac{1}{x-1}$, $\\partial_x f_3/f_3 = \\frac1x$, so"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md:1
+msgid "Item 1. Let all five points lie on the circle. Then $|x| = |y| = 1$, and the last point gives $|1 - x| = |1 - y|$. For $|z| = 1$ one has $|1 - z|^2 = (1 - z)(1 - z^{-1}) = 2 - z - z^{-1}$. So $x + x^{-1} = y + y^{-1}$. Multiplying by $xy$ turns this into"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:25
+msgid "Item 2. Compare the coefficients of $y^n$. For a constant $a$, the series $\\mathrm{Li}_2(ay/(1-y))$ has the coefficient $\\sum_k \\binom{n-1}{k-1}\\frac{a^k}{k^2} = \\frac1n \\sum_k \\binom nk \\frac{a^k}{k}$. After multiplication by $n$ the claim becomes, with $a = x - 1$,"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md:11
+msgid "Item 2. The function $\\mathrm{Cl}_2$ has period $2\\pi$, so its value depends only on the point of the circle, and it is odd. By item 1 the five points have the angles $\\theta$, $-\\theta$, $-2\\theta$, $\\pi - \\theta$ and $\\theta - \\pi$. The five terms of the sum are therefore"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:25
+msgid "Item 3 is the symbol of item 1. The four terms of $S(x, y)$ are the four terms of the total differential, each $\\log a\\, d\\log b$ read as $a \\wedge b$, so $S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, as $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical fact that multiple polylogarithms of weight $2$ are combinations of values of $\\mathrm{Li}_2$ and products of logarithms. The space of the values of $\\mathrm{Li}_2$ modulo products is described <a0>in the section on depth two</a0>."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:31
+msgid "Item 3, the three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:39
+msgid "Item 3, the wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$. $\\square$"
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:12
 msgid "Kernel trust ceiling and mechanical verification invariants"
 msgstr "Потолок доверия ядру и инварианты механической верификации"
@@ -762,9 +835,21 @@ msgstr "LaurentUnits"
 msgid "Lean piece"
 msgstr "Фрагмент Lean"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md:1
+msgid "Let $\\mathrm{Cl}_2(\\theta) = \\sum_{k \\ge 1} \\sin(k\\theta)/k^2$ be the Clausen function, and consider the five arguments"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md:8
+msgid "Let $c_0, \\dots, c_4 \\in \\mathbb{R}$ be angles of these five points, and let $\\theta = c_0$. Then"
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.md:1
 msgid "Let $R$ be a commutative ring and $q \\in R^\\times$. Write $\\Delta_+ = q - 1$, $\\Delta_- = 1 - q^{-1}$, $\\Delta_2 = \\Delta_+\\Delta_-$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. Then"
 msgstr "Пусть $R$ — коммутативное кольцо и $q \\in R^\\times$. Положим $\\Delta_+ = q - 1$, $\\Delta_- = 1 - q^{-1}$, $\\Delta_2 = \\Delta_+\\Delta_-$, $h = q - q^{-1}$ и $[2] = q + q^{-1}$. Тогда"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:12
+msgid "Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/base-ring-normalisation-constraint.md:5
 msgid "Likewise $1 - \\hbar_q^{2} = (2q-1)/q^{2}$ with $\\hbar_q = 1 - q^{-1}$, and in $\\mathbb Z/7$ with $q = 4$ the three units are present while $2q - 1 = 7 = 0$. So $1/(2q-1)$, and with it $1/(1-\\hbar_q^{2})$, is not an element of $\\mathbb Z[q^{\\pm1}, (q-1)^{-1}, (q^2+1)^{-1}]$ either."
@@ -791,7 +876,8 @@ msgstr "В Mathlib отсутствует функция Клаузена"
 msgid "max $\\in$ A"
 msgstr "max $\\in$ A"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
 msgid "Missing piece"
 msgstr "Недостающий фрагмент"
 
@@ -814,6 +900,10 @@ msgstr "Невакуумность и целостность проекций"
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
 msgid "NumberTheory / AlgebraicGeometry.Motives (<a0>borel1974</a0>, <a1>kontsevich-zagier2001</a1>)"
 msgstr "NumberTheory / AlgebraicGeometry.Motives (<a0>borel1974</a0>, <a1>kontsevich-zagier2001</a1>)"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md:5
+msgid "of the five-term relation of the dilogarithm \\cite{zagier1986}, with $x, y \\in \\mathbb{C} \\setminus \\{0, 1\\}$ and $x \\neq y$."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:8
 msgid "open (Fourier-series infra)"
@@ -868,8 +958,8 @@ msgid "Pre-evaluation {code0} algebra stays rigorously separated from Archimedea
 msgstr "Алгебра {code0} до вычисления строго отделена от архимедовых пределов и точек сравнения CODATA \\cite{codata2022}/PDG \\cite{pdg2024}/AME2020 \\cite{ame2020}"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:22
-msgid "Pre-transcription functor-boundary ratchet"
-msgstr "Храповик функторной границы до транскрипции"
+msgid "Pre-transcription functor-boundary enforcement"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:9
 msgid "projection lemmas and vanishing of every Rogers pentagon relation"
@@ -879,7 +969,10 @@ msgstr "леммы о проекциях и обращение в нуль ка�
 msgid "proof needs full BlochGroup setup"
 msgstr "доказательству требуется полная настройка BlochGroup"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:4 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:7 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:8 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:4
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:4
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:7
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:8
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:4
 #, python-brace-format
 msgid "proved by {code0}"
 msgstr "доказано с помощью {code0}"
@@ -905,13 +998,13 @@ msgstr "QCalculus"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-lib-q-calculus.md:1
 #, python-brace-format
-msgid "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:"
-msgstr "QCalculus ($75$ модулей в {code0}) объединяет дискретный $q$-анализ (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), циклотомическую арифметику :refterm[кольца Хабиро]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) и функциональные уравнения квантового дилогарифма модулярного дубля с импортами, ограниченными {code1} и {code2}:"
+msgid "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#meqou-geometry-and-mass:habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-bloch-pentagon.md:1
 #, python-brace-format
-msgid "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4 alongside Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs."
-msgstr "Факторизация свободной абелевой группы на образующих проколотой прямой $F \\setminus \\{0, 1\\}$ по пятичленной пятиугольной подгруппе Суслина даёт конкретный носитель предгруппы Блоха $\\mathcal{P}(F)$ в Lean 4 наряду с комбинаторикой сложенных кристаллов типа B и шестью самостоятельными алгебраическими и гомологическими подграфами {code0}."
+msgid "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4. Alongside it sit Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:8
 #, python-brace-format
@@ -920,8 +1013,8 @@ msgstr "Повторный вывод {code0} из нечётности"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:23
 #, python-brace-format
-msgid "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically ratcheted, zero new permitted)"
-msgstr "Вещественные, комплексные и теоретико-мерные аналитические пределы ({code0}, {code1}, {code2}, {code3}) изолированы внутри {code4} (унаследованное число объектов вне границы монотонно ограничено храповиком, новые не допускаются)"
+msgid "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically bounded, zero new permitted)"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:6
 msgid "reflection / functional equation"
@@ -930,10 +1023,6 @@ msgstr "отражение / функциональное уравнение"
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:54
 msgid "Remaining content"
 msgstr "Оставшееся содержание"
-
-#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md:3
-msgid "Required are finite-type enumeration for height-6 partitions and a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; and, finally, the Bloch group formal quotient and the associated 5-term pentagon identity."
-msgstr "Требуются перечисление конечного типа для разбиений высоты 6 и предикат подкристалла Демазюра для отслеживания резонансов; функтор Каждана-Люстига, отображающий элементы в симметрическую группу; и, наконец, формальный фактор группы Блоха и связанное с ним пятичленное пятиугольное тождество."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md:26
 #, python-brace-format
@@ -966,7 +1055,8 @@ msgstr "RingTheory.PowerSeries / CategoryTheory"
 msgid "Root namespace & key sub-namespaces"
 msgstr "Корневое пространство имён и ключевые подпространства имён"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:11 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:20
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:11
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:20
 msgid "See <a0>Table 1</a0>."
 msgstr "См. <a0>Таблицу 1</a0>."
 
@@ -994,14 +1084,14 @@ msgstr "самодвойственные разбиения имеют нуле�
 msgid "Shape parameter"
 msgstr "Параметр формы"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:28
-#, python-brace-format
-msgid "Six conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, {code2}, {code3}, {code4}, and {code5}. Closing these classes requires upstream Mathlib contributions or internal formalization."
-msgstr "Шесть условных классов остаются пробелами математической инфраструктуры: {code0}, {code1}, {code2}, {code3}, {code4} и {code5}. Закрытие этих классов требует вкладов в основной репозиторий Mathlib или внутренней формализации."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:8 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:9
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:8
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:9
 msgid "sketch ansatz"
 msgstr "анзац-набросок"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md:13
+msgid "So the five-term relation on the unit circle is the duplication formula $\\mathrm{Cl}_2(2\\theta) = 2\\,\\mathrm{Cl}_2(\\theta) - 2\\,\\mathrm{Cl}_2(\\pi - \\theta)$, a relation in one angle and not in two or three. The two-parameter relation needs points off the circle and the Bloch–Wigner function."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:4
 msgid "Spence-style identities (approximately 50-100 lines of Lean)."
@@ -1009,8 +1099,8 @@ msgstr "Тождества в духе Спенса (приблизительн�
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:9
 #, python-brace-format
-msgid "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Nest, and Tsygan \\cite{bressler-nest-tsygan2002a} and Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002}."
-msgstr "Этап {code0} ({code1}, {code2}): сплетённая цель до слоя, линейная над {code3}, {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), киральное гербовое препятствие {code11} по Бресслеру, Несту и Цыгану \\cite{bressler-nest-tsygan2002a} и Бресслеру, Гороховскому, Несту и Цыгану \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (в отличие от симметричной реконструкции компактных групп по Доплихеру, Хаагу и Робертсу \\cite{doplicher-haag-roberts1971} и Доплихеру и Робертсу \\cite{doplicher-roberts1989,doplicher-roberts1990}), категорные расщепления весов Дирака уровня {code12} {code13}, нечётные квадраты Дольбо--Дирака на бипроизведениях {code14} (алгебраические квадраты Дирака по Партасарати \\cite{parthasarathy1972} и Костанту \\cite{kostant1999}), категорные $q$-антисимметризаторы Вороновича--Гекке {code15} и {code16}, реализующий {code17} на $N \\mapsto R[X]/((X;X)_N)$ по Хабиро \\cite{habiro2004cyclotomic,habiro2002}."
+msgid "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002-sl2}."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:7
 #, python-brace-format
@@ -1019,8 +1109,8 @@ msgstr "Этап {code0} ({code1}): чистый сплетённый монои
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:8
 #, python-brace-format
-msgid "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000}, Bruguières and Virelizier \\cite{bruguieres-virelizier2008}, and Bruguières and Natale \\cite{bruguieres-natale2011}."
-msgstr "Этап {code0} ({code1}): безкольцевая факторизация наблюдаемого фактора по hom-множествам {code2} (операциональная эквивалентность по Пирону \\cite{piron1976}) и модуляризация тензорных конгруэнций {code3} по Брюгьеру \\cite{bruguieres2000}, Брюгьеру и Вирелизье \\cite{bruguieres-virelizier2008} и Брюгьеру и Натале \\cite{bruguieres-natale2011}."
+msgid "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000} and Bruguières and Natale \\cite{bruguieres-natale2011}, with the modularity of the centre after Bruguières and Virelizier \\cite{bruguieres-virelizier2008}."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:10
 #, python-brace-format
@@ -1031,7 +1121,10 @@ msgstr "Этапы {code0}--{code1} ({code2}, {code3}): {code4} связывае
 msgid "Standard kernel axiom ceiling"
 msgstr "Стандартный потолок аксиом ядра"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:3 folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:3
+#: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
 msgid "Status"
 msgstr "Статус"
 
@@ -1039,7 +1132,8 @@ msgstr "Статус"
 msgid "structural carrier + class hooks"
 msgstr "структурный носитель + хуки классов"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:3 folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:8
+#: folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:3
+#: folio/meqou-annexes/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:8
 #, python-brace-format
 msgid "structure {code0}"
 msgstr "структура {code0}"
@@ -1056,7 +1150,9 @@ msgstr "существенно — фактор свободной абелев�
 msgid "Substantial. Requires a Riemann-sum argument with a uniform error bound as $q \\to 1$."
 msgstr "Существенно. Требуется рассуждение с суммами Римана с равномерной оценкой погрешности при $q \\to 1$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:1
 msgid "Substantive work needed"
 msgstr "Требуется существенная работа"
 
@@ -1069,7 +1165,8 @@ msgstr "сокращение по слагаемым, с помощью {code0}"
 msgid "Suslin map"
 msgstr "Отображение Суслина"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:5 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:5
 msgid "Suslin map $K_3^{\\mathrm{ind}}(\\mathbb{C}) \\to \\mathbb{R}$"
 msgstr "Отображение Суслина $K_3^{\\mathrm{ind}}(\\mathbb{C}) \\to \\mathbb{R}$"
 
@@ -1094,22 +1191,21 @@ msgstr "Целевое пространство имён Mathlib4"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md:3
 #, python-brace-format
-msgid "The {code0} typeclass is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously."
-msgstr "Класс типов {code0} — это параметрический класс Lean, объединяющий массовые аналоги трёх проверок «сначала формализовать» для функции-кандидата {code1} $w(q)$: устойчивость якоря, тень при $q=1$ и проверку направления. Построение экземпляра {code2} требует одновременного прохождения этих трёх массовых проверок."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md:3
-#, python-brace-format
-msgid "The {code0} typeclass is the parametric Lean class that bundles three of the four formalize-first gates for a kernel candidate $F(q)$: radius of convergence, the $q=1$ shadow, and direction sanity. Instantiating {code1} is equivalent to clearing these three gates simultaneously."
-msgstr "Класс типов {code0} — это параметрический класс Lean, объединяющий три из четырёх проверок «сначала формализовать» для ядра-кандидата $F(q)$: радиус сходимости, тень при $q=1$ и проверку направления. Построение экземпляра {code1} равносильно одновременному прохождению этих трёх проверок."
+msgid "The :defterm[{code0} typeclass]{#mass-side-kernel-formalize-first-gates} is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:1
 #, python-brace-format
-msgid "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}—with zero premature {code1} divisions or real-number imports—realises that mathematical stratification directly in the type system:"
-msgstr "Категорный функтор транскрипции $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ <a0>квантовой наблюдаемой вселенной</a0> отображает морфизмы <a1>квантовой вселенной</a1> в линейные эндоморфизмы над коммутативным базовым кольцом $R$ в духе Маклейна (<a2>maclane1971</a2>) и Гротендика (<a3>grothendieck1966</a3>) до какого-либо вещественного или комплексного вычисления. В Lean 4 обеспечение {code0} — без единого преждевременного деления {code1} или импорта вещественных чисел — реализует эту математическую стратификацию непосредственно в системе типов:"
+msgid "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}, with no premature {code1} divisions or real-number imports, realises that mathematical stratification directly in the type system:"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:1
 msgid "The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed."
 msgstr "Конструкция представляет собой задание образующими и соотношениями, поэтому нужно проверить две вещи: что соотношения являются корректно построенными элементами свободной группы и что общие факты о факторах абелевых групп дают заявленную структуру."
+
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:15
+msgid "The figure-eight knot, the Whitehead link and the Borromean rings have ideal triangulations whose shapes are roots of unity. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:1
 #, python-brace-format
@@ -1120,6 +1216,14 @@ msgstr "Файл <a0>{code0}</a0> закрывает три пробела Mathl
 #, python-brace-format
 msgid "The file <a0>{code0}</a0> provides three unconditional additions for Mathlib (see <a1>Table 1</a1>): (A) a concrete {code1}-based complex dilogarithm {code2}, a candidate for {code3} / {code4}; (B) {code5}, built from {code6} and {code7}; and (C) the Clausen reflection identity $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$, an unconditional Lean theorem."
 msgstr "Файл <a0>{code0}</a0> предоставляет три безусловных дополнения для Mathlib (см. <a1>Таблицу 1</a1>): (A) конкретный комплексный дилогарифм {code2} на основе {code1}, кандидат для {code3} / {code4}; (B) {code5}, построенный из {code6} и {code7}; и (C) тождество отражения Клаузена $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$ — безусловную теорему Lean."
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:23
+msgid "The first identity is the classical weight-$2$ depth reduction \\cite[§1.1, §3.1]{gangl2016-weight4}: it expresses the depth-$2$ function through the classical dilogarithm. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The first two arguments can lie outside the unit disc, where the series of $\\mathrm{Li}_2$ diverges, so there the branch is needed."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md:3
+msgid "The five extensions are finite-type enumeration for height-6 partitions; a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; the Bloch group formal quotient; and its 5-term pentagon identity. The last one is <a0>proved on the unit circle</a0>."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md:1
 msgid "The five required Mathlib extensions are consolidated into a single synthesis class."
@@ -1157,18 +1261,17 @@ msgstr "Файл Lean содержит следующие определения
 msgid "The Lean library file <a0>{code0}</a0> provides the {code1} series definition and the boundary/volume carriers; the integral-side definition, the derivative {code2}, and the series–integral bridge (the classical Zagier identity) are machine-proved in <a1>{code3}</a1> (fundamental theorem of calculus plus an Abel-regularised assembly). Building on this infrastructure, the figure-eight case of the Kashaev–Murakami–Murakami volume conjecture — the limit $(2\\pi/N)\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3) = \\mathrm{Vol}(4_1)$ — is itself machine-proved, in <a2>{code4}</a2> by a Riemann-sum squeeze of the Kashaev log-sum against the Clausen primitive, with the exact transcendental target $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$."
 msgstr "Библиотечный файл Lean <a0>{code0}</a0> предоставляет определение ряда {code1} и носители границы/объёма; определение через интеграл, производная {code2} и мост «ряд–интеграл» (классическое тождество Загира) машинно доказаны в <a1>{code3}</a1> (основная теорема анализа плюс сборка с регуляризацией по Абелю). На основе этой инфраструктуры случай восьмёрки гипотезы об объёме Кашаева–Мураками–Мураками — предел $(2\\pi/N)\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3) = \\mathrm{Vol}(4_1)$ — сам машинно доказан в <a2>{code4}</a2> зажатием римановых сумм логарифмической суммы Кашаева примитивом Клаузена, с точной трансцендентной целью $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:21
-#, python-brace-format
-msgid "The Lean proof does the same. {code0}, {code1} and {code2} package the three arguments with their complements; their defining equations are the three ring identities, proved by {code3}. {code4} expands bilinearly and cancels with {code5}. {code6} is the torsion step. $\\square$"
-msgstr "Доказательство в Lean устроено так же. {code0}, {code1} и {code2} упаковывают три аргумента вместе с их дополнениями; их определяющие уравнения — три кольцевых тождества, доказанные с помощью {code3}. {code4} раскрывается билинейно и сокращается с помощью {code5}. {code6} — шаг кручения. $\\square$"
-
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:9
-msgid "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers hyperbolic-knot contributions in the framework. Their shape parameters are roots of unity."
-msgstr "Логарифм $\\log|z|$ обращается в нуль на единичной окружности. Это ограничение охватывает вклады гиперболических узлов в рамках данной конструкции. Их параметры формы являются корнями из единицы."
+msgid "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers the figure-eight knot, the Whitehead link and the Borromean rings, whose shape parameters are roots of unity."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:56
 msgid "The open content comprises two tasks:"
 msgstr "Открытое содержание включает две задачи:"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md:5
+msgid "The other extensions need substantial upstream formalisation. The scaffolding isolates them, so the mass-tower derivation can proceed conditionally."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.md:3
 #, python-brace-format
@@ -1184,24 +1287,20 @@ msgid "The quotient has the claimed structure. Let $R$ be the subgroup generated
 msgstr "Фактор обладает заявленной структурой. Пусть $R$ — подгруппа, порождённая всеми пятичленными элементами. Подгруппа абелевой группы нормальна, поэтому $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)/R$ — абелева группа, а проекция $[z] \\mapsto [z] + R$ — аддитивный гомоморфизм. Каждый пятичленный элемент лежит в $R$ и потому проецируется в $0$; это и есть утверждение о том, что пятичленное соотношение выполняется в факторе. Универсальное свойство — стандартное для факторов: гомоморфизм $f$ в абелеву группу $G$, обращающийся в нуль на $R$, пропускается через проекцию, и факторизация единственна, поскольку проекция сюръективна. Так как $R$ порождена пятичленными элементами, достаточно, чтобы $f$ обращалось в нуль на них; именно так на практике проверяют, что функция вроде дилогарифма Блоха--Вигнера спускается на фактор. Соотношения не пусты: $(x, y) = (2, 3)$ — пара Роджерса в любом поле характеристики нуль, с производными аргументами $3/2$, $3/4$, $1/2$."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:39
-msgid "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$</a0> specifies the convergence"
-msgstr "Соотношение <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ при $\\tau_{\\mathrm{arch}}$</a0> задаёт сходимость"
+msgid "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$</a0> specifies the convergence"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:3
 msgid "The relations are well-formed. The generators of $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)$ are symbols $[z]$ with $z \\in F \\setminus \\{0, 1\\}$, the arguments at which the dilogarithm relations are defined. A Rogers pair is $(x, y)$ with $x, y \\in F \\setminus \\{0, 1\\}$ and $x \\ne y$, and its five-term element is"
 msgstr "Соотношения корректно построены. Образующие $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)$ — это символы $[z]$ с $z \\in F \\setminus \\{0, 1\\}$, т. е. аргументы, при которых определены соотношения для дилогарифма. Пара Роджерса — это $(x, y)$ с $x, y \\in F \\setminus \\{0, 1\\}$ и $x \\ne y$, и её пятичленный элемент есть"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:11
+msgid "The same identity holds for formal power series in $y$ over any commutative $\\mathbb{Q}$-algebra $A$ and any $x \\in A$, with $\\frac{1}{1-y} = \\sum_n y^n$."
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:61
 msgid "The structural scaffolding for these tasks is complete."
 msgstr "Структурный каркас для этих задач завершён."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:3
-msgid "The symbol of $\\mathrm{Li}_{1,1}$. Differentiate the series term by term. In $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. In $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Rewriting both in logarithmic differentials gives"
-msgstr "Символ $\\mathrm{Li}_{1,1}$. Продифференцируем ряд почленно. По $y$: $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. По $x$: $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Переписывание обоих выражений в логарифмических дифференциалах даёт"
-
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:11
-msgid "The three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:"
-msgstr "Три аргумента как единицы. Всё вычисление происходит в свободной абелевой группе, порождённой $x$, $y$, $1-x$, $1-y$, $1-xy$ и $-1$, поэтому сначала запишем каждый аргумент $f$ и его дополнение $1-f$ как произведения этих элементов:"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:52
 #, python-brace-format
@@ -1213,15 +1312,7 @@ msgstr "Три хука классов предоставляют именова
 msgid "The Tier-B pure-mathematics layer decomposes into six standalone {code0} targets ({code1} {code2} modules in {code3}, sharing {code4} alongside {code5} and cross-paper {code6}) engineered for independent publication on the Lean Reservoir index. Every package compiles with {code7}, depends exclusively on {code8} and preceding pure-mathematics targets, and carries zero upward imports into {code9}:"
 msgstr "Уровень B чистой математики разлагается на шесть самостоятельных целей {code0} ({code1} модулей {code2} в {code3}, разделяющих {code4} наряду с {code5} и межстатейным {code6}), спроектированных для независимой публикации в индексе Lean Reservoir. Каждый пакет компилируется с {code7}, зависит исключительно от {code8} и предшествующих целей чистой математики и не содержит ни одного восходящего импорта в {code9}:"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:15
-msgid "The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap."
-msgstr "Ограничение на единичную окружность поддерживает цепочку Блоха-Вигнера для гиперболических узлов. Каждый гиперболический узел, вложимый в :refterm[поверхность Бринга]{#brings-surface}, имеет параметры формы на единичной окружности. Общее расширение $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ остаётся открытым пробелом Mathlib."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:19
-msgid "The wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
-msgstr "Вычисление внешнего произведения. Разложим каждое $\\delta[f_i] = f_i \\wedge (1-f_i)$ билинейно по указанному выше базису, используя $a\\wedge a = 0$ и $b\\wedge a = -a\\wedge b$. Большинство членов сокращается между $\\delta[f_1]$, $-\\delta[f_2]$ и $-\\delta[f_3]$: каждый член, содержащий $y\\wedge(1-y)$, $y\\wedge(1-xy)$ или $(-1)\\wedge(1-y)$, встречается дважды с противоположными знаками. Остаётся $S(x,y)$ плюс единственный член $(-1)\\wedge(1-xy)$, происходящий из знака $f_1$. Этот остаток является $2$-кручением: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:7
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:16
 msgid "Then"
 msgstr "Тогда"
 
@@ -1229,26 +1320,13 @@ msgstr "Тогда"
 msgid "Theorems perform genuine algebraic or order-theoretic deduction rather than returning an assumed conclusion verbatim"
 msgstr "Теоремы выполняют подлинный алгебраический или порядковый вывод, а не возвращают дословно предположенное заключение"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:1
-msgid "There are two steps: read off the symbol of $\\mathrm{Li}_{1,1}$, then check that the three dilogarithm symbols add up to it."
-msgstr "Шагов два: прочитать символ $\\mathrm{Li}_{1,1}$, затем проверить, что три символа дилогарифмов в сумме дают его."
-
 #: folio/meqou-annexes/appendix-formalisation-notes/base-ring-normalisation-constraint.md:7
 msgid "These are statements about the ring layer. They do not refute such factors at a real value of $q$; they say which localisation a formula containing them requires."
 msgstr "Это утверждения об уровне колец. Они не опровергают такие множители при вещественном значении $q$; они указывают, какую локализацию требует содержащая их формула."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:17
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:37
 msgid "These are the only ring identities used, and each is one line of arithmetic with the given units."
 msgstr "Это единственные используемые кольцевые тождества, и каждое из них — одна строка арифметики с данными единицами."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md:5
-msgid "These extensions demand substantial upstream formalisation. The current scaffolding successfully isolates them, allowing the mass-tower derivation to proceed conditionally."
-msgstr "Эти расширения требуют существенной формализации в основном репозитории. Текущий каркас успешно их изолирует, позволяя выводу массовой башни продвигаться условно."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md:5
-#, python-brace-format
-msgid "This bundles the radius-of-convergence, $q=1$ shadow, and direction-sanity checks into a single step for Lean. It operationalises the pre-flight checklist. The $\\S 4(a)$ field encodes the <a0>radius-of-convergence conjecture</a0> as a test condition; the class defines the checklist and does not assert that conjecture. The fourth invariant, bar-evenness, is not a field of the class: it is a structural identity in {code0}, proved separately. The composition theorem lifts the bundle into the individual gate classes."
-msgstr "Это объединяет проверки радиуса сходимости, тени при $q=1$ и направления в единый шаг для Lean. Тем самым операционализируется предварительный контрольный список. Поле $\\S 4(a)$ кодирует <a0>гипотезу о радиусе сходимости</a0> как условие проверки; класс задаёт контрольный список и не утверждает эту гипотезу. Четвёртый инвариант, бар-чётность, не является полем класса: это структурное тождество в {code0}, доказанное отдельно. Теорема о композиции поднимает набор до отдельных классов проверок."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:20
 msgid "This construction defers the explicit enumeration of pentagon relations and the proof of the quotient group universal property."
@@ -1256,65 +1334,78 @@ msgstr "Эта конструкция откладывает явное пере
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:22
 #, python-brace-format
-msgid "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3>, and <a4>{code3}</a4>."
-msgstr "Эта конструкция делает явными значения Блоха-Вигнера, используемые в цепочке $\\alpha_{\\text{EM}}$: носители Lean заменяют непрозрачные ссылки. Она не делает цепочку безусловной, поскольку цепочка проходит через гипотетическую <a0>аддитивную форму нулевой моды Бринга</a0>. Конструкция ссылается на $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ и $\\mathrm{Vol}(\\mathcal{B}_3)$ через эти носители в <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> и <a4>{code3}</a4>."
+msgid "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, and <a3>{code2}</a3>."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:37
 msgid "This file isolates the $\\mathrm{Cl}_2$ filler to support the $\\alpha_{\\text{EM}}$ and figure-8 chains."
 msgstr "Этот файл изолирует заполнитель для $\\mathrm{Cl}_2$, чтобы поддержать цепочки $\\alpha_{\\text{EM}}$ и восьмёрки."
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:19
-msgid "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization."
-msgstr "Этот заполнитель назначает каждому значению Блоха-Вигнера в цепочке $\\alpha_{\\text{EM}}$ явный носитель Lean. Математическая иерархия $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ полностью заполнена. Содержательная математическая часть ожидает формализации."
+msgid "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. Each level of the hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ has a Lean carrier. The substantive theorems relating the levels are not yet formalised."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:10
-msgid "This function evaluates the imaginary part of the dilogarithm on the unit circle. It dictates standard hyperbolic volume formulas:"
-msgstr "Эта функция вычисляет мнимую часть дилогарифма на единичной окружности. Она определяет стандартные формулы гиперболических объёмов:"
+msgid "This function evaluates the imaginary part of the dilogarithm on the unit circle. It gives the standard hyperbolic volume formulas:"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:1
+msgid "This section uses <a0>Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower</a0>."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md:32
 msgid "Thomae--Jackson $q$-derivatives and $q$-integrals, Gaussian binomials, Habiro cyclotomic ring homomorphisms and Newton ladders, Faddeev modular-double quantum dilogarithm uniqueness and cyclic $\\zeta(4)$ ring bridges"
 msgstr "$q$-производные и $q$-интегралы Томе--Джексона, гауссовы биномиальные коэффициенты, гомоморфизмы циклотомического кольца Хабиро и лестницы Ньютона, единственность квантового дилогарифма модулярного дубля Фаддеева и циклические кольцевые мосты $\\zeta(4)$"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:28
+#, python-brace-format
+msgid "Three conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, and {code2}. Closing these classes requires upstream Mathlib contributions or internal formalization."
+msgstr ""
+
 #: folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md:5
 #, python-brace-format
-msgid "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. This infrastructure evaluates future candidates through a unified Lean class-instance attempt."
-msgstr "Три параметрических класса реализуют проверки устойчивости якоря, тени при $q=1$ (открытый категорный пробел) и направления для массовой стороны; бар-чётный инвариант — структурное тождество, доказанное отдельно, и не является полем набора. Проверка направления использует аддитивный порог. Тень при $q=1$ использует параметр {code0}, чтобы учесть гипотетические якоря. Эта инфраструктура оценивает будущих кандидатов через единую попытку построения экземпляра класса Lean."
+msgid "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. A future candidate is tested by attempting to instantiate this one class."
+msgstr ""
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:25
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:27
 #, python-brace-format
 msgid "Tier 0 — {code0} and {code1} foundation. Commutative algebra, monoidal and rigid categories, representation theory, algebraic topology, measure theory, and analytic special functions imported from {code2}, paired with the standalone package {code3} supplying confluent Gröbner--Shirshov normal forms ({code4})."
 msgstr "Уровень 0 — основа {code0} и {code1}. Коммутативная алгебра, моноидальные и жёсткие категории, теория представлений, алгебраическая топология, теория меры и аналитические специальные функции, импортируемые из {code2}, в паре с самостоятельным пакетом {code3}, предоставляющим конфлюэнтные нормальные формы Грёбнера--Ширшова ({code4})."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:26
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:28
 #, python-brace-format
 msgid "Tier A — {code0} core staging library ($295$ modules). Top-level Lake target {code1} containing general-purpose theorems engineered for upstream {code2} namespaces: Laurent polynomial unit groups $\\mathbb{Z}[q,q^{-1}]^\\times = \\{\\pm q^m\\}$, Clausen and Bloch--Wigner dilogarithm identities, piecewise-linear polygonal links, categorical polynomial jets ({code3}), Grothendieck--Berthelot divided-power Hurwitz series ({code4}), Borel $K$-rank and motivic period filtrations ({code5}), $R$-module spectral sequences ({code6}), cubical Serre fibrations ({code7}), and Grothendieck-site torsor gerbes ({code8}, {code9})."
 msgstr "Уровень A — основная промежуточная библиотека {code0} ($295$ модулей). Цель Lake верхнего уровня {code1}, содержащая теоремы общего назначения, спроектированные для пространств имён {code2} в основном репозитории: группы единиц многочленов Лорана $\\mathbb{Z}[q,q^{-1}]^\\times = \\{\\pm q^m\\}$, тождества для дилогарифмов Клаузена и Блоха--Вигнера, кусочно-линейные полигональные зацепления, категорные полиномиальные джеты ({code3}), ряды Гурвица разделённых степеней Гротендика--Бертло ({code4}), $K$-ранг Бореля и мотивные фильтрации периодов ({code5}), спектральные последовательности $R$-модулей ({code6}), кубические расслоения Серра ({code7}) и гербы торсоров на сайтах Гротендика ({code8}, {code9})."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:27
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:29
 #, python-brace-format
 msgid "Tier B — Six standalone Reservoir community libraries ($1{,}465$ modules). Top-level Lake targets {code0} ($75$), {code1} ($24$), {code2} ($19$), {code3} ($37$), {code4} ($532$), and {code5} ($778$), ordered acyclically in {code6} with zero upward imports into {code7}."
 msgstr "Уровень B — шесть самостоятельных общественных библиотек Reservoir ($1{,}465$ модулей). Цели Lake верхнего уровня {code0} ($75$), {code1} ($24$), {code2} ($19$), {code3} ($37$), {code4} ($532$) и {code5} ($778$), упорядоченные ациклически в {code6} без единого восходящего импорта в {code7}."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:28
+#: folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md:30
 #, python-brace-format
-msgid "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import ratchet capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted)."
-msgstr "Уровень C — категорное ядро {code0} ($2{,}349$ модулей) и архимедова граница сравнения {code1} ($402$ модуля). Конструкции до вычисления над произвольными коммутативными кольцами {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) отделены от вещественных и комплексных аналитических вычислений ({code16}) автоматическим храповиком импортов, ограничивающим число унаследованных модулей с вещественными импортами вне {code17} величиной $\\le 377$ ($0$ новых добавлений не допускается)."
+msgid "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import boundary capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted)."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
 msgid "Tier-A module"
 msgstr "Модуль уровня A"
 
-#. Title of note block "def:q-beta-bar-even-kernel-typeclass"
-#: folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.ts:7
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:62
 msgctxt "title"
-msgid "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt"
-msgstr "Единый класс типов «сначала формализовать» $\\mathfrak{Q}_\\beta$ — объединение трёх проверок §4 (радиус сходимости, тень при $q=1$, проверка направления) в один параметрический класс типов Lean, так что любой будущий кандидат в ядра $F(q)$ становится единственной попыткой построения экземпляра класса"
+msgid "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs"
+msgstr "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt"
 
 #. Title of note block "rem:bloch-wigner-mathlib-filler"
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.ts:8
 msgctxt "title"
 msgid "Bloch-Wigner dilogarithm $D$ on the unit circle — repo-internal Mathlib filler"
 msgstr "Дилогарифм Блоха-Вигнера $D$ на единичной окружности — внутренний заполнитель Mathlib в репозитории"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:40
+msgctxt "title"
+msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
+msgstr "Аппарат дилогарифмов Клаузена и Блоха--Вигнера"
 
 #. Title of remark block "rem:clausen-function-mathlib-filler"
 #: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.ts:5
@@ -1382,8 +1473,8 @@ msgctxt "title"
 msgid "Data table from prop:type-b-folded-crystal-combinatorics"
 msgstr "Таблица данных из prop:type-b-folded-crystal-combinatorics"
 
-#. Title of caveat block "rem:mass-tower-deeper-fillers"
-#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.ts:40
+#. Title of status block "rem:mass-tower-deeper-fillers"
+#: folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.ts:41
 msgctxt "title"
 msgid "Deeper conditional-class fillers: Term-7 enumeration, Demazure sub-crystals, KL classical limit, BlochGroup carrier, $\\mathrm{Cl}_2$ pentagon"
 msgstr "Более глубокие заполнители условных классов: перечисление члена 7, подкристаллы Демазюра, классический предел KL, носитель BlochGroup, пятиугольник для $\\mathrm{Cl}_2$"
@@ -1394,11 +1485,15 @@ msgctxt "title"
 msgid "Dependency graph and module inventory of the six standalone Lean 4 Reservoir community libraries"
 msgstr "Граф зависимостей и перечень модулей шести самостоятельных общественных библиотек Reservoir для Lean 4"
 
-#. Title of chapter block "app:formalisation-notes"
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:15
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:4
 msgctxt "title"
 msgid "Formal Verification Architecture, MathlibExt, and Reservoir Libraries"
 msgstr "Архитектура формальной верификации, MathlibExt и библиотеки Reservoir"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:19
+msgctxt "title"
+msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
+msgstr "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра"
 
 #. Title of note block "rem:commring-constructivist-trust-boundary"
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.ts:5
@@ -1436,6 +1531,12 @@ msgstr "Доказательство редукции Li_{1,1} на уровне
 msgctxt "title"
 msgid "Proof of the upstream Mathlib additions"
 msgstr "Доказательство дополнений к Mathlib для основного репозитория"
+
+#. Title of proof block "prf:cl2-pentagon-unit-circle"
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.ts:5
+msgctxt "title"
+msgid "Proof: the five-term relation on the unit circle is the duplication formula"
+msgstr ""
 
 #. Title of status block "prop:q-step-identities"
 #: folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.ts:6
@@ -1485,6 +1586,12 @@ msgctxt "title"
 msgid "Table 3 from rem:bloch-wigner-mathlib-filler"
 msgstr "Таблица 3 из rem:bloch-wigner-mathlib-filler"
 
+#. Title of status block "prop:cl2-pentagon-unit-circle"
+#: folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.ts:5
+msgctxt "title"
+msgid "The five-term relation on the unit circle is the duplication formula of the Clausen function"
+msgstr ""
+
 #. Title of remark block "rem:three-substantive-mathlib-fillers"
 #: folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.ts:5
 msgctxt "title"
@@ -1504,6 +1611,16 @@ msgctxt "title"
 msgid "Tier-A Mathlib4 upstreaming additions: Laurent units and piecewise-linear polygonal links"
 msgstr "Дополнения уровня A для передачи в основной репозиторий Mathlib4: лорановы единицы и кусочно-линейные полигональные зацепления"
 
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:33
+msgctxt "title"
+msgid "Tier-A MathlibExt core upstreaming subgraphs"
+msgstr "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий"
+
+#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:79
+msgctxt "title"
+msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
+msgstr "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir"
+
 #. Title of note block "prop:upstream-mathlib-additions"
 #: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions.ts:5
 msgctxt "title"
@@ -1513,8 +1630,8 @@ msgstr "Дополнения к Mathlib для основного репозит
 #. Title of note block "prop:li11-depth-reduction"
 #: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.ts:5
 msgctxt "title"
-msgid "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol"
-msgstr "Редукция глубины веса 2 для $\\mathrm{Li}_{1,1}$ на уровне символа"
+msgid "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$"
+msgstr ""
 
 #. Title of status block "rem:base-ring-normalisation-constraint"
 #: folio/meqou-annexes/appendix-formalisation-notes/base-ring-normalisation-constraint.ts:6
@@ -1544,8 +1661,8 @@ msgid "ToricConicOpt ($19$ modules under {code0}) provides solver-external linea
 msgstr "ToricConicOpt ($19$ модулей в {code0}) обеспечивает независимую от решателей сертификацию линейного, полуопределённого и торического целочисленного программирования над произвольными линейно упорядоченными полями в {code1} (<a0>gatermann-parrilo2004</a0>, <a1>conti-traverso1991</a1>, <a2>sturmfels-thomas1997</a2>):"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:23
-msgid "Transcendental boundary ratchet"
-msgstr "Храповик трансцендентной границы"
+msgid "Transcendental boundary isolation"
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md:29
 msgid "TwistedFrobeniusHopf"
@@ -1560,7 +1677,16 @@ msgstr "TwistedFrobeniusHopf ($24$ модуля в {code0}) формализуе
 msgid "Type-$A_{n-1}$ Iwahori--Hecke algebras, Kang--Lee--Lee--Oh Gröbner--Shirshov normal forms, Markov trace radical and $TL_n(q)$ Catalan quotient, integral Jucys--Murphy symmetric centers, Young--Hoefsmit seminormal matrices and $q$-factorial Schur products"
 msgstr "Алгебры Ивахори--Гекке типа $A_{n-1}$, нормальные формы Грёбнера--Ширшова Канга--Ли--Ли--О, радикал следа Маркова и каталанов фактор $TL_n(q)$, целочисленные симметрические центры Юциса--Мёрфи, полунормальные матрицы Юнга--Хуфсмита и произведения Шура $q$-факториалов"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:3 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:5 folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:6 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:5 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:6 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:7
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:3
+msgid "unconditional"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:3
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:6
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:5
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:6
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:7
 msgid "unconditional def"
 msgstr "безусловное опр."
 
@@ -1572,10 +1698,6 @@ msgstr "Безусловное определение с использован�
 #: folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:3
 msgid "Unconditional definition; convergence on closed unit disk implicit."
 msgstr "Безусловное определение; сходимость на замкнутом единичном круге подразумевается."
-
-#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:3
-msgid "unconditional, no longer opaque"
-msgstr "безусловно, больше не непрозрачно"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.md:7
 msgid "Under the bar involution $q \\mapsto q^{-1}$, $\\Delta_+ \\mapsto -\\Delta_-$, $\\Delta_- \\mapsto -\\Delta_+$, $\\Delta_2 \\mapsto \\Delta_2$ and $h \\mapsto -h$."
@@ -1596,10 +1718,11 @@ msgid "Unproved mathematical or physical hypotheses encoded as explicit {code0} 
 msgstr "Недоказанные математические или физические гипотезы, закодированные как явные связыватели {code0} или {code1}, несущие уравнения с кванторами по параметрам, а не заглушки-константы {code2}"
 
 #: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:1
-msgid "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index. Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and"
-msgstr "Используем соглашение Гончарова $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, где первый аргумент стоит при меньшем индексе. Пусть $R$ — коммутативное кольцо, в котором $x$, $y$, $1-x$, $1-y$ и $1-xy$ являются единицами. Обозначим через $\\delta[u] = u \\wedge (1-u)$ отображение Дена–Суслина в $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$ и положим"
+msgid "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index, and let $\\mathrm{Li}_2$ be the principal branch of the dilogarithm on $\\mathbb{C} \\setminus [1, \\infty)$."
+msgstr ""
 
-#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1
+#: folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
 msgid "Used by"
 msgstr "Используется в"
 
@@ -1612,9 +1735,13 @@ msgstr "Инвариант верификации"
 msgid "where {code0} carries the pre-Bloch elements ({code1} and {code2}) and {code3} is the {code4} of the constrained five-term Suslin--Rogers pentagon generators ({code5}). The quotient inherits an {code6} structure from {code7} in Mathlib, carries the canonical additive projection {code8}, satisfies the quotient universal property ({code9}), and annihilates every constrained Rogers generator ({code10}). The Bloch group $B(F)$ proper is the kernel of $\\mathcal{P}(F) \\to \\Lambda^2 F^{\\times}$, $[z] \\mapsto z \\wedge (1 - z)$ \\cite{suslin1991}; this quotient is its ambient group, not $B(F)$ itself."
 msgstr "где {code0} несёт пред-блоховские элементы ({code1} и {code2}), а {code3} есть {code4} пятичленных пятиугольных образующих Суслина--Роджерса с ограничениями ({code5}). Фактор наследует структуру {code6} от {code7} в Mathlib, несёт каноническую аддитивную проекцию {code8}, удовлетворяет универсальному свойству фактора ({code9}) и аннулирует каждый образующий Роджерса с ограничениями ({code10}). Собственно группа Блоха $B(F)$ есть ядро отображения $\\mathcal{P}(F) \\to \\Lambda^2 F^{\\times}$, $[z] \\mapsto z \\wedge (1 - z)$ \\cite{suslin1991}; данный фактор является её объемлющей группой, а не самой $B(F)$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md:22
-msgid "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical $q = 1$ counterpart of the generation step in <a0>the depth-2 identification</a0>."
-msgstr "что выражает функцию глубины $2$ через классический дилогарифм \\cite[§1.1, §3.1]{gangl2016-weight4}. Соглашение существенно: при обратном порядке аргументов $\\mathrm{Li}_{1,1}$ формула неверна. Аналитическое тождество цитируется. Символьное тождество — это та часть, которую может увидеть кольцо. Оно не требует ни поля, ни деления, кроме как на заданные обратимые элементы, ни анализа. Это форма на уровне символов, для $\\mathrm{Li}_{1,1}$, классического аналога при $q = 1$ шага порождения в <a0>отождествлении глубины 2</a0>."
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:29
+msgid "where the term $m = n$ on the right is the contribution of $\\mathrm{Li}_2(xy)$. This is an induction on $n$. By Pascal's rule and $\\binom{n}{k-1}\\frac1k = \\frac{1}{n+1}\\binom{n+1}{k}$, the left side grows by $\\frac{1}{n+1}\\sum_k \\binom{n+1}{k}\\bigl(a^k - (-1)^k\\bigr)$, which is $\\frac{(1+a)^{n+1}}{n+1}$ by the binomial theorem, since $(1-1)^{n+1} = 0$. The right side grows by the same amount."
+msgstr ""
+
+#: folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md:23
+msgid "which is the coefficient of $dx$ in the stated formula."
+msgstr ""
 
 #: folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.md:22
 #, python-brace-format
@@ -1625,30 +1752,162 @@ msgstr "с доказательствами корректности облас�
 msgid "Zero-upward-import Reservoir isolation"
 msgstr "Изоляция Reservoir без восходящих импортов"
 
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:61
-msgctxt "title"
-msgid "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs"
-msgstr "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt"
+#, python-brace-format
+#~ msgid "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
+#~ msgstr "{code0} — класс типов с одним полем, постулирующим соотношение пятиугольника при этом условии. Он населён {code1} ({code2}). Этот экземпляр ограничивает доказанное пятичленное соотношение функции Блоха–Вигнера $D$ на единичную окружность, где $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:41
-msgctxt "title"
-msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
-msgstr "Аппарат дилогарифмов Клаузена и Блоха--Вигнера"
+#, python-brace-format
+#~ msgid "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
+#~ msgstr "**Башни кос Артина, $A$-полиномиальные аннуляторы и бар-чётность $q$-Цайльбергера (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Формализует индуктивные группы кос Артина $B_n$, классы марковской эквивалентности, неоднородные $q$-голономные рекуррентные соотношения для раскрашенного многочлена Джонса для $3_1$ и $4_1$, амфихиральную чётность относительно :refterm[бар-инволюции]{#bar-involution} для $q$-сертификатов Цайльбергера над {code0} и формулы порядка полюса для торических узлов $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:19
-msgctxt "title"
-msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
-msgstr "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра"
+#~ msgid "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer."
+#~ msgstr "**Кривая Бринга рода четыре $\\Sigma_4$ и октонионная цветовая алгебра $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Формализует полное пересечение $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ в $\\mathbb{P}^4$, его действие автоморфизмами $S_5/A_5$, эйлерову характеристику по Риману--Гурвицу $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$) и восьмимерную :refterm[алгебру октонионов]{#octonion-algebra} Кэли--Диксона $\\mathbb{O}$ над общими кольцами с алгеброй дифференцирований $\\mathfrak{g}_2$ и стабилизатором мнимых единиц $\\mathfrak{su}(3)$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:34
-msgctxt "title"
-msgid "Tier-A MathlibExt core upstreaming subgraphs"
-msgstr "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий"
+#~ msgid "**Coordinate :refterm[quantum group]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$."
+#~ msgstr "**Координатная :refterm[квантовая группа]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, положительность Хаара и базис малых $q$-многочленов Якоби (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Строит базис Пуанкаре--Биркгофа--Витта, коассоциативное копроизведение, $\\ast$-инволюцию, единственное лево-/правоинвариантное состояние Хаара, положительно определённые ганкелевы матрицы моментов, ортогональные матричные коэффициенты малых $q$-многочленов Якоби, скрученные дифференцирования Вороновича и модулярные автоморфизмы Накаямы для $O_q(\\mathrm{SU}(2))$."
 
-#: folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts:78
-msgctxt "title"
-msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
-msgstr "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir"
+#~ msgid "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities."
+#~ msgstr "**Гомоморфизмы циклотомических колец Хабиро и ньютоновы лестницы (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Формализует восходящие $q$-идеалы Похгаммера $(q;q)_m$, точную специализацию рядов Хабиро $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ гомоморфизмом колец в каждом корне из единицы посредством аннулирования полиномиальных хвостов, ньютоновы интерполяционные лестницы и тождества чётности относительно :refterm[бар-инволюции]{#bar-involution} ($q \\leftrightarrow q^{-1}$)."
+
+#~ msgid "$8\\,\\mathrm{Cl}_2(\\pi/4)$ carrier"
+#~ msgstr "Носитель $8\\,\\mathrm{Cl}_2(\\pi/4)$"
+
+#~ msgid "$S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, and $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. So the proposition is the symbol-level form of the classical weight-$2$ depth reduction"
+#~ msgstr "$S(x,y)$ есть знакопеременный символ $\\mathrm{Li}_{1,1}(x,y)$, а $\\delta[u]$ есть знакопеременный символ $\\mathrm{Li}_2(u)$. Таким образом, предложение и есть форма на уровне символов той самой классической редукции глубины веса $2$"
+
+#, python-brace-format
+#~ msgid "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries—covering Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry—each packaged with zero dependencies on physics-facing modules."
+#~ msgstr "Между {code0} и предметными главами монографии располагаются шесть самостоятельных библиотек сообщества Lean 4, охватывающих переписывание Ивахори--Гекке, Накаяма-скрученные алгебры Фробениуса--Хопфа, коническую двойственность над упорядоченными полями, компактные квантовые метрики Риффеля, $q$-исчисление Джексона и геометрию кос и октонионов, — каждая упакована без каких-либо зависимостей от модулей, обращённых к физике."
+
+#, python-brace-format
+#~ msgid "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a2$ elliptic $j$-invariants"
+#~ msgstr "Ранг рациональной $K$-группы Бореля {code0} для сигнатур $(r_1, r_2)$ (противопоставляя $\\mathbb{Q}(\\sqrt{5})$ веса $2$ ранга $0$ $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$ и кубическому $(1,1)$ ранга $1$), значения Жонкьера $B_3$ в корнях пятой степени, пятиступенчатая фильтрация {code1} и нецелочисленность эллиптических $j$-инвариантов $50a1/50a2$"
+
+#~ msgid "Each term $\\log a \\cdot d\\log b$ contributes $a \\otimes b$ to the symbol. Alternating gives $a \\wedge b$, and the four terms give $S(x,y)$. The same rule applied to $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ gives $u \\wedge (1-u) = \\delta[u]$, which is why $\\delta$ is the right map to compare against."
+#~ msgstr "Каждый член $\\log a \\cdot d\\log b$ вносит в символ $a \\otimes b$. Альтернирование даёт $a \\wedge b$, а четыре члена дают $S(x,y)$. То же правило, применённое к $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$, даёт $u \\wedge (1-u) = \\delta[u]$; именно поэтому $\\delta$ — правильное отображение для сравнения."
+
+#, python-brace-format
+#~ msgid "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 904 of 920 (98.3%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 205 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 120 (58.5%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>."
+#~ msgstr "Каждое доказательство в этой работе имеет соответствующую формализацию в Lean 4, за исключением случаев явной ссылки на внешние источники для крупных предшествующих результатов. 904 из 920 (98,3%) доказуемых утверждений (теорем, лемм, предложений, следствий) снабжены полными доказательствами в Lean; остальные несут маркер {code0} с явной библиографической ссылкой. В работе поставлено 205 собственных первичных открытых гипотез — известные внешние открытые проблемы, с которыми она связана, и гипотезы, условные относительно этих первичных, учитываются отдельно, — из которых 120 (58,5%) аксиоматизированы классами в Lean по соглашению об условных классах. Это позволяет последующим результатам сохраняться как полностью верифицированные условные теоремы. Исходные файлы Lean находятся по адресу <a0>https://github.com/litlfred/qou</a0>."
+
+#~ msgid "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+#~ msgstr "Формализует конечные полигональные вложения в $\\mathbb{R}^3$, элементарные $\\Delta$-движения (объемлющая изотопия Рейдемейстера для треугольников), геометрические замыкания кос и перекрученные ленточные кольца, отображения :refterm[аффинного конуса]{#bring-cone-tetraplectic-structure} и инварианты степени нерва Чеха для накрытий поверхностей рода $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+
+#, python-brace-format
+#~ msgid "General-purpose definitions and theorems that depend only on {code0}—with zero imports from project-specific physical or phenomenological namespaces—live in the standalone {code1} tier so each subgraph can be upstreamed independently."
+#~ msgstr "Определения и теоремы общего назначения, зависящие только от {code0} — без единого импорта из проектных физических или феноменологических пространств имён, — располагаются в отдельном уровне {code1}, чтобы каждый подграф можно было независимо передать в основной репозиторий."
+
+#~ msgid "Pre-transcription functor-boundary ratchet"
+#~ msgstr "Храповик функторной границы до транскрипции"
+
+#, python-brace-format
+#~ msgid "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:"
+#~ msgstr "QCalculus ($75$ модулей в {code0}) объединяет дискретный $q$-анализ (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), циклотомическую арифметику :refterm[кольца Хабиро]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) и функциональные уравнения квантового дилогарифма модулярного дубля с импортами, ограниченными {code1} и {code2}:"
+
+#, python-brace-format
+#~ msgid "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4 alongside Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs."
+#~ msgstr "Факторизация свободной абелевой группы на образующих проколотой прямой $F \\setminus \\{0, 1\\}$ по пятичленной пятиугольной подгруппе Суслина даёт конкретный носитель предгруппы Блоха $\\mathcal{P}(F)$ в Lean 4 наряду с комбинаторикой сложенных кристаллов типа B и шестью самостоятельными алгебраическими и гомологическими подграфами {code0}."
+
+#, python-brace-format
+#~ msgid "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically ratcheted, zero new permitted)"
+#~ msgstr "Вещественные, комплексные и теоретико-мерные аналитические пределы ({code0}, {code1}, {code2}, {code3}) изолированы внутри {code4} (унаследованное число объектов вне границы монотонно ограничено храповиком, новые не допускаются)"
+
+#~ msgid "Required are finite-type enumeration for height-6 partitions and a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; and, finally, the Bloch group formal quotient and the associated 5-term pentagon identity."
+#~ msgstr "Требуются перечисление конечного типа для разбиений высоты 6 и предикат подкристалла Демазюра для отслеживания резонансов; функтор Каждана-Люстига, отображающий элементы в симметрическую группу; и, наконец, формальный фактор группы Блоха и связанное с ним пятичленное пятиугольное тождество."
+
+#, python-brace-format
+#~ msgid "Six conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, {code2}, {code3}, {code4}, and {code5}. Closing these classes requires upstream Mathlib contributions or internal formalization."
+#~ msgstr "Шесть условных классов остаются пробелами математической инфраструктуры: {code0}, {code1}, {code2}, {code3}, {code4} и {code5}. Закрытие этих классов требует вкладов в основной репозиторий Mathlib или внутренней формализации."
+
+#, python-brace-format
+#~ msgid "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Nest, and Tsygan \\cite{bressler-nest-tsygan2002a} and Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002}."
+#~ msgstr "Этап {code0} ({code1}, {code2}): сплетённая цель до слоя, линейная над {code3}, {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), киральное гербовое препятствие {code11} по Бресслеру, Несту и Цыгану \\cite{bressler-nest-tsygan2002a} и Бресслеру, Гороховскому, Несту и Цыгану \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (в отличие от симметричной реконструкции компактных групп по Доплихеру, Хаагу и Робертсу \\cite{doplicher-haag-roberts1971} и Доплихеру и Робертсу \\cite{doplicher-roberts1989,doplicher-roberts1990}), категорные расщепления весов Дирака уровня {code12} {code13}, нечётные квадраты Дольбо--Дирака на бипроизведениях {code14} (алгебраические квадраты Дирака по Партасарати \\cite{parthasarathy1972} и Костанту \\cite{kostant1999}), категорные $q$-антисимметризаторы Вороновича--Гекке {code15} и {code16}, реализующий {code17} на $N \\mapsto R[X]/((X;X)_N)$ по Хабиро \\cite{habiro2004cyclotomic,habiro2002}."
+
+#, python-brace-format
+#~ msgid "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000}, Bruguières and Virelizier \\cite{bruguieres-virelizier2008}, and Bruguières and Natale \\cite{bruguieres-natale2011}."
+#~ msgstr "Этап {code0} ({code1}): безкольцевая факторизация наблюдаемого фактора по hom-множествам {code2} (операциональная эквивалентность по Пирону \\cite{piron1976}) и модуляризация тензорных конгруэнций {code3} по Брюгьеру \\cite{bruguieres2000}, Брюгьеру и Вирелизье \\cite{bruguieres-virelizier2008} и Брюгьеру и Натале \\cite{bruguieres-natale2011}."
+
+#, python-brace-format
+#~ msgid "The {code0} typeclass is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously."
+#~ msgstr "Класс типов {code0} — это параметрический класс Lean, объединяющий массовые аналоги трёх проверок «сначала формализовать» для функции-кандидата {code1} $w(q)$: устойчивость якоря, тень при $q=1$ и проверку направления. Построение экземпляра {code2} требует одновременного прохождения этих трёх массовых проверок."
+
+#, python-brace-format
+#~ msgid "The {code0} typeclass is the parametric Lean class that bundles three of the four formalize-first gates for a kernel candidate $F(q)$: radius of convergence, the $q=1$ shadow, and direction sanity. Instantiating {code1} is equivalent to clearing these three gates simultaneously."
+#~ msgstr "Класс типов {code0} — это параметрический класс Lean, объединяющий три из четырёх проверок «сначала формализовать» для ядра-кандидата $F(q)$: радиус сходимости, тень при $q=1$ и проверку направления. Построение экземпляра {code1} равносильно одновременному прохождению этих трёх проверок."
+
+#, python-brace-format
+#~ msgid "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}—with zero premature {code1} divisions or real-number imports—realises that mathematical stratification directly in the type system:"
+#~ msgstr "Категорный функтор транскрипции $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ <a0>квантовой наблюдаемой вселенной</a0> отображает морфизмы <a1>квантовой вселенной</a1> в линейные эндоморфизмы над коммутативным базовым кольцом $R$ в духе Маклейна (<a2>maclane1971</a2>) и Гротендика (<a3>grothendieck1966</a3>) до какого-либо вещественного или комплексного вычисления. В Lean 4 обеспечение {code0} — без единого преждевременного деления {code1} или импорта вещественных чисел — реализует эту математическую стратификацию непосредственно в системе типов:"
+
+#, python-brace-format
+#~ msgid "The Lean proof does the same. {code0}, {code1} and {code2} package the three arguments with their complements; their defining equations are the three ring identities, proved by {code3}. {code4} expands bilinearly and cancels with {code5}. {code6} is the torsion step. $\\square$"
+#~ msgstr "Доказательство в Lean устроено так же. {code0}, {code1} и {code2} упаковывают три аргумента вместе с их дополнениями; их определяющие уравнения — три кольцевых тождества, доказанные с помощью {code3}. {code4} раскрывается билинейно и сокращается с помощью {code5}. {code6} — шаг кручения. $\\square$"
+
+#~ msgid "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers hyperbolic-knot contributions in the framework. Their shape parameters are roots of unity."
+#~ msgstr "Логарифм $\\log|z|$ обращается в нуль на единичной окружности. Это ограничение охватывает вклады гиперболических узлов в рамках данной конструкции. Их параметры формы являются корнями из единицы."
+
+#~ msgid "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$</a0> specifies the convergence"
+#~ msgstr "Соотношение <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ при $\\tau_{\\mathrm{arch}}$</a0> задаёт сходимость"
+
+#~ msgid "The symbol of $\\mathrm{Li}_{1,1}$. Differentiate the series term by term. In $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. In $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Rewriting both in logarithmic differentials gives"
+#~ msgstr "Символ $\\mathrm{Li}_{1,1}$. Продифференцируем ряд почленно. По $y$: $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. По $x$: $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Переписывание обоих выражений в логарифмических дифференциалах даёт"
+
+#~ msgid "The three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:"
+#~ msgstr "Три аргумента как единицы. Всё вычисление происходит в свободной абелевой группе, порождённой $x$, $y$, $1-x$, $1-y$, $1-xy$ и $-1$, поэтому сначала запишем каждый аргумент $f$ и его дополнение $1-f$ как произведения этих элементов:"
+
+#~ msgid "The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap."
+#~ msgstr "Ограничение на единичную окружность поддерживает цепочку Блоха-Вигнера для гиперболических узлов. Каждый гиперболический узел, вложимый в :refterm[поверхность Бринга]{#brings-surface}, имеет параметры формы на единичной окружности. Общее расширение $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ остаётся открытым пробелом Mathlib."
+
+#~ msgid "The wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
+#~ msgstr "Вычисление внешнего произведения. Разложим каждое $\\delta[f_i] = f_i \\wedge (1-f_i)$ билинейно по указанному выше базису, используя $a\\wedge a = 0$ и $b\\wedge a = -a\\wedge b$. Большинство членов сокращается между $\\delta[f_1]$, $-\\delta[f_2]$ и $-\\delta[f_3]$: каждый член, содержащий $y\\wedge(1-y)$, $y\\wedge(1-xy)$ или $(-1)\\wedge(1-y)$, встречается дважды с противоположными знаками. Остаётся $S(x,y)$ плюс единственный член $(-1)\\wedge(1-xy)$, происходящий из знака $f_1$. Этот остаток является $2$-кручением: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
+
+#~ msgid "There are two steps: read off the symbol of $\\mathrm{Li}_{1,1}$, then check that the three dilogarithm symbols add up to it."
+#~ msgstr "Шагов два: прочитать символ $\\mathrm{Li}_{1,1}$, затем проверить, что три символа дилогарифмов в сумме дают его."
+
+#~ msgid "These extensions demand substantial upstream formalisation. The current scaffolding successfully isolates them, allowing the mass-tower derivation to proceed conditionally."
+#~ msgstr "Эти расширения требуют существенной формализации в основном репозитории. Текущий каркас успешно их изолирует, позволяя выводу массовой башни продвигаться условно."
+
+#, python-brace-format
+#~ msgid "This bundles the radius-of-convergence, $q=1$ shadow, and direction-sanity checks into a single step for Lean. It operationalises the pre-flight checklist. The $\\S 4(a)$ field encodes the <a0>radius-of-convergence conjecture</a0> as a test condition; the class defines the checklist and does not assert that conjecture. The fourth invariant, bar-evenness, is not a field of the class: it is a structural identity in {code0}, proved separately. The composition theorem lifts the bundle into the individual gate classes."
+#~ msgstr "Это объединяет проверки радиуса сходимости, тени при $q=1$ и направления в единый шаг для Lean. Тем самым операционализируется предварительный контрольный список. Поле $\\S 4(a)$ кодирует <a0>гипотезу о радиусе сходимости</a0> как условие проверки; класс задаёт контрольный список и не утверждает эту гипотезу. Четвёртый инвариант, бар-чётность, не является полем класса: это структурное тождество в {code0}, доказанное отдельно. Теорема о композиции поднимает набор до отдельных классов проверок."
+
+#, python-brace-format
+#~ msgid "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3>, and <a4>{code3}</a4>."
+#~ msgstr "Эта конструкция делает явными значения Блоха-Вигнера, используемые в цепочке $\\alpha_{\\text{EM}}$: носители Lean заменяют непрозрачные ссылки. Она не делает цепочку безусловной, поскольку цепочка проходит через гипотетическую <a0>аддитивную форму нулевой моды Бринга</a0>. Конструкция ссылается на $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ и $\\mathrm{Vol}(\\mathcal{B}_3)$ через эти носители в <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> и <a4>{code3}</a4>."
+
+#~ msgid "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization."
+#~ msgstr "Этот заполнитель назначает каждому значению Блоха-Вигнера в цепочке $\\alpha_{\\text{EM}}$ явный носитель Lean. Математическая иерархия $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ полностью заполнена. Содержательная математическая часть ожидает формализации."
+
+#~ msgid "This function evaluates the imaginary part of the dilogarithm on the unit circle. It dictates standard hyperbolic volume formulas:"
+#~ msgstr "Эта функция вычисляет мнимую часть дилогарифма на единичной окружности. Она определяет стандартные формулы гиперболических объёмов:"
+
+#, python-brace-format
+#~ msgid "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. This infrastructure evaluates future candidates through a unified Lean class-instance attempt."
+#~ msgstr "Три параметрических класса реализуют проверки устойчивости якоря, тени при $q=1$ (открытый категорный пробел) и направления для массовой стороны; бар-чётный инвариант — структурное тождество, доказанное отдельно, и не является полем набора. Проверка направления использует аддитивный порог. Тень при $q=1$ использует параметр {code0}, чтобы учесть гипотетические якоря. Эта инфраструктура оценивает будущих кандидатов через единую попытку построения экземпляра класса Lean."
+
+#, python-brace-format
+#~ msgid "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import ratchet capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted)."
+#~ msgstr "Уровень C — категорное ядро {code0} ($2{,}349$ модулей) и архимедова граница сравнения {code1} ($402$ модуля). Конструкции до вычисления над произвольными коммутативными кольцами {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) отделены от вещественных и комплексных аналитических вычислений ({code16}) автоматическим храповиком импортов, ограничивающим число унаследованных модулей с вещественными импортами вне {code17} величиной $\\le 377$ ($0$ новых добавлений не допускается)."
+
+#~ msgctxt "title"
+#~ msgid "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt"
+#~ msgstr "Единый класс типов «сначала формализовать» $\\mathfrak{Q}_\\beta$ — объединение трёх проверок §4 (радиус сходимости, тень при $q=1$, проверка направления) в один параметрический класс типов Lean, так что любой будущий кандидат в ядра $F(q)$ становится единственной попыткой построения экземпляра класса"
+
+#~ msgctxt "title"
+#~ msgid "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol"
+#~ msgstr "Редукция глубины веса 2 для $\\mathrm{Li}_{1,1}$ на уровне символа"
+
+#~ msgid "Transcendental boundary ratchet"
+#~ msgstr "Храповик трансцендентной границы"
+
+#~ msgid "unconditional, no longer opaque"
+#~ msgstr "безусловно, больше не непрозрачно"
+
+#~ msgid "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index. Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and"
+#~ msgstr "Используем соглашение Гончарова $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, где первый аргумент стоит при меньшем индексе. Пусть $R$ — коммутативное кольцо, в котором $x$, $y$, $1-x$, $1-y$ и $1-xy$ являются единицами. Обозначим через $\\delta[u] = u \\wedge (1-u)$ отображение Дена–Суслина в $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$ и положим"
+
+#~ msgid "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical $q = 1$ counterpart of the generation step in <a0>the depth-2 identification</a0>."
+#~ msgstr "что выражает функцию глубины $2$ через классический дилогарифм \\cite[§1.1, §3.1]{gangl2016-weight4}. Соглашение существенно: при обратном порядке аргументов $\\mathrm{Li}_{1,1}$ формула неверна. Аналитическое тождество цитируется. Символьное тождество — это та часть, которую может увидеть кольцо. Оно не требует ни поля, ни деления, кроме как на заданные обратимые элементы, ни анализа. Это форма на уровне символов, для $\\mathrm{Li}_{1,1}$, классического аналога при $q = 1$ шага порождения в <a0>отождествлении глубины 2</a0>."
 
 #~ msgctxt "title"
 #~ msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"

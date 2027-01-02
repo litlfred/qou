@@ -41,4 +41,4 @@ involves $\mathrm{Vol}(4_1)$, which representation theory does not supply
 (whether $\mathrm{Vol}(4_1)$ is irrational is not known), and no closed form
 for it as a rational function of $\hbar_q^2$ is known.
 
-The identity relies on the elementary algebraic factorization $1-q^k = (1-u^k)(1+u^k)$; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard $q$-series identities to the physical structure.
+The ratio identity follows term-by-term from the factorization $1 - q^k = (1 - u^k)(1 + u^k)$ applied to the Habiro sum $\sum_m a_m(u)\,(q;q)_m$.

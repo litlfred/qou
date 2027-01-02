@@ -1,5 +1,4 @@
 {
- "scriptFile": "probe.py",
  "P1": false,
  "P2": true,
  "P3": false,
@@ -56,5 +55,13 @@
   ]
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "pure fcc lattice contact-count geometry; never reads q0"
+ "q0AnchorReason": "pure fcc lattice contact-count geometry; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:34:06.295318+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "b1c209a8beb7",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

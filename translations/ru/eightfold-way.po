@@ -1,50 +1,55 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.821Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The Eightfold Way and Flavor Structure"
-msgstr "Восьмеричный путь и ароматовая структура"
-
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The $A_2$ root system from three-strand braiding"
-msgstr "Система корней $A_2$ из трёхнитевого сплетения"
-
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:40
 msgctxt "title"
 msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
 msgstr "$q$-деформированная решётка весов и распределение ароматовых зарядов"
 
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The meson octet via tensor decomposition"
-msgstr "Мезонный октет через тензорное разложение"
-
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:88
 msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "Алгебра цвета из октонионной стабилизации"
 
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
-msgstr "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет"
-
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:180
 msgctxt "title"
 msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
 msgstr "Конституэнтные магнитные моменты, аксиальная константа связи и смешивание в кольцевом нонете"
 
-#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:202
 msgctxt "title"
 msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
 msgstr "Словарь «аромат–взаимодействие», замыкание поляризуемости и открытые структурные задачи"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:30
+msgctxt "title"
+msgid "Flavour from braiding"
+msgstr ""
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:133
+msgctxt "title"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:4
+msgctxt "title"
+msgid "The Eightfold Way and Flavor Structure"
+msgstr "Восьмеричный путь и ароматовая структура"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:54
+msgctxt "title"
+msgid "The meson octet via tensor decomposition"
+msgstr "Мезонный октет через тензорное разложение"
+
+#~ msgctxt "title"
+#~ msgid "The $A_2$ root system from three-strand braiding"
+#~ msgstr "Система корней $A_2$ из трёхнитевого сплетения"
 
 #~ msgctxt "title"
 #~ msgid "$q$-Deformation and the hyperbolic weight lattice"

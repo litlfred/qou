@@ -1,5 +1,4 @@
 {
-  "scriptFile": "massive_laplacian_coulomb_cell_probe.py",
   "description": "Massive graph Laplacian L+m^2 on the FCC nucleus lattice as the nucleon charge cloud; Coulomb cell c it fixes vs ruled c = q0^2. Conditional reading, scope (a).",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
@@ -93,5 +92,13 @@
       "name": "P5 needed m^2 > 200 h^2",
       "pass": true
     }
-  ]
+  ],
+  "scriptFile": "massive_laplacian_coulomb_cell_probe.py",
+  "scriptHash": "6d08bcb677b5",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:58:36.779313+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

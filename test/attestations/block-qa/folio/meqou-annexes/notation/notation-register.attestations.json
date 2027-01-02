@@ -180,6 +180,35 @@
         "severity": "major",
         "evidence": "Opening sentence: 'Every mathematical symbol used in this paper belongs to exactly one register.' Falsified by the chapter itself - the section list has tables for chapters 1, 2, 4, 6, 8, 9, 10, 11 and the surreal appendices, with no table for chapters 3, 5 or 7 (fluid dynamics, which carries its own q-NS notation) - and by the register's own internal conflicts (bare E_0 in Table 7 against the E rule; the z convention called settled in Table 3 and 'unsettled' in notation-collisions).",
         "notes": "PROPOSED (structural - not applied, this is the chapter's stated organising principle): 'Symbols introduced in this paper are registered below by the chapter where they first appear.'"
+      },
+      {
+        "field_hash": {
+          "md": "5b0236236921",
+          "ts": "3cd70e346858"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-annexes/notation/notation-register.md:1 still opens with the unqualified universal 'Every mathematical symbol used in this paper belongs to exactly one register.'"
+      },
+      {
+        "field_hash": {
+          "md": "6f33ae208f25",
+          "ts": "3cd70e346858"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r12",
+          "version": "v1"
+        },
+        "reviewed_tree": "c6c66b55198c049ac5b4cb722de89857213896d5",
+        "notes": "R12: Replaced unqualified universals 'Every mathematical symbol used in this paper belongs to exactly one register' and 'fixes the ground ring of every statement' with bounded register descriptions."
       }
     ],
     "trap-nonspeakable": [

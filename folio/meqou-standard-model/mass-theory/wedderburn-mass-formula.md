@@ -62,7 +62,7 @@ no fitted parameter besides $\alpha$.*
 and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
 readout $\Phi_1$. For $n = 3$ the blocks $(3)$, $(2,1)$, $(1^3)$ are
 all the Wedderburn blocks of $H_3(q)$
-([three-parameter decomposition](#prop:three-parameters-wedderburn)), of sizes $1$, $2$ and $1$.
+([three-parameter decomposition](#meqou-foundations:prop:hecke-three-strand-wedderburn)), of sizes $1$, $2$ and $1$.
 At generic $q$ the algebra $H_n(q)$ is a product of matrix algebras, one for each partition of $n$
 \cite[Ch. 7–8]{geckpfeiffer2000}. For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them:
 $(n-2, 2)$ and $(n-2, 1, 1)$ are further partitions of $n$, hence further blocks. Here $q$ is generic when

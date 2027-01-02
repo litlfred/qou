@@ -191,6 +191,23 @@
         "severity": "major",
         "evidence": "lean.ref bring_zero_mode_additive_form (lean/QOU/Transcendental/MassTheory/EmCouplingBringZeroModeBloch.lean:127, compiles) assumes [BringZeroModeBlochClass] and returns its field: an algebraic Bloch-Wigner combination with value hodgeRatio 4. That class is documented as expected false with no instance. The md statement (md:2-12) is: under the additive postulate and the [10]_q coefficient, 1/alpha_EM = q[9]_q[10]_q + 2g/(4pi(g-1)) + O(alpha), with 2/(3pi) = b_1/Area = Vol(S^2)/(3 Vol(S^3)). Nothing of that (alpha_EM, the additive hypothesis, b_1, Gauss-Bonnet area, sphere volumes) is in the Lean statement; the narrative proof does not use any Bloch class (the md itself says one 'is not needed'). The O(alpha) term is not a formal claim at all. Lean validation is marked not_checked.",
         "notes": "Retarget lean.ref to a theorem taking the additive postulate as an explicit hypothesis (invAlpha = tree + b1/Area + r) and concluding invAlpha = q[9]_q[10]_q + 2/(3pi) + r using hodgeRatio_at_g4 and the Gauss-Bonnet/tiling lemmas in QOU/MassTheory/EmCouplingBringZeroMode.lean; drop O(alpha) from the formal statement (owner: wording of the statement). Keep the CODATA comparison out of the proposition (it is already outside statement/proof)."
+      },
+      {
+        "field_hash": {
+          "md": "1c03e35d334a",
+          "ts": "69cdc0b828f1",
+          "lean": "6f8ac39b9133",
+          "lean_statement": "7540509000b1"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:em-coupling-bring-zero-mode to kind conjecture (conj:em-coupling-bring-zero-mode, tracking bean qou-rfj2); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1050,6 +1067,37 @@
         "evidence": "Full read of em-coupling-bring-zero-mode.md at 68ebfb21a05 (#8889 changed only the .ts: riera-rodriguez-1992 added to cites, for the (2,4,5) triangle group and the 240-triangle tiling used by the Lean sibling's -- Ref: lines; the md itself does not mention the tiling). No negation-contrast, pivot, triple, warmth or unspeakable notation.",
         "notes": "Unchanged from the 2026-08-22 review: the 1/alpha display is typeset twice identically (statement and 'Conjectural physical interpretation'). Pre-existing.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "1c03e35d334a",
+          "ts": "69cdc0b828f1",
+          "lean": "6f8ac39b9133",
+          "lean_statement": "7540509000b1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md:5-13,42-50 still typesets the identical 1/alpha_EM display equation twice and restates the comparison table in closing prose."
+      },
+      {
+        "field_hash": {
+          "md": "9e3543d5b24b",
+          "ts": "69cdc0b828f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Deleted the duplicate 1/alpha_EM display equation (lines 42-50) and the redundant post-table restatement paragraph (line 62)."
       }
     ],
     "trap-performed-warmth": [
@@ -1118,6 +1166,37 @@
         "evidence": "Full read of em-coupling-bring-zero-mode.md at 68ebfb21a05 (#8889 changed only the .ts: riera-rodriguez-1992 added to cites, for the (2,4,5) triangle group and the 240-triangle tiling used by the Lean sibling's -- Ref: lines; the md itself does not mention the tiling). No negation-contrast, pivot, triple, warmth or unspeakable notation.",
         "notes": "Unchanged from the 2026-08-22 review: 'This approaches the CODATA standard deviation' (the residual 5.7e-8 is ~370 sigma), 'The additive form provides the cleanest structure' (the Chern-Simons row has a smaller residual), 'Every factor maps to a known ... invariant'. Pre-existing.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "1c03e35d334a",
+          "ts": "69cdc0b828f1",
+          "lean": "6f8ac39b9133",
+          "lean_statement": "7540509000b1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md:62 still closes 'The additive form provides the cleanest structure... Every factor maps to a known geometric or topological invariant of Bring's surface.'"
+      },
+      {
+        "field_hash": {
+          "md": "9e3543d5b24b",
+          "ts": "69cdc0b828f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed superlative 'cleanest structure / Every factor maps...' closer and neutralized the bold table status cell to reflect conditional items (i)-(iv)."
       }
     ],
     "trap-nonspeakable": [
@@ -1171,6 +1250,23 @@
         "severity": "major",
         "evidence": "bring_zero_mode_additive_form is rw [hodgeRatio_at_g4]; exact hZ.bring_zero_mode_realised: the conclusion is the class field restated (self-assuming), and the class is documented as expected false, so the theorem carries no content.",
         "notes": "See proof-narrative-lean-equiv notes."
+      },
+      {
+        "field_hash": {
+          "md": "1c03e35d334a",
+          "ts": "69cdc0b828f1",
+          "lean": "6f8ac39b9133",
+          "lean_statement": "7540509000b1"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:em-coupling-bring-zero-mode to kind conjecture (conj:em-coupling-bring-zero-mode, tracking bean qou-rfj2); proof-substantive has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

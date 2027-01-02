@@ -4,13 +4,35 @@
   "type": "article-journal",
   "title": "Regular algebras of dimension 4 and their A-infinity-Ext-algebras",
   "author": [
-    { "family": "Lu", "given": "D.-M." },
-    { "family": "Palmieri", "given": "J. H." },
-    { "family": "Wu", "given": "Q.-S." },
-    { "family": "Zhang", "given": "J. J." }
+    {
+      "family": "Lu",
+      "given": "D.-M."
+    },
+    {
+      "family": "Palmieri",
+      "given": "J. H."
+    },
+    {
+      "family": "Wu",
+      "given": "Q.-S."
+    },
+    {
+      "family": "Zhang",
+      "given": "J. J."
+    }
   ],
-  "issued": { "date-parts": [[2007]] },
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
   "container-title": "Duke Mathematical Journal",
-  "URL": "https://arxiv.org/abs/math/0411497",
-  "note": "Read in arXiv:math/0411497v1: Lemma 1.3 (a Noetherian regular algebra of global dimension 4 is a domain, from Artin-Tate-Van den Bergh) and Proposition 1.4 (generated in degree 1: 2, 3 or 4 generators, with relation degrees 3,4; 2,2,3,3; or six quadratic). Journal data not yet checked against the publisher record."
+  "URL": "https://doi.org/10.1215/S0012-7094-07-13734-7",
+  "note": "Read in arXiv:math/0411497v1: Lemma 1.3 (a Noetherian regular algebra of global dimension 4 is a domain, from Artin-Tate-Van den Bergh) and Proposition 1.4 (generated in degree 1: 2, 3 or 4 generators, with relation degrees 3,4; 2,2,3,3; or six quadratic). Journal data not yet checked against the publisher record.",
+  "volume": "137",
+  "issue": "3",
+  "page": "537-584",
+  "DOI": "10.1215/S0012-7094-07-13734-7"
 }

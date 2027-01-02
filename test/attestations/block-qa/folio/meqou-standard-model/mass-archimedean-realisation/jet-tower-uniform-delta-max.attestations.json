@@ -58,6 +58,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0cfddaa47a41",
+          "ts": "28ab74e2f20e",
+          "lean": "c480c11dddd6",
+          "lean_statement": "afb05a468cac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c0f70d6bdff8497a26929409b5a8df35d505dae",
+        "evidence": "Independent review 2027-01-02: statement, proof and quoted values agree with abs_levelBinding_Li2q_le and abs_levelBinding_le. After the review one sentence was added on the absolute value in the pair term."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -640,6 +656,39 @@
         "severity": "major",
         "evidence": "'The observed sequence decays geometrically by EXACTLY hbar_q^2, maintaining STRICT uniformity.' Both intensifiers are refuted by the block's own witness (computations/jet-tower-delta-max.witness.json, named in this block's .ts computation field). Recomputed from that file: predicted_geometric_ratio_hbar_q_sq = 0.009817188513985985, but the measured geometric_ratios are D [0.004145, 0.004410, 0.004625, 0.004755, 0.004827, 0.004864], T [0.003594 .. 0.004788], 3He [0.003760 .. 0.004808] - i.e. 0.42x to 0.50x the predicted hbar_q^2, a factor ~2.02 short at the last level, and DRIFTING upward by +17% across the six steps rather than holding uniform. Unweighted |Delta^(n+1)|/|Delta^(n)| for D is 0.4222, 0.4492, 0.4711, 0.4844, 0.4916, 0.4954 - approaching 1/2, not hbar_q^2 = 0.0098.",
         "notes": "proposed (structural - this is a claim correction, not a construction removal): 'The observed weighted terms decay geometrically at roughly hbar_q^2/2, with the ratio drifting from 0.0041 to 0.0049 across n = 1..7; the uniform bound holds with about a factor-2 margin.' Do NOT simply delete 'exactly'/'strict' - the residual claim would still assert hbar_q^2 decay, which the witness does not show."
+      },
+      {
+        "field_hash": {
+          "md": "b3a1c4dcd122",
+          "ts": "7f665dfb58f1",
+          "lean": "6b38e3102495",
+          "lean_statement": "afb05a468cac"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/jet-tower-uniform-delta-max.md:8 still asserts 'The observed sequence decays geometrically by exactly hbar_q^2, maintaining strict uniformity.' (contradicted by its own witness where ratios are ~0.42x..0.50x hbar_q^2 and drift upward).",
+        "notes": "Cold re-review (qou-vstf Batch 14): witness-contradicted 'decays geometrically by exactly hbar_q^2, maintaining strict uniformity' claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "8ceb5643c3f3",
+          "ts": "7f665dfb58f1",
+          "lean": "6b38e3102495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated jet-tower-uniform-delta-max.md:8: replaced false 'decays geometrically by exactly hbar_q^2, maintaining strict uniformity' with actual witness values from computations/jet-tower-delta-max.witness.json (ratios 0.00500..0.00579 < hbar_q^2 = 0.00982)."
       }
     ],
     "trap-nonspeakable": [

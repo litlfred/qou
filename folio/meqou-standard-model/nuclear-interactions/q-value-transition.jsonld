@@ -15,7 +15,7 @@
   "title": "$\\mathcal{Q}_q$-Value as Categorical Action Difference",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-hamiltonian",
-    "papers/meqou-standard-model/blocks/conj-q-integer-mass-formula"
+    "papers/meqou-standard-model/blocks/rem-q-integer-mass-formula"
   ],
   "tags": [
     "q-value",

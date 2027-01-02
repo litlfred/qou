@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import MathlibExt.SL2ClebschGordan
+import MathlibExt.SL2GroupClebschGordan
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.Analysis.Complex.Polynomial.Basic
 

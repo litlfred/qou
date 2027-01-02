@@ -35,7 +35,7 @@ $A_2$s coincide in name, and in this chapter's diagrams, solely
 because $n = 3$ has been set and $N = 3$ is wanted.  Setting $n = 3$ does
 not make $N = 3$.
 
-This distinction is the chapter's central honesty constraint, and the
+This distinction is the chapter's central methodological constraint, and the
 reason [the open-problems section](#sec:eightfold-open-problems) records the $N = 3$ problem
 as the chapter's principal open problem rather than as a solved step: the
 single-fibre construction of the
@@ -68,5 +68,5 @@ applied, but true of any $\mathrm{SU}(3)$ and not evidence for the
 framework.  What the chapter contributes is the placement of the braid
 dictionary against that classification, one derived entry ($I_3$ on the
 nucleon doublet), and a sharpened statement of what is missing.  The
-consolidated ledger is
+consolidated inventory is
 [the open-problems section](#sec:eightfold-open-problems).

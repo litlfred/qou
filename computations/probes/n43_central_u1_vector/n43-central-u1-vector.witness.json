@@ -1,5 +1,4 @@
 {
- "scriptFile": "n43_central_u1_vector_probe.py",
  "description": "N43 central U(1) vector carrier: exact sympy over Q(q^1/2); preregistered claims U1-U5",
  "U1": {
   "by_2l": {
@@ -79,5 +78,13 @@
  "all_hold": true,
  "verdict": "The corpus has the right shape of vector carrier (central gl(1), C-odd, trace channel, isoscalar), but its only realisation in the braid data is the gl/sl normalisation q^(1/2) per crossing = writhe phase, excluded by F3. A vector half needs an added field with its own coupling and radial profile. Scope (a).",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T11:48:53.445834+00:00",
+ "scriptFile": "n43_central_u1_vector_probe.py",
+ "scriptHash": "c721588c19b4",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

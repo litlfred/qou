@@ -14,7 +14,7 @@ export default corollary({
   uses: [
     "prop:dirac-coulomb-large-component",
     "cor:bohr-model-physical-scale",
-    "conj:bohr-model-closure",
+    "rem:bohr-model-closure",
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-foundations:cor:vacuum-ring",
     "meqou-foundations:def:categorical-dirac-operator",

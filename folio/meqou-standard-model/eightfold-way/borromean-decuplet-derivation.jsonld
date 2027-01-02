@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The baryon decuplet as symmetric Borromean channel",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
     "papers/meqou-standard-model/blocks/def-borromean-baryon"
   ],
   "cites": [

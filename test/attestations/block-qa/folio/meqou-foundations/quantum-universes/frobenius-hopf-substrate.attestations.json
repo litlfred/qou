@@ -945,6 +945,23 @@
         "severity": "major",
         "evidence": "The final paragraph is the block narrating its own revision history rather than stating mathematics: 'An earlier version of this definition opened \"Let C be a rigid monoidal category\" and phrased axioms 4--5 as ... That notation presupposes an ambient dual A-dual, which made this definition unusable at the level that actually invokes it ... The formalization never assumed rigidity either ---'. This is document-about-document prose in a definition block; a reader of the definition needs the current axioms, not the diff against a superseded draft.",
         "notes": "NOT FIXED (structural: a whole paragraph, and the content is worth keeping somewhere). PROPOSED: migrate verbatim into the .ts authorNotes as { kind: 'refined-framing', date: ..., body: ... } per AGENTS.md section 4d - this is exactly the one-voice Category H banner-in-prose case, whose mechanical migration is pre-authorised. The preceding paragraph ('Duals are required of A only, not of C ...') is substantive scope and stays in the .md."
+      },
+      {
+        "field_hash": {
+          "md": "bbe5c0d48d5f",
+          "ts": "d2f6f2aaf961",
+          "lean": "c1358749fd3e",
+          "lean_statement": "131b19007c70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of frobenius-hopf-substrate.md: revision-history paragraph ('An earlier version of this definition opened...') relocated out of .md into .ts authorNotes; .md ends directly on axiom 5 (Self-duality).",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

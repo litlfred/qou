@@ -140,7 +140,7 @@ theorem not_gammaGamma_single (i : ℕ) : ¬ GammaGammaWord [⟨i, true⟩] := b
 
 section AltChar
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The one-dimensional **alternating** representation of the Hecke algebra,
 `σᵢ ↦ −q⁻¹` (and so `σᵢ⁻¹ ↦ −q`), evaluated on a word. Under convention D the
@@ -148,19 +148,21 @@ trace-form radical of `H₃(q)` is spanned by `v_k = (−1/q)^{len b_k}` — the
 alternating character of the normal-form basis — so this is the functional
 whose vanishing decides whether a word's normal form lies in the range of
 the Gram. -/
-def altChar (q : R) (w : Word) : R :=
-  (w.map fun c => if c.pos then -q⁻¹ else -q).prod
+noncomputable def altChar (q : R) (w : Word) : R :=
+  (w.map fun c => if c.pos then -Ring.inverse q else -q).prod
 
 theorem altChar_append (q : R) (u v : Word) :
     altChar q (u ++ v) = altChar q u * altChar q v := by
   simp [altChar, List.map_append, List.prod_append]
 
 /-- One pair-production vertex has alternating character `(−q⁻¹)(−q) = 1`. -/
-theorem altChar_vertex {q : R} (hq : q ≠ 0) (i : ℕ) : altChar q (vertex i) = 1 := by
-  simp [altChar, vertex, hq]
+theorem altChar_vertex {q : R} (hq : IsUnit q) (i : ℕ) : altChar q (vertex i) = 1 := by
+  simp only [altChar, vertex, List.map_cons, List.map_nil, ↓reduceIte, Bool.false_eq_true,
+    List.prod_cons, List.prod_nil, mul_one, neg_mul_neg]
+  exact Ring.inverse_mul_cancel q hq
 
 /-- **The alternating character of every γγ-produced word is `1`.** -/
-theorem altChar_eq_one {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w) :
+theorem altChar_eq_one {q : R} (hq : IsUnit q) {w : Word} (h : GammaGammaWord w) :
     altChar q w = 1 := by
   induction h with
   | nil => simp [altChar]
@@ -168,7 +170,7 @@ theorem altChar_eq_one {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w) 
 
 /-- Hence it never vanishes: no γγ-produced word is killed by the alternating
 block, which is what the D-frame Frobenius rows would require. -/
-theorem altChar_ne_zero {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w) :
+theorem altChar_ne_zero [Nontrivial R] {q : R} (hq : IsUnit q) {w : Word} (h : GammaGammaWord w) :
     altChar q w ≠ 0 := by
   rw [altChar_eq_one hq h]
   exact one_ne_zero
@@ -176,7 +178,7 @@ theorem altChar_ne_zero {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w)
 /-- A single positive crossing has alternating character `−q⁻¹` — nonzero, so
 the template `pp` bond is likewise not in the Gram's range, but for a
 different reason than a γγ-word (it is not a unit of the character). -/
-theorem altChar_single (q : R) (i : ℕ) : altChar q [⟨i, true⟩] = -q⁻¹ := by
+theorem altChar_single (q : R) (i : ℕ) : altChar q [⟨i, true⟩] = -Ring.inverse q := by
   simp [altChar]
 
 end AltChar
@@ -275,7 +277,7 @@ theorem h2_psdFeasible_iff_even {q : ℝ} (hq : 0 < q) (k : ℕ) :
     (h2Blocks q).PSDFeasible k ↔ Even k := by
   unfold WedderburnBlocks.PSDFeasible h2Blocks
   simp only [Matrix.posSemidef_diagonal_iff]
-  rw [← vertex_psd_iff_even hq k]
+  rw [← vertex_psd_iff_even hq hq.ne'.isUnit k]
   constructor
   · intro h
     exact ⟨by simpa using h true 0, by simpa using h false 0⟩

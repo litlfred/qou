@@ -20,6 +20,51 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f2baaeb31f2d",
+          "ts": "bf4eb6fb0102"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "adc21792ee02",
+          "ts": "4575a1fd1c66"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "90dd42ee53df",
+          "ts": "0da468edced4",
+          "lean": "01f7f1f97462",
+          "lean_statement": "75b9543474ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "707b8b70a806fce4992561db1822a640cd8cb357",
+        "evidence": "Compared with CompactQuantumMetrics.OqSU2ThermalField.thermal_field. Same hypotheses (ordered ring with positive products, q^n - 1 units, weights >= 0) and the same four properties; Lean states the partition formula as the equivalent recursion over splittings (first paragraph of the proof) and adds uniqueness. The proof follows corr_cons, corr_nonneg, corr_cyclic, corr_map, corr_append. An independent reader checked statement and proof by hand on 2027-01-02; the wording corrections made after that were not read again."
       }
     ],
     "proof-statement-integrity": [

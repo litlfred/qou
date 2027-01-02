@@ -15,9 +15,12 @@
   "title": "The torus quantum universe: $\\chi(A) = 0$ and NS regularity",
   "uses": [
     "papers/meqou-foundations/blocks/thm-channel-ranks",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
     "papers/meqou-geometry-and-mass/blocks/def-ns-obstruction",
     "papers/meqou-geometry-and-mass/blocks/thm-ns-singularity-descartes"
+  ],
+  "cites": [
+    "references/tao2016"
   ],
   "tags": [
     "example",

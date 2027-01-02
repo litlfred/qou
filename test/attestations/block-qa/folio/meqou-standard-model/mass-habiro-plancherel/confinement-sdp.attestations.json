@@ -214,6 +214,23 @@
         "reviewed_at": "2026-09-07T19:05:00.000Z",
         "reviewed_sha": "1ae1599a6ec210ed0980379bc88b741bfa33c1a2",
         "notes": "FAIL, and recorded as one rather than passed to clear the sweep. The only prior entry is [EXPIRED-NO-FIELD-HASH] ('Heuristic: No recent signature drift detected'), which carries no field_hash and adjudicated nothing, so this block has never had a real proof-statement-integrity verdict. The .md states a full primal-dual SDP: a primal with THREE named constraints (per-block Frobenius positivity <pi_lambda, Phi> >= 0; adjacent-pair 2x2 PSD; tr(Phi) = n_target), a dual with the matrix inequality y_0 I + sum y_lambda pi_lambda - T <= 0, and the assertion that at the generic-q optimum strong duality holds AND complementary slackness applies as a matrix equation. The Lean derives none of it. (1) The three constraints are not encoded; they sit inside an opaque carried predicate `Feasible`. (2) The dual matrix inequality is not stated at all -- `y0Star` is a bare real. (3) Complementary slackness is absent entirely. (4) Strong duality is a class FIELD whose type is the theorem's own conclusion (`primalOpt = nTarget * y0Star`), so `confinement_sdp` projects it: AGENTS.md 3b-cond item 5, a self-assuming projection. WHAT THIS COMMIT CHANGED, and it is the antecedent only: `slaterStrictFeasible` was a Prop-universe field, so the implication's hypothesis was whatever the instance chose and `True` made `strong_duality` unconditional. It is now `exists Phi, PosDef Phi and Feasible Phi` over a carried cone, so the hypothesis has Slater's SHAPE. That is a real narrowing and it does not touch defects (1)-(4). Closing this needs the SDP duality layer Mathlib does not have -- measured in docs/audits/2026-09-04-mathlib-infrastructure-inventory.md section U7 (semidefinite program 0, strict complementarity 0, KKT 0, duality gap 0, LinearProgram 0 at the pinned revision), bean qou-apcl CONFIRMED. Until then the block is honestly conditional and this criterion honestly fails."
+      },
+      {
+        "field_hash": {
+          "md": "ed05b8f74118",
+          "ts": "1243f30d0ae7",
+          "lean": "469662896e52",
+          "lean_statement": "34631315c4e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.ParticleInteractions.confinement_sdp_optimal_pair (confinement-sdp.lean:337-358, via confinement_sdp_optimal_pair_of_finrank :258-330) proves sorry-free and without any ConfinementSDPData class field over Module.End R (EuclideanSpace R (Fin N)) (N > 0, n_target > 0, symmetric T, PSD pi_lambda) primal attainment (all 3 constraints), Z_i-augmented dual attainment at (y_0*, 0, 0), strong duality <T, Phi*> = n_target * y_0*, and Phi* * (T - y_0* I) = 0."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -26,35 +26,20 @@
       },
       {
         "field_hash": {
-          "md": "bc2614cb04c3",
-          "ts": "471853cef4fa",
-          "lean": "955f568bdbc2",
-          "lean_statement": "e87384367366"
+          "md": "1f125c04e460",
+          "ts": "0fb9e8175314",
+          "lean": "05aa549648bd",
+          "lean_statement": "18f2704c39c7"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
-      },
-      {
-        "field_hash": {
-          "md": "bc2614cb04c3",
-          "ts": "efcca4ae20cb",
-          "lean": "955f568bdbc2",
-          "lean_statement": "e87384367366"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU/Nuclear/JimboEveryNMinPoly.lean :: tower_cas_nodal (and Lagrange projectors) over {R : Type u} [CommRing R] {q : Rˣ} with Generic q (q^a - 1 invertible for a != 0): nodal Casimir annihilation polynomial, orthogonal idempotent decomposition summing to 1, and Casimir / Jucys-Murphy eigenvalues match the Lean declarations.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
       }
     ]
   }

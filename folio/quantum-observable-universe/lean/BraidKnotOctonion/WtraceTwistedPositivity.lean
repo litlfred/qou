@@ -576,7 +576,11 @@ otherwise. -/
 theorem ocneanuWeight_conventionD_nonneg (hq : 1 < q) (ν : YoungDiagram) :
     0 ≤ ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν := by
   rcases Nat.eq_zero_or_pos (ν.rowLen 2) with h | h
-  · exact (ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν h).le
+  · have hpos := ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν h
+      (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr
+        (ne_of_gt (one_lt_pow₀ hq (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos.le
   · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q (by positivity) ν h]
 
 end FieldOrder
@@ -665,7 +669,11 @@ theorem wtrace_mul_dag_eq_zero_iff (hq : 1 < q) (hq0 : q ≠ 0)
     (fun ν => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1)
     (fun ν => ocneanuWeight_conventionD_nonneg q hq ν.1) x).trans ?_
   refine forall_congr' fun ν => ⟨fun h h2 => h ?_, fun h hpos => h ?_⟩
-  · exact ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν.1 h2
+  · have hpos := ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν.1 h2
+      (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr
+        (ne_of_gt (one_lt_pow₀ hq (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos
   · rcases Nat.eq_zero_or_pos (ν.1.rowLen 2) with h2 | h3
     · exact h2
     · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q (by positivity) ν.1 h3] at hpos

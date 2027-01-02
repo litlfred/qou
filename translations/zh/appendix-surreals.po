@@ -4,101 +4,110 @@
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.974Z\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
-msgstr "非阿基米德扩张、分幂级数与超实数赋值"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Motivation, scope, and survival across the lift"
-msgstr "动机、范围与跨越提升的存续"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Transcendental accounting and discharge"
-msgstr "超越量的核算与消解"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Theorem-level rows of the depth correspondence"
-msgstr "深度对应的定理级条目"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Status of the depth correspondence"
-msgstr "深度对应的现状"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Surreal construction as a grading"
-msgstr "作为分次的超现实数构造"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Standard-part replaces classical limits"
-msgstr "以标准部分取代经典极限"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
-msgstr "鞍点割线分离、挠率分母与分幂 Borel 递推"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Conway normal form and asymptotic notation"
-msgstr "康威正规形与渐近记号"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
-msgstr "具名超实数端点与 $(1 + \\varepsilon)$-松弛等式"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Conjectural reformulations"
-msgstr "猜想性重述"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Surreal rate calculus and the squeeze inequality"
-msgstr "超现实数速率演算与夹逼不等式"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
-msgstr "范畴 Hom 不变量与仿射 $[2]_q$-整除动力学（于 $\\mathbb{Z}[q^{\\pm 1}]$ 中）"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
-msgstr "阿基米德特化：$q_0$ 处的埃卡勒–博雷尔重求和与标准部分函子"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:257
 msgctxt "title"
 msgid "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions"
 msgstr "阿基米德特化：丢番图生日与特征 $p$ 伴随对象"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:232
+msgctxt "title"
+msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
+msgstr "阿基米德特化：$q_0$ 处的埃卡勒–博雷尔重求和与标准部分函子"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:267
 msgctxt "title"
 msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
 msgstr "阿基米德特化：反射正性、文茨尔酉性与展望"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:212
 msgctxt "title"
-msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
-msgstr "Задачи: $q = 1 + \\varepsilon$ 处以太参数的生日"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "范畴 Hom 不变量与仿射 $[2]_q$-整除动力学（于 $\\mathbb{Z}[q^{\\pm 1}]$ 中）"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:160
+msgctxt "title"
+msgid "Conway normal form and asymptotic notation"
+msgstr "康威正规形与渐近记号"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:9
+msgctxt "title"
+msgid "Motivation, scope, and survival across the lift"
+msgstr "动机、范围与跨越提升的存续"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:176
+msgctxt "title"
+msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
+msgstr "具名超实数端点与 $(1 + \\varepsilon)$-松弛等式"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:5
+msgctxt "title"
+msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
+msgstr "非阿基米德扩张、分幂级数与超实数赋值"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:290
 msgctxt "title"
 msgid "Notes et remarques: birthday grading and the surreal blow-up"
 msgstr "Notes et remarques: 生日分次与超实数爆破"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:135
+msgctxt "title"
+msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
+msgstr "鞍点割线分离、挠率分母与分幂 Borel 递推"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:114
+msgctxt "title"
+msgid "Standard-part replaces classical limits"
+msgstr "以标准部分取代经典极限"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:84
+msgctxt "title"
+msgid "Status of the depth correspondence"
+msgstr "深度对应的现状"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:98
+msgctxt "title"
+msgid "Surreal construction as a grading"
+msgstr "作为分次的超现实数构造"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:201
+msgctxt "title"
+msgid "Surreal rate calculus and the squeeze inequality"
+msgstr "超现实数速率演算与夹逼不等式"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:62
+msgctxt "title"
+msgid "Theorem-level rows of the depth correspondence"
+msgstr "深度对应的定理级条目"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:18
+msgctxt "title"
+msgid "Transcendental accounting and discharge"
+msgstr "超越量的核算与消解"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:190
+msgctxt "title"
+msgid "Two reformulations"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:282
+msgctxt "title"
+msgid "Задачи: birthdays of the aether deformation parameters at $q = 1 + \\varepsilon$"
+msgstr ""
+
+#~ msgctxt "title"
+#~ msgid "Conjectural reformulations"
+#~ msgstr "猜想性重述"
+
+#~ msgctxt "title"
+#~ msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
+#~ msgstr "Задачи: $q = 1 + \\varepsilon$ 处以太参数的生日"
 
 #~ msgctxt "title"
 #~ msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"

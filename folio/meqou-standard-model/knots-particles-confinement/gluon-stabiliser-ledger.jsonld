@@ -12,7 +12,7 @@
   ],
   "label": "rem:gluon-stabiliser-ledger",
   "kind": "remark",
-  "title": "The stabiliser ledger: what step 4 enumerates, and why the trefoil loses",
+  "title": "The stabiliser catalogue: what step 4 enumerates, and why the trefoil loses",
   "uses": [
     "papers/meqou-standard-model/blocks/def-derived-atom",
     "papers/meqou-standard-model/blocks/rem-confinement-layer-operator-selection",

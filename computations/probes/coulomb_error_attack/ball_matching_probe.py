@@ -12,7 +12,7 @@ import io
 import json
 import sys
 from pathlib import Path
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default, WitnessBuilder as _WB
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -42,7 +42,7 @@ sites = build_fcc_shell_ordering(200)
 from fractions import Fraction  # noqa: E402
 
 import flint  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: numpy eigensolver seed for certified flint.arb refinement
 
 PREC_BITS = 320
 
@@ -73,8 +73,8 @@ def _certified_rho(G, A):
     flint.ctx.prec = PREC_BITS
     Ga = flint.arb_mat(A, A, [flint.arb(x) for x in Gq.entries()])
     # float64 Perron vector as a start, refined by shifted inverse iteration in ball arithmetic
-    w, V = np.linalg.eigh(np.array([[float(x) for x in r] for r in G]))
-    x = flint.arb_mat(A, 1, [flint.arb(abs(float(t))) + flint.arb(1) / 10**9 for t in V[:, -1]])
+    w, V = np.linalg.eigh(np.array([[float(x) for x in r] for r in G]))  # float64-ok: numpy eigensolver seed for certified flint.arb refinement
+    x = flint.arb_mat(A, 1, [flint.arb(abs(float(t))) + flint.arb(1) / 10**9 for t in V[:, -1]])  # float64-ok: numpy eigensolver seed for certified flint.arb refinement
     for _ in range(4):
         mu = (x.transpose() * Ga * x)[0, 0] / (x.transpose() * x)[0, 0]
         sh = Ga - flint.arb_mat(A, A, [mu.mid() * (1 + flint.arb(10) ** -40) * (1 if i == j else 0) for i in range(A) for j in range(A)])
@@ -128,6 +128,6 @@ for A in AS:
          "Rrms_ball_over_d": mp.nstr(Rr, 10), "Rb_over_Rrms": mp.nstr(Rb / Rr, 8)}
     rows.append(r)
     print(r, flush=True)
-(HERE / "ball-matching.witness.json").write_text(json.dumps(q0_stamped({
+(HERE / "ball-matching.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({
     "schema": "qou-probe-witness", "scriptFile": "ball_matching_probe.py", "issue": 10973, "pr_conjecture": 11013,
-    "dps": 25, "data": {"rows": rows}}, "independent", 'ball-radius geometry; reads no q0 anchor'), indent=1, default=_mpf_json_default) + "\n")
+    "dps": 25, "data": {"rows": rows}}, "independent", 'ball-radius geometry; reads no q0 anchor'), script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, default=_mpf_json_default) + "\n")

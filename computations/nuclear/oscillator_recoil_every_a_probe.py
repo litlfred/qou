@@ -132,6 +132,7 @@ def main() -> int:
     }
 
     from _precision import fmt  # noqa: E402
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
     import hashlib
 
@@ -166,7 +167,7 @@ def main() -> int:
     })
     wb.add_assertion("Q0_hw_limit_matches_producer_at_208", 1 if preds["Q0_hw_limit_matches_producer_at_208"] else 0, 1, 0,
                      source="lab hbar*omega over the producer's at A=208 equals S/S_asym = 1.0132")
-    out = wb.save()
+    out = wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"Wrote {out}")
     for a in arms:
         print(f"  2H B={mp.nstr(mp.mpf(arms[a]['landmarks']['2H']['B_pred_MeV']), 5)} MeV  4He B={mp.nstr(mp.mpf(arms[a]['landmarks'].get('4He', {}).get('B_pred_MeV', 'nan')), 5)}")

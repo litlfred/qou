@@ -36,6 +36,20 @@
         },
         "reviewed_tree": "bb58657fab16ee1ae69340c5d372f9caa275614b",
         "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording and this branch's link to the proof; statement, proof and Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "faee2fffc40c",
+          "ts": "0c4984e646d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

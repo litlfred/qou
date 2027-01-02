@@ -16,7 +16,10 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum",
     "papers/meqou-foundations/blocks/prop-raising-maps",
-    "papers/meqou-foundations/blocks/def-strand-degree"
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/def-elementary-strand"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-exterior-states-of-a-sum"
@@ -27,7 +30,7 @@
     "charge",
     "pre-transcription"
   ],
-  "leanRef": "qou:MathlibExt.ForceOfAStrand.exterior_states_of_a_sum",
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exterior_states_of_a_sum_complete",
   "text": "exterior-states-of-a-sum-splitting.md",
   "provenance": "authored"
 }

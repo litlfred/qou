@@ -30,7 +30,7 @@
     "pre-archimedean",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.MassTheory.MuonRelation.relation_iff_loop",
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.lepton_mass_rule_loop_form",
   "text": "lepton-mass-rule-loop-form.md",
   "provenance": "authored"
 }
