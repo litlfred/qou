@@ -113,7 +113,7 @@ Each leptonic branching fraction is the squared matrix element times the phase-s
 
 **In the `.ts` files.** `lean.ref` of the proposition becomes `qou:QOU.Archimedean.tau_leptonic_universality_real`. The proof no longer uses `def:lepton-number-categorical`, so that entry of `uses` goes. A new author note says that the cited theorem is the case of the real logarithm, that the algebraic identity holds over any ordered commutative ring, and that the 2026-08-07 note names an old path.
 
-**What agrees after this.** `TauLeptonicContext` has the shared nonzero factor, the two factorisations, positive masses and `BR_μ ≠ 0`. Since `BR_μ` is the shared nonzero factor times `f(x_μ)`, `BR_μ ≠ 0` and `f(x_μ) ≠ 0` say the same there. That the shared factor is the trace of T(3,5) stays an assumption of the page.
+**What agrees after this.** `TauLeptonicContext` has the shared nonzero factor, the two factorisations, positive masses and `BR_μ ≠ 0`. Since `BR_μ` is the shared nonzero factor times `f(x_μ)`, `BR_μ ≠ 0` and `f(x_μ) ≠ 0` say the same there. That the shared factor is the squared trace of T(3,5) times one common constant stays an assumption of the page.
 
 **Remark, by hand, not for the page.** `f(x_μ) ≠ 0` holds whenever `0 < m_μ < m_τ`. Put `g = −f′/4 = 2 + 3x − 6x² + x³ + 6x ln x`. Then `g(1) = g′(1) = 0` and `g″ = 6(x−1)²/x ≥ 0`, so `g′ < 0` and `g > 0` on (0,1). So `f` falls strictly there to `f(1) = 0`. There is no Lean proof of this.
 
@@ -154,7 +154,7 @@ $\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$
 AFTER
 
 ```markdown
-$\sigma^{\pm 1}$, not itself a group element, and its determinant is
+$\sigma^{\pm 1}$, not itself a group element for $q \neq \pm 1$, and its determinant is
 $\det T_{\mathrm{mix}} = -1 - \tfrac{1}{4}(q - q^{-1})^2$.
 ```
 
@@ -304,7 +304,7 @@ so the two knots are told apart
 ```
 
 
-**Uses on 24 other pages.** The last column says what the pair is used for.
+**Uses on 22 other pages.** The last column says what the pair is used for.
 
 | Page | Before | After | Used for |
 |---|---|---|---|
@@ -324,11 +324,8 @@ so the two knots are told apart
 | `alpha-em-categorical-trace-ratio-interpretation` | `` traces of the two force carriers `` | `` traces of the genus-four pair `` | crossing numbers, as decorations |
 | `alpha-em-categorical-trace-ratio-interpretation` | `` For each force carrier $T_{m,p}$ `` | `` For each knot $T_{m,p}$ of the pair `` | crossing numbers, as decorations |
 | `alpha-em-categorical-trace-ratio-interpretation` | `` [the force-carrier channels at generic $q$] `` | `` [the channels of the genus-four pair at generic $q$] `` | characters |
-| `e-hartree-categorical-derivation-table6-data` | `` Carries force-carrier content? `` | `` Content of the genus-four pair? `` | characters |
-| `e-hartree-categorical-derivation-table6-data` | `` no obvious force-carrier alignment `` | `` no obvious alignment with the pair `` | characters |
-| `e-hartree-categorical-derivation-table8-data` | `` \| Force carrier \| `` | `` \| Knot \| `` | strands |
 | `e-hartree-categorical-derivation` | `` The squared force-carrier complexity normaliser `` | `` The squared complexity normaliser of the genus-four pair `` | crossing numbers |
-| `e-hartree-categorical-derivation` | `` The force-carrier sum is `` | `` The sum over the two channels of the pair is `` | characters |
+| `e-hartree-categorical-derivation` | `` The force-carrier sum is `` | `` The sum of the characters of $(3,1)$ and $(2,1,1)$ is `` | characters |
 | `e-hartree-categorical-derivation` | `` It amplifies the force-carrier channel by `` | `` It amplifies this sum by `` | characters |
 | `e-hartree-categorical-derivation` | `` the operator-selection weight of a single force-carrier knot. It is not a per-crossing factor. Translating between per-knot weight `` | `` the operator-selection weight of the genus-four pair. It is not a per-crossing factor. Translating between the weight of the pair `` | crossing numbers; `[9]` and `[10]` are both in it, so it is not the weight of a single knot |
 | `th229-coupled-drift-ratios` | `` \| Bare force-carrier $\alpha `` | `` \| Bare $\alpha `` | the bare formula |
@@ -339,7 +336,7 @@ so the two knots are told apart
 | `force-carrier-intertwining-correspondence` | `` every block is met by both carriers `` | `` every block is met by both knots `` | characters |
 | `force-carrier-intertwining-correspondence` | `` singled out by the carrier's characters `` | `` singled out by the characters of the knot `` | characters |
 | `torus-knot-delta-q-writhe` | `` force-carrier evaluations `` | `` evaluations `` | crossing numbers, of T(3,4) too |
-| `torus-knot-delta-q-writhe` | `` presents every force carrier with $m < p$ `` | `` presents every torus knot with $m < p$ `` | crossing numbers |
+| `torus-knot-delta-q-writhe` | `` presents every force carrier with $m < p$ `` | `` presents every torus knot it evaluates with $m < p$ `` | crossing numbers |
 | `torus-knot-delta-q-writhe` | `` across both presentations of each carrier `` | `` across both presentations of each knot `` | crossing numbers |
 | `q-dimension-layer-remark` | `` to map force-carrier knots into `` | `` to map torus knots into `` | characters |
 | `q-dimension-layer-remark` | `` for the Bring torus-knot force carriers `` | `` for the genus-four pair `` | crossing numbers |
@@ -375,7 +372,7 @@ Comments and author notes in `.ts` files and the tags keep the old words; they a
 
 ## 4. `intro-sm-26-parameters`, row 1
 
-The row is about the kinetic term of hypercharge. The choice N76 gives the pair a part in the electromagnetic coupling only, and no page derives a carrier of this U(1) from it. `force-knot-identification` says that electromagnetism is no knot.
+The row is about the kinetic term of hypercharge. The choice N76 gives the pair a part in the electromagnetic coupling, not in this term, and no page derives a carrier of this U(1) from it. `force-knot-identification` says that electromagnetism is no knot.
 
 
 **`meqou-foundations/introduction/intro-sm-26-parameters.md`**
@@ -391,7 +388,7 @@ Cartan $\mathrm{U}(1)$ carrier pair $\{T(2,9), T(3,5)\}$ on genus-$4$ :refterm[B
 AFTER
 
 ```markdown
-no knot is assigned to this $\mathrm{U}(1)$ as its carrier; the genus-four pair $\{T(2,9), T(3,5)\}$ on :refterm[Bring's surface]{#brings-surface} ($b_1(\Sigma_4) = 8$; [gauge truncation](#meqou-annexes:rem:sm-gauge-truncation)) enters only the electromagnetic coupling, by the choice :refterm[N76]{#named-choice-n76}
+no knot is assigned to this $\mathrm{U}(1)$ as its carrier; the genus-four pair $\{T(2,9), T(3,5)\}$ on :refterm[Bring's surface]{#brings-surface} ($b_1(\Sigma_4) = 8$; [gauge truncation](#meqou-annexes:rem:sm-gauge-truncation)) is used for the electromagnetic coupling, by the choice :refterm[N76]{#named-choice-n76}, not for this kinetic term
 ```
 
 
@@ -402,10 +399,10 @@ The page says "Three independent results force the denominator" `[9][10]` and ca
 | Result named on the page | What it proves | About 9 and 10 |
 |---|---|---|
 | 1. The existence axiom puts the brane into a genus-4 curve | The definition of a quantum observable universe names no surface and no genus. Its existence theorem builds one from quantum SU(2), again without a surface. The page on the Euler number −6 (`ex:chi-minus-six-derivation`, step 5) says that genus 4 rests on **two choices**, neither derived | **Nothing** |
-| 2. The classification of torus knots of genus 4 | T(2,9) and T(3,5) are the only ones. Their crossing numbers are 9 and 10 | It gives the two numbers **once genus 4 and crossing numbers are chosen**. It says nothing about a coupling |
+| 2. The classification of torus knots of genus 4 | T(2,9) and T(3,5) are the only ones. Their crossing numbers are 9 and 10 | It gives the two numbers **once genus 4 for the knots and crossing numbers are chosen**. That the knots must have the genus of the surface is a hypothesis too (proof page of `force-carrier-bring-uniqueness`). It says nothing about a coupling |
 | 3. The q-dimensions are a fixed datum | `[n]` is, up to sign, the q-dimension of the n-dimensional simple object, for **every** n | **It does not single out 9 or 10**, nor their product |
 
-**What remains true: once genus 4 and crossing numbers are chosen, the classification gives exactly the two numbers 9 and 10, and this is proved.**
+**What remains true: once genus 4 for the knots and crossing numbers are chosen, the classification gives exactly the two numbers 9 and 10, and this is proved.**
 
 The other two say nothing about 9 and 10. Together they do not force the denominator, because nothing in them mentions the coupling. That is N76.
 
@@ -435,7 +432,8 @@ The denominator $[9]_q \cdot [10]_q$ rests on choices and on one classification:
 
 1. The genus $4$ is chosen. It is the least genus of a surface of a map on which $S_5$ acts freely on the darts, and asking for such a map of least genus is [two choices](#meqou-geometry-and-mass:ex:chi-minus-six-derivation).
 2. The [classification of torus knots of genus $4$](#meqou-geometry-and-mass:prop:torus-knot-generators) is proved: they are $T_{2,9}$ and $T_{3,5}$. Their crossing numbers are $9$ and $10$.
-3. That these two crossing numbers set the electromagnetic coupling, through the product of their $q$-integers, is a choice (:refterm[N76]{#meqou-foundations:named-choice-n76}). Other pairs of integers meet the other premises as well and give other couplings.
+3. That the knots must have the genus of the surface is a [hypothesis](#meqou-standard-model:prop:force-carrier-bring-uniqueness), not a result.
+4. That these two crossing numbers set the electromagnetic coupling, through the product of their $q$-integers, is a choice (:refterm[N76]{#meqou-foundations:named-choice-n76}). Other pairs of integers meet the other premises as well and give other couplings.
 ```
 
 2. 
@@ -467,7 +465,7 @@ The knot $T_{2,9}$ is read as the strong binding and $T_{3,5}$ as the weak verte
 ```
 
 
-**In the `.ts` file.** The title "Force-carrier sector has no degrees of freedom" becomes "What is fixed once the genus-four pair is chosen". `uses` gains `meqou-geometry-and-mass:prop:torus-knot-generators`, `meqou-geometry-and-mass:ex:chi-minus-six-derivation` and `meqou-standard-model:prop:em-coupling-projection`. The last paragraph of the page, on thermal radiation, is not touched.
+**In the `.ts` file.** The title "Force-carrier sector has no degrees of freedom" becomes "What is fixed once the genus-four pair is chosen". The tag "topological-invariant" goes, because it contradicts the new text. `uses` gains `meqou-geometry-and-mass:prop:torus-knot-generators`, `meqou-geometry-and-mass:ex:chi-minus-six-derivation` and `meqou-standard-model:prop:em-coupling-projection`. The last paragraph of the page, on thermal radiation, is not touched.
 
 ## 6. `intro-sm-26-parameters`, row 15
 
@@ -541,11 +539,107 @@ AFTER
 ```
 
 
-The same assignment stands in `e-hartree-categorical-derivation-table8-data`, in its column "Partition λ". If the owner accepts the text above, that column needs the same remark: "a label; both knots meet every block".
+Three tables of `e-hartree-categorical-derivation` make such an assignment too: table 8 and table 9 the same one, table 6 another. The new words in table 6 are read from the exact character table. No number changes.
+
+
+**`meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table6-data.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+| $\lambda$ | Carries force-carrier content? |
+```
+
+AFTER
+
+```markdown
+| $\lambda$ | Characters of the genus-four pair |
+```
+
+2. 
+
+BEFORE
+
+```markdown
+three-strand symmetry, possible $T_{3,5}$-like content
+```
+
+AFTER
+
+```markdown
+$\chi(T_{2,9}) = q^9 - q^{-9}$ and $\chi(T_{3,5}) = -1$
+```
+
+3. 
+
+BEFORE
+
+```markdown
+no obvious force-carrier alignment
+```
+
+AFTER
+
+```markdown
+both knots meet these blocks as well
+```
+
+
+**`meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table8-data.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+| Force carrier | Strands intertwined | Partition $\lambda$ |
+```
+
+AFTER
+
+```markdown
+| Knot | Strands intertwined | Partition $\lambda$, a label: both knots meet every block |
+```
+
+
+**`meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table9-data.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+| $T_{3,5}$ intertwining |
+```
+
+AFTER
+
+```markdown
+| labelled by $T_{3,5}$; both knots meet this block |
+```
+
+2. 
+
+BEFORE
+
+```markdown
+| $T_{2,9}$ intertwining |
+```
+
+AFTER
+
+```markdown
+| labelled by $T_{2,9}$; both knots meet this block |
+```
+
 
 ## 8. Later, a question for Lean
 
-The theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word. No text is proposed here.
+The theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word, and a second theorem of the same name, in `QOU/StandardModel/LeptonNumberBraidLevel.lean`, has the right one. No text is proposed here.
+
+Lean names and comments still call the pair carriers in several files, for example `f36_carrier_pair_from_genus_four`, `CarrierSurfaceZeroMode` and `AlphaEmBlochCatalanConditionalDischarge`. They are left as they are.
 
 ## 9. Literature
 
