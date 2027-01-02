@@ -68,6 +68,30 @@ tot = sum(1 for A in range(2, 6) for t in product('pn', repeat=A) for k in range
 neg = sum(1 for A in range(2, 6) for t in product('pn', repeat=A) for k in range(A) if t[k] == 'n'
           and n1(G(t)) <= n1(G(t[:k] + ('p',) + t[k+1:])))
 print('conversions', tot, 'with Delta <= 0:', neg)
+def mul_inv(x, i):
+    """Right product with sigma_i in the basis T_{w^-1}^{-1}: sigma = s + h, s^2 = 1 - h s."""
+    r = {}
+    for w, c in x.items():
+        v = list(w); v[i], v[i+1] = v[i+1], v[i]; v = tuple(v)
+        r[v] = r.get(v, 0) + c
+        if w[i] > w[i+1]:
+            r[w] = r.get(w, 0) - h * c
+        r[w] = r.get(w, 0) + h * c
+    return r
+def length_inv(t):
+    x = {tuple(range(len(t))): F(1)}
+    for l in range(len(t) - 1):
+        for j in range(l, -1, -1):
+            y = mul_inv(x, j)
+            for w, c in x.items():
+                y[w] = y.get(w, 0) + D[t[j], t[l+1]] * c
+            x = y
+    return n1(x)
+swap = {'p': 'n', 'n': 'p'}
+rows = [t for A in range(2, 6) for t in product('pn', repeat=A)]
+assert all(length_inv(t) == n1(G(tuple(swap[c] for c in t))) for t in rows)
+print('inverse basis, Delta < 0:', sum(length_inv(t) < length_inv(t[:k] + ('p',) + t[k+1:])
+      for t in rows for k in range(len(t)) if t[k] == 'n'), 'of', tot)
 def sig(M):
     M=[r[:] for r in M]; n=len(M); p=m=0; idx=list(range(n))
     while idx:

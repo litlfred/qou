@@ -29,6 +29,7 @@ Two more points are now on the page:
 
 - The crossing rule used for protons and neutrons is the rule for up and down quarks. The old definition linked to the quark rule without saying so.
 - The result depends on the order of the row. For two neutrons and one proton it is $0.417\,m_e$ for $pnn$ and $0.460\,m_e$ for $npn$ and $nnp$.
+- The sign of the result depends on the basis in which the length is measured. In the basis of the inverse crossings protons and neutrons change places: the same three rows give $-0.460$, $-0.440$ and $-0.440$. The argument is on the page; the independent reader found it.
 
 ## What changes in the main volumes
 
