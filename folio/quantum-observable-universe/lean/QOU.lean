@@ -3083,6 +3083,7 @@ import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightReduction
 import QOU.BraidsAndKnots.FigureEightSelfDuality
 import QOU.BraidsAndKnots.FigureEightSymmetricOperator
+import QOU.BraidsAndKnots.FoldStokesCount
 import QOU.BraidsAndKnots.ForcedLinkNormalisationAlgebraic
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.BraidsAndKnots.FreeProductWords
