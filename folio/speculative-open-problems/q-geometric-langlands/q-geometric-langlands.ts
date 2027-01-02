@@ -172,6 +172,7 @@ export default chapter({
         "modular-s-transform-q-q-tilde",
         "mutant-jones-bloch-group-intro",
         "quantum-langlands-dual",
+        "quantum-langlands-dual-proof",
         "higher-rank-ptolemy-and-quantum-teichmuller-gluing",
         "outro-q-geometric-langlands",
       ],

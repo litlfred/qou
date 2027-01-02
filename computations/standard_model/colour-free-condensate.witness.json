@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T19:12:16.010004+00:00",
-  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
+  "computedAt": "2027-01-02T10:58:43.332462+00:00",
+  "commitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "assertions": [
     {
       "name": "M_at_phi0_is_the_colour_free_projector",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 20,
   "computation": "colour-free-condensate",
   "scriptFile": "colour_free_condensate_probe.py",
-  "scriptHash": "0cb7bd973dd2",
-  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
+  "scriptHash": "e772ff7ec9a2",
+  "scriptCommitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -133,5 +133,6 @@
     "A strict local minimum up to SO(10). That it is the absolute minimum is not shown."
   ],
   "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer-arithmetic colour-free condensate enumeration; never reads q0",
   "arithmetic": "integers"
 }

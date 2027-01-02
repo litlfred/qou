@@ -7,7 +7,7 @@ import QOU.StandardModel.QuarkMassConditionalConjectures
 /-!
 # The `q`-Clebsch `-q^{±4}[3]_q` is the `q`-traceless `B − L` weight
 
-`conj:heavy-quark-yukawa-boundary-locks` takes the Georgi–Jarlskog Clebsch to be
+`def:heavy-quark-yukawa-boundary-locks` takes the Georgi–Jarlskog Clebsch to be
 `g = -q^{±4}[3]_q`. Classically the Clebsch `-3` is the lepton entry of the traceless
 `B − L` generator `diag(1, 1, 1, -3)` of `su(4)` on the fundamental
 (`HeavyQuarkGeorgiJarlskogClebsch.georgi_jarlskog_BL_trace_zero`).

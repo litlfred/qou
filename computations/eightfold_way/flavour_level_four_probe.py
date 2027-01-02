@@ -14,6 +14,13 @@ summand of a connected etale algebra and no simple current exists.
 
 Exact arithmetic only (Fraction, sympy).  No float, no mpmath, no measured input.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, os, sys
 from fractions import Fraction
 
@@ -112,7 +119,7 @@ def main():
     }
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flavour-level-four.witness.json")
     with open(path, "w") as fh:
-        json.dump(wit, fh, indent=2, sort_keys=True)
+        json.dump(_WB.stamp_staleness_metadata(wit, script_path=__file__, engine="sympy", q0_anchor=False), fh, indent=2, sort_keys=True)
         fh.write("\n")
     return 0 if wit["allPassed"] else 1
 

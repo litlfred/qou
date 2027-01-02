@@ -36,6 +36,13 @@ Checks
       QOU/QuarkState/OverStrandWeight.lean (over_e1_iff_pure, ptr_markov).
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import itertools
 import json
@@ -220,7 +227,7 @@ def main():
         print(k, "PASS" if v else "FAIL")
     print(json.dumps(res, indent=1, ensure_ascii=False))
     out = pathlib.Path(__file__).with_name("w-braid-reconcile.witness.json")
-    out.write_text(json.dumps({
+    out.write_text(json.dumps(_WB.stamp_staleness_metadata({
         "scriptFile": "computations/probes/w_braid_reconcile_probe.py",
         "bean": "qou-0whz",
         "arithmetic": "exact (sympy over Q(q)); no floats",
@@ -229,7 +236,7 @@ def main():
         "q0AnchorReason": ("probe never reads q0: every quantity is exact over Q(q) (sympy), "
                            "q a free symbol; imports only sympy and the standard library"),
         **res,
-    }, indent=1, ensure_ascii=False) + "\n")
+    }, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     assert all(res["checks"].values())
 
 

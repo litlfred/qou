@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-ns-nonlinear-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-ns-nonlinear-uniqueness",
+  "kind": "proof",
+  "title": "Proof of the enstrophy bound and of uniqueness",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-ns-nonlinear-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-fourier-model-spectral-sobolev"
+  ],
+  "text": "p1-nonlinear-uniqueness-proof.md",
+  "provenance": "authored"
+}

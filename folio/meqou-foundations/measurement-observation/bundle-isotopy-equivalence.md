@@ -1,4 +1,4 @@
-Two :refterm[bundle initial conditions]{#bundle-initial-conditions} are **:defterm[isotopy equivalent]{#bundle-isotopy-equivalence}** if they are related by a permutation of indices and an ambient isotopy within each fibre:
+Two closed :refterm[bundle initial conditions]{#bundle-initial-conditions} are **:defterm[isotopy equivalent]{#bundle-isotopy-equivalence}** if they are related by a permutation of indices and an ambient isotopy within each fibre:
 
 $$
   \{(p_i, K_i)\}_{i \in I} \sim \{(p_{\sigma(i)}, K_{\sigma(i)}')\}_{i \in I}

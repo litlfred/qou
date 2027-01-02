@@ -158,14 +158,14 @@ def t_3he_ratio(wfn, aggfn):
 
 def main() -> int:
     dps_used = mp.mp.dps
-    print(f"  dps={dps_used}   tr_M(p)={float(TR['p'])}   tr_M(n)={float(TR['n'])}\n")
+    print(f"  dps={dps_used}   tr_M(p)={mp.nstr(TR['p'], 16)}   tr_M(n)={mp.nstr(TR['n'], 16)}\n")
 
     # ── Step 1: confirm targets + the split ratio ────────────────────────────
     tgt_ratio = MU_TARGET["T"] / MU_TARGET["3He"]
     print("### Step 1 — targets (μ_ext=B_AME/B_base) + the decisive T/³He split")
     for K in ("D", "T", "3He", "4He"):
-        print(f"     μ_ext({K:>3}) = {float(MU_TARGET[K]):.6f}")
-    print(f"     T/³He target ratio = {float(tgt_ratio):.6f}   (symmetric model gives 1.000)\n")
+        print(f"     μ_ext({K:>3}) = {mp.nstr(MU_TARGET[K], 8)}")
+    print(f"     T/³He target ratio = {mp.nstr(tgt_ratio, 8)}   (symmetric model gives 1.000)\n")
 
     # ── Step 2/3: screen candidates ──────────────────────────────────────────
     print("### Step 2/3 — parameter-free per-knot bond-resolved candidates")
@@ -292,7 +292,8 @@ def main() -> int:
                 source=("whether the full non-monotone μ_ext ordering (3He<T<D<4He, ⁴He max) is reproduced. "
                         "Not a closure of k(A) either way. Scope-(a)."))
             wb.add_data("allPassed", bool(lead_on_split))
-            out = wb.save()
+            from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: PLC0415
+            out = wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

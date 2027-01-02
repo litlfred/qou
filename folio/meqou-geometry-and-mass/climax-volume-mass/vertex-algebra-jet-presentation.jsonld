@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Presentation of the QOU vertex algebra on the jet bundle",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-braid-action",
     "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-presentation",
     "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
     "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-jet-relations",

@@ -1,5 +1,5 @@
 """Word scan on V_(2,1); see PREREGISTRATION.md."""
-from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB
 import itertools, json, pathlib, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
@@ -37,4 +37,4 @@ out = {"q0": mp.nstr(q,20), "n_complex_distinct_phases": len(vals),
        "hits_within_1e-3": hits, "chance_expectation": mp.nstr(chance, 4),
        "q0Anchor": "proton", "q0Value": C.Q_50_DIGIT_STR}
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-(pathlib.Path(__file__).parent/"word-scan.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(pathlib.Path(__file__).parent/"word-scan.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, default=_mpf_strict_json_default))

@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.EightfoldWay.PionKaonMassLaws.laws_iff",
   },
-  uses: ["conj:chiral-light-quark-mass-laws"],
+  uses: ["def:chiral-light-quark-mass-laws"],
   tags: ["eightfold-way", "meson", "mass-law", "exclusion"],
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-8imb group 8). Covers PionKaonMassLaws (statement and proof). Sorry-free; no measured value." },
