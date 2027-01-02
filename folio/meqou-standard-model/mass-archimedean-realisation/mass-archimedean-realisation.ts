@@ -146,6 +146,7 @@ export default chapter({
         "no-crossing-graded-mass",
         "no-crossing-graded-mass-proof",
         "hecke-monodromy-step-two",
+        "hecke-monodromy-step-two-proof",
         "aether-connection-three-strands",
         "hecke-burau-cusp-elliptic-monodromy",
         "hecke-burau-cusp-elliptic-monodromy-proof",

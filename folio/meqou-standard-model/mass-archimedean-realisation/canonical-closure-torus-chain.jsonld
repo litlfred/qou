@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The canonical closure has bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian",
     "papers/meqou-standard-model/blocks/def-atomic-braid",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
@@ -26,10 +25,7 @@
   ],
   "cites": [
     "references/milnor1950",
-    "references/grushko1940",
-    "references/wada1992",
-    "references/przytycki1998-3-coloring",
-    "references/birman-hilden1975"
+    "references/blair-kjuchukova-velazquez-villanueva2020"
   ],
   "tags": [
     "mass-theory",

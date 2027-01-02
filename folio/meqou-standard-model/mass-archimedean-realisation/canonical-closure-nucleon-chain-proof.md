@@ -1,8 +1,8 @@
 Neighbouring blocks share one strand with the interface letter between them, so
 the closure falls apart into its blocks. For the count of meridians, we let the
-group act on a vector space in which each meridian moves vectors along a single
-line. Generating meridians must then have lines that span the space, and each
-new nucleon adds two dimensions.
+group act on two copies of another group $\Gamma$, so that each meridian swaps the two
+copies. How many meridians are needed then follows from how many generators
+$\Gamma$ needs, and each new nucleon adds two.
 
 **Part 1.** Build $W$ by adding one nucleon at a time. The word so far ends on
 strand $3k+2$. The interface letter $\sigma_{3k+2}^{\pm 1}$ acts on this strand
@@ -33,60 +33,43 @@ the $A - 1$ interfaces makes two generators equal, which leaves at most
 $3A - (A-1) = 2A+1$. That no further ones are equal follows from the bound below.
 
 **Part 3, fewer are not enough.** The idea of bounding the number of meridians
-by sending them to reflections is that of \cite{baader-blair-kjuchukova2021}.
-Here we use maps of the form
+by sending them to involutions is that of \cite{baader-blair-kjuchukova2021}.
+
+*The colours.* A [core colouring](#prop:nucleon-link-cover-nonabelian) gives each strand
+a colour in a group, and at a crossing with overstrand $x$ the understrand changes from
+$y$ to $x y^{-1} x$. Each of the four nucleon blocks has a core colouring $a, b, c$ for which
+$a^{-1}b$ and $a^{-1}c$ do not commute. If we multiply all colours on the left by one element,
+we get a colouring again, because $(gx)(gy)^{-1}(gx) = g\,xy^{-1}x$. So we may take
+$a = 1$. Let $\Gamma_k$ be the group that the colours of block $k$ then generate. It is not
+abelian, so one element does not generate it.
+
+Put $\Gamma = \Gamma_0 * \Gamma_1 * \cdots * \Gamma_{A-1}$. Colour the first block in $\Gamma_0$.
+Colour each further block by its own colouring, multiplied on the left by the last colour of the block before
+it. Then the two strands at an interface letter have the same colour $x$, and since $x x^{-1} x = x$
+they keep it, for either sign. So we have a colouring of the whole closed word. Its colours $t_0 = 1,
+t_1, \dots, t_{3A-1}$ generate $\Gamma$. By Grushko's theorem \cite{grushko1940,stallings1965} the least number of generators of
+a free product is the sum of the least numbers for the factors, so $\Gamma$ needs at least $2A$
+generators.
+
+*The action.* For $x \in \Gamma$ let $\rho_x$ be the permutation of two copies of
+$\Gamma$ that sends $g$ in the first copy to $x^{-1}g$ in the second, and $g$ in the second copy
+to $xg$ in the first. Then $\rho_x^2 = 1$, and by following an element through the two copies one
+finds
 
 $$
-  r_{v,f}(x) = x + f(x)\,v, \qquad f(v) = 1,
+  \rho_x\,\rho_y\,\rho_x^{-1} \;=\; \rho_{x y^{-1} x} .
 $$
 
-on a vector space $V$ over the field with $11$ elements, where $v$ is a vector
-and $f$ a linear form. Such a map fixes the kernel of $f$ and doubles $v$, so it
-is invertible. A conjugate of it has the same form.
+This is the rule of the colours. So the relations of Part 2 hold for the permutations $\rho_{t_p}$, and the
+group of $L$ acts on the two copies with $x_p$ acting as $\rho_{t_p}$. A conjugate of $\rho_x$ by some
+$\rho_y$ has the same form, so every meridian acts as $\rho_z$ for some $z \in \Gamma$.
 
-*The bound.* Suppose the group of a closed braid acts on $V$ so that the
-generator of strand $p$ acts as $r_{v_p, f_p}$, and that the vectors $v_p$ span
-$V$. Then every meridian $m$ acts as $r_{u,e}$ for some $u$ and $e$, so $mx - x$
-is always a multiple of $u$. Let a set $S$ of meridians generate the group, and
-let $U$ be the span of their vectors $u$. Then $gx - x \in U$ for every $g$ in
-the group and every $x \in V$: this holds for the elements of $S$, and it passes
-to products and inverses because
-$abx - x = (a(bx) - bx) + (bx - x)$. For the generator of strand $p$ and
-$x = v_p$ it says $v_p \in U$. So $U = V$, and $S$ has at least $\dim V$
-elements.
-
-*One block.* For a block on three strands take $V$ of dimension $3$, with
-
-$$
-  v_0 = (1,0,0),\quad v_1 = (1,1,0),\quad v_2 = (1,0,1),\qquad f_0 = (1,0,0),
-$$
-
-and the forms $f_1, f_2$ in the following table, written by their coefficients.
-
-| block | $f_1$ | $f_2$ |
-|---|---|---|
-| proton, $\sigma$ branch | $(7,5,4)$ | $(10,1,2)$ |
-| neutron, $\sigma$ branch | $(2,10,6)$ | $(10,9,2)$ |
-| neutron, $\sigma^{-1}$ branch | $(4,8,6)$ | $(9,4,3)$ |
-
-A crossing replaces one of its two maps by its conjugate by the other, or by the
-inverse of the other. Going through the eleven letters of the block, one finds
-each time that the three maps at the end are the three maps at the start. This
-is a finite calculation with residues modulo $11$. So the maps satisfy the
-relations of the closed block, and the group of $N_k$ acts on $V$. The three
-vectors $v_0, v_1, v_2$ are independent.
-
-*Joining a block.* Let the word so far act on $V$ with vectors that span $V$,
-and let its last strand act as $r_{v,f}$. Put $V' = V \oplus K^2$, where $K$ is
-the field, and let the old group act trivially on $K^2$. The three-dimensional
-space of the new block embeds in $V'$ by sending $v_0$ to $v$ and the last two
-coordinates to $K^2$. Its forms extend to $V'$ by first applying $f$ on $V$. Then
-the first strand of the new block acts on $V'$ exactly as the last strand of the
-old word does. Two equal maps are not changed by a crossing between them, so the
-interface letter holds with either sign, and all relations of the joined word
-hold. The new vectors, together with those of $V$, span $V'$. So the dimension
-grows by two with each nucleon.
-
-Starting with one block, of dimension $3$, and joining $A - 1$ more gives an
-action in dimension $3 + 2(A-1) = 2A + 1$ whose vectors span. By the bound, at
-least $2A+1$ meridians are needed. $\square$
+*The count.* Let a finite set of meridians generate the group of $L$, and let them act as
+$\rho_{c_0}, \dots, \rho_{c_m}$. Let $K$ be the subgroup of $\Gamma$ generated by the $m$ elements
+$c_i c_0^{-1}$. Look at the set that consists of $K$ in the first copy and of
+$c_0^{-1}K$ in the second. Each $\rho_{c_i}$ maps it to itself: an element $g \in K$ goes to
+$c_i^{-1}g = c_0^{-1}(c_i c_0^{-1})^{-1}g$, and $c_0^{-1}g$ goes to $c_i c_0^{-1} g$. So the
+whole group does. It contains $1$ in the first copy, and $x_p$ sends this to $t_p^{-1}$ in the second.
+Hence $c_0 t_p^{-1} \in K$ for every $p$. For $p = 0$ this says $c_0 \in K$, and then every $t_p$ is
+in $K$. So $K = \Gamma$. It is generated by $m$ elements, which gives $m \ge 2A$, and there
+are at least $2A + 1$ meridians. $\square$

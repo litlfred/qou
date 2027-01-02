@@ -5,9 +5,10 @@ export default remark({
   title: "The strands can account for every dualisable object",
   tags: ["axioms", "existence", "sector"],
   interprets: "def:standard-model",
-  lean: { ref: "qou:QOU.StandardModel.exists_standardModel_exterior", validation: "leanok" },
+  lean: { ref: "qou:QOU.StandardModel.exists_bound_model", validation: "leanok" },
   uses: [
     "def:standard-model",
+    "prop:strength-of-the-line",
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:strand-degree",
     "meqou-foundations:def:rigid-monoidal-category",
