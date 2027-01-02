@@ -242,7 +242,9 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "computedAt": "2026-12-22T18:56:30.637710+00:00",
- "scriptHash": "7feb11b19d79",
- "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+ "computedAt": "2027-01-02T11:33:39.731115+00:00",
+ "scriptHash": "f6883f07c39f",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

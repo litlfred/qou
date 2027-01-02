@@ -471,41 +471,6 @@ export default chapter({
       ],
     }),
 
-    // ── §5. Composite atomic braid and Wedderburn binding ────────
-    section({
-      title: "Composite Atomic Braid and Wedderburn Binding Foundations",
-      label: "sec:atomic-braid-mass-foundations",
-      blocks: [
-        "atomic-braid-mass-intro",
-        "atomic-lp-stability",
-        "atomic-lp-stability-proof",
-        "atomic-lp-stability-dressing",
-        "gram-matrix-h3-symbolic",
-        "gram-matrix-h3-symbolic-proof",
-        "color-pairing-binding",
-        "atomic-nf-witness",
-      ],
-    }),
-
-    section({
-      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
-      label: "sec:atomic-braid-mass-crossing-locality-cpt",
-      blocks: [
-        "atomic-braid-mass-crossing-locality-cpt-intro",
-        "c-from-color-flavor-swap",
-        "type-b-fold-not-parity",
-        "type-b-fold-not-parity-proof",
-        "bar-involution-plancherel",
-        "bar-involution-plancherel-proof",
-        "mirror-baseline-cancellation",
-        "mirror-baseline-cancellation-proof",
-        "isovector-chiral-residue",
-        "isovector-chiral-residue-proof",
-        "soft-confinement-at-q0",
-        "soft-confinement-at-q0-table-data",
-      ],
-    }),
-
     // ── §6. Branching Q-values and beta-stability closure ────────
     section({
       title: "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",
@@ -705,6 +670,8 @@ export default chapter({
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
         "droplet-isobaric-and-davies-nix-slope-laws-proof",
+        "droplet-skin-ratio-free",
+        "droplet-skin-ratio-free-proof",
         "droplet-isobaric-and-davies-nix-slope",
         "binding-per-nucleon-single-maximum",
         "binding-per-nucleon-single-maximum-proof",
@@ -807,23 +774,13 @@ export default chapter({
     }),
 
     section({
-      title: "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality",
-      label: "sec:varying-euler-mirror",
+      title: "Quantum Gluing of a Tetrahedron",
+      label: "sec:tetrahedron-quantum-gluing",
       blocks: [
-        "varying-euler-intro",
-        "hyperelliptic-z5-classification-interpretation",
-        "bring-z5-descent",
-        "x5-bring-prym-jacobian",
-        "u1-phase-tube",
-        "branch-phase-mass-tower-witness",
-        "commutative-crossing-energy-table2-data",
-        "weight-identification-consequences",
-        "e-minus-one",
-        "q-zero-stokes-region-identification",
+        "tetrahedron-quantum-gluing-intro",
         "tetrahedron-edge-q-weyl-bridge",
         "tetrahedron-edge-q-weyl-bridge-proof",
         "tetrahedron-compact-vs-noncompact-duality",
-        "outro-particle-interactions",
       ],
     }),
   ],

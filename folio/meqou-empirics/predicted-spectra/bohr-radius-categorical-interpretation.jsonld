@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Novelty of the purely Hecke-algebraic Bohr recovery",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bohr-radius-categorical"
+    "papers/meqou-empirics/blocks/rem-bohr-radius-categorical"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-bohr-radius-categorical",
+  "interprets": "papers/meqou-empirics/blocks/rem-bohr-radius-categorical",
   "text": "bohr-radius-categorical-interpretation.md",
   "provenance": "authored"
 }

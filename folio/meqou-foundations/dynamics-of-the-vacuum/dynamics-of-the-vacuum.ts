@@ -111,6 +111,8 @@ export default chapter({
         "coherent-roots-and-turns",
         "two-eigenvalue-strand",
         "two-eigenvalue-strand-proof",
+        "averages-inside-a-body",
+        "averages-inside-a-body-proof",
         "strand-dimension-duality",
         "strand-dimension-duality-proof",
         "multiplicative-families-of-shapes",

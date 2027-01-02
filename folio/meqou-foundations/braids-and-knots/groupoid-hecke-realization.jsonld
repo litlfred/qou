@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
   ],
   "cites": [
+    "references/krammer2002",
     "references/bigelow2001",
     "references/bharathram-birman-brendle2026-burau4"
   ],

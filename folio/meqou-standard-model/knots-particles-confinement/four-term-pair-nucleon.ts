@@ -1,10 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:four-term-pair-nucleon",
-  renamedFrom: ["prop:four-term-pair-nucleon"],
+export default definition({
+  label: "def:four-term-pair-nucleon",
+  renamedFrom: ["conj:four-term-pair-nucleon", "prop:four-term-pair-nucleon"],
   tracking: ["qou-0ho8"],
-  title: "Nucleon derivation from 4-term photon pair production",
+  title: "Proton and neutron words from three photon pairs",
   tags: [
     "pair-production",
     "nucleon",
@@ -17,10 +17,12 @@ export default conjecture({
   ],
   uses: [
     "prop:nucleon-word-characters",
+    "prop:nucleon-word-two-dim-character",
     "def:quark-antiquark-production",
     "prop:confinement-operator-selection",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to definition (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBjvCYijFwVBJ5Dw7VYHYcJ). The flavours are input and the independence of the photon coefficients holds by construction, so the block names a construction. The selection of B_3 by minimum action is stated as not proved. chi_(2,1) does have a product form: prop:nucleon-word-two-dim-character. Bean qou-0ho8.", see: "docs/audits/2027-01-02-particle-and-molecule-conjectures.md" },
     {
       kind: "status",
       date: "2026-12-27",

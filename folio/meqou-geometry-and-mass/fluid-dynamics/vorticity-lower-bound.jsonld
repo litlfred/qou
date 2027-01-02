@@ -14,8 +14,9 @@
   "kind": "conjecture",
   "title": "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-q-bkm",
-    "papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-bkm",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions",
+    "papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair"
   ],
   "tags": [
     "vorticity",

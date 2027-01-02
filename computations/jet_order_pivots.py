@@ -117,7 +117,7 @@ def main() -> int:
             "pins det(jetJacobianBase) = -11/4 (bean qou-381n)"
         ),
     )
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "independent", "q0AnchorReason": "symbolic SymPy Markov-trace jet-order pivot expansion over indeterminate q; never reads q0"})
     print(f"\nWitness: {out.name}")
     return 0
 

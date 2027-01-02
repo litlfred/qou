@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T15:46:58.324252+00:00",
-  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T10:21:19.914232+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "assertions": [
     {
       "name": "delta_a7_zeta8_exact_cancellation_all_pairs",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3211,
+  "durationMs": 1508,
   "computation": "qbeta-habiro-zeta8-categorical-witness",
   "scriptFile": "qbeta_habiro_zeta8_categorical_witness.py",
-  "scriptHash": "13154e2c2e15",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "b8c74a867efe",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,15 +36,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -184,28 +184,30 @@
     "upstream_witness_hashes": [
       {
         "path": "habiro-coefficients-atomic.witness.json",
-        "sha256": "f90b522202bb819694495ebc16fc44c0f09a71d73bb4be69401e153c0f28cdaf",
-        "size_bytes": 23838,
-        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
-        "scriptCommitSha": "bc6e912e5ee26d8cfb3cbdf48205f8303a7ed06e",
-        "computedAt": "2026-11-24T17:54:14.130246+00:00"
+        "sha256": "cc364274823777f53260159cbe57a481fc3396e0f0664c4da1a9f78b39c9f935",
+        "size_bytes": 23871,
+        "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "computedAt": "2026-12-23T03:12:26.706913+00:00"
       },
       {
         "path": "habiro-coefficients-helium-3.witness.json",
-        "sha256": "9c0e7e389d6a96ef3804a551baf367974e82bea64b00df0935c9878a1cca2134",
-        "size_bytes": 9327,
-        "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
-        "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-        "computedAt": "2026-12-22T11:06:14.932466+00:00"
+        "sha256": "80f56f60c2bb77183d054d9348c99332f285412dffac78532a5cac4c8c460294",
+        "size_bytes": 9495,
+        "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+        "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+        "computedAt": "2026-12-23T12:59:00.738389+00:00"
       },
       {
         "path": "habiro-coefficients-helium-4.witness.json",
-        "sha256": "41e17583ab39b13254baeacbe20241e3e01654dd98b7da0507fb21796eed0f5a",
-        "size_bytes": 10685,
-        "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
-        "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-        "computedAt": "2026-12-22T11:06:17.466742+00:00"
+        "sha256": "e4036d33baf9133bff7cbeaf466fba3434dce06eb229c498c6a5a3b0cf200229",
+        "size_bytes": 10852,
+        "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+        "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+        "computedAt": "2026-12-23T12:59:01.188134+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact cyclotomic q = zeta_8 SymPy categorical Habiro check; never reads substrate q0 pin"
 }

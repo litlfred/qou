@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "prop:higgs-vacuum-residual-idempotent",
     "meqou-geometry-and-mass:def:mass-identity",
-    "conj:g-action-on-aether",
+    "rem:g-action-on-aether",
     "def:higgs-bidoublet-vacuum",
   ],
   tags: ["graviton", "categorical-higgs", "residual", "interpretation", "open-problem"],

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-layer-spacing-law",
+  "@id": "papers/meqou-empirics/blocks/def-layer-spacing-law",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:layer-spacing-law",
-  "kind": "conjecture",
+  "label": "def:layer-spacing-law",
+  "kind": "definition",
   "title": "Pauli-ladder spacing law over the tetrahedral fold layers",
   "tags": [
     "nuclear-binding",

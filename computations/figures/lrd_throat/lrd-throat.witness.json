@@ -1,5 +1,4 @@
 {
- "scriptFile": "lrd_throat.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "conjecture u-ranges only, no value of q0",
@@ -21,5 +20,13 @@
   "volume_pi(1-1/X)": true,
   "volume_limit_pi": true,
   "area_ge_2pi_lnX_diverges": true
- }
+ },
+ "scriptFile": "lrd_throat.py",
+ "scriptHash": "106ec6fbdaef",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:42.448424+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

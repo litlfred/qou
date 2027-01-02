@@ -22,6 +22,13 @@ Preregistration: /mnt/project-files/bound-neutron-qbeta/preregistration.md
 (copied to docs/audits/2026-12-03-bound-neutron-qbeta-error-budget.md).
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import os
@@ -165,7 +172,7 @@ def _main():
     out["allPassed"] = all(p for _, p in checks)
     path = os.path.join(HERE, "qbeta-bound-neutron-error-budget.witness.json")
     with open(path, "w") as fh:
-        json.dump(out, fh, indent=1, ensure_ascii=False, default=str)
+        json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), fh, indent=1, ensure_ascii=False, default=str)
     print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
     for n, p in checks:
         print(("PASS " if p else "FAIL ") + n)

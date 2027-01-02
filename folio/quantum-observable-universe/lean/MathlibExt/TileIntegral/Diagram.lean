@@ -12,8 +12,8 @@ of the charges on its two sides. So charge is conserved at every crossing, and t
 up to constants that depend on the colours, with `s` the sign of the crossing. Each crossing has its own parameter.
 
 * `diagram_step`: **the exact difference equation of the state sum** for every shift of the region charges. It is a product
-  over the crossings. The weight is the one of `MathlibExt.TileIntegral.entry`. It has no walls: a colour that is
-  cut off at a highest state adds terms at that state.
+  over the crossings. The weight is the one of `MathlibExt.TileIntegral.entry`. It has no walls: for a
+  colour that is cut off at a highest state see `MathlibExt.TileIntegral.Walls`.
 * `cross_at_one`: the equation of a crossing at `q = 1`, for the shapes of its five tiles.
 * `cross_eq_corner`: **the Gaussian cancels.** With one unit `w r` for each region, the equation at `q = 1` is a product
   of differences `w_b - y w_r` of neighbouring regions and of the four-term difference `w_l w_r - w_t w_b`. Nothing

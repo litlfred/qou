@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-characters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-sided-hecke-algebra-characters",
+  "kind": "proposition",
+  "title": "The characters of the two-sided Hecke algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-on-mixed-tensors",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-sided-hecke-algebra-characters"
+  ],
+  "cites": [
+    "references/halverson1995",
+    "references/halverson1996",
+    "references/geckpfeiffer2000",
+    "references/ram1991"
+  ],
+  "tags": [
+    "two-sided-hecke-algebra",
+    "character",
+    "murnaghan-nakayama-rule",
+    "rational-schur-function"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MixedTensor.chi_std_eq_tableaux",
+  "text": "two-sided-hecke-algebra-characters.md",
+  "provenance": "authored"
+}

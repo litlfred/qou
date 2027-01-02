@@ -6,6 +6,11 @@ export default prose({
   authorNotes: [
     {
       kind: "note",
+      date: "2027-01-02",
+      body: "The opening claimed global causality at every density for every relativistic mean-field equation, with the limit 1/3. The computation goes to 8 n_0 (n47-n44-nuclear-eos-causality-and-skin.witness.json: 0.894, 0.382, 0.374; neutron-star-rmf-eos-tov-gw170817.witness.json, exponential and bag branch in beta equilibrium: 0.613, 0.607 at 8 n_0). In Lean, relativistic_rmf_global_causality_and_conformal_window proves the inequality for the vector part and assumes it for the kinetic and the scalar part. In the linear model the limit is 1, not 1/3.",
+    },
+    {
+      kind: "note",
       date: "2026-12-26",
       body: "Lean anchors: QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge, QOU.Nuclear.NeutronStarRmfEosTovBridge, and QOU.Gravity.N28PalatiniPpnAndCentralSolderingBridge. Witnesses: computations/nuclear/n47-n44-nuclear-eos-causality-and-skin.witness.json, neutron-star-rmf-eos-tov-gw170817.witness.json, and computations/standard_model/n28-palatini-ppn-and-central-soldering.witness.json.",
     },

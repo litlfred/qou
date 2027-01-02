@@ -8,9 +8,9 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
 
 /-!
-# QOU.LeastAction.AdelicCyclotomicObstruction — exact algebraic refutation & cone classification for `conj:adelic-least-action` (`qou-0fgy`)
+# QOU.LeastAction.AdelicCyclotomicObstruction — exact algebraic refutation & cone classification for `prop:adelic-least-action` (`qou-0fgy`)
 
-Pure `[CommRing R]` / `[Ring A]` algebraic characterization of `conj:adelic-least-action`
+Pure `[CommRing R]` / `[Ring A]` algebraic characterization of `prop:adelic-least-action`
 at the finite cyclotomic places `Φ_n(q)` (following `#21642`, `#21648`, `#21652`, bean `qou-0fgy`).
 No `[Field K]`, no fractions, no floats, no `sorry`, standard axioms only.
 
@@ -55,7 +55,7 @@ No `[Field K]`, no fractions, no floats, no `sorry`, standard axioms only.
      for EVERY additive ring valuation `v : RingPlace R` normalised at `q² + 1` (`v(q² + 1) = 1`,
      `v(4) = 0`, `v(12m) = 0`, `0 ≤ v q`, `0 ≤ v n` for `n : ℤ`), `v(τ Δ²) = -2 < -1 = v(τ Δ^(4m))`,
      so `¬ (v(τ Δ^(4m)) ≤ v(τ Δ²))`, while ALL initial coefficients `-4, -12m` lie in the
-     single shifted positive cone `(-1) • ℚ_{>0}`. Thus `conj:adelic-least-action` fails at `Φ_4`
+     single shifted positive cone `(-1) • ℚ_{>0}`. Thus `prop:adelic-least-action` fails at `Φ_4`
      on the strictly non-cancelling positive pure 3-braid set `F_M = {Δ^(2r) | 1 ≤ r ≤ M}` (`M ≥ 2`).
 
 4. **Exact `Φ_8(q) = q⁴ + 1` non-cancelling refutation & `Φ_1, Φ_2` universal triviality** (`Section 4`):
@@ -64,7 +64,7 @@ No `[Field K]`, no fractions, no floats, no `sorry`, standard axioms only.
    - `phi4_pow_four_mod_phi8`: `(q² + 1)⁴ = -4 + (q⁴ + 1) * (q⁴ + 4q² + 5)`.
    - `phi8_adelic_least_action_refuted`: on the pure positive 8-braid pair `{σ₁⁴, σ₁²σ₃²σ₅²σ₇²}`,
      `v_{Φ_8}(τ(σ₁⁴)) = 0 < 4 = v_{Φ_8}(τ(σ₁²)⁴)` with both initial coefficients (`-1` and `-1/4`)
-     lying in `(-1) • ℚ_{>0}` — strictly non-cancelling and strictly refuting `conj:adelic-least-action` at `Φ_8`.
+     lying in `(-1) • ℚ_{>0}` — strictly non-cancelling and strictly refuting `prop:adelic-least-action` at `Φ_8`.
    - `phi1_hecke_specialization` & `phi2_hecke_specialization`: at `q = ±1` (`Φ_1, Φ_2`),
      `h = q - u = 0`, `T_i² = 1`, and `2 z = ±1`, so the Markov trace specialises to `(±1/2)^(n - c(π))`
      (a unit for every braid word, making `Φ_1` and `Φ_2` universally uninformative).
@@ -77,7 +77,7 @@ namespace QOU.LeastAction.AdelicCyclotomicObstruction
 /-! ## Section 1: Positive cones and cyclotomic obstructions over `[CommRing R]` -/
 
 /-- A positive cone in a commutative ring `R`: closed under `+` and `*`, and excluding `0`
-(the exact hypothesis of `conj:adelic-least-action`). -/
+(the exact hypothesis of `prop:adelic-least-action`). -/
 structure PositiveCone (R : Type*) [CommRing R] where
   carrier : Set R
   add_mem : ∀ {a b}, a ∈ carrier → b ∈ carrier → a + b ∈ carrier

@@ -171,16 +171,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/audits/brundan_kleshchev_audit.py",
-      "witnesses": [
-        "computations/audits/brundan-kleshchev-audit.witness.json"
-      ],
-      "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/bar-involution-plancherel.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/audits/dimq_regularisation_schemes_probe.py",
       "witnesses": [
         "computations/audits/dimq-regularisation-schemes.witness.json"
@@ -763,16 +753,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/delta_lambda_z_coefficient_and_slope.py",
-      "witnesses": [
-        "computations/delta-lambda-z-coefficient-and-slope.witness.json"
-      ],
-      "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/mirror-baseline-cancellation.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/delta_q_decoration.py",
       "witnesses": [
         "computations/delta-q-decoration.witness.json"
@@ -1236,7 +1216,7 @@
         "computations/gram-h3-symbolic-regression.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
@@ -1246,8 +1226,8 @@
         "computations/gram-matrix-dual.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts",
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts"
       ],
       "scriptExists": true
     },
@@ -1287,9 +1267,7 @@
       "witnesses": [
         "computations/h2s-bring-residual-mixing.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1297,9 +1275,7 @@
       "witnesses": [
         "computations/h2s-chiral-residue-bar-antisymmetric.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1307,9 +1283,7 @@
       "witnesses": [
         "computations/h2s-chirality-residue-s3-holonomy.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -2714,7 +2688,7 @@
         "computations/probes/gram-h3-convention-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },

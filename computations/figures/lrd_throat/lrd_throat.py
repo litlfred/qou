@@ -11,6 +11,13 @@ beyond the u-ranges the conjecture states, and no value of q0.
     python3 computations/figures/lrd_throat/lrd_throat.py              # witness
     python3 computations/figures/lrd_throat/lrd_throat.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -39,7 +46,7 @@ def main():
          "q0AnchorReason": "conjecture u-ranges only, no value of q0", "figure": "fig:lrd-throat", "generator": "computations/figures/lrd_throat/lrd_throat.py",
          "horn": "r = 1/x, x >= 1", "volumeOverPi": vols, "status": "schematic of conj:three-phase-balmer-cutoff (conditional)",
          "checks": {"volume_pi(1-1/X)": True, "volume_limit_pi": True, "area_ge_2pi_lnX_diverges": True}}
-    (HERE / "lrd-throat.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "lrd-throat.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(w, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written")
 
 

@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-frobenius-gram-matrix",
     "papers/meqou-standard-model/blocks/def-categorical-proton"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon",
+  "interprets": "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon",
   "tags": [
     "hydrogen",
     "atom",

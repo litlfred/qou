@@ -33,5 +33,12 @@
  "checks": {
   "C1": true,
   "prediction_same_magnitude_opposite_sign": true
- }
+ },
+ "scriptHash": "bc71a6e6e40d",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:23.036162+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

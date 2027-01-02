@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:sm-colour-triplet-identification",
   title: "Identification: the tower's colour triplet is the up-quark triplet",
-  interprets: "conj:sm-colour-stabilizer-action",
-  uses: ["conj:sm-colour-stabilizer-action"],
+  interprets: "prop:sm-colour-stabilizer-action",
+  uses: ["prop:sm-colour-stabilizer-action"],
   cites: ["furey2016"],
   tags: ["appendix", "standard-model", "color", "octonion", "identification"],
   authorNotes: [

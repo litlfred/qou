@@ -56,9 +56,9 @@ import sys
 _HERE = Path(__file__).resolve().parent
 if str(_HERE.parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
     sys.path.insert(0, str(_HERE.parents[2] / "tools" / "qou-substrate" / "python"))
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 out_payload = {"scriptFile": Path(__file__).name, **out}
 (_HERE / "factor-half-candidates.witness.json").write_text(
-    json.dumps(q0_stamped(out_payload, "independent", "pure sympy symbolic algebra; never reads q0"), indent=1),
+    json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out_payload, "independent", "pure sympy symbolic algebra; never reads q0"), script_path=__file__, engine="sympy", q0_anchor=False), indent=1),
     encoding="utf-8",
 )

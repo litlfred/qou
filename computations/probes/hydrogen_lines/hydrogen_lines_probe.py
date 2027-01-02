@@ -2,12 +2,12 @@
 Diagnostic only. Experimental values are the comparison column, never inputs."""
 import json, sys
 from fractions import Fraction as Fr  # exact rationals; no floating or arbitrary-precision arithmetic
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-rlqb)
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 def nstr(x, d):
     # decimal rendering of an exact rational, d significant digits (display only)
-    return format(float(x), '.%dg' % d) if False else _fmt(x, d)
+    return _fmt(x, d)
 
 def _fmt(x, d):
     if x == 0:
@@ -50,6 +50,6 @@ print("Rydberg row relative error", mp.nstr(ratio, 4))
 rel_h = rels[("B", 3)]
 p3 = abs(rel_h) < Fr(1, 10**6)
 print("prediction 3 (H-alpha within 1e-6):", p3)
-json.dump(q0_stamped({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
-           "status": "diagnostic, scope (a), nothing wired"}, "proton"),
+json.dump(_WB.stamp_staleness_metadata(q0_stamped({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
+           "status": "diagnostic, scope (a), nothing wired"}, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"),
           open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hydrogen-lines.witness.json", "w"), indent=1)

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.Assembly.SkEqOfPi
+import QOU.Transcendental.MathlibExt.Rado.Assembly.PiZeroNeOne
 import QOU.Transcendental.MathlibExt.Rado.Assembly.NormCis
 
 /-!

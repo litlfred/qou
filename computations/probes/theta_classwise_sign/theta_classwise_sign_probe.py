@@ -11,7 +11,7 @@ for every even non-identity class mu.
 import json
 import pathlib
 import sys
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 from functools import lru_cache
 def factorial(n: int) -> int:
     r = 1
@@ -128,8 +128,8 @@ def main():
         "checks": checks,
     }
     out = pathlib.Path(__file__).with_name("theta-classwise-sign.witness.json")
-    out.write_text(json.dumps(q0_stamped(witness, "independent",
-        reason="reads no value of q0: pure combinatorial symmetric-group classwise sign checks"), indent=2) + "\n")
+    out.write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(witness, "independent",
+        reason="reads no value of q0: pure combinatorial symmetric-group classwise sign checks"), script_path=__file__, engine=None, q0_anchor=False), indent=2) + "\n")
     ok = all(checks.values())
     print(json.dumps(checks, indent=2))
     print(f"witness -> {out}")

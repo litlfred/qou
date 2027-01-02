@@ -56,7 +56,7 @@ the two sources of structure in the Reeb flow:
    ([jet prolongation](#meqou-foundations:prop:jet-prolongation)) grows with each
    Planck step.  At step $k$, the configuration space lifts to
    the $k$-th jet: insertion points acquire $k$-th order Taylor data,
-   and knots with crossing number $\leq k$ become encodable.  A configuration
+   and knots with crossing number $\leq k$ become encodable.  A closed configuration
    $\mathcal{S}_0 = \sum_i (p_i, K_i)$
    at any reference point in the affine chart may contain
    arbitrarily many constituents --- including hadrons and photons
