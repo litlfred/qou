@@ -10,7 +10,7 @@ Notation: `h = q − q⁻¹`, `[2] = q + q⁻¹`, `σ² = hσ + 1`, mixed letter
 
 1. **The general rule fixes the crossing of every body from the crossings of its strands.** Nothing about quarks or nucleons enters.
 2. **Applied to nucleons it gives `σ` for proton-proton, neutron-neutron and proton-neutron alike,** up to one common unit. Applied to quarks it gives `σ` for up-up, down-down and up-down.
-3. **The proton-neutron average does not come out.** It is a rule for nuclei only. It is also not a crossing: it breaks the braid relation.
+3. **The proton-neutron average does not come out.** It is the average over the mirror image, taken at these pairs and at no others. That restriction is a rule for nuclei only. It is also not a crossing: it breaks the braid relation.
 4. So the average (rulings of 2026-12-07 and 2026-12-15) and the owner's principle of today do not fit together. This is a question for the owner, at the end. Until it is answered the average stays.
 
 Points 2 and 3 use named choice N71 (the flavour label `F` is a doublet that crosses like `V`). They leave out spin, place and electric charge.
@@ -78,7 +78,7 @@ A quark strand is `W ⊠ F`. A nucleon is three of them. Its colour is `Λ³W �
 | uu, dd | `σ` | `σ`, `σ⁻¹` in `def:typed-crossing-operator` | `σ` |
 | ud | `σ` | the average, same page | open; working answer `σ` |
 
-The lemma on the average stays true: a trace of a word with `m` is the mean of the traces with `σ` and `σ⁻¹`. What has no source in the general rule is the instruction to take this mean at pn pairs and at no others. One mean is general: that of a whole braid and its mirror image. It changes all letters together, so it is another rule and another number.
+The lemma on the average stays true: a trace of a word with `m` is the mean of the traces with `σ` and `σ⁻¹`. What has no source in the general rule is the instruction to take this mean at pn pairs and at no others. `m` is the average over the mirror symmetry `q ↦ q⁻¹`, `σ ↦ σ⁻¹` ([reading (v)](2027-01-02-character-average-of-a-crossing.md)). That symmetry is general, but it acts on all letters at once. Used as a general rule it averages a whole braid with its mirror image, or every letter, pp and nn included. Neither is the present rule.
 
 ## 4. Other rules stated for one kind of particle
 
