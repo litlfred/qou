@@ -3418,6 +3418,7 @@ import QOU.BringsSurface.ArrowChains
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BaryonIntegrand
+import QOU.BringsSurface.BlowUpOrders
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.ChainFreeEnd
