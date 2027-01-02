@@ -884,3 +884,7 @@ Volume II: BEFORE/AFTER for three remarks is at 1852548ed0 on claude/streamline-
 ## 2027-01-02, about 16:40Z, swarm manager #2
 
 OWNER: "dual strands are the parrallel..". Reading, NOT read: the parallel path to the edge is a strand X with its dual X*, cup to cap, total charge 0; between them the flux changes by Q. Open: weight of the pair per tick from T, exclusion (so the parallel law may hold only to first order), fermion sign. With session_01EucfRm6QEdDzqJjxFoTDu5.
+
+## 2027-01-02, about 16:45Z, swarm manager #2
+
+CORRECTION of my entries of today. Checker on #22955 at 3a1a5248ee: Lean PASS, note needs small corrections. (a) def:categorical-time and thm:curl-is-twist give only the SQUARE of the charge; the number of turns per face and the sign stay free. So "one tick is one twist, hence the cost of an edge" is withdrawn as a derivation. (b) The surviving form has five choices: phase in an outer field, one turn per face, equal faces in space and time, shape of the lattice, electric charge on the loop. (c) 1/alpha = 80.29 holds on a hypercubic lattice; on the book's star lattice a factor sqrt5 enters (direction asked). So 80.29 is NOT free of choices, and the 56.7 to 137 has no fixed meaning yet.
