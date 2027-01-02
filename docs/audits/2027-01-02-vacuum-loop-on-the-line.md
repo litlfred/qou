@@ -23,19 +23,19 @@ Follows `2027-01-02-where-a-length-enters.md` and `2027-01-02-surface-of-the-str
 ## 2. Result in short
 
 1. **The identity is right** (Lean). A loop of framing −1, summed over all its charges, gives a line of charge `n` the factor `U^(n²)`.
-2. **The idea as stated is refuted as a cost of light.** The factor is larger than 1 for `n ≠ 0`. This is not a matter of the framing: *no* vacuum loop with non-negative weights and real linking can ever cost a charge anything (Lean).
+2. **The idea as stated is refuted as a cost of light.** The factor is larger than 1 for `n ≠ 0`. This is not a matter of the framing: *no* vacuum loop with non-negative weights, equal for `m` and `−m`, and with a positive linking factor can ever cost a charge anything (Lean).
 3. **The complement gives framing 0, not −1.** The framing −1 is chosen. With another framing the coefficient is another one.
 4. **The complement does not give one loop per face.** A three-sphere of `N` tetrahedra has `2N` faces, but the complement of its edges has `N + 1` independent loops.
-5. **One nearby form does give a cost,** and it is form A: the loop runs round the face and *measures the field through it*, as in the Stokes theorem. It needs three choices that no page makes (section 6).
+5. **One nearby form does give a cost:** the loop runs round the face and *measures the field through it*, as in the Stokes theorem. On a hypercubic lattice it is form A. It needs five choices that no page makes (section 6).
 6. So form A is not derived. It is now joined to a known lattice model, with its choices named.
 
 | step | verdict |
 |---|---|
 | completing the square | proved |
-| the factor is a cost | **refuted** for non-negative weights and real linking |
+| the factor is a cost | **refuted** for non-negative weights, equal for `m` and `−m`, and positive linking |
 | framing −1 from mirror, dual body or complement | chosen; the cells give 0 |
 | one loop per face from the complement | **refuted** |
-| form A rather than B | A if `n` is electric, which is how `L` is used; the strength itself is open |
+| form A rather than B | A if the loop is electric and the lattice is hypercubic; the strength itself is open |
 | length of the value | open, no page |
 
 ## 3. The identity
@@ -52,16 +52,16 @@ Let `Q(m)` be the twist of the charge `m`, and `B(m, n)` the full turn of `m` ro
 
 **With `q > 1`.** The sum converges only for a negative framing. Then the factor is `U^(n²) > 1`. With a positive framing the factor would be below 1, but the sum has no value. So convergence and cost exclude each other.
 
-**With `|U| = 1`.** For finitely many charges the factor is a phase. It has size 1 and costs nothing.
+**With `|U| = 1`.** For finitely many charges the factor is a phase. It has size 1 and costs nothing. (The constant sum can be zero; then the factor says nothing.)
 
 **General test (V3).** Let the loop have any weights `w(m) = w(−m) ≥ 0`, and let `x > 0` be the full turn of the unit charge round the line. Then
 
 `∑ w(m) (x^m + x^(−m)) ≥ ∑ 2 w(m)`,
 
-because a positive number and its inverse add up to at least 2 (Lean `charge_not_suppressed`, for finite sums; limits keep the inequality). So the sum is smallest for the line that is *not* charged. The vacuum loop favours charge. No choice of weights, framing or unit repairs this while the linking factor is a positive number.
+because a positive number and its inverse add up to at least 2 (Lean `charge_not_suppressed`, for finite sums; limits keep the inequality). So the sum is smallest for the line that is *not* charged. The vacuum loop favours charge. If `m` and `−m` have different weights, one sign of the charge can be suppressed, but then `n` and `−n` together still do not fall below twice the value at `n = 0` (by hand). No choice of weights, framing or unit repairs this while the linking factor is a positive number.
 
 **Does a page fix the sign?**
-- *Mirror.* The mirror image on the pages is the exchange of `q` and `q⁻¹`. It turns framing and linking round together. Applied to the loop and the line, it gives the divergent case. Applied to the self-crossing of the loop alone, it is a choice. A body and its mirror together give `U^(n²) · U^(−n²) = 1`, no effect.
+- *Mirror.* The mirror image on the pages is the exchange of `q` and `q⁻¹`. It turns framing and linking round together. Applied to the loop and the line, it gives the divergent case. Applied to the self-crossing of the loop alone, it is a choice. A body and its mirror together give `U^(n²) · U^(−n²) = 1`, no effect. For `q > 1` this is formal, because the sum of the mirror has no value.
 - *Cup and cap.* The page `facet-lids` gives them the conductances `q⁻¹` and `q`. It says that this "defines an electrical network and nothing more".
 - *Complement.* See section 5: the framing is 0.
 
@@ -95,13 +95,20 @@ Keep the loop and its weight, and change what it meets. Let a loop of charge `m`
 
 This is the Villain form of lattice light. It is positive, largest at `θ = 0`, and a cost of the field. Here the cost sits on the charge `m` of the loop, `U^(−m²) < 1`, with the right sign. In the lattice form the weight is `exp(−g² m²/2)`. So `g² = 2 ln U = 2c ln q`, and `α = g²/4π = c ln q / 2π`: **form A**.
 
-It answers two of the objections. There is one variable for each face by construction, and the sign is right. It needs three choices:
+It answers two of the objections. There is one variable for each face by construction, and the sign is right. It needs five choices:
 
 1. **The phase.** The line `L` turns by a phase in an outer field. In the book a full turn with `L` is a power of `q`, a positive number. By section 4 a positive number cannot do this. I found no page that gives `L` such a field.
-2. **The weight of a loop round a face is exactly one self-crossing.** The cells give framing 0, so weight 1. With `f` self-crossings `g²` is `f` times as large.
-3. **All faces are alike**, in space and in time. Equal spacing in the two directions is a premise of the lattice form.
+2. **The number of turns.** The weight of a loop round a face is exactly one inverse self-crossing. The cells give framing 0, so weight 1. With `f` turns `g²` is `f` times as large.
+3. **The charge.** The loop carries the electric charge, with `c = 3/4` from the premise of one scale. A loop of `L` alone has the twist `q^(1/30)`.
+4. **The shape of the lattice.** The formula `g²/4π` is that of a hypercubic lattice. The lattice of the book (N64) is the star lattice. There the coefficient at long distance has another factor, `√5` by `2027-01-02-two-draft-texts-on-alpha.md`. So on the star lattice form A is another number.
+5. **Space and time.** The faces in space and in time have the same weight.
 
-Choice 2 is the one that sets the strength. It is the same premise as in the note on lengths: the braiding of `L` is taken as the strength of the vacuum.
+**The book's clock explains the square, and no more.** By `def:categorical-time` and `thm:curl-is-twist` one turn of the charge `m` has the value `U^(m²)`, if `L` and its dual have the same twist and the loop value of `L` is 1. What does not follow:
+- the number of turns: the clock allows every whole number `n`, which gives `U^(n m²)`, and no page says that a loop round a face makes one turn;
+- the sign: the cost needs the inverse turn, and the page says that nothing in the balanced structure prefers a direction of time;
+- the faces in space: they have no duration.
+
+Choices 2 to 4 set the strength. Choice 2 is the same premise as in the note on lengths: the braiding of `L` is taken as the strength of the vacuum.
 
 ## 7. Form A or form B
 
@@ -119,7 +126,7 @@ So A goes with section 6, if its choices are made. I do not pick A for any other
 **Before the vacuum chooses a direction.** `c = 3/4` belongs to the electric charge, and rests on the premise of one scale. Before the choice there is no such charge.
 
 - The loop of the line alone has the twist `q^(1/30)` under the same premise (the note on two charged bodies), and it sees only the hypercharge.
-- A loop of `V` is a sum over its spins, with the quantum dimension as weight. Its full turn with another spin is again a sum of positive numbers and their inverses. So section 4 holds for it as well: no cost.
+- A loop of `V` is a sum over its spins, with the quantum dimension as weight. Its full turn with another spin is again a sum of positive numbers and their inverses. Here the uncharged line has spin 0 and its argument is `q` and not 1. But `x^m + x^(−m)` grows with `x` for `x ≥ 1`. So the conclusion of section 4 holds for it as well, by hand: no cost.
 - In the form of section 6 the inverse strengths add: `1/c = 4/3 = 1/2 + 5/6`, one part from `V` and one from the line. This is the ratio 3/8 of the one-scale premise and nothing new.
 
 ## 9. Value
@@ -130,7 +137,7 @@ Form A was evaluated in the earlier note (`1/α ≈ 80.3`). It was known to me b
 
 - Lean: `QOU/Electromagnetism/VacuumLoop.lean`, no `sorry`. All over every commutative ring; the last one over every ordered commutative ring.
 - By hand: the shift for infinite sums, the framings, the count `N + 1`, the framing `−f`, the dual form. The table of counts was also computed from the cells.
-- Not shown: that no vacuum loop can ever give light its strength. Shown is that a loop that *links* the charge with a positive number cannot.
+- Not shown: that no vacuum loop can ever give light its strength. Shown is that a loop that *links* the charge with a positive number cannot, if its weights are non-negative and equal for `m` and `−m`.
 
 ## Literature
 
