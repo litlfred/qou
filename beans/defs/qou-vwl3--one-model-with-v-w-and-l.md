@@ -911,3 +911,7 @@ T(3,5) follow-up: drafts at e122117a3f on draft #22960, not yet read. Extra find
 
 LANDED: #22955 (vacuum loop on the line) at 2c3436a45d, merge 55eb1961e5, checker PASS, preflight green.
 The three results said to "force" [9][10] (author's reading, second reader asked): the axiom gives nothing on genus; the classification gives crossings 9 and 10 once genus 4 and crossing numbers are chosen; the q-dimensions exist for every n. So N76 stands. Not traced: intro-key-results calls the genus-4 surface "proved modulo Archimedean condition", chi-minus-six-chain step 5 says it is chosen.
+
+## 2027-01-02, about 17:40Z, swarm manager #2
+
+SECOND PART, #22966 at d2e5554b0e, by hand, with the checker, NOT yet read. The strength stays one free number f, the number of inverse turns per face; no page gives it. Start 1/alpha = X/f (cubic), sqrt5 X/f or (4/sqrt5) X/f (star), X = 2 pi/(c ln q). f = 1 on the star lattice is excluded with textbook slopes (total slope with the carriers of V is 11/(6 pi) > 0). A strand with its dual is a parallel path, going as Q^2, to second order: 1/a' = 1/a + 4 Q^2 w/(1+2w); no page gives w. No positive charge-dependent weight survives the 2-3 move. No page has a rule for 5, 12 or 60 ticks. CORRECTION of mine: q^(3/4 Q^2) is not a part of T (T on V is the same for electron and neutrino) but the part of the crossing along Q; so "9 after 12 ticks" is withdrawn as a statement on the clock. Author's advice to the owner: leave f open.
