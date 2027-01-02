@@ -1,11 +1,11 @@
 ---
 # qou-vcdf
-$schema: bean/1.0.0
 title: 'The general volume conjecture in Lean: a statement with content, and its proved cases'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T21:43:42Z
-updated_at: 2027-01-02T16:37:05Z
+updated_at: 2027-01-02T16:42:28Z
 parent: qou-rtxm
 ---
 
@@ -30,3 +30,8 @@ Better plan for (4), started 2026-12-28 22:40Z. Work with Word.drawnLink. (a) Ex
 2026-12-28: branch claude/volume-conjecture-figure-eight-five-two (fc6a3bc8, on top of #21442) has the block thm:volume-conjecture-four-one-five-two with 4_1, 5_2 (both mirror images), every 2-bridge word as a polygon, and colouredJonesR3_mirror / volumeConjectureFor_mirror for every link. Ratchets clean. Waits for a decision card.
 
 2027-01-02: parts 1 to 3 are on main (PR 21442, merge commit 977ee22ed3). Part 4 waits for the owner's card of 2026-12-28; its 26 files outside VolumeConjecture/ compile under Lean 4.35, the other 6 are being compiled.
+
+
+
+## 2027-01-02 16:42Z
+Part 4 (4₁, 5₂ and their mirror images) is proved and waits on the owner's card in 'Clear stalled milestone items, part 1'. It is being checked under Lean 4.35.

@@ -1,12 +1,11 @@
 ---
 # qou-k7rb
-$schema: bean/1.0.0
 title: 'GAP: vacuous carriers part B — residuals after PR #8690'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T21:28:46Z
-updated_at: 2027-01-02T16:37:05Z
+updated_at: 2027-01-02T16:42:28Z
 parent: qou-dxbw
 ---
 
@@ -47,3 +46,8 @@ Not closed. Still present: HyperbolicVolumeBridge (Transcendental/BraidKnotOcton
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
 
 2027-01-02: item 2 is done on main (PR 21442, merge commit 977ee22ed3): QOU.VolumeConjecture has both sides defined; the old class is in the bin. Proved instances beyond the Borromean rings: qou-vcdf.
+
+
+
+## 2027-01-02 16:42Z
+Item 2 is done; PRs 21415 and 21442 are merged (reported by 'Clear stalled milestone items, part 1').
