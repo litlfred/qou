@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:33:38Z",
- "generatedBy": "preview-index.yml run 53325125375",
+ "generatedAt": "2027-01-02T16:36:44Z",
+ "generatedBy": "preview-index.yml run 53325611929",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,45 @@
  },
  "prs": [
   {
+   "number": 22960,
+   "title": "Draft texts: two result pages, the genus-four pair, row 1 of the 26 parameters",
+   "stage": "draft",
+   "labels": [],
+   "head": "e122117a3f674c73a056937e21cf3d461bbe52f5",
+   "branch": "claude/torus-pair-repairs-note-2027-01-02",
+   "updatedAt": "2027-01-02T16:36:07Z",
+   "createdAt": "2027-01-02T16:36:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22955,
+   "title": "Vacuum loop round the charge line: the square is right, the cost is refuted (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2c3436a45db778d745b3745e9c62f404a22affb4",
+   "branch": "claude/vacuum-loop-on-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T16:35:43Z",
+   "createdAt": "2027-01-02T16:25:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22944,
+   "title": "Reeb spectrum ordering: with the lattice of logarithms the q-weighted infinite explicit formula diverges in every order (Lean, audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bd4cc5cd2b300e6bebba97be96abdc140292a6ae",
+   "branch": "claude/reeb-spectrum-ordering-2027-01-02",
+   "updatedAt": "2027-01-02T16:34:15Z",
+   "createdAt": "2027-01-02T16:15:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22957,
    "title": "Ten and thirty strands for Bring's surface, from three named braid facts",
    "stage": "ready",
@@ -72,24 +111,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
-  },
-  {
-   "number": 22953,
-   "title": "The diagram fold does not separate matter from antimatter",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "60bb19ab4fd908fc22126e9b10dbc21fcde52bfe",
-   "branch": "claude/fold-positron-and-proton",
-   "updatedAt": "2027-01-02T16:30:35Z",
-   "createdAt": "2027-01-02T16:25:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
@@ -169,18 +190,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22955,
-   "title": "Vacuum loop round the charge line: the square is right, the cost is refuted (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3a1a5248ee5da2e7127118071d1864b17f33a4be",
-   "branch": "claude/vacuum-loop-on-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T16:25:51Z",
-   "createdAt": "2027-01-02T16:25:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22954,
@@ -303,18 +312,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 22944,
-   "title": "Reeb spectrum ordering: with the lattice of logarithms the q-weighted infinite explicit formula diverges in every order (Lean, audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "023f6ef1b67a8793d25172ca881e0ba8c61af62c",
-   "branch": "claude/reeb-spectrum-ordering-2027-01-02",
-   "updatedAt": "2027-01-02T16:15:34Z",
-   "createdAt": "2027-01-02T16:15:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21352,
