@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T20:04:41.108218+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T14:24:14.573510+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "knot_operator_recurrence_via_gram_verified",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 17,
   "computation": "knot-operator-gram-recurrence",
   "scriptFile": "knot_operator_gram_recurrence.py",
   "scriptHash": "62a8f972f228",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
