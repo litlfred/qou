@@ -345,3 +345,9 @@ _2027-01-02T11:13:05Z_ — 2027-01-02, same branch, note 2027-01-02-gears-the-li
 - What the photon is (branch claude/photon-stabiliser-2027-01-02): the charge symmetry is the stabiliser of the vacuum, Lean checked; needs its own name; independence of the automorphisms of V, W, L is assumed.
 - #22803 section 14: response on the tetrahedron boundary is neither local nor F Laplacian^-1 F on levels 1 and 2; orientation signs being checked.
 - Merged: #22835 (d12b13d1f1), #22812 (9729d00eb8).
+
+## 2027-01-02 11:35Z, swarm manager #2 ("keep pushinf on FSC")
+
+New lead on 9 and 10, NOT CHECKED (with session_01EucfRqUgHj8WssG2gQj3in): Noether's sequence on a non-hyperelliptic curve, Sym^2 H^0(K) -> H^0(2K), for Bring's curve (genus 4) has dimensions 10 -> 9 with one relation, the S5-invariant quadric. Pairs of photon zero modes: 10 as bosons, 9 on the surface. Neighbouring integers occur for g >= 3 only at g = 4. It uses the surface already in the 2/(3 pi) term, no knots and no quarks. Open: why q-integers (the q-count of pairs of four modes is [7]+[3], not [10]); why the product; the integers were attached to genus 4 before, so this is an explanation after the fact.
+Factor q: the double crossing of two weak strands in the symmetric state, at the scale fixed by trivial determinant, is exactly q (singlet: q^-3, the case em-coupling-projection discusses).
+Turn route (turn = Coulomb phase with one common scale): refuted by known running; 1/alpha = 40.1 would need ln(M_X/M_Z) = 150, available up to the Planck mass 39.
