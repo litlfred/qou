@@ -11,7 +11,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 qint = lambda d: sp.simplify((q**d - q**-d) / (q - 1/q))
@@ -120,7 +120,7 @@ check("P2_V12_n4_eq_n5", z(sp.sympify(res["n4_V12"]["F2"]) - sp.sympify(res["n5_
 check("P3_V12_n4_F2_nonzero", not z(res["n4_V12"]["F2"]), res["n4_V12"]["F2"])
 check("P4_n3_V01_F1_matches_FINDINGS", z(sp.sympify(res["n3_V01"]["F1"], locals={"q": q}) - q**3*(q**4+1)/(q**2+1)**2), res["n3_V01"]["F1"])
 atomic_write_json("lepton-charge-channel-tower.witness.json",
-    {"preregistration": "PREREGISTRATION_C_tower_criterion.md", "results": res, "checks": checks,
-     "q0Anchor": "independent", "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1"},
+    _WB.stamp_staleness_metadata({"preregistration": "PREREGISTRATION_C_tower_criterion.md", "results": res, "checks": checks,
+     "q0Anchor": "independent", "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1"}, script_path=__file__, engine="sympy", q0_anchor=False),
     indent=1, ensure_ascii=True)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

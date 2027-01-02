@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T10:27:54.076871+00:00",
-  "commitSha": "6b38e2c1d0fd05fe280158d10a71392ae7b7a6d7",
+  "computedAt": "2027-01-02T10:48:18.141927+00:00",
+  "commitSha": "8b50ac488adb30c06609bf86846cb99641f21031",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e83f313c3932",
-  "scriptCommitSha": "656ac03004ec2256d1269fe117896878e9988ab5",
+  "scriptHash": "a6fc24978ac1",
+  "scriptCommitSha": "b14254f904d8ef590216782da4aa58cb71fc34a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -425,7 +425,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
         "basis_excerpt": "class DeformedLevelPairingShell",
-        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); rests on the choice def:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
       },
       "q_alpha_he4_pairing_dropped": {
@@ -1185,13 +1185,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem radial_node_count_and_inner_p_shell_dichotomy",
-        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on conj:h2s-angle-s3-braid-holonomy and Row3CoreValenceOrthogonalityPremise",
+        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on the premise named in rem:core-valence-koszul-hybridization-and-bond-angles-comparison (Row3CoreValenceOrthogonalityPremise)",
         "conjectures": [
           {
-            "label": "conj:h2s-angle-s3-braid-holonomy",
-            "md": "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.md",
-            "lean_ref": "qou:QOU.Molecular.H2SAngleS3HolonomyConjecture",
-            "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy"
+            "label": "rem:core-valence-koszul-hybridization-and-bond-angles-comparison",
+            "md": "folio/meqou-empirics/observations/core-valence-koszul-hybridization-and-bond-angles-comparison.md",
+            "lean_ref": "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
+            "title": "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps"
           }
         ]
       },

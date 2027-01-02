@@ -26,7 +26,7 @@ $$
   (p - m)\cosh\lambda + (p + m)\sinh\lambda,
 $$
 
-so the mirror operation $\sigma$, which exchanges $p$ and $m$, negates the symmetric total and fixes the antisymmetric total. The $\cosh$ channel binds independently of charge; the sign-blind $\sinh$ channel distinguishes charge ([channel identification](#rem:crossing-energy-interpretation)), and is what survives when a composite is paired with its mirror. The [electromagnetic coupling](#meqou-standard-model:prop:em-coupling-projection) is a multiple of the antisymmetric eigenvalue $q^{-1}$.
+so the mirror operation $\sigma$, which exchanges $p$ and $m$, negates the symmetric total and fixes the antisymmetric total. The $\cosh$ channel binds independently of charge; the sign-blind $\sinh$ channel distinguishes charge ([channel identification](#rem:crossing-energy-interpretation)), and is what survives when a composite is paired with its mirror. The [electromagnetic coupling](#meqou-standard-model:prop:em-coupling-projection) has the numerator $q^{-1}$ by assumption; it is not derived from the antisymmetric eigenvalue $-q^{-1}$.
 
 **Comparison.**
 

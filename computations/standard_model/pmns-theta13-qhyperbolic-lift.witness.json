@@ -1,5 +1,4 @@
 {
- "scriptFile": "pmns_theta13_qhyperbolic_lift_probe.py",
  "P5_pair": {
   "[1, 2, 3, 2]": "5.55307054349424e-102",
   "[2, 3, 2, 1]": "5.55307054349424e-102"
@@ -11,10 +10,18 @@
   "t1t3_commutator": "0.0",
   "t_sq_minus_1": "3.3004e-51"
  },
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "computedAt": "2027-01-02T10:10:49.665497+00:00",
+ "durationMs": 0,
+ "engine": "mpmath",
+ "engineVersion": "mpmath 1.4.1",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P8",
  "q0": "1.10997858275138080759166909561",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptFile": "pmns_theta13_qhyperbolic_lift_probe.py",
+ "scriptHash": "0e126e031cac",
  "settings": {
   "i_klein": {
    "distinct_reactor_q0": [
