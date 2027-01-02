@@ -12,3 +12,5 @@ parent: qou-qm2d
 Library modules in topic `HeckeTemperleyLieb` with no block in the paper: 520 need a block, 7 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic HeckeTemperleyLieb`. Definition of done and conventions: parent epic qou-qm2d.
 
 - 2027-01-01: claimed by the thread "Write paper blocks for the physics clusters" (after qou-1j0b). Same process: sort, search the paper first, write only real results, label helpers internal.
+
+- 2027-01-02, group 1: branch claude/hecke-kg-backfill-1-2027-01-01, four results on the Jones and Alexander polynomials of closed braids, 16 internal labels. Checks pass. The PR waits for the owner. Jones 1985 Corollary 24 (bound 6.5) is false as printed; the page gives 8 and the four-strand example. Left for group 2: JonesClosedBraidDegree (Theorem 5), JonesSixthRoot, JonesFourthRootLinks, JonesFourBraid (Theorem 22), ClosedBraidLinearInvariant.
