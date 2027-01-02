@@ -10,7 +10,7 @@ $$
   s^5 = q^{-1}, \qquad \mu^{\,30 m^2} = q .
 $$
 3. *There the charged strands $V_y$ and $W_x$ are bound to $L$ as soon as they cross themselves with one scale.*
-4. *The clause on the line can be met, and it does not follow from the other axioms. Let $\sigma$ and $\mu$ be units of a field that are not roots of unity, and $m \neq 0$. Then there is a quantum observable universe with strands and a line that satisfy S0, S1 without the clause, and S2, in which $q = \sigma^6$ and $L$ crosses itself by $\mu$. If $\sigma = \mu^{5m^2}$, then $V$ and $W$ are bound to $L$. Otherwise the scales of $V_y$ and $W_x$ are different. (The Lean statement does not include the [carriers](#meqou-foundations:def:strand-force) of $V$ and $W$.)*
+4. *The clause on the line can be met, and it does not follow from the other axioms. Let $\sigma$ and $\mu$ be units of a field that are not roots of unity, and $m \neq 0$. Then there is a quantum observable universe with strands and a line that satisfy S0, S1 without the clause, and S2, in which $q = \sigma^6$ and $L$ crosses itself by $\mu$. If $\sigma = \mu^{5m^2}$, then $V$ and $W$ are bound to $L$. Otherwise the scales of $V_y$ and $W_x$ are different. The [carriers](#meqou-foundations:def:strand-force) of $V$ and $W$ are not part of this statement.*
 
 **What it says.** Before the clause there were two free numbers, $q$ and $\mu$. Now $\mu$ is a root of $q$, and only the choice of the root is free. By item 1 the scale $s$ is the one that a single strand of degree $d + e$ with trivial determinant would have, but no such strand is assumed. For $d = e$ the charges are opposite and the two self-crossings agree for every $\mu$. There only the unlike strands fix the line.
 
