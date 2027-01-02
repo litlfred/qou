@@ -133,7 +133,7 @@ A fourth rule is consistent as a braid: `σ` in one order and `σ⁻¹` in the o
 
 Under 1 the 1D chain does not bind ²H, and proton and neutron differ in these words only through the weights of their strands.
 
-Pages that carry the average itself: `def:atomic-braid` with Table 1, `def:atom-word` (a single braid again, so the branch links go), `lem:pn-crossing-trace-average` (stays true, loses its use), `def:inter-nucleon-channel-color-tube`, `prop:pn-averaging-uniqueness`, `prop:pn-weight-least-action`, and the pages that link to them. The β, census and `Q_α` rows are in [the page list](2027-01-01-flavour-rule-pages.md).
+Pages that carry the average itself: `def:atomic-braid` with Table 1, `def:atom-word` (a single braid again, so the branch links go), `lem:pn-crossing-trace-average` (stays true, loses its use), `def:inter-nucleon-channel-color-tube`, `prop:pn-averaging-uniqueness`, `prop:pn-weight-least-action`, and the pages that link to them. The β, census and `Q_α` rows are in the page list of the same [draft](https://github.com/litlfred/qou/pull/22783).
 
 ## Lean and checks
 
