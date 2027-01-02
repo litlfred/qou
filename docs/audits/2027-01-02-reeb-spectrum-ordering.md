@@ -34,9 +34,9 @@ order the classical function-field formula uses.
   one ρ with X^ρ/[ρ]_q ≠ 0 infinitely often, and any constant C, the partial sums
   C − Σ_{n<N} X^{spec n}/[spec n]_q diverge. This is the shape of `partialSideQ` in
   `QExplicitFormulaSeqQ`, with C = X − ln_q(2πΩ_q). The link is by reading the definition, not a
-  Lean theorem, because the block's Lean sibling is not a built module. Trivial zeros interleaved
-  in the enumeration converge absolutely, but the theorem as stated needs all terms in one sum; the
-  argument goes through because the terms still do not tend to 0.
+  Lean theorem, because the block's Lean sibling is not a built module. The enumeration may
+  contain other points too, such as trivial zeros: the theorem only asks it to meet the lattice of ρ
+  infinitely often.
 
 ## Verdict
 
