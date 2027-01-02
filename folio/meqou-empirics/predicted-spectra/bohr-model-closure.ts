@@ -16,6 +16,7 @@ export default remark({
     "meqou-standard-model:prop:rydberg-content-ladder",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-standard-model:prop:em-coupling-projection",
+    "meqou-standard-model:rem:em-coupling-ring-levels",
     "cor:bohr-kinetic-scale-from-dirac",
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-foundations:cor:vacuum-ring",

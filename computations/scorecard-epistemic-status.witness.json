@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T09:28:14.410522+00:00",
-  "commitSha": "297fffc9ea067723aa61b02d93f66e55ea27d99e",
+  "computedAt": "2027-01-02T10:07:53.651610+00:00",
+  "commitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "eb3c64e38c5c",
-  "scriptCommitSha": "b7c871c8045549284e39d476385b4afc685255eb",
+  "scriptHash": "d08434116a62",
+  "scriptCommitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -33,10 +33,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -924,7 +922,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -940,7 +938,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); conditional on AlphaEmTwoLoopBlochSchwingerClass",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; conditional on AlphaEmTwoLoopBlochSchwingerClass",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {
@@ -1188,13 +1186,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem radial_node_count_and_inner_p_shell_dichotomy",
-        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on conj:h2s-angle-s3-braid-holonomy and Row3CoreValenceOrthogonalityPremise",
+        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on the premise named in rem:core-valence-koszul-hybridization-and-bond-angles-comparison (Row3CoreValenceOrthogonalityPremise)",
         "conjectures": [
           {
-            "label": "conj:h2s-angle-s3-braid-holonomy",
-            "md": "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.md",
-            "lean_ref": "qou:QOU.Molecular.H2SAngleS3HolonomyConjecture",
-            "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy"
+            "label": "rem:core-valence-koszul-hybridization-and-bond-angles-comparison",
+            "md": "folio/meqou-empirics/observations/core-valence-koszul-hybridization-and-bond-angles-comparison.md",
+            "lean_ref": "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
+            "title": "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps"
           }
         ]
       },

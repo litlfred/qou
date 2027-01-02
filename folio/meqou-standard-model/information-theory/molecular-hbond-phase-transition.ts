@@ -24,6 +24,7 @@ export default remark({
     "meqou-geometry-and-mass:def:boltzmann-constant",
     "meqou-geometry-and-mass:def:quantum-temperature",
     "def:van-der-waals-hopf-channel",
+    "prop:two-hydrogen-bond-factor",
   ],
   tags: [
     "phase-transition",

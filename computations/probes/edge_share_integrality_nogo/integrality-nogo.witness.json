@@ -97,9 +97,12 @@
  "all_predictions_hold": true,
  "q0Anchor": "independent",
  "q0AnchorReason": "exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read",
- "engine": "python",
- "computedAt": "2027-01-01T23:58:33.000467+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:38.036453+00:00",
  "scriptFile": "integrality_nogo_probe.py",
- "scriptHash": "e226a5f5aa0f",
- "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+ "scriptHash": "072ccb97ae1f",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }
