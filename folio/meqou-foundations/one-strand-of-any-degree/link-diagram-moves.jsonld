@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
     "papers/meqou-foundations/blocks/thm-links-from-braid-words",
-    "papers/meqou-foundations/blocks/prop-strands-split"
+    "papers/meqou-foundations/blocks/prop-strands-split",
+    "papers/meqou-foundations/blocks/prop-bloch-class-under-the-moves"
   ],
   "cites": [
     "references/cho-murakami2015",

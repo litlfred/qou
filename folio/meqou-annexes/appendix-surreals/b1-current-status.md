@@ -17,7 +17,7 @@ Its open content reduces to:
 See [Table 2](#tbl:b1-current-status-table2-data) for numerical witnesses (50-dps verified).
 
 The graded-Mikusiński / Goncharov-period-correspondence framework is substantially established:
-- **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#meqou-standard-model:hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
+- **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#meqou-geometry-and-mass:hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
 - **Numerical witnesses** at depths 2 and 3 are verified to 50 dps.
 - **The depth correspondence** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
 - **The depth-3 unproved surface** is a single specific real number plus standard external conjectures.

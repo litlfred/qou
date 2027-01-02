@@ -8,7 +8,6 @@ export default identification({
   uses: [
     "prop:h3-character-sum-of-sigma-power",
     "meqou-foundations:def:bar-involution",
-    "conj:per-braid-mass-tower",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-16", body: "Split (owner card tap 2026-12-16T11:03Z, \"Yes, one draft math PR\", thread \"Add an Identification block kind\"; kind ruling 2026-12-15). The character identities and the weighted sum are now prop:h3-character-sum-of-sigma-power, which carries the Lean (lepton_V_hat_eq_character_sum). What is left here is the reading that the lepton volume V̂_ℓ is that sum, an identification that still rests on conj:per-braid-mass-tower." },

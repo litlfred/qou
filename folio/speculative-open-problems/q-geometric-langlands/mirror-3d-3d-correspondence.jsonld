@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\\mathcal{N}{=}2$ gauge theories",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element",
+    "papers/meqou-standard-model/blocks/rem-borromean-bloch-group-element-significance",
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture"
   ],
   "cites": [

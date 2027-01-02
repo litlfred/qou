@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/def-quantum-universe",
     "papers/meqou-foundations/blocks/def-categorical-time",
     "papers/meqou-foundations/blocks/def-quantum-universe-model",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
   "cites": [
