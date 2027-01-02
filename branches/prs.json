@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:49:23Z",
- "generatedBy": "preview-index.yml run 53280499189",
+ "generatedAt": "2027-01-02T09:52:31Z",
+ "generatedBy": "preview-index.yml run 53280609745",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,71 @@
  },
  "prs": [
   {
+   "number": 22780,
+   "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "3afddca7f900b85c16740d5e28413744b0caa0d9",
+   "branch": "claude/bond-largest-group-page-2027-01-02",
+   "updatedAt": "2027-01-02T09:51:30Z",
+   "createdAt": "2027-01-02T09:40:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22785,
+   "title": "Two-hydrogen-bond factor of water: what follows and what is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "dc831630f1f59451146e8dfcc7ec7696f86afa1a",
+   "branch": "claude/hydrogen-bond-factor-2027-01-02",
+   "updatedAt": "2027-01-02T09:51:24Z",
+   "createdAt": "2027-01-02T09:49:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22766,
+   "title": "Fine-structure formula: the numerator is an assumption, not a derivation",
+   "stage": "draft",
+   "labels": [],
+   "head": "9ef27cf9b7bf2cc200d92645b4f8b40c637fa011",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T09:51:05Z",
+   "createdAt": "2027-01-02T09:16:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
    "number": 22776,
    "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
    "stage": "draft",
    "labels": [],
    "head": "fc6cdc5a9008c11f27315e1f3018f5622eb78f51",
    "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:48:57Z",
+   "updatedAt": "2027-01-02T09:50:06Z",
    "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22779,
+   "title": "Audit: a nucleon's colour Hamiltonian is central (row 19)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7996b50a59319a96238369190cdaee0fc9ae4ae4",
+   "branch": "claude/nucleon-colour-central-2027-01-02",
+   "updatedAt": "2027-01-02T09:50:02Z",
+   "createdAt": "2027-01-02T09:39:52Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -82,48 +139,6 @@
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22780,
-   "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "6f5a3f81cdeef13eb4c5d8042c6fbb399cce30b9",
-   "branch": "claude/bond-largest-group-page-2027-01-02",
-   "updatedAt": "2027-01-02T09:40:17Z",
-   "createdAt": "2027-01-02T09:40:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22779,
-   "title": "Audit: a nucleon's colour Hamiltonian is central (row 19)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e7c784f431f4b8155c8e0481699eb6f4bbe98354",
-   "branch": "claude/nucleon-colour-central-2027-01-02",
-   "updatedAt": "2027-01-02T09:39:52Z",
-   "createdAt": "2027-01-02T09:39:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22766,
-   "title": "Fine-structure formula: the numerator is an assumption, not a derivation",
-   "stage": "draft",
-   "labels": [],
-   "head": "8c965b5266b8fc3c433f2618b30eb95255f34575",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T09:32:09Z",
-   "createdAt": "2027-01-02T09:16:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
   },
   {
    "number": 22560,
