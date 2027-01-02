@@ -497,3 +497,9 @@ OWNER DECISION: "change SM axioms so V and W bound to L. where does that get us?
 ## 2027-01-02 20:20Z, swarm manager #2
 
 Owner: "keep pushing.  lean prove all you can and merge when green and ready". Landed on it: #22857 (two charged bodies, gears that line up; GearsThatLineUp.lean; checker PASS at aedbd7d035), merge 39b4cafc13. Rule used: green, mergeable, checker PASS on the exact head. Waiting: #22861 (A, B, C; checker reading), #22862 (one number), #22803 and #22858 (notes to correct, then freeze the head). The S1 clause "V and W bound to L" still goes to the owner as a wording card before landing.
+
+## 2027-01-02 13:30Z (clock time), swarm manager #2
+
+Landed: #22862 (strength of the line from matter; checker PASS at b7b82528f1; f8828de16c), #22876 (rename only, name clash on main; merge by this entry's time).
+S1 clause, #22870 frozen at 8317dc9ba4, five contradicting pages changed in it, second readings running. Line for the owner's card: "In addition, V and W are bound to L with the charges y and x. This clause is an assumption of this paper."
+UNANSWERED owner questions (the card was closed three times by a restart of this session, nobody answered): (1) S1 wording, (2) how long one turn of two charges at distance r takes (recommended: leave open), (3) two test programs of #22803: admit or remove, (4) sixth cut #22860.
