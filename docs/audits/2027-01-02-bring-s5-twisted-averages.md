@@ -1,7 +1,7 @@
 # Bring's surface: an S₅-invariant functional has no nontrivial twisted averages (2027-01-02)
 
 Block: `conj:bring-factorization-homology-s5-action` (folio/speculative-open-problems/q-geometric-langlands/), bean qou-k8dj.
-No page or label is changed here. Lean: [`BringTwistedAveragesVanish.lean`](../../folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/BringTwistedAveragesVanish.lean).
+Restated by Carl's tap on 2027-01-02 at 10:33:21Z ("PR: restate with twisted family"). The label stays the same. Lean: [`BringTwistedAveragesVanish.lean`](../../folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/BringTwistedAveragesVanish.lean).
 It compiles with no `sorry`, for any monoid acting on any type, with values in a commutative ring.
 
 ## Verdict: refuted as stated
@@ -16,7 +16,13 @@ This holds whatever property 2 means, and for any algebra on which S₅ acts.
 
 This is the standard fact that the twisted averages are the projections onto the c-eigenspaces, and that an invariant functional sees only the trivial eigenspace.
 
-## What a restatement could ask (not chosen here)
+## The restatement (chosen)
+
+The page now asks for a family ω_k with ω_k(c · x) = ζ₅^k ω_k(x), not all zero, built from the categorical data, and with the period ratios as ratios of the ω_k(W_γ) in the classical limit.
+The twisted averages of any functional have this form: w · T(c · x) = T(x) when c⁵ = 1 and w⁵ = 1 (`twisted_average_cycle`). So the old statement is the special case of a non-invariant ω.
+The old text is in fsh-guts at `superseded-wording/2027-01-02-bring-factorization-homology-s5-action/` (7947689ff6).
+
+## Other restatements considered
 
 - Drop invariance under c. Ask for ω invariant under a subgroup that does not contain c, for instance the stabiliser of a point of the quotient.
   Or ask for a family ω_k with ω_k(c · x) = ζ₅^k ω_k(x).

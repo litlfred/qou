@@ -65,4 +65,18 @@ theorem twisted_average_one (ω : X → R) (c : M) (hω : ∀ g : M, ∀ x : X, 
   rw [twisted_average_eq ω c hω]
   norm_num
 
+/-- **Twisted averages are eigenvectors of the cycle.** If `c⁵ = 1` and `w⁵ = 1`, the twisted average
+of any functional (invariant or not) satisfies `w · T(c · x) = T(x)`: moving the curve by `c`
+multiplies it by `w⁻¹`. So the averages of one functional form a family that picks up a fifth root
+of unity under the cycle, which is the form of the restated conjecture. -/
+theorem twisted_average_cycle (ω : X → R) (c : M) (hc : c ^ 5 = 1) (w : R) (hw : w ^ 5 = 1)
+    (x : X) : w * twistedAverage ω c w (c • x) = twistedAverage ω c w x := by
+  unfold twistedAverage
+  simp only [Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, smul_smul, ← pow_succ]
+  have h3 : ((3 : Fin 5) : ℕ) = 3 := rfl
+  have h4 : ((4 : Fin 5) : ℕ) = 4 := rfl
+  rw [h3, h4, hc, one_smul]
+  simp only [pow_zero, pow_one, one_mul, zero_add, one_smul]
+  linear_combination ω x * hw
+
 end QOU.QGeometricLanglands.BringTwistedAverages
