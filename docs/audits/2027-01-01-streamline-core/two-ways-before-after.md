@@ -463,6 +463,6 @@ On the page that compares the kaon ratio with the measurement, "($0$ fitted para
 
 > This concerns the odd torus links $T(2,n)$ only. A generation is a link of the even ladder $T(2,2g)$, and that there are three is axiom S2 of the Standard Model; this inequality does not derive it.
 
-The same claim stood on three more pages, and was corrected there too: `intro-sm-completeness-synopsis.md` ("The same count explains why there is no fourth generation"), `intro-sm-26-parameters.md` ("eliminating fourth-generation ... freedoms") and `sm-operator-comparison-tables.md` ("forbids $N_g \ge 4$"). The title of the first annex theorem still contains "algebraic exclusion of fourth-generation".
+The same claim stood on three more pages, and was corrected there too: `intro-sm-completeness-synopsis.md` ("The same count explains why there is no fourth generation"), `intro-sm-26-parameters.md` ("eliminating fourth-generation ... freedoms") and `sm-operator-comparison-tables.md` ("forbids $N_g \ge 4$"). The title of the first annex theorem, and of its proof, no longer says "algebraic exclusion of fourth-generation"; it names "the winding-$9$ inequality of the odd ladder".
 
 **Not changed:** `quarks-borromean-picture.md` on flavour and crossings belongs to the flavour audit (bean qou-flv1). `nucleon-borromean-topology.md` states its separate Hopf link as a model. `split-bundle-five-unique` links forward to the Standard Model in its text only, because a declared dependency would point from Volume 0 to Volume 2.
