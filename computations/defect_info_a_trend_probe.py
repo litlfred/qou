@@ -124,16 +124,16 @@ def main() -> int:
             "E_defect_info_MeV": mp.nstr(e_def, DPS),
             "ratio": mp.nstr(ratio, DPS) if ratio is not None else None,
         }
-        ratio_str = f"{float(ratio):8.3f}" if ratio is not None else "     n/a"
-        print(f"  {iso:4s}| {z+nn:2d} | {float(b_q0):8.3f}  {float(b_ame):8.3f}  "
-              f"{float(r_raw):8.3f} |   {float(e_def):10.3f}   |  {ratio_str}")
+        ratio_str = f"{ratio:8.3f}" if ratio is not None else "     n/a"
+        print(f"  {iso:4s}| {z+nn:2d} | {b_q0:8.3f}  {b_ame:8.3f}  "
+              f"{r_raw:8.3f} |   {e_def:10.3f}   |  {ratio_str}")
 
     # decisive trend: |ratio - 1| at the largest three A values, non-increasing?
     tail = sorted(ratios_by_a)[-3:]
     devs = [abs(r - 1) for _, r in tail]
     converging = bool(all(devs[i + 1] <= devs[i] for i in range(len(devs) - 1)))
     print(f"\n  |ratio-1| at largest A {[a for a, _ in tail]}: "
-          f"{[float(d) for d in devs]}  -> converging: {converging}")
+          f"{[mp.nstr(d, 10) for d in devs]}  -> converging: {converging}")
 
     witness = {
         "description": ("A-trend of the defect-weighted channel-information energy vs "
