@@ -42,6 +42,8 @@ use the cooperativity factor and two (39.99 and 40.10) do not. The comparison pa
 
 - The 39.99 row was Conditional and the second 40.48 row was External formula. Both use the chosen factor, so both are Selected now, like
   the other two (rule of January 1: a row that rests on a choice is Selected).
+- The cooperativity factor was not on the list of choices. It is now, on the two 40.48 rows and the headline row, so the count goes from
+  49 to 50.
 - Three places printed the cooperativity factor as q₀² − 1. The value used is q₀ + 1/q₀ − 1, and they now say [2] − 1.
 
 `computations/hbond_categorical_action.py` still says in its docstring that the suppression is derived. Its text is left as it is, because
