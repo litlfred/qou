@@ -108,7 +108,7 @@ One number for the other (by hand). The earlier note on the form of the Coulomb 
 | Self-dual lattice, thermal step, cone, Haar state | none fixes f |
 | alpha from the meeting time | **not derived**. One number is missing, the same as the photon's own term |
 
-**What would settle it.** One statement of the book that contains both a charge and a distance, and that is not homogeneous in the field. All statements found so far are either without a distance (turn, meeting, thermal step, Haar state) or without a scale (cone, units). This is why alpha stays free. Such a statement has to be added as an axiom or found in the action. It does not follow from the clock.
+**What would settle it.** One statement of the book that contains both a charge and a distance, and that is not homogeneous in the field. All statements found so far are either without a distance (turn, meeting, thermal step, Haar state) or without a scale (cone, units). This is why alpha stays free in them. The book has one place for such a statement: the named choice N64 assumes the gauge action at quadratic order on the lattice. But it leaves the coefficient open ("dimensionless couplings lie in the vacuum ring"), so K is a free input there. What is missing is a rule for K. It does not follow from the clock.
 
 By rule H5 there is no comparison with a measured value.
 
@@ -116,5 +116,6 @@ By rule H5 there is no comparison with a measured value.
 
 - Lean: `QOU/Electromagnetism/DurationOfMeeting.lean`, seven exact steps, no `sorry`. The premises are not in Lean.
 - By hand: the ellipse, K in terms of f, the list of principles.
+- "All statements found so far" means the pages cited in this note.
 - "None fixes f" is shown for these four principles. It is not a proof that no page of the book can fix it.
 - The rules were committed at b11222d1a5, before sections 2 to 9. After that I read the two notes of #22803 on the clock and on the exchange.
