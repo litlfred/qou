@@ -418,7 +418,7 @@ def main() -> int:
         "rather than crashing inside mpmath."
     )
 
-    out = w_out.save()
+    out = w_out.save({"q0Anchor": "proton"})
     print(f"  Witness: {out.name}")
     return 0
 

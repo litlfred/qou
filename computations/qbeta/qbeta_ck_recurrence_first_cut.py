@@ -233,7 +233,7 @@ def main() -> int:
                "1/u_substrate within 5% ⇒ the pole at u_substrate is the "
                "leading recurrence mode.",
     )
-    out = w.save()
+    out = w.save({"q0Anchor": "proton"})
     print(f"  Witness: {out.name}")
     return 0
 
