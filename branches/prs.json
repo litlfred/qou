@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:56:04Z",
- "generatedBy": "preview-index.yml run 53327834306",
+ "generatedAt": "2027-01-02T16:59:18Z",
+ "generatedBy": "preview-index.yml run 53327975129",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,104 @@
  },
  "prs": [
   {
+   "number": 22961,
+   "title": "Neutrino octant sign named free, both branches shown (owner tap)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f883021f0e9df8061f19f3103c40ea34b6a2cd4f",
+   "branch": "claude/octant-sign-free-2027-01-02",
+   "updatedAt": "2027-01-02T16:58:49Z",
+   "createdAt": "2027-01-02T16:36:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22976,
+   "title": "Paper page: recursions for the coloured Jones polynomials of 3_1, 4_1, 5_2, 6_1",
+   "stage": "ready",
+   "labels": [],
+   "head": "2c6c0a4f94f8efcc1a17fd4986117ecb7291b9bb",
+   "branch": "claude/twist-knot-recursions-2027-01-02",
+   "updatedAt": "2027-01-02T16:57:22Z",
+   "createdAt": "2027-01-02T16:57:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22960,
+   "title": "Draft texts: pages on the weak vertex, the genus-four pair and the denominator [9][10]",
+   "stage": "ready",
+   "labels": [],
+   "head": "202c9b652666dafc31a7a1a419b4f92b3f56f0b2",
+   "branch": "claude/torus-pair-repairs-note-2027-01-02",
+   "updatedAt": "2027-01-02T16:57:22Z",
+   "createdAt": "2027-01-02T16:36:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22954,
+   "title": "Volume 1: a closing chapter, Information",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d55b057422c714c9f3bb6aad65d0a797569e4b38",
+   "branch": "claude/information-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T16:56:54Z",
+   "createdAt": "2027-01-02T16:25:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22967,
+   "title": "Volume II: correct three remarks; withdraw the phase-boundary conjecture",
+   "stage": "draft",
+   "labels": [],
+   "head": "2c345d941245da137bfb12ff11899bc42e2ccba3",
+   "branch": "claude/volume-two-remarks-and-phase-boundaries-2027-01-02",
+   "updatedAt": "2027-01-02T16:56:24Z",
+   "createdAt": "2027-01-02T16:40:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22975,
+   "title": "Light counts crossings, and the two knots for a general datum",
+   "stage": "draft",
+   "labels": [],
+   "head": "398bade887ba7f454a9a347c7ea69cea742f2ea7",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T16:56:07Z",
+   "createdAt": "2027-01-02T16:56:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22971,
+   "title": "lean-cache-restore: unpack the Lean 4.35 cache into the right folder",
+   "stage": "ready",
+   "labels": [],
+   "head": "f75b1912c28dc8848ed7eaf79aebed297184209b",
+   "branch": "claude/lean-cache-restore-layout",
+   "updatedAt": "2027-01-02T16:56:06Z",
+   "createdAt": "2027-01-02T16:49:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
    "number": 21439,
    "title": "A cup and a cap give the Markov trace and the Jones polynomial",
    "stage": "draft",
@@ -100,21 +198,6 @@
    "createdAt": "2027-01-02T16:54:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22960,
-   "title": "Draft texts: pages on the weak vertex, the genus-four pair and the denominator [9][10]",
-   "stage": "ready",
-   "labels": [],
-   "head": "4014857951a420602c082f09dcfbd0c20bd75411",
-   "branch": "claude/torus-pair-repairs-note-2027-01-02",
-   "updatedAt": "2027-01-02T16:54:57Z",
-   "createdAt": "2027-01-02T16:36:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22973,
@@ -174,21 +257,6 @@
    "preview": "claude-project-thread-5nyo59"
   },
   {
-   "number": 22971,
-   "title": "lean-cache-restore: unpack the Lean 4.35 cache into the right folder",
-   "stage": "ready",
-   "labels": [],
-   "head": "f75b1912c28dc8848ed7eaf79aebed297184209b",
-   "branch": "claude/lean-cache-restore-layout",
-   "updatedAt": "2027-01-02T16:49:15Z",
-   "createdAt": "2027-01-02T16:49:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
    "number": 22969,
    "title": "T(2,9), T(3,5) and the folding of tetrahedra: equal numbers, no map (qou-vwl3)",
    "stage": "draft",
@@ -197,20 +265,6 @@
    "branch": "claude/torus-knots-and-tetrahedral-folding-2027-01-02",
    "updatedAt": "2027-01-02T16:48:38Z",
    "createdAt": "2027-01-02T16:48:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22954,
-   "title": "Volume 1: a closing chapter, Information",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7434a020319799fbd5d6c52db28f5bc2ac5672fd",
-   "branch": "claude/information-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T16:48:19Z",
-   "createdAt": "2027-01-02T16:25:40Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -242,18 +296,6 @@
    "thread": {}
   },
   {
-   "number": 22967,
-   "title": "Volume II: correct three remarks; withdraw the phase-boundary conjecture",
-   "stage": "draft",
-   "labels": [],
-   "head": "b58da01c2110cc6827fd70a38e18c1eff7c8aa1d",
-   "branch": "claude/volume-two-remarks-and-phase-boundaries-2027-01-02",
-   "updatedAt": "2027-01-02T16:40:28Z",
-   "createdAt": "2027-01-02T16:40:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22962,
    "title": "super time: derive the third relation of the q-Kostant operator from the quantum group",
    "stage": "draft",
@@ -266,21 +308,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
-   }
-  },
-  {
-   "number": 22961,
-   "title": "Neutrino octant sign named free, both branches shown (owner tap)",
-   "stage": "ready",
-   "labels": [],
-   "head": "202e685f6b05e053ef661d6e0e6dd6cfd05b0ada",
-   "branch": "claude/octant-sign-free-2027-01-02",
-   "updatedAt": "2027-01-02T16:36:55Z",
-   "createdAt": "2027-01-02T16:36:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
   },
   {
