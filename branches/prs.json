@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T19:29:08Z",
- "generatedBy": "preview-index.yml run 53346500857",
+ "generatedAt": "2027-01-02T19:58:44Z",
+ "generatedBy": "preview-index.yml run 53349987065",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,50 +55,55 @@
  },
  "prs": [
   {
-   "number": 23025,
-   "title": "precision(io): Centennial Wave 100 \u2014 port 12 #20017 scripts to atomic_write_json (87/92 landed, 36\u21920 float64 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7a0f9ebd88aa35d79b39bce69e40b20e477e80c3",
-   "branch": "claude/precision-wave-100-2027-01-02",
-   "updatedAt": "2027-01-02T19:28:45Z",
-   "createdAt": "2027-01-02T19:28:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 23024,
-   "title": "Research notes: curves as states of one generation, and one charge on a row of strands",
+   "number": 23033,
+   "title": "The vacuum strip: the leak fixes a ratio, not the impedance; nine by hand",
    "stage": "draft",
    "labels": [],
-   "head": "919223ce1ac96538f8f50c86dafdc331faa57c00",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T19:24:30Z",
-   "createdAt": "2027-01-02T19:24:30Z",
+   "head": "f6467360f988c452ac785725beee8c6fc85d5dfb",
+   "branch": "claude/vacuum-strip-2027-01-02",
+   "updatedAt": "2027-01-02T19:57:32Z",
+   "createdAt": "2027-01-02T19:50:44Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 23012,
-   "title": "One clock for bound strands, the field of light, and the clock condition as a further assumption",
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "98e3d6a516318793400874491a5fc2ceadd86e44",
-   "branch": "claude/one-clock-pages-2027-01-02",
-   "updatedAt": "2027-01-02T19:24:26Z",
-   "createdAt": "2027-01-02T19:08:31Z",
+   "labels": [],
+   "head": "4f5ee80264dfd07525e9dbdc830810798da72f45",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T19:57:31Z",
+   "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
+  },
+  {
+   "number": 23029,
+   "title": "What the circuit says: \u03b1 as Z\u2080/2 over h/e\u00b2 in the network of the line; parallel wires, Hall sheet, forms",
+   "stage": "ready",
+   "labels": [],
+   "head": "552654a42991d8cd612247380d774f70757f626d",
+   "branch": "claude/electric-circuit-2027-01-02",
+   "updatedAt": "2027-01-02T19:57:02Z",
+   "createdAt": "2027-01-02T19:32:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23031,
+   "title": "Paper pages: torus links by Markov moves, and the skein value shared by 5_1 and 10_132",
+   "stage": "ready",
+   "labels": [],
+   "head": "911fd7d8cdebf4bba759a57a1b761f72913e0acc",
+   "branch": "claude/torus-swap-and-skein-pair-2027-01-02",
+   "updatedAt": "2027-01-02T19:43:36Z",
+   "createdAt": "2027-01-02T19:43:36Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 23020,
@@ -113,21 +118,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8daa84a22c2806fcc815053acee9a52b43a03497",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T18:56:00Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
