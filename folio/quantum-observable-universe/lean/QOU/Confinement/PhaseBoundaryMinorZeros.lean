@@ -4,9 +4,9 @@ import MathlibExt.EndPrincipalBlock
 /-!
 # Phase boundaries from principal minors: finitely many zeros and constant active support
 
-Bean `qou-t3cf` (continues PR #15844). `conj:confinement-phase-boundaries` (1) says each phase
-boundary is the zero locus of a principal minor of the SDP Gram operator, whose entries are
-Laurent polynomials in `q`.
+Bean `qou-t3cf` (continues PR #15844). The setting is a semidefinite program whose Gram operator
+has entries that are Laurent polynomials in `q`. The file treats the values of `q`
+at which a principal minor of that operator vanishes.
 
 ## Item 1 (finitely many zeros)
 
