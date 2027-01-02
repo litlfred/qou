@@ -483,3 +483,9 @@ _2027-01-02T11:55:53Z_ — 2027-01-02: #22857 (draft), two charged bodies and ge
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 12 (#22803, 8d1590869b1). Photon Green function of E*E on the quantum sphere with the book's zonal functions and Haar state. Support: zeta_n = -q^-1 q^-2n, accumulating at the classical point 0. Same classical point: diverges linearly, term to 1-q^-2. Classical with largest point: exactly -q^-2 (numerical, 5e-33 after 12 levels; a Lean candidate). Largest with largest: 0.2303 at q = 3/2. Levels 1 to 3 dominate; level 9 contributes below 1e-16. The size is not in the spectrum; open: the normalisation of a charge at a vertex.
+
+## 2027-01-02 15:50Z, swarm manager #2
+
+- Two charged bodies, session_01EucfRm6QEdDzqJjxFoTDu5, #22857 head e3db6a6bf1 (draft, Lean no sorry, checker asked): full turn q^(2c Q_A Q_B), 1/c = 1/2 + 1/kappa, kappa = strength of the line, FREE for real q. Lining up the gears puts no condition on it; at roots of unity only up to a period; "all gears cross with one scale" would give c = 3/4, sin^2 theta_W = c/2 = 3/8 (already in the book under a premise). No strand count enters the meeting of two charges; [n][n+1] occurs for a closed V strand around a body of weak spin n.
+- Owner card: "Only the ticks line up (Recommended)". Strength stays open, nothing added to the book.
+- Owner: "need D^4 was also a Li_3 or so...". Checked: one [n] in the denominator gives Li_2 (volume), two give Li_3; the second derivative of Li_3(e^t) is -log(1-e^t), the form in which matter contributes to 1/g^2 (known from five-dimensional theories on a circle; literature from memory). Not linked to D^4 in the book. Task with session_01EucfRqUgHj8WssG2gQj3in, all factors fixed before the number. Induced strength of the line from closed strands: session_01EucfRm6QEdDzqJjxFoTDu5.
