@@ -14,6 +14,7 @@
   "kind": "prose",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/thm-koszul-uv-cutoff-and-all-six-unwanted-terms",
     "papers/speculative-open-problems/blocks/thm-generic-qou-supertrace-diophantine-and-veltman"
   ],
   "cites": [

@@ -12,14 +12,17 @@ Draft, 2027-01-02. The owner approved the move on a card before the draft; it la
 
 The speculations get a chapter "Open Questions on a Dark Sector" with one section, "The sum over all particles". No existing chapter fitted. The old texts are in the Recycle Bin, `retired-blocks/2027-01-02-vacuum-supertrace`.
 
-The theorem and its proof keep their wording; only glossary links change. The comparison page gets a fourth item on the choice of the dark sector. Its entry in "uses" for the twisted-Koszul theorem is dropped, because the text never mentions that theorem.
+The theorem and its proof keep their wording, with one correction: item 1 listed the four sums of the Standard Model in an order that did not match its own list of cases, and now names each case. Glossary links change. The comparison page gets a fourth item on the choice of the dark sector. Its entry in "uses" for the twisted-Koszul theorem is dropped, because the text never mentions that theorem.
 
 ## The contradiction, named and not decided
 
 The dark sector $\mathrm{SU}(7)_{\mathrm{dark}}$ has no definition in the folio (I searched the labels). The pages differ on its matter:
 
 - one flavour: the chapter threads of *eightfold-way* and *information-theory*, and this theorem;
-- pure Yang–Mills, no flavour: `three-calibration-inputs-context`, `three-calibration-discipline`, `equivariant-hodge-moduli-calibration-reading`, `local-aether-q-comparison`, `beyond-sm-evidence` and pages of `standard-model-comparisons`.
+- no flavour, the same sum: `thm:koszul-uv-cutoff-and-all-six-unwanted-terms` with its proof. It makes this count at seven dark colours without dark matter and gets $+34$ and $+28$;
+- no flavour, in words ("pure Yang–Mills" or "pure SU(7)"): `three-calibration-inputs-context`, `three-calibration-discipline`, `equivariant-hodge-moduli-calibration-reading`, `color-algebra-intro`, `q-deformed-flavor-charges-intro`, `confinement-topological-interpretation`, `cmb-torsion-data`, `entropic-gravity`, `photon-ir-zero-mode-bring-mechanism`, `generic-gravity-planck-and-koszul-supertrace-comparison`, `local-aether-q-comparison`, `beyond-sm-evidence`, `smc-condensate-and-crossover`, `smc-strong-cp-and-exotic-hadrons`.
+
+The list comes from a word search and may not be complete.
 
 With right-handed neutrinos and no graviton the sum is $2(r_D(r_D - 2 n_f) - 35)$. At $r_D = 7$ it is $0$ for one flavour and $28$ for none. The new pages state both readings. Which is meant is an open question for the owner.
 

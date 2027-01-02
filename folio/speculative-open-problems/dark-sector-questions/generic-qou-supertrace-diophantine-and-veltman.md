@@ -10,7 +10,7 @@ Enter also the generic-$r_V$ one-loop Veltman mass sum $\mathrm{veltmanMassSum}(
 
 1. *Visible degree-of-freedom identities and :refterm[Standard Model]{#meqou-standard-model:standard-model} non-cancellation.*
    - For all $r_V, N_g, N_H \in R$, $\mathrm{visibleBosonDof}(r_V, N_H) = 2 r_V^2 + 4 N_H + 6$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) - \mathrm{visibleFermionDofNoNuR}(r_V, N_g) = 2 N_g$.
-   - Over $\mathbb{Z}$ at $(r_V, N_g, N_H) = (3, 3, 1)$ with trivial dark sector $(r_D = 1, n_f^{\mathrm{dark}} = 0)$, $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) = 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) = 96$, and the four $(n_{\nu_R}, n_{\mathrm{grav}}) \in \{0, 1\} \times \{0, 2\}$ supertraces equal $-68$, $-62$, $-66$, and $-60$, respectively.
+   - Over $\mathbb{Z}$ at $(r_V, N_g, N_H) = (3, 3, 1)$ with trivial dark sector $(r_D = 1, n_f^{\mathrm{dark}} = 0)$, $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) = 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) = 96$, and the supertraces at $(n_{\nu_R}, n_{\mathrm{grav}}) = (1, 0), (0, 0), (1, 2), (0, 2)$ equal $-68$, $-62$, $-66$, and $-60$, respectively.
 
 2. *Diophantine factorization, $\mathrm{SU}(7)_{\mathrm{dark}}$ / $\mathrm{SU}(35)_{\mathrm{dark}}$ integer solutions, parity-mod-$4$ graviton obstruction, and odd-rank exclusions.*
    - For all $r_D, n_f^{\mathrm{dark}} \in R$,
