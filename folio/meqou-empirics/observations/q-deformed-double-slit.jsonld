@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/ex-photon-wavefront",
     "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex",
-    "papers/meqou-standard-model/blocks/def-double-slit-q-phase"
+    "papers/meqou-foundations/blocks/def-double-slit-q-phase"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-local-aether-q",
   "tags": [

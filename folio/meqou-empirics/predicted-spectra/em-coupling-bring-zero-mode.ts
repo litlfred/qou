@@ -10,6 +10,7 @@ export default conjecture({
   uses: [
     "meqou-standard-model:prop:exterior-square-borromean",
     "meqou-standard-model:prop:em-coupling-projection",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
   ],
   cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe", "codata2022"],
   computation: {

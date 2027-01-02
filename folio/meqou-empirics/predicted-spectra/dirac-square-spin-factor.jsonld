@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "One Dirac square couples the field to spin with factor two and to orbital motion with factor one",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-curved-hodge-dirac-square",
+    "papers/meqou-foundations/blocks/prop-curved-hodge-dirac-square",
     "papers/meqou-empirics/blocks/prop-zeeman-lande-spin-half"
   ],
   "cites": [

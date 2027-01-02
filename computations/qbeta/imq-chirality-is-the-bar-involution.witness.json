@@ -14,7 +14,7 @@
         "text": "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"
       },
       {
-        "file": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md",
+        "file": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md",
         "where": "bar-involution row",
         "text": "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"
       },

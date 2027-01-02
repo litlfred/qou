@@ -37,7 +37,7 @@ export default remark({
     "prop:quantum-modules-no-symmetry",
     "meqou-foundations:prop:quantum-schur-weyl-duality",
     "meqou-foundations:prop:weyl-module-dimension",
-    "meqou-foundations:conj:fibre-polynomial-growth",
+    "meqou-foundations:prop:fibre-polynomial-growth",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Item 2 was titled 'Hypercharge Y' and used one Y for the nucleon value Y = +1 (strong) and for the determinant-derived weak hypercharge; now Y_s for the former and Y (Q = T_3 + Y) for the latter. Split-bundle doublet hypercharge was y_2 + y_3 = +1/3 at y_2 = 1; now +1/6 at y_2 = 1/2. Gell-Mann–Okubo Casimir d_q(I, Y) now d_q(I, Y_s)." },

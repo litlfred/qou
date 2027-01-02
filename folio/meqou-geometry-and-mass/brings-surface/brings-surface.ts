@@ -75,6 +75,7 @@ export default chapter({
         "knot-in-exceptional-divisor-figure",
         "knot-exceptional-divisor-sim",
         "thurston-relaxation",
+        "reeb-exceptional-divisor",
       ],
     }),
     section({

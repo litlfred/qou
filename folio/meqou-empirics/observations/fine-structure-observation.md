@@ -8,7 +8,7 @@ $$
   = 136.823.
 $$
 
-The force-carrier generators $T_{2,9}$ and $T_{3,5}$ ([force identification](#meqou-standard-model:rem:force-knot-identification)) dictate the crossing numbers $9$ and $10$. The Descartes aether deformation parameter fixes the $q$-integers.
+The crossing numbers $9$ and $10$ are those of $T_{2,9}$ and $T_{3,5}$, the two torus knots of genus $4$; that these knots set the coupling is an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}). The Descartes aether deformation parameter fixes the $q$-integers.
 
 **Conjectured correction.**
 The leading correction to the bare formula is additive. Conditionally on the conjectured identification of the :refterm[photon]{#meqou-standard-model:photon} infrared zero-mode on :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)), it is the zero-mode density of Bring's surface:

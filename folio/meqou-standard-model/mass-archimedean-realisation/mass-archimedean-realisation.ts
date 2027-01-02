@@ -240,7 +240,6 @@ export default chapter({
       blocks: [
         "intro-phi-q-markov-schur-weyl-tower",
         "markov-axiom-recursive-ascent",
-        "per-braid-mass-tower",
         "qcd-running-alpha-s-cks-and-r-ratio",
         "qcd-running-alpha-s-cks-and-r-ratio-proof",
         "qcd-running-alpha-s-cks-and-r-ratio-comparison",

@@ -15,7 +15,6 @@
   "title": "Virtual particles as excitations of the exceptional divisor",
   "uses": [
     "papers/meqou-foundations/blocks/def-recursive-brane-tower",
-    "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor",
     "papers/meqou-foundations/blocks/rem-heisenberg-commutator"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-recursive-brane-tower",
