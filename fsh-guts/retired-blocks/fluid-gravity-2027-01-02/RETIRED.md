@@ -1,0 +1,24 @@
+# Retired to the Recycle Bin: retired-blocks/fluid-gravity-2027-01-02
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/p5-counterexample.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/p5-counterexample.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/q-aubin-lions.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/q-aubin-lions.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/q-turbulence-spectrum.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/q-turbulence-spectrum.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/vorticity-lower-bound.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/fluid-dynamics/vorticity-lower-bound.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-bkm-criterion.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-bkm-criterion.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-conjecture.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-conjecture.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-standard-model/gravity-spacetime/lqg-entropy-qdim-partition-pole.md` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
+| 2027-01-02 | `folio/meqou-standard-model/gravity-spacetime/lqg-entropy-qdim-partition-pole.ts` | 29943f87c1 | superseded by the corrected statements of the fluid and gravity conjectures (owner card 2027-01-02 10:12Z) | Correct all ten, open the PR | kept |
