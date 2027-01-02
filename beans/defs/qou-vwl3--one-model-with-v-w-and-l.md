@@ -1095,3 +1095,7 @@ OWNER: "only a chain gives strands that can be braided.... that what is means to
 ## 2027-01-03, about 02:55Z, swarm manager #2
 
 OWNER: "keep pushing, try V and W bound together as one strand". Exact on five letters, NOT read. BOUND: V with W crosses with +s and -s, ratio 1, V+W is not a Hecke strand; the step is 1/90, q drops out. JOINED (strand Z of joined-strands-su5): quadratic rule on all pairs with ratio q^2; the step is 1/(q[9][10]) or q/([9][10]). So the formula with q needs the extra term (q - 1/q) between V and W, which S0 excludes by assumption; price: 12 carriers X, Y, proton decay. The 20 shortest curves are the 20 charged carriers of Z: 12 X and Y, 2 W bosons, 6 gluons; the longest chain lies in the 12. Test with session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-03, about 03:10Z, swarm manager #2
+
+OWNER: "keep pushing, try joined first then bound after vacuum choice". Exact at q = 3/2, NOT read: multiply the exchange term between V and W by x. x = 1 joined, braid relation holds; x = 0 braid relation holds and what is left is exactly coherent and bound (same q, same scale s, unlike full turn s^2); x between fails. So "bound" is what is left of "joined". Gain if adopted: coherent, bound and the charge rule from one strand. Price: S0, 12 carriers, proton decay, a second choice of vacuum. MAIN DANGER: 1/(q[9][10]) then belongs to the shortest length and 1/90 to the bound one, while the page compares q[9][10] with the long-distance value and screening raises 1/alpha with distance. Proof and note with session_01EucfRpmx5vQ5s5BZrP4uTV.
