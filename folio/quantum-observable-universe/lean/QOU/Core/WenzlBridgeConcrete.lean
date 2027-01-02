@@ -275,7 +275,8 @@ theorem dimqPartition21_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
   show QOU.GaugeFieldFluidDynamics.qInteger q 3 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1))
     / (QOU.GaugeFieldFluidDynamics.qInteger q 3 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))
     = q + q⁻¹
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_two q hq, QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  have hu : IsUnit (q - Ring.inverse q) := by rw [Ring.inverse_eq_inv]; exact hq.isUnit
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_twoR q hu, QOU.GaugeFieldFluidDynamics.qInteger_oneR q hu, Ring.inverse_eq_inv]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q + q⁻¹) * (mul_inv_cancel₀ h3)
 
@@ -378,7 +379,7 @@ theorem dimqPartition31_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
     / (QOU.GaugeFieldFluidDynamics.qInteger q 4 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 3
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination ((GaugeFieldFluidDynamics.qInteger q 3)) * (mul_inv_cancel₀ h2)
       + ((GaugeFieldFluidDynamics.qInteger q 2)*(GaugeFieldFluidDynamics.qInteger q 3)*
@@ -588,7 +589,7 @@ theorem dimqPartition22_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
     / (QOU.GaugeFieldFluidDynamics.qInteger q 3 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 4 / QOU.GaugeFieldFluidDynamics.qInteger q 2
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-(GaugeFieldFluidDynamics.qInteger q 4)*
       (GaugeFieldFluidDynamics.qInteger q 2)⁻¹*((GaugeFieldFluidDynamics.qInteger q 2)*
@@ -618,7 +619,7 @@ theorem dimqPartition211_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
     / (QOU.GaugeFieldFluidDynamics.qInteger q 4 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 3
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination ((GaugeFieldFluidDynamics.qInteger q 3)) * (mul_inv_cancel₀ h2)
       + ((GaugeFieldFluidDynamics.qInteger q 2)*(GaugeFieldFluidDynamics.qInteger q 3)*
@@ -978,7 +979,7 @@ theorem dimqPartition41_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     / (QOU.GaugeFieldFluidDynamics.qInteger q 5 * (QOU.GaugeFieldFluidDynamics.qInteger q 3 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 4
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   have h5 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 5 hq_one (by norm_num)
   have h3 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
@@ -1005,7 +1006,7 @@ theorem dimqPartition32_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     / (QOU.GaugeFieldFluidDynamics.qInteger q 4 * (QOU.GaugeFieldFluidDynamics.qInteger q 3 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 5
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   have h4 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 4 hq_one (by norm_num)
   have h3 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
@@ -1033,7 +1034,7 @@ theorem dimqPartition2111_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     / (QOU.GaugeFieldFluidDynamics.qInteger q 5 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 3 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 4
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   have h5 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 5 hq_one (by norm_num)
   have h3 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
@@ -1061,7 +1062,7 @@ theorem dimqPartition221_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     / (QOU.GaugeFieldFluidDynamics.qInteger q 4 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 3 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 1 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 5
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   have h4 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 4 hq_one (by norm_num)
   have h3 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
@@ -1088,7 +1089,7 @@ theorem dimqPartition311_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     / (QOU.GaugeFieldFluidDynamics.qInteger q 5 * (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 *
       (QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1)))))
     = QOU.GaugeFieldFluidDynamics.qInteger q 4 * QOU.GaugeFieldFluidDynamics.qInteger q 3 / QOU.GaugeFieldFluidDynamics.qInteger q 2
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_oneR q (by rw [Ring.inverse_eq_inv]; exact hq.isUnit)]
   have h5 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 5 hq_one (by norm_num)
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
@@ -1656,7 +1657,8 @@ theorem hookProduct_row_two (q : ℝ) (hq : q - q⁻¹ ≠ 0) :
         : WenzlPartitionData 2) q = q + q⁻¹ := by
   show QOU.GaugeFieldFluidDynamics.qHookProduct q [2, 1] = q + q⁻¹
   show QOU.GaugeFieldFluidDynamics.qInteger q 2 * (QOU.GaugeFieldFluidDynamics.qInteger q 1 * 1) = q + q⁻¹
-  rw [QOU.GaugeFieldFluidDynamics.qInteger_two q hq, QOU.GaugeFieldFluidDynamics.qInteger_one q hq]; ring
+  have hu : IsUnit (q - Ring.inverse q) := by rw [Ring.inverse_eq_inv]; exact hq.isUnit
+  rw [QOU.GaugeFieldFluidDynamics.qInteger_twoR q hu, QOU.GaugeFieldFluidDynamics.qInteger_oneR q hu, Ring.inverse_eq_inv]; ring
 
 /-! ### Structural hook-product / SYT-count lemmas (Tier 2 round 7)
 

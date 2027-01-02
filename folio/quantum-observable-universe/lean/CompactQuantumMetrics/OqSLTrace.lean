@@ -20,8 +20,8 @@ idempotents `E`, one for each standard tableau of shape `λ`. The image of `E` i
 * `tau_unit_eq_zero`, `tau_unit_ne_zero`: a channel is zero if its shape has more than `n` rows, and is not zero otherwise.
 * `exists_dim_poly`, `exists_qtr_unit`: the quantum trace of a channel of shape `λ` is a polynomial in `q + q⁻¹` with integer
   coefficients, which depends on `λ` and `n` but not on the ring or on `q`. So it lies in the vacuum ring.
-* `bsum_column_weights`: shapes that differ by columns with `n` cells have the same quantum dimension. It is not proved here
-  that the channels are isomorphic.
+* `bsum_column_weights`: shapes that differ by columns with `n` cells have the same quantum dimension. `OqSLColumn` shows
+  that the channels are isomorphic over a local ring.
 
 The formula is known when every `1 - q^m`, `m ≠ 0`, is a unit (`HeckeTensorFrobenius.trace_diag_eq`). A channel is given by one
 formula in the Jucys–Murphy elements over every ring (`heckeMap_unit`). So its trace is the image of the one over

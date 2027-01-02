@@ -15,7 +15,7 @@
   "title": "$B_3$ in the Descartes universe: rationale",
   "uses": [
     "papers/meqou-foundations/blocks/prop-braid-action-tensor",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-braid-action-tensor",
   "tags": [

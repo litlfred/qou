@@ -9,7 +9,6 @@ export default remark({
   interprets: "meqou-foundations:def:recursive-brane-tower",
   uses: [
     "meqou-foundations:def:recursive-brane-tower",
-    "meqou-foundations:conj:vertex-is-exceptional-divisor",
     "meqou-foundations:rem:heisenberg-commutator",
   ],
   tags: [

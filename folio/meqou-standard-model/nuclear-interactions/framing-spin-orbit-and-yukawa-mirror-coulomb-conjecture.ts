@@ -11,7 +11,7 @@ export default definition({
   tracking: ["qou-ac6s", "qou-10v9"],
   uses: [
     "prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
-    "conj:strong-charge-symmetric",
+    "def:strong-charge-symmetric",
     "def:site-packed-charge",
   ],
   cites: ["mayer1949", "haxel-jensen-suess1949", "nolen-schiffer1969"],
