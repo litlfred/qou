@@ -1531,3 +1531,7 @@ OWNER: "keep pushing on why exactly one vacuum pair. look at twisted dirac's D^4
 ## 2027-01-03, about 04:45 UTC by these headings, swarm manager #2
 
 NEW from "Why nine states": [9] is the norm of ONE of the ten states of Sym^9 V (one letter different, nine places); no V-respecting map to the states of Sym^8 V (parity). LEAD, mine, NOT read, target known: both factors then sit in ONE object, a row of nine strands at least cost: trace [10], norm of the state with one different letter [9]; general n: [n+1] and [n]. Whether one closed diagram gives the product is open; asked session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-03, about 05:00 UTC by these headings, swarm manager #2
+
+OWNER: "keep trying higher D^k... i thought had result trivial, but regardless would be higher order correction terms that fally away quickly, no?" COMPUTED exactly to D^28 on one triangle and on the surface of a tetrahedron with one turned edge; NOT read. With the step sum exp(-t D^2): (a) more pairs fall fast: two pairs against one is about -t^2/12 per face (triangle -8e-6, -2e-4, -8e-4 at t = 0.01, 0.05, 0.1). (b) the ONE-pair weight is also changed by D^6, D^8, ..., and only linearly in the step: all orders against D^4 alone 0.97, 0.86, 0.74 (triangle), 0.96, 0.82, 0.67 (tetrahedron). So higher powers fall quickly in the number of pairs, not in the strength, unless the step is small. TRIVIAL holds where the light is flat (no turn round any face): then no power sees it. The step has no value on a page, and 0.01, 0.05, 0.1 are only test values.
