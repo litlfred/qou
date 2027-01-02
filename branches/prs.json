@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:40:33Z",
- "generatedBy": "preview-index.yml run 53279418721",
+ "generatedAt": "2027-01-02T09:43:28Z",
+ "generatedBy": "preview-index.yml run 53279750400",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,60 @@
  },
  "prs": [
   {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c41fa5e33b7376508ac2b10e02b92ea7e4676568",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T09:42:37Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22773,
+   "title": "Axiom N2: the volume form is not zero",
+   "stage": "ready",
+   "labels": [],
+   "head": "5cae0941670d738e04febf00013bda1f6bb3e14a",
+   "branch": "claude/n2-volume-form-nonzero-2027-01-02",
+   "updatedAt": "2027-01-02T09:42:13Z",
+   "createdAt": "2027-01-02T09:24:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e64725e45dc89aec9615765da3fcef33dfdc688b",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T09:41:13Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22781,
+   "title": "Lean: the Coulomb cell and the decay scale are free choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "a3b41c5aa2e287aa9bc0ffd702e68d22aab4092c",
+   "branch": "claude/coulomb-decay-scale-lean-2027-01-02",
+   "updatedAt": "2027-01-02T09:40:57Z",
+   "createdAt": "2027-01-02T09:40:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
    "number": 22780,
    "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
    "stage": "ready",
@@ -73,18 +127,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e64725e45dc89aec9615765da3fcef33dfdc688b",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:40:17Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22772,
@@ -126,21 +168,6 @@
    "thread": {}
   },
   {
-   "number": 22759,
-   "title": "Axial coupling: a two-strand current makes the closure-trace factor free (Lean, exact check, audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "460995ded4b3d712113f0c3673b8c93e40df48ed",
-   "branch": "claude/axial-two-strand-current-2027-01-02",
-   "updatedAt": "2027-01-02T09:36:31Z",
-   "createdAt": "2027-01-02T09:11:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22777,
    "title": "lean-axiom-guard: follow the Dec 20-24 Lean moves; shallow checkout",
    "stage": "ready",
@@ -180,21 +207,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22773,
-   "title": "Axiom N2: the volume form is not zero",
-   "stage": "draft",
-   "labels": [],
-   "head": "9e21243148fac1f01492ab2bf520892ae6120b58",
-   "branch": "claude/n2-volume-form-nonzero-2027-01-02",
-   "updatedAt": "2027-01-02T09:30:54Z",
-   "createdAt": "2027-01-02T09:24:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
