@@ -107,3 +107,16 @@ Form 1: α₁ = f·c·ln q/(2π·v). Form 2: α₂ = 1/(q[9][10]), or q^{1/5}/([
 
 - `folio/quantum-observable-universe/lean/QOU/Electromagnetism/CircuitShares.lean`: 10 theorems over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; axioms at most `propext`, `Classical.choice`, `Quot.sound`; no `sorry`.
 - `docs/audits/scripts/what_the_circuit_says_check.py`: exact (sympy), 36/36.
+
+## 9. Part two: rules, fixed before its results
+
+Owner, verbatim, relayed by swarm manager #2: *"keep pushing on the electric circuit for FSC"*. Two additions from the manager, both with the target known.
+- **M (mirror ways).** A charge leaves place i in the row of nine (weight q^{10−2i}) and lands on place j in the row of ten (weight q^{11−2j}). The 90 weights add to [9][10]. The ways of weight 1/q are i → 11 − i and those of weight q are i → 10 − i, for every n. Test: (1) a page operation that sends a place to its mirror, and on how many strands it acts when one strand is added; (2) whether "one channel" is a mirror way and the vacuum all ways; (3) whether weights above 1 kill the Landauer reading; (4) why one mirror way and not nine; (5) Lean for the two families for all n.
+- **C (cable).** A = V + q²Vᵀ is diagonally similar to q·K with K symmetric, [2] on the diagonal and −1 beside it: a cable with both ends grounded and a leak [2] − 2 at every node. Test: (1) Lean for every n, the similarity and the equal corner; (2) whether the share a·(A⁻¹)₁₁ has a two-way reading or needs the one-way part for its q; (3) whether a page gives the leak and the grounded ends; (4) whether a Hall term of the twisted Dirac that survives at q = 1 is on a page.
+
+*Known to me beforehand:* the manager's two messages with their formulas; §§1–8 above, including the rescaled ladder of §4, which is q·K. While reading the messages I reasoned, without computing, that the ratio all/one does not change when all weights are scaled, and I estimated that about half of the 90 ways weigh more than a mirror way. Corpus read before these rules: `prop:colour-ladder-massive-kenyon-chain` (the ladder T = Δ + m² with m² = [2] − 2 and Dirichlet ends) and `full-turn-reversal-proof` (the half twist Δ_{k+1} = Δ_k·(σ_k ⋯ σ₁)).
+
+- **E6.** Every operation or object is taken from a page and cited. A reading that no page states is marked *reading*.
+- **E7.** Which row the mirror is taken in, and whether one way or nine is the unit, are each a choice unless a page decides them. I count the choices at the end and do not prefer one because of the number it gives.
+- **E8.** Lean over a commutative ring for every n, with q·q′ = 1. I reuse `ChainShare.IsShare` and `ChainResponse.qnum`, and I avoid `Matrix`: the similarity is stated on the equations.
+- **E9.** Rules E5 still hold: no measured value, no derivation of q, and each step is marked.
