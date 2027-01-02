@@ -10,7 +10,7 @@ export default example({
     "meqou-foundations:prop:euler-char-stability",
     "meqou-foundations:thm:qu-to-qou",
     "meqou-foundations:rem:kummer-tower",
-    "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
+    "meqou-foundations:rem:motivic-perpetual-obstruction-euler",
     "rem:three-euler-characteristics",
   ],
   tags: ["descartes", "chi", "derivation", "example", "motivic-galois"],
