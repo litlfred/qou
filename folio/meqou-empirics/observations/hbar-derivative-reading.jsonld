@@ -12,8 +12,9 @@
   ],
   "label": "conj:hbar-derivative-reading",
   "kind": "conjecture",
-  "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared",
+  "title": "The muon mass relation reads the limiting hbar-slope of Kashaev's sequence",
   "uses": [
+    "papers/meqou-empirics/blocks/prop-hbar-slope-limit",
     "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-geometry-and-mass/blocks/prop-log-mass-slope-not-volume"
   ],

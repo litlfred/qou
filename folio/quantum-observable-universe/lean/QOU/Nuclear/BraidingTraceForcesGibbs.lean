@@ -6,7 +6,7 @@ import QOU.MassTheory.MarkovPivotalNucleonWeights
 /-!
 # A scalar partial trace of the braiding forces the Gibbs state
 
-Work item `qou-bpn1`. Mathematics behind assumption (i) of `conj:gibbs-vertex-state`.
+Work item `qou-bpn1`. Mathematics behind assumption (i) of `def:gibbs-vertex-state`.
 
 `MarkovPivotalNucleonWeights.markov_forces_ratio` treats diagonal weights. Here the functional on
 `2 × 2` matrices is arbitrary: `ω k l` is its value on the matrix unit `E_{kl}`.
