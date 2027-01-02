@@ -3,6 +3,7 @@ import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
 
 /-!
 # Second and fourth order in the Dirac operator: which direction of variation is massless
@@ -84,5 +85,21 @@ theorem massless_of_anticomm (c₂ c₄ μ : R) (h : c₂ + 2 * c₄ * μ = 0) :
 
 theorem massive_of_comm (c₂ c₄ μ : R) (h : c₂ + 2 * c₄ * μ = 0) :
     c₂ + c₄ * (6 * μ) = -2 * c₂ := by linear_combination 3 * h
+
+/-- Charges of one generation at colour rank `rV`, cleared by `2 rV`
+(`c = 2 rV Q`, as in `QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge`):
+up type `rV + 1` and down type `−(rV − 1)`, each with multiplicity `2 rV` (both chiralities,
+`rV` colours), the charged lepton `−2 rV` with multiplicity `2`, the neutrino `0`.
+Then `Σ mult·c = 0` and `Σ mult·c² = 4 rV (rV + 1)²`, i.e. `tr Q = 0` and
+`tr Q² = (rV + 1)² / rV` per generation on the matter module `M`. -/
+theorem generic_charge_sums (rV : R) :
+    2 * rV * (rV + 1) + 2 * rV * (-(rV - 1)) + 2 * (-(2 * rV)) = 0 ∧
+    2 * rV * (rV + 1) ^ 2 + 2 * rV * (-(rV - 1)) ^ 2 + 2 * (-(2 * rV)) ^ 2
+      = 4 * rV * (rV + 1) ^ 2 := by
+  constructor <;> ring
+
+/-- The Standard Model ranks `rV = 3`, `N_g = 3`: `N_g · 4 rV (rV + 1)² = 4 rV² · 16`, so
+`tr Q² = 16` on `M`; on `M ⊕ M*` the ordinary trace doubles it to `32`. -/
+theorem sm_charge_square : (3 : R) * (4 * 3 * (3 + 1) ^ 2) = 4 * 3 ^ 2 * 16 := by norm_num
 
 end QOU.BraidsAndKnots.QuarticActionMasslessDirection

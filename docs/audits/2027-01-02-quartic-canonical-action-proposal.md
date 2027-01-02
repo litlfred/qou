@@ -122,3 +122,20 @@ In noncommutative geometry the redundancy of (B) is discussed in the literature 
   - So the replacement for tr Q² is tr Y² plus the invariant (Casimir) form of tr T₃². The cross term tr T₃Y is 0 per generation.
 - The categorical tr Y² per generation is (1/36)[3][2] + (4/9)[3] + (1/9)[3] + (1/4)[2] + 1, which is 10/3 at q = 1. This assumes colour and isospin are deformed with the same q. It is not evaluated at q₀.
 - The q-Casimir form of tr T₃² is not computed here.
+
+## 10. The statement for a general QOU; the Standard Model as the last substitution
+
+Owner, 2027-01-02: *"quarks, protons etc all need to follow generic QOU model rules that are then applied to SM"*. The proposal is therefore stated in this order.
+
+**General QOU.**
+- Take a module E over A, with dual E^∨ (axiom W0), the twisted Dirac operator 𝒟 on E (`module-connection-twist` item 4), and a label charge r, a right multiplication by ι(a).
+- The action is q·tr(R_∫) + c₂·tr(𝒟²) + c₄·tr(𝒟⁴) + ⟨ψ, 𝒟ψ⟩.
+- At a stationary point 𝒟² = μ = −c₂/(2c₄), a direction r that anticommutes with 𝒟 has no θ² term, and a commuting one has −2c₂·tr(r²). This is §2, proved in any ring.
+- tr(r²) stays a symbol. Which trace: the categorical trace on E, which closes through E^∨ (reading A), or the ordinary trace on E ⊕ E^∨ (reading B). Not both (§9).
+
+**General ranks** (colour rank r_V, with r_W = 2, N_g generations and N_H Higgs doublets, as in `thm:generic-qou-completeness` item 5). With the charges of that theorem, cleared by 2r_V:
+- Per generation on the matter module, tr Q = 0 and tr Q² = (r_V + 1)²/r_V. This is `generic_charge_sums`, in the same Lean file; it agrees with Tr_gen(T₃²) = (r_V + 1)/2 and Tr_gen(Y²) = (r_V + 1)(r_V + 2)/(2r_V) of that theorem's Lean, with Tr(T₃Y) = 0.
+- So tr_M Q² = N_g(r_V + 1)²/r_V under reading A, and 2N_g(r_V + 1)²/r_V under reading B. N_H does not enter, because the Higgs is not in the fermion trace.
+- These are ordinary traces. The categorical version replaces Q² by Y² plus the Casimir form of T₃² (§9).
+
+**Standard Model, last:** r_V = 3, N_g = 3, N_H = 1 gives tr Q² = 16 (reading A) or 32 (reading B), and sin²θ_W = 3/8 at the scale of that theorem (`sm_charge_square`).
