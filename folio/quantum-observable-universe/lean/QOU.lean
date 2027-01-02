@@ -5984,6 +5984,7 @@ import QOU.Nuclear.ExchangeGain
 import QOU.Nuclear.ExchangeGyrator
 import QOU.Nuclear.SpinIsospinBond
 import QOU.Nuclear.NetworkPrefersSwaps
+import QOU.Nuclear.OppositeCrossings
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock

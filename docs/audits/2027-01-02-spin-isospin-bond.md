@@ -1,5 +1,8 @@
 # Spin with isospin: does helium-4 gain more than two deuterons? (2027-01-02)
 
+> **Update, same day.** The limit `1 < q² < 3` below mixes `s = q⁻²` with values at `q = 1`. It is replaced by
+> [the same question at one q](2027-01-02-spin-isospin-at-one-q.md), where the range of costs exists for every `q > 1`.
+
 Bean qou-6ldx. Continues [the gyrator and one rule for all bonds](2027-01-02-gyrator-from-a-crossing.md). Research only: no page changes. No
 measured value is used, and no number was chosen by a comparison with data.
 
