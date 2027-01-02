@@ -32,7 +32,12 @@ the PV already settles the SCALE question proxy-free.
 from __future__ import annotations
 
 import json
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import pathlib
 
 from mpmath import mp, mpf, qp, fabs, acos, acosh
@@ -61,7 +66,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _int_factorial(n) // den
 
 
 def c_k(k, nu, q):
@@ -118,12 +123,12 @@ def _main():
     free, atom = load("free"), load("atom")
     print("Integer-order log-Neumann (principal value) — proxy-free Reeb-flow scale")
     print("=" * 78)
-    print(f"deuteron n=6, {len(free)} blocks; q_0={float(Q0)}; B(D)/m_e={float(B_DEU_OVER_ME):.4f}\n")
+    print(f"deuteron n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 15)}; B(D)/m_e={mp.nstr(B_DEU_OVER_ME, 5)}\n")
 
     # (1) demonstrate the simple pole + PV convergence on one resonant block
     print("(1) G_q has a SIMPLE POLE at integer nu>=1; PV (symmetric avg) converges:")
     w_demo = Q0 * mpf("1.2") ** 2
-    print(f"    block nu=4, w={float(w_demo):.4f}:")
+    print(f"    block nu=4, w={mp.nstr(w_demo, 5)}:")
     for eps in ("1e-2", "1e-3", "1e-4", "1e-5"):
         e = mpf(eps)
         gm, gp = Gq(w_demo, 4 - e, Q0), Gq(w_demo, 4 + e, Q0)

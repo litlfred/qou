@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:04:03.328955+00:00",
-  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "computedAt": "2027-01-02T21:38:24.220363+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "gb_reader_knot_named_rows_have_single_component",
@@ -17,7 +17,7 @@
   "computation": "gb-filtration-jet-order-reader",
   "scriptFile": "gb_filtration_jet_order_reader.py",
   "scriptHash": "ac4ae3be4fe5",
-  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:04:14.797827+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "computedAt": "2027-01-02T20:52:46.949015+00:00",
+  "commitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "assertions": [
     {
       "name": "deuteron_endomorphism_exact",
-      "computed": "1.067471177766125265427018622163137595007532487513851695352539911819451",
+      "computed": "1.06747117776612526542701862216313759500753248751385287655772",
       "expected": 1.0,
       "passed": false,
-      "tolerance": "0.01",
+      "tolerance": "0.0100000000000000000000000000000000000000000000000000000000000",
       "source": "B_endo = m_e·Vol(𝓑₃)·Δtr closes D (resid 0.998, 0 closures)"
     },
     {
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 23,
+  "durationMs": 19,
   "computation": "binding-shell-enhancement-derivation",
   "scriptFile": "binding_shell_enhancement_derivation.py",
-  "scriptHash": "b05b5813a878",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "0c75d1d29e16",
+  "scriptCommitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,14 +33,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -54,7 +55,7 @@
       "D": {
         "dtr": "0.5565446604",
         "B_endo_MeV": "2.08395903",
-        "B_AME_MeV": 2.2245662,
+        "B_AME_MeV": "2.2245662",
         "resid": "1.0674712",
         "n_close": 0,
         "f_per_closure": "1.0"
@@ -62,7 +63,7 @@
       "T": {
         "dtr": "0.8885361269",
         "B_endo_MeV": "3.327087683",
-        "B_AME_MeV": 8.4817962,
+        "B_AME_MeV": "8.4817962",
         "resid": "2.5493155",
         "n_close": 1,
         "f_per_closure": "2.5493155"
@@ -70,7 +71,7 @@
       "3He": {
         "dtr": "0.8929085754",
         "B_endo_MeV": "3.343460141",
-        "B_AME_MeV": 7.71804132,
+        "B_AME_MeV": "7.71804132",
         "resid": "2.3083994",
         "n_close": 1,
         "f_per_closure": "2.3083994"
@@ -78,13 +79,13 @@
       "4He": {
         "dtr": "1.119809006",
         "B_endo_MeV": "4.19307965",
-        "B_AME_MeV": 28.2956624,
+        "B_AME_MeV": "28.2956624",
         "resid": "6.7481815",
         "n_close": 2,
         "f_per_closure": "2.5977262"
       }
     },
-    "f_per_closure_spread_pct": 12.53365568612499,
+    "f_per_closure_spread_pct": "12.53365568612501",
     "pn_asymmetry": {
       "T_neutron_shell": "2.54932",
       "3He_proton_shell": "2.3084",
@@ -95,79 +96,79 @@
       "q^2": {
         "value": "1.2320525",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": -51.67124452178438,
-          "3He": -46.62741360386255,
-          "4He": -77.50574348928888
+          "D": "-6.320655692767349",
+          "T": "-51.67124452178438",
+          "3He": "-46.62741360386255",
+          "4He": "-77.50574348928888"
         },
-        "max_abs_err_A3": 77.50574348928888
+        "max_abs_err_A3": "77.50574348928888"
       },
       "q^4 (torus-knot gap n_s=2)": {
         "value": "1.5179532",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": -40.45643820623901,
-          "3He": -34.24217394541122,
-          "4He": -65.85477022731857
+          "D": "-6.320655692767349",
+          "T": "-40.45643820623901",
+          "3He": "-34.24217394541122",
+          "4He": "-65.85477022731856"
         },
-        "max_abs_err_A3": 65.85477022731857
+        "max_abs_err_A3": "65.85477022731856"
       },
       "q^6": {
         "value": "1.870198",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": -26.639208562166413,
-          "3He": -18.982909028772717,
-          "4He": -48.16913750076407
+          "D": "-6.320655692767349",
+          "T": "-26.63920856216641",
+          "3He": "-18.98290902877272",
+          "4He": "-48.16913750076407"
         },
-        "max_abs_err_A3": 48.16913750076407
+        "max_abs_err_A3": "48.16913750076407"
       },
       "q^12 (n_s=6 strands)": {
         "value": "3.4976407",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": 37.19920738778924,
-          "3He": 51.51800366734224,
-          "4He": 81.28573208164798
+          "D": "-6.320655692767349",
+          "T": "37.19920738778924",
+          "3He": "51.51800366734224",
+          "4He": "81.28573208164798"
         },
-        "max_abs_err_A3": 81.28573208164798
+        "max_abs_err_A3": "81.28573208164798"
       },
       "[2]_q": {
         "value": "2.0108969",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": -21.120125499263732,
-          "3He": -12.88782682176224,
-          "4He": -40.07709742077306
+          "D": "-6.320655692767349",
+          "T": "-21.12012549926373",
+          "3He": "-12.88782682176224",
+          "4He": "-40.07709742077306"
         },
-        "max_abs_err_A3": 40.07709742077306
+        "max_abs_err_A3": "40.07709742077306"
       },
       "[3]_q": {
         "value": "3.0437062",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": 19.393076652063186,
-          "3He": 31.853535967530785,
-          "4He": 37.283615210106746
+          "D": "-6.320655692767349",
+          "T": "19.39307665206319",
+          "3He": "31.85353596753079",
+          "4He": "37.28361521010675"
         },
-        "max_abs_err_A3": 37.283615210106746
+        "max_abs_err_A3": "37.28361521010675"
       },
       "Vol(B3)/[3]_q": {
         "value": "2.4075007",
         "err_pct": {
-          "D": -6.320655692767349,
-          "T": -5.562858892920616,
-          "3He": 4.293074027403375,
-          "4He": -14.109311845107849
+          "D": "-6.320655692767349",
+          "T": "-5.562858892920616",
+          "3He": "4.293074027403376",
+          "4He": "-14.10931184510785"
         },
-        "max_abs_err_A3": 14.109311845107849
+        "max_abs_err_A3": "14.10931184510785"
       }
     },
     "conclusion": {
       "deuteron": "derived (B_endo exact, resid 0.998, 0 closures)",
       "torus_knot_q2ns": "REFUTED (q^4=1.52 too small; q^12=3.50 too big)",
       "best_candidate": "Vol(B3)/[3]_q",
-      "best_max_abs_err_A3_pct": 14.109311845107849,
+      "best_max_abs_err_A3_pct": "14.10931184510785",
       "structural_blocker": "p/n asymmetry T≠³He rules out any scalar f",
       "status": "A≥3 open — needs p/n-asymmetric per-closure enhancement, no fitting"
     },
@@ -176,5 +177,7 @@
       "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

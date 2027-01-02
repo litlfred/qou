@@ -20,7 +20,15 @@ docs/audits/2026-07-25-covariance-kernel-laplace-moment-reduction.md :
 chi3(lam) = f^lam * 3 * omega3(lam) / (k(k-1)(k-2))  (Jucys-Murphy central character
 of the 3-cycle class), so sign(chi3) = sign(omega3).  All exact where integer.
 """
-import math
+import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 from fractions import Fraction as Fr
 
 def partitions(n, mx=None):
@@ -38,7 +46,7 @@ def hook_dim(lam):
     for i, row in enumerate(lam):
         for j in range(row):
             p *= (row - 1 - j) + (conj[j] - 1 - i) + 1
-    return math.factorial(n) // p
+    return _int_factorial(n) // p
 
 def omega3(lam, C2):
     return sum((j - i) ** 2 for i, row in enumerate(lam) for j in range(row)) - C2
@@ -53,25 +61,25 @@ def check(kmax_moment=17, nmax=12, kmax_int=15):
         top_om = [o for f, o in atoms if f == maxf][0]
         bad = []
         for n in range(1, nmax + 1):
-            Mn = sum((f * f * o) * (math.log(f) ** n) for f, o in atoms)  # ∝ M_n (drop const 3/den)
-            norm = sum((f * f * abs(o)) * (math.log(max(f, 2)) ** n) for f, o in atoms)
-            if Mn > 1e-9 * max(norm, 1.0):
+            Mn = sum((f * f * o) * (mp.log(f) ** n) for f, o in atoms)  # ∝ M_n (drop const 3/den)
+            norm = sum((f * f * abs(o)) * (mp.log(max(f, 2)) ** n) for f, o in atoms)
+            if Mn > mp.mpf("1e-9") * max(norm, mp.mpf(1)):
                 bad.append((n, Mn))
         all_ok &= (not bad and top_om <= 0)
         print(f"  k={k:2d}: M_n<=0 (n=1..{nmax}): {'YES' if not bad else 'NO '+str(bad)}"
               f" | max-dim omega3={top_om} ({'<=0' if top_om<=0 else 'POSITIVE!'})")
     print("== (R5) n=2 decomposition: Cov2 = 2 muL Cov1 + resid ==")
     for k in range(4, kmax_moment + 1):
-        C2 = k * (k - 1) // 2; kf = math.factorial(k)
-        rows = [(omega3(l, C2), hook_dim(l) ** 2 / kf, math.log(hook_dim(l))) for l in partitions(k)]
+        C2 = k * (k - 1) // 2; kf = _int_factorial(k)
+        rows = [(omega3(l, C2), mp.mpf(hook_dim(l) ** 2) / kf, mp.log(hook_dim(l))) for l in partitions(k)]
         muL = sum(p * lf for _, p, lf in rows)
         Cov1 = sum(p * o * lf for o, p, lf in rows)
         Cov2 = sum(p * o * lf * lf for o, p, lf in rows)
         lead = 2 * muL * Cov1
         resid = sum(p * o * (lf - muL) ** 2 for o, p, lf in rows)
         ok = (Cov2 < 0 and lead < 0)
-        print(f"  k={k:2d}: Cov2={Cov2:+.3e} lead={lead:+.3e} resid={resid:+.3e}"
-              f" ratio|resid/lead|={abs(resid/lead):.3f} {'OK' if ok else 'CHECK'}")
+        print(f"  k={k:2d}: Cov2={mp.nstr(Cov2, 4)} lead={mp.nstr(lead, 4)} resid={mp.nstr(resid, 4)}"
+              f" ratio|resid/lead|={mp.nstr(abs(resid/lead), 4)} {'OK' if ok else 'CHECK'}")
     print("== (R3)/(R4) overall:", "CONFIRMED" if all_ok else "VIOLATION", "==")
     # (R3-int) exact integer S_m = sum chi3 f^m <= 0
     print("== integer S_m = sum chi3 f^m (exact) ==")

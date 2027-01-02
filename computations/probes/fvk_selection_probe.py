@@ -236,7 +236,7 @@ def sturm_count(al, be, N, z):
 def lambda_min(al, be, N, hi):
     """Smallest eigenvalue of the N-truncation, by Sturm bisection on (0, hi)."""
     lo = mpf(0)
-    for _ in range(int(3.4 * mp.dps) + 40):
+    for _ in range((34 * mp.dps) // 10 + 40):
         mid = (lo + hi) / 2
         if sturm_count(al, be, N, mid) >= 1:
             hi = mid

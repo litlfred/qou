@@ -70,7 +70,7 @@ def main():
     # What is the deviation of chi_21 from something?
     # chi_21 is a polynomial in q.
     
-    chi_21_eval = float(chi_21_val)
+    chi_21_eval = sp.N(chi_21_val, 30)
     print(f"Numeric chi_21: {chi_21_eval}")
     
     # What if the mass correction is exactly chi_21 / 2 ?
@@ -78,7 +78,7 @@ def main():
     print(f"chi_21 / 2: {chi_21_eval / 2}")
     
     # What is the exact 209.75 ppb factor?
-    target_factor = 1.0 - (839 / 4) * 1e-9
+    target_factor = sp.N(sp.Integer(1) - sp.Rational(839, 4) * sp.Rational(1, 10**9), 30)
     print(f"Target factor: {target_factor}")
 
 if __name__ == "__main__":

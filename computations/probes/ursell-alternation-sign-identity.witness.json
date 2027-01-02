@@ -1,6 +1,6 @@
 {
   "schema": "witness/v1",
-  "computedAt": "2026-12-22T16:43:02.039854+00:00",
+  "computedAt": "2027-01-02T21:42:14.690968+00:00",
   "description": "The corpus's 3-body cumulant is exactly minus the classical third Ursell function under the Boltzmann identification g = f - 1. The classical Ursell functions ALTERNATE in the repulsive class, (-1)^(n-1) phi^T_n >= 0, while the corpus carries a uniform minus at n=2 and n=3. The uniform minus is correct at n=2 and inverts the physical sign at n=3, so MayerThreeBodySign's b3 < 0 is a missing (-1)^(n-1) rather than a physical obstruction. The identity is low-order: it does not extend to n=4 under either sign.",
   "q0_pin": "proton",
   "q0": "1.1099785827513808075916690956107688798744991218736",
@@ -140,8 +140,8 @@
   "allPassed": true,
   "scriptFile": "ursell_alternation_sign_identity_probe.py",
   "scriptHash": "e8161f7d10be",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "scriptCommitSha": "8a51be2e1185d397db5b6dafc674326efda41dce",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

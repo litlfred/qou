@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:53:09.889599+00:00",
-  "commitSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T21:44:36.863314+00:00",
+  "commitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "assertions": [
     {
       "name": "closed_form_matches_brute_force_exactly",
@@ -18,26 +18,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 423,
+  "durationMs": 1011,
   "computation": "syt-12-relation-closed-form",
   "scriptFile": "syt_12_relation_closed_form_probe.py",
-  "scriptHash": "a43acbdc4bc7",
-  "scriptCommitSha": "b66bb4547db13638c8099f077e34464f80e426d1",
+  "scriptHash": "83f2641ee452",
+  "scriptCommitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -62,13 +65,13 @@
     "timing_at_n": {
       "n": 12,
       "partitions": 77,
-      "brute_total_s": "0.3842",
-      "closed_total_s": "0.002420",
-      "speedup_x": "158.8",
-      "worst_partition": "(4, 3, 2, 2, 1)",
-      "worst_brute_s": "0.0188"
+      "brute_total_s": "0.9181",
+      "closed_total_s": "0.004552",
+      "speedup_x": "201.7",
+      "worst_partition": "(5, 5, 1, 1)",
+      "worst_brute_s": "0.0860"
     },
-    "verdict": "VERIFIED on all 138 partitions of n=1..10: the closed form reproduces the brute-force counts EXACTLY (0 mismatches), and the 'mix' branch never fires (0 nonzero) — confirming it is structurally unreachable, since 1 sits at (0,0) and 2 must take (0,1) or (1,0). At n=12 the enumeration costs 0.384s across 77 partitions against 0.00242s closed-form — 159x, and the gap widens factorially with n (the atoms run to n=3A, so 7Li is n=21). Replacing the enumeration is exact, not approximate."
+    "verdict": "VERIFIED on all 138 partitions of n=1..10: the closed form reproduces the brute-force counts EXACTLY (0 mismatches), and the 'mix' branch never fires (0 nonzero) — confirming it is structurally unreachable, since 1 sits at (0,0) and 2 must take (0,1) or (1,0). At n=12 the enumeration costs 0.918s across 77 partitions against 0.00455s closed-form — 202x, and the gap widens factorially with n (the atoms run to n=3A, so 7Li is n=21). Replacing the enumeration is exact, not approximate."
   },
   "auditOnly": true,
   "q0Anchor": "independent",
