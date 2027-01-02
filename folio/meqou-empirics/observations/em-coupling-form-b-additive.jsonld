@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "Form B: the two-loop fine-structure fixed point with the $\\alpha^2$ term set to zero",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode",
+    "papers/meqou-empirics/blocks/rem-photon-ir-zero-mode-bring"
   ],
   "tags": [
     "alpha-em"
