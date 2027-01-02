@@ -8,7 +8,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:force-carrier-channels-generic-q",
   renamedFrom: ["conj:force-carrier-intertwining-correspondence"],
-  title: "The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet every Wedderburn block",
+  title: "The genus-four pair $T_{2,9}$, $T_{3,5}$ on four strands meets every Wedderburn block",
   uses: [],
   tags: [
     "force-carrier",

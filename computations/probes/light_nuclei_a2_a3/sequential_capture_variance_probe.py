@@ -19,7 +19,16 @@ import json
 import os
 import sys
 import time
+from decimal import Decimal, localcontext
 from fractions import Fraction
+
+import flint
+
+
+def _fmt_frac(fr: Fraction, spec: str) -> str:
+    with localcontext() as ctx:
+        ctx.prec = 40
+        return format(Decimal(fr.numerator) / Decimal(fr.denominator), spec)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -64,10 +73,9 @@ def q0_exact():
 
 
 def ev(p, h, z):
-    s = Fraction(0)
-    for (a, b), c in p.to_dict().items():
-        s += Fraction(int(c.numer()), int(c.denom())) * h ** int(a) * z ** int(b)
-    return s
+    """Exact value of p(h, z) at rationals h, z (flint evaluation; same Fraction as a term sum)."""
+    v = p(flint.fmpq(h.numerator, h.denominator), flint.fmpq(z.numerator, z.denominator))
+    return Fraction(int(v.p), int(v.q))
 
 
 def run(A, order, variant, q0=None):
@@ -96,8 +104,8 @@ def run(A, order, variant, q0=None):
                 z = q0 ** 3 / (q0 ** 2 + 1)
                 rel = ev(X, h, z) / ev(P, h, z)
                 pred = m * ev(V, h, z) * h ** 6
-                row.update(r_q0=f"{float(rel):.6e}", pred_q0=f"{float(pred):.6e}",
-                           ratio=f"{float(rel / pred):.6f}", P3=(Fraction(1, 2) <= abs(rel / pred) <= 2))
+                row.update(r_q0=_fmt_frac(rel, ".6e"), pred_q0=_fmt_frac(pred, ".6e"),
+                           ratio=_fmt_frac(rel / pred, ".6f"), P3=(Fraction(1, 2) <= abs(rel / pred) <= 2))
         rows.append(row)
     print(f"[{time.time() - T0:7.1f}s] A={A} {order} {variant}", flush=True)
     return rows

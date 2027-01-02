@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-chain-free-end-response",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chain-free-end-response",
+  "kind": "proof",
+  "title": "Proof of the response at the free end of a chain",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-chain-free-end-response"
+  ],
+  "tags": [
+    "chain",
+    "quantum-integer",
+    "bilinear-form",
+    "response"
+  ],
+  "text": "chain-free-end-response-proof.md",
+  "provenance": "authored"
+}
