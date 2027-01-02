@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:57:05Z",
- "generatedBy": "preview-index.yml run 53313729275",
+ "generatedAt": "2027-01-02T15:02:12Z",
+ "generatedBy": "preview-index.yml run 53314337274",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,126 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "ready",
+   "labels": [],
+   "head": "776c6b445b7d871610408ddf89e6ba220ec4abac",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T15:01:37Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22908,
+   "title": "Note: a Koszul bicomplex for light and matter (option K)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1e370898593992eab3489bf5ec6ba601d7a14bee",
+   "branch": "claude/light-matter-koszul-2027-01-02",
+   "updatedAt": "2027-01-02T15:01:26Z",
+   "createdAt": "2027-01-02T15:01:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22900,
+   "title": "Lean for the Hecke monodromy, the nucleon link's bridge number and the master pentagon",
+   "stage": "ready",
+   "labels": [],
+   "head": "0e3e9d53026a1b0efad504bf3070c55a8bdbf035",
+   "branch": "claude/pentagon-and-bridge-gaps-2027-01-02",
+   "updatedAt": "2027-01-02T15:01:12Z",
+   "createdAt": "2027-01-02T14:49:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+   }
+  },
+  {
+   "number": 22907,
+   "title": "Pages: plane partitions in a box, two-row characters, a Hopf algebra with two traces (qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "18051bf17699d30745f36e742093902298807ad1",
+   "branch": "claude/braids-knots-kg-backfill-11-2027-01-02",
+   "updatedAt": "2027-01-02T15:01:00Z",
+   "createdAt": "2027-01-02T15:01:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22906,
+   "title": "Few-body nuclei move to the speculations (eighth cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "fe79a6f6aa8f5f105fcdeae07d5e2fe399dae4cc",
+   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
+   "updatedAt": "2027-01-02T15:00:59Z",
+   "createdAt": "2027-01-02T15:00:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22905,
+   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
+   "stage": "draft",
+   "labels": [],
+   "head": "213bb5f270e8a6c9c92d0bc84700567e40bfa058",
+   "branch": "claude/where-a-length-enters-2027-01-02",
+   "updatedAt": "2027-01-02T14:59:57Z",
+   "createdAt": "2027-01-02T14:59:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22904,
+   "title": "Note: can a condition from matter fix the light term's coefficient? (option M)",
+   "stage": "draft",
+   "labels": [],
+   "head": "283b15107985a8886efedf9dbc07bbb07ff2ee06",
+   "branch": "claude/k-from-matter-2027-01-02",
+   "updatedAt": "2027-01-02T14:58:22Z",
+   "createdAt": "2027-01-02T14:56:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22896,
+   "title": "Notes and Lean: the duration of a meeting is free; the strength at a length",
+   "stage": "draft",
+   "labels": [],
+   "head": "b84d6f05a8cde7236a20788126c6cd33d24a2132",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T14:58:05Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22895,
+   "title": "The port cap becomes a definition; rows that use it name it",
+   "stage": "ready",
+   "labels": [],
+   "head": "95c53207dba8c3c829a29feaead1eb11cc6ebf56",
+   "branch": "claude/port-cap-definition-2027-01-02",
+   "updatedAt": "2027-01-02T14:58:04Z",
+   "createdAt": "2027-01-02T14:40:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22776,
    "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
    "stage": "draft",
@@ -116,51 +236,6 @@
    "thread": {}
   },
   {
-   "number": 22901,
-   "title": "beans: note the two no-go proofs of PR 22892",
-   "stage": "ready",
-   "labels": [],
-   "head": "d59dfc91d2f70bb944b1af7aac3f0b476198a5d5",
-   "branch": "claude/beans-note-no-go-proofs-2027-01-02",
-   "updatedAt": "2027-01-02T14:50:20Z",
-   "createdAt": "2027-01-02T14:50:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22896,
-   "title": "Note and Lean: how long a meeting of two charges takes is free, and why",
-   "stage": "draft",
-   "labels": [],
-   "head": "9fd39fadb31c032dd00a9722ee5c1c6a4a2f1635",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T14:50:19Z",
-   "createdAt": "2027-01-02T14:41:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22900,
-   "title": "Lean for the Hecke monodromy, the nucleon link's bridge number and the master pentagon",
-   "stage": "ready",
-   "labels": [],
-   "head": "405d606559c2709143bae043fe4b5a97e64bce0b",
-   "branch": "claude/pentagon-and-bridge-gaps-2027-01-02",
-   "updatedAt": "2027-01-02T14:50:14Z",
-   "createdAt": "2027-01-02T14:49:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
-  },
-  {
    "number": 22869,
    "title": "Note: from the meeting of two charges to a coupling",
    "stage": "draft",
@@ -185,75 +260,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22898,
-   "title": "Paper page and Lean: a basis of the operators that commute with all crossings",
-   "stage": "ready",
-   "labels": [],
-   "head": "c85afb9713c17088d6333f0e666ac500c65cce66",
-   "branch": "claude/braids-knots-kg-backfill-10-2027-01-02",
-   "updatedAt": "2027-01-02T14:43:05Z",
-   "createdAt": "2027-01-02T14:43:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22897,
-   "title": "Paper pages: the quantum Weyl element, its coproduct and the R-matrix",
-   "stage": "ready",
-   "labels": [],
-   "head": "915b2490fecdf1f709f006b0b311e8ead6a27500",
-   "branch": "claude/braids-knots-kg-backfill-9-2027-01-02",
-   "updatedAt": "2027-01-02T14:43:03Z",
-   "createdAt": "2027-01-02T14:43:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22895,
-   "title": "The port cap becomes a definition; rows that use it name it",
-   "stage": "ready",
-   "labels": [],
-   "head": "a31c51b8c6d0c770b6830c8f817368bf18094302",
-   "branch": "claude/port-cap-definition-2027-01-02",
-   "updatedAt": "2027-01-02T14:40:39Z",
-   "createdAt": "2027-01-02T14:40:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22893,
-   "title": "Beta-decay angle, Hund's rule and the port budget: three propositions with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "b1d0228783c4226b4f4e9750a0aaf8f72496cee5",
-   "branch": "claude/eigenphase-angle-and-shell-filling-2027-01-02",
-   "updatedAt": "2027-01-02T14:37:49Z",
-   "createdAt": "2027-01-02T14:37:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f00baa9a72385629214aff8bdfcefbf46f01b5d4",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T14:33:42Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
    }
   },
   {
