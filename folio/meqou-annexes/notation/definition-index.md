@@ -6,6 +6,8 @@
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
+| [def:observation](#meqou-foundations:def:observation) | Intention and observation | Ch 2 | `MathlibExt.CategoricalObservation.observe` |
+| [def:probe-increment](#meqou-foundations:def:probe-increment) | Probe increment | Ch 4 | `QOU.Intent` |
 | [def:qz-bicompletion](#meqou-standard-model:def:qz-bicompletion) | $(q, z)$-bicompletion $\widehat{\mathbb{Z}[q^{\pm 1}, z]}_{q,z}$ | Ch 23 | [`QOU.HabiroRing.QZBicompletionElement`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.QzBicompletion/QOU.HabiroRing.QZBicompletionElement) |
 | [def:Q-value-transition](#meqou-standard-model:def:Q-value-transition) | $\mathcal{Q}_q$-Value as Categorical Action Difference | Ch 25 | [`QOU.Archimedean.QqValue.value`](https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.QValueTransition/QOU.Archimedean.QqValue.value) |
 | [def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#meqou-standard-model:def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat | Ch 25 | [`QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.TritonAxialMecAndRow2BondEnergy/QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass) |
@@ -252,7 +254,6 @@
 | [def:nuclide](#meqou-standard-model:def:nuclide) | Nuclide | Ch 20 | [`QOU.StandardModel.Particles.Nucleus`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.Nucleus) |
 | [def:observable-mtc](#meqou-geometry-and-mass:def:observable-mtc) | Observable modular tensor category at $q = e^{i\pi/N}$ | Ch 29 | [`QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.TLGluedMonoidal/QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj) |
 | [def:observable-subcategory](#meqou-standard-model:def:observable-subcategory) | Observable subcategory $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ | Ch 31 | [`QOU.Observable`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ObservableSubcategory/QOU.Observable) |
-| [def:observation](#meqou-foundations:def:observation) | Observation | Ch 4 | `QOU.Intent` |
 | [def:odd-dirac-operator](#meqou-foundations:def:odd-dirac-operator) | Odd Dirac operator of a pair | Ch 3 | `MathlibExt.OddDirac.oddDirac` |
 | [def:one-dim-qou-channel](#meqou-geometry-and-mass:def:one-dim-qou-channel) | One-dimensional QOU channel (optical fibre) | Ch 13 | [`QOU.Information.OneDimChannel`](https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.OneDimQouChannel/QOU.Information.OneDimChannel) |
 | [def:operational-entropy](#meqou-geometry-and-mass:def:operational-entropy) | Operational entropy of the Reeb dynamics | Ch 13 | [`QOU.Information.operationalEntropy`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.MathConstants/QOU.Information.operationalEntropy) |

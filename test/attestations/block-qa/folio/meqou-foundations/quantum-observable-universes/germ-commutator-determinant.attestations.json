@@ -55,6 +55,20 @@
         },
         "reviewed_tree": "576bdf757af59be8e31035c8e734617bcb793cda",
         "evidence": "Third pass 2027-01-01: HeckeH3Model.germ_commutator_determinant covers all three items in the faithful left regular representation, factors h included; the narrative agrees. Lean proves the independence in item 2 without q^2+q^-2 != 0, so the page is weaker, not wrong."
+      },
+      {
+        "field_hash": {
+          "md": "b183b80e7c87",
+          "ts": "7ba7d74d7c88"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b902738c0cb833cb43ec590156f2f7c19336b17b",
+        "evidence": "Re-read 2027-01-02 against the text on main f0ecdeca4d: the only change is the name and link of the pair (w, dq), observation -> probe increment. No formula, hypothesis or conclusion changed, so the last passing comparison with the Lean statement still holds."
       }
     ]
   }
