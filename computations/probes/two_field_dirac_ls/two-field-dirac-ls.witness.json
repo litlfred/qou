@@ -1,5 +1,4 @@
 {
- "scriptFile": "two_field_dirac_ls_probe.py",
  "K1": {
   "kappa": "0.089264529589983434029",
   "in_window_0.05_0.08": false,
@@ -14,5 +13,13 @@
  },
  "premise": "0.054989291375690403796",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:45.537432+00:00",
+ "scriptFile": "two_field_dirac_ls_probe.py",
+ "scriptHash": "eadc4e7dddff",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
