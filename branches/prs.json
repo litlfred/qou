@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:36:41Z",
- "generatedBy": "preview-index.yml run 53311410434",
+ "generatedAt": "2027-01-02T14:39:45Z",
+ "generatedBy": "preview-index.yml run 53311676381",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -66,12 +66,57 @@
    "labels": [],
    "head": "2ecd936dc84c8c15f2e1fca6768c9b99f5610bf4",
    "branch": "claude/move-light-atoms-2027-01-02",
-   "updatedAt": "2027-01-02T14:36:14Z",
+   "updatedAt": "2027-01-02T14:38:59Z",
    "createdAt": "2027-01-02T14:35:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22894,
+   "title": "Site: get the main publish moving again, so staging previews fit their size cap",
+   "stage": "ready",
+   "labels": [],
+   "head": "69eaa2b4dd1e1a77540dbad7a3e72ad4badefca2",
+   "branch": "claude/fix-staging-previews-2027-01-02",
+   "updatedAt": "2027-01-02T14:38:48Z",
+   "createdAt": "2027-01-02T14:38:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
+   }
+  },
+  {
+   "number": 22893,
+   "title": "Beta-decay angle, Hund's rule and the port budget: three propositions with Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "b1d0228783c4226b4f4e9750a0aaf8f72496cee5",
+   "branch": "claude/eigenphase-angle-and-shell-filling-2027-01-02",
+   "updatedAt": "2027-01-02T14:37:49Z",
+   "createdAt": "2027-01-02T14:37:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22892,
+   "title": "Two selected values cannot be derived: the Fermi ladder spacing on packed sites, and v/m_e as a power of q",
+   "stage": "ready",
+   "labels": [],
+   "head": "b1e1406708e4b9432414ad7db537b76994dc51d0",
+   "branch": "claude/packed-sites-no-fermi-ladder-2027-01-02",
+   "updatedAt": "2027-01-02T14:37:09Z",
+   "createdAt": "2027-01-02T14:37:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
