@@ -1523,3 +1523,7 @@ OWNER: "so we still have pre-archmedian shadow for the vaccume pair / electron?"
 ## 2027-01-03, about 04:20 UTC by these headings, swarm manager #2
 
 OWNER: "keep pushing on why exactly one vacuum pair. look at twisted dirac's D^4?" FOUND, exact on one and on two triangles, NOT read: with phases (light) on the edges, tr D^2 sees no light; tr D^4 has for every face exactly 4(2 - H - 1/H), one turn round and one back, the same weight on each; tr D^6 has one turn but a weight that depends on the neighbours (36, 42); tr D^8 is the first with two turns. H + 1/H is a letter with its opposite, so D^4 = exactly one vacuum pair per face, the lowest order at all where light is seen. Summed over V + W*: sum Q = 0, sum Q^2 = 4/3. OPEN: why the action stops at D^4 (the canonical action has D^2 only; in dimension four a step sum gives D^4 a weight free of the step, known from heat kernels); one pair per FACE is not yet one term; its size; two different Dirac operators with no page joining them. Given to session_01EucfRqUgHj8WssG2gQj3in with envelope. W-FSC (relay): handle moves mix spins inside V's sector, not V with W; passed to session_01EucfRoTHPt78uvVaWdj8Qg.
+
+## 2027-01-03, about 04:35 UTC by these headings, swarm manager #2
+
+"Why nine states": checker PASS at 9a3c7337efe0 on draft #22783 (note, why_nine_states.py, LeastCostStates.lean). session_01EucfRoDDZKZe7AcLxLm1US carries the three files to a request of its own; #22783 stays a draft. #23047 waits for one correction (81 states on the whole divisor, nine only at a chosen point).
