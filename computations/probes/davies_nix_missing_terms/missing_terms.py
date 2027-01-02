@@ -11,7 +11,6 @@ PROD = NUC / "davies_nix_droplet_qalpha_slope_probe.py"
 for p in (HERE.parents[2] / "tools" / "qou-substrate" / "python", NUC.parent, NUC):
     sys.path.insert(0, str(p))
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 H: dict = {}
@@ -21,6 +20,7 @@ src = src[:cut] + "    _H.update(locals())\n    return 0\n"
 g = {"__name__": "dn_producer", "__file__": str(PROD), "_H": H}
 exec(compile(src, str(PROD), "exec"), g)  # noqa: S102
 g["main"]()
+from _precision import set_compute_dps  # noqa: E402
 from shared_alpha_octupole_and_gm_spin_qbeta_probe import octupole_intruder_envelope  # noqa: E402
 
 set_compute_dps(40)
