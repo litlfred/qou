@@ -47,7 +47,20 @@ import json
 import os
 import sys
 from collections import defaultdict
-from math import factorial, prod
+
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+
+def prod(vals):
+    out = 1
+    for v in vals:
+        out *= v
+    return out
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -118,9 +131,9 @@ def analyze_levels():
             print(f"\n{label} (n={n}) — |c_λ| by b=n-λ₁:")
             prev = None
             for b in sorted(byb):
-                ratio = (byb[b] / prev) if prev and prev > 0 else float("nan")
+                ratio = (byb[b] / prev) if prev and prev > 0 else mp.nan
                 print(f"  b={b:>2}  Σ|c|={mp.nstr(byb[b],5):>13} {mp.nstr(byb[b]/tot*100,4):>7}%"
-                      f"   ratio={mp.nstr(mp.mpf(ratio),4)}")
+                      f"   ratio={mp.nstr(ratio,4)}")
                 prev = byb[b]
 
 
