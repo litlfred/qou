@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # The Stokes recurrence has no solution in a twist of the tensor square of the binding recurrence
 
-Let `k` be a field and `p ∈ k` a unit, `q = p²`.  Work over `k(t)`, `x = t² = q^m`, with the
+Let `k` be the fraction field of an integral domain and `p ∈ k` a unit, `q = p²`.  Work over `k(t)`, `x = t² = q^m`, with the
 automorphism `σ t = p t`, so `σ x = q x` is the shift `m ↦ m + 1`.
 
 * The **binding module** `K` has a generator `e` with `[m+2]_q Φ²e = Φe + e`.
@@ -26,7 +26,8 @@ A morphism from `G` to a `q`-difference module `M` is an element `u ∈ M` with
 
 `eq_zero_of_pure` and `eq_zero_of_gauge` hold over any commutative ring with a valuation that vanishes
 only at `0`.  The recurrences themselves are `q`-difference modules over the field of rational
-functions in `q^m`, so `k` is a field there.  No order on `k`, nothing archimedean: the valuation is the degree in `t`.
+functions in `q^m` with constants in the fraction field `k` of an integral domain `A`, for example
+`A = ℤ[p^{±1}]`; a field `A` is its own fraction field.  No order on `k`, nothing archimedean: the valuation is the degree in `t`.
 -/
 
 namespace QOU.MassTheory.BindingStokesNoMorphism
@@ -236,7 +237,10 @@ section Riccati
 
 open Polynomial
 
-variable {k : Type*} [Field k]
+variable {A : Type*} [CommRing A] [IsDomain A]
+
+/-- The field of constants: the fractions of the integral domain `A`. -/
+local notation "k" => FractionRing A
 
 /-- Polynomial form: `σP · P = g P σQ - Q σQ` has no coprime solution with `Q ≠ 0`. -/
 theorem riccati_poly (s : k[X] ≃+* k[X]) (hs : ∀ P, (s P).natDegree = P.natDegree)
@@ -312,7 +316,7 @@ theorem riccati_homogeneous (s : k[X] ≃+* k[X]) (hs : ∀ P, (s P).natDegree =
 
 open WithZero
 
-variable [DecidableEq (RatFunc k)]
+variable [DecidableEq (RatFunc (FractionRing A))]
 
 /-- The degree valuation on polynomials. -/
 theorem infty_polynomial {P : k[X]} (h : P ≠ 0) :
@@ -324,20 +328,20 @@ noncomputable def scaleAut (p : kˣ) : k[X] ≃+* k[X] :=
   letI := p.invertible
   (algEquivCMulXAddC (p : k) 0).toRingEquiv
 
-omit [DecidableEq (RatFunc k)] in
+omit [IsDomain A] [DecidableEq (RatFunc (FractionRing A))] in
 theorem scaleAut_apply (p : kˣ) (P : k[X]) : scaleAut p P = P.comp (C (p : k) * X) := by
   let _ := p.invertible
   change algEquivCMulXAddC (p : k) 0 P = _
   rw [algEquivCMulXAddC_apply, map_zero, add_zero, comp_eq_aeval]
 
-omit [DecidableEq (RatFunc k)] in
+omit [DecidableEq (RatFunc (FractionRing A))] in
 theorem natDegree_scaleAut (p : kˣ) (P : k[X]) : (scaleAut p P).natDegree = P.natDegree := by
   rw [scaleAut_apply, natDegree_comp, natDegree_C_mul_X _ p.ne_zero, mul_one]
 
 /-- The shift `m ↦ m + 1` on `k(t)`, `t² = q^m`, `p² = q`. -/
 noncomputable def shift (p : kˣ) : RatFunc k →+* RatFunc k := (ratAut (scaleAut p)).toRingHom
 
-omit [DecidableEq (RatFunc k)] in
+omit [DecidableEq (RatFunc (FractionRing A))] in
 theorem shift_X (p : kˣ) : shift p RatFunc.X = RatFunc.C (p : k) * RatFunc.X := by
   change ratAut (scaleAut p) RatFunc.X = _
   rw [← RatFunc.algebraMap_X, ratAut_algebraMap, scaleAut_apply, X_comp, map_mul,
