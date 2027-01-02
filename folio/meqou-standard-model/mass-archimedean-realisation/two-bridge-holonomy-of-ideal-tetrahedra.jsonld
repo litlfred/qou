@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-two-bridge-holonomy-of-ideal-tetrahedra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-bridge-holonomy-of-ideal-tetrahedra",
+  "kind": "proposition",
+  "title": "The matrices of a $2$-bridge knot are the holonomy of its ideal tetrahedra, over every commutative ring",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-two-bridge-one-loop-torsion"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-two-bridge-holonomy-of-ideal-tetrahedra"
+  ],
+  "cites": [
+    "references/riley1972",
+    "references/thurston1978",
+    "references/kim-kim-yoon2018",
+    "references/garoufalidis-yoon-2024"
+  ],
+  "tags": [
+    "two-bridge",
+    "ideal-triangulation",
+    "developing-map",
+    "holonomy",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.Core.OctahedralGluing.Word.exists_developingMap",
+  "text": "two-bridge-holonomy-of-ideal-tetrahedra.md",
+  "provenance": "authored"
+}
