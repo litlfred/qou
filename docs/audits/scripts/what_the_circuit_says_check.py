@@ -74,4 +74,36 @@ al1 = f*c*sp.log(q)/(2*sp.pi*vv); al2 = 1/(q*br(9)*br(10))
 check('forms: as q -> 1, alpha_1 -> 0 and alpha_2 -> 1/90; under q -> 1/q alpha_1 changes sign, alpha_2 does not',
       sp.limit(al1, q, 1) == 0 and sp.simplify(al2.subs(q, 1) - sp.Rational(1, 90)) == 0
       and sp.simplify(al1.subs(q, 1/q) + al1) == 0 and sp.simplify(al2.subs(q, 1/q) - q**2*al2) == 0)
+# part two (M): ways from a row of n to a row of n+1, weights q^(n+1-2i) q^(n+2-2j), i = 1..n, j = 1..n+1
+for n in range(2, 13):
+    w = {(i, j): q**(n + 1 - 2*i + n + 2 - 2*j) for i in range(1, n + 1) for j in range(1, n + 2)}
+    tot = sp.expand(sum(w.values()))
+    land = all(w[(i, n + 2 - i)] == q**-1 for i in range(1, n + 1))
+    leave = all(w[(i, n + 1 - i)] == q for i in range(1, n + 1))
+    exps = [sp.degree(sp.expand(v*q**(2*n)), q) - 2*n for v in w.values()]
+    heavier = sum(1 for e in exps if e > -1); equal = sum(1 for e in exps if e == -1); lighter = sum(1 for e in exps if e < -1)
+    check(f'n={n}: all ways add to [n][n+1]; mirror landing = 1/q, mirror leaving = q; '
+          f'heavier/equal/lighter than 1/q = n(n+1)/2, n, n(n-1)/2; heaviest q^(2n-1)',
+          sp.simplify(tot - br(n)*br(n + 1)) == 0 and land and leave
+          and (heavier, equal, lighter) == (n*(n + 1)//2, n, n*(n - 1)//2) and max(exps) == 2*n - 1)
+# part two (C): general weights a (V) and b (V^T); q = sqrt(b/a)
+aa = sp.symbols('aa', positive=True)
+for n in range(1, 10):
+    A = sp.zeros(n, n)
+    for i in range(n):
+        A[i, i] = aa + aa*q**2
+        if i + 1 < n: A[i, i + 1] = -aa; A[i + 1, i] = -aa*q**2
+    inv11 = sp.simplify(A.inv()[0, 0])
+    K = sp.zeros(n, n)
+    for i in range(n):
+        K[i, i] = q + 1/q
+        if i + 1 < n: K[i, i + 1] = -1; K[i + 1, i] = -1
+    Kg = sp.simplify(K.inv()[0, 0])
+    check(f'chain of {n}, weights a and b = a q^2: K^-1_11 = [n]/[n+1] (the Green function of the massive chain page); '
+          f'a.A^-1_11 = q^-1 [n]/[n+1]; sqrt(ab).A^-1_11 = [n]/[n+1]; b.A^-1_11 = q [n]/[n+1]',
+          sp.simplify(Kg - br(n)/br(n + 1)) == 0 and sp.simplify(aa*inv11 - br(n)/(q*br(n + 1))) == 0
+          and sp.simplify(aa*q*inv11 - br(n)/br(n + 1)) == 0 and sp.simplify(aa*q**2*inv11 - q*br(n)/br(n + 1)) == 0)
+# at q = 1 (a = b): no leak, no gyrator, step from 9 to 10 links = 1/90
+check('a = b (q = 1): K = path Laplacian with grounded ends, step [9]/[10] - [8]/[9] at q = 1 is 1/90',
+      sp.Rational(9, 10) - sp.Rational(8, 9) == sp.Rational(1, 90))
 print(f'{sum(ok)}/{len(ok)} PASS')

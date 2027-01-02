@@ -1,4 +1,5 @@
 import QOU.BringsSurface.ChainResponse
+import QOU.Electromagnetism.ChainShare
 
 /-!
 # What the circuit says: parallel wires, the chain, and a sheet between two vacua
@@ -18,6 +19,12 @@ integer is `ChainResponse.qnum q q' n = q^{n-1} + q^{n-3} + … + q'^{n-1}` (wit
   reflects `-g/(2+g)` and transmits `2/(2+g)`; for `g = 2a` that is `-a/(1+a)` and `1/(1+a)`.
 * `hall_sheet`: a Hall sheet of conductance `g` rotates the transmitted field by `θ` with
   `2 sin θ = -g cos θ` (so `tan θ = -a` for `g = 2a`, cleared by 2) and scales its square length by `4/(4+g²)`.
+* `share_iff_cable`: the chain `V + q²Vᵀ` and the cable `q·K` (`K`: `[2]` on the diagonal, `-1` beside
+  it, both ends grounded) have the same equations after the potentials are rescaled by `q'^i`; the
+  corner value is the same (`y 0 = x 0`). Stated on the equations, for every `n`.
+* `all_ways`, `mirror_landing`, `mirror_leaving`: the `n(n+1)` ways from a row of `n` to a row of
+  `n + 1` weigh `[n][n+1]` in all; the ways to the mirror place in the row of `n + 1` each weigh `q'`,
+  and those to the mirror place in the row of `n` each weigh `q`.
 -/
 
 open Finset
@@ -128,5 +135,89 @@ theorem hall_sheet (g x y u v : R) (hx : 2 * x = 2 * u - g * v) (hy : 2 * y = 2 
   · linear_combination (-(2 * x + 2 * u - g * v)) * hx + (-(2 * y + 2 * v + g * u)) * hy
   · linear_combination (-2) * hx - g * hy
   · linear_combination g * hx - 2 * hy
+
+open QOU.Electromagnetism.ChainShare in
+/-- The cable `q·K`: `[2] = q + q'` on the diagonal, `-1` beside it, a unit current in at the first node,
+and the far end grounded. -/
+structure IsCable (q q' : R) (n : ℕ) (y : ℕ → R) : Prop where
+  first : q * ((q + q') * y 0 - y 1) = 1
+  rows : ∀ i, i < n → (q + q') * y (i + 1) - y (i + 2) - y i = 0
+  last : y (n + 1) = 0
+
+theorem pow_mul_pow_eq_one (q q' : R) (h : q * q' = 1) (k : ℕ) : q ^ k * q' ^ k = 1 := by
+  rw [← mul_pow, h, one_pow]
+
+open QOU.Electromagnetism.ChainShare in
+/-- **The chain is the two-way cable, rescaled.** `x` solves the equations of `A = V + q²Vᵀ` for `n + 1`
+curves (the first column of `A⁻¹V`) exactly when `yᵢ = q'^i xᵢ` solves those of `q·K`. The corner
+value does not change. -/
+theorem share_iff_cable (q q' : R) (h : q * q' = 1) (n : ℕ) (x : ℕ → R) :
+    IsShare 1 (q ^ 2) n x ↔ IsCable q q' n (fun i => q' ^ i * x i) := by
+  constructor
+  · intro hx
+    refine ⟨?_, fun i hi => ?_, ?_⟩
+    · have := hx.first
+      simp only [pow_zero, one_mul, pow_one]
+      linear_combination this + (x 0 - x 1) * h
+    · have hr := hx.rows i hi
+      have e1 : q' ^ (i + 2) * q ^ 2 = q' ^ i := by
+        have := pow_mul_pow_eq_one q q' h 2
+        calc q' ^ (i + 2) * q ^ 2 = q' ^ i * (q ^ 2 * q' ^ 2) := by ring
+          _ = q' ^ i := by rw [this, mul_one]
+      have e2 : q * q' ^ (i + 1) = q' ^ i := by
+        calc q * q' ^ (i + 1) = q' ^ i * (q * q') := by ring
+          _ = q' ^ i := by rw [h, mul_one]
+      linear_combination q' ^ (i + 2) * hr + x (i + 1) * e2 - x (i + 1) * e1 + x i * e1
+    · simp [hx.last]
+  · intro hy
+    refine ⟨?_, fun i hi => ?_, ?_⟩
+    · have := hy.first
+      simp only [pow_zero, one_mul, pow_one] at this
+      linear_combination this - (x 0 - x 1) * h
+    · have hr := hy.rows i hi
+      beta_reduce at hr
+      have f1 : q ^ (i + 2) * q' ^ (i + 1) = q := by
+        calc q ^ (i + 2) * q' ^ (i + 1) = q * (q ^ (i + 1) * q' ^ (i + 1)) := by ring
+          _ = q := by rw [pow_mul_pow_eq_one q q' h, mul_one]
+      have f2 : q ^ (i + 2) * q' ^ (i + 2) = 1 := pow_mul_pow_eq_one q q' h _
+      have f3 : q ^ (i + 2) * q' ^ i = q ^ 2 := by
+        calc q ^ (i + 2) * q' ^ i = q ^ 2 * (q ^ i * q' ^ i) := by ring
+          _ = q ^ 2 := by rw [pow_mul_pow_eq_one q q' h, mul_one]
+      linear_combination q ^ (i + 2) * hr - (q + q') * x (i + 1) * f1 + x (i + 2) * f2
+        + x i * f3 - x (i + 1) * h
+    · have := hy.last
+      beta_reduce at this
+      have f : q ^ (n + 1) * q' ^ (n + 1) = 1 := pow_mul_pow_eq_one q q' h _
+      linear_combination q ^ (n + 1) * this - x (n + 1) * f
+
+/-- **All ways.** From a row of `n` places (weights `q^{n-1-i} q'^i`) to a row of `n + 1`
+(weights `q^{n-j} q'^j`): the `n(n+1)` products add to `[n][n+1]`. -/
+theorem all_ways (q q' : R) (n : ℕ) :
+    ∑ i ∈ range n, ∑ j ∈ range (n + 1), (q ^ (n - 1 - i) * q' ^ i) * (q ^ (n + 1 - 1 - j) * q' ^ j) =
+      qnum q q' n * qnum q q' (n + 1) := by
+  rw [← wires_sum q q' n, ← wires_sum q q' (n + 1), sum_mul_sum]
+
+/-- **Mirror in the row where the charge lands.** Place `i` of the row of `n` to place `n - i` of the
+row of `n + 1` (in words: `i ↦ n + 2 - i`, counted from 1): weight `q'`, for every `i`. -/
+theorem mirror_landing (q q' : R) (h : q * q' = 1) (n i : ℕ) (hi : i < n) :
+    (q ^ (n - 1 - i) * q' ^ i) * (q ^ (n + 1 - 1 - (n - i)) * q' ^ (n - i)) = q' := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hi
+  have e1 : i + k + 1 - 1 - i = k := by omega
+  have e2 : i + k + 1 + 1 - 1 - (i + k + 1 - i) = i := by omega
+  have e3 : i + k + 1 - i = k + 1 := by omega
+  rw [e1, e2, e3]
+  calc q ^ k * q' ^ i * (q ^ i * q' ^ (k + 1)) = (q ^ k * q' ^ k) * (q ^ i * q' ^ i) * q' := by ring
+    _ = q' := by rw [pow_mul_pow_eq_one q q' h, pow_mul_pow_eq_one q q' h, one_mul, one_mul]
+
+/-- **Mirror in the row the charge leaves.** Place `i` to place `n - 1 - i` (in words `i ↦ n + 1 - i`):
+weight `q`, for every `i`. -/
+theorem mirror_leaving (q q' : R) (h : q * q' = 1) (n i : ℕ) (hi : i < n) :
+    (q ^ (n - 1 - i) * q' ^ i) * (q ^ (n + 1 - 1 - (n - 1 - i)) * q' ^ (n - 1 - i)) = q := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hi
+  have e1 : i + k + 1 - 1 - i = k := by omega
+  have e2 : i + k + 1 + 1 - 1 - k = i + 1 := by omega
+  rw [e1, e2]
+  calc q ^ k * q' ^ i * (q ^ (i + 1) * q' ^ k) = (q ^ k * q' ^ k) * (q ^ i * q' ^ i) * q := by ring
+    _ = q := by rw [pow_mul_pow_eq_one q q' h, pow_mul_pow_eq_one q q' h, one_mul, one_mul]
 
 end QOU.Electromagnetism.CircuitShares

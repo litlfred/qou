@@ -105,8 +105,8 @@ Form 1: α₁ = f·c·ln q/(2π·v). Form 2: α₂ = 1/(q[9][10]), or q^{1/5}/([
 
 ## 8. Files
 
-- `folio/quantum-observable-universe/lean/QOU/Electromagnetism/CircuitShares.lean`: 10 theorems over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; axioms at most `propext`, `Classical.choice`, `Quot.sound`; no `sorry`.
-- `docs/audits/scripts/what_the_circuit_says_check.py`: exact (sympy), 36/36.
+- `folio/quantum-observable-universe/lean/QOU/Electromagnetism/CircuitShares.lean`: 15 theorems (10 in part one) over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; axioms at most `propext`, `Classical.choice`, `Quot.sound`; no `sorry`.
+- `docs/audits/scripts/what_the_circuit_says_check.py`: exact (sympy), 57/57 (36 in part one).
 
 ## 9. Part two: rules, fixed before its results
 
@@ -120,3 +120,67 @@ Owner, verbatim, relayed by swarm manager #2: *"keep pushing on the electric cir
 - **E7.** Which row the mirror is taken in, and whether one way or nine is the unit, are each a choice unless a page decides them. I count the choices at the end and do not prefer one because of the number it gives.
 - **E8.** Lean over a commutative ring for every n, with q·q′ = 1. I reuse `ChainShare.IsShare` and `ChainResponse.qnum`, and I avoid `Matrix`: the similarity is stated on the equations.
 - **E9.** Rules E5 still hold: no measured value, no derivation of q, and each step is marked.
+
+## 10. Part two (M): the mirror ways
+
+Lean (`CircuitShares.lean`, for every n, q·q′ = 1): `all_ways` (the n(n+1) ways add to [n][n+1]), `mirror_landing` (place i to place n + 2 − i of the row of n + 1, counted from 1: weight q′ = 1/q), `mirror_leaving` (place i to place n + 1 − i: weight q). Script: n = 2..12.
+
+**(1) The operation that sends a place to its mirror.**
+- The half twist Δ_n of `full-turn-reversal-proof` permutes the n strands by i ↦ n + 1 − i; that is the longest permutation w₀ (Garside; Kassel and Turaev, cited for the permutation). Adding one strand, the page builds Δ_{k+1} = Δ_k·(σ_k ⋯ σ₁): the last strand is carried across the k others.
+- The mirror in the row of ten (i ↦ 11 − i) is the permutation of Δ₁₀, read on the nine places the charge can leave. The mirror in the row of nine (i ↦ 10 − i) is that of Δ₉. So both families come from a half twist on a page: Δ₁₀ acts on the ten strands after the strand is added, and Δ₉ on the nine before.
+- *Why the weight is q^{∓1} and not 1.* The weight of a place is q^m with m = n + 1 − 2i, and the mirror sends m to −m in its own row. The cap of `suq2-kirchhoff-gyrator-right-hand-rule` pairs a weight with its negative in the same row. Between a row of nine (m even) and a row of ten (m odd) the weights cannot cancel: the best is m + m′ = ±1. The two mirror families are exactly these two nearest pairings (script). So the q^{∓1} is the parity of the two rows, and the cap does not pick one sign.
+
+**(2) One channel and the vacuum.** No page says that the vacuum conducts as the sum over all 90 ways, or that one way is one channel (reading). The sum [9][10] is the quantum dimension of a row of nine times a row of ten, a quantum trace of the identity. A count of channels is the classical dimension 90, which it becomes only at q = 1.
+
+**(3) Weights above 1 and Landauer.** In the Landauer reading a channel transmits T with 0 ≤ T ≤ 1, and 1/α counts channels with T = 1 in the units of one open channel.
+- The ratio (all ways)/(one way) does not change when all weights are scaled, so the overall size is not the problem. The relative sizes are.
+- Take a mirror way as the open channel, T = 1. Then n(n+1)/2 of the ways weigh more than it (45 for n = 9), n weigh the same (9), and n(n−1)/2 weigh less (36), up to q^{2n} more than it (script). So 45 ways would have T > 1. That is not a Landauer count.
+- The only scale with every T ≤ 1 makes the heaviest way, i = j = 1 with weight q^{2n−1}, the open channel. Then T = q^{−2(i+j−2)}: each place moved costs a factor q^{−2}, a step of 2 ln q in the exponent, as for a potential barrier. This is a consistent set of transmissions, but its unit channel is the heaviest way, not a mirror way, and the ratio is [9][10]/q^{17}.
+- So the Landauer reading with a mirror way as the unit is refuted by the bound T ≤ 1. With the heaviest way as the unit it is consistent and gives another number. Neither is on a page.
+
+**(4) One mirror way or nine.** All nine mirror ways have the same weight. In a Landauer count nine equal channels conduct nine units, so the ratio would be q[9][10]/9. I found no page that selects one of them; choosing one is a choice.
+
+**(5)** Lean for both families and for the total, every n: done.
+
+## 11. Part two (C): the cable
+
+**(1) Lean, every n** (`share_iff_cable`). x solves the equations of A = V + q²Vᵀ for n + 1 curves (the first column of A⁻¹V, `ChainShare.IsShare 1 (q²)`) exactly when yᵢ = q′ⁱ xᵢ solves those of q·K: q([2]y₀ − y₁) = 1, [2]y_{i+1} − y_{i+2} − yᵢ = 0, y_{n+1} = 0. The corner value is the same, y₀ = x₀. The similarity is stated on the equations, without `Matrix`. This agrees with §4, where the rescaled ladder is q·K.
+
+**(2) Is the share's q scale, direction or neither?** With weights a on V and b on Vᵀ, put q = √(b/a). Script, n ≤ 9:
+- K⁻¹₁₁ = [n]/[n+1], a two-way cable.
+- a·(A⁻¹)₁₁ = q⁻¹·[n]/[n+1] (the share of `ChainShare`), √(ab)·(A⁻¹)₁₁ = [n]/[n+1], and b·(A⁻¹)₁₁ = q·[n]/[n+1].
+- So the brackets are two-way, and the factor q^{∓1} is √(a/b) or √(b/a): which of the two directed weights the share is measured in. It is not a scale: a common factor of a and b drops out (`share_scale`). It is the direction. The factor 1/q of 1/(q[9][10]) measures the share in the weight of V, the forward direction.
+- Both the leak [2] − 2 and this factor come from b/a alone. At a = b (q = 1) both vanish, and the step from 9 to 10 links is 1/90 (W-FSC's test, relayed by the manager): an ordinary divider, no Hall rotation.
+- This corrects the wording of §2 item 3 only in emphasis: the end response is two-way, as §4 already says. The transfer responses stay one-way, (A⁻¹)ᵢⱼ/(A⁻¹)ⱼᵢ = q^{2(i−j)}.
+
+**(3) The leak and the grounded ends on a page.** `prop:colour-ladder-massive-kenyon-chain` item 1 has exactly K = Δ + m² with m² = [2] − 2 = (q − 1)²/q, Dirichlet ends, and Green function G_N(i, j) = [min(i,j)][N + 1 − max(i,j)]/[N + 1], so G_N(1,1) = [N]/[N+1]. The page calls m² the mass of the chain of the unknot colour ladder. It does not say that the leak is the mass of a charged pair, or that the grounded ends are the boundary of the surface; those are readings.
+
+**(4) A Hall term that survives at q = 1.** I found none on a page. `dolbeault-twist-cancellation` has a twist by a line bundle L that changes the index of the Dirac operator by deg L, which does not depend on q. It is not identified with a Hall conductance on any page, and it is not this chain. Such a term would be separate from the chain; the chain's one-way part vanishes at q = 1.
+
+## 12. The choices, counted (E7)
+
+With the network of §3 fixed, the chain form 1/(q[9][10]) as a circuit needs:
+1. the chain of eight and nine curves (the genus-4 reading of `chain-response`);
+2. the response at the free end (not at the second curve);
+3. the share measured in the forward weight a (1/q), not in b (q) or √(ab) (1);
+4. in the mirror reading: the row where the charge lands (Δ₁₀) rather than the row it leaves (Δ₉), which is the same choice as 3, q^{−1} against q;
+5. one mirror way and not nine;
+6. the unit channel being a mirror way at all, which the Landauer bound T ≤ 1 forbids (§10 (3)).
+Choices 3 and 4 are one choice seen twice. So there are five, one of which (6) conflicts with the Landauer reading it was meant to supply. None is made here.
+
+## 13. Verdicts, part two
+
+| step | verdict |
+|---|---|
+| mirror families weigh 1/q (landing row) and q (leaving row), every n; all ways [n][n+1] | proved |
+| mirrors are the permutations of the half twists Δ₁₀ and Δ₉ | cited (page + Garside) |
+| q^{∓1} is the parity of the rows; the cap picks no sign | by hand, script |
+| vacuum = all ways, channel = one way | reading, no page |
+| Landauer with a mirror way as unit | refuted (45 ways would have T > 1) |
+| one mirror way rather than nine | choice |
+| chain ⇔ cable q·K after rescaling, equal corner, every n | proved |
+| share's q is the direction (√(a/b)), not scale | script, with `share_scale` |
+| leak m² = [2] − 2 and grounded ends | cited (`prop:colour-ladder-massive-kenyon-chain`) |
+| Hall term surviving at q = 1 | none found on a page |
+
+Files now: `CircuitShares.lean` has 15 theorems (lean-direct exit 0, standard axioms, no `sorry`); the script is 57/57.
