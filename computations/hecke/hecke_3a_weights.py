@@ -49,7 +49,24 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+def _int_isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 import json
 import sys
 import hashlib
@@ -131,7 +148,7 @@ def classical_dim(shape: tuple[int, ...]) -> int:
     if n == 0:
         return 1
     hks = hook_lengths(shape)
-    num = math.factorial(n)
+    num = _int_factorial(n)
     den = 1
     for h in hks:
         den *= h
@@ -182,7 +199,7 @@ def _plancherel_bound(n: int) -> int:
     """Shape-cap ≈ 2⌈√n⌉ + 2 (covers Plancherel limit shape + buffer)."""
     if n <= 0:
         return 1
-    return max(3, 2 * int(math.isqrt(n)) + 2)
+    return max(3, 2 * int(_int_isqrt(n)) + 2)
 
 
 def plancherel_topn(n: int, top_n: int | None = None,

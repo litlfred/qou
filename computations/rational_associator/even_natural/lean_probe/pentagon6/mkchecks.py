@@ -1,11 +1,10 @@
 import re
-import math
 csz=[2,3,10,2,10]; NL=77; NE0=837; QS=6
-NQ=math.ceil(NE0/QS)
+NQ=(NE0+QS-1)//QS
 hdr=lambda imps: "".join(f"import P6.L_{m}\n" for m in imps)+"import P6.Defs\nopen QOU.BraidsAndKnots.RationalAssociator.U4NF P6\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace P6\n"
 checks={}
 for i in range(5):
-    K=math.ceil(NL/csz[i])
+    K=(NL+csz[i]-1)//csz[i]
     for k in range(K):
         checks[f"Pin{i}_{k}"]=([f"F{i}_{k}"],f"theorem pin{i}_{k} : norm (evalPoly 7 (subs {i}).1 (subs {i}).2 (chunk {csz[i]} {k} Lall)) = decP F{i}_{k} := by decide +kernel")
     Fs=[f"F{i}_{k}" for k in range(K)]
@@ -26,7 +25,7 @@ post="/-- The value of"+A.split("/-- The value of")[1]
 pre=re.sub(r"(import P6\.C_\w+\n)+","".join(f"import P6.C_{c}\n" for c in checks),pre) if False else "".join(f"import P6.C_{c}\n" for c in checks)+"import Mathlib.Tactic\n"+pre.split("import Mathlib.Tactic\n")[1]
 phis=""
 for i in range(5):
-    K=math.ceil(NL/csz[i]); cs=csz[i]
+    K=(NL+csz[i]-1)//csz[i]; cs=csz[i]
     rw=", ".join(f"← ev_norm hc (evalPoly 7 (subs {i}).1 (subs {i}).2 (chunk {cs} {k} Lall)), pin{i}_{k}" for k in range(K))
     phis+=f'''include hc in
 theorem phi{i}_eq : ev A T (evalPoly 7 (subs {i}).1 (subs {i}).2 Lall) = ev A T (decP E{i}e) := by

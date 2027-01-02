@@ -50,10 +50,13 @@ for si, s in enumerate(sols):
             print(f"  sol {si}: SPURIOUS -- denominator of {v} vanishes", flush=True); ok = False; break
         full[sp.Symbol(v)] = sp.simplify(e.subs(full))
     if not ok: continue
-    res = max(abs(complex(sp.simplify(p.subs(full)))) for p in orig)
+    def _abs_mpc(expr):
+        _z = sp.N(sp.simplify(expr), 50)
+        return abs(mp.mpc(mp.mpf(str(sp.re(_z))), mp.mpf(str(sp.im(_z)))))
+    res = max(_abs_mpc(p.subs(full)) for p in orig)
     zero = [str(k) for k, x in full.items() if sp.simplify(x) == 0]
-    tag = "OK" if res < 1e-20 and not zero else f"residual {res:.2e}" + (f" zero coords {zero}" if zero else "")
+    tag = "OK" if res < mp.mpf("1e-20") and not zero else f"residual {mp.nstr(res, 3)}" + (f" zero coords {zero}" if zero else "")
     print(f"  sol {si}: round-trip {tag}", flush=True)
-    if res < 1e-20 and not zero: good += 1
+    if res < mp.mpf("1e-20") and not zero: good += 1
 print(f"\n{good} of {len(sols)} reduced solutions round-trip to genuine points", flush=True)
 sys.exit(0 if good else 1)

@@ -1,6 +1,33 @@
 import sys,glob
 from fractions import Fraction as Fr
-from math import isqrt
+
+def isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
+
+def _int_gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def lcm(*args: int) -> int:
+    out = 1
+    for a in args:
+        a = abs(a)
+        if a == 0:
+            return 0
+        out = out // _int_gcd(out, a) * a
+    return out
 files=sys.argv[1:]
 data=[]
 for f in files:
@@ -39,5 +66,4 @@ ok2=all(red(x,test[0])==y for x,y in zip(part,test[1])) and all(red(x,test[0])==
 print('reconstructed',ok,'consistent with 4th prime',ok2)
 import json
 json.dump({'words':data[0][3],'part':[str(x) for x in part],'null':[str(x) for x in null]},open('psi10_raw.json','w'),indent=1)
-from math import lcm
 print('part lcm den',lcm(*[x.denominator for x in part]),'null lcm den',lcm(*[x.denominator for x in null]))

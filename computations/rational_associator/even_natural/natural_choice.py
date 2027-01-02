@@ -12,7 +12,22 @@ exactly modulo degree 9. Exact rationals throughout; no floating point, no fitti
 """
 import json, sys
 from fractions import Fraction as Fr
-from math import lcm
+
+def _int_gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def lcm(*args: int) -> int:
+    out = 1
+    for a in args:
+        a = abs(a)
+        if a == 0:
+            return 0
+        out = out // _int_gcd(out, a) * a
+    return out
 IN, OUT = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0]]
 import even_associator as E

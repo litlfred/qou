@@ -49,7 +49,11 @@ verdict, why = "ACCEPTED", ""
 for v, expr in reversed(sub['subs_order']):
     e = sp.sympify(expr); fs = sorted(e.free_symbols, key=str)
     dd = sp.denom(sp.together(e))
-    dv = sp.lambdify(fs, dd, 'mpmath')(*[full[x] for x in fs]) if dd.free_symbols else complex(dd)
+    if dd.free_symbols:
+        dv = sp.lambdify(fs, dd, 'mpmath')(*[full[x] for x in fs])
+    else:
+        _dn = sp.N(dd, 50)
+        dv = mp.mpc(mp.mpf(str(sp.re(_dn))), mp.mpf(str(sp.im(_dn))))
     if abs(mp.mpc(dv)) < mp.mpf(10)**-20:
         verdict, why = "REJECTED", f"denominator of {v} vanishes ({mp.nstr(abs(mp.mpc(dv)),3)})"
         break

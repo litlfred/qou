@@ -60,10 +60,15 @@ h_sym = Symbol("h_var")
 
 
 def dim_syt(shape):
-    from math import factorial, prod
     n = sum(shape)
     cells = hook_lengths_with_cells(list(shape))
-    return factorial(n) // prod(hk for (_, _, hk) in cells)
+    nf = 1
+    for _i in range(2, n + 1):
+        nf *= _i
+    hp = 1
+    for (_, _, hk) in cells:
+        hp *= hk
+    return nf // hp
 
 
 def dim_q_symbolic(shape):
@@ -155,9 +160,10 @@ def main():
     if diff != 0:
         set_compute_dps()
         q0 = Q_MP
-        num = float(sum_yz.subs(q, float(q0)).evalf())
-        z_num = float(z_target.subs(q, float(q0)).evalf())
-        print(f"    Numerical: sum = {num:.15e}, z = {z_num:.15e}, diff = {abs(num-z_num):.3e}")
+        q0_sp = sp.Float(str(q0), 70)
+        num = mp.mpf(str(sum_yz.subs(q, q0_sp).evalf(50)))
+        z_num = mp.mpf(str(z_target.subs(q, q0_sp).evalf(50)))
+        print(f"    Numerical: sum = {mp.nstr(num, 16)}, z = {mp.nstr(z_num, 16)}, diff = {mp.nstr(abs(num-z_num), 4)}")
     print()
 
     # ── 3. Per-partition h² coefficient of y_λ (universal) ──────

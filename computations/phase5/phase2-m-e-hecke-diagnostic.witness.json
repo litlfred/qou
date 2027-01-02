@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T12:47:23.570899+00:00",
-  "commitSha": "3d7d7a89f6e0e727629379b1e98548dc5175e795",
+  "computedAt": "2027-01-02T22:23:53.919860+00:00",
+  "commitSha": "925539d6e5e8d52aacf14d799781d01d78a0ea30",
   "assertions": [
     {
       "name": "approach_A_proton_sum_is_negative",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 11,
   "computation": "phase2-m-e-hecke-diagnostic",
   "scriptFile": "phase2_proton_m_e_hecke_diagnostic.py",
-  "scriptHash": "1c1640597dc6",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "b988d30cbdc0",
+  "scriptCommitSha": "925539d6e5e8d52aacf14d799781d01d78a0ea30",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -58,7 +59,7 @@
     "reproduce": "python3 -u computations/phase5/phase2_proton_m_e_hecke_diagnostic.py"
   },
   "description": "Phase 2 diagnostic — surveys three approaches for deriving m_p_Hecke / m_e_Hecke to replace the DEPRECATED placeholder literals in derivation_chain.M_HECKE_PIPELINE_AT_Q0.  Finds all three approaches incomplete: 6-term sum is sign-indefinite for the proton and out-of-scale for nuclei; categorical-formula ratio reproduces only ~2.135 (vs CODATA 1836); placeholder ratio matches numerologically but at (m_p - m_e)/m_e, not m_p/m_e.  Quarantines T2/T3/T5/T6 as known-broken-or-empirical and exposes a T1+T4 Path A residual for downstream chains.",
-  "contentBlock": "prop:atom-knot-mass-derivation",
+  "contentBlock": "prop:atom-word-mass-derivation",
   "auditOnly": "docs/audits/2026-05-10-1ppb-workplan-update.md",
   "parameters": {
     "M_E_MEV_CODATA": "0.51099895069",
@@ -129,16 +130,16 @@
     },
     "approach_B_categorical_ratio": {
       "proton": {
-        "tr_M_q0": "0.629328402202921918165345746778485927600219400634359762811677",
-        "categorical_ratio_to_m_e_Hecke": "1.027159604966268874929718860824830248772989077495410954128589174756874"
+        "tr_M_q0": "0.6293284022029219181653457467784859276002194006343597628116770162665142",
+        "categorical_ratio_to_m_e_Hecke": "1.027159604966268874929718860824830248772989077495409024076554926946444"
       },
       "neutron": {
-        "tr_M_q0": "0.475133517155682212506090232675005799558407634708751231268857",
-        "categorical_ratio_to_m_e_Hecke": "0.7754901162565050336024463165504194114725410122321197992808001567315377"
+        "tr_M_q0": "0.475133517155682212506090232675005799558407634708751231268856983875818",
+        "categorical_ratio_to_m_e_Hecke": "0.7754901162565050336024463165504194114725410122321183421204238813123951"
       },
       "deuteron": {
-        "tr_M_q0": "0.151968339204231607592665697751066141271240964655261151310301",
-        "categorical_ratio_to_m_e_Hecke": "0.2480354274779206049724663456710672089434064647093733268777893823704278"
+        "tr_M_q0": "0.1519683392042316075926656977510661412712409646552611513103009928740875",
+        "categorical_ratio_to_m_e_Hecke": "0.2480354274779206049724663456710672089434064647093728608146001046550069"
       }
     },
     "approach_C_placeholder_anomaly": {
@@ -150,7 +151,7 @@
       "diff_to_codata_p_over_e_ppb": "-9.99463e+8",
       "diff_to_codata_minus_one_ppb": "-9.99463e+8"
     },
-    "finding": "Phase 2 deliverable status: NONE OF THE THREE APPROACHES CLOSES.\n  A. 6-term sum: proton sum is sign-indefinite (-4.77); D/T/³He T2+T3 are 10^5..10^6 (out of scale).\n  B. Categorical ratio: predicts m_p/m_e ≈ 2.135 vs CODATA 1836 (factor 860 off — missing the higher T_k structure).\n  C. Placeholder ratio: hits CODATA-(m_p - m_e)/m_e to ~470 ppb, NOT m_p/m_e — hidden algebraic +1 (audit doc 2026-05-09-proton-m_e-anomaly.md).\n\nRecommended forward path: a Path A *partial* chain — T1 (canonical Wenzl-bridge anchor) + T4 (Frobenius per-vortex) only — quarantining T2 (single-pole), T3 (pair-pole), T5 (chirality-BW), T6 (Habiro residue) until each closes individually.  Currently T1+T4 yields:\n    proton:      +1.1458\n    neutron:     +0.9877\n    deuteron:    +0.5752\nNote: T1+T4 ratio (proton/neutron) ~ 1.022 vs CODATA m_p/m_n ~ 0.999 (off by 2.3%) — confirming T1+T4 alone is not the right closure either, but is the cleanest currently-trustable subset.\n\nNEXT STEPS:\n  1. Rederive T2 (single-pole brane tower) at q_0 using canonical Wenzl-bridge weight; compare to the current 6-term mpfr witness values which use the legacy weight (factor-of-2 issue same root cause as habiro_interpolate_cross_validator).\n  2. Audit T5 (chirality-BW) for sign convention — current value -7.79 dominates but with the wrong sign would give the right scale.\n  3. Once T2..T6 are individually closed, replace the placeholders with sum-derived values and re-run applied_uniqueness_mass_table.py.",
+    "finding": "Phase 2 deliverable status: NONE OF THE THREE APPROACHES CLOSES.\n  A. 6-term sum: proton sum is sign-indefinite (-4.77); D/T/³He T2+T3 are 10^5..10^6 (out of scale).\n  B. Categorical ratio: predicts m_p/m_e ≈ 2.135 vs CODATA 1836 (factor 860 off — missing the higher T_k structure).\n  C. Placeholder ratio: hits CODATA-(m_p - m_e)/m_e to ~470 ppb, NOT m_p/m_e — hidden algebraic +1 (audit doc 2026-05-09-proton-m_e-anomaly.md).\n\nRecommended forward path: a Path A *partial* chain — T1 (canonical Wenzl-bridge anchor) + T4 (Frobenius per-vortex) only — quarantining T2 (single-pole), T3 (pair-pole), T5 (chirality-BW), T6 (Habiro residue) until each closes individually.  Currently T1+T4 yields:\n    proton:      1.14576\n    neutron:    0.987744\n    deuteron:   0.575172\nNote: T1+T4 ratio (proton/neutron) ~ 1.022 vs CODATA m_p/m_n ~ 0.999 (off by 2.3%) — confirming T1+T4 alone is not the right closure either, but is the cleanest currently-trustable subset.\n\nNEXT STEPS:\n  1. Rederive T2 (single-pole brane tower) at q_0 using canonical Wenzl-bridge weight; compare to the current 6-term mpfr witness values which use the legacy weight (factor-of-2 issue same root cause as habiro_interpolate_cross_validator).\n  2. Audit T5 (chirality-BW) for sign convention — current value -7.79 dominates but with the wrong sign would give the right scale.\n  3. Once T2..T6 are individually closed, replace the placeholders with sum-derived values and re-run applied_uniqueness_mass_table.py.",
     "phase": "Phase 2 of 1ppb workplan (2026-05-10)",
     "workplan_doc": "docs/audits/2026-05-10-1ppb-workplan-update.md",
     "upstream_witness_hashes": [
