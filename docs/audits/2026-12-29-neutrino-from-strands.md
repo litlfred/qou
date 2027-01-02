@@ -63,6 +63,7 @@ The axioms do not fix it. The coefficient of νν → ∅ can be any element of 
 
 - `Axioms` is stated before transcription and without the clause "every dualisable object lies in the sector of V, W, L". `prop:sm-no-hidden-label` is about that clause and has its own Lean statement, for any strands of label 0.
 - The Higgs value and the two halves of ℓ live in a larger category that has no Lean model.
+- `no_hidden_label` asks that equality of labels can be decided, so that no classical step enters. Classically every group of labels has this.
 - That the Volume I axioms allow the hidden label is checked by hand only (section 2).
 - The axioms are consistent in Lean: `axioms_hold` in `StandardModelOfDatum.lean` gives a model with V, W and L together.
 
