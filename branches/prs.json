@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:19:35Z",
- "generatedBy": "preview-index.yml run 53296286063",
+ "generatedAt": "2027-01-02T12:22:36Z",
+ "generatedBy": "preview-index.yml run 53296600152",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,62 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "fca77289b458cef30b152d48ff6f4cdadd380cc4",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T12:22:25Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22867,
+   "title": "Sign two verdicts with the readers who read them",
+   "stage": "ready",
+   "labels": [],
+   "head": "2bd49db930c4c52ec7b688e9b8af37b49ee010ee",
+   "branch": "claude/verdict-signatures-2027-01-02",
+   "updatedAt": "2027-01-02T12:22:16Z",
+   "createdAt": "2027-01-02T12:22:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22858,
+   "title": "Notes: what 1/alpha consists of, and whether matter or the Dirac operator can supply it",
+   "stage": "draft",
+   "labels": [],
+   "head": "a75df2dacace469022971be558d70907d8848d80",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T12:21:53Z",
+   "createdAt": "2027-01-02T11:58:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22866,
+   "title": "lean(base-ring): Wave 20 \u2014 generalize 13 core modules to [CommRing R] (296\u2192309, crossing 300)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "798d9bfc9a198a32dc235b1abc27ba524157c8f2",
+   "branch": "claude/base-ring-wave-20-2027-01-02",
+   "updatedAt": "2027-01-02T12:21:22Z",
+   "createdAt": "2027-01-02T12:21:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
    "number": 22860,
    "title": "Sixth cut: the typed Garside element and the weighted decay energy",
    "stage": "draft",
@@ -72,21 +128,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22858,
-   "title": "Notes: what 1/alpha consists of, and whether matter or the Dirac operator can supply it",
-   "stage": "draft",
-   "labels": [],
-   "head": "7e5b1abb2f29515b57afc90cf0c0efea83949920",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T12:18:34Z",
-   "createdAt": "2027-01-02T11:58:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -105,33 +146,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
-  },
-  {
-   "number": 22842,
-   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "0671011419c9f77ecdb65e34e838eed8f9def1dc",
-   "branch": "claude/droplet-eigenphase-2027-01-02",
-   "updatedAt": "2027-01-02T12:17:55Z",
-   "createdAt": "2027-01-02T11:29:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bec8308ff8cff335a9803389212d1fb128e96898",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:17:30Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22865,
