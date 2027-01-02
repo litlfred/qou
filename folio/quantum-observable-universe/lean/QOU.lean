@@ -19200,3 +19200,25 @@ import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Observations.BohrKineticEveryItem
 import QOU.StandardModel.NeutrinoOctantSign
+
+-- Stale Lean Cleanup Train 23 (#21501 Wave 6 — 20 clean non-Transcendental modules)
+import BraidKnotOctonion.AssemblyProjector
+import BraidKnotOctonion.BraidTraceNeverZeroEveryItem
+import BraidKnotOctonion.CentralProjections
+import BraidKnotOctonion.ColourPointEveryItem
+import BraidKnotOctonion.CrossingGradedMassEveryItem
+import BraidKnotOctonion.HeckeContentCasimir
+import BraidKnotOctonion.HeckeExtremalBlocks
+import BraidKnotOctonion.HookContentTelescopeEveryItem
+import BraidKnotOctonion.MarkovLocality
+import BraidKnotOctonion.MurphyRestrictedOrders
+import BraidKnotOctonion.MurphySimpleEveryItem
+import BraidKnotOctonion.NoVolumeMassEveryItem
+import BraidKnotOctonion.SlNFramingEveryItem
+import HeckeTemperleyLieb.CycleHolonomy
+import HeckeTemperleyLieb.HeckeAnyRing
+import HeckeTemperleyLieb.TruncatedRootSummary
+import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
+import QOU.FluidDynamics.TowerPressureEveryItem
+import QOU.MassTheory.DominantBlocksEveryItem
+import QOU.MassTheory.StaircaseShellEveryItem
