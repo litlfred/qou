@@ -1,6 +1,7 @@
 # Does invariance under the 2-3 move fix the weight of D⁴ against D²?
 
-Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text, no measured value, and
+Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text, one measured value (§6,
+see the note there), and
 nothing that derives q (owner ruling 2026-08-02).
 
 Lead (swarm manager #2, after PR #22896): the duration of a meeting is free, and it is the same number as
@@ -35,8 +36,9 @@ Without cells: tr D² goes 78 → 94 (difference 16), and tr D⁴ goes 354 → 4
 104 + 12(2 − 2cos φ) at the flat value plus the turn).
 
 - tr D² does not see the turn: its diagonal counts incidences only.
-- tr D⁴ sees the turn through a Wilson term: 36(2 − 2cos φ) with cells, that is 12 for each of the three faces
-  around the new edge.
+- tr D⁴ sees the turn through a Wilson term: 36(2 − 2cos φ) with cells, of which the three faces alone give 4 each
+  (12 together) and the cells give the other 24. For general turns, tr D⁴ with cells is not a sum over single
+  faces (checker: a fit by faces fails).
 
 ## 3. Answer to W3
 
@@ -46,9 +48,11 @@ Without cells: tr D² goes 78 → 94 (difference 16), and tr D⁴ goes 354 → 4
   with a turn on the new edge forbids a D⁴ term. It does not fix its weight; it sets it to zero.** Without b,
   the remaining condition 24a + Λ·Δ(tr 1) = 0, with Δ(tr 1) = 27 − 23 = 4, gives Λ = −6a with cells, and
   Λ = −16a/3 without cells (Δ(tr 1) = 3). So even the a₀ ratio depends on whether cells are counted.
-- **(i) At the flat connection only: a ratio exists, but it is not a principle.** ΔS = 24a + 144b = 0 gives
-  b/a = −1/6 with cells, and −16/104 = −2/13 without cells. The value depends on whether the cells are
-  counted. Its sign is negative, which makes the quartic action unbounded below. And it fails as soon as any
+- **(i) At the flat connection only: a ratio exists only without the a₀ term, and it is not a principle.**
+  With the term Λ·tr 1 allowed (as W2 says), the condition is 24a + 144b + 4Λ = 0, so b/a is not fixed even
+  here. With Λ = 0, ΔS = 24a + 144b = 0 gives b/a = −1/6 with cells, and −16/104 = −2/13 without cells. The value depends on whether the cells are
+  counted. Its sign is negative, the wrong sign for the light term. (On a finite complex with turns of absolute value 1
+  everything is bounded, so "unbounded below" would be wrong; checker.) And it fails as soon as any
   face carries a turn.
 - **Scope (W4).** Only the 2-3 move on this complex was computed. A second move (1-4), or another complex,
   would give another flat ratio, and a principle would need them all to agree. This was not tested: the turn
@@ -67,34 +71,38 @@ connection. No measured number is used, and nothing about q is derived.
   fixed point: the coupling is marginal, so refinement does not select a value. So refinement fixes no
   number on these cells, and in four dimensions it fixes none classically either. Any selection would have
   to come from the running, which is quantum and which the book does not define on cells.
-- **Candidate 3, duality of the line at real q.** Not done here.
+- **Candidate 3, duality of the line at real q.** Treated in §6.
 
 **Overall:** candidate 1 gives an exact no (the 2-3 move with a turn forces b = 0). Candidate 2 gives no
-number (d = 3; marginal in d = 4). Candidate 3 is open.
+number (d = 3; marginal in d = 4). Candidate 3 is in §6.
 
 ## 5. The summed case (state sum), as asked by the swarm manager
 
 In a state sum one sums over the turn of the new inner edge and asks for invariance for every turn of the
-old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴, with cells.
+old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴.
 
-- **Old edges flat: proved exactly here.** From the table of §2,
-  Z₃/Z₂ = e^{−24a}·(1/2π)∫ e^{−b(144 + 36(2 − 2cos φ))} dφ = e^{−24a − 216b}·I₀(72b), where I₀ is the
-  modified Bessel function. Invariance is the single equation
-  24a + 216b = ln I₀(72b). That is one relation between a and b, satisfied along a curve, so it does **not**
-  fix a ratio b/a. At b = 0 it gives a = 0.
-- **Old edges turned: not computed here.** The general statement needed is that a local weight invariant
-  under all Pachner moves, for every boundary holonomy, defines a topological invariant. **Held source:**
-  Barrett–Westbury, *Invariants of piecewise-linear 3-manifolds* (library `s0002-9947-96-01660-1`,
-  page 1): a state sum on a triangulation that is invariant under the moves on triangulations defines an
-  invariant of the piecewise-linear 3-manifold.
-- **My step, not in that source:** such an invariant depends only on the manifold (and on boundary data),
-  not on a metric or a distance. So a Pachner-invariant state sum has no local degrees of freedom: no
-  massless photon, and no 1/r between two charges. This matches the swarm manager's expectation, and it
-  agrees with the Chern–Simons-type result of `charge-in-the-dirac-clock` §5.
-- **Scope of what is proved here:** U(1), compact, 3-cells, the one 2-3 move, old edges flat. Beyond that it
-  is known (Barrett–Westbury for the invariance; the absence of local degrees of freedom is my reading) and
-  not proved here. **So this principle is not only silent about K: in its invariant form it is
-  incompatible with a Coulomb force.**
+- **Old edges flat.** From the table of §2, with cells,
+  Z₃/Z₂ = e^{−24a}·(1/2π)∫ e^{−b(144 + 36(2 − 2cos φ))} dφ = e^{−24a − 216b}·I₀(72b), where I₀ is the modified
+  Bessel function. Invariance at the flat old edges is the single equation 24a + 216b = ln I₀(72b).
+- **Old edges turned: no invariance for b ≠ 0 (checker's proof, without cells).** Without cells every face
+  contributes −4b(H + 1/H) to −S, where H is the face's turn. Give edge 01 the turn x and all other old edges
+  the turn 0.
+  - The six outer faces are on both sides and cancel.
+  - The three inner faces of the three-tetrahedra side all carry the turn of edge 34, so that side does not
+    depend on x.
+  - The two-tetrahedra side keeps the face 012, which gives a factor e^{8b cos x}.
+  So Z₃/Z₂ depends on x unless b = 0. With cells the checker has numbers only: Z₃/Z₂ changes with x for
+  b = ±0.02 and ±0.1. **So the summed case is also a "no" for this action, not "one relation".** The flat
+  equation above holds only at flat old edges.
+- **General statement, with its conditions (held source and my step).** Barrett–Westbury, *Invariants of
+  piecewise-linear 3-manifolds* (library `s0002-9947-96-01660-1`, page 1): a state sum on a triangulation
+  that is invariant under the moves on triangulations defines an invariant of the piecewise-linear
+  3-manifold. My step, with the conditions named by the checker: **a weight without lengths that is
+  invariant under all moves gives no Coulomb force.** It needs invariance under all moves, not only 2-3;
+  weights that contain no lengths; and charges kept in place by the moves. Weights that depend on lengths
+  are not covered: a lattice form of Maxwell's action can be unchanged under re-gluing if K is multiplied by
+  lengths and areas. It is about 3-cells; for four dimensions it is known only by analogy (the moves of
+  4-simplices).
 
 ## 6. Candidate 3, electric–magnetic duality
 
@@ -103,8 +111,10 @@ old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴, with cells.
   so **α = e²/(4π) = 1/2**. In Gaussian units (eg = n/2, α = e²) it is also 1/2, so the value does not
   depend on the unit convention. It is exact for the Villain form of the lattice action, and approximate
   for the Wilson form.
-- It is a fixed number with no choice in it, and it does not vanish as q → 1. **One comparison, allowed now:
-  1/2 against the measured 1/137, a factor of about 68.5 apart.** So the self-dual point is not the
+- It is a fixed number with no choice in it, and it does not vanish as q → 1. **One comparison, 1/2 against
+  the measured 1/137, a factor of about 68.5 apart.** Rule W4 said no measured number. The swarm manager
+  asked for this one comparison (message of 2027-01-02, after W4 was committed), and it is recorded here as a
+  change of rule. So the self-dual point is not the
   electron's coupling.
 - What this excludes is only one reading: "the vacuum sits at the self-dual point". It says nothing about a
   coupling away from that point. Nothing here involves q.
@@ -114,8 +124,8 @@ old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴, with cells.
 | Principle | What it fixes | Why it does not give K |
 |---|---|---|
 | Invariance under the 2-3 move, fixed turns (§3) | b = 0 | It removes the curvature term instead of fixing it. |
-| Invariance under the 2-3 move, flat connection only (§3) | b/a = −1/6 (with cells) | Depends on counting cells; negative; fails at any turn. |
-| Invariance under the 2-3 move, summed (§5) | one relation 24a + 216b = ln I₀(72b) | A curve, not a number. In invariant form, topological: no local degrees of freedom, no 1/r. |
+| Invariance under the 2-3 move, flat connection only (§3) | b/a = −1/6 only if Λ = 0 (with cells) | Not fixed once Λ·tr 1 is allowed; depends on counting cells; wrong sign; fails at any turn. |
+| Invariance under the 2-3 move, summed (§5) | b = 0 (turned old edges); one relation only at flat old edges | A weight without lengths invariant under all moves gives no Coulomb force. |
 | Refinement fixed point (§4) | nothing in d = 3 (needs a length); any β in d = 4 (marginal) | Classical refinement selects no value. |
 | Electric–magnetic duality, self-dual point (§6) | α = 1/2 | A fixed number, but not the electron's; it excludes only "vacuum at the self-dual point". |
 | Meeting time of two charges (clock note) | 2kxy, with k given by the S1 clause | No page turns a meeting into a duration or an energy. |

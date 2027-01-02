@@ -71,7 +71,10 @@ Lean: `QOU/BraidsAndKnots/ChargeStrandStokes.lean` (lean-direct, `-DautoImplicit
   piercing the face, over a commutative ring with κ a unit, then the oriented piercing numbers of the closed surface sum
   to 0. Strands must leave as often as they enter. A charge enclosed with no strand leaving cannot be seen
   by such a rule.
-- **Reading.** A connection built from edge transports cannot put net flux through a closed surface. So
+- **Reading.** A connection built from edge transports cannot put net flux through a closed surface. This
+  holds for real-valued transports, where the sum is 0 in the ring. For U(1) phases on a circle the sum is 0
+  only up to whole turns, so a closed surface can carry a whole number of turns (Dirac's monopole): for U(1),
+  "no net flux except whole turns" (checker). So
   the tie "face turn = meeting with what it encloses" can only count strands passing through, in and out.
   That is the Chern–Simons flux attachment of `charge-in-the-dirac-clock` §5, not a Gauss law for an
   enclosed charge. An enclosed charge with a Coulomb field would need a curvature term with its own
