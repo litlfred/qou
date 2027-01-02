@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -19461,6 +19461,69 @@ $z^2 -\allowbreak{} hz -\allowbreak{} 1 =\allowbreak{} -(q^4 +\allowbreak{} q^2 
 follows from the Wedderburn weights $y_{(3)}$, $y_{(2,1)}$ and the
 seminormal $(2,1)$ representation.
 \end{itemize}
+\end{proof}
+
+\begin{proposition}[{When the Markov trace is multiplicative}]
+  \label{prop:when-the-markov-trace-is-multiplicative}
+  \blockannot[drafted]{prop:when-the-markov-trace-is-multiplicative}{QOU.MathlibExt.RevisitClass.cyclicSquare_cross_term}{meqou-geometry-and-mass/mass-endomorphism/when-the-markov-trace-is-multiplicative.md}
+  \uses{thm:markov-trace-product, prop:markov-trace-gram-determinant, prop:markov-trace-positive-window, meqou-foundations:thm:markov-trace-generator-ordered-factorisation}
+Let $R$ be a commutative ring, $q \in R$ a unit, $z \in R$ and $h = q - q^{-1}$. Let $H_n$ be the Hecke algebra on $n$ strands with $\sigma_i^2 = h\,\sigma_i + 1$, and let $\mathrm{tr}_z$ be the \hyperref[prop:markov-trace-gram-determinant]{Markov trace} with $\mathrm{tr}_z(1) = 1$ and $\mathrm{tr}_z(x\,\sigma_n) =\allowbreak{} z\,\mathrm{tr}_z(x)$ for $x \in H_n$.
+
+\begin{enumerate}
+  \item \emph{For $m \ge 1$ and $x \in H_m$,}
+\end{enumerate}
+\[
+  \mathrm{tr}_z\bigl(x\,(\sigma_m\sigma_{m+1})^2\bigr) - \mathrm{tr}_z\bigl(x\,\sigma_m^2\,\sigma_{m+1}^2\bigr) = (z - q)(z + q^{-1})\;\mathrm{tr}_z(x) .
+\]
+
+\begin{enumerate}
+  \item \emph{A single return to an earlier generator makes no difference: for $x \in H_m$}
+\end{enumerate}
+\[
+  \mathrm{tr}_z(x\,\sigma_m\,\sigma_{m+1}\,\sigma_m) = \mathrm{tr}_z(x\,\sigma_m^2\,\sigma_{m+1}) , \qquad
+  \mathrm{tr}_z(x\,\sigma_m\,\sigma_{m+1}\,\sigma_{m+2}\,\sigma_m) = \mathrm{tr}_z(x\,\sigma_m^2\,\sigma_{m+1}\,\sigma_{m+2}) .
+\]
+
+\begin{enumerate}
+  \item \emph{The following are equivalent:}
+\begin{itemize}
+  \item \emph{$\mathrm{tr}_z(xy) =\allowbreak{} \mathrm{tr}_z(x)\,\mathrm{tr}_z(y)$ for all $n$ and all $x, y \in H_n$;}
+  \item \emph{$\mathrm{tr}_z\bigl((\sigma_1\sigma_2)^2\bigr) =\allowbreak{} \mathrm{tr}_z(\sigma_1^2)\,\mathrm{tr}_z(\sigma_2^2)$;}
+  \item \emph{$\mathrm{tr}_z(\sigma_1^2) =\allowbreak{} \mathrm{tr}_z(\sigma_1)^2$;}
+  \item \emph{$(z - q)(z + q^{-1}) = 0$.}
+\end{itemize}
+\emph{Then $\mathrm{tr}_z$ is the character with $\sigma_i \mapsto z$ for all $i$.}
+\end{enumerate}
+
+There are two different questions here. As a map on $H_n$ the trace is not multiplicative already on two strands, by the third condition. But for words in which the generators come in increasing order it is always a product with one factor for each generator. Part 1 gives the exact error of this product for the word $(\sigma_m\sigma_{m+1})^2$, and the error is the same polynomial after every $x$. The case $x = 1$, $m = 1$ is also on \hyperref[thm:markov-trace-product]{the page on the product at $z = q^3/(q^2+1)$}. Over an integral domain the trace is a product for all words only in the two trivial cases $z = q$ and $z = -q^{-1}$, where the trace of a braid is $z$ to the power of its exponent sum. In \hyperref[prop:markov-trace-positive-window]{the picture of positive traces} these are the two values with $k = 1$.
+
+\emph{In terms of links.} The closure of $(\sigma_1\sigma_2)^2$ is the trefoil knot, one closed curve. The closure of $\sigma_1^2\sigma_2^2$ is a chain of three rings. Both words have three strands and exponent sum $4$, so the link invariant that comes from $\mathrm{tr}_z$ has the same normalising factor for both. It tells them apart when $(z - q)(z + q^{-1}) \ne 0$.
+
+The trace is Ocneanu's; see \cite{jones1987}.
+
+\emph{Example.} If $q^2 + 1$ is a unit, the error at $z = q^3/(q^2 + 1)$ is
+\[
+  (z - q)(z + q^{-1}) = -\frac{q^4 + q^2 + 1}{(q^2 + 1)^2} .
+\]
+\end{proposition}
+
+\begin{proof}[{Proof: When the Markov trace is multiplicative}]
+  \label{prf:when-the-markov-trace-is-multiplicative}
+  \blockannot[drafted]{prf:when-the-markov-trace-is-multiplicative}{QOU.MathlibExt.RevisitClass.cyclicSquare_cross_term}{meqou-geometry-and-mass/mass-endomorphism/when-the-markov-trace-is-multiplicative-proof.md}
+  \uses{prop:when-the-markov-trace-is-multiplicative, prop:markov-trace-gram-determinant}
+\emph{Part 1.} By the braid relation $(\sigma_m\sigma_{m+1})^2 =\allowbreak{} \sigma_m\,(\sigma_m\sigma_{m+1}\sigma_m)$. We use the trace property to move the last $\sigma_m$ to the front, then the Markov property for $\sigma_{m+1}$, and move $\sigma_m$ back:
+\[
+  \mathrm{tr}_z\bigl(x\,\sigma_m^2\,\sigma_{m+1}\,\sigma_m\bigr) = \mathrm{tr}_z\bigl(\sigma_m x\,\sigma_m^2\,\sigma_{m+1}\bigr) = z\,\mathrm{tr}_z(x\,\sigma_m^3) .
+\]
+We have $\sigma_m^3 =\allowbreak{} (h^2 +\allowbreak{} 1)\,\sigma_m +\allowbreak{} h$ and $\mathrm{tr}_z(x\,\sigma_m) =\allowbreak{} z\,\mathrm{tr}_z(x)$, so this is $z\,\bigl((h^2 +\allowbreak{} 1)\,z +\allowbreak{} h\bigr)\,\mathrm{tr}_z(x)$. On the other side $\sigma_{m+1}^2 =\allowbreak{} h\,\sigma_{m+1} +\allowbreak{} 1$ gives
+\[
+  \mathrm{tr}_z(x\,\sigma_m^2\,\sigma_{m+1}^2) = (hz + 1)\,\mathrm{tr}_z(x\,\sigma_m^2) = (hz + 1)^2\,\mathrm{tr}_z(x) .
+\]
+The difference of the two factors is $z^2 - hz - 1 = (z - q)(z + q^{-1})$.
+
+\emph{Part 2.} In both cases we move the last $\sigma_m$ to the front by the trace property and remove the highest generators by the Markov property. The first trace becomes $z\,\mathrm{tr}_z(\sigma_m x\,\sigma_m) =\allowbreak{} z\,\mathrm{tr}_z(x\,\sigma_m^2)$, and the second $z^2\,\mathrm{tr}_z(x\,\sigma_m^2)$. The right sides have the same values.
+
+\emph{Part 3.} The first statement implies the second, because $\mathrm{tr}_z(\sigma_1^2\sigma_2^2) =\allowbreak{} (hz +\allowbreak{} 1)^2 =\allowbreak{} \mathrm{tr}_z(\sigma_1^2)\,\mathrm{tr}_z(\sigma_2^2)$ holds always, and $R$ is commutative. The first also implies the third, with $x = y = \sigma_1$. By part 1 with $x = 1$ and $m = 1$ the second is equivalent to the fourth. The third is equivalent to the fourth, because $\mathrm{tr}_z(\sigma_1^2) -\allowbreak{} \mathrm{tr}_z(\sigma_1)^2 =\allowbreak{} hz +\allowbreak{} 1 -\allowbreak{} z^2$. Let the fourth hold, so $z^2 = hz + 1$. Then $\sigma_i \mapsto z$ respects the quadratic relation and the braid relations, and defines algebra maps $\chi \colon H_n \to R$ for all $n$. They are linear, compatible with $H_n \subset H_{n+1}$, and satisfy $\chi(1) = 1$, $\chi(xy) = \chi(yx)$ and $\chi(x\,\sigma_n) = z\,\chi(x)$. The Markov trace is the only family with these properties, so $\mathrm{tr}_z = \chi$, and this is multiplicative.
 \end{proof}
 
 \begin{proposition}[{Figure-eight character from Young's lattice branching multiplicities}]

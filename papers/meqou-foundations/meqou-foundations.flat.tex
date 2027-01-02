@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1624,7 +1624,7 @@ Nuclei & \defterm{named-choice-n47}{N47} & Nuclear length scale in units of the 
  & \defterm{named-choice-n43}{N43} & Relativistic nuclear spin--orbit normalisation: while the Reeb spinor lift fixes the vertical couplings $\beta_+ = -2q^2$ and $\beta_- = 2q^{-2}$ and the raw-to-kinetic radial ratio $q^{-2}(q-1)$ versus $q-1$, reproducing the seven nuclear magic closures $(2, 8, 20, 28, 50, 82, 126)$ relies conditionally on an $\omega$-type vector mean field and linear scalar coupling at saturation density, leaving the short-range Brueckner vector correlation open. & \refterm{named-choice-n47}{N47}, \refterm{named-choice-n18}{N18}, \refterm{named-choice-n64}{N64} \\
  & \defterm{named-choice-n44}{N44} & Bond-share splitting on the tetrahedral--octahedral nuclear complex: each adjacent cell multiplies an edge share by $w_T$ (tetrahedron) or $w_O$ (octahedron) with $w_T w_O = q^{-1}$. Assuming that single-cell shares lie in $\mathbb{Z}[u^{\pm 1}, [2]_q^{-1}]$ ($u^2 = q$, $u > 0$) and that both cell types strictly reduce the share forces the unique symmetric split $w_T = w_O = u^{-1}$, giving edge share $u^{4-k}/[2]_q$ for $0 \le k \le 4$ adjacent cells. & \refterm{named-choice-n18}{N18}, Ocneanu--Jones Markov trace \\
  & \defterm{named-choice-n48}{N48} & Face-centred cubic nuclear close packing: in an extended close packing, nucleon contacts are assumed to respect the point reflection of the Borromean rings. Because that reflection preserves each ring and its orientation, opposing contacts pair up and force FCC lattice sites, whereas packing density \cite{hales2017} and four-state tetrahedral occupancy alone do not distinguish FCC from other stackings. & — \\
-Electromagnetism & \defterm{named-choice-n76}{N76} & The two torus knots of genus $4$, $T_{2,9}$ and $T_{3,5}$, set the electromagnetic coupling: their crossing numbers $9$ and $10$ are the two integers in the formula for the bare fine-structure constant. That these are the only torus knots of genus $4$ is proved; that they set the coupling is not. & — \\
+Electromagnetism & \defterm{named-choice-n76}{N76} & The two integers in the formula for the bare fine-structure constant are the crossing numbers $9$ and $10$ of the two torus knots of genus $4$, $T_{2,9}$ and $T_{3,5}$. That these are the only torus knots of genus $4$ is proved. The choice is proved free: the premises of the formula are met as well by another pair of integers, such as the crossing numbers $7$ and $8$ of the two torus knots of genus $3$ or the braid indices $2$ and $3$ of $T_{2,9}$ and $T_{3,5}$, and each pair gives a different coupling. & — \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -6154,6 +6154,67 @@ Put $u = (\lambda - a)v$ into the first equation. This gives $(\lambda^2 - a\lam
 
 The snake identities are the whole content: the loop value $\delta$ is the only scalar that appears, and it is read off in $\mathrm{End}(\emptystrand)$. Placing $e$ at each pair of adjacent strands of $V^{\otimes n}$, with far commutativity $e_i e_j = e_j e_i$ for $\vert i-j\vert  \ge 2$ from the interchange law, and reading $e^2 =\allowbreak{} \mathrm{coev}\circ\delta\circ\mathrm{ev}$ as $\delta e$ through the unitors, gives the generators of the \hyperref[ex:universal-temperley-lieb-vacuum-ring]{universal Temperley–Lieb category} at loop value $\delta$ acting on $V^{\otimes n}$; only the $n = 3$ relations above are proved here. The converse direction of universality, that a functor out of $\mathrm{TL}(\delta)$ is determined by its value on the strand, is the universal property of the diagram category \cite{turaev1994} and is not restated here.
 \end{proposition}
+
+\begin{proposition}[{The Birman–Murakami–Wenzl relations on a self-dual strand}]
+  \label{prop:birman-murakami-wenzl-relations-on-a-self-dual-strand}
+  \blockannot[drafted]{prop:birman-murakami-wenzl-relations-on-a-self-dual-strand}{QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.isBMWRep_strand}{meqou-foundations/dynamics-of-the-vacuum/birman-murakami-wenzl-relations-on-a-self-dual-strand.md}
+  \uses{prop:tl-relations-from-self-dual-strand, def:hecke-curvature-2-cocycle, def:snake-identity}
+Let $K$ be a commutative ring and $V$ an object of a braided monoidal category that is linear over $K$, with a $K$-bilinear tensor product. Let $V$ be its own dual: there are a cap $\mathrm{ev} \colon V \otimes V \to\allowbreak{} \emptystrand$ and a cup $\mathrm{coev} \colon \emptystrand \to\allowbreak{} V \otimes V$ that satisfy both \hyperref[def:snake-identity]{snake identities}, with $V^\vee = V$. Put $e = \mathrm{coev} \circ \mathrm{ev}$ and let $\beta$ be the braiding of $V$ with itself. Suppose that there are a unit $r \in K$ and $z, \delta \in K$ with
+\[
+  \beta \circ \mathrm{coev} = r\,\mathrm{coev} , \qquad
+  \mathrm{ev} \circ \mathrm{coev} = \delta\,\mathrm{id} , \qquad
+  \beta - \beta^{-1} = z\,(1 - e) .
+\]
+For $1 \le i \le n - 1$ let $\beta_i$ and $e_i$ act by $\beta$ and $e$ on the strands $i$ and $i + 1$ of $V^{\otimes n}$.
+
+\emph{Then for every $n$ the following relations hold, where $i$ and $j$ are neighbours, $\lvert i - j\rvert = 1$, in all but the first line:}
+\[
+\begin{gathered}
+  \beta_i, e_i \ \text{commute with}\ \beta_j, e_j \quad \text{for } \lvert i - j\rvert \ge 2 , \\
+  \beta_i \beta_j \beta_i = \beta_j \beta_i \beta_j , \qquad \beta_i^2 = 1 + z\,\beta_i - z r\,e_i , \\
+  e_i^2 = \delta\,e_i , \qquad e_i e_j e_i = e_i , \qquad \beta_i e_i = e_i \beta_i = r\,e_i , \\
+  \beta_i \beta_j e_i = e_j e_i , \qquad e_i \beta_j \beta_i = e_i e_j , \qquad e_i \beta_j e_i = r^{-1} e_i .
+\end{gathered}
+\]
+\emph{So $V^{\otimes n}$ is a module over \hyperref[def:hecke-curvature-2-cocycle]{the Birman–Murakami–Wenzl algebra} with the parameters $z$, $r$, $r' = r^{-1}$, $\delta$.}
+
+The relations between the $e_i$ alone are those of Temperley and Lieb, which are on \hyperref[prop:tl-relations-from-self-dual-strand]{an earlier page} for three strands. Here the crossing is added. The three numbers are not independent: applying the third assumption to the cup gives $(r -\allowbreak{} r^{-1})\,\mathrm{coev} =\allowbreak{} z\,(1 -\allowbreak{} \delta)\,\mathrm{coev}$, so $r - r^{-1} = z\,(1 - \delta)$ if the cup is not killed by a non-zero scalar.
+
+\emph{Two examples.}
+
+\begin{itemize}
+  \item Let $\beta = A + A^{-1} e$ with a unit $A$ and $\delta = -(A^2 + A^{-2})$, the crossing of Kauffman. Then the assumptions hold with $z = A - A^{-1}$ and $r = -A^{-3}$. So whenever the braiding has this form, the action of the Temperley–Lieb algebra on $V^{\otimes n}$ extends to one of the Birman–Murakami–Wenzl algebra, with the same $e_i$.
+  \item If $\beta^2 = 1$, we can take $z = 0$. Let $K$ be an integral domain and let the cup not be killed by a non-zero scalar. Then $r = \pm 1$, and the operators $r\beta_i$ and $e_i$ satisfy the relations of the Brauer algebra. For the vector representation of an orthogonal group $r = 1$, and for a symplectic group $r = -1$.
+\end{itemize}
+
+The algebra was found by Birman and Wenzl \cite{birmanwenzl1989} and by Murakami \cite{murakami1987}, from the two-variable link polynomial of Kauffman. That it acts on tensor powers in this way is known; for quantum groups of types $B$, $C$ and $D$ see Turaev \cite{turaev1988} and Wenzl \cite{wenzl1990}.
+\end{proposition}
+
+\begin{proof}[{Proof: The Birman–Murakami–Wenzl relations on a self-dual strand}]
+  \label{prf:birman-murakami-wenzl-relations-on-a-self-dual-strand}
+  \blockannot[drafted]{prf:birman-murakami-wenzl-relations-on-a-self-dual-strand}{QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.isBMWRep_strand}{meqou-foundations/dynamics-of-the-vacuum/birman-murakami-wenzl-relations-on-a-self-dual-strand-proof.md}
+  \uses{prop:birman-murakami-wenzl-relations-on-a-self-dual-strand}
+An endomorphism of $V \otimes V$ acts on two neighbouring strands, and an endomorphism of $V^{\otimes 3}$ on three. Both actions respect composition. Actions on disjoint sets of strands commute, by the interchange law. So the first line holds, and the other relations need to be checked only on $V^{\otimes 2}$ and $V^{\otimes 3}$. We write $\mathrm{coev}_{12}$ for the cup that creates the strands $1$ and $2$, and so on.
+
+\emph{Two strands.} We have $e^2 =\allowbreak{} \mathrm{coev} \circ (\mathrm{ev} \circ \mathrm{coev}) \circ \mathrm{ev} =\allowbreak{} \delta e$ and $\beta e =\allowbreak{} (\beta \circ \mathrm{coev}) \circ \mathrm{ev} =\allowbreak{} r e$. It remains to see that $\mathrm{ev} \circ \beta =\allowbreak{} r\,\mathrm{ev}$; this gives $e\beta = re$. By the snake identities a map $g \colon V \otimes V \to\allowbreak{} \emptystrand$ is determined by $g_{12} \circ \mathrm{coev}_{23} \colon V \to\allowbreak{} V$, and for $g = \mathrm{ev}$ this is the identity. Naturality of the braiding, used for the cup and for the cap, lets a strand pass over or under them, and gives $\beta_1 \circ \mathrm{coev}_{23} =\allowbreak{} \beta_2^{-1} \circ \mathrm{coev}_{12}$ and $\mathrm{ev}_{12} \circ \beta_2^{-1} =\allowbreak{} \mathrm{ev}_{23} \circ \beta_1$. So
+\[
+  (\mathrm{ev} \circ \beta)_{12} \circ \mathrm{coev}_{23} = \mathrm{ev}_{12} \circ \beta_2^{-1} \circ \mathrm{coev}_{12} = \mathrm{ev}_{23} \circ \beta_1 \circ \mathrm{coev}_{12} = r\,\mathrm{ev}_{23} \circ \mathrm{coev}_{12} = r\,\mathrm{id}_V .
+\]
+Multiplying the third assumption by $\beta$ gives $\beta^2 -\allowbreak{} 1 =\allowbreak{} z\,(\beta -\allowbreak{} \beta e) =\allowbreak{} z \beta -\allowbreak{} z r\,e$.
+
+\emph{Three strands.} The relation $\beta_1\beta_2\beta_1 =\allowbreak{} \beta_2\beta_1\beta_2$ is the Yang–Baxter equation of the braiding, and $e_i e_j e_i = e_i$ follows from the snake identities, as on \hyperref[prop:tl-relations-from-self-dual-strand]{the page on the Temperley–Lieb relations}.
+
+The braiding of $V$ with $V \otimes V$ is $\beta_2 \beta_1$. By naturality a strand can pass in front of a cup:
+\[
+  \beta_2 \beta_1 \circ \mathrm{coev}_{23} = \mathrm{coev}_{12} .
+\]
+On the other hand $e_1 e_2 =\allowbreak{} \mathrm{coev}_{12} \circ (\mathrm{ev}_{12} \circ \mathrm{coev}_{23}) \circ \mathrm{ev}_{23} =\allowbreak{} \mathrm{coev}_{12} \circ \mathrm{ev}_{23}$, by a snake identity. So $\beta_2 \beta_1 e_2 =\allowbreak{} \mathrm{coev}_{12} \circ \mathrm{ev}_{23} =\allowbreak{} e_1 e_2$. The braiding of $V \otimes V$ with $V$ gives $\beta_1 \beta_2 e_1 = e_2 e_1$ in the same way, and naturality for the cap gives $e_i \beta_j \beta_i = e_i e_j$.
+
+Finally $\beta_j e_i = \beta_i^{-1} e_j e_i$ by the relation just proved, and $e_i \beta_i^{-1} = r^{-1} e_i$. So
+\[
+  e_i \beta_j e_i = e_i \beta_i^{-1} e_j e_i = r^{-1} e_i e_j e_i = r^{-1} e_i .
+\]
+\end{proof}
 
 \begin{figure}[htbp]
   \centering
@@ -27971,6 +28032,60 @@ In each rule the left-hand side is the greatest word: the words on the right are
 Let $n \geq 4$. The word $\sigma_3\sigma_2\sigma_3\sigma_1$ can be rewritten in two ways: the Yang--Baxter rule on its first three letters gives $\sigma_2\sigma_3\sigma_2\sigma_1$, and the rule $\sigma_3\sigma_1 \to\allowbreak{} \sigma_1\sigma_3$ on its last two gives $\sigma_3\sigma_2\sigma_1\sigma_3$. So these two words are equal in the algebra. Neither contains a left-hand side of the remaining rules: no letter is repeated at once, no letter is followed by one smaller by two or more, and neither word has a subword $\sigma_{i}\sigma_{i-1}\sigma_{i}$. They are two different normal-form words with the same class, and since $R \neq 0$ the classes of the normal-form words are linearly dependent. By the composition--diamond lemma the remaining rules are not a Gröbner--Shirshov basis.
 \end{proof}
 
+\begin{proposition}[{The Gröbner–Shirshov basis of the Temperley–Lieb algebra}]
+  \label{prop:temperley-lieb-groebner-shirshov-basis}
+  \blockannot[drafted]{prop:temperley-lieb-groebner-shirshov-basis}{QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1}{meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis.md}
+  \uses{prop:hecke-groebner-shirshov-basis, thm:jones-markov-trace, prop:temperley-lieb-separable}
+Let $K$ be a commutative ring, $\delta \in K$ and $n \ge 1$. The Temperley–Lieb algebra $TL_n(\delta)$ has the generators $e_1, \dots, e_{n-1}$ and the relations $e_i^2 = \delta e_i$, $e_i e_j e_i = e_i$ for $\lvert i - j\rvert = 1$, and $e_i e_j = e_j e_i$ for $\lvert i - j\rvert \ge 2$. For $i \ge j$ write $e_{i,j} = e_i e_{i-1} \cdots e_j$, and let $e_{i,j}$ be the empty word if $i < j$. Order the words by length, and words of the same length lexicographically with $e_1 < e_2 < \cdots$. Consider the rules
+\[
+\begin{aligned}
+  \text{(a)}\quad & e_i e_i \to \delta\,e_i , \\
+  \text{(b)}\quad & e_i e_j \to e_j e_i && (j \le i - 2) , \\
+  \text{(c)}\quad & e_{i,j}\,e_i \to e_{i-2,j}\,e_i && (j < i) , \\
+  \text{(d)}\quad & e_j\,e_{i,j} \to e_j\,e_{i,j+2} && (j < i) .
+\end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{The rules (a) to (d) form a Gröbner--Shirshov basis of $TL_n(\delta)$. So every word has one normal form, and the words that contain no left-hand side are a $K$-basis of $TL_n(\delta)$.}
+  \item \emph{These words are the products}
+\end{enumerate}
+\[
+  e_{i_1,j_1}\,e_{i_2,j_2} \cdots e_{i_p,j_p} , \qquad i_1 < \dots < i_p , \quad j_1 < \dots < j_p , \quad i_k \ge j_k ,
+\]
+\emph{and there are $\frac{1}{n+1}\binom{2n}{n}$ of them.}
+
+The result is due to Kang, Lee, Lee and Oh \cite[Prop. 6.2]{kangleeleeoh2002}; we follow the form in \cite[Prop. 3.1]{kimlee2018}. The words in part 2 are the normal form of Jones \cite{jones1983}. That they are a basis is also shown with \hyperref[thm:jones-markov-trace]{the Markov trace of Jones}. What this page adds is that the rules (a) to (d) are complete. The ring $K$ and the element $\delta$ are arbitrary. In particular the basis is the same at the values of $\delta$ where the algebra \hyperref[prop:temperley-lieb-separable]{is not separable}.
+
+Every rule changes a word to a single word, with a factor $\delta$ in rule (a) only. So the normal form of a word is a power of $\delta$ times one basis word. The exponent is the number of closed loops in the diagram of the word. In the \hyperref[prop:hecke-groebner-shirshov-basis]{Hecke algebra}, by contrast, the rule for $\sigma_i^2$ has two terms.
+
+\emph{Example.} For $n = 3$ the basis words are $1$, $e_1$, $e_2$, $e_1e_2$ and $e_2e_1$.
+\end{proposition}
+
+\begin{proof}[{Proof: The Gröbner–Shirshov basis of the Temperley–Lieb algebra}]
+  \label{prf:temperley-lieb-groebner-shirshov-basis}
+  \blockannot[drafted]{prf:temperley-lieb-groebner-shirshov-basis}{QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1}{meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis-proof.md}
+  \uses{prop:temperley-lieb-groebner-shirshov-basis, thm:jones-markov-trace}
+\emph{The rules hold in the algebra and lower the order.} Rules (a) and (b) are relations. For (c) with $i = j + 1$ we have $e_i e_j e_i = e_i$. For $i > j + 1$ the last $e_i$ commutes with $e_{i-2}, \dots, e_j$, so
+\[
+  e_{i,j}\,e_i = e_i e_{i-1} e_i\,e_{i-2,j} = e_i\,e_{i-2,j} = e_{i-2,j}\,e_i .
+\]
+Rule (d) is the same from the other side: $e_j\,e_{i,j} =\allowbreak{} e_{i,j+2}\,e_j e_{j+1} e_j =\allowbreak{} e_{i,j+2}\,e_j =\allowbreak{} e_j\,e_{i,j+2}$. Rule (b) gives a word of the same length that is earlier in the order, and the other rules shorten the word. So a word can be rewritten only finitely many times, and the words without a left-hand side span $TL_n(\delta)$. All relations of the algebra are among the rules: $e_i e_{i-1} e_i = e_i$ is (c) and $e_{i-1} e_i e_{i-1} = e_{i-1}$ is (d), each for $j = i - 1$.
+
+\emph{Every word without a left-hand side is of the form in part 2.} By (a) and (b) a letter $e_i$ is followed by $e_{i-1}$ or by a letter with a larger index. So the word is a product of descending runs $e_{i_1,j_1} \cdots e_{i_p,j_p}$ with $i_{k+1} > j_k$.
+
+\begin{itemize}
+  \item If $i_{k+1} \le i_k$, then the run $e_{i_k,j_k}$ contains the letter with index $i = i_{k+1}$, and the word contains $e_{i,j_k}\,e_i$ with $j_k < i$. This is a left-hand side of (c). So $i_{k+1} > i_k$.
+  \item If $j_{k+1} \le j_k$, then the next run contains the letter with index $j = j_k$, because $j_k \le i_k < i_{k+1}$, and the word contains $e_j\,e_{i_{k+1},j}$. This is a left-hand side of (d). So $j_{k+1} > j_k$.
+\end{itemize}
+
+\emph{The words in part 2 are a basis.} The pairs of sequences in part 2 correspond to the lattice paths from $(0, 0)$ to $(n, n)$ that stay on one side of the diagonal, where the $i_k$ and $j_k$ give the positions of the corners. So the number of these words is the Catalan number $C_n = \frac{1}{n+1}\binom{2n}{n}$. They span $TL_n(\delta)$ by the first two steps. They are linearly independent for every $K$ and $\delta$, because $TL_n(\delta)$ maps onto the free module on the $C_n$ planar diagrams, and a spanning set of $C_n$ elements in a free module of rank $C_n$ over a commutative ring is a basis. This step is done in detail in the proof for \hyperref[thm:jones-markov-trace]{the Markov trace of Jones}, under the heading on the rank of $TL_n$.
+
+\emph{Every word in part 2 is without a left-hand side.} Otherwise one rule would write it as $1$ or $\delta$ times a word that is smaller. Further rules end at $c\,v$, with $c \in K$ and $v$ a smaller word without a left-hand side. This $v$ is again a word in part 2, so there would be a linear relation between two different basis words. (If $K = 0$ there is nothing to prove in part 1, and part 2 does not depend on $K$.)
+
+So the words without a left-hand side are linearly independent, and this is the statement that the rules form a Gröbner–Shirshov basis, by the diamond lemma \cite{bergman1978}.
+\end{proof}
+
 \phantomsection\label{rem:gs-composition-diamond-converse}\begin{proposition}[{Artin's theorem: the braid group acts faithfully on the free group}]
   \label{prop:artin-faithful-action}
   \blockannot[drafted]{prop:artin-faithful-action}{QOU.StandardModel.BraidWordEquality.artin_theorem}{meqou-foundations/braids-and-knots/artin-faithful-action.md}
@@ -28059,6 +28174,55 @@ This is Alexander's theorem \cite{alexander1923}; the argument is the classical 
 \emph{Reading the braid.} Cut the closed braid by a half-plane that ends on the axis. Every component goes round the axis at least once, so the half-plane meets the link in $n \ge 1$ points. As the half-plane turns once round the axis, these $n$ points move in it without meeting, and at the end they are the same $n$ points in some order. This is a motion of $n$ points in a half-plane. Up to $\Delta$-moves the closed braid is its closure, that is, the motion laid out along a line, with its ends joined by $n$ nested arcs. The two pictures are joined by a straight-line deformation along which no two strands meet.
 
 Subdivide the motion so that the points move one at a time along straight segments. Project the half-plane to a line, in a direction for which the points have different images at the end of every step. During one step the image of the moving point passes the images of some of the others one after the other. Each passage exchanges two neighbours in the order on the line, and the moving point passes on one or the other side in the direction of projection. So it is a letter $\sigma_i^{\pm 1}$, and the motion is the picture of a word. The closure of this word has the link type of $L$.
+\end{proof}
+
+\begin{proposition}[{Markov moves do not change the closed braid}]
+  \label{prop:closed-braids-under-the-markov-moves}
+  \blockannot[drafted]{prop:closed-braids-under-the-markov-moves}{PLDiagram.reidemeisterEquiv_of_markovEquiv}{meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves.md}
+  \uses{prop:markov-theorem, thm:markov-moves-trace-identities}
+For $n \ge 1$ let $B_n$ be the braid group on $n$ strands, with generators $\sigma_1, \dots, \sigma_{n-1}$ and the relations $\sigma_i\sigma_{i+1}\sigma_i =\allowbreak{} \sigma_{i+1}\sigma_i\sigma_{i+1}$, and $\sigma_i\sigma_j = \sigma_j\sigma_i$ for $\lvert i - j\rvert \ge 2$. The closure $\hat\beta$ of a word $\beta$ in the letters $\sigma_i^{\pm 1}$ is the oriented link diagram in which the upper end of every strand is joined to the lower end at the same place, by arcs that run around the right side, next to the last strand, and do not cross. The \emph{Markov moves} are
+
+\begin{itemize}
+  \item conjugation: $\alpha\beta \leftrightarrow \beta\alpha$ for $\alpha, \beta \in B_n$;
+  \item stabilisation: $\beta \leftrightarrow \beta\,\sigma_n^{\pm 1}$ for $\beta \in B_n$, where the right side is in $B_{n+1}$.
+\end{itemize}
+
+\emph{If two words represent the same braid, or if their braids are connected by Markov moves, then their closures are connected by Reidemeister moves.}
+
+So the closure of a braid is well defined as an oriented link. A quantity of oriented diagrams that does not change under the Reidemeister moves gives a function of braids that does not change under the Markov moves. This is the direction that is used when a link invariant is computed from a braid. The converse is part of \hyperref[prop:markov-theorem]{Markov's theorem}, which is proved there in both directions for polygonal links in space. This page treats only the easy direction, for diagrams, and records which Reidemeister moves it needs. The theorem is due to Markov \cite{markov1936}, with the first complete proof by Birman \cite{birman1974}; see \cite[\S 2.5]{kassel-turaev2008}.
+
+\emph{Which move is used where.}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.246\linewidth}>{\raggedright\arraybackslash}p{0.552\linewidth}}
+\toprule
+step on words & move on diagrams \\
+\midrule
+$\sigma_i\sigma_i^{-1} = 1$ & second move, both strands in the same direction \\
+$\sigma_i\sigma_j = \sigma_j\sigma_i$ for $\lvert i - j\rvert \ge 2$ & none, only a deformation of the plane \\
+$\sigma_i\sigma_{i+1}\sigma_i =\allowbreak{} \sigma_{i+1}\sigma_i\sigma_{i+1}$ & third move \\
+conjugation & none, only a deformation of the plane \\
+stabilisation & first move \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+The first move changes the framing by $\pm 1$. So an invariant of framed diagrams changes under stabilisation by the factor of a curl when the curl acts as a scalar, as in \hyperref[thm:markov-moves-trace-identities]{the Markov property of a trace}.
+\end{proposition}
+
+\begin{proof}[{Proof: Markov moves do not change the closed braid}]
+  \label{prf:closed-braids-under-the-markov-moves}
+  \blockannot[drafted]{prf:closed-braids-under-the-markov-moves}{PLDiagram.reidemeisterEquiv_of_markovEquiv}{meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves-proof.md}
+  \uses{prop:closed-braids-under-the-markov-moves}
+The idea is to treat each step on words separately, and then to see that the steps generate everything.
+
+\emph{Words of one braid.} Two words represent the same braid exactly when they are connected by inserting or deleting $\sigma_i^{\pm1}\sigma_i^{\mp1}$, by exchanging two letters whose indices differ by at least $2$, and by the braid relation for three positive letters. The forms of the last two with inverse letters follow from these by inserting and deleting cancelling pairs. In the closure a cancelling pair is two strands that run in the same direction and cross twice with opposite signs, and the second Reidemeister move removes it. Letters with distant indices touch different strands, and one crossing slides past the other. The braid relation is the third move for three positive crossings. Each step changes only a part of the diagram between two levels of the braid, so it may be done inside any word.
+
+\emph{Conjugation.} In the closure of $\alpha\beta$ the part $\alpha$ slides out of the braid, along the parallel closing arcs, and back in on the other side of $\beta$. The closing arcs do not cross, so this is a deformation of the plane. The result is the closure of $\beta\alpha$.
+
+\emph{Stabilisation.} The closure of $\beta\,\sigma_n^{\pm1}$ on $n + 1$ strands has one crossing that involves the new strand. The closing arc of the new strand is the innermost one. Together with this crossing it bounds an empty curl on the last strand of $\hat\beta$. The first Reidemeister move removes it.
+
+Every chain of Markov moves is a chain of these steps, and being connected by Reidemeister moves is an equivalence relation.
 \end{proof}
 
 \begin{proposition}[{Markov's theorem: closed braids are isotopic exactly when the braids are Markov equivalent}]
@@ -29015,6 +29179,88 @@ The twist has coefficients in $L[\varepsilon]$ and not in $K[\varepsilon]$. But 
 t(t+2) - u(u+2) = 4k(u + k + 1).
 \]
 The numbers $2$, $k$ and $u + k + 1$ are between $1$ and $n$, so they divide $n!$ and are not zero in $K$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}[{When the Temperley–Lieb algebra is separable}]
+  \label{prop:temperley-lieb-separable}
+  \blockannot[drafted]{prop:temperley-lieb-separable}{QOU.HeckeTemperleyLieb.TLSeparableAllN.tlFin_hasSep}{meqou-foundations/braids-and-knots/temperley-lieb-separable.md}
+  \uses{prop:tl-loop-weight-cocycle, prop:hecke-separable-quantum-integers, thm:jones-markov-trace}
+Let $K$ be a commutative ring and $\delta \in K$. Put $[1] = 1$, $[2] = \delta$ and $[k+1] = \delta\,[k] - [k-1]$. For $\delta = q + q^{-1}$ these are the quantum integers $[k] =\allowbreak{} q^{k-1} +\allowbreak{} q^{k-3} +\allowbreak{} \dots +\allowbreak{} q^{1-k}$. Let $TL_n(\delta)$ be the Temperley–Lieb algebra on $n$ strands, with generators $e_1, \dots, e_{n-1}$; the planar diagrams are a basis of it, for every $K$ and $\delta$ (\hyperref[thm:jones-markov-trace]{the rank of $TL_n$}).
+
+A $K$-algebra $A$ is \emph{separable} if there are finitely many $x_i, y_i \in A$ with $\sum_i x_i y_i = 1$ and $\sum_i a x_i \otimes y_i =\allowbreak{} \sum_i x_i \otimes y_i a$ for all $a \in A$.
+
+\begin{enumerate}
+  \item \emph{If $[2], [3], \dots, [n]$ are units of $K$, then $TL_n(\delta)$ is separable.}
+  \item \emph{If $TL_n(\delta)$ is separable, let $M$ be a bimodule over it, on which $K$ acts in the same way from both sides. Then every $K$-linear derivation $TL_n(\delta) \to M$ is inner, and every $K$-bilinear Hochschild 2-cocycle with values in $M$ is a coboundary: $HH^1 = HH^2 = 0$.}
+  \item \emph{For every $K$ and $\delta$: $TL_2(\delta)$ is separable exactly when $[2]$ is a unit, $TL_3(\delta)$ exactly when $[3]$ is a unit, and $TL_4(\delta)$ exactly when $[3]\,[4]$ is a unit.}
+  \item \emph{If $K \ne 0$ then $HH^2(TL_2(0)) \ne 0$. The deformation with the product $e_1^2 = t$, $t^2 = 0$, is not equivalent to the trivial one.} (Its cocycle is not $\Phi_0$, which has $\Phi_0(e_1, e_1) = e_1$ and is a coboundary here if $2$ is a unit.)
+\end{enumerate}
+
+By part 2 a separable $TL_n(\delta)$ is rigid: to first order its multiplication cannot be changed, up to a change of basis. A change of the loop value $\delta$ is a first order change of the multiplication, given by the \hyperref[prop:tl-loop-weight-cocycle]{loop-weight cocycle} $\Phi_\delta$. So when $[2], \dots, [n]$ are units, $\Phi_\delta$ is a coboundary. It can be non-trivial only at the values of $\delta$ where some $[k]$ with $2 \le k \le n$ is not a unit.
+
+The hypothesis of part 1 is not necessary. At $\delta = 0$ we have $[2] = 0$ and $[3] = -1$, and $TL_3(0)$ is separable, but $TL_2(0)$ is not. For four strands $[4] = \delta\,(\delta^2 - 2)$, so the condition in part 3 contains $[2]$.
+
+As for \hyperref[prop:hecke-separable-quantum-integers]{the Hecke algebra $H_n$}, which has $TL_n$ as a quotient, the only hypothesis is that quantum integers are units. The characteristic of $K$ enters only through them.
+
+Over a field these results are classical. The splitting for generic $\delta$ is due to Jones \cite{jones1983}, see also \cite[Ch. 2]{goodman-delaharpe-jones1989}, and the criterion by determinants that we use for part 3 is from the theory of cellular algebras of Graham and Lehrer \cite{grahamlehrer1996}.
+\end{proposition}
+
+\begin{proof}[{Proof: When the Temperley–Lieb algebra is separable}]
+  \label{prf:temperley-lieb-separable}
+  \blockannot[drafted]{prf:temperley-lieb-separable}{QOU.HeckeTemperleyLieb.TLSeparableAllN.tlFin_hasSep}{meqou-foundations/braids-and-knots/temperley-lieb-separable-proof.md}
+  \uses{prop:temperley-lieb-separable, thm:jones-markov-trace}
+\emph{Part 1.} For $n = 1$ the algebra is $K$. For $n = 2$ let $f = \delta^{-1} e_1$. This is an idempotent, and $f \otimes f +\allowbreak{} (1 -\allowbreak{} f) \otimes (1 -\allowbreak{} f)$ has the two properties. Let $n \ge 3$ and suppose that the statement holds for $n - 2$. Write $A = TL_n(\delta)$ and $f = \delta^{-1} e_{n-1}$, so $f^2 = f$.
+
+(a) \emph{The corner.} Every element of $fAf$ has the form $x f$ with $x \in TL_{n-2}(\delta)$ on the first $n - 2$ strands: in a diagram of $fAf$ the last two points at the top are joined to each other, and so are the last two at the bottom. The map $TL_{n-2}(\delta) \to fAf$, $x \mapsto xf$, is multiplicative, because $x$ commutes with $f$, and it is onto. So it carries elements $x_i, y_i$ as in the definition to elements $u_k, v_k \in fAf$ with $\sum_k u_k v_k = f$ and $\sum_k b u_k \otimes v_k =\allowbreak{} \sum_k u_k \otimes v_k b$ for $b \in fAf$.
+
+(b) \emph{The Jones–Wenzl projector.} Because $[2], \dots, [n]$ are units, the recursion $p_{m+1} =\allowbreak{} p_m -\allowbreak{} \frac{[m]}{[m+1]}\,p_m e_m p_m$ of Wenzl \cite{wenzl1987-projections} defines an idempotent $p = p_n \in A$ with $e_i p = p e_i = 0$ for all $i$, and $1 - p$ is in the ideal generated by the $e_i$. Hence $ap = pa = \epsilon(a)\,p$, where $\epsilon(a)$ is the coefficient of the identity diagram in $a$. By $e_i e_{i+1} e_i = e_i$ every $e_i$ is in $A e_{n-1} A = A f A$. So there are $a_j, b_j \in A$ with $1 - p = \sum_j a_j f b_j$.
+
+(c) \emph{The element.} Let
+\[
+  s = p \otimes p + \sum_{j,k} a_j u_k \otimes v_k b_j .
+\]
+The product of the two factors gives $p + \sum_j a_j f b_j = 1$. For $c \in A$ we have $cp \otimes p =\allowbreak{} \epsilon(c)\,p \otimes p =\allowbreak{} p \otimes pc$. Next, $p\,c\,a_j f = 0$, because $pf = 0$ and $p$ is central. So $c\,a_j f =\allowbreak{} (1 -\allowbreak{} p)\,c\,a_j f =\allowbreak{} \sum_l a_l\,(f b_l c a_j f)$. The element in brackets is in $fAf$ and can be moved to the other side:
+\[
+  \sum_{j,k} c a_j u_k \otimes v_k b_j = \sum_{l,k} a_l u_k \otimes v_k \sum_j f b_l c a_j f b_j = \sum_{l,k} a_l u_k \otimes v_k\,b_l\,c\,(1 - p) .
+\]
+Here we used $v_k f = v_k$. The last factor $(1 - p)$ may be left out, because $v_k b_l c\,p = v_k f\,p\,b_l c = 0$. So $s$ has both properties.
+
+\emph{Part 2.} Let $x_i, y_i$ be as in the definition. For a derivation $D$ put $u = \sum_i x_i D(y_i)$. Then
+\[
+  a u = \sum_i x_i D(y_i a) = \sum_i x_i D(y_i)\,a + \sum_i x_i y_i D(a) = u a + D(a) .
+\]
+For a 2-cocycle $f$, that is $a f(b, c) -\allowbreak{} f(ab, c) +\allowbreak{} f(a, bc) -\allowbreak{} f(a, b) c =\allowbreak{} 0$, put $g(b) = \sum_i x_i f(y_i, b)$. We write the cocycle condition for $(y_i, a, b)$, multiply by $x_i$ and add:
+\[
+  f(a, b) = \sum_i x_i f(y_i a, b) - g(ab) + g(a)\,b = a\,g(b) - g(ab) + g(a)\,b .
+\]
+
+\emph{Part 3.} For $0 \le d \le n$ with $n - d$ even let $W_d$ be the free module on the half-diagrams with $n$ points, $d$ of them open and the others joined in pairs by arcs that do not cross and do not cover an open point. On $W_d$ there is a symmetric form $\varphi_d$: we glue two half-diagrams, and the value is $\delta^{L}$ with $L$ the number of loops if each open point is connected to an open point of the other half, and $0$ otherwise. Let $J_d \subseteq TL_n(\delta)$ be the ideal spanned by the diagrams with at most $d$ through strands. Then $J_d / J_{d-2} \cong W_d \otimes W_d$, with the product $(x \otimes y)(x' \otimes y') =\allowbreak{} \varphi_d(y, x')\,x \otimes y'$.
+
+\emph{The algebra is separable exactly when all determinants $\det \varphi_d$ are units.}
+
+\begin{itemize}
+  \item Let them be units. Then $x \otimes y \mapsto\allowbreak{} x\,\varphi_d(y, \cdot)$ is an isomorphism $J_d/J_{d-2} \cong\allowbreak{} \mathrm{End}_K(W_d)$. So the smallest non-zero $J_d$ has a unit element, which is a central idempotent of $TL_n(\delta)$, and the algebra is the product of $J_d$ and $TL_n(\delta)/J_d$. We repeat this with the quotient, and obtain $TL_n(\delta) \cong\allowbreak{} \prod_d \mathrm{End}_K(W_d)$. An algebra of this form is separable: for one factor with matrix units $E_{ab}$ take $\sum_a E_{a1} \otimes E_{1a}$.
+  \item Let some $\det \varphi_d$ not be a unit. It is zero in the field $F = K/\mathfrak{m}$ for some maximal ideal $\mathfrak{m}$. Over $F$ there is $y \ne 0$ in $W_d$ with $\varphi_d(y, \cdot) = 0$. Then $W_d \otimes y$ is a left ideal of $TL_n(\delta)/J_{d-2}$ that is not zero and has square zero. So $TL_n(\delta)$ over $F$ is not semisimple. But a separable algebra stays separable over $F$ and in quotients, and a separable algebra over a field is semisimple.
+\end{itemize}
+
+It remains to compute the determinants. For $d = n$ the determinant is $1$.
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l l}
+\toprule
+$n$ & $d$ & matrix of $\varphi_d$ & determinant \\
+\midrule
+$2$ & $0$ & $(\delta)$ & $[2]$ \\
+$3$ & $1$ & $\begin{pmatrix} \delta & 1 \\ 1 & \delta \end{pmatrix}$ & $\delta^2 - 1 = [3]$ \\
+$4$ & $2$ & $\begin{pmatrix} \delta & 1 & 0 \\ 1 & \delta & 1 \\ 0 & 1 & \delta \end{pmatrix}$ & $\delta^3 - 2\delta = [4]$ \\
+$4$ & $0$ & $\begin{pmatrix} \delta^2 & \delta \\ \delta & \delta^2 \end{pmatrix}$ & $\delta^2(\delta^2 - 1) = [2]^2\,[3]$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+For $n = 4$ all are units exactly when $[3]\,[4]$ is a unit, because $[2]$ divides $[4]$.
+
+\emph{Part 4.} In $TL_2(0)$ we have $e_1^2 = 0$. Let $f$ be the bilinear map with $f(e_1, e_1) = 1$ and $f(1, \cdot) = f(\cdot, 1) = 0$. It is a 2-cocycle: $TL_2(0)[t]/(t^2)$ with $e_1^2 = t$ is associative, as a quotient of a polynomial ring. If $f$ were a coboundary, there would be a linear $g$ with $1 =\allowbreak{} f(e_1, e_1) =\allowbreak{} e_1 g(e_1) -\allowbreak{} g(e_1^2) +\allowbreak{} g(e_1)\,e_1 =\allowbreak{} 2\,e_1 g(e_1)$. But the right side is a multiple of $e_1$.
 \end{proof}
 
 \begin{proposition}[{Closed form for $\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)$ on words in $\sigma + d$, with the non-averaged letters carried exactly}]
@@ -36590,6 +36836,12 @@ Joan~S. Birman.
 \newblock Number~82 in Annals of Mathematics Studies. Princeton University
   Press, 1974.
 
+\bibitem{birmanwenzl1989}
+Joan~S. Birman and Hans Wenzl.
+\newblock {Braids, link polynomials and a new algebra}.
+\newblock {\em Transactions of the American Mathematical Society},
+  313(1):249--273, 1989.
+
 \bibitem{bismut1986}
 Jean-Michel Bismut.
 \newblock {The Atiyah-Singer index theorem for families of Dirac operators: Two
@@ -37283,6 +37535,11 @@ Shiro Goto and Keiichi Watanabe.
 \newblock {\em Journal of the Mathematical Society of Japan}, 30(2):179--213,
   1978.
 
+\bibitem{grahamlehrer1996}
+J.~J. Graham and G.~I. Lehrer.
+\newblock {Cellular algebras}.
+\newblock {\em Inventiones mathematicae}, 123:1--34, 1996.
+
 \bibitem{graver1975}
 Jack~E. Graver.
 \newblock {On the foundations of linear and integer linear programming I}.
@@ -37506,6 +37763,11 @@ Christian Kassel and Vladimir Turaev.
 \newblock {\em {Braid Groups}}.
 \newblock Number 247 in Graduate Texts in Mathematics. Springer, 2008.
 
+\bibitem{kassel-turaev2008}
+Christian Kassel and Vladimir Turaev.
+\newblock {\em {Braid Groups}}.
+\newblock Springer New York, 2008.
+
 \bibitem{kauffman-tlcat}
 Louis~H. Kauffman.
 \newblock {The Temperley-Lieb Category}.
@@ -37577,6 +37839,12 @@ Minhyong Kim.
 \newblock {The motivic fundamental group of $\mathbb{P}^1 \setminus
   \{0,1,\infty\}$ and the theorem of Siegel}.
 \newblock {\em Inventiones Mathematicae}, 161:629--656, 2005.
+
+\bibitem{kimlee2018}
+Sungsoon Kim and Dong-il Lee.
+\newblock {Gr{\"o}bner-Shirshov bases for Temperley-Lieb algebras}.
+\newblock {\em Palestine Journal of Mathematics}, 7(Special Issue: I):11--17,
+  2018.
 
 \bibitem{king2012-tbc}
 Stephen~F. King.
@@ -38016,6 +38284,11 @@ Hitoshi Murakami.
 \newblock {A recursive calculation of the Arf invariant of a link}.
 \newblock {\em Journal of the Mathematical Society of Japan}, 38(2):335--338,
   1986.
+
+\bibitem{murakami1987}
+Jun Murakami.
+\newblock {The Kauffman polynomial of links and representation theory}.
+\newblock {\em Osaka Journal of Mathematics}, 24(4):745--758, 1987.
 
 \bibitem{murphy1992}
 G.~E. Murphy.
