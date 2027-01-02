@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:11:28Z",
- "generatedBy": "preview-index.yml run 53322438432",
+ "generatedAt": "2027-01-02T16:14:32Z",
+ "generatedBy": "preview-index.yml run 53322845026",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,45 @@
  },
  "prs": [
   {
-   "number": 22940,
-   "title": "Audit: which torus knot operators are active, with Lean and script (no page changes)",
+   "number": 22941,
+   "title": "Start-value note: corrected start values from the surface of the strands",
    "stage": "ready",
    "labels": [],
-   "head": "eb3d2a0ec3622e1c948986a4845490c35b0ccd62",
-   "branch": "claude/torus-knot-operators-2027-01-02",
-   "updatedAt": "2027-01-02T16:10:09Z",
-   "createdAt": "2027-01-02T16:09:44Z",
+   "head": "eeda1acb9c0c29a7c73240e88ece2a019f7dabe5",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T16:14:15Z",
+   "createdAt": "2027-01-02T16:12:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22924,
+   "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0ed9da7f170c2c661037bceb604dd4204799ea36",
+   "branch": "claude/fsc-derivation-leads-2027-01-02",
+   "updatedAt": "2027-01-02T16:14:03Z",
+   "createdAt": "2027-01-02T15:38:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22936,
+   "title": "The nuclear section on shell closure closes (eleventh cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2724dc59681a4ba6857edde442f741781497dcb9",
+   "branch": "claude/close-shell-closure-section-2027-01-02",
+   "updatedAt": "2027-01-02T16:13:31Z",
+   "createdAt": "2027-01-02T15:56:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
@@ -127,30 +154,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22924,
-   "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
-   "stage": "draft",
-   "labels": [],
-   "head": "be4a48ad76e5c49337486f3ac84d339051a045ab",
-   "branch": "claude/fsc-derivation-leads-2027-01-02",
-   "updatedAt": "2027-01-02T16:00:25Z",
-   "createdAt": "2027-01-02T15:38:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22936,
-   "title": "The nuclear section on shell closure closes (eleventh cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d358c83514c6439b0b10cd9596075f9986babdfa",
-   "branch": "claude/close-shell-closure-section-2027-01-02",
-   "updatedAt": "2027-01-02T15:59:56Z",
-   "createdAt": "2027-01-02T15:56:43Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22930,
