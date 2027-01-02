@@ -171,3 +171,27 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 2. **The overall size.** How often the loop runs (per face, per strand), equivalently on which complex. §10 shows this is not fixed: the response of the twisted operator is non-local and changes under refinement.
 
 **So lead D does not need a degree weight. It needs a rule that fixes the multiplicity, or the complex.** No comparison with a measured number.
+
+## 12. Lead D: refinement (coordinator's follow-up to §10)
+
+**Method.** Probe mode `--refine`: 40 digits, step t = 10⁻¹⁰, and a zero-mode threshold of 10⁻¹⁵.
+- A first run at 30 digits with threshold 10⁻³⁰ missed one of the two zero modes at level 1 (it sat near 10⁻²⁹) and produced values of order 10²². **Those numbers were a precision artefact and are discarded.**
+- In the corrected run the two zero modes stay below 10⁻¹⁹ in units of t² at every level.
+
+The complex is the tetrahedron boundary under repeated midpoint subdivision (each triangle into four). K = (W(tv) − W(0))/(t²·Σ_f θ_f²) is taken over four fixed directions.
+
+| Level | V, E, F | K over four directions | Mean of K | Spread |
+|---|---|---|---|---|
+| 0 | 4, 6, 4 | −0.0625 in all four | −0.0625 | 3·10⁻²⁰ |
+| 1 | 10, 24, 16 | −0.0822 … −0.0863 | ≈ −0.0844 | 0.0041 |
+| 2 | 34, 96, 64 | −0.0911 … −0.0954 | ≈ −0.0940 | 0.0043 |
+
+The level-1 range differs slightly from §10's (−0.0861 … −0.0916) because the vertex labelling, and with it the four directions, differ between the two constructions.
+
+**Reading.**
+- **The mean moves by 0.022, then by 0.0096.** The steps shrink by a factor of about 0.44 per level. A growth like log(number of faces) would give equal steps, since the face count quadruples each time. So the data are **consistent with convergence and not with logarithmic growth**. With three levels this is not decided: a geometric extrapolation would give a limit near −0.10, but that is a guess from three points and is not reported as a value.
+- **The spread does not shrink** (0.0041, 0.0043). The kernel stays non-local under refinement.
+
+**Verdict for lead D.** The response of the state to the connection on a finite complex is fixed by the complex, with no free number on these spheres. It is not local, and its size depends on the subdivision at the levels computed. Whether it tends to a limit is suggested, not shown. So **it does not yet give a constant of the model**. It would if (i) the limit were shown to exist and (ii) a local part could be separated from the non-local kernel, or if a rule in the book fixed the complex.
+
+**Kept separate.** The per-state response of the exterior object (§11, Σ Q_i² x_i/(1 + x_i)² and its even part) contains no complex and is unaffected by this section. No comparison with a measured number.

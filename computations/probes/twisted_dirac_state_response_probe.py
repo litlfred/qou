@@ -289,14 +289,15 @@ def edges_of(F):
 
 def survey(name, V, F, ndirs=4):
     E = edges_of(F)
-    t = mp.mpf(10) ** -12
+    t = mp.mpf(10) ** -10
     def W_of(alpha, drop):
         u = {e: mp.exp(mp.mpc(0, 1) * alpha[n]) for n, e in enumerate(E)}
         D = build_general(V, E, F, u)
         ev = sorted(mp.re(x) for x in mp.eighe(D * D, eigvals_only=True))
         return ev, mp.mpf(1) / 2 * mp.fsum(mp.log(x) for x in ev[drop:])
     ev0, _ = W_of([0] * len(E), 0)
-    nz = sum(1 for x in ev0 if abs(x) < mp.mpf(10) ** -30)
+    # zero modes: threshold well above the working precision; chi = 2 forces at least two
+    nz = sum(1 for x in ev0 if abs(x) < mp.mpf(10) ** -15)
     _, w0 = W_of([0] * len(E), nz)
     chi = len(V) - len(E) + len(F)
     print(f"\n{name}: V={len(V)} E={len(E)} F={len(F)} chi={chi}; zero modes at flat = {nz}")
@@ -325,3 +326,31 @@ if __name__ == "__main__" and "--survey" in sys.argv:
                    ("octahedron", complex_octahedron), ("tetrahedron, faces subdivided", complex_tetra_subdivided)]:
         Vv, Ff = fn()
         survey(nm, Vv, Ff)
+
+
+def subdivide(V, F):
+    """Midpoint subdivision of a triangulated surface: each triangle into four."""
+    nxt = max(V) + 1
+    mid = {}
+    def m(a, b):
+        nonlocal nxt
+        key = (min(a, b), max(a, b))
+        if key not in mid:
+            mid[key] = nxt
+            nxt += 1
+        return mid[key]
+    F2 = []
+    for (i, j, k) in F:
+        mij, mjk, mik = m(i, j), m(j, k), m(i, k)
+        for f in [(i, mij, mik), (j, mij, mjk), (k, mik, mjk), (mij, mjk, mik)]:
+            F2.append(tuple(sorted(f)))
+    return list(range(nxt)), F2
+
+
+if __name__ == "__main__" and "--refine" in sys.argv:
+    mp.mp.dps = 40
+    V, F = complex_tetra()
+    for level in range(3):
+        if level > 0:
+            V, F = subdivide(V, F)
+        survey(f"tetrahedron, subdivision level {level}", V, F)
