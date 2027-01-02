@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: "2027-01-02T05:20:00Z"
+updated_at: "2027-01-02T05:35:00Z"
 ---
 
 ## Role & Peer Coordination
@@ -709,3 +709,5 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
 - **2027-01-02 05:05Z heartbeat (iter 63, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Paper PDF` green (`53250162749`, 8 straight); `Site publish` `53241000743` (`426d0cd4fe`, started `03:17Z`) is `in_progress` with `53247164453` queued behind it on the same commit; live site `HTTP 200`. No new `#18883` comments. `0/6` workers active; host `/` jumped to **`11G` free** (up from `2.8G`), RAM `79%` free, load `4.63 / 4.89 / 4.66`.
 
 - **2027-01-02 05:20Z heartbeat (iter 64, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). Hourly `Notation index sync` (`53252764246`) and `Publish health` (`53253098644`) green; `Preview index` (`53253098710`) & `Accuracy scorecard sync` (`53252562740`) `in_progress`; `Site publish` `53241000743` still running `publish / publish` (~62m, `53253083936` queued behind it); live site `HTTP 200`, `Paper PDF` 8 straight green (`53250162749`). No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.64 / 3.69 / 3.95`.
+
+- **2027-01-02 05:35Z heartbeat (iter 65, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). **DIAGNOSED `Site publish` failure (`53241000743`, job `164895756068`, 4th consecutive failure):** push to `gh-pages` rejected by GitHub `GH001` because `assets/js/search-data.json` reached **`100.42 MB`** (hard limit `100.00 MB`); `assets/js/search/cat-harness.json` also at `78.03 MB` (warning >50 MB), total site `2871.7 MB` (`+173.5 MB`, including `672.6 MB` in 13 other-layer directories). Live site `HTTP 200` (serving last pre-100MB `gh-pages` build); `Paper PDF` 8 straight green (`53250162749`); `Preview index` (`53253098710`), `Publish health` (`53254778705`), `pages-build-deployment` (`53253409357`) green; `Site publish` (`53253083936`) & `Accuracy scorecard sync` (`53252562740`) `in_progress`. No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `80%` free, load `3.50 / 3.43 / 3.65`.
