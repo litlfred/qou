@@ -91,7 +91,7 @@ def curvGramDet (h z : R) : R :=
 theorem markov_trace_curv_eq_zero (h z : R) (i : Fin 3) :
     markovTrace h z (curvBasis h i) = 0 := by
   fin_cases i <;>
-    simp [markovTrace, curvBasis, coord, te, vertex, Module.End.mul_apply] <;> ring
+    simp [markovTrace, curvBasis, coord, te, vertex] <;> ring
 
 /-- Exact closed forms for the diagonal entries of `K_rev` at arbitrary `(h, z)`. -/
 theorem curv_gram_diag_entries (h z : R) :
@@ -99,8 +99,7 @@ theorem curv_gram_diag_entries (h z : R) :
     curvGramEntry h z 1 1 = -(h ^ 2 + 2) * (z ^ 2 - h * z - 1) ∧
     curvGramEntry h z 2 2 = -(h ^ 2 + 2) * (z ^ 2 - h * z - 1) := by
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [curvGramEntry, markovTrace, starRev, curvBasis, elem, coord, te, vertex,
-      Module.End.mul_apply] <;> ring
+    simp [curvGramEntry, markovTrace, starRev, curvBasis, elem, coord, te, vertex] <;> ring
 
 /-- Exact closed forms for the off-diagonal entries of `K_rev` at arbitrary `(h, z)`. -/
 theorem curv_gram_offdiag_entries (h z : R) :
@@ -111,8 +110,7 @@ theorem curv_gram_offdiag_entries (h z : R) :
     curvGramEntry h z 1 2 = (z ^ 2 - h * z - 1) ∧
     curvGramEntry h z 2 1 = (z ^ 2 - h * z - 1) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [curvGramEntry, markovTrace, starRev, curvBasis, elem, coord, te, vertex,
-      Module.End.mul_apply] <;> ring
+    simp [curvGramEntry, markovTrace, starRev, curvBasis, elem, coord, te, vertex] <;> ring
 
 /-- Exact trace of `K_rev` in terms of `(h, z)`:
 `tr(K_rev) = -2 (h² + 3) (z² - h z - 1)`. -/
