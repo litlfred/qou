@@ -2958,6 +2958,7 @@ import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
+import QOU.Audit.KauffmanCoend
 import QOU.Audit.TwistedHeckeLattice
 import QOU.Audit.VertexDivisor
 import QOU.BraidsAndKnots.AJMinimality
