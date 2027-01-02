@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:44:40.804789+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T16:13:06.633760+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "mass_theory_formalize_first_invariants_matrix_executed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 184,
+  "durationMs": 261,
   "computation": "mass-theory-formalize-first-invariants-probe",
   "scriptFile": "mass_theory_formalize_first_invariants_probe.py",
   "scriptHash": "ed6a109b12ff",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
