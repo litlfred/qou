@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T22:44:45.723812+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T21:42:21.960035+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "bar_even_eigenvalue_bar_invariant",
@@ -22,7 +22,7 @@
   "computation": "qbeta-h4-gram-barchannel-split",
   "scriptFile": "qbeta_h4_gram_barchannel_probe.py",
   "scriptHash": "6ec837860d44",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

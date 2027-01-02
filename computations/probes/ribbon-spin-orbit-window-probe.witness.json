@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-29T02:31:15.034815+00:00",
-  "commitSha": "6c0e79bc218a8783b8ce3c1ebd169bad5f8ea340",
+  "computedAt": "2027-01-02T21:42:07.496571+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "ribbon_twist_2ell_plus_1_shape_rational_and_85dps",
@@ -38,11 +38,11 @@
   "computation": "ribbon-spin-orbit-window-probe",
   "scriptFile": "ribbon_spin_orbit_window_probe.py",
   "scriptHash": "16f9fb26db57",
-  "scriptCommitSha": "6c0e79bc218a8783b8ce3c1ebd169bad5f8ea340",
+  "scriptCommitSha": "9ae344daf92ecacbf002a6982191c4c15ab4e7f7",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -54,7 +54,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
