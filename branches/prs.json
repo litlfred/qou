@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:29:26Z",
- "generatedBy": "preview-index.yml run 53297049473",
+ "generatedAt": "2027-01-02T12:44:24Z",
+ "generatedBy": "preview-index.yml run 53299014889",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,77 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ec5020b8f20df5b7fac4e728b2cc7b0b7db57902",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T12:41:47Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
    "number": 22869,
    "title": "Note: from the meeting of two charges to a coupling",
    "stage": "draft",
    "labels": [],
-   "head": "8629c1c6471a479685fa827fa8595293ac885dd4",
+   "head": "97e3c8226d27a832c2a46b14f839650ec3227425",
    "branch": "claude/meeting-to-coupling-2027-01-02",
-   "updatedAt": "2027-01-02T12:27:50Z",
+   "updatedAt": "2027-01-02T12:41:19Z",
    "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22870,
+   "title": "Draft: bind V and W to the line L in S1",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "6a66aa81bdc97e0bbb75b494c13e1be61661ff3d",
+   "branch": "claude/strands-bound-to-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T12:39:35Z",
+   "createdAt": "2027-01-02T12:39:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22858,
+   "title": "Notes: what 1/alpha consists of, and whether matter or the Dirac operator can supply it",
+   "stage": "ready",
+   "labels": [],
+   "head": "22f85c9d15c82bad065c7c9ed07159b6c7aa0dca",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T12:36:59Z",
+   "createdAt": "2027-01-02T11:58:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "10d35244720b18c95ac8bd06330b01cd097c21db",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T12:36:31Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
   },
   {
    "number": 21540,
@@ -132,21 +193,6 @@
    }
   },
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9dd8c1b97a865186e07419e8c5c4116599fb4e60",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:23:47Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
    "number": 22865,
    "title": "Define D_q-modules on Bun_G",
    "stage": "ready",
@@ -174,38 +220,6 @@
    "createdAt": "2027-01-02T12:22:15Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22858,
-   "title": "Notes: what 1/alpha consists of, and whether matter or the Dirac operator can supply it",
-   "stage": "draft",
-   "labels": [],
-   "head": "a75df2dacace469022971be558d70907d8848d80",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T12:21:53Z",
-   "createdAt": "2027-01-02T11:58:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ec15a18d8b4ea91465dca3f297259caa8b2b0adb",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T12:18:26Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
   },
   {
    "number": 22861,
