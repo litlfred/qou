@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:53:54Z",
- "generatedBy": "preview-index.yml run 53306528788",
+ "generatedAt": "2027-01-02T13:58:09Z",
+ "generatedBy": "preview-index.yml run 53307003577",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22882,
+   "title": "precision(wave91): drain 16 float64 hits across 10 Pool F producers + bit-exact witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "36ccff38e5eeffabef27016c95142d7aeb9eefdb",
+   "branch": "claude/precision-wave-91-2027-01-02",
+   "updatedAt": "2027-01-02T13:57:26Z",
+   "createdAt": "2027-01-02T13:57:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22823,
    "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
