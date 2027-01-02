@@ -26,8 +26,8 @@ times, and processes `T : X ⟶ X` happen in between. Nothing is assumed about w
   every process, for bodies on several strands at once.
 * `photon`, `photon_natural`, `photon_on_bodies`: the four-term element `1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ σ₀ σ₁⁻¹`
   on three equal bodies is such a probe, so it sees of a body only how the whole body crosses.
-* `conj_outside_blind`, `conj_beside`: conjugating inside a body, or beside it, changes nothing that
-  an outside probe reads.
+* `conj_outside_blind`, `conj_beside`: conjugating inside a body, or beside it, does not change the
+  operator of an outside probe.
 * `electric_from_outside`: a symmetry `g` of the states, for example the electric charge symmetry. If all
   inner processes commute with `g`, and `g` is the number `a` on `B`, then `n` readings give `a ^ n`.
 * `vacuum_insertion`: taking a vector out of the vacuum that `g` fixes commutes with `g`. So the inside
@@ -124,7 +124,7 @@ theorem natural_history {X : 𝒞} {B B' : 𝒞} (i : B ⟶ X) (p : X ⟶ B') (l
   rw [e, Category.assoc, probe_natural]
   simp
 
-/-- **Conjugation inside is not seen from outside.** -/
+/-- **Conjugation inside does not change the operator of an outside probe.** -/
 theorem conj_outside_blind {X : 𝒞} (u : X ≅ X) (U : F ⟶ F) :
     F.map u.hom ≫ U.app X ≫ F.map u.inv = U.app X := by
   rw [← U.naturality, ← F.map_comp_assoc]; simp

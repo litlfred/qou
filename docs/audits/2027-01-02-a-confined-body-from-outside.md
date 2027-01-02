@@ -13,7 +13,7 @@ Lean: [`ConfinedFromOutside.lean`](../../folio/quantum-observable-universe/lean/
 3. **It fails for a probe that goes around a part.** What such a probe reads is a mean whose weights are made by the inside.
 4. **It is not why the sum for 1/α is finite.** It is why no cut-off on the inside matters. The two sums the book has for 1/α are finite for other reasons (section 4).
 5. **What the fine-structure constant is for:** the strength with which bodies of unit charge act on each other, seen from outside. The theorem says that the electric charge read from a body does not depend on its inside. It gives no value, and the step from this reading to the constant is open.
-6. **The photon is an operator, of a different kind from a charge.** A charge is one map on every object and commutes with everything. The photon rearranges strands. Between whole bodies the inside drops out as above. Inside one body, or beside it, conjugating by a photon changes nothing that is read from outside (section 5).
+6. **The photon is an operator, of a different kind from a charge.** A charge is one map on every object and commutes with everything. The photon rearranges strands. Between whole bodies the inside drops out as above. Conjugating by a photon inside one body, or beside it, does not change the operator of an outside probe (section 5).
 
 ## 1. Going around the whole
 
@@ -99,15 +99,18 @@ The owner, 2027-01-02: *"photon is an operator on QU"*. In the book it acts by c
 | Where the photon acts | What is read from outside | Lean |
 |---|---|---|
 | between three equal bodies | the photon of the three bodies as three strands, times the numbers of the insides | `photon_on_bodies`, `photon_natural` |
-| inside a body, by conjugation | nothing changes, for every probe that commutes with the processes | `conj_outside_blind` |
+| inside a body, by conjugation | the operator of the probe is the same, for every probe that commutes with the processes | `conj_outside_blind` |
 | on strands beside the body, by conjugation | the body does not change | `conj_beside` |
-| any such probes in any order, with processes in between | the probes acting on the body itself | `natural_history` |
+| any such probes in any order, with processes in between, the same process in each of the bodies | the probes acting on the body itself | `natural_history` |
 
-*Consequence.* Conjugation preserves every trace, so a response needs a second observable. If that observable is read from outside, there is no response. So a coupling seen from outside cannot come from a photon that conjugates inside one body. It has to come from crossings between bodies.
+- *The number of the inside can change.* If the photon conjugates an inner process while the ways in and out stay fixed, the factor `c` is in general another number. The ratio with and without the probe does not change. With a trace in place of the ways in and out, `c` does not change either.
+- *Several photons with different insides in between* are not covered. A strand then takes the process of one body first and that of another later, and the numbers do not factor out. It holds again if each body comes to a number between two photons.
+
+*Consequence.* Conjugation preserves every trace, so a response needs a second observable. If that observable commutes with the processes, as a probe around the whole does, there is no response. So one route is closed: a photon that conjugates inside one body, read by such a probe. Crossings between whole bodies are open, and so are other routes: a probe around a part, an exchange of strands between bodies, a photon on strands inside and outside at once.
 
 **The proposed theorem "from outside, the photon acts as its central part, one number for each kind of body" is not true as it stands.** One crossing already has two numbers on two strands, `q` and `−q⁻¹`, by the way the body is inserted (`choice_of_insertion`). It becomes true in this form, by hand:
 
-- *Hypothesis:* the closed state is summed over all ways to insert the body, so it is a number times the projection on the whole block. Then the photon gives its trace on the block.
+- *Hypothesis:* the closed state is summed over all ways to insert the body, so it is a number times the projection on the whole block. Then the photon gives the weight of the block times its trace there. For all weights `φ` together this is also the only such state, since `1`, `σ₀`, `σ₁`, `σ₀σ₁⁻¹` are independent on (2,1): their determinant is `[3]`. For one fixed `φ` other states can give the same number.
 - On the block (2,1) of `H₃` the trace of `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` is `2 + (φ₀+φ₁)h − φ₀₁(1+h²)`. This is the manager's number times the dimension 2.
 - A conjugacy class has one such number per block for readings that are linear in the photon. Its powers give more, for example the determinant on (2,1).
 
@@ -115,7 +118,7 @@ The owner, 2027-01-02: *"photon is an operator on QU"*. In the book it acts by c
 
 - *At a fixed place:* yes. On every product of three or more strands it acts on three chosen neighbours, and adding strands changes nothing. The three strands must be copies of one object, or the four terms cannot be added.
 - *As one map on every object, commuting with every process:* no. It does not commute with the crossings.
-- *Without a chosen place:* the book has no such operator. Its definition of an observation fixes the number of strands. A candidate that needs no new number is the sum over all places of the commutator with the photon there. On a process of `n` strands only finitely many places count, since the others do not touch it. Taking it would be a new choice, and that is the owner's.
+- *Without a chosen place:* the book has no such operator. Its definition of an observation fixes the number of strands. The photon stays at one chosen place, as in the book.
 
 ## 6. The counterpart in physics
 
