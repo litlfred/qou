@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Defs
 import Mathlib.CategoryTheory.Functor.Category
 
 /-!
