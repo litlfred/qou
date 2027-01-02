@@ -2965,6 +2965,7 @@ import QOU.BraidsAndKnots.BorromeanPairwiseLinking
 import QOU.BraidsAndKnots.BoundedDegreeCoulomb
 import QOU.BraidsAndKnots.BraidClosurePlacement
 import QOU.BraidsAndKnots.BraidClosureSurface
+import QOU.BraidsAndKnots.BraidFactorNotKnotInvariant
 import QOU.BraidsAndKnots.BraidKnot
 import QOU.BraidsAndKnots.BraidModFullTwist
 import QOU.BraidsAndKnots.BraidPrimeTestsRingFirst
