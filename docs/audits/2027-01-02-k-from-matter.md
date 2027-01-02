@@ -3,8 +3,8 @@
 Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text, nothing that derives q
 (owner ruling 2026-08-02). Owner, 2027-01-02: "work all options." This is option M.
 
-K is the coefficient of the photon's own (curvature-squared) term. Earlier notes found that no page fixes
-it (`d4-weight-from-the-two-three-move`, §7). **Scope of the answer below:** it covers the conditions named
+K is the coefficient of the photon's own (curvature-squared) term. Earlier notes found that no page derives
+it (the named choice N76 selects q[9][10] by assumption) — `d4-weight-from-the-two-three-move`, §7. **Scope of the answer below:** it covers the conditions named
 in §2 (anomaly, index, level/θ) and the supertrace sums of §3, not every conceivable condition.
 
 ## 1. Rules, fixed before the derivation
@@ -49,12 +49,14 @@ Script `scripts/k_from_matter_moments_check.py` (exact), samples (d, e) = (1,1),
   - So a condition "the graded sum of Q² (or Q⁴) vanishes" **holds for every model with enough letters, and
     fixes nothing**.
   - A condition "the graded sum equals the light part" would need the light part's normalisation, which is
-    K itself, so it is circular. The first non-zero graded moment, (−1)^N N!Π c, is of order N in the
-    charges, not of order 2, so it cannot pair with the light term F², which is quadratic in the charge.
+    K itself, so it is circular. For N ≥ 3 the first non-zero graded moment, (−1)^N N!Π c, is of order N
+    in the charges, not of order 2, so it cannot pair with the light term F², which is quadratic in the charge.
+    (For N = 2 it is of order 2: the table gives graded Q² = −2 at (1, 1).)
 - **The plain sum is a definite number, but it is not K.** Σ_S Q_S² = 2^{N−2}(Σc² + (Σc)²) =
   2^{N−2}(1/d + 1/e), since Σc = 0 (Lean `ExteriorChargeTrace` in PR #22803; e.g. 20/3 at (2,3)). This is
   where matter enters the light term in ordinary field theory: vacuum polarisation induces
-  K ∝ (Σ Q²)·ln(Λ/μ). The logarithm of a ratio of two scales is a continuous number, the same free number
+  K ∝ (Σ Q²)·ln(Λ/μ). The factor in front of each Q² depends on the spin of the state, and a charged W enters
+  with the opposite sign, so the plain sum is the coefficient only if all states have the same spin. The logarithm of a ratio of two scales is a continuous number, the same free number
   again. So the plain sum fixes K only up to the one free ratio, and the premise "strength = constant/B"
   stays withdrawn.
 
