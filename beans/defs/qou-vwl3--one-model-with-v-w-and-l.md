@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:12:08Z
+updated_at: 2027-01-02T12:12:33Z
 parent: qou-x2v3
 ---
 
@@ -543,3 +543,7 @@ CORRECTION of the 17:15Z entry (Li_3): with the book's own clock T = q^((D^2-1)/
 #22855 landed (electron counted on V, cost of observing), da0ae507c3.
 
 _2027-01-02T12:12:08Z_ — 2027-01-02: #22845 landed. Draft #22862 (InducedLineStrength.lean, audit 2027-01-02-strength-of-the-line-induced-by-matter): the line strength kappa = de/(d+e) comes from three premises (one scale; the connecting pair V, dual W exterior with nothing left over; plain count of loops with one common constant); none is a theorem of the axioms. Exterior object of S1 exists for every strength. Rule D for all matter fails at real q. Self-consistent loops: no exact solution; second order depends on loop number, sign, trace. Strength stays open. #22857: checker's points taken in at aedbd7d0352. Next: draft text of a proposition on a confined body seen from outside.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 14 (#22803, d0d72de860f). Full twisted Dirac (owner: 'what is FSC with full twisted dirac?'). Lean TwistedDiracExchange: t((D + hbar R)^2) = t(D^2) + 2 hbar t(DR) + hbar^2 t(R^2), so the Reeb part gives a contact, mass-like quadratic term in a, with no derivative and not gauge invariant. The exchange at stationarity is -2 J_A J_B / B, with hbar cancelling; B sums t_E(R^2) over the charged modules (induced form). The coupling is a trace ratio set by the matter content, not a power of q. 'Endomorphism representative' N is undefined, so the N-moving case is open. Gears note corrected on the checker's four points.
