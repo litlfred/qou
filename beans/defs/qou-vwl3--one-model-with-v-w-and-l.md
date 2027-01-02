@@ -1607,3 +1607,7 @@ CHECKER: (1) "Why nine states" with 3c and 3d: PASS at f940b7ffe7 (to replace th
 ## 2027-01-03, about 09:00 UTC by these headings, swarm manager #2
 
 D^4, draft #23060 (session_01EucfRqUgHj8WssG2gQj3in, 0e9c17dbfa, with the checker, NOT read). HOLDS (Lean): tr D^2 sees no phase; tr D^4 = 4 sum over faces (2 - H - 1/H) + number, any number of corners, also on Bring's cells; k turns start at D^(4k). NEW: D^4 is the only power whose result does not depend on the corner from which a face is read. CORRECTED, mine: "one pair" comes from the action being ONE trace; D^4 says the line goes round a face ONCE; H and 1/H are the two directions, not the two partners. WITHDRAWN, mine: cost and waiting of hbar_q do not cancel: the connection is 0 on the unit (module-connection-twist item 1), so each touch costs hbar_q; also the (cell/wave)^2 fall-off as stated. NOT GIVEN: why stop at D^4, its weight, 2/(3 pi) (harmonic directions are flat, D^4 does not see them); N64 fixes none of them. With the sign of the degree all powers vanish. #23061 at 74639bcc01: "not yet" firmer: by the rule of the sheet the strength would be another formula. #23051 (ec1eef8051) and #23059 (a6f023e874, six choices) back with the checker; a ring is asked for only T(3,5), not T(2,9).
+
+## 2027-01-03, about 09:10 UTC by these headings, swarm manager #2
+
+CHECKER PASS at bece29dacb: "What Bring's five are" and "Why nine states" with 3c, 3d. session_01EucfRoDDZKZe7AcLxLm1US carries both now. Third note (degrees two and three, double tetrahedron): idea good, two corrections, not yet PASS.
