@@ -3577,6 +3577,7 @@ import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge
+import QOU.BringsSurface.GenusFromTheBraidClock
 import QOU.BringsSurface.GramConeMismatch
 import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
