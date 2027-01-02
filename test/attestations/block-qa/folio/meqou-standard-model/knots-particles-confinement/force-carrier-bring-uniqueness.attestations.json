@@ -149,6 +149,21 @@
         "severity": "minor",
         "evidence": "force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: for every TorusKnot K (2<=m<=n, gcd 1), IsBringSaturating K (genus = 4) iff (m,n)=(2,9) or (3,5) -- now the 'exactly' of the md, both directions; both T_{2,9} and T_{3,5} exist as torus knots; a saturating knot has 2g(K)=8, the rank of H_1(Sigma_4,Z)=Z^8. The selection rule g(K)=g(Sigma_4)=4 is a definition in both md and Lean, as the proof block says. The Seifert-homology rank 2g is encoded as the arithmetic 2*genus=8 (standard fact, not formalised as homology). 'Force-carrier sector of any QOU on Sigma_4' is the definitional naming, not a further claim. Proof block solves (m-1)(n-1)=8 as the Lean does; its crossing-number paragraph goes beyond the statement (sibling corollary force_carrier_categorical_complexity).",
         "notes": "The library olean for BraidKnotOctonion.ForceCarrierBringUniqueness is stale: importing the module does not yet expose the _statement decl (checked by compiling the source directly). Rebuild/contribute the cache so lean.ref resolves for importers. .ts still has validation: not_checked."
+      },
+      {
+        "field_hash": {
+          "md": "44f3e125af7f",
+          "ts": "997dcd5fd3f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T18:16:41.000Z",
+        "reviewed_tree": "d87b3495cd26d296338be1643ac7ffb5b89fd328",
+        "notes": "Read by the editor of PR #21501 after the merge of main, not an independent review. The statement takes the name genus-four pair and the parametrisation 2 <= m <= n, gcd 1 from main, which are the hypotheses of force_carrier_bring_every_item, and keeps the branch sentence on rank 8 over rings in which 30 is a unit, which is its last clause. Smallest genus and rank 8 of a Seifert surface are its second clause. The paragraph on crossing numbers is marked as an addition to the statement."
       }
     ],
     "proof-statement-integrity": [
