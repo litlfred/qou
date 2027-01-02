@@ -19,7 +19,8 @@
     "papers/meqou-standard-model/blocks/ex-photon-wavefront",
     "papers/meqou-standard-model/blocks/rem-force-knot-identification",
     "papers/meqou-standard-model/blocks/rem-electron-immortality",
-    "papers/meqou-standard-model/blocks/rem-unmapped-torus-knots"
+    "papers/meqou-standard-model/blocks/rem-unmapped-torus-knots",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-positive-full-twist-braid-minimality",
   "tags": [
