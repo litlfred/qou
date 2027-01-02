@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T09:49:20Z
+updated_at: 2027-01-02T09:54:35Z
 parent: qou-x2v3
 ---
 
@@ -241,3 +241,7 @@ Owner, verbatim: "always need to keep prior entaglemet/antimatter.. i think it i
 - With 32 the coefficient between two charges is lambda^2/64; 1/128 is a self term, not a coupling.
 - From a_4 (cited normalisation of Chamseddine and Connes): 1/alpha = 64 f_0/(3 pi) where sin^2 theta_W = 3/8; f_0 is free. Not reviewed.
 - Next: session_01EucfRpmx5vQ5s5BZrP4uTV connects the two actions, looks for a source of f_0, drafts page text, lists the uses of the keep-the-partner principle. Changing the action or wording the principle needs an owner card.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 3b (owner 'work minimized action'): checked the coordinator's twist-by-theta pass. Lean TwistedActionContactTerm.lean: the trace expansion; the stationary value c-(2d+lambda J)^2/(4t), in which h and the scale of a cancel but lambda does not, plus a term linear in J unless tr(Dr)=0; the four-power words = the book's weights; SM tr Q=0, tr Q^2=16 (ordinary dims only, the categorical trace would depend on q). lambda=1, E=M and alpha-vs-e^2-vs-e^2/4pi are all choices. Owner question: the book is inconsistent on whether Yang-Mills is in tr(L_q) (categorical-action-vs-chern-simons and instanton-intro against qou-canonical-action and dirac-power-expansion-action-terms). PR #22776 head 16c9760. Stays open.
