@@ -12,9 +12,9 @@
   ],
   "label": "tbl:confinement-nf-structure-forcing-table-data",
   "kind": "table",
-  "title": "Data table from conj:confinement-nf-structure-forcing",
+  "title": "Data table from prop:confinement-nf-structure-forcing",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-confinement-nf-structure-forcing"
+    "papers/meqou-standard-model/blocks/prop-confinement-nf-structure-forcing"
   ],
   "tags": [
     "extracted-table"

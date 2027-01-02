@@ -126,8 +126,9 @@ def main() -> None:
         "chain plan): for compound braids β = β₁ ⋆ I ⋆ β₂ on B_n, the LP/SDP "
         "active set A = {λ : y_λ* > 0} from prop:operator-selection-lp "
         "(i) is strictly smaller than n! (confinement), (ii) contains the "
-        "Wedderburn maximizer of shift_NF(β), and (iii) bounds the deviation "
-        "shift_NF(β) − α_shift(I) by the LP duality gap. Per AGENTS.md "
+        "Wedderburn maximizer of shift_NF(β). It also reports the deviation "
+        "Δ = shift_NF(β) − α_shift(I) against the exact LP duality gap: the "
+        "former part 2, |Δ| ≤ gap, fails wherever Δ ≠ 0. Per AGENTS.md "
         "§LP/SDP duals, the witness emits BOTH primal and dual fields."
     )
     builder.set_content_block("conj:confinement-nf-structure-forcing")
@@ -207,12 +208,15 @@ def main() -> None:
         maximizer_in_active = list(compound_lam) in active_lambdas
 
         delta_observed = compound_pole - I_pole
-        delta_bound = float(result.duality_gap) + 1e-6  # float64-ok: heuristic slack bound
-        # Note: duality_gap is in LP-cost units, not pole-order units; the
-        # bound here is a heuristic test of magnitude only.
-        delta_within_bound = abs(delta_observed) <= max(
-            delta_bound * max(1.0, abs(I_pole)), len(beta1) + len(beta2)
-        )
+        # Gap test, exact (bean qou-cj05, owner card 2026-12-31 "A Drop part 2"):
+        # the conjecture's old part 2 asserted |Δ| ≤ duality_gap. The gap is an
+        # exact rational here. The previous test compared |Δ| with
+        # max(gap bound, ℓ(β₁)+ℓ(β₂)), so it could never fail.
+        delta_within_gap = abs(delta_observed) <= abs(Fraction(result.duality_gap))
+        # Observed pattern, reported, not asserted: Δ = ℓ(β₁)+ℓ(β₂) and
+        # pole order = word length.
+        delta_equals_outer_length = delta_observed == len(beta1) + len(beta2)
+        pole_equals_length = compound_pole == len(compound)
 
         row = {
             "label": label,
@@ -226,13 +230,14 @@ def main() -> None:
             "I_pole": int(I_pole),
             "I_maximizer_lambda": list(I_lam),
             "delta_observed": int(delta_observed),
-            "delta_bound_heuristic": float(delta_bound),  # float64-ok: heuristic slack bound
             "active_set_partitions": active_lambdas,
             "active_set_size": len(active_indices),
             "n_factorial": int(math.factorial(n)),
             "confinement_holds": confinement_holds,
             "maximizer_in_active_set": maximizer_in_active,
-            "delta_within_bound": delta_within_bound,
+            "delta_within_gap": delta_within_gap,
+            "delta_equals_outer_length": delta_equals_outer_length,
+            "pole_equals_length": pole_equals_length,
             # Required by AGENTS.md §LP/SDP duals
             "lp_x_star": result.x_star,
             "lp_y0_star": result.y0_star,
@@ -298,12 +303,19 @@ def main() -> None:
         expected=0.0,
         tolerance=1e-4,  # float64-ok: LP duality gap assertion tolerance
     )
-    # Maximizer-in-active is the sharp prediction of the conjecture; we
-    # report but don't gate strictly on it (this is the "probes, not
-    # proves" semantic).
+    # Maximizer-in-active is the conjecture's remaining claim; reported,
+    # not gated (the witness probes, it does not prove).
     n_max_in_active = sum(1 for r in rows if r["maximizer_in_active_set"])
     builder.add_data("n_compounds_total", len(rows))
     builder.add_data("n_compounds_maximizer_in_active", n_max_in_active)
+    # The retired shift bound |Δ| ≤ duality_gap, tested honestly: it holds
+    # only where Δ = 0.
+    builder.add_data("n_compounds_delta_within_gap",
+                     sum(1 for r in rows if r["delta_within_gap"]))
+    builder.add_data("n_compounds_delta_equals_outer_length",
+                     sum(1 for r in rows if r["delta_equals_outer_length"]))
+    builder.add_data("n_compounds_pole_equals_length",
+                     sum(1 for r in rows if r["pole_equals_length"]))
 
     out = builder.save()
     print(f"\n  → maximizer-in-active: {n_max_in_active}/{len(rows)} compounds")

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-confinement-nf-structure-forcing-counterexamples",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-nf-structure-forcing-counterexamples",
+  "kind": "remark",
+  "title": "Two braids in $B_3$ that show the confinement proposition is sharp",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-nf-structure-forcing"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "counterexample",
+    "confinement"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLocalisation.counterexample",
+  "text": "confinement-nf-structure-forcing-counterexamples.md",
+  "provenance": "authored"
+}

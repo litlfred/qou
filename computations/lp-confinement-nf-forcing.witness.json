@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T19:16:20.604731+00:00",
-  "commitSha": "13b419b8c689c402a30055a89e5d246bfd368077",
+  "computedAt": "2026-12-31T22:56:23.805253+00:00",
+  "commitSha": "ddd9b32481b3e8126308af3f1152b3d5572aef67",
   "assertions": [
     {
       "name": "all_compounds_feasible",
@@ -25,20 +25,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1589,
+  "durationMs": 1610,
   "computation": "lp-confinement-nf-forcing",
   "scriptFile": "lp_confinement_nf_forcing.py",
-  "scriptHash": "592561684305",
-  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
+  "scriptHash": "ca120034fe0d",
+  "scriptCommitSha": "1f7a0ac670c3b114d5ffd1bb1034e9f07b7b7fc5",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -49,7 +52,7 @@
     ],
     "reproduce": "python3 -u computations/lp_confinement_nf_forcing.py"
   },
-  "description": "Probe of the conjecture (AGENTS.md / step 5 of the multiplicative-chain plan): for compound braids β = β₁ ⋆ I ⋆ β₂ on B_n, the LP/SDP active set A = {λ : y_λ* > 0} from prop:operator-selection-lp (i) is strictly smaller than n! (confinement), (ii) contains the Wedderburn maximizer of shift_NF(β), and (iii) bounds the deviation shift_NF(β) − α_shift(I) by the LP duality gap. Per AGENTS.md §LP/SDP duals, the witness emits BOTH primal and dual fields.",
+  "description": "Probe of the conjecture (AGENTS.md / step 5 of the multiplicative-chain plan): for compound braids β = β₁ ⋆ I ⋆ β₂ on B_n, the LP/SDP active set A = {λ : y_λ* > 0} from prop:operator-selection-lp (i) is strictly smaller than n! (confinement), (ii) contains the Wedderburn maximizer of shift_NF(β). It also reports the deviation Δ = shift_NF(β) − α_shift(I) against the exact LP duality gap: the former part 2, |Δ| ≤ gap, fails wherever Δ ≠ 0. Per AGENTS.md §LP/SDP duals, the witness emits BOTH primal and dual fields.",
   "contentBlock": "conj:confinement-nf-structure-forcing",
   "data": {
     "compounds": [
@@ -79,7 +82,6 @@
           1
         ],
         "delta_observed": 0,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             2,
@@ -95,7 +97,9 @@
         "n_factorial": 6,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": true,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "2.0",
           "0.0",
@@ -180,7 +184,6 @@
           1
         ],
         "delta_observed": 2,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             2,
@@ -196,7 +199,9 @@
         "n_factorial": 6,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": false,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "2.0",
           "0.0",
@@ -285,7 +290,6 @@
           1
         ],
         "delta_observed": 2,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             3
@@ -300,7 +304,9 @@
         "n_factorial": 6,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": false,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "0.0",
           "2.0",
@@ -383,7 +389,6 @@
           1
         ],
         "delta_observed": 0,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             3,
@@ -409,7 +414,9 @@
         "n_factorial": 24,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": true,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "5.0",
           "0.0",
@@ -512,7 +519,6 @@
           1
         ],
         "delta_observed": 2,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             3,
@@ -538,7 +544,9 @@
         "n_factorial": 24,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": false,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "5.0",
           "0.0",
@@ -643,7 +651,6 @@
           1
         ],
         "delta_observed": 3,
-        "delta_bound_heuristic": "1e-06",
         "active_set_partitions": [
           [
             3,
@@ -669,7 +676,9 @@
         "n_factorial": 24,
         "confinement_holds": true,
         "maximizer_in_active_set": true,
-        "delta_within_bound": true,
+        "delta_within_gap": false,
+        "delta_equals_outer_length": true,
+        "pole_equals_length": true,
         "lp_x_star": [
           "5.0",
           "0.0",
@@ -952,7 +961,10 @@
       }
     ],
     "n_compounds_total": 6,
-    "n_compounds_maximizer_in_active": 6
+    "n_compounds_maximizer_in_active": 6,
+    "n_compounds_delta_within_gap": 2,
+    "n_compounds_delta_equals_outer_length": 6,
+    "n_compounds_pole_equals_length": 6
   },
   "caveats": [
     "Conjectural — no Lean proof attempted at this step. The witness compares predicted vs observed NF support across a small bench of compound braids. The Frobenius Gram is taken diagonal (G_{λμ} = δ_{λμ} dim V_λ), reflecting the orthogonality of irreducible Markov channels — a simplification of the full non-diagonal G that would arise from a non-trivial inner product."

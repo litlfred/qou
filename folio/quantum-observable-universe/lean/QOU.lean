@@ -3034,6 +3034,7 @@ import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.ColourSwapOnGenerator
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
+import QOU.BraidsAndKnots.ConfinementLocalisationCounterexample
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ConfinementLevelFiltration
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
@@ -9135,7 +9136,6 @@ import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.WedderburnCatalanAndAlphaBindErrorBounds
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.WedderburnCatalanGMemLeibniz1213
-import QOU.Transcendental.Confinement.WedderburnCatalanConfinementBridge
 import QOU.Transcendental.Confinement.WedderburnMassFormulaReal
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.Core.BlochDefectJetTaylor
