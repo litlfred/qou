@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-29T08:23:03.353669+00:00",
-  "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
+  "computedAt": "2027-01-02T19:50:22.986311+00:00",
+  "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
   "assertions": [
     {
       "name": "sweedler_4hop_below_bound",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 57,
   "computation": "unification-period-lower-bound",
   "scriptFile": "unification_period_lower_bound_probe.py",
   "scriptHash": "aab0091b202a",
-  "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
+  "scriptCommitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -56,7 +56,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -77,8 +78,8 @@
       "qou_internal": "128.505174791989830611009180353"
     },
     "alpha_s_MZ_range": {
-      "2L": "0.117061173831249882200718782204",
-      "4L": "0.118242683967682682289415423602"
+      "2L": "0.116282519504621231514707796620",
+      "4L": "0.117486832204872827855007432106"
     },
     "content_slopes": {
       "SM_NH1": 67,
@@ -87,7 +88,7 @@
       "LR_doublet": 48,
       "LR_triplet": 56
     },
-    "period_lower_bound": "4.635729991753994313866766951855914179822",
+    "period_lower_bound": "4.629000248936746232275732294182936668309",
     "periods": {
       "sweedler_4hop": {
         "period": "0.9299689669543750569509922135027398955670",
@@ -110,32 +111,32 @@
         "excluded_if_colour_joins": true
       }
     },
-    "doublets_needed_for_quantum_genus": "10.704136207599927397",
+    "doublets_needed_for_quantum_genus": "10.592783926381106271",
     "selected": "none",
     "upstream_witness_hashes": [
       {
         "path": "weinberg-two-stage-chiral-threshold.witness.json",
-        "sha256": "64afc6a6ac9f4e45984b0a360cc328ae7bb6e990e9b534da800ce95b9d438572",
-        "size_bytes": 306847,
-        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
-        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
-        "computedAt": "2026-12-27T13:13:53.628058+00:00"
+        "sha256": "9fd45c70f6b26a720d3545b5f079ab97445759595e4c58e68ec6ced7b3bc314d",
+        "size_bytes": 306854,
+        "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
+        "scriptCommitSha": "6d8a9b7a173ac9f504e259297e0c962c60c43740",
+        "computedAt": "2026-12-29T21:05:23.795405+00:00"
       },
       {
         "path": "weinberg-rg-running-and-kaon-pion-channel.witness.json",
-        "sha256": "4ba88c37afa6c2a567bfdf81dac439e1e9727cc38983641635959d1ad003f219",
+        "sha256": "2d853fc56a1545cc7a460971070d32909a19f3592a5ee9983453bca8936cbeef",
         "size_bytes": 28242,
-        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
-        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
-        "computedAt": "2026-12-27T14:45:12.371138+00:00"
+        "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
+        "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
+        "computedAt": "2026-12-29T18:28:16.247950+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "5cd9437e7c4f962e41809e69f3292c968efc3defc3c2257510838c79198b0ab3",
-        "size_bytes": 31184,
-        "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
-        "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
-        "computedAt": "2026-12-29T08:22:54.517963+00:00"
+        "sha256": "3c05b9cfe423fd46e516e28fb76f4cb54f49770825704b656815cc9b8299aa74",
+        "size_bytes": 30792,
+        "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
+        "scriptCommitSha": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
+        "computedAt": "2027-01-02T19:50:09.734853+00:00"
       }
     ]
   },
