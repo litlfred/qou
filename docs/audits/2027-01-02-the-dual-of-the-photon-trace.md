@@ -84,3 +84,22 @@ So no conjecture is proposed for the pages.
 | double crossing of a pair: q^(2(d-1)/d), and q, q^-3 in degree 2 | `MathlibExt/PairMeetingScale.lean` | r^d q = 1, the trivial determinant |
 
 None of them is a statement about the coupling.
+
+## 9. The owner's remark: the factor [2]^n goes away by symmetry
+
+Owner, relayed: "[2]9 is large---> goes away b/c symmetric".
+
+**This is right in the following sense.** [2]^n counts *all* states of n strands, and [n+1] counts the *symmetric* ones. Both are values of the category's own trace, in which a loop is [2]. The closed symmetric state of total weight 1 in this trace is p_n/[n+1]. It is the same element as the dual of 1 in section 3 (**Lean** `dualOne`, `loop_dualOne_one`, `dual_entry`). So for a symmetric state one divides by [n+1], and [2]^n does not enter.
+
+Where the two factors come from:
+
+- **1/[n] from the projector.** It is the coefficient of c in p_n, and no trace is used (**Lean** `IsChainCoeff.jw`).
+- **1/[n+1] from the loop value of p_n.** Here the trace is used. With t(1) = 1 on all strands the value of p_n is [n+1]/[2]^n, and the factor [2]^n comes back.
+
+So it is not free of a normalisation. But the normalisation is the category's own, and not one made for this question.
+
+*The order.* The word c is the diagram in which a pair ends at one end of the row, a pair begins at the other end, and all other strands go through. In this form no order of letters is needed, only the row itself.
+
+*What reads the coefficient.* It is the pairing with the element dual to c, so an overlap between the symmetric state and that diagram. By the objection in section 7 it is not the action of the photon by conjugation. I know of no process in the book that reads this overlap.
+
+Still missing: nine equal strands in a row, the factor q, and a coupling that is the same for all charges.
