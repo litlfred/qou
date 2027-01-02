@@ -18,7 +18,7 @@
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-standard-model/blocks/rem-vol-as-motivic-period",
     "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve",
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element",
+    "papers/meqou-standard-model/blocks/rem-borromean-bloch-group-element-significance",
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture"
   ],
   "cites": [
