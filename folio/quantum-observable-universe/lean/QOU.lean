@@ -4774,6 +4774,8 @@ import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.Electromagnetism.ZigzagLetters
+import QOU.Electromagnetism.ChargeOnLoops
+import QOU.Electromagnetism.ChainShare
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
