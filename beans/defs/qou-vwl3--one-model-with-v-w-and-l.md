@@ -929,3 +929,8 @@ CHECKER on #22966 at d2e5554b0e: main results right, four corrections with the a
 ## 2027-01-02, about 18:25Z, swarm manager #2
 
 OWNER: "like  T(2,9) and T(3,5) are associated to V and W and needed those 9 and 10 steps (or vice versa) to do the compute for tetrahedral folding". Computed, NOT read: corners = letters of V + W; omitting a V letter gives 2 tetrahedra and 9 edges, omitting a W letter gives 3 tetrahedra and 10 edges; T(2,9) has 2 strands and 9 crossings, T(3,5) 3 strands and 10 crossings. Edges = tetrahedra + 7, crossings = strands + 2g - 1, equal exactly for g = 4; fails for N = 6, 7. The tenth edge is VV. Walks over each edge once: 9 from tip to tip, 10 closed. Earlier note 2027-01-02-ten-edges-of-two-joined-tetrahedra.md says "selected"; the line L (writhe only) may answer its objection T3. Open: a map and not only equal numbers; why a product; mu = q. With session_01EucfRm6QEdDzqJjxFoTDu5. #22966 corrected at e1b13a91b9, checker reads the difference.
+
+## 2027-01-02, about 18:40Z, swarm manager #2
+
+LANDED: #22966 (light as a network of the line) at e1b13a91b9, merge 6f94479eee, checker PASS; no check runs on a note.
+OWNER: "use least action to get [9] ans [10] minimal for funadwmtnal strand counting across all sectors/interacrions". Computed, NOT read, any degrees d_i, N = sum d_i: the least number of crossings in which every pair of strands crosses is C(N,2) (half twist, each pair once) = sum C(d_i,2) + sum d_i d_j; (2,3): 1 + 6 + 3 = 10; without the VV pair 9. The book has prop:least-action-principle. Needs no surface, genus or knot. AGAINST: light with electric charges sees only 6 pairs, sum -2/3, and VV gives 0; no reason yet for [c] or for the product. With session_01EucfRm6QEdDzqJjxFoTDu5.
