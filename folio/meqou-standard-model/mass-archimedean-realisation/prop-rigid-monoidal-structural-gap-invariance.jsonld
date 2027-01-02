@@ -15,7 +15,7 @@
   "title": "Convention-independence of the structural gap: the brane-tower factors through the rigid monoidal Markov trace on the Type-B-folded Hecke category",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-spin-involution-lp-dual-invariance",
-    "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+    "papers/meqou-standard-model/blocks/rem-brane-tower-level-selection-reading",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
   ],
   "tags": [

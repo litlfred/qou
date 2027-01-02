@@ -25,7 +25,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the values at odd primes are now prop:markov-trace-at-roots-of-unity; the instance itself is a reading, because its target map is not constructed. The premise that the trace has a Habiro expansion is false and was corrected." },
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (owner card tap 10:12Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the values at odd primes are now prop:markov-trace-at-roots-of-unity; the instance itself is a reading, because its target map is not constructed. The premise that the trace has a Habiro expansion is false and was corrected." },
     {
       kind: "caveat",
       date: "2026-11-28",

@@ -5,9 +5,9 @@ For an element $x$ of the [Habiro ring](#meqou-geometry-and-mass:def:habiro-ring
 1. *The only idempotents of $\widehat{\mathbb{Z}[q]}$ are $0$ and $1$.*
 2. *If the partial products of $\prod_n (1 - u\,w_n)$ converge in $\widehat{\mathbb{Z}[q]}$, the limit $L$ is $0$, or $u = 0$ and $L = 1$. The same holds when the partial products have inverses in the ring and these inverses converge.*
 3. *At $z = q^3/(q^2+1)$ the Markov weight $y$ of the block $(2,1)$ on three strands satisfies $(q^2+1)^2\,y = q^2$.*
-4. *If $L \ne 0$ then $L \cdot 2y$ does not lie in $\widehat{\mathbb{Z}[q]}$.*
+4. *If $L \ne 0$ then $L \cdot 2y$, formed in a commutative ring containing $\widehat{\mathbb{Z}[q]}$ and $y$, does not lie in $\widehat{\mathbb{Z}[q]}$.*
 
-The number $2y$ is the value at the identity of the part of the trace carried by the block $(2,1)$, which has dimension $2$ and positive energy, so it is a term of the [graded Markov trace on the energy blocks](#meqou-foundations:prop:block-energy-graded-markov-trace) at a level $\ell \ge 1$. Hence no argument $u$ makes the product $\Phi_q(u)$ converge in the Habiro ring to a non-zero element and also puts $\Phi_q(u) \cdot \mathrm{tr}_{M,\ell}(T_w)$ in the Habiro ring for every level $\ell \ge 1$ and every $w$. The residue $\mathrm{Res}_{q \to \zeta_\ell}[\Phi_q \cdot \mathrm{tr}_{M,\ell}(T_w)]$, read as a Habiro evaluation, is therefore not defined for all $w$.
+The number $2y$ is the value at the identity of the part of the trace carried by the block $(2,1)$. For the [graded Markov trace on the energy blocks](#meqou-foundations:prop:block-energy-graded-markov-trace) the same follows without knowing the levels. The graded pieces of $\mathrm{tr}_M(\sigma_1) = z$ add up to $z$, and $z$ is not in the Habiro ring: $(q^2+1)\,z = q^3$ reads $0 = -i$ at $q = i$. So if $\Phi_q(u)$ converges to a non-zero element, it is $1$, and $\Phi_q(u) \cdot \mathrm{tr}_{M,\ell}(\sigma_1)$ lies outside the ring for some level $\ell$. The residue $\mathrm{Res}_{q \to \zeta_\ell}[\Phi_q \cdot \mathrm{tr}_{M,\ell}(T_w)]$, read as a Habiro evaluation, is therefore not defined for all $w$.
 
 *Proof.* (1) Let $e^2 = e$ and let $f \in \mathbb{Z}[q]$ represent $e$ modulo $(q;q)_n$, $n \ge 4$. For $j \le n$ the polynomial $\Phi^{\mathrm{cyc}}_j$ divides $f(1-f)$, so it divides one of the two factors. For a prime $p$, $\Phi^{\mathrm{cyc}}_{mp}$ is a power of $\Phi^{\mathrm{cyc}}_m$ modulo $p$, so the two are not comaximal in $\mathbb{Z}[q]$ and must divide the same factor. All $j \le n$ are linked to $4$ in this way, so if $e(i) = 0$ then every $\Phi^{\mathrm{cyc}}_j$ divides $f$, a power of $f$ is $0$ modulo $(q;q)_n$, and $e = 0$. The value $e(i)$ is an idempotent of $\mathbb{Z}[i]$, so it is $0$ or $1$; in the second case apply this to $1 - e$.
 
@@ -17,4 +17,4 @@ The number $2y$ is the value at the identity of the part of the trace carried by
 
 (4) By (2), $L = 1$. An element $h$ with $h = 2y$ satisfies $(q^2+1)^2 h = 2q^2$. At $q = i$ the left side is $0$ and the right side is $-2$. $\square$
 
-As a $q$-series the quantum dilogarithm has the unit circle as a natural boundary, so there is no residue at $\zeta_\ell$ in the sense of complex analysis either.
+As a $q$-series, for a fixed argument $z \ne 0$ with $|z| < 1$, the quantum dilogarithm has the unit circle as a natural boundary, so there is no residue at $\zeta_\ell$ in the sense of complex analysis either.

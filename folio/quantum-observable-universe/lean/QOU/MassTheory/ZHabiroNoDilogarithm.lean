@@ -11,9 +11,10 @@ The `z`-Habiro ring is the limit of `R[z]/(P_n)`, `P_n = ∏_{k=1}^n (1 - q^{-k}
 * `evalAt_factor`: it sends `1 - q^{-k} z` to `0`.
 * `not_isUnit_factor`: so `1 - q^{-k} z` is not a unit, over any nontrivial commutative ring `R` in
   which `q` is a unit.
-* `no_quantum_dilogarithm`: no element `E` has `E · P_n(z) · F = 1`, `n ≥ 1`.  The function `Φ_q`
-  has this property with `F = ∏_{k > n} (1 - q^{-k} z)`, so no element of the `z`-Habiro ring is
-  `Φ_q`, whatever coefficients are taken, in `ℤ[q^{±1}]` or in a localisation of it.
+* `no_quantum_dilogarithm`: no elements `E`, `F` have `E · P_n(z) · F = 1`, `n ≥ 1`, because
+  `E · P_n(z)` has the value `0` at `z = q^n`.  For a number `q` with `|q| > 1` the function
+  `Φ_q(z) · P_n(z)` has the value `∏_{j ≥ 1} (1 - q^{-j})^{-1}`, not `0`, there, so no element of
+  the `z`-Habiro ring has the values of `Φ_q`, whatever coefficients are taken.
 
 ## Base ring (§7c)
 

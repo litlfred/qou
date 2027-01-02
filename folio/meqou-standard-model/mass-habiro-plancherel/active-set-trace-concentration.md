@@ -15,7 +15,7 @@ $$
 
 *Proof.* At $z = q^3/(q^2+1)$ the Markov weight of every diagram with more than two rows is $0$, and $2 \le A$. For the equality of the two sets, a partition of $3A$ dominates $(3^A)$ exactly when it has at most $A$ parts, and $K_{\lambda\mu} > 0$ exactly when $\lambda$ dominates $\mu$. $\square$
 
-The bound comes from the weights of the trace alone, and the trace satisfies the stronger bound $\ell(\lambda) \le 2$. It does not use how the braid is built from nucleons. The case $A = 1$ is not covered.
+The bound comes from the weights of the trace alone, and the trace satisfies the stronger bound $\ell(\lambda) \le 2$. It does not use how the braid is built from nucleons. For $A = 1$ it fails, because the block $(2,1)$ has non-zero weight.
 
 **A reading, not used above.** One may picture the braid of a nucleus as factoring through $(H_3)^{\otimes A} \hookrightarrow H_{3A}$, with each nucleon in the one-row block $[3]$. The Littlewood--Richardson support of $[3]^{\otimes A}$ is then the set on the right. That the braid factors in this way is not shown, and crossings between nucleons do not lie in $(H_3)^{\otimes A}$.
 
@@ -28,13 +28,13 @@ $$
   \,\oplus\, 11\,[8,4] \,\oplus\, 9\,[7,5] \,\oplus\, 4\,[6,6],
 $$
 
-together with the unique minimal-length rectangular component $[4,4,4]$ (multiplicity $1$) and $26$ further components with three or four rows, for $34$ non-vanishing components in total. The remaining $43$ partitions of $12$ — exactly those with five or more rows — have Kostka multiplicity $0$ and lie outside the fusion support.
+together with the three-row rectangle $[4,4,4]$ (multiplicity $1$) and $26$ further components with three or four rows, for $34$ non-vanishing components in total. The remaining $43$ partitions of $12$ — exactly those with five or more rows — have Kostka multiplicity $0$ and lie outside the fusion support.
 
 Comparison with the observed fingerprint:
 
 1. **Support exclusion.** Every partition with $\ell(\lambda) > 4$ is outside the fusion support; consistently, the sign block $(1^{12})$ contributes exactly $0$.
-2. **Two-row concentration is compatible but not implied.** The fusion multiplicities are largest along the two-row strip ($10$ at $(9,3)$, $11$ at $(8,4)$), but three-row components such as $(8,3,1)$ also sit inside the fusion support (multiplicity $15$). They contribute $0$ to the trace only because their Markov weights $y_\lambda$ vanish. The fusion support says which blocks the product contains; the concentration onto the two-row stratum comes from the weights of the trace itself, not from the fusion bound.
-3. **The $(4,4,4)$ block.** The fusion generates exactly one copy of $(4,4,4)$, identifying it as the unique minimal-length rectangular block inside the active set.
+2. **Two-row concentration is compatible but not implied.** The fusion multiplicities are not concentrated on the two-row strip: the largest is $16$, at $(7,4,1)$, against $11$ at $(8,4)$. The three-row components contribute $0$ to the trace only because their Markov weights $y_\lambda$ vanish. The fusion support says which blocks the product contains; the concentration onto the two-row stratum comes from the weights of the trace itself, not from the fusion bound.
+3. **The $(4,4,4)$ block.** The fusion generates exactly one copy of $(4,4,4)$, the rectangle with three rows in the active set.
 
 **Active-set truncation**
 

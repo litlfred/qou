@@ -19,7 +19,7 @@ export default proposition({
     "quantum-dilogarithm",
   ],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the conjecture is refuted and the block states the refutation. Lean: evalAt (item 1), evalAt_factor and not_isUnit_factor (item 2), no_quantum_dilogarithm (item 3)." },
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (owner card tap 10:12Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the conjecture is refuted and the block states the refutation. Lean: evalAt (item 1), evalAt_factor and not_isUnit_factor (item 2), no_quantum_dilogarithm (item 3)." },
     {
       kind: "status",
       date: "2027-01-01",

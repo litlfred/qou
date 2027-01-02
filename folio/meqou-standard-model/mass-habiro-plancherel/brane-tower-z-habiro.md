@@ -6,7 +6,7 @@ The brane-tower model writes the **transient component** of the :refterm[Hecke m
 2. *It sends $1 - q^{-k}z$ to $0$. So no factor $1 - q^{-k}z$, $k \ge 1$, is a unit of $\widehat{R[z]}_z$.*
 3. *For $n \ge 1$ there are no elements $E$, $F$ of $\widehat{R[z]}_z$ with $E \cdot P_n(z) \cdot F = 1$.*
 
-*The function $\Phi_q$ has the property excluded in (3), with $F = \prod_{k > n}(1 - q^{-k}z)$. So no element of the $z$-Habiro ring is $\Phi_q$, for any choice of coefficients, over $\mathbb{Z}[q^{\pm1}]$ or over any localisation of it that is not $0$.*
+**The quantum dilogarithm.** By (1), $E \cdot P_n(z)$ has the value $0$ at $z = q^n$ for every element $E$ of the ring, whatever its coefficients. For a number $q$ with $|q| > 1$ the function $\Phi_q(z)\,P_n(z) = \prod_{k > n}(1 - q^{-k}z)^{-1}$ has the value $\prod_{j \ge 1}(1 - q^{-j})^{-1} \ne 0$ there. So no element of the $z$-Habiro ring has the values of $\Phi_q$.
 
 *Proof.* $P_k$ vanishes at $z = q^k$, so the substitution factors through $R[z]/(P_k)$, which is a quotient of the completion. A ring homomorphism to a non-trivial ring sends no unit to $0$, and the image of $E\,P_n\,F$ at $z = q^n$ is $0$. $\square$
 
