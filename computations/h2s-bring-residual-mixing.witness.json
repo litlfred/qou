@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:32:27.747682+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T16:11:32.981461+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "Bring 1/√5 residual-mixing predicts S and Se within 0.15°",
@@ -17,7 +17,7 @@
   "computation": "h2s-bring-residual-mixing",
   "scriptFile": "h2s_bring_residual_mixing.py",
   "scriptHash": "600a11f28c1c",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -134,28 +134,28 @@ theorem markov_of_corner_identity_of_isUnit {q z : K} (qi : K) (hqi : q * qi = 1
   ring
 
 
-/-! ### Over a field: the statements at `qi = q⁻¹` -/
+/-! ### Alias for the commutative-ring statement -/
 
-section Field
+section CommRingAlias
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Field form of `markov_of_corner_identity_of_isUnit` (at `qi = q⁻¹`). -/
-theorem markov_of_corner_identity {q z : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {m : ℕ}
+/-- Commutative-ring form of `markov_of_corner_identity` (`q · qi = 1`). -/
+theorem markov_of_corner_identity {q qi z : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) {m : ℕ}
     (w : YoungDiagram → K)
     (hcorner : ∀ ν : YoungDiagram, ν.cells.card = m + 1 → ∀ r : ℕ × ℕ, IsCornerCell ν r →
       ∑ s : {s : ℕ × ℕ // IsAddableCell ν s},
           w (addCell ν s.1 s.2) * seminormalParam q (axialDistance r s.1) = z * w ν)
-    (y : Hecke K q q⁻¹ m) :
+    (y : Hecke K q qi m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
-        w L.1 * ((seminormalRep q hq0 hq2 (m + 1) L.2 (heckeIncl K q q⁻¹ m y))
+        w L.1 * ((seminormalRepOf q qi hqi hq2 (m + 1) L.2 (heckeIncl K q qi m y))
           * genMat q (m + 1) (by omega) L.2.ge).trace
       = z * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
-          w ν.1 * (seminormalRep q hq0 hq2 m ν.2 y).trace :=
-  markov_of_corner_identity_of_isUnit q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) w hcorner y
+          w ν.1 * (seminormalRepOf q qi hqi hq2 m ν.2 y).trace :=
+  markov_of_corner_identity_of_isUnit qi hqi hq2 w hcorner y
 
-end Field
+end CommRingAlias
 
 end SeminormalRep
 end QOU.SchurWeyl

@@ -68,7 +68,7 @@ lemma zero_weight (hht : ∀ i, 0 < ht (root a i)) (hd : ∀ i, a i i = 2)
     omega
   have hki : (k • root a i) i = 2 * k := by
     rw [Pi.smul_apply, root, hd, nsmul_eq_mul]; ring
-  refine ⟨_, word_replicate_ne_zero hd hgen hz hE hz0 k fun m hm => by rw [hki]; omega, ?_⟩
+  refine ⟨_, word_replicate_ne_zero hd (fun i m hm => (hgen i m hm).isUnit) hz hE hz0 k fun m hm => by rw [hki]; omega, ?_⟩
   have hw : ∀ n : ℕ, wtOf a (k • root a i) (List.replicate n i)
       = k • root a i - n • root a i := fun n => by
     induction n with
