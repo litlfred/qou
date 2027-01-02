@@ -1,39 +1,41 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:58:35.622120+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2027-01-02T22:03:33.257398+00:00",
+  "commitSha": "950996ce9448962b89affb84538be29cb2679488",
   "assertions": [
     {
       "name": "deuteron_recovers_perblock_bond",
-      "computed": 0.9260304215817946,
-      "expected": 0.0,
+      "computed": "0.926030421581794658745830202913719873895538190600429350212883",
+      "expected": "0",
       "passed": false,
       "tolerance": "0.05"
     }
   ],
   "allPassed": false,
-  "durationMs": 16,
+  "durationMs": 17,
   "computation": "binding-perblock-bond-type-a3",
   "scriptFile": "binding_perblock_bond_type_a3.py",
-  "scriptHash": "838681eb3be7",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "e60ab2c9f82d",
+  "scriptCommitSha": "950996ce9448962b89affb84538be29cb2679488",
   "precisionMetadata": {
     "compute_dps": 30,
-    "output_dps": 60,
-    "guard_digits": -30,
-    "truncation_bound": "1e-60"
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,45 +45,45 @@
   },
   "data": {
     "q_0": "1.10997858275138080759166909561",
-    "E0_MeV": 4.185981363294476,
+    "E0_MeV": "4.1859813632944759",
     "results": {
       "bonds_MeV": {
-        "pn": 0.16455022397738905,
-        "pp": 0.43443937894435775,
-        "nn": 0.14261330939838984
+        "pn": "0.16455022397738907",
+        "pp": "0.43443937894435776",
+        "nn": "0.14261330939838986"
       },
       "isotopes": {
         "D": {
           "n_pp": 0,
           "n_pn": 1,
           "n_nn": 0,
-          "B_pred_MeV": 0.16455022397738905,
-          "AME_MeV": 2.2245662,
-          "err": -0.9260304215817946
+          "B_pred_MeV": "0.16455022397738907",
+          "AME_MeV": "2.2245662",
+          "err": "-0.92603042158179466"
         },
         "T": {
           "n_pp": 0,
           "n_pn": 2,
           "n_nn": 1,
-          "B_pred_MeV": 0.471713757353168,
-          "AME_MeV": 8.4817962,
-          "err": -0.9443851577861341
+          "B_pred_MeV": "0.47171375735316799",
+          "AME_MeV": "8.4817962",
+          "err": "-0.94438515778613403"
         },
         "3He": {
           "n_pp": 1,
           "n_pn": 2,
           "n_nn": 0,
-          "B_pred_MeV": 0.7635398268991359,
-          "AME_MeV": 7.718,
-          "err": -0.9010702478752092
+          "B_pred_MeV": "0.7635398268991359",
+          "AME_MeV": "7.718",
+          "err": "-0.90107024787520914"
         },
         "4He": {
           "n_pp": 1,
           "n_pn": 4,
           "n_nn": 1,
-          "B_pred_MeV": 1.2352535842523038,
-          "AME_MeV": 28.2956624,
-          "err": -0.956344772326224
+          "B_pred_MeV": "1.2352535842523039",
+          "AME_MeV": "28.2956624",
+          "err": "-0.95634477232622397"
         }
       }
     },
