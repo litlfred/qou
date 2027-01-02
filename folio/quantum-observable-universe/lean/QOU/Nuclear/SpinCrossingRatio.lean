@@ -15,6 +15,8 @@ studied is the one given for coherent isospin: a pair with a given symmetry as a
   ratios multiply to one. So spin has the ratio of the inverse crossing.
 * `three_labels`: colour, isospin and spin together, antisymmetric as a whole: one factor exactly when the three ratios are equal and
   their square is one.
+* `two_of_three`: if only the pairs are asked that have antisymmetric colour or antisymmetric isospin, one factor means that colour and
+  isospin have equal ratios and spin the inverse one.
 -/
 
 namespace QOU.Nuclear.SpinCrossingRatio
@@ -47,6 +49,21 @@ theorem spin_is_inverse {t tS aF aS : R} (hF : IsUnit aF) (hS : IsUnit aS)
     (h : sym t aF * sym tS aS = aF * aS) : t * tS = 1 ∧ (tS = t → t ^ 2 = 1) := by
   have h1 := (singlet_pair hF hS).mp h
   exact ⟨h1, fun e => by rw [e] at h1; rw [pow_two, h1]⟩
+
+/-- **Pairs with antisymmetric colour or antisymmetric isospin**, antisymmetric as a whole: one factor exactly when spin has the inverse
+of the ratio of isospin and colour has the ratio of isospin. -/
+theorem two_of_three {tW tF tS aW aF aS : R} (hW : IsUnit aW) (hF : IsUnit aF) (hS : IsUnit aS) :
+    (aW * sym tF aF * sym tS aS = aW * aF * aS ∧ sym tW aW * aF * sym tS aS = aW * aF * aS) ↔
+      tF * tS = 1 ∧ tW = tF := by
+  have hu := (hW.mul hF).mul hS
+  constructor
+  · rintro ⟨h1, h2⟩
+    have e1 : tF * tS = 1 := hu.mul_right_cancel (by unfold sym at h1; linear_combination h1)
+    have e2 : tW * tS = 1 := hu.mul_right_cancel (by unfold sym at h2; linear_combination h2)
+    exact ⟨e1, by linear_combination tF * e2 - tW * e1⟩
+  · rintro ⟨h, rfl⟩
+    unfold sym
+    exact ⟨by linear_combination (aW * aF * aS) * h, by linear_combination (aW * aF * aS) * h⟩
 
 /-- **Three labels, antisymmetric as a whole**: the four ways have one factor only if every ratio is the same and squares to one. -/
 theorem three_labels {tW tF tS aW aF aS : R} (hW : IsUnit aW) (hF : IsUnit aF) (hS : IsUnit aS) :

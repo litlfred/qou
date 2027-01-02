@@ -19,9 +19,13 @@ symmetric pairs. Colour W has t = q². N71 chooses t = q² for isospin F.
    in colour. If they are antisymmetric as a whole, spin and isospin together are symmetric, and they pick up one factor exactly when
    the two ratios multiply to 1 (Lean, `singlet_pair`). With t = q² for isospin, spin has t = q⁻²: **it crosses as the inverse of isospin.**
 3. **The same rule also fixes the q of spin.** It is the q of isospin. A spin that is simply exchanged, with no q, is excluded unless q² = 1 (from 2).
-4. **The rule cannot hold for all three labels at once.** For pairs in which colour, isospin and spin are all free, one factor needs three equal
-   ratios with t² = 1, so q⁴ = 1 (Lean, `three_labels`). So N71's stated reason covers quarks with spin left out. This is a point for the owner.
-5. **Positivity does not decide.** Spin rows with the inverse crossing pass for every word tried at q = 1.01 and 1.11 (exact, section 3).
+4. **The rule cannot hold for every pair of quarks.** For pairs in which colour, isospin and spin are all free, one factor needs three equal
+   ratios with t² = 1, so q⁴ = 1 (Lean, `three_labels`). Asked only of pairs with antisymmetric colour or antisymmetric isospin, it holds exactly when
+   isospin goes with colour, as N71 says, and spin is the inverse (Lean, `two_of_three`). It then fails only for pairs symmetric in colour and in isospin and
+   antisymmetric in spin. N71's stated reason is given with spin left out. This is a point for the owner.
+5. **The opposite sign is already assumed once in the paper**, for the axial charge of the nucleon (section 1). New here is a reason for it.
+6. **Positivity does not decide.** Spin rows with the inverse crossing pass at q = 1.01 and 1.11 for two nucleons apart and for every two-swap word tried
+   (exact, section 3).
 
 So the sign is *conditional*: it follows from four premises, listed in section 2, and not from the axioms.
 
@@ -36,7 +40,9 @@ So the sign is *conditional*: it follows from four premises, listed in section 2
 | `sign-as-spin-structure` | It is about the sign of √q on one line, not about a second label |
 | Skein relation | It relates a crossing and its inverse for one label; its mirror is the same relation at q⁻¹ |
 | The pages on the deuteron | None found that gives the crossing of spin: they leave spin out or use it at q = 1 |
-| `prop:nucleon-q-tensor-element` | It uses the same coproduct for spin and isospin. Its ratio of the spin-up neutron to the spin-up proton, −q², comes from the isospin factor alone, so it is the same with the inverse for spin (by hand) |
+| `prop:nucleon-q-tensor-element` | It uses the same coproduct for spin and isospin. The inverse crossing commutes with that coproduct too, so its table does not change with the sign (by hand) |
+| `weak-axial-cabibbo-cayley`; Lean `NucleonCovariantAxial`; the audits of 5 December (`ga-np-folding-qwigner-eckart`) and 24 December (`weak-coupling-premises`) | They *assume* the opposite crossing, as the "mirror braid action", and that spin has the same q. They do not derive it; the audit of 24 December lists a derivation as open |
+| `cottingham-charge-sq-and-jucys-murphy-hyperfine` | It says that a second factor of rank two on each quark, with a crossing of its own, "is not derived" |
 | `prop:two-strand-hecke-exclusion-and-symmetric-channels` | It says itself that the exclusion channel is an external input and that spin-statistics is not derived |
 
 ## 2. What fixes it, and the premises
@@ -48,28 +54,35 @@ Premises:
 - (P3) their exchange picks up one factor, whichever way the symmetry is shared among the labels. This is N71's reason;
 - (P4) the colours of the three quarks of a nucleon are antisymmetric.
 
-P1 is new. P2 is a premise the paper names. P3 is used in the paper as a reason, not proved. P4 is the paper's.
+P1 and the inverse crossing are already assumed in `weak-axial-cabibbo-cayley`; new here is a reason for the sign, from P2 to P4. P2 is a premise the paper names. P3 is used in the paper as a reason, not proved. P4 is the paper's.
 
 From P4 the colour factor is the same for every pair, −q⁻¹ up to scale. P2 leaves (symmetric, symmetric) and (antisymmetric, antisymmetric) for
 isospin and spin. P3 asks (−t_F a_F)(−t_S a_S) = a_F a_S, that is t_F t_S = 1.
 
-**For three quarks** (by hand). The rule is the same as asking for a state of spin ½ and isospin ½ on which each crossing of neighbours is a number.
+**For three quarks** (by hand). A weaker condition is to ask for a state of spin ½ and isospin ½ on which each crossing of neighbours is a number.
+It allows two solutions, and exclusion picks one.
 On the two ways to reach spin ½, a crossing has the two factors with determinant −1 and trace s − s⁻¹ (scale r = 1, s the q of spin), and for isospin f − f⁻¹.
-Such a state ψ is an invertible 2 × 2 array, because a crossing of spins alone leaves no line fixed when [3] ≠ 0. So the action on spins is λ times the
-transposed inverse of the action on isospins. Comparing determinants gives λ² = 1, and traces give s − s⁻¹ = −λ(f − f⁻¹). For positive s and f:
+Such a state ψ is an invertible 2 × 2 array, because the two crossings of spins together leave no common line fixed when [3] ≠ 0. So the action on spins is λ times the
+transposed inverse of the action on isospins. Comparing determinants gives λ² = 1, and traces give s − s⁻¹ = −λ(f − f⁻¹). For positive s and f this leaves two cases,
+and in both the state exists by the Lean named:
 
 | λ | q of spin | Total sign at q = 1, with colour | |
 |---|---|---|---|
-| +1 | s = f⁻¹, the inverse crossing | −1, as exclusion asks | the nucleon of `OppositeCrossings.nucleon_fixed` (PR 22950) |
-| −1 | s = f, the same crossing | +1, against exclusion | `OppositeCrossings.same_minus` |
+| +1 | s = f⁻¹, the inverse crossing | −1, as exclusion asks | `NucleonCovariantAxial.mirror_fixed_one`, `mirror_fixed_two`, and unique by `mirror_fixed_unique` |
+| −1 | s = f, the same crossing | +1, against exclusion | `OppositeCrossings.same_minus` (PR 22950) |
 
 So both directions have a nucleon on which crossings are numbers. **Exclusion picks the inverse one.** At q = 1 it is the nucleon symmetric in spin and isospin
 together, which the quark model uses, and which `strand-spin-on-the-mixed-block` writes as a sum of e_j ⊗ e_j.
 
 **A consequence.** On this nucleon every crossing of its own strands acts by one number, colour included. The Borromean word has three
-crossings and three inverse crossings, so it acts as 1.
+crossings and three inverse crossings, so it acts as 1. For spin and isospin the audit of 5 December has this already.
 
-**What stays open.** Only the product t_F t_S is fixed. That isospin, and not spin, goes with colour is N71, whose stated reason leaves spin out.
+**What stays open.**
+
+- Inside a colour singlet only the product t_F t_S is fixed. That isospin, and not spin, goes with colour is N71, or follows if P3 is also asked of pairs
+  with antisymmetric isospin.
+- `NucleonCovariantAxial` inverts isospin where N71 makes spin the inverted one. The relative sign is the same, and its value is the same for both. The two should be
+  aligned if the change is made.
 
 ## 3. Draft of the change
 
@@ -77,7 +90,9 @@ For `def:fixed-strand-q-ilp`, if the owner wants it:
 
 > *Spin.* Each quark strand also carries a spin label S of rank two. A crossing of the word acts on S as the inverse crossing acts on the isospin label. The
 > constraints ask for non-negative block characters for the spin of the strands as well. That S crosses in this way is a choice; for two quarks with antisymmetric
-> colours it is the only one for which an exchange picks up one factor.
+> colours, and antisymmetric in all labels together, it is the only one for which an exchange picks up one factor.
+
+The full change is larger than this sentence: a spin label on each quark strand is a new named choice beside N71, and the quark strand W ⊠ F becomes W ⊠ F ⊠ S.
 
 With the same crossing as isospin the spin rows would repeat the isospin rows, and nothing would change. With the inverse crossing they are the isospin rows of the mirror word.
 
@@ -92,14 +107,14 @@ With the same crossing as isospin the spin rows would repeat the isospin rows, a
 | 1.28 | 1 / 1 | 192 / 128 | 22 / 6 |
 | 1.38 | 1 / 1 | 64 / 0 | 8 / 0 |
 
-- At the paper's q ≈ 1.11 no word is lost. For larger q the bonded pairs stop earlier.
+- At the paper's q ≈ 1.11 no word is lost. For larger q the pairs joined by two swaps stop earlier. Linked pairs, one swap and loops of three were not tested.
 - The cheapest state stays two nucleons apart, because crossings are compared first and the word apart passes the new rows.
 - Rows for each total spin and isospin *together* were not computed. If all rows of spin and of isospin are non-negative, so are their products.
 
 ## 4. What it means for a bond, and what it does not
 
 With t_F = q² and t_S = q⁻² a positive crossing of two nucleon labels acts on the deuteron kind (spin 1, isospin 0) by −q⁻² and on two neutrons (spin 0,
-isospin 1) by −q². The inverse crossing exchanges the two values. So for the bond 1 − T of the bond notes and q > 1:
+isospin 1) by −q², in the scale where a pair antisymmetric in both labels has factor 1. The inverse crossing exchanges the two values. So for the bond 1 − T of the bond notes and q > 1:
 
 - with T the positive crossing, two neutrons have the larger value, 1 + q² against 1 + q⁻²;
 - with T the inverse crossing, the deuteron has.
