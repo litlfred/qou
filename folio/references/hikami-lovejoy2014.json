@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hikami-lovejoy2014",
+  "type": "article",
+  "title": "Torus knots and quantum modular forms",
+  "author": [
+    {
+      "family": "Hikami",
+      "given": "Kazuhiro"
+    },
+    {
+      "family": "Lovejoy",
+      "given": "Jeremy"
+    }
+  ],
+  "publisher": "arXiv",
+  "URL": "https://arxiv.org/abs/1409.6243",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "note": "arXiv:1409.6243v1, read on arXiv 2027-01-02 (title, authors, date, equations (1.1) to (1.7)). Journal data not checked."
+}
