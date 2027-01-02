@@ -78,3 +78,53 @@ The twisted Dirac operator alone gives an invariant of the 2-3 move only through
 combination, and only at a flat connection. A turn around the new edge is seen, but the weight depends
 on a transport rule for solid cells that the book does not give. A rule for cells is the missing input.
 With it fixed, (2) would become a definite function of φ.
+
+## 5. Lean, parts A to C (owner: "go ahead and start to fromalize them", "prove on genreal QOU models")
+
+File `QOU/BraidsAndKnots/LegsKoszulSimplex.lean`: lean-direct, `-DautoImplicit=false`, exit 0, no `sorry`.
+
+**A. Legs (any ring, any finite set of letters).** Suppose "add" legs m_i and "remove" legs c_i satisfy
+the anticommutation relations (`CAR`). Then:
+- `legs_sum_sq`: (Σ(m_i + c_i))² = n;
+- `add_sq_zero`, `remove_sq_zero`: d² = 0 and ∂² = 0;
+- `add_remove_anticomm`: d∂ + ∂d = n;
+- `charge_comm`: a charge Q = Σ w_i (m_i c_i), which is a two-leg operator, with weights in any
+  commutative ring, satisfies [Q, m_j] = w_j m_j, so charge lines act as grading weights on the letters;
+- `CAR.twist`: a potential of units on the letters keeps all the relations.
+
+`exteriorCAR`: the exterior algebra of *any* module over a commutative ring is a model. The legs are
+left multiplication by ι(e_i) and contraction by d_i, with d_i(e_j) = δ_ij (Mathlib
+`CliffordAlgebra.contractLeft`). Hypotheses used: the relations only. For a general model, the letters
+are any finite family, for instance the degrees of a list of fundamental strands added up, and the
+weights are arbitrary. The Standard Model is one choice of list and weights. No q enters: the legs
+are exact at q = 1.
+
+**B. The simplex, and which operator it is.**
+- On Λ(V) with V free on the n corners, d = Σm_i is multiplication by θ = Σe_i. This is the simplicial
+  coboundary of the full simplex with the empty cell included, in the sign convention of the wedge.
+  ∂ = Σc_i is its adjoint in the orthonormal cell basis. So D = d + ∂ is the untwisted Hodge–Dirac
+  operator of the augmented simplex (`curved-hodge-dirac-square`, with the trivial connection), and
+  D² = n. This identification is stated in the file's docstring, not formalised as a chain isomorphism.
+- **It is not the same operator as `prop:koszul-dirac`.** The book's Koszul operator acts on
+  K_N = ⊕ S^p ⊗ Λ^j and gives (d + ∂)² = ⟨N⟩, the number N of strands in the degree at q = 1. The simplex
+  operator gives n, the number of corners, in every degree. The two agree on the multilinear part of
+  K_N, where each of the n letters occurs exactly once (so N = n): choosing which letters are exterior
+  is choosing a face. So they agree only in the count, on that part.
+- **Where the twist enters.** With edge transport, the component of d that adds corner i to the face S
+  picks up the transport between the bases of S and S ∪ {i}. For a transport that comes from a
+  potential on the corners, this is `CAR.twist` and nothing changes. Otherwise the relations fail by the
+  face turns: the Wilson term of §7 of the twisted-Dirac note.
+- **For a Hecke strand.** koszul-dirac gives ⟨N⟩ = r^(N−1)[N]_q, which depends on the degree N. The
+  relations of part A, which give a constant n, do not hold there. So the simplex picture does not
+  survive at q ≠ 1; only its count at q = 1 does.
+
+**C. Stokes for the new edge, abelian (phases in any additive commutative group).**
+- `bianchi`: every tetrahedron has F_bcd − F_acd + F_abd − F_abc = 0.
+- `turns_around_new_edge`: after the 2-3 move, the turns of the faces 134 and 234 differ from that of
+  034 by turns of the boundary faces 013, 014, 023, 024 only.
+- `turns_equal_of_boundary_flat`: if those boundary faces have turn 0, the three faces around edge 34
+  share one turn φ. That is exactly the background (b) of §2, where ΔT was a function of φ alone.
+- Not done: the non-abelian case. There the face turns must be transported to a common corner, and for
+  faces inside a solid cell the book gives no rule, the same missing rule as §2 item 4. The turns of the
+  two original tetrahedra add nothing in the abelian case: by `bianchi` their boundary turns sum to
+  zero identically.

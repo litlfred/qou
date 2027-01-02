@@ -18840,6 +18840,7 @@ import MathlibExt.TangentDerivations
 import MathlibExt.TangentTowerPolynomial
 import QOU.BraidsAndKnots.TwistedDiracPlaquette
 import QOU.BraidsAndKnots.ChargedSphereLevels
+import QOU.BraidsAndKnots.LegsKoszulSimplex
 import QOU.BraidsAndKnots.QuarticActionMasslessDirection
 import MathlibExt.VacuumFunctional
 import QOU.BraidsAndKnots.HalfTwistEveryItem
