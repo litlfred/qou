@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T16:55:36.199570+00:00",
-  "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+  "computedAt": "2027-01-02T19:52:20.082042+00:00",
+  "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -29,10 +29,10 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },

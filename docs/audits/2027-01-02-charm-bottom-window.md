@@ -114,3 +114,20 @@ No number, label or row moves.
   inputs there too).
 - Nothing on point gives a structural rule for an integer window of a $b$–$\tau$ boundary. In the
   literature the scale either comes from gauge unification (P2) or is read from data (the window).
+
+## Addendum: owner decision, 2027-01-02 19:00:57Z
+
+Decision `cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ`, option "Show the P2 arms, list every rung":
+"Rows show the readout your P2 premise gives (boundary at M_U) and list all five rungs; values move. Lean cited."
+Ruling: a less accurate derived route outranks a fitted one.
+
+Done on this branch, so the "no number moves" line above no longer holds:
+
+- The value point of the charm and bottom row is the `MU_Lambda_EWB_cubic` rung of the producer (b–τ, Clebsch and
+  charm locks at $M_U$). All five rungs are listed. No measured value takes part in the choice: P2 names $M_U$.
+- The strong-coupling row reads its $m_c$, $m_b$ thresholds from that rung. The κ̂ row reads its $m_b$ from it.
+- The coupled three-stage row no longer uses $k_U = 7$. Its value column, $\sin^2\theta_W$, does not depend on the
+  boundary. Its quark masses are read at $M_U$ with the Left–Right stage (`lr_three_stage_bidoublet_family`), and the
+  four boundary rungs that the coupled chain can carry ($k = 6, 7, 8$, $M_R$) are listed.
+- `scripts/selected_choices.py`: F19 is on no row. The rows stay Selected, because QLOCK and F2 remain.
+- Old page text is in fsh-guts under `retired-blocks/charm-bottom-window-2027-01-02/`.
