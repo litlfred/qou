@@ -225,24 +225,6 @@ export default chapter({
     }),
 
     section({
-      title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
-      label: "sec:kirchhoff-port-few-body-bbn",
-      blocks: [
-        "kirchhoff-port-few-body-bbn-intro",
-        "light-nuclei-v3-bond-deficit",
-        "light-nuclei-v3-bond-deficit-proof",
-        "kirchhoff-tellegen-ckm-light-binding",
-        "kirchhoff-tellegen-ckm-light-binding-proof",
-        "kirchhoff-tellegen-port-reduction-reading",
-        "kirchhoff-tellegen-light-binding-signs",
-        "deuteron-and-hall-post-three-body",
-        "deuteron-and-hall-post-three-body-proof",
-        "fujita-miyazawa-3n-bbn-qvalues",
-        "fujita-miyazawa-3n-bbn-qvalues-proof",
-      ],
-    }),
-
-    section({
       title: "Nuclear Binding Regimes and Magic Numbers",
       label: "sec:nuclear-binding",
       blocks: [
@@ -311,6 +293,10 @@ export default chapter({
         "port-cap-network-saturation-proof",
         "port-budget-neutral-nucleons",
         "port-budget-neutral-nucleons-proof",
+        "neutral-bonds-least-action",
+        "neutral-bonds-least-action-proof",
+        "gain-for-neutral-bonds",
+        "gain-for-neutral-bonds-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",

@@ -186,6 +186,8 @@ export default chapter({
         "exclusion-channel-distinct-level-minimum-proof",
         "q-plancherel-measure-conjugation-identities",
         "q-plancherel-measure-conjugation-identities-proof",
+        "growing-a-partition-one-box-at-a-time",
+        "growing-a-partition-one-box-at-a-time-proof",
         "q-hook-product-divides-q-factorial",
         "q-hook-product-divides-q-factorial-proof",
         "q-dimension-with-a-long-first-row",

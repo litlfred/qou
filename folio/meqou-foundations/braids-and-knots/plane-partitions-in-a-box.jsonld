@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-plane-partitions-in-a-box",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plane-partitions-in-a-box",
+  "kind": "proposition",
+  "title": "Plane partitions in a box",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-plane-partitions-in-a-box"
+  ],
+  "cites": [
+    "references/stanley1999",
+    "references/chapoton2016"
+  ],
+  "tags": [
+    "plane-partitions",
+    "q-ehrhart-polynomial",
+    "schur-polynomial",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mathlib.MacMahonBox.qEhrhart_grid",
+  "text": "plane-partitions-in-a-box.md",
+  "provenance": "authored"
+}
