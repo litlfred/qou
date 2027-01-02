@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T11:01:13.759387+00:00",
-  "commitSha": "7a5814b1e49c7f6748caf66319bea67ad77d90d2",
+  "computedAt": "2027-01-02T22:03:36.519764+00:00",
+  "commitSha": "950996ce9448962b89affb84538be29cb2679488",
   "assertions": [
     {
       "name": "delta_n2_shadow_price_varies_with_braid_word",
-      "computed": "0.122860513541673572906687068840484484125317494737211203991843",
+      "computed": "0.122860513541673572906687068840484484125317494737212470865082",
       "expected": "0.1228605135",
       "passed": true,
       "tolerance": "1e-8",
@@ -14,7 +14,7 @@
     },
     {
       "name": "phase_1_11_uniform_scalar_reproduced",
-      "computed": "1.01646425741680314366801280183407790457918122168370803480836",
+      "computed": "1.01646425741680314366801280183407790457918122168370835011183",
       "expected": "1.0165",
       "passed": true,
       "tolerance": "5e-5",
@@ -22,7 +22,7 @@
     },
     {
       "name": "proton_shadow_price_departs_from_uniform_scalar",
-      "computed": "0.291802601674186444799520139527126296015023424278908362750417",
+      "computed": "0.291802601674186444799520139527126296015023424278911393141110",
       "expected": "0.2918026017",
       "passed": true,
       "tolerance": "1e-8",
@@ -46,11 +46,11 @@
     },
     {
       "name": "solved_y_lambda_satisfy_markov_axioms_at_q0",
-      "computed": "7.24454326306136989400729543271023342454602495851131055166609e-71",
+      "computed": "8.60289512488537674913366332634340219164840463823218128010348e-71",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1e-30",
-      "source": "max residual of the three Markov axioms (Σy f=1, Σy χ(σ_1)=z, Σy χ(σ_1σ_2)=z²) at q_0 = 7.24454e-71; now computed at full-precision Q_MP, so the residual sits far below the 1e-30 tolerance — not the float64 floor and not a fitted band"
+      "source": "max residual of the three Markov axioms (Σy f=1, Σy χ(σ_1)=z, Σy χ(σ_1σ_2)=z²) at q_0 = 8.6029e-71; now computed at full-precision Q_MP, so the residual sits far below the 1e-30 tolerance — not the float64 floor and not a fitted band"
     },
     {
       "name": "ratio_proton_finite_and_positive",
@@ -60,11 +60,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 21,
   "computation": "delta-n2-lp-dual-extraction",
   "scriptFile": "delta_n2_lp_dual_extraction.py",
-  "scriptHash": "d8abc1b47c87",
-  "scriptCommitSha": "e8b4dea4ee4b1a0469126f92d786d9647a3b1c61",
+  "scriptHash": "4c0a8cc96f32",
+  "scriptCommitSha": "950996ce9448962b89affb84538be29cb2679488",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,14 +72,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -90,34 +91,34 @@
   "description": "Item 4b PROPER (LP-dual) — Δ_n² discharge via per-particle shadow-price extraction.  Computes u^{(Δ_n²)*}(β) = Σ_λ y_λ(q) · q^{c(λ)} · χ^λ(β) for the proton via the closed-form Markov-trace chain (Phase 1.6 / option_b_proton_mass_full_chain.py).  Verifies that Δ_n² is PARTICLE-DEPENDENT, not a uniform scalar — Phase 1.11's simplified discharge missed this.  Per term7-alpha5's prop:mass-formula-iterative-lp-dual, the proper formulation is m = Σ_l u^{(l)*}, where each u^{(l)*} carries the per-braid information.  Δ_n² is the saturated-shell limit at ℓ = n.  Confirms Item 2 (m_n via difference formula) is the framework-consistent closure.",
   "contentBlock": "conj:categorical-neutrality-saturated-shells",
   "parameters": {
-    "q_0": "1.10997858275138080759166909561076887987449912187357763605672"
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
     "y_lambda_at_q0": {
-      "(3,)": "0.501801408834643601062519567746824091886783732583269753578354",
-      "(2, 1)": "0.250900704417321800531259783873412045943391866291634876789177",
-      "(1, 1, 1)": "-0.00360281766928720212503913549364818377356746516653950715670809"
+      "(3,)": "0.501801408834643601062519567746824091886783732583269787550685",
+      "(2, 1)": "0.250900704417321800531259783873412045943391866291634893775343",
+      "(1, 1, 1)": "-0.00360281766928720212503913549364818377356746516653957510137088"
     },
     "q_to_c_at_q0": {
-      "(3,)": "1.36755183695138518796672402990936100071109752077276381077332",
+      "(3,)": "1.36755183695138518796672402990936100071109752077276787660591",
       "(2, 1)": "1.00000000000000000000000000000000000000000000000000000000000",
-      "(1, 1, 1)": "0.731233707549433674041352781095106426763989809329484398076866"
+      "(1, 1, 1)": "0.731233707549433674041352781095106426763989809329482224065060"
     },
     "chi_lambda_proton_at_q0": {
-      "(3,)": "3.15108842063097573113437369850435938970605994337703899955712",
-      "(2, 1)": "1.20348606650758251795492966142655003249046903865429883673542",
-      "(1, 1, 1)": "-0.317350663171730177371296737673006904305520865799688552791406"
+      "(3,)": "3.15108842063097573113437369850435938970605994337707335042513",
+      "(2, 1)": "1.20348606650758251795492966142655003249046903865431356107030",
+      "(1, 1, 1)": "-0.317350663171730177371296737673006904305520865799685093265906"
     },
-    "tr_M_proton_at_q0": "1.88431946725497502509029472310815626347249744177148556611060",
-    "tr_M_delta_n2_proton_at_q0": "2.46519271094967298106521716025813366894447099321486397775707",
-    "delta_n2_shadow_price_ratio_proton": "1.30826685909098958846753294136120420059420464596261639755878",
+    "tr_M_proton_at_q0": "1.88431946725497502509029472310815626347249744177150663436123",
+    "tr_M_delta_n2_proton_at_q0": "2.46519271094967298106521716025813366894447099321489784500778",
+    "delta_n2_shadow_price_ratio_proton": "1.30826685909098958846753294136120420059420464596261974325294",
     "interpretation": "u^{(Δ_n²)*}(β) is particle-dependent. The simplified Phase 1.11 discharge (uniform dim²-weighted ⟨q^{c(λ)}⟩ = 1.0165) made the neutron error 0.09 pp worse. The proper LP-dual extraction per term7-alpha5's formalism gives ratio_Δ_n²(p) ≠ ratio_Δ_n²(n), so a single scalar discharge cannot capture Δ_n²'s effect on p−n splitting. The neutron extraction requires a separate closed-form chain for the σ⁻¹-rich neutron braid word, which is naturally subsumed by Item 2's difference formula.",
-    "delta_n2_shadow_price_ratio_identity_braid": "1.18540634554931601556084587252071971646888715122540519356694",
-    "phase_1_11_uniform_dim2_weighted_scalar": "1.01646425741680314366801280183407790457918122168370803480836",
-    "braid_word_spread_of_shadow_price": "0.122860513541673572906687068840484484125317494737211203991843",
+    "delta_n2_shadow_price_ratio_identity_braid": "1.18540634554931601556084587252071971646888715122540727238786",
+    "phase_1_11_uniform_dim2_weighted_scalar": "1.01646425741680314366801280183407790457918122168370835011183",
+    "braid_word_spread_of_shadow_price": "0.122860513541673572906687068840484484125317494737212470865082",
     "lean_uniqueness_ref": {
       "generic": "qou:QOU.BraidKnot.@nucleus_uniqueness_closed (3*A)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },
