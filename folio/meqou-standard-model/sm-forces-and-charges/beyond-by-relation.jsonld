@@ -15,6 +15,7 @@
   "title": "Beyond the Standard Model: which assumption changes",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
     "papers/meqou-standard-model/blocks/prop-strands-joined",
     "papers/meqou-standard-model/blocks/prop-further-line",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",

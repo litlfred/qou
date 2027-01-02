@@ -5,6 +5,7 @@ Let $\mathbf{C}$ be an :refterm[$R$-linear]{#meqou-annexes:r-linear-category} [q
   $$
     \mathcal{G}^* \;\cong\; \Lambda^{\mathrm{odd}}(W_x \oplus V_y).
   $$
+  In addition, $V$ and $W$ are [bound to $L$](#meqou-foundations:def:bound-to-a-line) with the charges $y$ and $x$. This clause is an assumption of this paper.
 - **S2** *(Three generations, after Cabibbo, Kobayashi, Maskawa and Jarlskog)* The :refterm[matter object]{#sm-matter-object} $\mathcal{M}$ consists of three copies of the :refterm[generation object]{#sm-generation} $\mathcal{G}$, carrying the same strands $(V, W, L)$ and the same charge indices $(x, y)$:
   $$
     \mathcal{M} \;\cong\; \mathcal{G} \oplus \mathcal{G} \oplus \mathcal{G}.

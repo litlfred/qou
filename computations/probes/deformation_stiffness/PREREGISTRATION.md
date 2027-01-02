@@ -54,3 +54,29 @@ Owner card 2026-12-14 23:09Z: "Preregistered probe, both fixes". Written and com
 - **P19d.** No arm improves all three headline medians over K0 at once. This is the T18 compensation reading: arm_4's decay accuracy rests partly on the sign it uses.
 
 Diagnostic only: nothing is wired, and a change to production needs its own owner card.
+
+## Addendum 2 — T20: the proved deformation cost in today's production arm (2027-01-02)
+
+Written and committed before any T20 run.
+
+**Why again.** T19 (Addendum 1) is older than three changes of arm_4: the spherical floor max(shell(0), damped shell + deformation term)
+(owner, 2026-12-15), the production Q_β rows read from the binding table (owner card 2026-12-24), and the pairing at each nucleus's own mass
+number (owner card 2027-01-01). Its statement that Q_β does not see the deformation term holds only for the composite Q_β.
+
+**The rule, fixed without any measurement.** prop:quadrupole-axisymmetric-jet-shape-factors proves that the second-order quadrupole energy is
+E_def = ((2/5) E_s − (1/5) E_C) α₂², a cost when E_C < 2 E_s. With α₂² = (5/4π) β₂² its contribution to the binding is −(5/4π) C₂ β₂². arm_4 uses
++(5/8π) C₂ β₂² in its binding table and −(5/4π) C₂ β₂² in its composite Q_β. So one arm uses two different energies, and the second is the
+proved one. The Lean statement that the spherical floor cites also has the stiffness as a cost (k β*² + shellE(β*) ≤ shellE(0)).
+
+**Arms.** Only the deformation term in arm_4's binding table changes; β₂, β₄, damping, floor and everything else stay.
+- **K0:** production (control).
+- **Q:** quadrupole part −(5/4π) C₂ β₂²; hexadecapole part as in production.
+- **QH:** also the hexadecapole part as its full cost, −(9/4π) C₄ (β₄ comp)². Its coefficients 1 and 5/27 are the l = 4 case of the same
+  Bohr–Wheeler formula, cited and not proved here.
+
+**Reported:** binding, rest mass, Q_α, both Q_β readings, half-life (dex), Q_α of 208Pb, and how many bulk nuclei sit on the spherical floor.
+
+**Predictions.** (a) K0 reproduces the production witness. (b) The composite Q_β is the same in all arms. (c) Binding and Q_α get worse in Q.
+(d) Every bulk nucleus has a binding in Q no larger than in K0.
+
+The result does not decide the sign. It is reported so that the owner can see what the proved term costs. Nothing is wired.
