@@ -5,18 +5,24 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-three-calibration-inputs-sketch",
+  "@id": "papers/meqou-standard-model/blocks/rem-three-calibration-inputs-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:three-calibration-inputs-sketch",
-  "kind": "proof",
-  "title": "Necessity and independence of the three calibration inputs (sketch)",
+  "label": "rem:three-calibration-inputs-sketch",
+  "kind": "remark",
+  "title": "Why three calibration inputs (an argument, not a proof)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-calibration-inputs"
+    "papers/meqou-standard-model/blocks/rem-three-calibration-inputs"
   ],
-  "proofSketch": true,
+  "interprets": "papers/meqou-standard-model/blocks/rem-three-calibration-inputs",
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/cao-meyerhoff2001",
+    "references/kegel2024"
+  ],
   "text": "three-calibration-inputs-proof.md",
   "provenance": "authored"
 }

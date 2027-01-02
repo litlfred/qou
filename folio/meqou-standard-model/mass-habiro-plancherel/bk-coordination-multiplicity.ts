@@ -4,9 +4,9 @@ export default remark({
   label: "rem:bk-coordination-multiplicity",
   title:
     "The light-nucleus binding multiplicity is the coordination number of $\\mathcal{B}_K$",
-  interprets: "conj:binding-manybody-eq-jet-filtration",
+  interprets: "rem:binding-manybody-eq-jet-filtration",
   uses: [
-    "conj:binding-manybody-eq-jet-filtration",
+    "rem:binding-manybody-eq-jet-filtration",
     "rem:magic-A-binding-formula",
   ],
   cites: ["bezdek-reid2013", "hales-etal2010", "ame2020", "ame2020tables"],

@@ -13,6 +13,13 @@ Expected: c = 0 keeps only the identity word; every c >= 1 keeps nothing; writhe
 lies in [4c, 4c+2]. Controls: V = s0 s1^-1 is neutral, Sigma1 is not.
 This is a filter on braid words, not a numerical prediction; no q0 enters.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 from pathlib import Path
 
@@ -96,7 +103,7 @@ def main():
         "all_pass": ok,
     }
     (HERE / "climbing-family-neutral-exclusion.witness.json").write_text(
-        json.dumps(out, indent=1) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1) + "\n")
     print(json.dumps(checks, indent=1))
     print("ALL PASS" if ok else "FAIL")
     return 0 if ok else 1

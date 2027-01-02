@@ -1,5 +1,4 @@
 {
- "scriptFile": "q_parallel_transport.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "illustrative rational q in 1/phi < q < phi; q0 is not read",
@@ -44,5 +43,13 @@
    "kleinRadius2": "100/133",
    "areaDeg": "83.7324484102020766300085710862"
   }
- ]
+ ],
+ "scriptFile": "q_parallel_transport.py",
+ "scriptHash": "4d3f78140e5e",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:23.270126+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

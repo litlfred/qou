@@ -15,7 +15,7 @@
   "title": "Volume constraint forces $\\det(g_V) = 1$",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
-    "papers/meqou-foundations/blocks/thm-channel-ranks",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
     "papers/meqou-foundations/blocks/thm-su2-emergence"
   ],
   "proofs": [

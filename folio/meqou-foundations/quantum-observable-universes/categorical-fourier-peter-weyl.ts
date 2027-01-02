@@ -7,7 +7,8 @@ export default conjecture({
     validation: "not_checked",
   },
   title: "Peter–Weyl description of the categorical Fourier transform",
-  uses: ["def:categorical-fourier", "prop:categorical-fourier-exists", "def:quantum-observable-universe"],
+  tracking: ["qou-1zh7"],
+  uses: ["prop:quantum-integer-peter-weyl", "def:categorical-fourier", "prop:categorical-fourier-exists", "def:quantum-observable-universe"],
   cites: ["woronowicz1987"],
   tags: ["fourier", "peter-weyl", "conditional"],
   authorNotes: [

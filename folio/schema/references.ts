@@ -2356,6 +2356,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cho2013-optimistic" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
+  { id: "gruen2022-symmetric-r-matrix" },
   { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
@@ -2432,6 +2433,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "alvarez-gaume-moore-vafa1986" },
 
   { id: "futer-gueritaud-angled" },
+
+  { id: "marche2024-two-bridge-volume" },
 
   { id: "finkelstein2008" },
 
@@ -4002,6 +4005,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco1993-iii" },
   { id: "ohtsuki2002problems" },
   { id: "halverson1995" },
+  { id: "dipper-doty-stoll2013" },
+  { id: "dipper-doty-stoll2014" },
+  { id: "halverson1996" },
+  { id: "benkart-et-al1994" },
+  { id: "kosuda-murakami1993" },
   { id: "kim-kusner1993" },
   { id: "pemantle-wilson-melczer2024" },
   { id: "boden-shimoda2023" },
@@ -4132,6 +4140,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "lvovski2019" },
+  { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
   { id: "shum1994" },
   { id: "muger2003" },

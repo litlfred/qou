@@ -1,5 +1,4 @@
 {
- "scriptFile": "braid_word_doublet_least_action_probe.py",
  "preregistration": "docs/audits/2026-12-15-braid-word-per-chiral-fermion.md#part-4",
  "claims": {
   "A1": true,
@@ -142,5 +141,12 @@
  ],
  "allPassed": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "Laurent polynomials in a symbolic q with z kept symbolic; q is never evaluated, so q_0 is not read"
+ "q0AnchorReason": "Laurent polynomials in a symbolic q with z kept symbolic; q is never evaluated, so q_0 is not read",
+ "scriptFile": "braid_word_doublet_least_action_probe.py",
+ "scriptHash": "f959c3b6f157",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:58:38.957298+00:00",
+ "durationMs": 0
 }
