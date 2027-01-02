@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:30:23Z",
- "generatedBy": "preview-index.yml run 53284646451",
+ "generatedAt": "2027-01-02T10:34:39Z",
+ "generatedBy": "preview-index.yml run 53285235707",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,110 @@
  },
  "prs": [
   {
+   "number": 22807,
+   "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
+   "stage": "ready",
+   "labels": [],
+   "head": "c9828b2dd1760854f47cdb3f470ba876f07660da",
+   "branch": "claude/habiro-mass-theory-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:34:27Z",
+   "createdAt": "2027-01-02T10:23:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "80bc1116972893da89b5991ce1e33609614b6ce6",
+   "head": "9734dc9ea2c8ce6dd6d2840fee011112b3f65684",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:30:07Z",
+   "updatedAt": "2027-01-02T10:34:18Z",
    "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22816,
+   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "ff94d296ac63d54463638f16c7208f6c7e9c7a75",
+   "branch": "claude/foundations-bring-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:33:57Z",
+   "createdAt": "2027-01-02T10:33:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22815,
+   "title": "Fourth cut: the section on the composite atomic braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "8b76cdd15a1be9832d8dde6d2a3aafe785a73ec4",
+   "branch": "claude/move-atomic-braid-2027-01-02",
+   "updatedAt": "2027-01-02T10:33:06Z",
+   "createdAt": "2027-01-02T10:33:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22814,
+   "title": "Two paper pages on tensor powers with strands in both directions (qou-5dio, group 4)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a20bf51b6cf11870334b54b3027c3b9ebc7d36ca",
+   "branch": "claude/braids-knots-kg-backfill-4-2027-01-02",
+   "updatedAt": "2027-01-02T10:33:01Z",
+   "createdAt": "2027-01-02T10:33:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22813,
+   "title": "Mark seven Habiro and mass-theory conjectures as readings",
+   "stage": "ready",
+   "labels": [],
+   "head": "833bba5e2a9ad9c3dbf6f5215dac06cd46029dca",
+   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
+   "updatedAt": "2027-01-02T10:32:55Z",
+   "createdAt": "2027-01-02T10:32:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
+   "number": 22786,
+   "title": "Deformed-level pairing shell becomes a definition; confinement phases item 2 for generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "d9ea7050e597718826e59e5e8c42929b9b985c95",
+   "branch": "claude/pairing-shell-confinement-2027-01-02",
+   "updatedAt": "2027-01-02T10:32:11Z",
+   "createdAt": "2027-01-02T09:55:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22812,
+   "title": "What the causal past keeps: partners, joined strands, and the Planck factor",
+   "stage": "draft",
+   "labels": [],
+   "head": "00eba42aa2a98c81eb252c2b4d4aafeab5159239",
+   "branch": "claude/causal-past-partners-2027-01-02",
+   "updatedAt": "2027-01-02T10:32:00Z",
+   "createdAt": "2027-01-02T10:32:00Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -78,7 +174,7 @@
    "labels": [],
    "head": "bd5aea8d753d09df38c57ba3db86956e117b349a",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:30:07Z",
+   "updatedAt": "2027-01-02T10:30:30Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
@@ -156,33 +252,6 @@
    "thread": {}
   },
   {
-   "number": 22810,
-   "title": "Probe: the model's strong energy prefers quartet packing only up to A = 28 (the n_q premise fails at A = 32, 36)",
-   "stage": "ready",
-   "labels": [],
-   "head": "55b6378831c10adc8f03aaf9c2a39da451d95d39",
-   "branch": "claude/h1e0-packing-energy-2027-01-02",
-   "updatedAt": "2027-01-02T10:28:11Z",
-   "createdAt": "2027-01-02T10:28:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22798,
-   "title": "beans: verdicts on the particle and molecule conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "b9769aef716ada7f53e5e10119ed03f5f052c1f5",
-   "branch": "claude/beans-particle-molecule-2027-01-02",
-   "updatedAt": "2027-01-02T10:27:36Z",
-   "createdAt": "2027-01-02T10:09:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
-   }
-  },
-  {
    "number": 22801,
    "title": "Two pages: the curve y^2 = x^5 - 1 is not embedded in Bring's surface",
    "stage": "ready",
@@ -195,21 +264,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22807,
-   "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
-   "stage": "ready",
-   "labels": [],
-   "head": "bbabea2acce457e5575cbb657f4bbf65d9c6087c",
-   "branch": "claude/habiro-mass-theory-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:24:05Z",
-   "createdAt": "2027-01-02T10:23:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
    }
   },
   {
@@ -318,21 +372,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22786,
-   "title": "Deformed-level pairing shell becomes a definition; confinement phases item 2 for generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "c72ef7d463f3dbd37bb9ceb0363eef921bbe7268",
-   "branch": "claude/pairing-shell-confinement-2027-01-02",
-   "updatedAt": "2027-01-02T09:55:47Z",
-   "createdAt": "2027-01-02T09:55:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
