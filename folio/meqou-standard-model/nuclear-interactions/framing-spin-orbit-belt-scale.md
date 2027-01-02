@@ -9,7 +9,7 @@ isolating the exact $2\ell + 1$ Landé doublet $\ell$-dependence \cite{mayer1949
 $$
 (2\ell + 1)(2\ell + 3) - (2\ell - 1)(2\ell + 1) = 4(2\ell + 1) = 2(m_\ell + m_{\ell - 1}).
 $$
-Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occupancies and the equatorial-belt cumulative closures coincide termwise with $(2, 8, 20, 28, 50, 82, 126)$ ([shell-closure stability](#prop:shell-closure-stability), [demand-profile stability](#prop:demand-stability)).
+Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occupancies and the equatorial-belt cumulative closures coincide termwise with $(2, 8, 20, 28, 50, 82, 126)$ ([the arithmetic of the closures](#prop:shell-transition-knot)).
 3. *Energy-scale homogeneity and the exact $\bigl(\tfrac{41}{676}, \tfrac{4}{53}\bigr)$ zero-false-positive window.* Over any strict linearly ordered commutative ring, rescaling $(\omega, C, D) \mapsto (V_0 \omega, V_0 C, V_0 D)$ by any positive energy carrier $V_0 > 0$ multiplies all centroid-subtracted Nilsson splittings by $V_0$ while preserving both the seven-shell Mayer--Jensen intruder cone and the hexagonal zero-false-positive chamber across cumulative occupancy $\le 184$: closure ordering fixes neither $V_0$ nor its mass-number scaling. Over any strict ordered field $K$, every $(\omega, C, D)$ in the cumulative-$\le 184$ zero-false-positive chamber satisfies
 $$
 \frac{41}{676} < \frac{C}{\omega} < \frac{4}{53}, \qquad \frac{1}{53} < \frac{D}{\omega} < \frac{11}{430}.

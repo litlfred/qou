@@ -4,7 +4,7 @@ export default remark({
   label: "rem:b1-current-status",
   title:
     "The GS-depth / period-depth correspondence: what is theorem-level and what is open",
-  interprets: "meqou-standard-model:conj:gb-depth-period-correspondence",
+  interprets: "meqou-standard-model:def:depth-dictionary",
   uses: [
     "conj:b1-hyperbolic-rows-theorem",
     "meqou-geometry-and-mass:thm:joint-galois-braid-cells",

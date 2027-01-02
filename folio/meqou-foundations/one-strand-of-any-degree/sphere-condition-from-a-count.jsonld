@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-sphere-condition-from-a-count",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:sphere-condition-from-a-count",
+  "kind": "theorem",
+  "title": "For the glued octahedra the number of regions is enough",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-glued-octahedra-have-the-link-group"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-sphere-condition-from-a-count"
+  ],
+  "cites": [
+    "references/aschenbrenner-friedl-wilton2015",
+    "references/waldhausen1968",
+    "references/perelman2002",
+    "references/perelman2003",
+    "references/perelman2003-surgery",
+    "references/kim-kim-yoon2018"
+  ],
+  "tags": [
+    "link-diagram",
+    "gluing-equations",
+    "link-group",
+    "fundamental-group",
+    "euler-characteristic"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Gluing.link_group_of_count",
+  "text": "sphere-condition-from-a-count.md",
+  "provenance": "authored"
+}

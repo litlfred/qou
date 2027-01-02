@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:33.388894+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:27:44.224884+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "beta_3_eq_im_li3_i_eq_pi_cubed_over_32",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 41,
   "computation": "cl-n-l-value-decomposition",
   "scriptFile": "cl_n_l_value_decomposition.py",
   "scriptHash": "8489dff9a663",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,7 +43,7 @@
     "reproduce": "python3 -u computations/cl_n_l_value_decomposition.py"
   },
   "description": "Numerical verification at 50 dps that our framework's depth-n cyclotomic content decomposes into Dirichlet L-values. Concrete instance: beta(3) = L(chi_4, 3) = pi^3/32 derived constructively from Theorem A (prop:jonquiere-cyclotomic-tate-rationality) at (n, K) = (3, 4). Connects the graded-Mikusinski framework to classical analytic number theory (Dirichlet beta function and odd-character L-values). Also records the N = 5 case: Cl_3 values at zeta_5 generate the predicted (K-3)/2 = 1 dimensional genuinely-new content (plus zeta(3)-line), aligning with the L-value content of the 2 odd characters mod 5.",
-  "timestamp": "2026-12-30T20:04:33.334867+00:00",
+  "timestamp": "2027-01-02T16:27:43.455038+00:00",
   "precision_decimal_digits": 70,
   "beta_3_from_theorem_a": {
     "claim": "β(3) = Im Li_3(i) = π³/32",

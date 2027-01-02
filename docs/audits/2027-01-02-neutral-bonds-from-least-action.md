@@ -27,7 +27,8 @@ Bean qou-6ldx. Owner's remarks: "It wouldn't be stable in qILP" (14:38:36Z), "Do
 - **That bonds form.** With the number of moved strands free, no exchange at all costs least. What pays for a bond is open.
 - **If each bond earned the same gain whatever it carries**, the circle could win: it has 21 bonds and neutral bonds allow
   at most 10. So the gain has to belong to the exchanged strands, not to the bond.
-- **The q-ILP as defined.** It asks each particle's strands to close on themselves. That excludes every exchange of strands
+- **The q-ILP as defined** (at the time; changed later the same day, see
+  [the q-ILP with exchanges](2027-01-02-q-ilp-with-exchanges.md)). It asks each particle's strands to close on themselves. That excludes every exchange of strands
   between nucleons: the circle, and the neutral swaps too. In the 27 Dec audit "joined and neutral" means zero linking, with
   every strand returning to its own nucleon. So this result is not a statement about that q-ILP.
 - **The axioms.** S0 and S1 of the Standard Model do not give neutral bonds: the circle is a permutation of strands, so it

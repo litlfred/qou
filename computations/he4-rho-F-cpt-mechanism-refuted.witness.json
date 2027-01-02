@@ -1,8 +1,8 @@
 {
   "engine": "python (mpf 50 dps; reads ⁴He H₁₂ witness)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:17:29.558940+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T16:11:25.565778+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "alt_block_empty_cpt_doubling_refuted",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "he4-rho-F-cpt-mechanism-refuted",
   "scriptFile": "he4_rho_F_cpt_mechanism_refuted.py",
   "scriptHash": "3a8e3d130465",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,

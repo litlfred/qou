@@ -301,6 +301,8 @@ export default chapter({
         "coloured-jones-of-knots-at-one",
         "coloured-jones-of-knots-at-one-proof",
         "coloured-jones-twist-knots",
+        "recursions-for-the-first-twist-knots",
+        "recursions-for-the-first-twist-knots-proof",
         "bloch-class-of-twist-knots",
         "bloch-class-of-twist-knots-proof",
         "figure-eight-kashaev-habiro-reading",

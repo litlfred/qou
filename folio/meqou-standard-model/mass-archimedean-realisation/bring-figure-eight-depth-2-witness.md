@@ -1,12 +1,11 @@
-*This remark is a reading, not a result.* The equality $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is classical \cite{thurston1978}; the model-side statement that is proved is [the figure-eight row](#meqou-geometry-and-mass:prop:b1-figure-8-row-theorem). What is read in here is the middle term below: that this number is *the* depth-2 grouplike value of the [depth correspondence](#conj:gb-depth-period-correspondence), which is a conjecture. The 50-digit computation checks the arithmetic of the classical equality; it does not test the reading.
+*This remark is a reading, not a result.* The equality $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is classical \cite{thurston1978}; the model-side statement that is proved is [the figure-eight row](#meqou-geometry-and-mass:prop:b1-figure-8-row-theorem). What is read in here is the middle term below: that this number is *the* value of step 2 in the [depth dictionary](#def:depth-dictionary). The 50-digit computation checks the arithmetic of the classical equality; it does not test the reading.
 
 *The hyperbolic volume of the figure-8 knot $4_1$ embedded in
 Bring's genus-4 surface
 ([Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration))
 equals the standard-part of $2\,\mathrm{Im}\,\mathrm{Li}_2^q$ at the
 regular-ideal-tetrahedron shape parameter $z = e^{i\pi/3}$, the
-depth-2 grouplike value predicted by
-[GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence):*
+value of step 2 that the [depth dictionary](#def:depth-dictionary) assigns to it:*
 
 $$
   \mathrm{Vol}(S^3 \setminus 4_1)
@@ -64,9 +63,9 @@ the paper are consistent with the depth-2 reading:
 
 **Cross-reference: deeper-depth Bring instances (open)**
 
-The depth correspondence predicts analogous canonical witnesses at every depth:
+Values that could play the same role at other depths:
 
-| Depth | Bring object | Predicted std-image |
+| Depth | Bring object | Value |
 |---|---|---|
 | 2 | figure-8 in genus-4 ($4_1$) | $2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988\ldots$ (confirmed) |
 | 3 | $\mathrm{Li}_3$ at $\zeta_5$ ($S_5$-natural Bring root of unity) | $\mathrm{Cl}_3(2\pi/5) = \mathrm{Re}\,\mathrm{Li}_3(\zeta_5) \in \mathcal{P}_3/\mathcal{P}_2$; the imaginary part is [Tate-rational](#prop:bring-trilog-imaginary-tate-rational) |
