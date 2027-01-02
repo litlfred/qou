@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:02:04Z",
- "generatedBy": "preview-index.yml run 53321361160",
+ "generatedAt": "2027-01-02T16:05:19Z",
+ "generatedBy": "preview-index.yml run 53321571881",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,48 @@
  },
  "prs": [
   {
+   "number": 22933,
+   "title": "Counting a fold: ordered Stokes on two joined tetrahedra (note, check, Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "92585652b425d56bae15c13a79cd9cfaee1a689c",
+   "branch": "claude/fold-stokes-count-2027-01-02",
+   "updatedAt": "2027-01-02T16:04:29Z",
+   "createdAt": "2027-01-02T15:54:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2027-01-02T16:04:03Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d6c93ec986af3bd00c491aefb6ab4d7e36dd7634",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T16:03:39Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
    "number": 22924,
    "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
    "stage": "draft",
@@ -97,18 +139,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22927,
-   "title": "Quantum pressure with two braids: note, exact check, Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "4e3ad46c8ce4fcc0e45501cb23e06f389e6460c0",
-   "branch": "claude/pressure-two-braids-2027-01-02",
-   "updatedAt": "2027-01-02T15:59:27Z",
-   "createdAt": "2027-01-02T15:42:13Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22915,
@@ -161,33 +191,6 @@
    "branch": "claude/q-langlands-torus-2027-01-02",
    "updatedAt": "2027-01-02T15:55:38Z",
    "createdAt": "2027-01-02T15:55:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b7010a8a6b5d572dbe6d8e86d6b2e855b7402915",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T15:54:37Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22933,
-   "title": "Counting a fold: ordered Stokes on two joined tetrahedra (note, check, Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1a1e82328515a5c3bdc7edb5c829082b21e10ee3",
-   "branch": "claude/fold-stokes-count-2027-01-02",
-   "updatedAt": "2027-01-02T15:54:06Z",
-   "createdAt": "2027-01-02T15:54:06Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -373,21 +376,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2027-01-02T00:58:21Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21364,
