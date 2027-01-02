@@ -24,8 +24,8 @@ Follows `2027-01-02-where-a-length-enters.md` (#22905).
 1. **The strands do not require Bring's curve.** One step is proved: the sum of all letters is zero, by the charge relation of axiom S1. The other equations are chosen.
 2. **What the strands allow is a family.** For strands of degrees 3 and 2 it has two free parameters. Bring's curve is one member: the only one with 120 symmetries. The paper states that characterisation (Kimura). The extra symmetries exchange a colour letter with a weak letter, and the axioms do not have them.
 3. **The charges `L_i` enter as linear equations.** With `s` strands there are `s` minus (the number of independent lines) of them.
-4. **No page carries a period of a surface into the light of 3+1 dimensions.** The missing premise has a known form: a self-dual two-form on space times the surface. With it the period is the coupling, with no free scale.
-5. **Value: one period of order 1.** Excluded as the start of light, under the premises of the running. This does not depend on Bring: the conductance matrix of every closed surface has determinant 1.
+4. **No page carries a period of a surface into the light of 3+1 dimensions.** The missing premise has a known form: a two-form on space times the surface whose field strength is its own dual. With it the period is the coupling, with no free scale.
+5. **Value, for Bring only.** The two loops of the line have conductance 4.48 and 9.16. Both are excluded as the start of light, under the premises of the running. For every closed surface the conductance matrix has determinant 1. That excludes an *overall* strength, but not a large value in one direction on a thin surface.
 
 ## 3. From the datum to the curve
 
@@ -60,6 +60,8 @@ With `H` only, take `N = 5`, strands 3 and 2, and `p_1 = 0`. Let `h` be the sum 
 
 - Invariants of degree 2: `p_2(V_0)`, `p_2(W_0)`, `h²`. There is one coefficient for each of the three sectors. The three sectors can be rescaled separately, so every non-degenerate one can be brought to `p_2`. No parameter is left here.
 - Invariants of degree 3, modulo `h · p_2`: `h³`, `h p_2(V_0)`, `p_3(W_0)`. Up to a common factor, **two parameters** are left.
+
+An equation that only keeps its sign under `S_3 × S_2` adds nothing: in degrees 2 and 3 such a polynomial has a linear factor, so the curve is not smooth.
 
 So the whole freedom sits in the cubic, which is exactly the degree where matter says nothing. Bring is the point where the cubic is `(35/36) h³ + (5/2) h p_2(V_0) + p_3(W_0)`.
 
@@ -107,7 +109,7 @@ The disc-band surface of a closed braid needs a braid word. The datum has none. 
 
 No page has this step. The page closest to it, `rem:photon-ir-zero-mode-bring`, calls itself a reading, and divides the number of loops by an area. `def:em-coupling-bring-zero-mode` records a choice. I searched for a reduction over a surface and for a self-dual two-form on space times a surface, and found neither.
 
-**The missing premise, precisely.** *There is a two-form on (3+1)-dimensional space times the surface `Σ`, its field strength is its own dual, and its charges are whole numbers.* Then the field strength is a sum of (field on space) × (harmonic form on `Σ`). The coupling matrix of the resulting fields on space is the period matrix of `Σ`. In the unit of charge that goes with a loop, `1/α = Im τ`. The size of `Σ` drops out, so this premise would need no length. The construction is known: Verlinde, and Witten for a general surface.
+**The missing premise, precisely.** *There is a potential of degree two on (3+1)-dimensional space times the surface `Σ`. Its field strength, of degree three, is its own dual, and its charges are whole numbers.* Then the field strength is a sum of (field on space) × (harmonic one-form on `Σ`). The coupling matrix of the resulting fields on space is the period matrix of `Σ`. In the unit of charge that goes with a loop, `1/α` is the energy `E` of that loop. For a pair of loops that meet once this gives `1/Im τ` and `|τ|²/Im τ`. For a pair that meets `m` times it is `m` times as much. The size of `Σ` drops out, so this premise would need no length. The construction is known: Verlinde, and Witten for a general surface.
 
 Two warnings:
 
@@ -128,9 +130,30 @@ The genus, N76 and the product stay what they are on the pages: chosen.
 
 ## 7. Value, once
 
-From the page `generic-aether-hilbert-bring-genus-and-loop-koszul-comparison`: `Im τ_1 = 1.3392` and `Im τ_5 = 0.9334`. With the premise of section 5 this is `1/α` of order 1. For another loop on the same curve the number changes, and only its class under such changes has a meaning.
+*Corrected after the second reading. The first version took the period itself for the strength and missed the factor 6 below.*
 
-The running, with the full Standard Model, turns a start of order 1 into at most about 12 at the electron (manager's bound, from the running notes; I did not recompute it). **Excluded as the start of light**, under those premises. I stop here. No sum over loops or cells was tried, because no rule on the pages gives such a sum.
+**Which loops belong to the line.** They are the whole-number loops on which `S_3 × S_2` acts by the sign. They form a lattice of rank 2. Its two generators meet **6** times, not once (for the strand `V`: 2 times). So on the line the energy is 6 times the form with determinant 1. This was computed twice, by the second reader and here (`computations/probes/surface_of_the_strands/line_loops.py`, whole numbers only).
+
+**Which curve.** From the equations of section 3 with `h = 1` and `s = v²`, where `±v` are the two weak letters without their mean, the curve of the line is
+
+y² = −s (32 s³ + 640 s² + 250 s + 25)/8, with j = −121945/32.
+
+So `τ = 1/2 + 1.3392 i`, and `1.3392` is the `Im τ_1` on the page `generic-aether-hilbert-bring-genus-and-loop-koszul-comparison`.
+
+**The strength**, with the premise of section 5 and one of these loops as the unit of charge:
+
+| unit of charge | `1/α` at the start | at most, at the electron |
+|---|---|---|
+| first generator, `6/Im τ` | 4.48 | about 19 |
+| second generator, `6 |τ|²/Im τ` | 9.16 | about 29 |
+
+The last column is the inequality `1/α < (41/19) x₀ + R` of the note `2027-01-02-start-value-at-the-short-end.md` in #22925. `R` is about 9. It is not derived: it uses measured masses and the measured strength at the Z, and I take it from the second reader. The inequality assumes the full Standard Model at leading order.
+
+**Both are excluded as the start of light**, under those premises.
+
+**What is open in this.** No page says which loop is the unit of charge. Longer loops have larger energies, without a limit. So some loop comes near any wanted size, and picking one for its size would be a fit. I did not look for one. If the unit is instead the smallest share of the line in a loop of the whole surface, the two numbers are divided by 36.
+
+No sum over loops or cells was tried, because no rule on the pages gives such a sum.
 
 ## 8. What would make the curve needed
 
@@ -144,6 +167,7 @@ One of these would do it. None is on a page.
 
 - Lean: `QOU/StandardModel/LettersOfADatum.lean`, three theorems over every commutative ring. No division: the statements carry factors of 2.
 - The family count by two routes for strands 3 and 2. The other rows have one route only.
+- The factor 6 and the value of `j` in exact arithmetic, by two readers.
 - Not in Lean: uniqueness under `S_N`, the count `s − rank(c)`, `det E = 1`. The proofs are the short ones above.
 - The papers of Verlinde and Witten are cited for a known construction. I could not open their full text from here.
 
