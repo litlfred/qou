@@ -87,6 +87,20 @@ theorem dual_time_sign (t : ℤ → M) (lam u g : M)
   have h2 : g⁻¹ = g := mul_right_cancel h1
   rw [sq]; nth_rewrite 2 [← h2]; exact mul_inv_cancel g
 
+
+/-- **No root needed.** If the time of `L*` equals that of `L`, balance alone gives
+`t(1)² = λ` and `t(n) = t(1)^{n²}`: an edge of charge `n` costs exactly `n²` times the time of `L`. -/
+theorem line_time_square (t : ℤ → M) (lam : M) (h : ∀ a b, t (a + b) = t a * t b * lam ^ (a * b))
+    (hdual : t (-1) = t 1) : t 1 ^ 2 = lam ∧ ∀ n, t n = t 1 ^ (n ^ 2) := by
+  have h1 := h 1 (-1)
+  rw [show (1 : ℤ) + -1 = 0 by norm_num, time_zero t lam h, hdual, show (1 : ℤ) * -1 = -1 by norm_num,
+    zpow_neg_one] at h1
+  have hsq : t 1 ^ 2 = lam := by
+    rw [sq]; exact (mul_inv_eq_one.mp h1.symm)
+  refine ⟨hsq, fun n => ?_⟩
+  have := line_time t lam (t 1) 1 h hsq (one_mul _) n
+  simpa using this
+
 end LineTime
 
 section OneLoop
