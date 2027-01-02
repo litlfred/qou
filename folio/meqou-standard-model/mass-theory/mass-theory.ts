@@ -257,6 +257,7 @@ export default chapter({
         "vertex-factorisation-feynman-intro",
         "feynman-qou-dictionary",
         "feynman-classical-limit",
+        "feynman-classical-limit-reading",
         "feynman-qou-dictionary-table-data",
         "generic-qou-supertrace-diophantine-and-veltman",
         "generic-qou-supertrace-diophantine-and-veltman-proof",

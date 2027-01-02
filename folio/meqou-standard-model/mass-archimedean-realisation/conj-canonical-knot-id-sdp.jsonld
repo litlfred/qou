@@ -15,7 +15,7 @@
   "title": "Canonical knot identification for ${}^2$H, ${}^3$H, ${}^3$He from the confinement SDP",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-delta-max-uniform-bound",
-    "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro"
+    "papers/meqou-standard-model/blocks/rem-brane-tower-level-selection-reading"
   ],
   "tags": [
     "tier:E",

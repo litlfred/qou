@@ -6,7 +6,7 @@ This describes vacuum polarization. The photon temporarily resolves into a virtu
 
 **Virtual exchange as Skein resolution.**
 
-In the [Reidemeister mass invariance](#meqou-standard-model:conj:reidemeister-mass-invariance) framework, an R-II move models a virtual pair. The Skein resolution of this pair produces $(q - q^{-1}) \cdot L_0$. This perturbatively corrects the :refterm[crossing energy]{#meqou-standard-model:crossing-energy} without modifying knot type.
+In the [Reidemeister mass invariance](#meqou-standard-model:rem:reidemeister-mass-invariance) framework, an R-II move models a virtual pair. The Skein resolution of this pair produces $(q - q^{-1}) \cdot L_0$. This perturbatively corrects the :refterm[crossing energy]{#meqou-standard-model:crossing-energy} without modifying knot type.
 
 **Summary.**
 QOU realizations of QFT concepts are summarized in [Table: QFT concepts and their QOU brane-tower realizations](#tbl:vacuum-polarization-virtual-pairs-table-data). Virtual particles are invisible brane-tower excitations confined to the exceptional divisor.

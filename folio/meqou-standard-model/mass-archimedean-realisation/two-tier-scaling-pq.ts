@@ -7,7 +7,7 @@ export default remark({
   interprets: "rem:calibration-inputs",
   cites: ["codata2022"],
   uses: [
-    "conj:three-calibration-inputs",
+    "rem:three-calibration-inputs",
     "def:three-calibration-discipline",
     "meqou-geometry-and-mass:prop:markov-trace-axiomatic-closed-form",
     "rem:kashaev-volume-density",
