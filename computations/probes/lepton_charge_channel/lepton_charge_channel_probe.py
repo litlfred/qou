@@ -13,7 +13,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 S = lambda x: sp.factor(sp.simplify(x))
@@ -124,5 +124,5 @@ out["checks"] = [{"name": n, "pass": ok, "detail": d} for n, ok, d in checks]
 out["q0Anchor"] = "proton"
 out["q0Value"] = Q_50_DIGIT_STR
 out["q0AnchorReason"] = "q0 is read only for the labelled orientation values at the proton pin; the checks are exact in Q(q)"
-atomic_write_json("lepton-charge-channel.witness.json", out, indent=1, ensure_ascii=True)
+atomic_write_json("lepton-charge-channel.witness.json", _WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1, ensure_ascii=True)
 print(f"{sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass (FAIL on a prediction is a recorded outcome)")

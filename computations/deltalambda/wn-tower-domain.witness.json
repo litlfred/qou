@@ -74,9 +74,12 @@
  "passed": 3,
  "total": 3,
  "ms": 0,
- "engine": "python",
- "computedAt": "2026-12-22T18:38:16.257329+00:00",
  "scriptFile": "wlambda_binding_wn_tower_domain.py",
- "scriptHash": "e426f5059a7c",
- "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
+ "scriptHash": "ebeff3865e5d",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:33:07.825509+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
