@@ -7,10 +7,10 @@ def reflection(form):
     return [t*sp.eye(n)-sp.Matrix(n, n, lambda a, b: form[i, b] if a == i else 0) for i in range(n)]
 def relations(form, edges):
     G = reflection(form); n = form.rows; z = sp.zeros(n)
-    quad = all(((g-t*sp.eye(n))*(g+sp.eye(n))).expand() == z for g in G)
+    two_factors = all(((g-t*sp.eye(n))*(g+sp.eye(n))).expand() == z for g in G)
     br = all(((G[i]*G[j]*G[i]-G[j]*G[i]*G[j]) if (i, j) in edges else (G[i]*G[j]-G[j]*G[i])).expand() == z
              for i in range(n) for j in range(i+1, n))
-    return quad and br
+    return two_factors and br
 def form(edges, n, b=-1, c=-t):
     M = (1+t)*sp.eye(n)
     for i, j in edges: M[i, j] = b; M[j, i] = c
