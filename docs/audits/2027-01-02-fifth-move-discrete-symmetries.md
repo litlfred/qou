@@ -11,7 +11,7 @@ The section "Atomic Braid Mass: Discrete Symmetries and CPT Closure" of *Nuclear
 | `prop:type-b-fold-not-parity` with its proof | *Knots, Particles, and Confinement*, after the page on charge conjugation of braid words | a proved negative about the electron word; it says nothing about nuclei. Text unchanged |
 | `conj:c-from-color-flavor-swap` | speculations, shortened, still open (bean qou-abke) | it rests on colour weights that nobody has constructed |
 | `prop:isovector-chiral-residue` with its proof | speculations, as a short remark | its conclusion is arithmetic on an assumption; see below |
-| `prop:bar-involution-plancherel` with its proof | Recycle Bin; two sentences in `prop:q-plancherel-measure-conjugation-identities` keep the fact | the same symmetry of the same hook products stands there. The Lean theorem stays in the library, where eight files use it |
+| `prop:bar-involution-plancherel` with its proof | Recycle Bin; two sentences in `prop:q-plancherel-measure-conjugation-identities` keep the fact | the same symmetry of the same hook products stands there. Its Lean file stays in the library, where seven other files use its definitions |
 | `prop:mirror-baseline-cancellation` with its proof and Lean | Recycle Bin | counts crossings by an old rule; the rest is: a function of $Z + N$ does not change when $Z$ and $N$ are exchanged |
 | `rem:soft-confinement-at-q0` with its table | Recycle Bin | its numbers are wrong (below) |
 | section opening | Recycle Bin | |
