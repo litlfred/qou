@@ -45,7 +45,7 @@ With `3x + 2y = 0`, charges x of W and y of V, and the smallest integers (x, y) 
 
 1. **It is not `[9][10]`.** The highest power of q is 2 or 3, against 17.
 2. **No index can be `q[9][10]`.** An index with integer charges is unchanged by q -> 1/q. `q[9][10]` is not. So the
-   factor q cannot come from a trace form; it has to come from a crossing. The page used to take
+   factor q cannot come from a trace form. The page used to take
    it from the square of the singlet eigenvalue; since #22766 it states the factor as an assumption.
 3. **The scale is free.** Charges (mx, my) multiply I by m^2. The trace form fixes ratios of couplings, not
    one coupling, unless the overall coefficient of the action is also given. The datum does not give it.
@@ -155,8 +155,5 @@ factor was computed. Identifying the exponent with a coupling is itself an assum
 **Nothing changes.** Coherence and one scale produce powers of q and rational exponents, not a product of quantum integers. The argument
 of Part 1 still excludes an index. The electric crossing gives q^(3/4) per squared charge, not the single factor q.
 
-**To check on the page.** `prop:em-coupling-projection` takes the eigenvalues s and -1/s with s^2 = q, and a singlet that is a copy of the
-unit object through the volume pairing. If that pairing is natural for the crossing, a strand with eigenvalues `rho p`, `-rho/p` needs
-`rho^2 p = 1`. Here `rho^2 = 1` and p = s, up to a common sign, so this would force q = 1. With the natural scale the square on the singlet is
-`p^-3 = q^(-3/2)`, not `q^-1`. So the factor q in 1/alpha may depend on a normalisation that the volume form does not allow. I have
-not checked whether the page's A is meant to satisfy this; it needs an independent reading before any change.
+**The page.** An earlier version of this note asked whether the crossing values s and -1/s are compatible with a singlet that is a copy of the unit. They are not, unless q = 1.
+Since #22766 `prop:em-coupling-projection` says so and states the factor q as an assumption.

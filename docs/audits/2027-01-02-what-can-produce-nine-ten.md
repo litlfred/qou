@@ -40,8 +40,13 @@ is a unit divided by a multiple of [N+1].
 
 Proof in words: send q to a primitive root of unity of order 2(N+1). Every allowed division stays possible there, but [N+1] becomes 0.
 
-For N = 9: a coupling (unit)/([9][10]) is never the value of a closed diagram on at most nine strands whose projections need only the divisions by [2], ..., [9].
-This covers sums, traces and 6j symbols, whatever the degree of the strands. Either ten strands must occur, or one must divide by a trace that contains [10].
+For N = 9: a coupling (unit)/([9][10]) is never the value of an unnormalised closed diagram whose projections need only the divisions by [2], ..., [9]. Strands that all run in one direction, at most nine, are such a case.
+Two limits of this (found by the independent check):
+
+- **Normalised 6j symbols are not covered.** They divide by theta values, and these can contain [10] on nine strands. Example: a = b = 4, c = 1 in section 6 gives [8]/([2][3][9][10]), which is
+  a unit divided by [9][10], and no edge has more than nine strands. So the theorem does not exclude 1/([9][10]) from a normalised symbol. It does not select it either.
+- **Dual strands are not covered.** The top projection of r strands and s dual strands of degree k divides by [k+r+s-2] (hand): at degree 3, r + s = 9 already gives [10].
+
 
 - The lead said that traces on few strands contain only cyclotomic factors of low order. That holds for the divisions and for the
   quantum dimensions of simple parts, but not for traces in general: every Laurent polynomial, [10] too, is a combination of powers of q.
@@ -106,8 +111,9 @@ Apply Hom(S, -), S simple, to the complex of degree t, S^(t-2) ⊗ Λ² -> S^(t-
 [t] on the channel S^t and 1 on the channel S^(t-2), up to units. So the answer is no, for two reasons (hand):
 
 1. A torsion is fixed only up to a unit ±q^m, and q^-2 is such a unit.
-2. The double crossing is an automorphism of the middle term. It is 1 on the outer terms, so it does not extend to the complex. An automorphism that does extend has alternating determinant 1, because
-   the complex is exact.
+2. The double crossing is an automorphism of the middle term. Together with the double crossing on the outer terms, which is 1 there, it is not a map of the complex.
+   It does extend by other scalars: it is q^(t-1) on the channel S^t and q^-(t+1) on S^(t-2), so one can put these on the two outer terms. The alternating determinant is then 1, because
+   the complex is exact. So q^-2 does not appear.
 
 ## 10. What would close the gap
 

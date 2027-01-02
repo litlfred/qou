@@ -134,8 +134,8 @@ theorem inv_mul_succ {R : Type*} [CommRing R] {qi w wi a ai b bi : R} (hw : w * 
     (h : b = qi * a + w) : ai * bi = wi * ai - wi * qi * bi := by
   linear_combination (-ai * bi) * hw + wi * ai * hb - wi * qi * bi * ha - wi * ai * bi * h
 
-/-- **The boundary of a telescoping sum.** For an alternating pairing `β`, the terms `-2 β(x n, x (n-1) + x (n+1))` for `n = 2, …, N` add up to
-`-2 β(x N, x (N+1))` when `x 1 = 0`. With `x n` the class of `[n]` this is the boundary of the sum of the classes of `1/[n]²`. -/
+/-- **The boundary of a telescoping sum.** For an alternating pairing `β`, the terms `-2 β(x n, x (n-1) + x (n+1))` for `n = 2, …, N + 1` add up to
+`-2 β(x (N+1), x (N+2))` when `x 1 = 0`. With `x n` the class of `[n]` this is the boundary of the sum of the classes of `1/[n]²`. -/
 theorem sum_boundary {G H : Type*} [AddCommGroup G] [AddCommGroup H] (β : G →+ G →+ H) (alt : ∀ a b, β a b = -β b a)
     (x : ℕ → G) (h1 : x 1 = 0) (N : ℕ) :
     ∑ n ∈ range N, (-2 : ℤ) • β (x (n + 2)) (x (n + 1) + x (n + 3)) = (-2 : ℤ) • β (x (N + 1)) (x (N + 2)) := by
