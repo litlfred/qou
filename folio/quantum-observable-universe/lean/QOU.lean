@@ -18797,6 +18797,7 @@ import QOU.Transcendental.MathlibExt.SecondOrder
 import QOU.PreTranscription.T0PivotalTwist
 import QOU.PreTranscription.T0CharacterTwist
 import QOU.BraidsAndKnots.BorromeanCoreLeastAction
+import QOU.BraidsAndKnots.EllipticHallPentagon
 import HeckeTemperleyLieb.CupCapClosure
 import QOU.Transcendental.VolumeConjecture.Borromean
 import QOU.Transcendental.VolumeConjecture.HyperbolicVolume
