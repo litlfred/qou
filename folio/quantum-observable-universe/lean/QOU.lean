@@ -202,6 +202,8 @@ import BraidKnotOctonion.OS.LukacMeridian
 import BraidKnotOctonion.OS.LukacIdempotent
 import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.TorusOrbifoldCommute
+import MathlibExt.EquivariantNormaliser
+import MathlibExt.TriangleSmallRank
 import MathlibExt.CyclotomicTwoRigid
 import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
