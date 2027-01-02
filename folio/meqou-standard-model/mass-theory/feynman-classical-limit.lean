@@ -35,7 +35,7 @@ set_option autoImplicit false
 
 namespace QOU.FeynmanClassicalLimit.ConditionalAudit
 
-/-- **§3b-cond hypothesis class** for `conj:classical-limit-stpart`.
+/-- **§3b-cond hypothesis class** for the reading `rem:classical-limit-functor-question` (formerly `conj:classical-limit-stpart`).
 
     The classical-limit functor is the standard-part of evaluation at
     `q = 1 + ε`; in that limit the categorical trace degenerates so that
@@ -50,12 +50,12 @@ namespace QOU.FeynmanClassicalLimit.ConditionalAudit
     `⟨fun _ => 1, fun _ => rfl⟩` proves outright: a carrier that asserted
     nothing.) The full categorical degeneration is in
     `QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration`. -/
--- Ref: [leitner2026] conj:classical-limit-stpart
+-- Ref: [leitner2026] rem:classical-limit-functor-question
 class ClassicalLimitStpart (jones : ℕ → ℝ → ℝ) : Prop where
   /-- In the `q → 1` limit every knot's Jones value collapses to `1`. -/
   jones_trivial_at_one : ∀ K : ℕ, jones K 1 = 1
 
-/-- **Conditional on `conj:classical-limit-stpart`.** At `q = 1` the
+/-- **Conditional on `rem:classical-limit-functor-question`.** At `q = 1` the
     Jones evaluator cannot distinguish two knots. Derived from the class
     hypothesis (both values equal `1`), not assumed. -/
 theorem feynman_classical_limit_g3_conditional (jones : ℕ → ℝ → ℝ)

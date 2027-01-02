@@ -1,4 +1,4 @@
-**Conditional on [Classical-limit functor as standard-part of evaluation at $q = 1 + \varepsilon$](#meqou-annexes:conj:classical-limit-stpart).**
+**Conditional on reading the classical limit as a standard part at $q = 1 + \varepsilon$ ([the reading and what it lacks](#meqou-annexes:rem:classical-limit-functor-question)); the case of rational structure constants is [proved](#meqou-annexes:prop:classical-limit-stpart).**
 *In the $q \to 1$ limit of the categorical trace, the following degenerations occur:*
 
 $$

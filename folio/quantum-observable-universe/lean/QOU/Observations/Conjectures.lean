@@ -32,7 +32,7 @@ identity-placeholder degeneracies), paired with:
   genuinely open over `opaque` QOU functionals.
 - **`BigBangHeatDeath K obsMass epsOmega`**: proves unconditionally the rational endpoint laws for
   `c_q = (q - 1)⁻¹` and `ℏ_q = 1 - q⁻¹` at `1 + ε` and `ω`; encodes transfinite `epsOmega`
-  (`0 < epsOmega ∧ ∀ n, epsOmega * ω^n < 1`), Big-Bang / Heat-Death standard parts (`0` vs `1`),
+  (`0 < epsOmega ∧ ∀ n, epsOmega * ω^n < 1`), heat-death / Big-Bang standard parts (`0` vs `1`),
   and finite-`ε` approximation; derives `epsOmega < ε^n`, `st(obsMass(1 + ε)) = 0`, and endpoint
   separation (refuting all constant observables).
 - **`HahnSubstrate K massJet surrealMass`**: distinct from `BigBangHeatDeath`; constrains a formal
@@ -100,7 +100,8 @@ class InfinitesimalObservability where
       QOU_ObservabilityNorm SQ ≠ 0
       ∧ SurrealField.IsInfinitesimal (QOU_ObservabilityNorm SQ)
 
-/-- **Conjecture: $\varepsilon$-vacuum normalisation (`conj:vacuum-epsilon`).** -/
+/-- **$\varepsilon$-vacuum normalisation** (reading recorded in `rem:vacuum-epsilon`, formerly
+`conj:vacuum-epsilon`; the block no longer cites this class). -/
 class VacuumEpsilon' where
   exists_epsilon_vacuum :
     ∃ (SQ : QOU_Surreal K),
@@ -203,7 +204,7 @@ theorem rational_bigBang_heatDeath_endpoints :
     SurrealField.IsInfinitesimal (surrealCausalSpeed (omegaSurreal K)) ∧
     standardPart (surrealCausalSpeed (omegaSurreal K)) = 0 ∧
     standardPart (hbarQ (omegaSurreal K)) = 1 := by
-  have hc_bb : surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K :=
+  have hc_hd : surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K :=
     c_q_eq_omega_at_one_plus_epsilon K
   have h1eps_pos : (0 : K) < 1 + epsilonSurreal K := by
     linarith [epsilonSurreal_pos K]
@@ -255,24 +256,26 @@ theorem rational_bigBang_heatDeath_endpoints :
       rw [hd]
       exact neg_epsilonSurreal_isInfinitesimal K
     exact (isFinite_decomposition hfin).unique (standardPart_spec hfin) hinf
-  exact ⟨hc_bb, fun n => hc_bb ▸ omegaSurreal_gt_natCast K n,
+  exact ⟨hc_hd, fun n => hc_hd ▸ omegaSurreal_gt_natCast K n,
     standardPart_of_infinitesimal hhbar_bb_inf, hc_hd_inf,
     standardPart_of_infinitesimal hc_hd_inf, hhbar_hd_st⟩
 
 /-- **Upgraded `BigBangHeatDeath` (`appendix-surreals/bigbang-heatdeath.md` items 1–4):**
-For a `q`-parameterized observable functor `obsMass : K → K` and transfinite Big-Bang scale
-`epsOmega : K` (modeling `ε^ω`, strictly below every finite power `ε^n = ω^{-n}`):
+For a `q`-parameterized observable functor `obsMass : K → K` and transfinite heat-death scale
+`epsOmega : K` (modeling `ε^ω`, strictly below every finite power `ε^n = ω^{-n}`). The names
+follow the block: heat death is the endpoint `q → 1⁺`, the Big Bang is the endpoint `q = ω`
+(before 2027-01-01 the two field names were the other way round):
 1. `0 < epsOmega` and `∀ n : ℕ, epsOmega * ω^n < 1`;
-2. Big-Bang endpoint (`q = 1 + epsOmega`) is finite with massless standard part `0`;
-3. Heat-Death endpoint (`q = ω`) is finite with unit-saturated standard part `1`;
-4. Every positive infinitesimal `δ` approximates the Big-Bang endpoint up to an infinitesimal. -/
+2. Heat-death endpoint (`q = 1 + epsOmega`) is finite with massless standard part `0`;
+3. Big-Bang endpoint (`q = ω`) is finite with unit-saturated standard part `1`;
+4. Every positive infinitesimal `δ` approximates the heat-death endpoint up to an infinitesimal. -/
 class BigBangHeatDeath (obsMass : K → K) (epsOmega : K) : Prop where
   epsOmega_pos : 0 < epsOmega
   epsOmega_transfinite_small : ∀ n : ℕ, epsOmega * (omegaSurreal K) ^ n < 1
-  bigBang_isFinite : SurrealField.IsFinite (obsMass (1 + epsOmega))
-  bigBang_st_zero : standardPart (obsMass (1 + epsOmega)) = 0
-  heatDeath_isFinite : SurrealField.IsFinite (obsMass (omegaSurreal K))
-  heatDeath_st_one : standardPart (obsMass (omegaSurreal K)) = 1
+  heatDeath_isFinite : SurrealField.IsFinite (obsMass (1 + epsOmega))
+  heatDeath_st_zero : standardPart (obsMass (1 + epsOmega)) = 0
+  bigBang_isFinite : SurrealField.IsFinite (obsMass (omegaSurreal K))
+  bigBang_st_one : standardPart (obsMass (omegaSurreal K)) = 1
   intermediate_approx :
     ∀ δ : K, 0 < δ → SurrealField.IsInfinitesimal δ →
       SurrealField.IsInfinitesimal (obsMass (1 + δ) - obsMass (1 + epsOmega))
@@ -300,11 +303,11 @@ theorem BigBangHeatDeath.one_plus_epsilon_st_zero
   have hdiff := h.intermediate_approx (epsilonSurreal K)
     (epsilonSurreal_pos K) (epsilonSurreal_isInfinitesimal K)
   have hfin : SurrealField.IsFinite (obsMass (1 + epsilonSurreal K)) := by
-    have hs := h.bigBang_isFinite.add hdiff.isFinite
+    have hs := h.heatDeath_isFinite.add hdiff.isFinite
     have heq : obsMass (1 + epsOmega) + (obsMass (1 + epsilonSurreal K) - obsMass (1 + epsOmega)) =
         obsMass (1 + epsilonSurreal K) := by ring
     rwa [heq] at hs
-  rw [standardPart_eq_of_isClose hfin h.bigBang_isFinite hdiff, h.bigBang_st_zero]
+  rw [standardPart_eq_of_isClose hfin h.heatDeath_isFinite hdiff, h.heatDeath_st_zero]
 
 /-- **Derived Endpoint Separation & Constant-Observable Refutation:** -/
 theorem BigBangHeatDeath.endpoints_ne
@@ -312,7 +315,7 @@ theorem BigBangHeatDeath.endpoints_ne
     obsMass (1 + epsOmega) ≠ obsMass (omegaSurreal K) := by
   intro heq
   have hst := congrArg standardPart heq
-  rw [h.bigBang_st_zero, h.heatDeath_st_one] at hst
+  rw [h.heatDeath_st_zero, h.bigBang_st_one] at hst
   exact zero_ne_one hst
 
 theorem BigBangHeatDeath.not_of_const (c epsOmega : K) :
