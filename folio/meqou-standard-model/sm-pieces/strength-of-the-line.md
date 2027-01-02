@@ -11,7 +11,10 @@ $$
 $$
 3. *There the charged strands $V_y$ and $W_x$ are bound to $L$ as soon as they cross themselves with one scale.*
 4. *The clause on the line can be met, and it does not follow from the other axioms. Let $\sigma$ and $\mu$ be units of a field that are not roots of unity, and $m \neq 0$. Then there is a quantum observable universe with strands and a line that satisfy S0, S1 without the clause, and S2, in which $q = \sigma^6$ and $L$ crosses itself by $\mu$. If $\sigma = \mu^{5m^2}$, then $V$ and $W$ are bound to $L$. Otherwise the scales of $V_y$ and $W_x$ are different. The [carriers](#meqou-foundations:def:strand-force) of $V$ and $W$ are not part of this statement.*
+5. *Let $q$ and $\mu$ be positive real numbers. Then $V$ and $W$ are bound to $L$ exactly when, on its exterior states, the connecting strand $V_y \otimes W_x^{*}$ crosses itself by $-1$. This holds for all degrees $d$ and $e$.*
 
 **What it says.** Before the clause there were two free numbers, $q$ and $\mu$. Now $\mu$ is a root of $q$, and only the choice of the root is free. By item 1 the scale $s$ is the one that a single strand of degree $d + e$ with trivial determinant would have, but no such strand is assumed. For $d = e$ the charges are opposite and the two self-crossings agree for every $\mu$. There only the unlike strands fix the line.
+
+**The connecting strand.** Item 5 says in another way what being bound means. The connecting strand is made of one $V_y$ and one dual $W_x$, so it leads from one of the two strands to the other. When $V$ and $W$ are bound to $L$, two of them in an exterior state change only their sign when they cross, and nothing of $q$ or $\mu$ is left over. The connecting strand is not one of the states of a generation.
 
 **Roots.** The ring has to contain the root. In the Standard Model $q$ is the thirtieth power of the unit $\mu^{m^2}$. That unit and $\mu$ itself are fixed by $q$ only up to a root of unity.

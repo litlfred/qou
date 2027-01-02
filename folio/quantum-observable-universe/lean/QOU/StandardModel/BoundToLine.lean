@@ -9,6 +9,8 @@ import QOU.StandardModel.MatterWithoutRoots
 
 * `bound_scales`: two strands of degrees `d`, `e` with trivial volumes and the charges `e m`, `-d m`. If they are bound to a line that crosses itself
   by `u`, then `(s ^ (d + e) * q) ^ 2 = 1` and `u ^ (2 d e (d + e) m²) = q ^ 2`. For `d + e` odd the squares can be left out.
+* `bound_iff_connecting`: without torsion, being bound says that a letter of one strand and a dual letter of the other, put together, cross with
+  nothing left over.
 * `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` has infinite order and `q ^ 2 ≠ 1`.
 * `bound_of_one_scale`: in the Standard Model, one scale for the two self-crossings is enough.
 * `BoundAxioms`: the axioms of the Standard Model with the clause that `V` and `W` are bound to `L`.
@@ -75,6 +77,47 @@ theorem bound_scales {r r' q u s : G} {d e : ℕ} {m : ℤ} (hr : r ^ d * q = 1)
     rwa [hn, pow_succ, pow_mul, z2, one_pow, one_mul] at zz
   exact ⟨by rw [key, z1, one_pow], by rw [← zd, z1, one_pow, one_mul]⟩
 
+/-- **Bound is the same as a neutral connecting pair.** `s`, `s'` are the self-crossing scales of the two charged strands and `T` is their full turn.
+The strand made of one and the dual of the other crosses itself by `s s' T⁻¹` times the two crossings of the letters. This factor is `1`
+exactly if `s = s'` and `T = s ^ 2`. The group has no torsion, for example the positive numbers. -/
+theorem bound_iff_connecting [IsMulTorsionFree G] {r r' q u : G} {d e : ℕ} (m : ℤ) (hd : d ≠ 0) (he : e ≠ 0)
+    (hr : r ^ d * q = 1) (hr' : r' ^ e * q = 1) :
+    (r * u ^ ((e * m : ℤ) ^ 2)) * (r' * u ^ ((-(d * m) : ℤ) ^ 2)) = (u ^ ((e * m : ℤ) * -(d * m))) ^ 2 ↔
+      r * u ^ ((e * m : ℤ) ^ 2) = r' * u ^ ((-(d * m) : ℤ) ^ 2) ∧
+        (u ^ ((e * m : ℤ) * -(d * m))) ^ 2 = (r * u ^ ((e * m : ℤ) ^ 2)) ^ 2 := by
+  obtain ⟨M, hM⟩ : ∃ M, M = u ^ (m ^ 2) := ⟨_, rfl⟩
+  have p : ∀ n : ℤ, u ^ (n * m ^ 2) = M ^ n := fun n => by rw [hM, ← zpow_mul, mul_comm]
+  have e₁ : u ^ ((e * m : ℤ) ^ 2) = M ^ (e ^ 2) := by
+    rw [← zpow_natCast, ← p]; congr 1; push_cast; ring
+  have e₂ : u ^ ((-(d * m) : ℤ) ^ 2) = M ^ (d ^ 2) := by
+    rw [← zpow_natCast, ← p]; congr 1; push_cast; ring
+  have e₃ : u ^ ((e * m : ℤ) * -(d * m)) = (M ^ (d * e))⁻¹ := by
+    rw [← zpow_natCast, ← zpow_neg, ← p]; congr 1; push_cast; ring
+  rw [e₁, e₂, e₃]
+  refine ⟨fun h => ?_, fun ⟨h, h'⟩ => by rw [← h, h']; exact (pow_two _).symm⟩
+  have h1 : r * r' * M ^ ((d + e) ^ 2) = 1 := by
+    have : r * r' * M ^ ((d + e) ^ 2) = (r * M ^ e ^ 2 * (r' * M ^ d ^ 2)) * (M ^ (d * e)) ^ 2 := by
+      rw [show (d + e) ^ 2 = e ^ 2 + d ^ 2 + d * e * 2 by ring, pow_add, pow_add, pow_mul M (d * e)]
+      simp only [mul_assoc, mul_comm, mul_left_comm]
+    rw [this, h, inv_pow, inv_mul_cancel]
+  have rd : r ^ d = q⁻¹ := eq_inv_of_mul_eq_one_left hr
+  have re : r' ^ e = q⁻¹ := eq_inv_of_mul_eq_one_left hr'
+  have h2 : (M ^ (d * e * (d + e))) ^ (d + e) = q ^ (d + e) := by
+    have a : (r * r' * M ^ ((d + e) ^ 2)) ^ (d * e) = (r ^ d) ^ e * (r' ^ e) ^ d * (M ^ (d * e * (d + e))) ^ (d + e) := by
+      rw [mul_pow, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul, mul_comm e d]; congr 2; ring
+    rw [h1, one_pow, rd, re, ← pow_add, inv_pow, add_comm e d] at a
+    exact (inv_mul_eq_one.1 a.symm).symm
+  have h3 : M ^ (d * e * (d + e)) = q := IsMulTorsionFree.eq_of_pow_eq_pow_of_commute (by omega) (Commute.all _ _) h2
+  have x : r = (M ^ (e * (d + e)))⁻¹ := IsMulTorsionFree.eq_of_pow_eq_pow_of_commute hd (Commute.all _ _) (by
+    rw [rd, ← h3, inv_pow, ← pow_mul]; congr 2; ring)
+  have x' : r' = (M ^ (d * (d + e)))⁻¹ := IsMulTorsionFree.eq_of_pow_eq_pow_of_commute he (Commute.all _ _) (by
+    rw [re, ← h3, inv_pow, ← pow_mul]; congr 2; ring)
+  have y : r * M ^ e ^ 2 = (M ^ (d * e))⁻¹ := by
+    rw [x, show e * (d + e) = d * e + e ^ 2 by ring, pow_add, mul_inv, inv_mul_cancel_right]
+  have y' : r' * M ^ d ^ 2 = (M ^ (d * e))⁻¹ := by
+    rw [x', show d * (d + e) = d * e + d ^ 2 by ring, pow_add, mul_inv, inv_mul_cancel_right]
+  exact ⟨y.trans y'.symm, by rw [y]⟩
+
 /-- **Three strands are never bound** to a line, if their volumes are trivial and their whole charge is zero. Here `d i`, `r i`, `y i` are the
 degrees, the scales and the charges, `u` has infinite order, and `q ^ 2 ≠ 1`. -/
 theorem three_bound {u s q : G} (r : Fin 3 → G) (d : Fin 3 → ℕ) (y : Fin 3 → ℤ) (hu : ∀ n : ℤ, u ^ n = 1 → n = 0) (hq : q ^ 2 ≠ 1)
@@ -109,6 +152,15 @@ theorem three_bound {u s q : G} (r : Fin 3 → G) (d : Fin 3 → ℕ) (y : Fin 3
     _ = 1 := by rw [volume, ← t01, one_pow, one_pow, inv_one, mul_one]
 
 end Units
+
+/-- **The numbers of the exchange reading**, without fractions. Isospin crosses by `q ^ (2 T T')` and hypercharge by `q ^ (κ Y Y')`, where
+`1 / κ = 1 / 2 + 1 / 3`. Then `c`, with `1 / c = 1 / 2 + 1 / κ`, belongs to the electric charge, and `x = c / 2` is the squared sine of the weak
+angle. So `κ = 6 / 5`, `c = 3 / 4` and `x = 3 / 8`. -/
+theorem exchange_numbers {R : Type*} [CommRing R] [IsDomain R] [CharZero R] {κ c x : R} (hκ : κ * (2 + 3) = 2 * 3) (hc : c * (κ + 2) = 2 * κ)
+    (hx : 2 * x = c) : 5 * κ = 6 ∧ 4 * c = 3 ∧ 8 * x = 3 := by
+  have h4 : (4 : R) ≠ 0 := by norm_num
+  have b : 4 * c = 3 := mul_left_cancel₀ h4 (by linear_combination 5 * hc + (2 - c) * hκ)
+  exact ⟨by linear_combination hκ, b, by linear_combination 4 * hx + b⟩
 
 universe v u w
 
