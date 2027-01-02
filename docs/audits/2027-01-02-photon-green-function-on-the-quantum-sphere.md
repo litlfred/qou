@@ -94,4 +94,8 @@ W_j = r^{j+1} the Haar weight beyond link j:
 - **Same classical point:** G(0, 0) = (1 − r) Σ_j (1 − r^{j+1}) diverges; each link adds 1 − r in the
   limit, which is the term 1 − q⁻² of §2.
 
-So −q⁻² is proved by hand. A Lean target: the identity above is a ring identity per m, with [m] as sums.
+So −q⁻² is proved by hand **up to one exchange of limits** (checker). The sum over links is the inverse
+operator. The sum over levels equals it because the polynomials are dense, the places being bounded. But
+the place 0 is a limit of places and carries no weight, so one also needs the level sum to converge there
+uniformly enough to pass to the limit. The numbers show fast alternating convergence (§2). A written proof
+must add that step. A Lean target: the identity above is a ring identity per m, with [m] as sums.
