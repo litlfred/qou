@@ -6200,6 +6200,7 @@ import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Nuclear.QuartetBondSumHalf
 import QOU.Nuclear.QuartetCellShareInvariant
 import QOU.Nuclear.QuartetCellTwoEnded
+import QOU.Nuclear.QuartetClosedReadout
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure

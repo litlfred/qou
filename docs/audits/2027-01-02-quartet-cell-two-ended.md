@@ -1,7 +1,7 @@
 # The size of the quartet cell term, from rules the model already has (bean qou-h1e0)
 
 Date 2027-01-02. After Carl's "keep deriving.  formalize and close gaps" (2027-01-02 01:19:56Z). Lean:
-`QOU/Nuclear/QuartetCellTwoEnded.lean`, no `sorry`, commutative ring, no measured value.
+`QOU/Nuclear/QuartetCellTwoEnded.lean` and `QuartetClosedReadout.lean`, no `sorry`, commutative ring, no measured value.
 
 ## Question
 `def:quartet-cell-term` gives each complete spin–isospin quartet the energy w₄ with 2w₄ = (4 + 2w)b: half the pair
@@ -30,6 +30,16 @@ both ends; (3) the bonds of a complete quartet are read on the four-strand vacuu
 
 So the size of the cell term is not a separate choice once (1) and (2) are taken. What is left is rule (3), a yes or no:
 which bonds are read closed.
+
+## The readout is unique, and the closing rule is independent
+Lean: `QOU/Nuclear/QuartetClosedReadout.lean`, no `sorry`, commutative ring.
+- Rule (3) reads the bonds with the trace. That is not a further choice: a linear functional on the maps of the
+  four-strand vacuum module that does not change under braiding and is 1 on the identity is half of the trace, for
+  every unit q (`two_mul_readout`).
+- Without rule (3) itself, the premises are: a cell that is not read closed has the bulk share, and only a cell of
+  weight zero may be read closed. Then a complete quartet has the bulk share or the share 1 (`share_dichotomy`), and both
+  cases have a model, for every bulk share (`open_model`, `closed_model`). So rule (3) is independent of them.
+- The link between the vacuum module of one two-state fibre and the four spin–isospin states is part of the premises.
 
 ## What it does not do
 - It does not derive rule (3), nor that a nucleus has n_q = min(⌊Z/2⌋, ⌊N/2⌋) quartets.
