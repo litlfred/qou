@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T09:41:20Z
+updated_at: 2027-01-02T09:49:20Z
 parent: qou-x2v3
 ---
 
@@ -214,3 +214,7 @@ Papers not reachable: arXiv:math/0609002 (Vallette); Backelin-Froberg, Koszul al
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 2 (cusp cells, owner lead '8 from tetrahedra'): note docs/audits/2027-01-02-cusp-cells-nine-ten.md on PR #22776 (head e64725e45dc), rule committed before values. 4_1 canonical decomposition: 2 tetrahedra, 8 cusp triangles, max cusp area = 8*sqrt3/4 exactly — the 8 is invariant. But [9][10] needs two free choices (one strand per 2-cell vs edges 12 / vertices 4; symmetric power) and selecting 4_1 for every charged particle; numerator not derived (cusp shape 2sqrt3 i, twist needs framing). Controls: 5_2 16 cells -> [17][18]; Whitehead 6 squares -> [7][8]; Borromean 12 -> [13][14]; electron closure not hyperbolic -> nothing. Verdict: selected, not derived. Stays open.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 3 (owner: 'keep pushing the tetrahedra w/ stoke and the minimization of the categorical action'): coupling as second variation of the minimised action. Note docs/audits/2027-01-02-minimised-action-coupling.md on PR #22776 (head fc6cdc5a900), rule committed first (c076b4b4eed). Lean MinimisedActionSchur.lean: ordered telescoping in any group (interior faces cancel), scalar Schur complement as the Hessian at the minimum, and K scales with the action's unit. Also DoubleCrossingChannels.lean (channel values, fibre det 1, closed trace, every n). Categorical action: only tr(D^2) has a second variation, K_L = 2 tr(E^2), E = q^-1 l + hbar i_xi l; there is no boundary in tr(L_q); two free factors (generator scale, unit of the action per volume-form-stationary items 3 and 5). Verdict: the axioms give ratios of couplings, not alpha. The numerator stays open.
