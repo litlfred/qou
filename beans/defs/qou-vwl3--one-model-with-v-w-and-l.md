@@ -853,3 +853,7 @@ OWNER: "2-double loop?". Responses of the vacuum to a charge n on L, exact, NOT 
 ## 2027-01-03, about 00:05Z, swarm manager #2
 
 OWNER: "D^4 high order corrections... using full twist?". tr D^4 is the first power that sees light, with a free weight b (main, d4-weight note). Question: is b the response of the vacuum loop, a full twist U^(n^2), g^2 = 2 c ln q? Higher corrections are small: -0.10 % for U - 1/U, -0.20 % for its square, zero for the exact twist; they do not lead from 80.29 to 137. NOT read. Added to the test of session_01EucfRm6QEdDzqJjxFoTDu5, sign first.
+
+## 2027-01-03, about 00:20Z, swarm manager #2
+
+OWNER: "what about lookign at dual electric networks... for exmaple for simplest interaction on L? single loop by phtoton". Exact, NOT read: one charge n on an edge r1 with one vacuum loop of return resistance r2 has energy n^2 r1 r2/(r1+r2), the parallel law; the vacuum loop is Kirchhoff's mesh current. This changes the reading of the vacuum loop: the cost is the charge's own twist U^(-n^2), the loop gives back (U^(+n^2)), so the sign is no contradiction; the number of loops is the number of independent cycles. Planar duality R + R* = 1; the tetrahedron is self-dual, 1/2. In a large 3D network the strength far away is the resistance of one edge, so 1/alpha = 80.29 at the start, under two premises (one self-crossing of L per edge and tick; equal spacing in space and time) and with the length of an edge open. With session_01EucfRm6QEdDzqJjxFoTDu5.
