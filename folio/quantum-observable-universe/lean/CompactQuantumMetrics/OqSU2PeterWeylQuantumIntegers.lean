@@ -163,29 +163,25 @@ omit hJ in
 noncomputable def dualConv (φ ψ : A →ₗ[K] K) : A →ₗ[K] K := φ ∘ₗ leftInvOp q ψ
 
 omit hJ in
-/-- **The Fourier transform**: a functional goes to its matrices on the irreducible pieces. -/
-noncomputable def fourier : (A →ₗ[K] K) →ₗ[K] (∀ n : ℕ, Matrix (Fin (n + 1)) (Fin (n + 1)) K) where
+/-- **The Fourier transform**: a functional goes to its values on the coefficients, a square array of
+size `n + 1` for each `n`. -/
+noncomputable def fourier : (A →ₗ[K] K) →ₗ[K] (∀ n : ℕ, Fin (n + 1) → Fin (n + 1) → K) where
   toFun φ n i j := φ (spinCoeff q n i j)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- **Convolution goes to the product of matrices.** -/
-theorem fourier_dualConv (φ ψ : A →ₗ[K] K) :
-    fourier q (dualConv q φ ψ) = fun n => fourier q φ n * fourier q ψ n := by
-  funext n
-  ext i j
-  rw [Matrix.mul_apply]
+/-- **Convolution goes to the product of arrays, rows by columns.** -/
+theorem fourier_dualConv (φ ψ : A →ₗ[K] K) (n : ℕ) (i j : Fin (n + 1)) :
+    fourier q (dualConv q φ ψ) n i j = ∑ k, fourier q φ n i k * fourier q ψ n k j := by
   show φ (leftInvOp q ψ (spinCoeff q n i j)) = _
   rw [leftInvOp_apply', (isCorep_of_jk q hJ n).coprod_eq i j, map_sum, map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [conv_tmul, map_smul, smul_eq_mul, mul_comm]; rfl
 
-/-- The counit goes to the identity matrices. -/
-theorem fourier_counit : fourier q (counit q).toLinearMap = fun _ => 1 := by
-  funext n
-  ext i j
-  rw [Matrix.one_apply]
-  exact (isCorep_of_jk q hJ n).counit_eq i j
+/-- The counit goes to the unit arrays. -/
+theorem fourier_counit (n : ℕ) (i j : Fin (n + 1)) :
+    fourier q (counit q).toLinearMap n i j = if i = j then 1 else 0 :=
+  (isCorep_of_jk q hJ n).counit_eq i j
 
 /-- **The Fourier transform is bijective.** -/
 theorem fourier_bijective : Function.Bijective (fourier (K := K) q) := by
@@ -281,8 +277,10 @@ theorem peter_weyl_quantum_integers :
     (∃ b : Module.Basis SpinIdx K A, ∀ x, b x = spinCoeff q x.1 x.2.1 x.2.2) ∧
     (∃! h : A →ₗ[K] K, h 1 = 1 ∧ ∀ x, leftConv q h x = h x • 1) ∧
     Function.Bijective (fourier (K := K) q) ∧
-    (∀ φ ψ : A →ₗ[K] K, fourier q (dualConv q φ ψ) = fun n => fourier q φ n * fourier q ψ n) ∧
-    fourier q (counit q).toLinearMap = fun _ => 1 :=
+    (∀ (φ ψ : A →ₗ[K] K) (n : ℕ) (i j : Fin (n + 1)),
+      fourier q (dualConv q φ ψ) n i j = ∑ k, fourier q φ n i k * fourier q ψ n k j) ∧
+    ∀ (n : ℕ) (i j : Fin (n + 1)),
+      fourier q (counit q).toLinearMap n i j = if i = j then 1 else 0 :=
   ⟨⟨spinBasisOfJk q hJ, spinBasisOfJk_apply q hJ⟩, existsUnique_integral q hJ, fourier_bijective q hJ,
     fourier_dualConv q hJ, fourier_counit q hJ⟩
 

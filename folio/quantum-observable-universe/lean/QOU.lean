@@ -777,7 +777,6 @@ import CompactQuantumMetrics.ObjectsWithDuals
 import CompactQuantumMetrics.OqSU2AdjointObject
 import CompactQuantumMetrics.OqSU2HaarUnit
 import CompactQuantumMetrics.OqSU2PeterWeylQuantumIntegers
-import CompactQuantumMetrics.OqSU2CommutativePoints
 import CompactQuantumMetrics.OqSU2AetherFiltration
 import CompactQuantumMetrics.OqSU2BraidedAntipode
 import CompactQuantumMetrics.OqSU2BraidedBialgebra

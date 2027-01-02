@@ -14,7 +14,7 @@ means a written proof that Lean has not checked.
 | Symmetric braid labellings of Bring's surface | **both parts settled**: 30 strands is the least | by hand, §1; group theory in Lean |
 | Euclidean field on the Reeb circle | **true but empty as stated**: a free field does it | by hand, §2; statement sharpened |
 | Groupoid Hecke realisation | **false** for a general groupoid; weak form true for n ≥ 6; the quotient map is open for n ≥ 5 | Lean, `exists_groupoid_not_embeds`; §4 |
-| Cosimplicial crossed groupoid | **items 1 and 2 settled on commutative overlaps**; item 3 and the other overlaps open | Lean, `OqSU2.commutative_point` |
+| Cosimplicial crossed groupoid | **items 1 and 2 settled on commutative overlaps**; item 3 and the other overlaps open | Lean on main, `OqSLCharacters.char_offDiag`, over the ring of the overlap |
 | Descent of the classical instanton | not well posed until the bundle and the star operator are fixed | literature added |
 | Levi degeneracy | contains the Navier–Stokes problem; stays open | not touched |
 | Hyperbolic rows of the depth correspondence | a literature table; the seven-crossing row was out of date | corrected |

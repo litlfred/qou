@@ -1,6 +1,7 @@
 import Mathlib.CategoryTheory.SingleObj
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Logic.Function.Basic
+import Mathlib.Algebra.Group.Indicator
 import Mathlib.Algebra.Group.TypeTags.Basic
 
 /-!
@@ -24,16 +25,19 @@ universe u
 /-- The group of functions from `H` to a group of order two is larger than `H`. -/
 theorem not_injective_signs (H : Type u) (f : (H → Multiplicative (ZMod 2)) → H) :
     ¬ Function.Injective f := by
-  classical
   intro hf
   refine Function.cantor_injective
-    (fun s : Set H => f fun h => if h ∈ s then Multiplicative.ofAdd 1 else 1) ?_
+    (fun s : Set H => f (s.mulIndicator fun _ => Multiplicative.ofAdd 1)) ?_
   intro s t hst
   have h := hf hst
-  ext x
-  have hx := congrFun h x
   have h10 : (Multiplicative.ofAdd (1 : ZMod 2)) ≠ 1 := by decide
-  by_cases h1 : x ∈ s <;> by_cases h2 : x ∈ t <;> simp_all
+  have key : ∀ (s : Set H) (x : H),
+      s.mulIndicator (fun _ => Multiplicative.ofAdd (1 : ZMod 2)) x ≠ 1 ↔ x ∈ s := by
+    intro s x
+    rw [Set.mulIndicator_apply_ne_one]
+    exact ⟨fun h => h.1, fun h => ⟨h, h10⟩⟩
+  ext x
+  rw [← key s x, ← key t x, congrFun h x]
 
 /-- **For every monoid `H` there is a groupoid with one object whose automorphisms do not embed in
 `H`.** -/

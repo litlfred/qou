@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "84bf54c8b7ee3d7338a699ac2b9736b105e510b1",
         "evidence": "Independent agent review 2027-01-02 compared the statement, the narrative proof and the Lean theorem and found agreement; wording corrections it asked for were applied afterwards and not reviewed again. Lean peter_weyl_quantum_integers; the formula for the integral is the witness in existsUnique_integral."
+      },
+      {
+        "field_hash": {
+          "md": "c9dd1c4fcc5a",
+          "ts": "94b25a95fd85",
+          "lean": "b113416e0287",
+          "lean_statement": "96b620feff02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "95a75409421ba28d24a6b0ccf5ea2584c90e780d",
+        "evidence": "Independent agent review 2027-01-02 found statement, narrative proof and Lean peter_weyl_quantum_integers in agreement. Afterwards the Lean type of the transform was changed from matrices to square arrays with the product written out (same content), not reviewed again."
       }
     ]
   }

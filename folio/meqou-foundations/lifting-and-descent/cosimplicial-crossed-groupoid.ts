@@ -10,10 +10,10 @@ export default conjecture({
   tracking: ["qou-0xu7"],
   title: "Cosimplicial crossed groupoid",
   tags: ["cosimplicial", "crossed-groupoid", "gerbe", "yekutieli"],
-  uses: ["def:yekutieli-triple", "def:ccg-cosimplicial-identities", "prop:tangent-cosimplicial-group"],
+  uses: ["prop:characters-and-weights", "def:yekutieli-triple", "def:ccg-cosimplicial-identities", "prop:tangent-cosimplicial-group"],
   proofs: ["prf:cosimplicial-crossed-groupoid"],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Commutative overlaps settled (bean qou-0xu7): Lean QOU.AlgebraicSubstrate.OqSU2.commutative_point shows that commutative points of the quantum group lie on the diagonal torus, where prop:twisted-cocycle-lift applies." },
+    { kind: "status", date: "2027-01-02", body: "Commutative overlaps settled (bean qou-0xu7): by prop:characters-and-weights the commutative points of the quantum group lie on the diagonal torus, where prop:twisted-cocycle-lift applies." },
     { kind: "refined-framing", date: "2027-01-01", body: "Validation mark corrected (bean qou-0xu7): the class in lean.ref has one coface identity and the Peiffer law, not the lift to gerbes. For gerbes given by twisted cocycles the transition functions and the twist lift by prop:twisted-cocycle-lift; item 3 is not covered there." },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CosimplicialCrossedGroupoidClass`, `0` global instances, `fake_retirements = 0`) with proved consequence `crossed_peiffer_one`." },
     { kind: "status", date: "2026-12-27", body: "Lean reference removed (owner card 2026-12-27 19:46Z, \"All three as proposed\"; bean qou-prop3b). It named cosimplicial_crossed_groupoid_exists, which proves only that the structure is inhabited by trivial crossed modules (see the 2026-11-29 caveat), so it made the conjecture look formalised. The open content, lifting the cosimplicial maps to the gerbes, has no Lean statement: Mathlib has no gerbes. The declaration stays in QOU/LiftingDescent/CosimplicialCrossedGroupoid.lean." },
