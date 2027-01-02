@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:01:38.873448+00:00",
-  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "computedAt": "2027-01-02T19:53:19.326395+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "unconditional_all_field_threshold_strictly_crosses_t_phys_on_4to4",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "alpha-em-unconditional-crossing-tphys-a4star-probe",
   "scriptFile": "alpha_em_unconditional_crossing_tphys_a4star_probe.py",
   "scriptHash": "cb7b0f7824ef",
-  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

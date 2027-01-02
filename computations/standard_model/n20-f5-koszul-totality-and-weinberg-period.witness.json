@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T00:54:24.842512+00:00",
-  "commitSha": "4a498679e11a139af4c182355bae6ed538837c86",
+  "computedAt": "2027-01-02T21:32:17.505415+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "sympy_all_7_algebraic_identities_exact",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 15,
   "computation": "n20-f5-koszul-totality-and-weinberg-period",
   "scriptFile": "n20_f5_koszul_totality_and_weinberg_period_probe.py",
   "scriptHash": "b3baca0a8822",
-  "scriptCommitSha": "4a498679e11a139af4c182355bae6ed538837c86",
+  "scriptCommitSha": "8e6fd2ee48f5a07d6a4a777bacb1694d8e753311",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -306,7 +306,7 @@
       "mpmath_work_dps": 115,
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "1.270674962e-112",
-      "elapsed_ms": 1193
+      "elapsed_ms": 1016
     }
   },
   "caveats": [

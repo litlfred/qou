@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:41:25.027357+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T21:44:40.439913+00:00",
+  "commitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "assertions": [
     {
       "name": "mixed_plethystic_m_half_fourth_power_refuted_as_expected",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 54,
   "computation": "gap-a3-deuteron-mixed-plethystic-probe",
   "scriptFile": "gap_a3_deuteron_mixed_plethystic_probe.py",
-  "scriptHash": "0621821456d6",
-  "scriptCommitSha": "ee69a8353cc2466c7c0e159720845a44a43efe79",
+  "scriptHash": "03815560ef54",
+  "scriptCommitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

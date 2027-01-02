@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-16T18:00:11.608879+00:00",
-  "commitSha": "f0b028e2c9cf8cadf344d6dd4a48b0cfe339ecdb",
+  "computedAt": "2027-01-02T21:44:39.281144+00:00",
+  "commitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "assertions": [
     {
       "name": "step1_proton_neutron_sign_word_identical",
@@ -51,30 +51,33 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "Delta(n-p)=-0.1541948850472397056592555, Delta(3He-T)=0.0294522112934643148617025, err_cf_T=5.4291e-52, err_cf_3He=2.3387e-51"
+      "source": "Delta(n-p)=-0.1541948850472397056592555, Delta(3He-T)=0.0294522112934643148617025, err_cf_T=4.1762e-53, err_cf_3He=8.3524e-53"
     }
   ],
   "allPassed": true,
-  "durationMs": 212,
+  "durationMs": 847,
   "computation": "chi-matrix-m-isospin-degeneracy-diagnostic-probe",
   "scriptFile": "chi_matrix_m_isospin_degeneracy_diagnostic_probe.py",
-  "scriptHash": "056fccc196e4",
-  "scriptCommitSha": "f0b028e2c9cf8cadf344d6dd4a48b0cfe339ecdb",
+  "scriptHash": "273b135cf0cc",
+  "scriptCommitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -261,14 +264,14 @@
       }
     },
     "step4_exact_triple_cross_check": {
-      "tr_M_exact_proton_50dps": "0.62932840220292191816534574677848592760021940063436",
-      "tr_M_exact_neutron_50dps": "0.47513351715568221250609023267500579955840763470875",
-      "delta_exact_neutron_minus_proton_50dps": "-0.15419488504723970565925551410348012804181176592561",
-      "tr_M_exact_tritium_50dps": "0.02914404236097206535725421879186984406583880356474",
-      "tr_M_exact_helium3_50dps": "0.058596253654436380218956715452130256830877107284187",
-      "delta_exact_helium3_minus_tritium_50dps": "0.029452211293464314861702496660260412765038303719447",
-      "closed_form_tau_M_tritium_abs_err": "5.429053317e-52",
-      "closed_form_tau_M_helium3_abs_err": "2.338669121e-51"
+      "tr_M_exact_proton_50dps": "0.62932840220292191816534574677848592760021940063437",
+      "tr_M_exact_neutron_50dps": "0.47513351715568221250609023267500579955840763470872",
+      "delta_exact_neutron_minus_proton_50dps": "-0.15419488504723970565925551410348012804181176592565",
+      "tr_M_exact_tritium_50dps": "0.029144042360972065357254218791869844065838803564738",
+      "tr_M_exact_helium3_50dps": "0.058596253654436380218956715452130256830877107284183",
+      "delta_exact_helium3_minus_tritium_50dps": "0.029452211293464314861702496660260412765038303719445",
+      "closed_form_tau_M_tritium_abs_err": "4.17619486e-53",
+      "closed_form_tau_M_helium3_abs_err": "8.352389719e-53"
     }
   },
   "q0Anchor": "proton",

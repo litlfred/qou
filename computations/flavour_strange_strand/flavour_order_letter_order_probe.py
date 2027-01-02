@@ -147,6 +147,7 @@ if __name__ == '__main__':
            'reversal_flips_gmo_sign': bool(sign_flip)}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         'flavour-order-letter-order.witness.json')
-    with open(path, 'w') as fh:
-        json.dump(out, fh, indent=2)
+    from qou_substrate.witness import WitnessBuilder as _WB_prov, atomic_write_json  # noqa: E402
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=None)
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print('wrote', path)

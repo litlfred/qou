@@ -132,9 +132,9 @@ def main() -> int:
         print(f"    {a:7s}: geom ε={mp.nstr(eg,5)} ({mp.nstr(eg/Q[a]*100,3)}%)   "
               f"op ε={mp.nstr(eo,5)} ({mp.nstr(eo/Q[a]*100,3)}%)")
 
-    sign_flip_geom = float(rows[0]["eps_geom"]) > 0 > float(rows[1]["eps_geom"])
-    sign_flip_op = float(rows[0]["eps_op"]) > 0 > float(rows[1]["eps_op"])
-    both_small = all(abs(float(r["eps_geom_pct"])) < 10 and abs(float(r["eps_op_pct"])) < 10 for r in rows)
+    sign_flip_geom = mp.mpf(rows[0]["eps_geom"]) > 0 > mp.mpf(rows[1]["eps_geom"])
+    sign_flip_op = mp.mpf(rows[0]["eps_op"]) > 0 > mp.mpf(rows[1]["eps_op"])
+    both_small = all(abs(mp.mpf(r["eps_geom_pct"])) < 10 and abs(mp.mpf(r["eps_op_pct"])) < 10 for r in rows)
     print(f"\n    sign-flip in BOTH proxies? geom={sign_flip_geom} op={sign_flip_op}   both small(<10%)? {both_small}")
     print("    ⇒ candidate-(iii) robust: small sign-flipped ε across independent proxies;")
     print("      |ε| magnitude is proxy-dependent (the open u-map dependence); sign-flip is not.")
@@ -167,7 +167,17 @@ def main() -> int:
                      computed=1.0 if (odd_ok and lin and sign_flip_geom and sign_flip_op and both_small) else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="S odd in eps (bar-odd parity) + small sign-flipped eps in both derived proxies")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": Q_MUON_LIVE_STR,
+            "proton": "1.1099785827513808075916690956107688798744991218736",
+        },
+        "q0AnchorReason": (
+            "Deliberate two-anchor comparison between live CODATA-2022 muon pin "
+            "and canonical proton pin for the c_3 bar-odd linear response."
+        ),
+    })
     print("\n  RESULT: sign-flip proven structural; ε-coefficient derived (two proxies);")
     print("          residue = the single open real function ε(q₀).")
     return 0

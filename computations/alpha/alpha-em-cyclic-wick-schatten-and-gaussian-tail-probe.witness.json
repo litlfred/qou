@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:47.331107+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:53:04.818309+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "disjoint_link_schatten_crosses_t_phys_through_eta_0p20_on_4to4",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "alpha-em-cyclic-wick-schatten-and-gaussian-tail-probe",
   "scriptFile": "alpha_em_cyclic_wick_schatten_and_gaussian_tail_probe.py",
   "scriptHash": "7fad2df8fcea",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

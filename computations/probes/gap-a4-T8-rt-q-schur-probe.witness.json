@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:26:39.897350+00:00",
-  "commitSha": "2a9af135f96b8b2a894307b939fbe17f5eed0452",
+  "computedAt": "2027-01-02T21:16:00.236111+00:00",
+  "commitSha": "96dae937ab65dca73948f1ba4cbda1f29f65e920",
   "assertions": [
     {
       "name": "sl2_q_schur_centralizer_identity",
-      "computed": "-1.159126922089819183041167269233637347927363993361809688266574705911744e-69",
+      "computed": "-1.15912692208981918304116726923363734792736399336180968826657e-69",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-30",
       "source": "sl_2 q-Schur centralizer: [2]_q^n = Σ_{λ 2-row} dim_q(V_λ^{sl_2}) · dim(S^λ) where dim(S^λ) is the classical integer S_n-irrep dimension (H_n(q)-side of the centralizer carries classical dims). n=5: 1·[6]_q + 4·[4]_q + 5·[2]_q = [2]_q^5."
     },
     {
@@ -17,7 +17,7 @@
       "computed": "0.0",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-30",
       "source": "Classical SU(2) Clebsch-Gordan on V_{1/2}^⊗5 yields V_{5/2} ⊕ 4·V_{3/2} ⊕ 5·V_{1/2}; V_2 has multiplicity 0. The icosahedral H (dim 5) is NOT reachable via sl_2 q-Schur."
     }
   ],
@@ -25,8 +25,8 @@
   "durationMs": 7,
   "computation": "gap-a4-T8-rt-q-schur-probe",
   "scriptFile": "gap_a4_T8_rt_q_schur_probe.py",
-  "scriptHash": "1769c17a849e",
-  "scriptCommitSha": "ca73dcc1820c0935a92c642ce2d5aa91fb4aee39",
+  "scriptHash": "0e9364dc2b39",
+  "scriptCommitSha": "92357eb1506aa6d4afef51014ebed7e553a4a1da",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

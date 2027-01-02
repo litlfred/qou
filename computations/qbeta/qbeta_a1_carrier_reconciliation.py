@@ -48,6 +48,7 @@ guard respected.
 """
 from __future__ import annotations
 
+import mpmath as mp
 import sympy as sp
 
 # shared symbolic helpers (single source of truth, #2240)
@@ -76,7 +77,7 @@ A1_MUON = SQRT2 * PHI2_MUON                              # ≈ 2.0202
 
 
 def num(expr):
-    return float(sp.N(expr, 20))
+    return mp.mpf(str(sp.N(expr, 30)))
 
 
 def main():
@@ -90,14 +91,14 @@ def main():
     print(f"    κ_(2,1)            = {sp.factor(k21)}")
     print(f"    bar-parity         = {parity(k21)}   (pure-q, fibre-level)")
     k21_q0 = num(k21.subs(q, Q0))
-    print(f"    κ_(2,1)(q_0)       = {k21_q0:.6e}   (~10⁻³ — matches #2106 |a₁|~10⁻³)")
+    print(f"    κ_(2,1)(q_0)       = {mp.nstr(k21_q0, 7)}   (~10⁻³ — matches #2106 |a₁|~10⁻³)")
 
     # ── 2. Per-mode magnitudes + parities for all λ⊢3 (clarify #2106's bar-MIXED) ──
     print("\n  ── 2. Per-mode κ_λ = (q-1)μ_λ for λ⊢3 — magnitude + bar-parity ──")
     print("       (#2106's refuted candidate is a1_cand = -(q-1)μ_λ = ∓κ_λ)")
     for p in [(3,), (2, 1), (1, 1, 1)]:
         kp = kappa(p)
-        print(f"    λ={str(p):10s}: |κ_λ(q_0)|={abs(num(kp.subs(q, Q0))):.4e}  "
+        print(f"    λ={str(p):10s}: |κ_λ(q_0)|={mp.nstr(abs(num(kp.subs(q, Q0))), 5)}  "
               f"bar-parity={parity(kp):4s}  contents={contents(p)}")
     print("    ⇒ only (2,1) is bar-ODD; (3),(1³) bar-neither. #2106's 'three")
     print("      bar-MIXED candidates' are the heat-trace R_λ family (a DIFFERENT")
@@ -105,8 +106,8 @@ def main():
 
     # ── 3. The shared −c_3 target a_1 = √2·Φ₂ ──
     print("\n  ── 3. Level-basis target a_1 = √2·Φ₂ (#2106) ──")
-    print(f"    proton: √2·Φ₂ = √2·{num(PHI2_PROTON):.10f} = {num(A1_PROTON):.6f}")
-    print(f"    muon:   √2·Φ₂ = √2·{num(PHI2_MUON):.10f} = {num(A1_MUON):.6f}")
+    print(f"    proton: √2·Φ₂ = √2·{mp.nstr(num(PHI2_PROTON), 11)} = {mp.nstr(num(A1_PROTON), 7)}")
+    print(f"    muon:   √2·Φ₂ = √2·{mp.nstr(num(PHI2_MUON), 11)} = {mp.nstr(num(A1_MUON), 7)}")
     print("    (√2 and Φ₂=1.4632 are both NUMBERS — an archimedean a_1 VALUE,")
     print("     not a fibre/archimedean factorization.)")
 
@@ -114,18 +115,18 @@ def main():
     print("\n  ── 4. RECONCILIATION — supply the archimedean scalar S ──")
     S_proton = num(A1_PROTON) / k21_q0
     S_muon = num(A1_MUON) / k21_q0
-    print(f"    S_proton = (√2·Φ₂)_p / κ_(2,1)(q_0) = {S_proton:.4f}")
-    print(f"    S_muon   = (√2·Φ₂)_μ / κ_(2,1)(q_0) = {S_muon:.4f}")
-    print(f"    S_p / S_μ = {S_proton / S_muon:.6f}")
-    ok_p = abs(S_proton - float(sp.Rational(90836, 100))) < 0.5
-    ok_mu = abs(S_muon - float(sp.Rational(88679, 100))) < 0.5
+    print(f"    S_proton = (√2·Φ₂)_p / κ_(2,1)(q_0) = {mp.nstr(S_proton, 7)}")
+    print(f"    S_muon   = (√2·Φ₂)_μ / κ_(2,1)(q_0) = {mp.nstr(S_muon, 7)}")
+    print(f"    S_p / S_μ = {mp.nstr(S_proton / S_muon, 7)}")
+    ok_p = abs(S_proton - mp.mpf("908.36")) < mp.mpf("0.5")
+    ok_mu = abs(S_muon - mp.mpf("886.79")) < mp.mpf("0.5")
     print(f"    matches #2240 S_proton≈908.36 ({ok_p}), S_muon≈886.79 ({ok_mu})")
 
     # ── 5. magnitude-gate reconciliation ──
     print("\n  ── 5. why #2106's magnitude gate refuted the SCALE-1 carrier ──")
     mag_ratio = k21_q0 / num(A1_PROTON)
-    print(f"    |κ_(2,1)(q_0)| / |√2·Φ₂| = {mag_ratio:.4e}  (~1/S, fails #2106's <1% gate)")
-    print(f"    1/S_proton                = {1/S_proton:.4e}  (same number)")
+    print(f"    |κ_(2,1)(q_0)| / |√2·Φ₂| = {mp.nstr(mag_ratio, 5)}  (~1/S, fails #2106's <1% gate)")
+    print(f"    1/S_proton                = {mp.nstr(1/S_proton, 5)}  (same number)")
 
     print("\n  ── VERDICT (data-driven) ──")
     verdict_ok = (parity(k21) == "ODD") and ok_p and ok_mu

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T22:17:29.270626+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T21:47:31.355039+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "habiro_sum_finite",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "habiro-to-1ppq-chain",
   "scriptFile": "habiro_to_1ppq_chain.py",
   "scriptHash": "68059e436881",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,11 +55,11 @@
     "upstream_witness_hashes": [
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
-        "size_bytes": 6809,
-        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
-        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
-        "computedAt": "2026-12-20T11:11:06.481445+00:00"
+        "sha256": "9ffdb80cc96e3f72d256ce719d3b3086d841dfb803e125be52a5c25ecede5a56",
+        "size_bytes": 6810,
+        "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+        "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+        "computedAt": "2027-01-01T22:54:10.095193+00:00"
       }
     ]
   },

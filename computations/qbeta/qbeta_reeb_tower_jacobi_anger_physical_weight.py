@@ -144,7 +144,7 @@ def main() -> int:
     rp = out["proton"]["overdet_rel_residual"]
     rm = out["muon"]["overdet_rel_residual"]
     clean = (rp is not None and rm is not None
-             and float(rp) < 0.01 and float(rm) < 0.01)
+             and mp.mpf(str(rp)) < mp.mpf("0.01") and mp.mpf(str(rm)) < mp.mpf("0.01"))
     out["verdict"] = (
         "PASS (physical single-x q-Bessel identification: over-det residual <1% at both anchors)"
         if clean else

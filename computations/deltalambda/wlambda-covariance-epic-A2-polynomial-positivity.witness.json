@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:48:37.093535+00:00",
-  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "computedAt": "2027-01-02T19:53:03.660001+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "covariance_epic_A2_polynomial_positivity_reduction",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 11,
   "computation": "wlambda-covariance-epic-A2-polynomial-positivity",
   "scriptFile": "wlambda_covariance_epic_A2_polynomial_positivity.py",
   "scriptHash": "96d7d576943c",
-  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "scriptCommitSha": "2e42cb378655f6e15b918ec7cba5cd4f599f10d0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

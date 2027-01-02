@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:17:31.877559+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T21:40:19.810522+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "he4_target_above_all_pairwise_models",
@@ -28,7 +28,7 @@
   "computation": "b4-iconn-irreducibly-connected",
   "scriptFile": "b4_iconn_irreducibly_connected_probe.py",
   "scriptHash": "7619f1445298",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

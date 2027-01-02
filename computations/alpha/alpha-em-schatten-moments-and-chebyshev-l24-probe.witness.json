@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:50.481598+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:52:39.609789+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "chebyshev_3term_trace_recurrence_matches_4_rL_cos_Ltheta_to_80dps",
@@ -42,7 +42,7 @@
   "computation": "alpha-em-schatten-moments-and-chebyshev-l24-probe",
   "scriptFile": "alpha_em_schatten_moments_and_chebyshev_l24_probe.py",
   "scriptHash": "dcd63a67a42d",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,
