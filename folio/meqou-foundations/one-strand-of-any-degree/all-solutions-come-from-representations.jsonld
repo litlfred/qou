@@ -12,7 +12,7 @@
   ],
   "label": "thm:all-solutions-come-from-representations",
   "kind": "theorem",
-  "title": "The proper solutions of degree k are those of representations",
+  "title": "All solutions of degree k come from representations",
   "uses": [
     "papers/meqou-foundations/blocks/thm-solutions-from-representations",
     "papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k"

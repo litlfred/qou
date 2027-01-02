@@ -20,13 +20,13 @@ namespace MathlibExt.TileIntegral.Degree
 abbrev Eis : Type := QuadraticAlgebra ℤ (-1) 1
 
 /-- The linear map with the coefficients `A i j`. -/
-def ofCoef (A : Fin 3 → Fin 3 → Eis) : Module.End Eis (Fin 3 → Eis) where
+def ofCoef {S : Type*} [CommRing S] (A : Fin 3 → Fin 3 → S) : Module.End S (Fin 3 → S) where
   toFun s i := ∑ j, A i j * s j
-  map_add' s t := by ext i <;> simp [mul_add, Finset.sum_add_distrib]
-  map_smul' c s := by ext i <;> simp only [Finset.mul_sum, Pi.smul_apply, smul_eq_mul, mul_left_comm, RingHom.id_apply]
+  map_add' s t := by ext i; simp [mul_add, Finset.sum_add_distrib]
+  map_smul' c s := by ext i; simp only [Finset.mul_sum, Pi.smul_apply, smul_eq_mul, mul_left_comm, RingHom.id_apply]
 
 /-- The covector with the coefficients `a j`. -/
-def ofRow (a : Fin 3 → Eis) : Module.Dual Eis (Fin 3 → Eis) where
+def ofRow {S : Type*} [CommRing S] (a : Fin 3 → S) : Module.Dual S (Fin 3 → S) where
   toFun s := ∑ j, a j * s j
   map_add' s t := by simp [mul_add, Finset.sum_add_distrib]
   map_smul' c s := by simp only [Finset.mul_sum, Pi.smul_apply, smul_eq_mul, mul_left_comm, RingHom.id_apply]
@@ -56,7 +56,7 @@ def figureEightArc (e : Fin 6 × Fin 6) : Fin 4 :=
 /-- The unit `ω`. -/
 def omegaUnit : Eisˣ := ⟨⟨0, 1⟩, ⟨1, -1⟩, by decide, by decide⟩
 
-instance {k : ℕ} {W : Type*} [AddCommGroup W] [Module Eis W] [DecidableEq W] : DecidableEq ((Fin k → Eis) →ₗ[Eis] W) := fun f f' =>
+instance {S : Type*} [CommRing S] {k : ℕ} {W : Type*} [AddCommGroup W] [Module S W] [DecidableEq W] : DecidableEq ((Fin k → S) →ₗ[S] W) := fun f f' =>
   decidable_of_iff (∀ j, f (Pi.single j 1) = f' (Pi.single j 1)) ⟨lin_ext, fun h _ => h ▸ rfl⟩
 
 /-- **The colouring of the figure-eight knot in degree three.** -/
@@ -65,7 +65,7 @@ def figureEightColouring : Colouring 3 figureEight Eis where
   x e := ofRow (figureEightCov (figureEightArc e))
   v y := figureEightVec (figureEightArc ((figureEight y).lft, (figureEight y).bot))
   u y := figureEightVec (figureEightArc ((figureEight y).lft, (figureEight y).top))
-  det r := by rw [← lead_ofEnd]; revert r; decide +kernel
+  det r := by rw [← lead_ofEnd, show ∀ r, lead (ofEnd (figureEightMap r)) 3 = 1 by decide +kernel]; exact isUnit_one
   bot := by decide +kernel
   top := by decide +kernel
   z₁ := ![1, -omegaUnit, 1, 1]

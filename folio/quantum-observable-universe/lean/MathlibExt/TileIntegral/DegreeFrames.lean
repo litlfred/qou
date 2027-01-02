@@ -8,7 +8,7 @@ on the diagonal (`frames`). Leading minors do not change (`lead_act`), and neith
 
 * `exists_frame`: a map whose leading minors are units is in the class of one diagonal map.
 * `frame_unique`: there is only one change of frame that does this.
-* `strand_unique`: a strand is a product with a transvection. In the diagonal frame it is known from the leading minors and the
+* `strand_unique`: a strand is a product with a map `1 + v x`. In the diagonal frame it is known from the leading minors and the
   coordinates of its covector, up to one unit.
 -/
 
@@ -326,7 +326,7 @@ theorem frame_unique {g : E} {D : ℕ → Rˣ} {h h' : frames R k} (e : act h g 
 
 /-! ## Strands -/
 
-/-- **A strand** between the regions with the maps `g` and `g'`: a transvection on the right, with the coordinates `X` of its covector. -/
+/-- **A strand** between the regions with the maps `g` and `g'`: a map `1 + v x` on the right, with the coordinates `X` of its covector. -/
 def Strand (g g' : E) (X : ℕ → R) : Prop :=
   ∃ (v : Fin k → R) (x : Module.Dual R (Fin k → R)), g' = g * transv v x ∧ ∀ a < k, rowc (ofEnd g) (ofDual x) a = X a
 

@@ -6013,6 +6013,7 @@ import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
 import QOU.Nuclear.ExchangeGyrator
+import QOU.Nuclear.SpectatorFreeBond
 import QOU.Nuclear.SpinIsospinBond
 import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.OppositeCrossings
@@ -19165,6 +19166,7 @@ import QOU.MassTheory.ProtonBlochEveryItem
 import QOU.Nuclear.BondedTreeEveryItem
 import QOU.Nuclear.FiveTwoStokesIndexEveryItem
 import QOU.Nuclear.IsobaricLineEveryItem
+import QOU.Nuclear.LowestFilling
 import QOU.Nuclear.TwoRowSpinEveryItem
 import QOU.Nuclear.UniformSphereEveryItem
 import QOU.Nuclear.VertexWordsEveryItem
@@ -19207,6 +19209,7 @@ import QOU.Core.QHankelInversionEveryItem
 import QOU.MassTheory.Backing.YLambdaCyclotomicEveryItem
 import QOU.MassTheory.MassCategoricalDescentEveryItem
 import QOU.Nuclear.NucleonSplitSignEveryItem
+import QOU.Nuclear.TetrahedronStates
 import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Observations.BohrKineticEveryItem
@@ -19239,3 +19242,23 @@ import QOU.StandardModel.SpinOneEmBetaNoGo
 import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
 import QOU.StandardModel.PhotonCurvatureGram
 import QOU.StandardModel.ElectronVertexCollapse
+
+-- Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic library salvage)
+import BraidKnotOctonion.HeckeStarStructure
+import MathlibExt.BringHalfPlane
+import MathlibExt.BringJacobianLattice
+import MathlibExt.BringNormalizedCoefficients
+import MathlibExt.BringRealSide
+import QOU.BringsSurface.CurveTriangulation.AroundTwice
+import QOU.BringsSurface.CurveTriangulation.ChamberAcross
+import QOU.BringsSurface.CurveTriangulation.ChamberBasis
+import QOU.BringsSurface.CurveTriangulation.ChamberCrossings
+import QOU.BringsSurface.CurveTriangulation.ChamberCurves
+import QOU.BringsSurface.CurveTriangulation.ChamberExact
+import QOU.BringsSurface.CurveTriangulation.ChamberJump
+import QOU.BringsSurface.CurveTriangulation.ChamberPeriods
+import QOU.BringsSurface.CurveTriangulation.ChamberPotential
+import QOU.Core.FigureEightHolonomy
+import QOU.Core.IdealShapeOrientation
+import QOU.Core.SurfaceCurveReverse
+import QOU.Core.SurfaceSideValues

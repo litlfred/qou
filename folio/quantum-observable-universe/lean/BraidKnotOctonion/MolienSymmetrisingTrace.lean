@@ -94,10 +94,14 @@ theorem eval_zero_wenzlPoly (Q : F) (μ : YoungDiagram) :
   rw [eval_wenzlPoly]
   simp [molienWeight]
 
+private theorem isUnit_gen_of_hgen {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) :
+    ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n) := fun n hn =>
+  isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun heq => hgen n (by omega) (by simpa [zpow_natCast] using heq.symm))
+
 theorem eval_pow_wenzlPoly (Q : F) (hQ0 : Q ≠ 0) {r : ℕ} (hbr : levelBracket r Q ≠ 0)
     (μ : YoungDiagram) :
     (wenzlPoly Q μ).eval (Q ^ r) = (1 - Q ^ r) ^ μ.cells.card * wenzlWeight r Q μ := by
-  rw [eval_wenzlPoly, wenzlWeight,
+  rw [eval_wenzlPoly, wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv,
     schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]),
     one_sub_pow_eq_mul_levelBracket r Q, mul_pow]
   simp only [QOU.QInteger.ringZpow_eq_zpow]
@@ -145,10 +149,12 @@ theorem sum_dim_molienWeight_eq_one (Q : F) (hQ0 : Q ≠ 0)
   have h := eval_zero_eq_of_eval_pow Q hQ0 hgen
     (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
       C (numStandardYoungTableaux ν.1 : F) * wenzlPoly Q ν.1) ((1 - X) ^ n) (fun r hr => by
-        have hbr := levelBracket_ne_zero_of_gen hgen hr
+        have hgu := isUnit_gen_of_hgen hgen
+        have hbru := isUnit_levelBracket_of_gen hgu hr
+        have hbr : levelBracket r Q ≠ 0 := hbru.ne_zero
         simp only [eval_finset_sum, eval_mul, eval_C, eval_pow, eval_sub, eval_one, eval_X,
           eval_pow_wenzlPoly Q hQ0 hbr]
-        have hs := sum_dim_wenzlWeight_eq_one Q hQ0 hgen hbr (ne_one_of_gen hgen) n
+        have hs := sum_dim_wenzlWeight_eq_one Q (isUnit_iff_ne_zero.mpr hQ0) hgu hbru n
         have e : ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
             (numStandardYoungTableaux ν.1 : F) * ((1 - Q ^ r) ^ ν.1.cells.card * wenzlWeight r Q ν.1)
               = (1 - Q ^ r) ^ n * ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
@@ -168,10 +174,12 @@ theorem sum_addable_molienWeight (Q : F) (hQ0 : Q ≠ 0)
   have h := eval_zero_eq_of_eval_pow Q hQ0 hgen
     (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, wenzlPoly Q (addCellOrSelf ν s.1))
     ((1 - X) * wenzlPoly Q ν) (fun r hr => by
-      have hbr := levelBracket_ne_zero_of_gen hgen hr
+      have hgu := isUnit_gen_of_hgen hgen
+      have hbru := isUnit_levelBracket_of_gen hgu hr
+      have hbr : levelBracket r Q ≠ 0 := hbru.ne_zero
       simp only [eval_finset_sum, eval_mul, eval_sub, eval_one, eval_X,
         eval_pow_wenzlPoly Q hQ0 hbr]
-      rw [← sum_addable_wenzlWeight_all Q hQ0 hgen hbr (ne_one_of_gen hgen) ν, Finset.mul_sum,
+      rw [← sum_addable_wenzlWeight_all Q (isUnit_iff_ne_zero.mpr hQ0) hgu hbru ν, Finset.mul_sum,
         Finset.mul_sum]
       refine Finset.sum_congr rfl fun s _ => ?_
       rw [addCellOrSelf_of s.2, card_addCell s.2]
@@ -194,7 +202,7 @@ theorem sum_molienWeight_mul_eq_zero (Q q : F) (hQ0 : Q ≠ 0) (hq : q ≠ 0)
     (∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2}, C (t L) * wenzlPoly Q L.1)
     (X * C ((1 - Q) / q) * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
       C (t' ν) * wenzlPoly Q ν.1) (fun r hr => by
-      have hbr := levelBracket_ne_zero_of_gen hgen hr
+      have hbr := levelBracket_ne_zero_of_gen (isUnit_gen_of_hgen hgen) hr
       simp only [eval_finset_sum, eval_mul, eval_C, eval_X, eval_pow_wenzlPoly Q hQ0 hbr]
       have e1 : ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
           t L * ((1 - Q ^ r) ^ L.1.cells.card * wenzlWeight r Q L.1)
@@ -242,7 +250,11 @@ private theorem markov_molienWeight_entries (q : K) (hq : q ≠ 0) (hq2 : Generi
     (fun L => ((seminormalRep q hq hq2 (m + 1) L.2 (heckeIncl K q q⁻¹ m y))
       * genMat q (m + 1) (by omega) L.2.ge).trace)
     (fun ν => (seminormalRep q hq hq2 m ν.2 y).trace)
-    (fun r hr => markov_wenzlWeight q hq hq2 (gen_of_notRootOfUnity hq2) hr y)
+    (fun r hr => by
+      have hm := markov_wenzlWeight q q⁻¹ (mul_inv_cancel₀ hq)
+        ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2) hr y
+      simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hm
+      exact hm)
 
 /-- **The Markov corner identity for the Molien weight, at `z = 0`.** -/
 theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)

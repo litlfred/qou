@@ -315,7 +315,9 @@ theorem qtr_jimbo_wedderburnUnit [NeZero d] (lam : Nat.Partition (m + 1))
               (StandardYoungTableau (partitionShape ν)) K) mu := fun mu =>
     congrFun ((AnyChar.heckeWedderburnF q hq hq2 m).apply_symm_apply _) mu
   have hL : levelBracket d (q ^ 2) ≠ 0 :=
-    levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)
+    levelBracket_ne_zero_of_gen
+      (gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2))
+      (NeZero.ne d)
   have htr := jimboTrace_eq_wenzl (d := d) q hq hq2 m E
   rw [jimboTrace_apply, wtraceW_apply] at htr
   rw [← Equiv.sum_comp (partitionShapeEquiv (m + 1))
@@ -327,7 +329,7 @@ theorem qtr_jimbo_wedderburnUnit [NeZero d] (lam : Nat.Partition (m + 1))
   have h1 : wenzlWeight d (q ^ 2) (partitionShapeEquiv (m + 1) lam).1
       = wenzlWeight d (q ^ 2) (partitionShape lam) := rfl
   rw [h1, Pi.single_eq_same, trace_single_eq_same, mul_one] at htr
-  rw [wenzlWeight, partitionShape_card_succ] at htr
+  rw [wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv, partitionShape_card_succ] at htr
   have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
   rw [div_eq_inv_mul] at htr
   exact mul_left_cancel₀ (inv_ne_zero hp) htr
