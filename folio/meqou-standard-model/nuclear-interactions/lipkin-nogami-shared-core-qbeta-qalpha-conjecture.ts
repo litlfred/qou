@@ -13,6 +13,8 @@ export default definition({
     "prop:framing-spin-orbit-belt-scale",
     "thm:nilsson-deformed-shell-and-oddodd-pairing",
     "prop:cottingham-np-split",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
+    "meqou-foundations:prop:hexadecapole-axisymmetric-jet-shape-factors",
   ],
   cites: [
     "bardeen-cooper-schrieffer1957",
@@ -45,6 +47,7 @@ export default definition({
     "alpha-decay",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Item 3 added with the switch of the production calculation to the proved deformation cost (owner card taps 2027-01-02 11:49Z, \"Switch, and open the PR\", and 12:10Z, \"Yes, both, in the same PR\"). Before, the calculation added half of each term to the binding." },
     { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",

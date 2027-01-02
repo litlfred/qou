@@ -156,13 +156,13 @@
   "cusp_factor_status": "REFUTED & DISSOLVED (qou-fl4t, qou-1el8): Dubois-Yamaguchi 2012 Theorem 5 eq. (15) holds for all b >= 1 without any b-dependent prefactor and matches one_loop_torsion.py at both b=1 (4_1) and b=2 (L5a1) to 80 dps.",
   "derivation_complete": true,
   "reference": "Dubois-Yamaguchi, arXiv:0906.1500v4 [dubois-yamaguchi2012]; Dimofte-Garoufalidis, Geom. Topol. 17 (2013) 1253; Porti (1997) adjoint torsion",
-  "timestamp": "2026-12-16T02:33:32+00:00",
+  "timestamp": "2027-01-02T14:11:40+00:00",
   "scriptFile": "whitehead_c_sigma_torsion.py",
   "engine": "mpmath",
-  "scriptHash": "a78aa3131ad9",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-  "computedAt": "2026-12-16T02:33:32.049857+00:00",
+  "scriptHash": "d91be238c649",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
+  "computedAt": "2027-01-02T14:11:41.812521+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1"
 }

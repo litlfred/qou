@@ -4,7 +4,7 @@ export default remark({
   label: "rem:mass-tower-open-problems-classes",
   title:
     "Hypothesis classes packaging the four open problems of the mass tower",
-  interprets: "meqou-empirics:conj:em-coupling-bring-zero-mode",
+  interprets: "meqou-empirics:def:em-coupling-bring-zero-mode",
   tags: [
     "mass-tower",
     "open-problems",

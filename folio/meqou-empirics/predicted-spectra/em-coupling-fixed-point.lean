@@ -21,7 +21,7 @@
       imported here as the sorry-free `QOU.Archimedean.bringZeroModeValue`
       with the proved identity `hodgeRatio_at_g4` (PR #2114); its
       identification as the photon zero-mode shift of 1/α is conjectural
-      (conj:photon-ir-zero-mode-bring / conj:em-coupling-bring-zero-mode).
+      (rem:photon-ir-zero-mode-bring / def:em-coupling-bring-zero-mode).
     · 8π = π·b₁ = π·dim H¹(M_Bring)  — PR #1552.
     · loop factor (1 − h²α), h = q − q⁻¹ the convention-D Hecke skein
       parameter: the vertex-pair scalar −h² is `barOdd_eq`, and its use as
@@ -45,8 +45,8 @@
 
   -- Ref: [leitner2026] prop:em-coupling-fixed-point
   -- Ref: [leitner2026] prop:em-coupling-projection (tree q[9]_q[10]_q)
-  -- Ref: [leitner2026] conj:em-coupling-bring-zero-mode (2/(3π), conjectural identification)
-  -- Ref: [leitner2026] conj:photon-ir-zero-mode-bring (8π = π·b₁, conjectural identification)
+  -- Ref: [leitner2026] def:em-coupling-bring-zero-mode (2/(3π), conjectural identification)
+  -- Ref: [leitner2026] rem:photon-ir-zero-mode-bring (8π = π·b₁, conjectural identification)
   -- Ref: [leitner2026] 2026-11-28 bar-odd ruling (vertex-pair scalar −h², `barOdd_eq`)
 -/
 
@@ -74,7 +74,7 @@ noncomputable def treeInverse (q : ℝ) : ℝ :=
 /-- The constant part `T = q·[9]_q·[10]_q + 2/(3π)` of the
     self-consistency relation: the proved tree term plus the constant
     `2/(3π) = bringZeroModeValue` (conjecturally the Bring zero-mode shift,
-    conj:photon-ir-zero-mode-bring) reused from
+    rem:photon-ir-zero-mode-bring) reused from
     `QOU.Archimedean.EmCouplingBringZeroMode`. -/
 noncomputable def alphaInvConst (q : ℝ) : ℝ :=
   treeInverse q + bringZeroModeValue
@@ -137,7 +137,7 @@ theorem fixedPoint_iff_cubic (q α : ℝ) (hα : α ≠ 0) :
       `q[9]_q[10]_q` and the constant `2/(3π) = 2g/(4π(g−1))|_{g=4}` are
       proved sorry-free upstream as identities — they are NOT part of this
       hypothesis. That `2/(3π)` is the photon zero-mode shift is the separate
-      conjecture conj:photon-ir-zero-mode-bring; this file uses only the
+      reading rem:photon-ir-zero-mode-bring; this file uses only the
       constant.
 
     No measured value appears here (owner ruling 2026-11-27: no empirical
