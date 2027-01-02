@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6914,7 +6914,7 @@ $\square$
 \begin{definition}[{Higgs bidoublet vacuum $X_H = A^{(H)} \otimes A^{(H)*}$}]
   \label{def:higgs-bidoublet-vacuum}
   \blockannot[drafted]{def:higgs-bidoublet-vacuum}{QOU.Gravity.HiggsBidoublet.bidoubletVacuum}{meqou-standard-model/knots-particles-confinement/higgs-bidoublet-vacuum.md}
-  \uses{prop:higgs-vacuum-residual-idempotent, conj:g-action-on-aether}
+  \uses{prop:higgs-vacuum-residual-idempotent, conj:g-action-on-aether, def:standard-model}
 Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of \hyperref[conj:g-action-on-aether]{the $G$-action conjecture}, and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \emptystrand \to\allowbreak{} A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to\allowbreak{} \emptystrand$ such that $\varepsilon \circ \eta =\allowbreak{} t \cdot \mathrm{id}_{\emptystrand}$ with $t \in K^{\times}$.
 
 The \defterm{higgs-bidoublet-vacuum}{Higgs bidoublet vacuum} is the point / copoint pair
@@ -6931,6 +6931,8 @@ The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts.
   \item If $\emptystrand$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \emptystrand$, every morphism $\emptystrand \to A^{(H)}$ is zero (Schur's lemma). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$. Here $\mathbf{C}$ is the custodial category, the representations of the diagonal $\mathrm{SU}(2)_V$ that the vacuum leaves unbroken. Under the gauge group $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ the vacuum point is a vector that is not invariant, and that non-invariance is what gives the $W$ and $Z$ their masses.
   \item The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity). So $X_H$ does carry one.
 \end{enumerate}
+
+In the category of axiom S0 of \hyperref[def:standard-model]{the Standard Model}, where $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ acts, $X_H$ is read by N12 as the restriction of scalars of the Higgs strand $A^{(H)}$, whose complexification is $A^{(H)} \oplus A^{(H)*}$, the pair $(H, \tilde H)$, and not as the tensor product $A^{(H)} \otimes A^{(H)*}$ of that category. Both readings restrict to the same custodial object, with the same $\eta$ and $\varepsilon$, but on the tensor product the gauge action fixes $\eta$ and every gauge mass vanishes.
 
 The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of \hyperref[prop:higgs-vacuum-residual-idempotent]{the vacuum-idempotent proposition}. Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$. As an immediate commutative-ring corollary of the self-dual shift-Laplacian $K_{W,W^*} = [2]_q - 2$ (which obeys $[3]_q =\allowbreak{} 3 +\allowbreak{} h^2 =\allowbreak{} 3 +\allowbreak{} K_{W,W^*}([2]_q +\allowbreak{} 2)$), the squared residual excess above its classical value factors identically as
 \[
@@ -8121,7 +8123,7 @@ On $(1, q_*)$ the second factor is the Markov trace of the Borromean word, and t
 
 The muon-to-electron ratio is an alternative pin, $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^{2}$. It is on hold (the muon-ratio proxy as a Higgs-knot volume coupling) until the $4_1$ period coupling of the Higgs mass mechanism is rederived from the three-strand muon word $\sigma_0^4\sigma_1^{-1} \to T(2,4)$. With $q_0$ fixed by the proton ratio, $m_\mu =\allowbreak{} m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ is a forward prediction, $211.21\;\mathrm{ppb}$ above the measured value.
 
-The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as $m_e^{a}\,m_\pi^{c}\,Q_X(q_0)$ with $Q_X \in \mathbb{Q}(q)$ is the conjecture \hyperref[conj:three-calibration-inputs]{Three calibration inputs}. The claim that the three inputs are the three real moduli of the polarised Hodge structure on $H^1(\text{Bring}) =\allowbreak{} 2(W \otimes \mathrm{sgn})$ (\hyperref[rem:equivariant-hodge-moduli-calibration-reading]{sign-twisted module}) is the conjecture \hyperref[conj:calibration-cohomology-alignment]{$\mathrm{Cal}_e$ and $\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\mathrm{Bring})$}.
+The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as $m_e^{a}\,m_\pi^{c}\,Q_X(q_0)$ with $Q_X \in \mathbb{Q}(q)$ is the conjecture \hyperref[conj:three-calibration-inputs]{Three calibration inputs}. The claim that the three inputs are the three real moduli of the polarised Hodge structure on $H^1(\text{Bring}) =\allowbreak{} 2(W \otimes \mathrm{sgn})$ (\hyperref[rem:equivariant-hodge-moduli-calibration-reading]{sign-twisted module}) is a reading, not a theorem: \hyperref[rem:calibration-cohomology-alignment]{Reading $\mathrm{Cal}_e$ and $\mathrm{Cal}_q$ as the scale and period of the Hodge data on $H^1(\mathrm{Bring})$}.
 
 \textbf{General QOU calibration count.} For a general Quantum Observable Universe (equipped with rigid strand duality, Haar-observable trace pairing, and fundamental volume form) having $k_{\mathrm{conf}}^{(\text{light-quark})}$ unbroken asymptotically free gauge sectors carrying light fundamental matter and $m_{\mathrm{irr}} \ge 1$ distinct $G$-isotypic irreducible Hodge blocks on $H^1(\Sigma_g; \mathbb{R})$, the calibration count is $N_{\mathrm{cal}}(\mathrm{QOU}) =\allowbreak{} 2 +\allowbreak{} k_{\mathrm{conf}}^{(\text{light-quark})} +\allowbreak{} (m_{\mathrm{irr}} -\allowbreak{} 1)$. Every confining QOU satisfies $N_{\mathrm{cal}} \ge 3$, with equality if and only if $k_{\mathrm{conf}}^{(\text{light-quark})} =\allowbreak{} 1$ and $m_{\mathrm{irr}} = 1$, uniquely saturated by the Standard Model on Bring's curve and invariant ($+0$) under adding a pure Yang–Mills dark sector such as $\mathrm{SU}(7)_{\mathrm{dark}}$ ($n_{\text{light}} = 0$).
 \end{definition}
@@ -8437,31 +8439,29 @@ At $q = 1$ the Hecke relation becomes $\sigma_i^2 = 1$, a braid word becomes a p
   \blockannot[compiled]{def:chebyshev-torus-coefficients}{QOU.Archimedean.chebyshevTorusCoefficients}{meqou-standard-model/knots-particles-confinement/chebyshev-torus-coefficients.md}
   \uses{meqou-foundations:def:hecke-chebyshev-crossing-coefficients}
 The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$ (see the ring-first Hecke--Chebyshev crossing coefficients in Volume 0 for the universal power sequence $T_+^n = T(h; a_n, a_{n-1})$ over any commutative ring).
-Its \textbf{\defterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c_n, d_n)$ in the $2 \times 2$ transfer matrix of a crossing,
+Every element of $H_2(q)$ has the form $c\,\sigma + d$ with $\sigma^2 = (q - q^{-1})\,\sigma + 1$; the pair $(c, d)$ is its pair of \textbf{\defterm{chebyshev-torus-coefficients}{crossing coefficients}}, and its matrix of left multiplication in the basis $(\sigma, 1)$ is the $2 \times 2$ transfer matrix of a crossing,
 \[
-  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix},
+  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix} = c\,T(1,0) + d\,\mathbb{I},
 \]
-satisfy the \textbf{Chebyshev recurrence}:
+so products in $H_2(q)$ become products of these matrices. The crossing coefficients $(c_n, d_n)$ of $T_{2,n}$ are those of $\sigma^n$:
+\[
+  \sigma^n = c_n\,\sigma + d_n, \qquad T(1,0)^n = T(c_n, d_n).
+\]
+Multiplying by $\sigma$ once more and reducing $\sigma^2$ gives the \textbf{Chebyshev recurrence}
+\[
+  c_0 = 0,\quad d_0 = 1, \qquad
+  c_{n+1} = (q - q^{-1})\,c_n + d_n, \qquad d_{n+1} = c_n ,
+\]
+so $c_1 = 1$, $d_1 = 0$ (bare crossing), $d_n = c_{n-1}$ and $c_{n+1} =\allowbreak{} (q -\allowbreak{} q^{-1})\,c_n +\allowbreak{} c_{n-1}$. The roots of $x^2 - (q - q^{-1})x - 1$ are $q$ and $-q^{-1}$, which gives the closed form
 \[
   \boxed{
-    c_n = U_{n-1}(\tfrac{q - q^{-1}}{2}),
+    c_n = \sum_{k=0}^{n-1} (-1)^k\, q^{\,n-1-2k}
+        = i^{-(n-1)}\, U_{n-1}\!\bigl(\tfrac{i(q - q^{-1})}{2}\bigr),
     \qquad
-    d_n = -\frac{c_n \cdot qs_q}{1 + c_n}
+    d_n = c_{n-1}
   }
 \]
-where $U_k$ is the Chebyshev polynomial of the second kind and
-$s_q = q^{1/2} - q^{-1/2}$.
-
-Equivalently, from the matrix power
-$T(1,0)^n =\allowbreak{} \bigl(\begin{smallmatrix} a_n & c_n \\ c_n & d_n \end{smallmatrix}\bigr)$:
-\[
-  c_1 = 1, \quad d_1 = 0
-  \qquad\text{(bare crossing)}
-\]
-\[
-  c_{n+1} = c_n(q - q^{-1}) + c_n + d_n, \qquad
-  d_{n+1} = c_n
-\]
+where $U_k$ is the Chebyshev polynomial of the second kind. The factor $i$ is there because $\det T(1,0) = -1$. For example $c_2 = q - q^{-1}$ and $c_3 = q^2 - 1 + q^{-2}$.
 \end{definition}
 
 \begin{proposition}[{Crossing-count criterion for stability of torus-knot composites}]
@@ -17294,8 +17294,8 @@ The central result, folded-walk history sum versus spectral collapse, proves thi
 \phantomsection\label{rem:feynman-qou-dictionary}\begin{conjecture}[{Classical limit: recovery of the symmetric path integral}]
   \label{conj:feynman-classical-limit}
   \blockannot[spec]{conj:feynman-classical-limit}{QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration}{meqou-standard-model/mass-theory/feynman-classical-limit.md}
-  \uses{meqou-geometry-and-mass:prop:feynman-categorical-trace, meqou-geometry-and-mass:def:q-energy, meqou-annexes:conj:classical-limit-stpart, meqou-foundations:rem:hecke-algebra-from-braiding}
-\textbf{Conditional on Classical-limit functor as standard-part of evaluation at $q = 1 + \varepsilon$.}
+  \uses{meqou-geometry-and-mass:prop:feynman-categorical-trace, meqou-geometry-and-mass:def:q-energy, meqou-annexes:prop:classical-limit-stpart, meqou-annexes:rem:classical-limit-functor-question, meqou-foundations:rem:hecke-algebra-from-braiding}
+\textbf{Conditional on reading the classical limit as a standard part at $q = 1 + \varepsilon$ (the reading and what it lacks); the case of rational structure constants is proved.}
 \emph{In the $q \to 1$ limit of the categorical trace, the following degenerations occur:}
 \[
   H_n(R, q) \xrightarrow{\,q \to 1\,} k[S_n], \qquad
@@ -18518,10 +18518,10 @@ The results form a chain. The graded Markov trace is the part of the trace carri
   \uses{meqou-foundations:prop:block-energy-graded-markov-trace, meqou-geometry-and-mass:def:habiro-ring}
 For an element $x$ of the Habiro ring $\widehat{\mathbb{Z}[q]} =\allowbreak{} \varprojlim_n \mathbb{Z}[q]/((q;q)_n)$ and a root of unity $\zeta$, the \textbf{Habiro evaluation} $\mathrm{ev}_\zeta(x) \in \mathbb{Z}[\zeta]$ is the image of $x$ under the cyclotomic projection $\widehat{\mathbb{Z}[q]} \to\allowbreak{} \mathbb{Z}[q]/(\Phi^{\mathrm{cyc}}_\ell(q)) \cong\allowbreak{} \mathbb{Z}[\zeta]$, with $\Phi^{\mathrm{cyc}}_\ell$ the $\ell$-th cyclotomic polynomial and $\ell$ the order of $\zeta$. In this block $\mathrm{Res}_{q \to \zeta}[x]$ means $\mathrm{ev}_\zeta(x)$; it is defined only for $x$ in the Habiro ring.
 
-\emph{Conjecture. For each level $\ell \ge 1$, with $\mathrm{tr}_{M, \ell}$ the graded Markov trace on the energy blocks, and each primitive $\ell$-th root of unity $\zeta_\ell$:}
+\emph{Conjecture. There is a specialisation of the argument $u$ of the quantum dilogarithm $\Phi_q$ for which the infinite product $\Phi_q(u)$ converges in the Habiro ring to a non-zero element and for which, for each level $\ell \ge 1$, with $\mathrm{tr}_{M, \ell}$ the graded Markov trace on the energy blocks, and each primitive $\ell$-th root of unity $\zeta_\ell$:}
 
 \begin{enumerate}
-  \item \emph{(membership) $\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in the Habiro ring, where $\Phi_q$ is the quantum dilogarithm and $u$ is specialised as in the downstream mass formula, so that}
+  \item \emph{(membership) $\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in the Habiro ring, so that}
 \end{enumerate}
 \[
   \mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr] \;=\; \mathrm{ev}_{\zeta_\ell}\bigl(\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr) \;\in\; \mathbb{Z}[\zeta_\ell]
@@ -18536,7 +18536,7 @@ As a $q$-series the quantum dilogarithm has the unit circle as a natural boundar
 
 \textbf{Categorical statement.} The cyclotomic projection of $\Phi_q \cdot \mathrm{tr}_{M,\ell}$ in the Habiro completion forms the residue contribution attached to stratum $\ell$ by the filtered Hochschild spectral sequence.
 
-\textbf{Proved and open parts.} The cyclotomic projection of the Habiro ring \cite{habiro2004cyclotomic} onto each cyclotomic target ring is constructed algebraically, so $\mathrm{ev}_\zeta$ is defined on all of $\widehat{\mathbb{Z}[q]}$. Membership (1) and well-definedness (2) are open, and so is the specialisation of $u$: for $u = q$ the infinite product $(q;q)_\infty$ is $0$ in the Habiro ring, so the choice matters. Downstream results take the per-level values as given data.
+\textbf{Proved and open parts.} The cyclotomic projection of the Habiro ring \cite{habiro2004cyclotomic} onto each cyclotomic target ring is constructed algebraically, so $\mathrm{ev}_\zeta$ is defined on all of $\widehat{\mathbb{Z}[q]}$. Membership (1) and well-definedness (2) are open, and so is the specialisation of $u$. The requirement that $\Phi_q(u)$ be non-zero is needed: for $u = q$ the product is $(q;q)_\infty$, which is $0$ in the Habiro ring, because modulo $(q;q)_n$ every partial product $(q;q)_m$ with $m \ge n$ vanishes; for that choice (1) and (2) hold with value $0$ and say nothing. Downstream results take the per-level values as given data.
 
 \textbf{Empirical witness.} The canonical residues for the \refterm{categorical-proton}{proton}, \refterm{categorical-neutron}{neutron}, and deuteron at $q_0$ match the Habiro side at machine precision.
 \end{conjecture}
@@ -18938,7 +18938,7 @@ This section uses \emph{Braids and Knots} and \hyperref[chap:mass-theory]{\emph{
 
 The \hyperref[prop:he4-two-row-dominance]{two-row dominance} of the previous section explains where the trace of a light nucleus lives, but the atomic braids that produce it still contain choices: how a proton–neutron interface is averaged, at which rung of the expansion the average is read, and how doubly-magic nuclei are bound. This section treats those choices. Its first two results and the result on the resolvent are proved; the rest are conjectures and supporting remarks.
 
-The proved result is \hyperref[prop:pn-averaging-uniqueness]{uniqueness of the p–n averaging}: an interface of the form $z - c\,h$ is bar-invariant exactly when $(c(q) + c(q^{-1}) - 1)\,h = 0$, so a constant coefficient must be $\tfrac12$ unless $h$ is a zero divisor. The \hyperref[conj:averaging-resonance-rule]{averaging resonance rule} proposes the rung at which the bar-averaged crossing is read, half the strand count plus an interface term, and states that its selection by the averaging operator is not established. The meson remark factors the ratio $m_K^2/m_\pi^2$ through the torus knots $T(2,3)$ and $T(2,4)$.
+The proved result is \hyperref[prop:pn-averaging-uniqueness]{uniqueness of the p–n averaging}: an interface of the form $z - c\,h$ is bar-invariant exactly when $(c(q) + c(q^{-1}) - 1)\,h = 0$, so a constant coefficient must be $\tfrac12$ unless $h$ is a zero divisor. The \hyperref[def:averaging-resonance-rule]{averaging rung} is defined as half the strand count plus an interface term; \hyperref[rem:averaging-resonance-rule-heuristics]{a remark} records that its selection by the averaging operator is not established. The meson remark factors the ratio $m_K^2/m_\pi^2$ through the torus knots $T(2,3)$ and $T(2,4)$.
 
 The \hyperref[def:bring-resolvent]{Bring resolvent} $F_n(q) = 1/(1 - h_q\,q^n)$ is a definition. It \hyperref[prop:bring-resolvent-not-average-weight]{is not a normalised colour weight} for the averaging when $q > 1$, whatever $n$ is. The coefficient in use, $\tfrac12 - \delta/4$, \hyperref[prop:pn-weight-least-action]{has least action} for a half turn of the pair, under a stated averaging rule that is assumed. The context remark says when $F_n$ exists and where it is used. The section ends with the \hyperref[rem:magic-A-binding-formula]{magic-$A$ binding formula}, a reading: an empirical separate formula for doubly-magic light nuclei proportional to $A \cdot 8G\,m_e$, with its prefactor set per regime; its context remark explains why the doubly-magic regime needs its own formula.
 
@@ -19067,30 +19067,23 @@ The idea is to complete the square. The part of the action that depends on the s
 \emph{Item 3.} From $a\,x = b\,y$ and $x + y = 1$ one gets $(a + b)\,y = a\,x + a\,y = a$, using $b\,y = a\,x$. Hence $(a +\allowbreak{} b)(2 -\allowbreak{} \delta) =\allowbreak{} 2(a +\allowbreak{} b) -\allowbreak{} 2(b -\allowbreak{} a) =\allowbreak{} 4a =\allowbreak{} (a +\allowbreak{} b)\,4y$. Since $a + b$ is invertible, $4y = 2 - \delta$, and $4x = 4 - 4y = 2 + \delta$. Finally, $\sigma^{-1} = \sigma - h$ gives $x\,\sigma +\allowbreak{} y\,\sigma^{-1} =\allowbreak{} (x +\allowbreak{} y)\,\sigma -\allowbreak{} y\,h =\allowbreak{} \sigma -\allowbreak{} y\,h$.
 \end{proof}
 
-\begin{conjecture}[{Averaging-resonant rung selection: $k_{\mathrm{res}}(n_{\mathrm{total}}) = \lfloor n_{\mathrm{total}}/2 \rfloor + \mathbb{1}_{\mathrm{wrap}}$}]
-  \label{conj:averaging-resonance-rule}
-  \blockannot[spec]{conj:averaging-resonance-rule}{QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule}{meqou-standard-model/mass-habiro-plancherel/averaging-resonance-rule.md}
+\begin{definition}[{The averaging rung: $k_{\mathrm{res}} = \lfloor n_{\mathrm{total}}/2 \rfloor + \mathbb{1}_{\mathrm{wrap}}$}]
+  \label{def:averaging-resonance-rule}
+  \blockannot[compiled]{def:averaging-resonance-rule}{QOU.BraidKnot.AveragingResonanceRule.kRes}{meqou-standard-model/mass-habiro-plancherel/averaging-resonance-rule.md}
   \uses{meqou-foundations:def:bar-involution, prop:pn-averaging-uniqueness}
-Let $\sigma_{\mathrm{avg}} =\allowbreak{} \tfrac{1}{2}(\sigma +\allowbreak{} \sigma^{-1})$ be the bar-symmetric averaged-crossing operator on $H_{n_{\mathrm{total}}}(R, q)$ and $P_{\mathrm{avg}} =\allowbreak{} (1 +\allowbreak{} \overline{\,\cdot\,})/2$ the bar-invariant averaging projection. For a canonical typed-$\mathbf{B}_3$ braid with $n_{\mathrm{total}}$ strands, the \emph{averaging rung} is defined as
+For a canonical typed-$\mathbf{B}_3$ braid $\beta$ with $n_{\mathrm{total}}$ strands, the \emph{averaging rung} is
 \[
-  k_{\mathrm{res}}
+  k_{\mathrm{res}}(\beta)
   \;=\;
   \left\lfloor \frac{n_{\mathrm{total}}}{2} \right\rfloor
   \;+\; \mathbb{1}_{\mathrm{wrap}}(\beta),
 \]
-where the wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ is $1$ when the half-fill cycle of the braid closes through an inter-nucleon interface and $0$ otherwise. The indicator is a property of the braid, not of $n_{\mathrm{total}}$: the proton and tritium both have $n_{\mathrm{total}} = 9$, and only the proton recipe closes through an interface.
+where the wrap indicator $\mathbb{1}_{\mathrm{wrap}}(\beta)$ is $1$ when the half-fill cycle of the braid closes through an inter-nucleon interface and $0$ otherwise. The indicator is a property of the braid, not of $n_{\mathrm{total}}$: the proton and tritium both have $n_{\mathrm{total}} = 9$, and only the proton recipe closes through an interface.
 
-For the proton typed-$\mathbf{B}_3$ braid the half-fill floor is $4$ and the interface adds $1$, so $k_{\mathrm{res}} = 5$, the rung the proton recipe uses.
+The values used in this paper are $k_{\mathrm{res}} = 4 + 1 = 5$ for the proton, $3 + 0 = 3$ for the deuteron ($n_{\mathrm{total}} = 6$) and $4 + 0 = 4$ for tritium and ${}^3\mathrm{He}$. The rung $5$ is the one the proton recipe uses.
+\end{definition}
 
-What is not established is that this rung is singled out by $\sigma_{\mathrm{avg}}$. "Resonant" is not defined in this paper, and the two structural claims below are heuristics, not proved:
-
-\begin{enumerate}
-  \item \textbf{Half-fill cyclicity.} $P_{\mathrm{avg}}$ isolates the half-fill rung in the Markov-trace expansion, and the bar-averaged amplitudes above the floor cancel by the crossing-cyclicity dual.
-  \item \textbf{Bar-invariant magnitude.} At the selected rung the $P_{\mathrm{avg}}$-fingerprint contributes magnitude $1/2$ to the Markov-trace coefficient.
-\end{enumerate}
-\end{conjecture}
-
-\phantomsection\label{rem:meson-color-tube-uniqueness}\begin{definition}[{The Bring resolvent $1/(1 - h_q \cdot q^{n})$}]
+\phantomsection\label{rem:averaging-resonance-rule-heuristics}\phantomsection\label{rem:meson-color-tube-uniqueness}\begin{definition}[{The Bring resolvent $1/(1 - h_q \cdot q^{n})$}]
   \label{def:bring-resolvent}
   \blockannot[compiled]{def:bring-resolvent}{QOU.BraidKnot.bring_residue_equation}{meqou-standard-model/mass-habiro-plancherel/bring-residue-resolvent.md}
   \uses{meqou-foundations:sec:introduction-named-choices}
@@ -19627,7 +19620,7 @@ and checked by exact integer arithmetic for each $n = 6, 7, 8, 9$. $\square$
 \begin{conjecture}[{The Habiro-tail cyclotomic boundary sits at the quintic order: $D(n)$ is cyclotomic $\iff n \leq 5$}]
   \label{conj:cyclotomic-boundary-at-keystone}
   \blockannot[drafted]{conj:cyclotomic-boundary-at-keystone}{}{meqou-standard-model/mass-habiro-plancherel/cyclotomic-boundary-at-keystone.md}
-  \uses{conj:binding-manybody-eq-jet-filtration, meqou-geometry-and-mass:prop:sw-period-residue-sum, conj:calibration-cohomology-alignment, prop:habiro-tail-cyclotomic-iff-n-le-5}
+  \uses{conj:binding-manybody-eq-jet-filtration, meqou-geometry-and-mass:prop:sw-period-residue-sum, rem:calibration-cohomology-alignment, prop:habiro-tail-cyclotomic-iff-n-le-5}
 The binding $q$-deformation of the na-Stokes period
 $S(n) =\allowbreak{} \sum_{\lambda \vdash n} \dim_q(\lambda)$ satisfies the recurrence
 \[
@@ -20847,7 +20840,7 @@ This section uses \emph{Braids and Knots}, \emph{Bring's Surface}, \emph{The Mas
 
 The \hyperref[prop:sl2-prolongation-recurrence]{$\mathfrak{sl}_2$ recurrence} generates every prolonged period from a base value and a trace. This section asks what fixes those two numbers, and returns to the calibration count of the chapter's second section from the side of cohomology. The first cohomology of Bring's genus-$4$ curve is $H^1 = 2(W \otimes \mathrm{sgn})$, two copies of the \refterm{standard-representation-of-s5}{standard representation} of $S_5$ twisted by the sign.
 
-The \hyperref[prop:electron-period-base]{electron period base} identifies the $n = 0$ period with $m_e$, so every later period is determined by $m_e$, the first prolonged period and $\tau$. The central result is the \hyperref[thm:equivariant-hodge-moduli-three-parameters]{three-parameter Hodge moduli}: the \refterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge data} (\hyperref[def:equivariant-polarised-hodge-datum]{definition}) on $\mathbb{R}^2 \otimes W$ form the family $\mathbb{R}^\times \times \mathbb{H}$, a scale and a point of the upper half-plane. The \hyperref[conj:calibration-cohomology-alignment]{alignment conjecture} matches the scale with $\mathrm{Cal}_e$ and the period with $\mathrm{Cal}_q$. The count of three agrees with the three calibrations, but $\mathrm{Cal}_\pi$ is not a datum of this family, so the two triples do not correspond term by term, as the following remark stresses. The \hyperref[conj:bar-parity-split]{bar-parity split} conjectures a single fibre element whose bar-even part gives binding and whose bar-odd part gives the $\beta$-decay residue, the two halves of the complex volume of complex-volume unification.
+The \hyperref[prop:electron-period-base]{electron period base} identifies the $n = 0$ period with $m_e$, so every later period is determined by $m_e$, the first prolonged period and $\tau$. The central result is the \hyperref[thm:equivariant-hodge-moduli-three-parameters]{three-parameter Hodge moduli}: the \refterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge data} (\hyperref[def:equivariant-polarised-hodge-datum]{definition}) on $\mathbb{R}^2 \otimes W$ form the family $\mathbb{R}^\times \times \mathbb{H}$, a scale and a point of the upper half-plane. The \hyperref[rem:calibration-cohomology-alignment]{alignment reading} matches the scale with $\mathrm{Cal}_e$ and the period with $\mathrm{Cal}_q$. The count of three agrees with the three calibrations, but $\mathrm{Cal}_\pi$ is not a datum of this family, so the two triples do not correspond term by term, as the following remark stresses. The \hyperref[rem:bar-parity-split-reading]{bar-parity reading} proposes a single fibre element whose bar-even part gives binding and whose bar-odd part gives the $\beta$-decay residue, the two halves of the complex volume of complex-volume unification.
 
 The remaining blocks supply the representation theory that later binding computations use: Littlewood–Richardson coefficients of the Hecke algebra are independent of $q$ wherever it is semisimple; the \hyperref[def:wenzl-A-operator]{Wenzl $A$-operator} is the interface generator restricted to an isotypic block; characters on \hyperref[prop:hecke-1d-irrep-closed-form-character]{one-dimensional irreducibles} have a closed form; and on $V_{(2,1)}$ the \hyperref[prop:hoefsmit-V21-cos-symmetrization]{Hoefsmit matrices} support a cosine symmetrisation, on which an unproved ansatz is recorded.
 
@@ -20915,44 +20908,40 @@ This is the data of a polarised weight-one Hodge structure on $V$ whose Hodge de
 \textbf{Proof.} Every $S_5$-equivariant endomorphism of $\mathbb{R}^2 \otimes W$ has the form $A \otimes 1$, and every invariant bilinear form has the form $B \otimes g$, because the commutant of $W$ is $\mathbb{R}$ and its invariant forms are multiples of $g$. So $J = j \otimes 1$ with $j^2 = -1$, and $Q = \lambda\,\varepsilon \otimes g$ with $\lambda \neq 0$, since $Q$ is alternating and $g$ is symmetric. The conditions $Q(J\cdot, J\cdot) = Q$ and $Q(v, Jv) > 0$ reduce to $\det j = 1$ and positive-definiteness of $\lambda\,\varepsilon j$. A real $2 \times 2$ matrix with $j^2 = -1$ and $\det j = 1$ is $\pm j_\tau$ for a unique $\tau \in \mathbb{H}$, and positivity fixes the sign to $\operatorname{sgn}(\lambda)$. For $W \otimes \mathrm{sgn}$, the group acts on $\mathbb{R}^2 \otimes W$ by $\operatorname{sign}(\sigma)$ times the old action; a scalar $\pm 1$ factors out of a commutator, and in the invariance condition it appears twice and squares to $1$. So the equivariance and invariance conditions on $(J, Q)$ are literally the same as for $W$, and the classification carries over word for word. For the last claim, $j_\tau r = -r j_\tau$ holds exactly when the diagonal entries of $j_\tau$ vanish, that is, when $x = 0$. ∎
 \end{theorem}
 
-\begin{conjecture}[{$\mathrm{Cal}_e$ and $\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\mathrm{Bring})$}]
-  \label{conj:calibration-cohomology-alignment}
-  \blockannot[drafted]{conj:calibration-cohomology-alignment}{}{meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md}
-  \uses{thm:equivariant-hodge-moduli-three-parameters, def:equivariant-polarised-hodge-datum, prop:sl2-prolongation-recurrence, prop:electron-period-base}
-By \hyperref[thm:equivariant-hodge-moduli-three-parameters]{Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family}, the \refterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge data} on the first real cohomology of Bring's curve form a three-parameter family $\mathbb{R}^{\times} \times \mathbb{H}$: a scale $\vert \lambda\vert $ and the two real coordinates of one period $\tau$. If the real structure is fixed as well, $\operatorname{Re}\tau = 0$ and two parameters remain.
+\phantomsection\label{rem:calibration-cohomology-alignment}\phantomsection\label{rem:equivariant-hodge-moduli-calibration-reading}\begin{proposition}[{A common element with prescribed even and odd parts exists exactly when the two targets are even and odd}]
+  \label{prop:bar-parity-split}
+  \blockannot[compiled]{prop:bar-parity-split}{QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff}{meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md}
+  \uses{meqou-foundations:lem:bar-involution-parity-decomposition}
+Let $V$ be an abelian group in which $x + x = 0$ implies $x = 0$, and let $\sigma \colon V \to V$ be an additive map with $\sigma^2 = \mathrm{id}$. For $a, b \in V$ the following are equivalent:
 
-It is conjectured that two of the three calibrations are Hodge data of this family:
+\begin{enumerate}
+  \item there is an $F \in V$ with $F + \sigma F = 2a$ and $F - \sigma F = 2b$;
+  \item $\sigma a = a$ and $\sigma b = -b$.
+\end{enumerate}
 
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.791\linewidth}}
-\toprule
-Hodge datum & calibration \\
-\midrule
-the scale $\vert \lambda\vert $ & $\mathrm{Cal}_e$ $m_e$, the base period (\hyperref[prop:electron-period-base]{$\mathrm{Cal}_e$ ($m_e$) is the $n=0$ base period of the prolongation tower}) \\
-the period $\tau$ & $\mathrm{Cal}_q$ $q_0$, through the $\mathrm{SL}_2$ trace of the prolongation (\hyperref[prop:sl2-prolongation-recurrence]{Symplectic prolongation (det B = 1) gives a one-parameter recurrence}) \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
+When they hold, $F = a + b$ is such an element.
 
-The third calibration, $\mathrm{Cal}_\pi$ $m_\pi$, is not a datum of this family. The remaining parameter of the family is $\operatorname{Re}\tau$, and nothing in the first cohomology supplies a separate \refterm{categorical-meson}{meson} scale. So the count of three calibrations agrees with the count of Hodge parameters, but the two sets of three are not matched term by term.
+The parts $F + \sigma F$ and $F - \sigma F$ are the un-normalised even and odd parts of the parity decomposition; no division by $2$ is used.
+\end{proposition}
 
-Instead, the exact calibration count $N_{\mathrm{cal}}(\mathrm{QOU}) =\allowbreak{} 2 +\allowbreak{} k_{\mathrm{conf}}^{(\text{light-quark})} +\allowbreak{} (m_{\mathrm{irr}} -\allowbreak{} 1) =\allowbreak{} (1 +\allowbreak{} m_{\mathrm{irr}}) +\allowbreak{} k_{\mathrm{conf}}^{(\text{light-quark})}$ accounts for all three inputs cleanly without placing $\mathrm{Cal}_\pi$ in $H^1(\mathrm{Bring})$: fixing the real structure on the single $S_5$-isotypic block ($m_{\mathrm{irr}} = 1$) gives the two Hodge parameters $(\mathrm{Cal}_e, \mathrm{Cal}_q)$, while the unique light-quark confining sector $\mathrm{SU}(3)_C$ ($k_{\mathrm{conf}}^{(\text{light-quark})} =\allowbreak{} 1$) supplies the orthogonal $\mathrm{Vol}(\mathrm{Hopf}) = 0$ cusp calibration $\mathrm{Cal}_\pi$, attaining the strict confining minimum $N_{\mathrm{cal}} = 3$.
-\end{conjecture}
+\begin{proof}[{Proof (Lean verified): The even part of any element is fixed and the odd part is negated}]
+  \label{prf:bar-parity-split}
+  \blockannot[compiled]{prf:bar-parity-split}{QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff}{meqou-standard-model/mass-habiro-plancherel/bar-parity-split-proof.md}
+  \uses{prop:bar-parity-split}
+The point is that applying $\sigma$ to the two equations of item 1 returns the same equations for $a$ and the negated one for $b$, so the targets inherit the parity of the parts; the absence of $2$-torsion is what lets one pass from $2a$ to $a$.
 
-\phantomsection\label{rem:equivariant-hodge-moduli-calibration-reading}\begin{conjecture}[{The binding trace and the $\mathfrak{Q}_\beta$ residue are the bar-even and bar-odd parts of one fibre element}]
-  \label{conj:bar-parity-split}
-  \blockannot[drafted]{conj:bar-parity-split}{}{meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md}
-  \uses{meqou-foundations:lem:bar-involution-parity-decomposition, prop:sl2-prolongation-recurrence, meqou-foundations:def:bar-involution, meqou-geometry-and-mass:rem:binding-qbeta-complex-volume}
-\emph{There is a fibre element $F$, specified independently of the binding and $\mathfrak{Q}_\beta$ data, such that the binding trace is read off the bar-even part of $F$ and the $\mathfrak{Q}_\beta$ residue is read off its bar-odd part.}
+\textbf{From 1 to 2.} Suppose $F + \sigma F = 2a$ and $F - \sigma F = 2b$. Since $\sigma$ is additive and $\sigma^2 = \mathrm{id}$,
+\[
+  \sigma(2a) = \sigma F + \sigma^2 F = \sigma F + F = 2a,
+  \qquad
+  \sigma(2b) = \sigma F - \sigma^2 F = \sigma F - F = -2b .
+\]
+By additivity $\sigma(2a) = 2\sigma a$ and $\sigma(2b) = 2\sigma b$, so $2(\sigma a - a) = 0$ and $2(\sigma b + b) = 0$. As $V$ has no element of order two, $\sigma a = a$ and $\sigma b = -b$.
 
-Here the parity is taken with respect to the bar-involution $\sigma$, $q \mapsto q^{-1}$, $\sigma^2 = \mathrm{id}$ (Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections), and the even and odd parts are $x + \sigma x$ and $x - \sigma x$ (Even/odd decomposition under a linear involution). The binding trace is $\tau = \mathrm{tr}\, B$ of \hyperref[prop:sl2-prolongation-recurrence]{Symplectic prolongation (det B = 1) gives a one-parameter recurrence}; it is bar-even, being a function of $(q+q^{-1})/2 = \cosh\lambda$.
+\textbf{From 2 to 1.} Suppose $\sigma a = a$ and $\sigma b = -b$ and put $F = a + b$. Then $\sigma F = a - b$, so $F + \sigma F = 2a$ and $F - \sigma F = 2b$.
+\end{proof}
 
-\textbf{Status of the two sides.} The decomposition lemma holds for every element of every module with an involution, so it does not by itself support the conjecture. The content lies in the identification of the two readouts. When $F$ ranges over the same space as the readouts and both readouts are the identity, a suitable $F$ exists if and only if the binding trace is bar-even and the $\mathfrak{Q}_\beta$ residue is bar-odd: the sum of the two is such an $F$, and conversely the odd part of any element is $\sigma$-anti. None of the $\mathfrak{Q}_\beta$ trace functionals on record is bar-odd. Each carries the factor $h = q - q^{-1} = 2\sinh\lambda$ and vanishes at $q = 1$, which is a weaker property. The conjecture therefore requires a specified element $F$ with readout maps other than the identity, and no such $F$ has yet been given. For the nucleon element used for $\mathfrak{Q}_\beta$, the natural candidate $F = \mathfrak{n} - \mathfrak{p}$ with the Markov trace as readout fails as well. The trace intertwines the bar-involution with $q \mapsto q^{-1}$, and the readout factors as $h\,g$, where $g$ is the trace of the remaining context words. The readout is therefore bar-odd if and only if $g$ is bar-even, and here $g$ is not.
-
-\textbf{Relation to the complex volume.} If the conjecture holds, the bar-even/bar-odd split is a candidate for the real/imaginary split of the complex volume $\mathfrak{V}$ of Complex-volume unification. Under the continuation $\lambda \mapsto i\theta$, $\cosh\lambda \mapsto \cos\theta$ and $\sinh\lambda \mapsto i\sin\theta$, so a bar-even part would continue to a real quantity and a bar-odd part to an imaginary one.
-\end{conjecture}
-
-\begin{definition}[{Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator}]
+\phantomsection\label{rem:bar-parity-split-reading}\begin{definition}[{Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator}]
   \label{def:wenzl-A-operator}
   \blockannot[compiled]{def:wenzl-A-operator}{QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator}{meqou-standard-model/mass-habiro-plancherel/wenzl-A-operator.md}
   \uses{meqou-foundations:prop:hecke-littlewood-richardson-branching}
@@ -21265,7 +21254,7 @@ Since $\vert G\vert  = \vert Q\vert  = 4$ and the images are distinct, the actio
 \phantomsection\label{sec:complex-volume-ladder-intro}
 This section uses \emph{Braids and Knots}.
 
-The \hyperref[conj:bar-parity-split]{bar-parity split} of the previous section conjectures that binding is the bar-even and the $\beta$-decay $Q$-value the bar-odd part of one complex volume $\mathfrak{V}$. This section asks what form the bar-odd side must take.
+The \hyperref[rem:bar-parity-split-reading]{bar-parity reading} of the previous section proposes that binding is the bar-even and the $\beta$-decay $Q$-value the bar-odd part of one complex volume $\mathfrak{V}$. This section asks what form the bar-odd side must take.
 
 The one proved result is algebraic. \hyperref[prop:phi-b-unitary-bar-odd]{Unitary phases are bar-odd}: in a commutative ring with involution, an element $u$ with $\sigma(u)\,u = 1$ that is also bar-even satisfies $u^2 = 1$, so any genuine phase has a nontrivial bar-odd part. Since the Faddeev quantum dilogarithm is unimodular at the fibre saddle, it can only sit on the bar-odd face. Identifying that face with $\mathfrak{Q}_\beta$ is conditional on the complex-volume conjecture.
 
@@ -24271,29 +24260,7 @@ Suppose now that $a$ takes different values on the elements of $S$ in each colum
 Two unipotent elements are conjugate exactly when they have the same Jordan type, and Specht modules of different shapes are not isomorphic when $n!$ is invertible. Every partition is the type of some unipotent element. This proves item 4.
 \end{proof}
 
-\phantomsection\label{rem:bring-curve-weyl-e8-prior-art}\phantomsection\label{rem:milnor-triple-linking-seifert-prior-art}\phantomsection\label{rem:braid-third-order-winding-scope}\phantomsection\label{rem:alpha-cluster-model-g-closure}\phantomsection\label{rem:bk-coordination-multiplicity}\phantomsection\label{rem:binding-period-statistic-reading}\phantomsection\label{rem:ramanujan-equation-connection-prior-art}\phantomsection\label{rem:birkhoff-qdifference-riemann-problem-prior-art}\phantomsection\label{rem:square-series-multisummability-prior-art}\phantomsection\label{rem:electron-period-base-cohomology}\begin{proof}[{Proof (sketch): Alignment of the three calibration inputs with cohomological invariants (sketch)}]
-  \label{prf:calibration-cohomology-alignment-sketch}
-  \blockannot[drafted]{prf:calibration-cohomology-alignment-sketch}{}{meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment-proof.md}
-  \uses{conj:calibration-cohomology-alignment, prop:meson-scale-independence}
-\emph{Argument sketch.} \emph{The count.} $H^1(\text{Bring}) =\allowbreak{} 2(W \otimes \mathrm{sgn})$ (\hyperref[rem:equivariant-hodge-moduli-calibration-reading]{sign-twisted module}) is a polarised weight-1 Hodge structure.
-The $W$-isotypic part is the tensor $W \otimes \mathbb{C}^2$, with the $\mathbb{C}^2$
-the Hodge multiplicity plane ($H^{1,0} \oplus H^{0,1}$). A polarised rank-2
-weight-1 Hodge structure has two real moduli — an overall \textbf{scale} and a
-\textbf{modulus} (period ratio) — and these are the only invariants of the
-$S_5$-equivariant Gauss--Manin data on that plane (the equivariance forces
-$M = \mathrm{id}_W \otimes B$, so all freedom lives in the $2\times 2$ block
-$B$: its normalisation and its $\mathrm{SL}_2$ trace $\tau$, since
-$\det B = 1$). That is $2$ data. The mass word of a charged \refterm{categorical-meson}{meson} closes to the Hopf link, whose
-complement has $\mathrm{Vol} = 0$ (meson scale-independence); it carries
-no hyperbolic-volume invariant, so its mass scale is a third datum independent
-of $(m_e, q_0)$. Total $2 + 1 = 3$.
-
-\emph{Status of this sketch.} The count is proved as \hyperref[thm:equivariant-hodge-moduli-three-parameters]{Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family}, and the proof does not go the way this sketch goes. The three parameters are a scale and the two real coordinates of one period, all inside the first cohomology. The meson scale is not one of them, so the "$2 + 1$" split above is not what the theorem gives.
-
-\emph{The alignment.} The scale of the Hodge data is the $n=0$ period $a_D^{(e)} = m_e$ ($\mathrm{Cal}_e$, \hyperref[prop:electron-period-base]{$\mathrm{Cal}_e$ ($m_e$) is the $n=0$ base period of the prolongation tower}), and the period $\tau$ is fixed by $q_0$ ($\mathrm{Cal}_q$, \hyperref[prop:sl2-prolongation-recurrence]{Symplectic prolongation (det B = 1) gives a one-parameter recurrence}). This identification is the content of the \hyperref[conj:calibration-cohomology-alignment]{conjecture} and is not proved.
-\end{proof}
-
-\phantomsection\label{rem:wenzl-A-operator-remark}\section{Compléments sur les pièces du dilogarithme: Complements on Dilogarithms}
+\phantomsection\label{rem:bring-curve-weyl-e8-prior-art}\phantomsection\label{rem:milnor-triple-linking-seifert-prior-art}\phantomsection\label{rem:braid-third-order-winding-scope}\phantomsection\label{rem:alpha-cluster-model-g-closure}\phantomsection\label{rem:bk-coordination-multiplicity}\phantomsection\label{rem:binding-period-statistic-reading}\phantomsection\label{rem:ramanujan-equation-connection-prior-art}\phantomsection\label{rem:birkhoff-qdifference-riemann-problem-prior-art}\phantomsection\label{rem:square-series-multisummability-prior-art}\phantomsection\label{rem:electron-period-base-cohomology}\phantomsection\label{rem:wenzl-A-operator-remark}\section{Compléments sur les pièces du dilogarithme: Complements on Dilogarithms}
 \label{sec:mass-complements-dilogarithm}
 \sectionannot{sec:mass-complements-dilogarithm}
 \phantomsection\label{prose:mass-complements-dilogarithm-intro}
@@ -24690,7 +24657,7 @@ This section uses \emph{The Mass Endomorphism} and \hyperref[chap:mass-theory]{\
 
 With the figure-eight and Borromean cases of the volume conjecture proved, the next question is how far the passage through $\tau_{\mathrm{arch}}$ extends and what lies at higher polylogarithmic depth. The central result is \hyperref[prop:vol-through-tau]{the factorisation of $\mathrm{Vol}(K)$ through the fibre functor}, proved for braid closures conditional on the \hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami conjecture} and a stated computation rule. The \hyperref[rem:vol-through-tau-exclusivity]{exclusivity remark} records, without proof, the reading of $\tau$ as the only archimedean route, and the \hyperref[rem:dilog-saddle-regime]{dilogarithm saddle} at $\theta = \pi/3$ with the \hyperref[rem:figure-8-archimedean-illustration]{figure-eight illustration} make the depth-two case concrete.
 
-Higher depth is conjectural. The \hyperref[conj:gb-depth-period-correspondence]{depth–period correspondence} matches Gröbner-Shirshov filtration depth with iterated-integral depth; the \hyperref[rem:cl3-zeta5-geometric-realization]{depth-three value} $\mathrm{Cl}_3(2\pi/5)$ on Bring's curve and the \hyperref[conj:bring-figure-eight-depth-2-witness]{depth-two figure-eight witness} support it numerically and do not prove it. The exact algebraic input is the \hyperref[prop:crossed-module-euler-characteristic]{Borromean quaternion $h^2$ trace}, proved equal to $-12$. The \hyperref[rem:geom-bridge-status]{status remark} then marks which links of the algebraic, geometric and boundary chain are proved. The full quaternion and Markov traces of the braid are then compared: \hyperref[prop:borromean-trace-convolution]{exactly one convolution in $h$ carries one to the other, and its kernel is infinite}. The section closes with a comparison of the integer $A$ with the quantum integer $[A]_q$, \hyperref[prop:quantum-integer-excess]{which is larger for $q > 1$ and $A \geq 2$}.
+Higher depth is conjectural. The \hyperref[conj:gb-depth-period-correspondence]{depth–period correspondence} matches Gröbner-Shirshov filtration depth with iterated-integral depth; the \hyperref[rem:cl3-zeta5-geometric-realization]{depth-three value} $\mathrm{Cl}_3(2\pi/5)$ on Bring's curve and the \hyperref[rem:bring-figure-eight-depth-2-witness]{depth-two figure-eight witness} support it numerically and do not prove it. The exact algebraic input is the \hyperref[prop:crossed-module-euler-characteristic]{Borromean quaternion $h^2$ trace}, proved equal to $-12$. The \hyperref[rem:geom-bridge-status]{status remark} then marks which links of the algebraic, geometric and boundary chain are proved. The full quaternion and Markov traces of the braid are then compared: \hyperref[prop:borromean-trace-convolution]{exactly one convolution in $h$ carries one to the other, and its kernel is infinite}. The section closes with a comparison of the integer $A$ with the quantum integer $[A]_q$, \hyperref[prop:quantum-integer-excess]{which is larger for $q > 1$ and $A \geq 2$}.
 
 \begin{proposition}[{$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$}]
   \label{prop:vol-through-tau}
@@ -24888,109 +24855,7 @@ per the Mikusiński (1959) construction.
 \end{itemize}
 \end{conjecture}
 
-\phantomsection\label{rem:cl3-zeta5-geometric-realization}\begin{conjecture}[{Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)}]
-  \label{conj:bring-figure-eight-depth-2-witness}
-  \blockannot[stubbed]{conj:bring-figure-eight-depth-2-witness}{QOU.BraidKnot.BringFigureEightDepth2Witness}{meqou-standard-model/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md}
-  \uses{conj:gb-depth-period-correspondence, meqou-foundations:def:brings-coordinate-ring, meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume}
-\emph{The hyperbolic volume of the figure-8 knot $4_1$ embedded in
-Bring's genus-4 surface
-(\hyperref[rem:figure-8-archimedean-illustration]{Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy})
-equals the standard-part of $2\,\mathrm{Im}\,\mathrm{Li}_2^q$ at the
-regular-ideal-tetrahedron shape parameter $z = e^{i\pi/3}$, the
-depth-2 grouplike value predicted by
-\hyperref[conj:gb-depth-period-correspondence]{GS-depth $\leftrightarrow$ Goncharov period-depth correspondence}:}
-\[
-  \mathrm{Vol}(S^3 \setminus 4_1)
-  \;=\;
-  \mathrm{std}\bigl( 2\,\mathrm{Im}\,\mathrm{Li}_2^q(e^{i\pi/3}) \bigr)
-  \;=\;
-  2\,\mathrm{Cl}_2\!\left(\tfrac{\pi}{3}\right).
-\]
-
-\textbf{Witness (50-digit precision)}
-
-Computed at 50-digit working precision:
-\[
-  2\,\mathrm{Cl}_2(\pi/3)
-  \;=\;
-  2.029{,}883{,}212{,}819{,}307{,}250{,}042{,}405{,}108{,}549{,}040{,}571{,}883\ldots
-\]
-
-A SnapPy-precision sanity check via independent Clausen-series
-partial sum (2 million terms) agrees to $\sim 13$ digits, matching the
-working precision of SnapPy 3.3.2's verified hyperbolic structure.
-The 50-digit value is the canonical algebraic computation.
-
-\textbf{Depth correspondence}
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.305\linewidth}}
-\toprule
-Side & Object & Depth \\
-\midrule
-Algebraic & $2\,\mathrm{Li}_2^q(e^{i\pi/3}) \in G^{(2)}(\mathcal{H}_q)$ & iterated-integral depth $= 2$ \\
-Archimedean & $\mathrm{Vol}(4_1) \in \mathcal{P}_2 / \mathcal{P}_1$ & Goncharov period-depth $= 2$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-A single $\mathrm{Li}_2$ factor on the algebraic side maps to a
-single Bloch-regulator class on the geometric side: depth $2 = 2$
-match, by construction of the Bloch–Wigner regulator
-([bloch2000], [suslin1991]).
-
-\textbf{Bring-specific significance}
-
-The figure-8 knot is the canonical knot-theoretic witness for
-Bring's surface in this paper
-(Non-commutative coordinate ring of Bring's curve). Its
-3-strand braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$
-realises inside the genus-4 handlebody, and amphichirality
-$4_1 \cong 4_1^{\,\mathrm{mirror}}$ pins it as a \emph{mass invariant}
-rather than a chirality invariant. Two structural facts already in
-the paper are consistent with the depth-2 reading:
-
-\begin{itemize}
-  \item The $\pi$ in $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3)$ and the
-$\pi$ in the Bring zero-mode $\alpha_{EM}$ correction
-$2g/(4\pi(g-\allowbreak{}1))\vert _{g=4} =\allowbreak{} 2/(3\pi)$ both arise from pentagon-coherent
-aether data on Bring's surface (cf.
-\hyperref[rem:figure-8-archimedean-illustration]{Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy}).
-  \item Both factor through the Bloch--Wigner dilogarithm at a Bring shape
-parameter, corresponding to a depth-2 grouplike element of $\mathcal{H}_q$.
-\end{itemize}
-
-\textbf{Cross-reference: deeper-depth Bring instances (open)}
-
-The depth correspondence predicts analogous canonical witnesses at every depth:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.469\linewidth}>{\raggedright\arraybackslash}p{0.387\linewidth}}
-\toprule
-Depth & Bring object & Predicted std-image \\
-\midrule
-2 & figure-8 in genus-4 ($4_1$) & $2\,\mathrm{Cl}_2(\pi/3) \approx\allowbreak{} 2.02988\ldots$ (confirmed) \\
-3 & $\mathrm{Li}_3$ at $\zeta_5$ ($S_5$-natural Bring root of unity) & $\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) \in \mathcal{P}_3/\mathcal{P}_2$ \\
-$n$ & $\mathrm{Li}_n^q$ at the $S_5$-orbit of $\zeta_5$ & weight-$n$ Goncharov motivic period \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\textbf{Depth-2 ceiling for hyperbolic 3-manifold volumes.} Every finite-volume
-hyperbolic 3-manifold volume expressible as a finite sum of Bloch--Wigner
-dilogarithms (such as the figure-8 knot, Borromean rings $= 8G$, and Whitehead
-link) lies in period depth 2, with each ideal tetrahedron contributing one
-$\mathrm{Li}_2$ factor. Different knots correspond to different shape
-parameters at the same depth. A genuine depth-3 witness therefore
-requires either (a) a trilog $\mathrm{Li}_3$ at an algebraic argument
-or (b) a multiple zeta value such as $\zeta(3)$. A Chern--Simons invariant
-does not qualify: it is the other part of the same dilogarithm value as the
-volume, so it has depth 2. The Bring-natural
-choice is (a) at the primitive 5th root of unity $\zeta_5$; see
-\hyperref[conj:bring-trilog-depth-3-witness]{Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)}.
-\end{conjecture}
-
-\begin{proposition}[{Borromean quaternion $h^2$ trace equals $-12$}]
+\phantomsection\label{rem:cl3-zeta5-geometric-realization}\phantomsection\label{rem:bring-figure-eight-depth-2-witness}\begin{proposition}[{Borromean quaternion $h^2$ trace equals $-12$}]
   \label{prop:crossed-module-euler-characteristic}
   \blockannot[drafted]{prop:crossed-module-euler-characteristic}{crossed_module_euler_characteristic}{meqou-standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic.md}
 \emph{Let $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1 \sigma_2^{-1})^3$ be the Borromean braid. Send its six letters to $2 \times 2$ quaternion matrices by $\sigma_1 \mapsto i$ and $\sigma_2^{-1} \mapsto j^{-1} = -j$, so the crossing images are $c_1, \dots, c_6 =\allowbreak{} i, -j, i, -j, i, -j$, with crossing signs $s_1, \dots, s_6 =\allowbreak{} +1, -1, +1, -1, +1, -1$. Then the $h^2$ coefficient of the multiplicative surface integral, traced over the $2 \times 2$ quaternion representation, is}
@@ -25926,7 +25791,7 @@ On the quantum side, the state-integral residue theorem proves, over any commuta
 \]
 \emph{and so is every $I_{m,\ell}$ with $m \in \mathbb{Z}$ and $\ell \ge 0$.}
 
-The relations are those of the state integrals of Andersen and Kashaev with parameters $(A,B)$, in the form of Fantini and Wheeler [@fantini-wheeler2024]; the values $(1,2)$ and $(2,3)$ belong to the knots $4_1$ and $5_2$. For the integrals the relations come from the quasi-periodicity of Faddeev's quantum dilogarithm. The proposition does not prove them; it takes them as the hypothesis. Its content is that the finite rank is algebra and needs no division other than by powers of $q$.
+The relations are those of the state integrals of Andersen and Kashaev with parameters $(A,B)$, in the form of Fantini and Wheeler [@fantini-wheeler2024]; the values $(1,2)$ and $(2,3)$ belong to the knots $4_1$ and $5_2$. For the integrals the relations come from the quasi-periodicity of Faddeev's quantum dilogarithm. The proposition does not prove them; it takes them as the hypothesis. For a sum over charges whose charges may be shifted, the recursion of this kind is a consequence of the shift. The content of the proposition is that the finite rank is algebra and needs no division other than by powers of $q$.
 
 The number $\max(A,B)$ cannot be lowered in general. Take any sequence $J_m$ in $M$ with
 \[
@@ -30900,23 +30765,43 @@ proved, so nothing here is carried downstream.
 The binding is defined by the non-abelian action difference between the bound atom and the free constituent baseline. A single archimedean scale $E_0$, calibrated from \refterm{categorical-neutron}{neutron} \refterm{beta-decay-skein}{beta decay}, converts the Markov defect to MeV. The categorical knot factor is given by the central Skein eigenvalue product over signed proton--neutron crossings.
 \end{conjecture}
 
+\begin{proposition}[{Quantum dimension and weight of the partition $[2,2]$}]
+  \label{prop:hook-weight-two-two}
+  \blockannot[compiled]{prop:hook-weight-two-two}{QOU.EightfoldWay.HookWeightTwoTwo.weight_two_two}{meqou-standard-model/mass-archimedean-realisation/hook-weight-two-two.md}
+Let $q$ be a unit of a commutative ring and $[n]_q =\allowbreak{} q^{n-1} +\allowbreak{} q^{n-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-n}$. The $q$-dimension $d_q(\lambda) =\allowbreak{} [n]_q! / \prod_{\square \in \lambda} [h(\square)]_q$ of the partition $[2,2]$ of $4$ is
+$d_q([2,2]) =\allowbreak{} \frac{[4]_q}{[2]_q} =\allowbreak{} q^2 +\allowbreak{} q^{-2},$
+and its weight $w_{[2,2]}(4) =\allowbreak{} d_q([2,2])^2 / [4]_q!$ satisfies
+$w_{[2,2]}(4) \cdot [3]_q^2\,[2]_q^4 =\allowbreak{} [4]_q! .$
+At $q = 1$ the dimension is $2$ and the weight is $\tfrac16$.
+
+The identities are stated with the denominators cleared, $d_q([2,2]) \cdot [3]_q [2]_q^2 =\allowbreak{} [4]_q!$ and $d_q([2,2])^2 \cdot [3]_q^2 [2]_q^4 =\allowbreak{} ([4]_q!)^2$, so that they hold in every commutative ring in which $q$ is a unit.
+\end{proposition}
+
+\begin{proof}[{Proof of the dimension and weight of $[2,2]$}]
+  \label{prf:hook-weight-two-two}
+  \blockannot[drafted]{prf:hook-weight-two-two}{}{meqou-standard-model/mass-archimedean-realisation/hook-weight-two-two-proof.md}
+  \uses{prop:hook-weight-two-two}
+The diagram $[2,2]$ has hook lengths $3, 2$ in the first row and $2, 1$ in the second, so the hook length formula gives $d_q([2,2]) =\allowbreak{} [4]_q! / ([3]_q [2]_q^2) =\allowbreak{} [4]_q / [2]_q$, since $[4]_q! = [4]_q [3]_q [2]_q$. The quotient is a Laurent polynomial because $[4]_q$ factors:
+$(q^2 +\allowbreak{} q^{-2})(q +\allowbreak{} q^{-1}) =\allowbreak{} q^3 +\allowbreak{} q +\allowbreak{} q^{-1} +\allowbreak{} q^{-3} =\allowbreak{} [4]_q .$
+This is the only computation; it uses $q \cdot q^{-1} = 1$ for the two middle terms. Multiplying it by $[3]_q [2]_q$ gives the hook formula with cleared denominators, $d_q([2,2]) \cdot [3]_q [2]_q^2 =\allowbreak{} [4]_q!$, and squaring that gives $d_q([2,2])^2 \cdot [3]_q^2 [2]_q^4 =\allowbreak{} ([4]_q!)^2$, which is the stated identity for $w_{[2,2]}(4) = d_q([2,2])^2/[4]_q!$ after one factor $[4]_q!$ is cancelled. At $q = 1$ each $[n]_q$ is $n$, so $d = 2$, $[4]! = 24$ and $w = 4/24 = \tfrac16$.
+\end{proof}
+
 \begin{conjecture}[{Hook weight $\beta_4 = -\tfrac{1}{2} w_{[2,2]}(4)$ from baryon Wedderburn-Artin decomposition}]
   \label{conj:hook-weight-derivation}
   \blockannot[spec]{conj:hook-weight-derivation}{QOU.EightfoldWay.beta4_hook}{meqou-standard-model/mass-archimedean-realisation/hook-weight-derivation.md}
-  \uses{def:degree-two-baryon-weight, rem:shell-transition-knot-interpretation}
+  \uses{def:degree-two-baryon-weight, rem:shell-transition-knot-interpretation, prop:hook-weight-two-two}
 \textbf{Conditional on the \hyperref[rem:shell-transition-knot-interpretation]{reading of the stability pairs}.}
 \emph{The coefficient of the hook invariant $\Phi_4$ in the
 four-channel mass formula is}
 \[
-  \beta_4 = -\tfrac{1}{2}\, w_{[2,2]}(4)
-          = -\frac{\dim_q([2,2])^2}{2\,[4]_q!}
-          \approx -0.083
+  \beta_4 = -\tfrac{1}{2}\, w_{[2,2]}(4),
 \]
 
-\emph{where $w_{[2,2]}(4) =\allowbreak{} \dim_q([2,2])^2 / [4]_q!$ is the
-Wedderburn-Artin weight of the partition $[2,2]$ in $H_4(R, q)$,
+\emph{where $w_{[2,2]}(4) =\allowbreak{} d_q([2,2])^2 / [4]_q!$ is the \hyperref[prop:hook-weight-two-two]{weight of the partition $[2,2]$} in $H_4(R, q)$,
 the baryon's internal Hecke algebra (3 quarks + stabiliser =
 4 strands).}
+
+The weight itself is computed in the \hyperref[prop:hook-weight-two-two]{proposition}: it is $\tfrac16$ at $q = 1$, so that $\beta_4 = -\tfrac{1}{12}$ there. The conjecture is only that this number is the coefficient of $\Phi_4$.
 \end{conjecture}
 
 \begin{conjecture}[{Seven-term atomic mass formula with $q$-integer coefficients}]
@@ -32194,13 +32079,13 @@ $k = 1, 2$, where the polynomial terms still contribute and direct expansion giv
 \phantomsection\label{sec:alpha-k-procedure-atom-word-mass-preamble}
 This section uses \emph{Braids and Knots}, \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}} and \hyperref[chap:mass-habiro-plancherel]{\emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}}.
 
-A binding energy computed from the trace needs the canonical Hecke word of each nucleus, and for composite nuclei that word has to be found by coupling confinement problems across strand counts. This section gives that programme and the results proved along the way. The \hyperref[conj:joint-tower-sdp-confinement]{joint mass-tower confinement SDP} at $q_0$, with Gröbner–Shirshov and jet-order tracking, is stated as a conjecture, with tables of its evaluation stages and of the cluster embeddings such as $H_{12}^{\otimes 2} \hookrightarrow H_{24}$.
+A binding energy computed from the trace needs the canonical Hecke word of each nucleus, and for composite nuclei that word has to be found by coupling confinement problems across strand counts. This section gives that programme and the results proved along the way. The \hyperref[def:joint-tower-sdp-confinement]{joint mass-tower confinement SDP} at $q_0$, with Gröbner–Shirshov and jet-order tracking, is stated as a definition, with tables of its evaluation stages and of the cluster embeddings such as $H_{12}^{\otimes 2} \hookrightarrow H_{24}$.
 
 Two results are proved. The \hyperref[prop:rho-k-h3a-refinement]{$H_{3A}$ refinement of $\rho_K$} computes the categorical density beyond leading order over the Wedderburn blocks of $H_{3A}$, from a refinement balance taken as hypothesis; whether a given atom satisfies the balance is not decided. The \hyperref[prop:knot-operator-transition]{knot-operator transition} computes the dominant normal-form terms of the nucleon-addition operators for $A \le 3$ by reduction to $S_3$ at $q = 1$, and a \hyperref[rem:knot-operator-transition-closures]{remark} identifies their closures as unknot, unknot and Hopf link.
 
-\begin{conjecture}[{Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking}]
-  \label{conj:joint-tower-sdp-confinement}
-  \blockannot[spec]{conj:joint-tower-sdp-confinement}{QOU.BraidKnot.JointTowerSdp}{meqou-standard-model/mass-archimedean-realisation/joint-tower-sdp-confinement.md}
+\begin{definition}[{Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking}]
+  \label{def:joint-tower-sdp-confinement}
+  \blockannot[compiled]{def:joint-tower-sdp-confinement}{QOU.BraidKnot.JointTowerSdp}{meqou-standard-model/mass-archimedean-realisation/joint-tower-sdp-confinement.md}
   \uses{def:confined-particle}
 \emph{Let $\mathcal{U}$ be a quantum universe at aether deformation parameter $q_0$. The joint mass-tower confinement SDP is:}
 \[
@@ -32221,7 +32106,7 @@ Two results are proved. The \hyperref[prop:rho-k-h3a-refinement]{$H_{3A}$ refine
 \emph{The solution is a structured certificate containing the canonical Hecke element per atom, its filtration grading, and its jet-order log.}
 
 The per-atom SDP alone cannot enforce cross-level consistency. The joint formulation guarantees that the filtration grading and jet ordering remain consistent across confinement levels. The output is the element $T_w(\mathfrak{H})$ for each atom, whose Markov trace can then be evaluated. How a binding energy follows from that trace is a separate question, which this program does not answer.
-\end{conjecture}
+\end{definition}
 
 \begin{table}[htbp]
   \centering
@@ -33117,7 +33002,7 @@ This section uses \emph{Braids and Knots}, \hyperref[chap:knots-particles-confin
 
 With the pre-archimedean chain assembled, the pieces of the \hyperref[def:six-term-mass-expression]{six-term mass expression} can be graded by how much of each is proved; its table lists the derivation source, the evaluation method and the status of each term. The expression is a named sum. Nothing here claims that it equals the mass, which is the closed braid trace of the mass identity.
 
-The categorical density $\rho_K$ organises the same content as a \hyperref[rem:rho-k-graded-expansion]{graded expansion} into leading-order, single-generator and pair-generator pieces. Only the leading-order piece is a proved identity; the pair-generator piece has a \hyperref[conj:rho-k-pair-gen-canonical-form]{conjectured canonical form}, and the \hyperref[rem:rho-k-graded-expansion-accuracy]{accuracy remark} is a comparison of the truncated expansion with measured masses, not a derivation.
+The categorical density $\rho_K$ organises the same content as a \hyperref[rem:rho-k-graded-expansion]{graded expansion} into leading-order, single-generator and pair-generator pieces. Only the leading-order piece is a proved identity; the pair-generator piece has only a \hyperref[rem:rho-k-pair-gen-canonical-form]{search target for a closed form}, and the \hyperref[rem:rho-k-graded-expansion-accuracy]{accuracy remark} is a comparison of the truncated expansion with measured masses, not a derivation.
 
 Three proved ingredients sit underneath. The section contains the proofs of the \hyperref[prop:topological-mass-formula-algebraic]{algebraic topological mass formula} and of the \hyperref[thm:frobenius-codim-universal]{universal Frobenius co-dimension trace} $\tau(C_{\dim_q}) =\allowbreak{} \sum_\lambda 1/\dim_q(\lambda)$, both stated earlier in the chapter, and it proves the \hyperref[prop:content-scaling-correspondence]{content-scaling correspondence}: the content of a box is the exponent of the $q$-Jucys–Murphy eigenvalue under $q$-Schur–Weyl duality.
 
@@ -33167,107 +33052,7 @@ ${}^{20}\mathrm{Ne}$ & $10$ & $10$ & 18783.313 & -44.99 & 18738.327 & 18622.840 
 Across these ten light nuclides ($Z = 1\text{--}10$, evaluated with the static $H_3$-weight convention for $\hat{V}_i^{\mathrm{full}}$), the leading-order plus single-generator truncation gives mean absolute relative error $0.494\%$ and maximum absolute relative error $0.620\%$. Because both the naive and Wedderburn log-additive $\alpha z^2 \sum_{i<j}\ln\lvert \hat{V}_i \hat{V}_j\rvert$ pair extensions degraded accuracy relative to this single-generator truncation, the final column records the unwired open pair-generator+ residual $M_{\mathrm{obs}} -\allowbreak{} (\mathrm{LO} +\allowbreak{} \text{single-gen})$.
 \end{table}
 
-\phantomsection\label{rem:rho-k-graded-expansion-accuracy}\begin{conjecture}[{Conjectural canonical form of the pair-gen piece $\rho_K^{\text{pair-gen}}$ in the graded $\rho_K$ expansion: there exists a closed-form Wedderburn-coupled functional form $f_2(q, \hat V_i, \hat V_j)$ such that $\rho_K^{\text{pair-gen}} = \sum_{i<j} f_2(q, \hat V_i^{\text{full}}, \hat V_j^{\text{full}})$ recovering the Kashaev limit of the conjectured unified mass formula at sub-percent accuracy.}]
-  \label{conj:rho-k-pair-gen-canonical-form}
-  \blockannot[spec]{conj:rho-k-pair-gen-canonical-form}{QOU.BraidKnot.RhoKPairGenCanonicalForm.PairGenCanonical}{meqou-standard-model/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.md}
-  \uses{rem:rho-k-graded-expansion}
-\emph{There exists a closed-form Wedderburn-coupled functional $f_2 : \mathbb{Q}(q) \times \mathbb{Q}(q) \times \mathbb{Q}(q) \to\allowbreak{} \mathbb{R}$ such that for every atomic Hecke word $\mathcal{B}_K \in H_{3A}(q)$:}
-\[
-\rho_K^{\text{pair-gen}}
-\;=\;
-\sum_{0 \leq i < j \leq 3A-2}
-  f_2\!\left(q, \hat V_i^{\text{full}}, \hat V_j^{\text{full}}\right)
-\]
-
-\emph{and the resulting graded-expansion truncation}
-\[
-m_e \cdot |\mathrm{tr}_M(\mathcal{B}_K)| \cdot \left(\rho_K^{\text{LO}} + \rho_K^{\text{single-gen}} + \rho_K^{\text{pair-gen}}\right)
-\;=\;
-\mathfrak{m}(K)^{\text{CODATA}}
-\;+\; O(\hbar_q^{6})
-\]
-
-\emph{matches CODATA \cite{codata2022} to sub-percent accuracy across $Z = 1..20$. Here, $\hat V_i^{\text{full}}$ denotes the Wedderburn-traced per-generator volumes, and $z = q^{3}/(q^{2}+1)$ forms the Markov parameter.}
-
-\textbf{Empirical evidence}
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.246\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}}
-\toprule
-Candidate $f_2$ & Form & $Z=1..20$ status \\
-\midrule
-Naive log-additive & $\alpha z^2 \sum \ln\|V_i V_j\|$ & Degrades vs LO + single-gen \\
-Wedderburn-decomposed & $\alpha z^2 \sum \|V_i V_j\|_{\text{Wedderburn}}$ (with $w_{sym}, w_{std}, w_{alt}$) & Degrades (wrong functional form) \\
-Six-term $T_3$ & $-z^2 \sum \text{Li}_2^q(-\|V_i V_j\|)$ & Expected per the \hyperref[def:six-term-mass-expression]{six-term mass expression}; not yet evaluated \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form. Its derivation as a leading-order expansion in $\hbar_q$ remains incomplete. This must parallel the single-generator Kashaev derivation $\alpha \sum \ln\vert V_i\vert $.
-
-\textbf{Component decomposition and epistemic tiers}
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}l>{\raggedright\arraybackslash}p{0.446\linewidth}}
-\toprule
-Component & Epistemic tier & Evidence \\
-\midrule
-Existence of $f_2$ (any form) & Conjectural & Follows from evaluating mass formula at finite truncation \\
-$f_2 =\allowbreak{} -\text{Li}_2^q(-\|V_i V_j\|) \cdot z^2$ & Conjectural & Matches six-term $T_3$; derivation pending \\
-Naive log-additive form & Refuted & Numerical pair-generator extension \\
-Wedderburn-coupled form & Partial & Correct Wedderburn weights, wrong functional form \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\textbf{Wedderburn-coupling structure}
-
-Under \href{rho-k-graded-expansion.md}{graded expansion of $\rho_K$} §pair-gen, the pair coupling expands as:
-\[
-|\hat V_i \hat V_j|_{\text{Wedderburn}}
-\;=\;
-w_{\text{sym}}\, \lambda_i^{\text{sym}} \lambda_j^{\text{sym}}
-\;+\;
-w_{\text{std}}\, \bigl[z\,(M_i M_j)_{1,2} + (M_i M_j)_{2,2}\bigr]
-\;+\;
-w_{\text{alt}}\, \lambda_i^{\text{alt}} \lambda_j^{\text{alt}},
-\]
-where:
-
-\begin{itemize}
-  \item $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from \href{../mass-theory/wedderburn-mass-formula.md}{three-invariant Wedderburn functional}.
-  \item $\lambda_i^\bullet$ denote per-generator eigenvalues within each Wedderburn channel.
-  \item $M_i$ denotes the per-generator $2 \times 2$ standard-representation transfer matrix.
-\end{itemize}
-
-The standard-channel pair coupling relies on the Markov-traced $2 \times 2$ matrix product $M_i M_j$. This captures braid non-commutativity, which the naive scalar product $V_i^{\text{std}} \cdot V_j^{\text{std}}$ does not.
-
-The open requirement is the functional form $f_2$. The naive logarithmic form $\alpha z^2 \ln\vert V_i V_j\vert _{\text{Wedderburn}}$ degrades empirically. The expected $q$-dilogarithmic form $-z^2 \text{Li}_2^q(-\vert V_i V_j\vert _{\text{Wedderburn}})$ requires a formal derivation connecting it to the pair-generator expansion.
-
-\textbf{Dependencies}
-
-\begin{itemize}
-  \item \href{../mass-archimedean-realisation/lepton-mass-tower-canonical.md}{Canonical operator-level lepton-mass-tower formula}: The lepton-sector variant. It depends on the graded-expansion formalism but evaluates at $Z = N = 0$, nullifying the atomic LO piece. It requires its own dimensional factor $\xi_\ell(q)$.
-  \item \hyperref[def:hecke-mass-element]{Hecke mass element}: The mass element $\Phi_{\text{mass}}(W) \in H_{3A}(q)$. The present conjecture restricts this to the pair level.
-\end{itemize}
-
-\textbf{Resolution path}
-
-Deriving the canonical $f_2$ yields four consequences:
-
-\begin{enumerate}
-  \item This conjecture elevates to a theorem.
-  \item The open status of \href{rho-k-graded-expansion.md}{graded expansion of $\rho_K$} §pair-gen resolves to proved.
-  \item Downstream conjectures become reachable, specifically \href{../mass-archimedean-realisation/lepton-mass-tower-canonical.md}{Canonical operator-level lepton-mass-tower formula}.
-  \item The $\mathfrak{Q}_\beta$ residual closure direction becomes tractable.
-\end{enumerate}
-
-\textbf{Archimedean specialization}
-
-This conjecture is stated on the archimedean side of the algebraic→archimedean wall. It asserts a real-mass sub-percent recovery bound: $\forall M \ge\allowbreak{} 0,\ \exists M_{\mathrm{rec}},\ \vert M_{\mathrm{rec}} -\allowbreak{} M\vert  \le\allowbreak{} M/100$ over $\mathbb{R}$. The generic $q$-deformation functional $f_2(q, \hat V_i, \hat V_j)$ serves as input. The conjectural statement intrinsically addresses real masses; it does not constitute a separable archimedean specialization of an otherwise $\mathbb{R}$-free construction.
-\end{conjecture}
-
-\begin{proof}[{Proof of Topological mass formula (algebraic, $\mathbb{Q}(q)$-side)}]
+\phantomsection\label{rem:rho-k-graded-expansion-accuracy}\phantomsection\label{rem:rho-k-pair-gen-canonical-form}\begin{proof}[{Proof of Topological mass formula (algebraic, $\mathbb{Q}(q)$-side)}]
   \label{prf:topological-mass-formula-algebraic}
   \blockannot[drafted]{prf:topological-mass-formula-algebraic}{}{meqou-standard-model/mass-archimedean-realisation/topological-mass-formula-algebraic-proof.md}
   \uses{prop:topological-mass-formula-algebraic, prop:full-pole-structure-mass-trace}
@@ -34682,19 +34467,9 @@ $Z$ & Element & $A$ & $\mathfrak{m}_{\mathrm{pred}}$ (MeV) & $\mathfrak{m}_{\mat
 \label{sec:mass-open-problems}
 \sectionannot{sec:mass-open-problems}
 \phantomsection\label{sec:mass-open-problems-intro}
-The chapter leaves several structural gaps between the proved algebra and a complete mass formula, and this section states them as targets. The \hyperref[rem:mass-from-generators]{generator remark} fixes the picture they live in: bare torus knots are non-hyperbolic and carry no mass, and mass arises only from linking. The \hyperref[rem:mass-tower-open-problems-classes]{hypothesis-class remark} packages the four gaps as conditional hypotheses: the term-seven shell correction, the chirality factor, Habiro convergence, and the coupling constant $\alpha$. The \hyperref[conj:crystal-basis-resolves-mass-tower-open-problems]{crystal-basis conjecture} proposes that the Brundan–Kleshchev isomorphism and the Lecouvey bijection reduce three of the four to finite combinatorics on Kashiwara crystals; its \hyperref[rem:crystal-basis-resolves-mass-tower-open-problems-context]{context remark} describes the three reductions and why the fourth problem is transverse to them. The section ends with the chapter's closing summary.
+The chapter leaves several structural gaps between the proved algebra and a complete mass formula, and this section states them as targets. The \hyperref[rem:mass-from-generators]{generator remark} fixes the picture they live in: bare torus knots are non-hyperbolic and carry no mass, and mass arises only from linking. The \hyperref[rem:mass-tower-open-problems-classes]{hypothesis-class remark} packages the four gaps as conditional hypotheses: the term-seven shell correction, the chirality factor, Habiro convergence, and the coupling constant $\alpha$. The \hyperref[rem:crystal-basis-resolves-mass-tower-open-problems]{crystal-basis remark} proposes that the Brundan–Kleshchev isomorphism and the Lecouvey bijection reduce three of the four to finite combinatorics on Kashiwara crystals; its \hyperref[rem:crystal-basis-resolves-mass-tower-open-problems-context]{context remark} describes the three reductions and why the fourth problem is transverse to them. The section ends with the chapter's closing summary.
 
-\phantomsection\label{rem:mass-from-generators}\phantomsection\label{rem:mass-tower-open-problems-classes}\begin{conjecture}[{Crystal-basis correspondence (Brundan-Kleshchev + Type-B folding) reduces three mass-tower open problems to crystal-graph combinatorics}]
-  \label{conj:crystal-basis-resolves-mass-tower-open-problems}
-  \blockannot[spec]{conj:crystal-basis-resolves-mass-tower-open-problems}{QOU.Archimedean.crystal_basis_reduction}{meqou-standard-model/mass-archimedean-realisation/crystal-basis-resolves-mass-tower-open-problems.md}
-  \uses{prop:lusztig-canonical-basis-q-eq-1}
-\emph{The Brundan-Kleshchev isomorphism and Lecouvey bijection reduce three of the four open mass-tower problems to finite-graph combinatorics on Kashiwara crystals.}
-
-The three reductions and the status of the fourth problem are described in
-\hyperref[rem:crystal-basis-resolves-mass-tower-open-problems-context]{the crystal-reduction context}.
-\end{conjecture}
-
-\phantomsection\label{rem:crystal-basis-resolves-mass-tower-open-problems-context}\phantomsection\label{rem:chern-simons-as-knot-invariant}\phantomsection\label{prose:outro-mass-theory}
+\phantomsection\label{rem:mass-from-generators}\phantomsection\label{rem:mass-tower-open-problems-classes}\phantomsection\label{rem:crystal-basis-resolves-mass-tower-open-problems}\phantomsection\label{rem:crystal-basis-resolves-mass-tower-open-problems-context}\phantomsection\label{rem:chern-simons-as-knot-invariant}\phantomsection\label{prose:outro-mass-theory}
 Starting from the transfer-matrix operator and the three-calibration discipline on $H_3(q)$, the chapter has traced the mass endomorphism across the exceptional-divisor vertex factorisation, the Kashiwara–Jones quantum dilogarithm bridge, the archimedean realization $\tau_{\mathrm{arch}}$ to Kashaev hyperbolic volume, the Jucys–Murphy LP-dual shadow-price calculus, the Wenzl cyclotomic factorisation, and the six-term mass formula.
 
 The subsequent chapters apply this machinery to the many-body nuclear interaction engine, the predicted atomic and hadronic spectra, and the unified experimental comparison against CODATA \cite{codata2022}, PDG \cite{pdg2024}, and AME \cite{ame2020} benchmarks.
@@ -39392,13 +39167,13 @@ So one scale can carry at most one of the two readings, as long as the electron 
 \begin{proposition}[{The decay scale compares the split with the electron's rewrite channel, not its whole mass}]
   \label{prop:decay-scale-channel-wise}
   \blockannot[drafted]{prop:decay-scale-channel-wise}{QOU.Nuclear.DecayScaleLiteralH.c3_contradicts_literal_H}{meqou-standard-model/nuclear-interactions/decay-scale-channel-wise.md}
-  \uses{def:decay-energy-scale, def:mass-identity}
+  \uses{def:decay-energy-scale, meqou-geometry-and-mass:def:mass-identity}
 Let $q$ and $q^{-1}$ be elements of a commutative ring with a compatible linear order, with $q\,q^{-1} = 1$ and $q > 0$. Suppose:
 
 \begin{itemize}
   \item (H, literal) a ratio of two physical masses is the ratio of their class masses, so that $(m_n -\allowbreak{} m_p)\,\mathfrak m_e =\allowbreak{} m_e\,(\mathfrak m_n -\allowbreak{} \mathfrak m_p)$;
   \item (N) the nucleon class masses differ by the tower-dressed decay functional, $\mathfrak m_n -\allowbreak{} \mathfrak m_p =\allowbreak{} \kappa\,T\,\varepsilon$;
-  \item the electron enters with its whole class mass, $\mathfrak m_e = \kappa\,[4]\,q^{-3}$ (\hyperref[def:mass-identity]{mass identity});
+  \item the electron enters with its whole class mass, $\mathfrak m_e = \kappa\,[4]\,q^{-3}$ (mass identity);
   \item the split is $m_n - m_p = \varepsilon\,\Lambda$ with the unit of the \hyperref[def:decay-energy-scale]{decay energy scale}, $\Lambda\,m_{\mathrm{rw}} =\allowbreak{} m_e\,[2]^2\,T$, where $m_{\mathrm{rw}} =\allowbreak{} [2](q -\allowbreak{} q^{-1})\,q^{-2}$ is the electron's rewrite channel.
 \end{itemize}
 
@@ -43663,10 +43438,10 @@ For Item 4, $(3 +\allowbreak{} d_{\mathrm{hinge}})(3b) -\allowbreak{} 3(3b) =\al
 \begin{proposition}[{The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding}]
   \label{prop:lithium-six-halo-binds-less}
   \blockannot[drafted]{prop:lithium-six-halo-binds-less}{QOU.Nuclear.LithiumSixGeometryEnergy.halo_shape_and_binding}{meqou-standard-model/nuclear-interactions/lithium-six-halo-binds-less.md}
-  \uses{thm:alpha-cluster-dumbbell-and-halo-geometry}
+  \uses{prop:alpha-cluster-dumbbell-and-halo-geometry}
 Let $T$ be the four corners of a tetrahedron of nearest neighbours in the face-centred cubic lattice, and add two more sites $u$ and $v$ of the lattice.
 
-(a) Suppose $u$ and $v$ bring three new bonds in all, counting a bond between them, and each of them has at least two. Then $u$ and $v$ are bonded to each other, and both are bonded to the same single corner of $T$. This is the alpha-plus-deuteron shape $K_4 \vee K_3$ of \hyperref[thm:alpha-cluster-dumbbell-and-halo-geometry]{the cluster theorem}.
+(a) Suppose $u$ and $v$ bring three new bonds in all, counting a bond between them, and each of them has at least two. Then $u$ and $v$ are bonded to each other, and both are bonded to the same single corner of $T$. This is the alpha-plus-deuteron shape $K_4 \vee K_3$ of \hyperref[prop:alpha-cluster-dumbbell-and-halo-geometry]{the cluster theorem}.
 
 (b) Give a site with $d$ bonds the factor $\min(1, 3/d)$. Let the binding of a cluster be a sum over its bonds, triangles, tetrahedra and pairs of tetrahedra that share a bond, with weights $b > 0$ and $f, t, h \ge 0$. Each term is multiplied by the geometric mean of the factors of its corners, and a pair of tetrahedra by that of the shared bond. Then the shape in (a) binds strictly less than two tetrahedra glued along a bond.
 
@@ -43678,7 +43453,7 @@ So the lithium-6 shape is a choice of the model. It is not what greatest binding
 \begin{proof}[{Proof: The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding}]
   \label{prf:lithium-six-halo-binds-less}
   \blockannot[drafted]{prf:lithium-six-halo-binds-less}{QOU.Nuclear.LithiumSixGeometryEnergy.halo_shape_and_binding}{meqou-standard-model/nuclear-interactions/lithium-six-halo-binds-less-proof.md}
-  \uses{prop:lithium-six-halo-binds-less, thm:alpha-cluster-dumbbell-and-halo-geometry}
+  \uses{prop:lithium-six-halo-binds-less, prop:alpha-cluster-dumbbell-and-halo-geometry}
 (a) Let $a$ and $a'$ be the numbers of corners bonded to $u$ and to $v$, and let $e$ be $1$ if $u$ and $v$ are bonded and $0$ if not. Then $a + a' + e = 3$, while $a + e \ge 2$ and $a' + e \ge 2$. Adding the last two gives $3 + e \ge 4$, so $e = 1$ and $a = a' = 1$. It remains to see that the two corners are the same. Here the lattice is needed, because a square would satisfy the counts. A site bonded to a corner differs from it by at most $1$ in each coordinate, so $u$ and $v$ lie among $64$ integer points. Going through them shows that two bonded sites with one corner each always share it: a site that closes a square on an edge of $T$ also touches a third corner.
 
 (b) In the shape of (a) one corner has five bonds and the factor $3/5$, and all other factors are $1$. In the glued shape the two ends of the shared bond have five bonds each. Write $s$, $c$, $r$ for the positive square, cube and fourth roots of $3/5$. Counting terms by how many five-bonded sites they contain gives
@@ -45706,7 +45481,7 @@ This section uses \emph{Mechanics of the Aether} and \hyperref[chap:knots-partic
 
 Assembly projectors describe how sub-units combine, but not how many bonds an atom can form. That number is fixed by the electron shells, so before any molecule is computed this section determines the bonding capacity of an atom from its braid and asks how far the familiar filling rules follow from minimising the dual cost $\Phi_1$.
 
-The \hyperref[def:electron-shell-braid-capacity]{shell capacity} counts the bonding sites of the atomic braid available to electrons, and the \hyperref[def:atomic-valence-open-sites]{valence} is the number of open sites, with lone pairs as the filled ones. \hyperref[prop:shell-capacity-self-square]{The self-square proposition} proves the counting identity behind the capacity $2n^2$ of shell $n$, and \hyperref[conj:shell-space-is-self-square]{the self-fusion conjecture} proposes that the orbital space of shell $n$ is the tensor square of a single $\mathrm{SU}(2)_q$ object of $q$-dimension $[n]_q$.
+The \hyperref[def:electron-shell-braid-capacity]{shell capacity} counts the bonding sites of the atomic braid available to electrons, and the \hyperref[def:atomic-valence-open-sites]{valence} is the number of open sites, with lone pairs as the filled ones. \hyperref[prop:shell-capacity-self-square]{The self-square proposition} proves the counting identity behind the capacity $2n^2$ of shell $n$, and \hyperref[def:shell-space-is-self-square]{the self-fusion definition} takes the orbital object of shell $n$ to be the tensor square of a single $\mathrm{SU}(2)_q$ object of $q$-dimension $[n]_q$.
 
 The filling rules follow in three steps. \hyperref[prop:shell-filling-rule]{The shell-filling proposition} writes the ground state as the $\Phi_1$-minimising assignment of electrons and gives its linear-programming dual; by \hyperref[rem:shell-filling-rule-aufbau-hund]{the aufbau remark}, the fill order depends on site costs that the proposition leaves free. \hyperref[prop:shell-filling-exchange]{The exchange proposition} proves that aufbau and Hund's rule follow from two inequalities on those costs, which are stated as conjectures: \hyperref[conj:shell-filling-cost-separation]{cost separation} between inner and valence shells, and \hyperref[conj:shell-filling-pairing-gap]{a pairing gap} within the valence shell. The recovery of the filling rules is therefore conditional on them. \hyperref[rem:shell-filling-electronegativity-ilp]{The electronegativity remark} reads ionisation and affinity from the discrete optimum, and \hyperref[rem:valence-from-braid]{the valence table} lists the bonding capacities of first-row atoms used by the worked molecules.
 
@@ -45802,22 +45577,22 @@ and the bracket vanishes because the geometric sum telescopes, $(1-x)\,S(n) = 1 
 The proof uses only arithmetic of $q$-integers. The further reading of the shell's state space as the self-fusion $V \otimes V$ of one angular object is a modelling hypothesis of the chapter, and nothing above depends on it.
 \end{proof}
 
-\begin{conjecture}[{The shell state space is the self-square of the angular object}]
-  \label{conj:shell-space-is-self-square}
-  \blockannot[spec]{conj:shell-space-is-self-square}{QOU.Molecular.ShellSpaceIsSelfSquare}{meqou-standard-model/molecular-construction/shell-space-is-self-square.md}
+\begin{definition}[{The orbital object of a shell: the self-square of the angular object}]
+  \label{def:shell-space-is-self-square}
+  \blockannot[compiled]{def:shell-space-is-self-square}{QOU.Molecular.ShellSpaceIsSelfSquare}{meqou-standard-model/molecular-construction/shell-space-is-self-square.md}
   \uses{prop:shell-capacity-self-square}
-\emph{Write $V_j$ for the $\mathrm{SU}(2)_q$ irrep of spin $j$, of $q$-dimension $[2j+1]_q$, and let} $j_n = (n-1)/2$ \emph{be the spin of the} \textbf{angular object} \emph{of principal shell $n$, so that $\dim_q V_{j_n} = [n]_q$. Then the orbital state space of shell $n$ is the} \textbf{self-fusion} \emph{of that one object with itself,}
+\emph{Write $V_j$ for the $\mathrm{SU}(2)_q$ irrep of spin $j$, of $q$-dimension $[2j+1]_q$, and let} $j_n = (n-1)/2$ \emph{be the spin of the} \textbf{angular object} \emph{of principal shell $n$, so that $\dim_q V_{j_n} = [n]_q$. The} \textbf{orbital object} \emph{of shell $n$ is taken to be the self-fusion of that one object with itself,}
 \[
-  \mathcal{O}_n \;\cong\; V_{j_n} \otimes V_{j_n} ,
+  \mathcal{O}_n \;:=\; V_{j_n} \otimes V_{j_n} ,
 \]
 
 \emph{the second tensor factor being a copy of the first, tied to it by the coproduct. In particular $\dim_q \mathcal{O}_n = [n]_q^2$.}
 
 Here $V_\ell$ denotes the sub-shell irrep of dimension $2\ell+1$, which is $V_j$ at integer $j = \ell$.
 
-This is the one step of the $2n^2$ shell-capacity account that is not derived. Everything downstream of it is exact.
+This identification is the one step of the $2n^2$ shell-capacity account that is chosen and not derived. Everything downstream of it is exact.
 
-\textbf{What the conjecture is not.} It is not a claim that a second symmetry group acts. The $(j,j)$ doubling that the hydrogenic shell classically receives from $\mathrm{SO}(4) =\allowbreak{} \mathrm{SU}(2)\times\mathrm{SU}(2)$ and its Runge–Lenz vector is here internal to a single object. The compact ($\cos/\sin$, root of unity) and non-compact ($\cosh/\sinh$, real $q$) pictures are the two real forms of one $\mathfrak{sl}(2,\mathbb{C})$, so no second compact $\mathrm{SU}(2)$ is required or postulated.
+\textbf{What the identification is not.} It is not a claim that a second symmetry group acts. The $(j,j)$ doubling that the hydrogenic shell classically receives from $\mathrm{SO}(4) =\allowbreak{} \mathrm{SU}(2)\times\mathrm{SU}(2)$ and its Runge–Lenz vector is here internal to a single object. The compact ($\cos/\sin$, root of unity) and non-compact ($\cosh/\sinh$, real $q$) pictures are the two real forms of one $\mathfrak{sl}(2,\mathbb{C})$, so no second compact $\mathrm{SU}(2)$ is required or postulated.
 
 \textbf{What follows exactly.} Given the identification, the $q$-Clebsch–Gordan rule decomposes the self-square into the sub-shells,
 \[
@@ -45827,8 +45602,8 @@ This is the one step of the $2n^2$ shell-capacity account that is not derived. E
 \]
 which is \hyperref[prop:shell-capacity-self-square]{Shell capacity $2n^2$ as the self-square of the angular $q$-dimension} and, at $q = 1$, the periodic-table capacities $2n^2 = 2,8,18,32,\ldots$. Clearing the common denominator $(q - q^{-1})$ turns this into a polynomial identity over $\mathbb{Z}[q,q^{-1}]$, proved for every $n$.
 
-\textbf{Falsifiable content.} The conjecture asserts more than a coincidence of counts. It fixes the sub-shell multiplicities as the $q$-integers $[2\ell+1]_q$, and not only their $q \to 1$ values $2\ell+1$; a resolved sub-shell structure departing from $[2\ell+1]_q$ at $q \neq 1$ would refute it. The sub-shell decomposition is derived from the conjectural hypothesis rather than assumed alongside it, and a concrete counterexample shows that the hypothesis is not satisfied by an arbitrary dimension function.
-\end{conjecture}
+\textbf{What the identification commits to.} It asserts more than a coincidence of counts. It fixes the sub-shell multiplicities as the $q$-integers $[2\ell+1]_q$, and not only their $q \to 1$ values $2\ell+1$; a resolved sub-shell structure departing from $[2\ell+1]_q$ at $q \neq 1$ would refute it. The sub-shell decomposition is derived from the identification and not assumed alongside it, and a concrete counterexample shows that an arbitrary dimension function does not satisfy it.
+\end{definition}
 
 \begin{proposition}[{Shell filling as a linear program: the LP dual of the electron assignment}]
   \label{prop:shell-filling-rule}
@@ -49347,7 +49122,7 @@ This section uses \emph{Braids and Knots}, \emph{Mechanics of the Aether}, \hype
 
 \hyperref[prop:quantum-ideal-gas-law]{The quantum ideal gas law} describes one phase. Its partition function is dominated by a single channel, a Wedderburn block of the Hecke algebra $H_n(q)$, and a phase transition is a place where that dominance shifts. This section models those shifts and the weak inter-molecular forces that govern them.
 
-The setting is \hyperref[def:phase-transition-boundary]{the phase-transition definition}, which fixes critical temperatures through an $S^3$ boundary action restricted to the Hopf base $S^2$; the boundary action is an ansatz, not derived from the partition function. On that basis, \hyperref[conj:composite-crossing-parity]{the sublimation conjecture}, conditional on the Borromean quark model, ties phase behaviour to the shell decomposition of $V^{\otimes n}$. Remarks give the sublimation criterion, map gas, liquid and solid to symmetric, mixed and antisymmetric channels with a triple point, and propose an observational test by valence-electron parity, tabulated for light elements.
+The setting is \hyperref[def:phase-transition-boundary]{the phase-transition definition}, which fixes critical temperatures through an $S^3$ boundary action restricted to the Hopf base $S^2$; the boundary action is an ansatz, not derived from the partition function. On that basis, \hyperref[rem:composite-crossing-parity-reading]{the sublimation reading}, conditional on the Borromean quark model, ties phase behaviour to the shell decomposition of $V^{\otimes n}$. Remarks give the sublimation criterion, map gas, liquid and solid to symmetric, mixed and antisymmetric channels with a triple point, and propose an observational test by valence-electron parity, tabulated for light elements.
 
 The second half isolates the van der Waals force inside the Hopf channel $\sigma_1^2$. After the \hyperref[def:van-der-waals-hopf-channel]{symmetric Hopf block} is defined, \hyperref[prop:hopf-link-symmetric-decomposition]{the Hopf decomposition} proves $\sigma_1^2 = q^2 e_+ + q^{-2} e_-$, and \hyperref[prop:vdw-pskew-isolation]{the bar split} proves that this weighting is a bar-even $\cosh$ part plus a bar-odd $\sinh$ part. The accompanying remarks read the discarded $\sinh$ part as the van der Waals residual, and a closing remark reads the boundary action of a molecular liquid as its hydrogen-bond network.
 
@@ -49378,18 +49153,38 @@ Sublimation represents a direct solid--gas transition. It occurs when the interm
 Whenever $[2]_q$ is invertible, as the critical temperatures above already require, the symmetric and antisymmetric channels split, so no extension class obstructs the liquid phase or selects sublimation (\hyperref[rem:phase-transition-split-channels]{split channels}).
 \end{definition}
 
-\phantomsection\label{rem:phase-transition-split-channels}\phantomsection\label{rem:noble-gas-characterization}\begin{conjecture}[{Sublimation from shell-filling representation theory}]
-  \label{conj:composite-crossing-parity}
-  \blockannot[spec]{conj:composite-crossing-parity}{QOU.Information.crossing_parity_eq_Z}{meqou-standard-model/information-theory/composite-crossing-parity.md}
-  \uses{def:borromean-quark, rem:noble-gas-characterization}
-\textbf{Conditional on \hyperref[def:borromean-quark]{the Borromean quark model}.} Let $\mathcal{A}(Z, N)$ be a \refterm{stable-atom}{stable atom} with \refterm{electron-knot}{electron} configuration occupying shells $S_1, \ldots, S_k$. The complete decomposition
+\phantomsection\label{rem:phase-transition-split-channels}\phantomsection\label{rem:noble-gas-characterization}\begin{proposition}[{The composite crossing number has the parity of the atomic number}]
+  \label{prop:composite-crossing-parity}
+  \blockannot[compiled]{prop:composite-crossing-parity}{QOU.Information.crossing_parity_eq_Z}{meqou-standard-model/information-theory/composite-crossing-parity.md}
+  \uses{def:borromean-quark}
+For natural numbers $Z$ and $N$ put $A = Z + N$ and define the \emph{composite crossing number}
 \[
-  V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\, \ell(\lambda) \leq 2} V_\lambda \otimes S_\lambda
+  n_K(Z, N) \;=\; A^2 + 7A + 5Z .
 \]
-simultaneously determines the nuclear shell structure and the thermodynamic phase behavior through the identical Hecke algebra $H_n(q)$.
-\end{conjecture}
+Then
+\[
+  n_K(Z, N) \;\equiv\; Z \pmod 2 .
+\]
 
-\phantomsection\label{rem:composite-crossing-sublimation-criteria}\phantomsection\label{rem:phase-transition-interpretation}\phantomsection\label{rem:crossing-parity-test}\begin{table}[htbp]
+The formula is motivated by a crossing budget for the atom $\mathcal{A}(Z, N)$ in \hyperref[def:borromean-quark]{the Borromean quark model}: $8A$ crossings assigned to the nucleons, $A(A-1)$ to pairs of nucleons, $3Z$ to the electron trefoils and $2Z$ to the binding of the electrons to the nucleus, and $8A +\allowbreak{} A(A-\allowbreak{}1) +\allowbreak{} 3Z +\allowbreak{} 2Z =\allowbreak{} A^2 +\allowbreak{} 7A +\allowbreak{} 5Z$. That budget is a reading, not proved here; what is proved is the arithmetic identity and the congruence for the integer $A^2 + 7A + 5Z$, which do not depend on the model.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): A square has the parity of its root}]
+  \label{prf:composite-crossing-parity}
+  \blockannot[compiled]{prf:composite-crossing-parity}{QOU.Information.crossing_parity_eq_Z}{meqou-standard-model/information-theory/composite-crossing-parity-proof.md}
+  \uses{prop:composite-crossing-parity}
+Only the term $5Z$ can be odd, because the part that depends on $A$ is always even.
+
+An integer and its square have the same parity, so $A^2 \equiv A \pmod 2$. Hence
+\[
+  A^2 + 7A \;\equiv\; A + 7A \;=\; 8A \;\equiv\; 0 \pmod 2 ,
+\]
+and therefore $n_K =\allowbreak{} (A^2 +\allowbreak{} 7A) +\allowbreak{} 5Z \equiv\allowbreak{} 5Z \equiv\allowbreak{} Z \pmod 2$.
+
+The budget identity $8A +\allowbreak{} A(A-\allowbreak{}1) +\allowbreak{} 3Z +\allowbreak{} 2Z =\allowbreak{} A^2 +\allowbreak{} 7A +\allowbreak{} 5Z$ is an expansion: $8A + A^2 - A = A^2 + 7A$ and $3Z + 2Z = 5Z$.
+\end{proof}
+
+\phantomsection\label{rem:composite-crossing-parity-reading}\phantomsection\label{rem:composite-crossing-sublimation-criteria}\phantomsection\label{rem:phase-transition-interpretation}\phantomsection\label{rem:crossing-parity-test}\begin{table}[htbp]
   \centering
   \caption{Valence-shell crossing-parity criterion and phase behavior across light elements}
   \label{tbl:crossing-parity-test-table-data}
@@ -53302,7 +53097,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (205 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (208 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -53395,6 +53190,7 @@ Every definition in the text, alphabetically (205 entries). Each term links to i
 \par\medskip{\bfseries J}\par\nopagebreak
 \hangindent=1em\hyperref[def:jet-horizon]{Jet horizon (degree-$0$ vanishing locus)}\dotfill\ref{def:jet-horizon}, p.\,\pageref{def:jet-horizon}\,\folioleanhref{QOU.JetHorizon}{$\forall$}\par
 \hangindent=1em\hyperref[def:jet-prefix-block-idempotent]{Jet-level prefix as the block-idempotent component of the confinement filtration (candidate Term 6)}\dotfill\ref{def:jet-prefix-block-idempotent}, p.\,\pageref{def:jet-prefix-block-idempotent}\,\folioleanhref{QOU.MassTheory.JetPrefixBlockIdempotent.sum_idempotent}{$\forall$}\par
+\hangindent=1em\hyperref[def:joint-tower-sdp-confinement]{Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking}\dotfill\ref{def:joint-tower-sdp-confinement}, p.\,\pageref{def:joint-tower-sdp-confinement}\,\folioleanhref{QOU.BraidKnot.JointTowerSdp}{$\forall$}\par
 \par\medskip{\bfseries K}\par\nopagebreak
 \hangindent=1em\hyperref[def:kaon]{Kaon}\dotfill\ref{def:kaon}, p.\,\pageref{def:kaon}\,\folioleanhref{QOU.StandardModel.Particles.kaonPlus}{$\forall$}\par
 \hangindent=1em\hyperref[def:hq-bi-filtration]{Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra}\dotfill\ref{def:hq-bi-filtration}, p.\,\pageref{def:hq-bi-filtration}\,\folioleanhref{QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration}{$\forall$}\par
@@ -53475,6 +53271,7 @@ Every definition in the text, alphabetically (205 entries). Each term links to i
 \hangindent=1em\hyperref[def:weak-symmetric-normalization]{Symmetric-channel polynomial $\mathcal{N}_{\rm sym}(q)$}\dotfill\ref{def:weak-symmetric-normalization}, p.\,\pageref{def:weak-symmetric-normalization}\,\folioleanhref{QOU.BraidsAndKnots.weak_symmetric_normalization}{$\forall$}\par
 \par\medskip{\bfseries T}\par\nopagebreak
 \hangindent=1em\hyperref[def:tau-lepton]{Tau lepton}\dotfill\ref{def:tau-lepton}, p.\,\pageref{def:tau-lepton}\,\folioleanhref{QOU.StandardModel.Particles.tauWord}{$\forall$}\par
+\hangindent=1em\hyperref[def:averaging-resonance-rule]{The averaging rung: $k_{\mathrm{res}} = \lfloor n_{\mathrm{total}}/2 \rfloor + \mathbb{1}_{\mathrm{wrap}}$}\dotfill\ref{def:averaging-resonance-rule}, p.\,\pageref{def:averaging-resonance-rule}\,\folioleanhref{QOU.BraidKnot.AveragingResonanceRule.kRes}{$\forall$}\par
 \hangindent=1em\hyperref[def:mass-tower-su-q2-valued]{The binding cost as an element of $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$}\dotfill\ref{def:mass-tower-su-q2-valued}, p.\,\pageref{def:mass-tower-su-q2-valued}\,\folioleanhref{QOU.MTower.SuqStates.massK0}{$\forall$}\par
 \hangindent=1em\hyperref[def:mass-tower-colour-fidelity]{The binding cost in the colour--fidelity chart}\dotfill\ref{def:mass-tower-colour-fidelity}, p.\,\pageref{def:mass-tower-colour-fidelity}\,\folioleanhref{QOU.MTower.ColourFidelity.towerMassS}{$\forall$}\par
 \hangindent=1em\hyperref[def:hadron-braids]{The braids of a charged meson and of a baryon}\dotfill\ref{def:hadron-braids}, p.\,\pageref{def:hadron-braids}\,\folioleanhref{QOU.TransferMatrixLie.vertex_cube_eq_commutator}{$\forall$}\par
@@ -53502,6 +53299,7 @@ Every definition in the text, alphabetically (205 entries). Each term links to i
 \hangindent=1em\hyperref[def:cluster-n-body-term]{The $n$-body term of a nucleus, by cluster (Möbius) expansion}\dotfill\ref{def:cluster-n-body-term}, p.\,\pageref{def:cluster-n-body-term}\,\folioleanhref{QOU.Core.CellExpansion.cellTerm}{$\forall$}\par
 \hangindent=1em\hyperref[def:gmo-size-witten-veneziano-premise]{The nonet singlet amplitude, set by the pure-glue topological susceptibility}\dotfill\ref{def:gmo-size-witten-veneziano-premise}, p.\,\pageref{def:gmo-size-witten-veneziano-premise}\,\folioleanhref{QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise}{$\forall$}\par
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
+\hangindent=1em\hyperref[def:shell-space-is-self-square]{The orbital object of a shell: the self-square of the angular object}\dotfill\ref{def:shell-space-is-self-square}, p.\,\pageref{def:shell-space-is-self-square}\,\folioleanhref{QOU.Molecular.ShellSpaceIsSelfSquare}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-normal]{The q-normal of the photon vertex}\dotfill\ref{def:q-normal}, p.\,\pageref{def:q-normal}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.qNormal}{$\forall$}\par
 \hangindent=1em\hyperref[def:standard-model]{The Standard Model}\dotfill\ref{def:standard-model}, p.\,\pageref{def:standard-model}\,\folioleanhref{QOU.StandardModel.Axioms}{$\forall$}\par
 \hangindent=1em\hyperref[def:linking-operations]{The two geometric linking operations}\dotfill\ref{def:linking-operations}, p.\,\pageref{def:linking-operations}\,\folioleanhref{QOU.Torsion.LinkingOperation}{$\forall$}\par

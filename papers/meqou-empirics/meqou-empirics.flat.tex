@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2616,15 +2616,15 @@ The Chebyshev coefficients $(c_n, d_n)$ expand $T_{2,n}$ in $H_2(q)$, with \hype
   \caption{Withdrawn proposal: two-strand normal-form coefficients $(c_n, d_n)$ and shell sizes}
   \label{tbl:torus-knot-shell-binding-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{c c c c c}
+\begin{tabular}{c>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}cc}
 \toprule
 $n$ & $c_n$ & $d_n$ & Torus knot & Shell size \\
 \midrule
-$1$ & $1.000$ & $0$ & (bare) & — \\
-$2$ & $1.209$ & $1.000$ & $T_{2,2}$ (Hopf) & $2$ \\
-$3$ & $1.463$ & $1.209$ & $T_{2,3}$ (trefoil) & — \\
-$6$ & $4.42$ & $3.65$ & $T_{2,6}$ & $6$ \\
-$8$ & $9.71$ & $8.03$ & $T_{2,8}$ & $8$ \\
+$1$ & $1$ & $0$ & (bare) & — \\
+$2$ & $q - q^{-1} \approx 0.2091$ & $1$ & $T_{2,2}$ (Hopf) & $2$ \\
+$3$ & $q^2 - 1 + q^{-2} \approx 1.0437$ & $q - q^{-1} \approx 0.2091$ & $T_{2,3}$ (trefoil) & — \\
+$6$ & $\sum_{k=0}^{5}(-1)^k q^{5-2k} \approx\allowbreak{} 0.6641$ & $\sum_{k=0}^{4}(-1)^k q^{4-2k} \approx\allowbreak{} 1.1330$ & $T_{2,6}$ & $6$ \\
+$8$ & $\sum_{k=0}^{7}(-1)^k q^{7-2k} \approx\allowbreak{} 0.9300$ & $\sum_{k=0}^{6}(-1)^k q^{6-2k} \approx\allowbreak{} 1.2719$ & $T_{2,8}$ & $8$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -3229,25 +3229,18 @@ This section uses \emph{Mass Analysis} and \emph{Gravity and Spacetime Emergence
 
 At the edge of the positive region of the Hecke Gram pairing, admissible density matrices lose rank. This section asks what that boundary geometry predicts, and tests it against an observation: the compact "Little Red Dots" seen by JWST at redshift 4–9 \cite{matthee2024,greene2024}.
 
-The mathematics comes first. The spectrahedral collapse proves a rank drop for an auxiliary Gram pencil and contrasts it with the canonical Markov parameter, whose positivity lives on the Temperley–Lieb quotient. Remarks give the dissolution hierarchy, a bootstrap analogy and the prior art. \hyperref[conj:tilting-module-rigidity]{Tilting rigidity} at the root-of-unity boundary is stated as a conjecture. Gauge conformal invariance of the photon–electron transfer matrix is proved, and it leads to the differential $q$-redshift theorem: the conformal lapse cancels and Balmer flux is conserved through a Gabriel's-horn throat. The \hyperref[conj:three-phase-balmer-cutoff]{three-phase cutoff} is conditional. The closing comparison applies these results to the Little Red Dot spectra, with no fitted parameter.
+The mathematics comes first. The spectrahedral collapse proves a rank drop for an auxiliary Gram pencil and contrasts it with the canonical Markov parameter, whose positivity lives on the Temperley–Lieb quotient. Remarks give the dissolution hierarchy, a bootstrap analogy and the prior art. Whether \hyperref[rem:tilting-module-rigidity]{tilting modules} of the Cemetery group determine the extreme points at the root-of-unity boundary is recorded as an open question. Gauge conformal invariance of the photon–electron transfer matrix is proved, and it leads to the differential $q$-redshift theorem: the conformal lapse cancels and Balmer flux is conserved through a Gabriel's-horn throat. The \hyperref[conj:three-phase-balmer-cutoff]{three-phase cutoff} is conditional. The closing comparison applies these results to the Little Red Dot spectra, with no fitted parameter.
 
 On cosmological scales, photon-number conservation in an axion-free vacuum (where real-$q$ orientation locks strong CP without introducing photon--axion dimming) enforces the Etherington distance-duality law $d_L = (1+z)^2 d_A$ with $\eta_{\mathrm{DD}} = 1$ to $1.94 \times 10^{-121}$, clearing Pantheon+ and DESI cosmic-transparency bounds. The same reciprocity fixes Tolman surface-brightness dimming $(1+z)^{-4}$ to a factor of $216\times$ relative to static tired-light scaling at JWST redshift $z = 5$, and maps the Planck--SH0ES Hubble offset identically onto a Type Ia supernova absolute-magnitude shift $\Delta M_B = +0.1758\;\mathrm{mag}$.
 
-\phantomsection\label{rem:spectrahedral-phase-collapse-melt}\phantomsection\label{rem:spectrahedral-phase-collapse-interpretation}\phantomsection\label{rem:spectrahedral-phase-collapse-prior-art}\begin{conjecture}[{Tilting module rigidity}]
-  \label{conj:tilting-module-rigidity}
-  \blockannot[spec]{conj:tilting-module-rigidity}{QOU.Archimedean.tilting_module_rigidity}{meqou-empirics/predicted-spectra/tilting-module-rigidity.md}
-  \uses{meqou-standard-model:prop:spectrahedral-phase-collapse}
-\emph{Conjecturally, the extreme vertices of the collapsed spectrahedron are uniquely determined by the tilting modules of the Cemetery group. These modules act as invariant tensor structures. They restrict the kernel of $G(q)$ and force the non-zero eigenvalues of the collapsed state to be generated exclusively by words in $q$ and $q^{-1}$.}
-\end{conjecture}
-
-\phantomsection\label{rem:tilting-module-rigidity-context}\phantomsection\label{prose:eigenspace-invariance-intro}
+\phantomsection\label{rem:spectrahedral-phase-collapse-melt}\phantomsection\label{rem:spectrahedral-phase-collapse-interpretation}\phantomsection\label{rem:spectrahedral-phase-collapse-prior-art}\phantomsection\label{rem:tilting-module-rigidity}\phantomsection\label{rem:tilting-module-rigidity-context}\phantomsection\label{prose:eigenspace-invariance-intro}
 When the photon–electron transfer matrix $T_{\gamma e}$ is evaluated across a spatially varying local modulus $q_{\mathrm{local}}(t)$, the variance of the Reeb flow broadens the radiative transition pathways while preserving the relative ratios of the Wedderburn eigenspaces. The following theorem proves that gauge conformal invariance protects the higher-order emission pole ratios against distortion under local shifts of $q$.
 
 \phantomsection\label{rem:gauge-conformal-invariance-interpretation}\begin{conjecture}[{[Conditional] Three-phase Gabriel's-horn Balmer cutoff}]
   \label{conj:three-phase-balmer-cutoff}
   \blockannot[drafted]{conj:three-phase-balmer-cutoff}{}{meqou-empirics/predicted-spectra/three-phase-balmer-cutoff.md}
-  \uses{meqou-standard-model:thm:gabriels-horn-differential-redshift, conj:tilting-module-rigidity}
-\emph{Conditional on \hyperref[conj:tilting-module-rigidity]{Tilting module rigidity} and the algebraic throat laws of Differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation, compact high-redshift Little Red Dot condensations \cite{matthee2024,greene2024} stratify radially into three regimes of the local deformation modulus $q_{\mathrm{local}}(r) =\allowbreak{} q_0\,(1 +\allowbreak{} u(r))$ ($u(r) \ge 0$):}
+  \uses{meqou-standard-model:thm:gabriels-horn-differential-redshift, rem:tilting-module-rigidity}
+\emph{Conditional on \hyperref[rem:tilting-module-rigidity]{Tilting module rigidity} and the algebraic throat laws of Differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation, compact high-redshift Little Red Dot condensations \cite{matthee2024,greene2024} stratify radially into three regimes of the local deformation modulus $q_{\mathrm{local}}(r) =\allowbreak{} q_0\,(1 +\allowbreak{} u(r))$ ($u(r) \ge 0$):}
 
 \begin{enumerate}
   \item \emph{\textbf{Phase 1 (relaxed outer halo rim, $0 \le u(r) \le 10^{-6}$).}} \emph{Extended narrow-line emission and circumgalactic absorption reside near the intergalactic baseline $q_0$, keeping fine-structure shifts strictly inside $\vert \Delta\alpha_{\mathrm{EM}}/\alpha_{\mathrm{EM}}\vert  <\allowbreak{} 10^{-5}$ while anchoring the systemic cosmological redshift $z_{\mathrm{sys}}$.}
@@ -3406,84 +3399,9 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The torus link $T(2,8)$ is the mass word of the Higgs boson, and the figure-eight knot $4_1$ is the Higgs mass mechanism. This section records the topological fact that one candidate rests on, and states that candidate as a conjecture.
 
-The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[conj:higgs-t28]{The Higgs conjecture} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on Bring's surface whose Seifert surface spans all three colour-tube sheets $(c_r, c_g, c_b)$. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
+The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[rem:higgs-t28]{The Higgs reading} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on Bring's surface whose Seifert surface spans all three colour-tube sheets $(c_r, c_g, c_b)$. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
 
-\begin{conjecture}[{$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors}]
-  \label{conj:higgs-t28}
-  \blockannot[spec]{conj:higgs-t28}{QOU.HiggsT28.HiggsAsT28}{meqou-empirics/observations/higgs-t28.md}
-  \uses{meqou-foundations:prop:two-strand-torus-conway-genus, meqou-standard-model:def:confined-particle, meqou-standard-model:prop:fermion-boson-knot-link, meqou-standard-model:rem:fermion-boson-weight, meqou-standard-model:def:borromean-quark}
-\emph{The torus link $T(2,8)$ is the mass word of the Higgs boson $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the Bring's surface whose Seifert surface spans all three colour-tube sheets simultaneously.}
-
-\textbf{The three colour-tube sheets.}
-
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (color tube coordinates), forming three colour-tube sheets $(c_r, c_g, c_b)$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (Borromean quark) lies at the intersection of these three colour-tube sheets.
-
-The torus links $T(2, 2k)$ have Seifert genus $k - 1$ (the torus-link proposition), and on the Bring's surface they interact with the colour-tube sheets by genus:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrc>{\raggedright\arraybackslash}p{0.352\linewidth}}
-\toprule
-Link & Genus & Sheets spanned & Role \\
-\midrule
-$T(2,2)$ & 0 & 0 (trivial Seifert) & Hopf word (mesons) \\
-$T(2,4)$ & 1 & 1 ($c_r$ or $c_g$ or $c_b$) & $W$ boson \\
-$T(2,6)$ & 2 & 2 ($c_r \cup c_g$ etc.) & $Z$ boson \\
-$T(2,8)$ & 3 & \textbf{all 3} ($c_r \cup c_g \cup c_b$) & mass word of the \textbf{Higgs boson} $h$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three colour-tube sheets. Its genus ($3$) exactly matches the number of color tubes.
-
-\textbf{Scalar (spin $0$) character of $T(2,8)$.}
-
-The two components of $T(2,8)$ each wind $4$ times around the torus longitude and $1$ time around the meridian. The fermion--boson correspondence (knots, links and the winding form) identifies even-$n$ links as bosons, with components related by the fiber adjoint involution.
-
-For $T(2,8)$, the linking number is $4$. The two components cross each other $8$ times, contributing $4$ crossings each. The Reeb winding of the two components cancels exactly: one winds $+4$ and the other $-4$ around the Reeb direction. The total angular momentum vanishes:
-\[
-  J =  J_1 + J_2 =  +4 + (-4) =  0.
-\]
-
-The word $T(2,8)$ is therefore read as scalar (spin $0$), as is its bar-even part $A_+$. The link $T(2,8)$ is the only member of the $T(2,n)$ family where Reeb windings cancel exactly due to genus-$3$ symmetry.
-
-\textbf{The Higgs mechanism as linking with $T(2,8)$.}
-
-A particle (knot or link) acquires mass by crossing with $T(2,8)$. The crossing energy (crossing energy) of the interaction is proportional to the number of crossings between the particle and the link $T(2,8)$:
-\[
-  m_{\mathrm{Higgs}}  \propto 
-  N_{\mathrm{cross}}(T(2,8))
-   \times  \frac{q - q^{-1}}{q + q^{-1}}
-\]
-where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and the link $L$.
-
-Particles that cross all three colour-tube sheets (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer sheets interact less. The photon ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see confined-particle) has zero crossings with $T(2, 8)$ and remains massless.
-
-\textbf{Mass of the word, assigned to $h$.}
-
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three color tube sheet volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
-\[
-  m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
-  \cdot c_{\mathcal{B}}
-\]
-
-Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the Borromean baryon mass formula, recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
-
-The value stems from the genus-$3$ Seifert surface volume, determined by the three color tube volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) =\allowbreak{} \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+\allowbreak{}q^{-1})\cdot 2P_m(h) =\allowbreak{} q^{2m+1}+\allowbreak{}q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the electroweak tree) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
-\[
-  m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
-  \qquad
-  m_H^{(Z)} \;=\; m_Z\,\frac{P_4(h_0)}{P_3(h_0)}\,\frac{6}{5}\,\frac{2}{[2]_{q_0}}\,C_{\mathrm{loop}},
-\]
-so the $W$-anchor and $Z$-anchor evaluations agree to within $21.3\;\mathrm{MeV}$ ($170.3\;\mathrm{ppm}$) and land inside the PDG \cite{pdg2024} $125.20 \pm 0.11\;\mathrm{GeV}$ window under the parameter-free 1-loop / Bring zero-mode factors ($125.230\;\mathrm{GeV}$ from $W$ and $125.209\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} =\allowbreak{} 1 -\allowbreak{} \tfrac{2}{3\pi}\hbar_q^2$; $125.200\;\mathrm{GeV}$ from $W$ and $125.178\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} =\allowbreak{} 1 -\allowbreak{} \alpha_{\mathrm{EM}}/\pi$; or $125.052\;\mathrm{GeV}$ / $125.031\;\mathrm{GeV}$ with $C_{\mathrm{loop}} = 1 - 2G h_0^4$). Which 1-loop factor is canonical remains open alongside the C1/C$_{\text{sector}}$ torus-link identification.
-
-\textbf{Fitted and derived Higgs dressings.} Write $D = [2]_q/2$. The Higgs factors above, $D^{1}$ against $W$ and $D^{-1}$ against $Z$, are matched to the measured masses (fitted); no rule derives them. The one sewing rule that gives the $W \to Z$ step weights each carrier by $D^{-\chi}$, with $\chi$ the Euler characteristic of its minimal Seifert surface. A two-component link of Seifert genus $g$ has $\chi = -2g$, so $W = T(2,4)$, $Z = T(2,6)$ and $H = T(2,8)$, of genus $1$, $2$ and $3$, carry $D^{2}$, $D^{4}$ and $D^{6}$. The derived exponents are therefore $Z/W = D^{2}$ (the step used above), $H/W = D^{4}$ and $H/Z = D^{2}$. \emph{Parity.} An orientable surface of genus $g$ bounded by a two-component link has $\chi = 2 - 2g - 2$, which is even, so any two-component Higgs carrier has an even exponent against $W$. The fitted exponent $1$ is odd, so it is not of this form.
-
-\textbf{Uniqueness of the Higgs.}
-
-On the genus-$4$ Bring's surface, the Seifert surface of $T(2,8)$ has genus $3$, filling $3$ of the $4$ available handles. Up to isotopy, there is exactly one way to embed a genus-$3$ surface into a genus-$4$ surface leaving one handle free. The next link $T(2,10)$ would require genus $4$ (all handles), saturating the surface and precluding the coexistence of Borromean and knot structures. Therefore, $T(2,8)$ is the unique candidate for the mass word of the Higgs boson.
-\end{conjecture}
-
-\section{Double-slit experiment}
+\phantomsection\label{rem:higgs-t28}\section{Double-slit experiment}
 \label{sec:double-slit-experiment}
 \sectionannot{sec:double-slit-experiment}
 \phantomsection\label{sec:double-slit-intro}
