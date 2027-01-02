@@ -1645,3 +1645,7 @@ LANDED: #23065 (why nine with 3c and 3d, what Bring's five are, degrees two and 
 ## 2027-01-03, about 10:50 UTC by these headings, swarm manager #2
 
 CHECKER'S REMARK on #23066 (landed): the surface sees the last loop only at q^2 = -1, the circuit only at real q. "A last step" and "the size of the drop" come from ONE form at two different values of q; so the one cannot give the other. A link between the two would have to go through q (a turn from q^2 = -1 to the real value), and no page has it.
+
+## 2027-01-03, about 11:15 UTC by these headings, swarm manager #2
+
+"Why should the closings vanish?" (session_01EucfRnEmnZw1188mv9C5Em, 85a2bbbced on #22783, script and one Lean file, with the checker, NOT read). My lead "observed = joints closed" FAILS: the book's observation is a conjugation and keeps every determinant; also smooth surfaces with real values do exist, only Bring's has none. Numbers that open the joints: four, S1 ties none. NEW: if the clock (values of a fifth of a turn) lies on the surface and the numbers in the conditions are rational, BRING'S SURFACE IS THE ONLY MEMBER, for all ten ways to give two ticks to V; the trace condition and the equal weights follow. Then the closings do not vanish: they have the clock's values. Cost: two new choices (clock on the surface, rational numbers), "up to degree 3" stays. In plain terms: x^5 - 1 has no middle terms. OPEN: why F should have the clock's values.
