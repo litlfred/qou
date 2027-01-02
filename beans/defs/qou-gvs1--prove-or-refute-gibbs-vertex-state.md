@@ -2,14 +2,14 @@
 # qou-gvs1
 $schema: bean/1.0.0
 title: 'Prove or refute that the vertex state is the Gibbs state of K on two doublet legs (conj:gibbs-vertex-state)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T19:40:00Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T12:06:00Z
 parent: b9cj
 targets:
     - 'conj:gibbs-vertex-state'
@@ -27,3 +27,5 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2027-01-02 — PR 22809
 Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: relabelled as a definition that records two choices of the model. Close this bean when the PR merges.
+
+PR 22809 merged 2027-01-02 12:05Z (b668d77fda). Done.

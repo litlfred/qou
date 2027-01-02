@@ -9,7 +9,7 @@ tags:
     - conjecture
     - predicted-spectra
 created_at: 2026-12-07T23:46:37Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T12:06:00Z
 parent: qou-ga2i
 targets:
     - 'conj:optimal-normal-form-valley-coefficients'
@@ -33,3 +33,5 @@ Part 1 is false as stated. Smallest case (Z, N) = (1, 2), proton first: (sigma_1
 
 ## 2027-01-02 — PR 22809
 Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: the case Z = 0 is proved (prop:neutron-normal-form-support), and the computation reaches A = 11. Stays open with protons.
+
+PR 22809 merged 2027-01-02 12:05Z (b668d77fda). The open part named above stays with this bean.

@@ -2,14 +2,14 @@
 # qou-x0k9
 $schema: bean/1.0.0
 title: 'Prove or refute conj:bohr-radius-categorical'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - predicted-spectra
 created_at: 2026-12-07T23:46:36Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T12:06:00Z
 parent: qou-ga2i
 targets:
     - 'conj:bohr-radius-categorical'
@@ -23,3 +23,5 @@ The balance Φ_kin(a₀) = Φ_Coul(a₀) is `QOU.Observations.BohrModel.bohr_vir
 
 ## 2027-01-02 — PR 22809
 Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: relabelled as a remark; the balance is cor:bohr-model-physical-scale. Close this bean when the PR merges.
+
+PR 22809 merged 2027-01-02 12:05Z (b668d77fda). Done.

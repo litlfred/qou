@@ -2,7 +2,7 @@
 # qou-lh8o
 $schema: bean/1.0.0
 title: "Conjecture conj:lamb-higher-order-terms: derive (or replace) the cited closed-form and tabulated higher-order Lamb coefficients"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T17:05:00Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T12:06:00Z
 parent: b9cj
 ---
 
@@ -34,3 +34,5 @@ Producer: computations/standard_model/lamb_higher_order_terms_probe.py.
 
 ## 2027-01-02 — PR 22809
 Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: relabelled as a remark with citations. Close this bean when the PR merges.
+
+PR 22809 merged 2027-01-02 12:05Z (b668d77fda). Done.

@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T16:40:00Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T12:06:00Z
 parent: b9cj
 ---
 
@@ -41,3 +41,5 @@ Thread "Close the Lamb shift and Balmer accuracy gap". The literature cut g_lit 
 
 ## 2027-01-02 — PR 22809
 Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: g = g_lit is proved (thm:lamb-real-state-cut). Stays open: the physical premises in conj:lamb-self-energy-real-state.
+
+PR 22809 merged 2027-01-02 12:05Z (b668d77fda). The open part named above stays with this bean.
