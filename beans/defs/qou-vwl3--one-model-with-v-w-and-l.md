@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:20:33Z
+updated_at: 2027-01-02T10:27:33Z
 parent: qou-x2v3
 ---
 
@@ -284,3 +284,7 @@ _2027-01-02T10:20:33Z_ — 2027-01-02, all strands, third part (same branch and 
 ### Correction, 2027-01-02, 10:21Z (to the 10:16Z entry on the eight)
 
 "Faces carry no V; nothing symmetrises" was too strong. After the checker's reading (litlfred/qou#22799, head 2f1805416d): a face excludes V only for a simple fibre; for A, which contains V, there is a nonzero natural map V -> End(A), as for every strand in A, so V is not selected. Eight parallel closed strands give [2]^8, which contains [9] once, next to all other parts, and likewise [n+1] for n strands. Both points: not selected, not impossible. Also: a normalised 6j symbol can contain 1/([9][10]) with edges of at most nine strands, e.g. [8]/([2][3][9][10]); the limit in Lean is for unnormalised diagrams only. The Kashaev comparison is shown for the ordinary 6j symbol, not for Kashaev's.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 5b: PR #22803 head 85e2c6b. Lead C factor corrected 2 -> 4; general law tr(d+d')^4 = 4 tr(d^2 d'^2) + 2 tr((dd')^2) proved (Lean trace_dirac_fourth). Lead D rule committed, then probe computations/probes/twisted_dirac_state_response_probe.py: on the tetrahedron boundary the state response is +(1/16) sum_f theta_f^2, exact and local (symmetry forces locality), zero modes not lifted, no free number; on the cup+cap double it is non-local and depends on the 3-cell transport-path choice. Charges enter as tr r^2 via factorisation. Still open: non-abelian holonomies, larger complexes, the owner ruling on admissibility. #22791 checker fixes at 95b0b64.
