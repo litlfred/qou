@@ -554,6 +554,21 @@
         "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
         "evidence": "Re-read page against lp_dual_stability after naming the matrix form in item 1; the claims are unchanged. Item 1 = first conjunct, with lpStable_radical_invariant for the kernel clause; item 2 = the dual optimum with t.x = n*y0.",
         "notes": "Author's own reading; no second reader yet."
+      },
+      {
+        "field_hash": {
+          "md": "6dad048b6df4",
+          "ts": "a5c53953a274"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "341d01b1360183a8ea834799176b95992644b7e7",
+        "evidence": "Part 1 (feasibility and the kernel) and part 2 (strong duality) match the Lean; only the text of one link changed since the last reading.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-rater-strategy-clarity": [

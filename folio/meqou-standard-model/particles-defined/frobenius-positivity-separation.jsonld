@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Coordinatewise nonnegativity implies Frobenius positivity exactly when the Gram matrix is entrywise nonnegative",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-stable-atom"
+    "papers/meqou-standard-model/blocks/def-stable-atom",
+    "papers/meqou-standard-model/blocks/prop-stability-matrix-form"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-frobenius-positivity-separation"

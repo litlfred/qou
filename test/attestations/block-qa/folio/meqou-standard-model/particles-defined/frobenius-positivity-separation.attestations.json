@@ -54,6 +54,21 @@
         "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
         "evidence": "Re-read page against frobenius_positivity_separation after pointing two sentences to prop:stability-matrix-form; the statement is unchanged. Cone, entry criterion and symmetric idempotents match items 1 to 3.",
         "notes": "Author's own reading; no second reader yet."
+      },
+      {
+        "field_hash": {
+          "md": "b8f65ef94ff2",
+          "ts": "b8474555a18d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "341d01b1360183a8ea834799176b95992644b7e7",
+        "evidence": "The three items match the Lean; only the text of two links changed since the last reading.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-statement-integrity": [

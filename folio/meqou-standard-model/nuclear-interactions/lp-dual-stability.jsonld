@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-confinement-nucleon-unit",
     "papers/meqou-standard-model/blocks/def-lp-stable",
-    "papers/meqou-standard-model/blocks/def-lp-confined"
+    "papers/meqou-standard-model/blocks/def-lp-confined",
+    "papers/meqou-standard-model/blocks/prop-stability-matrix-form"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-lp-dual-stability"

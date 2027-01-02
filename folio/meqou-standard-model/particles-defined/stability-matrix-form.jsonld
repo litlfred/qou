@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-stability-matrix-form",
+  "@id": "papers/meqou-standard-model/blocks/prop-stability-matrix-form",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,10 +14,10 @@
   "kind": "proposition",
   "title": "A matrix computes stability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-lp-stable"
+    "papers/meqou-standard-model/blocks/def-lp-stable"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-stability-matrix-form"
+    "papers/meqou-standard-model/blocks/prf-stability-matrix-form"
   ],
   "cites": [
     "references/geckpfeiffer2000"
