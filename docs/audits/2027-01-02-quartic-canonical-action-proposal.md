@@ -196,3 +196,28 @@ Owner, 2027-01-02: *"quarks, protons etc all need to follow generic QOU model ru
 ## 12. Separate question for the card
 
 The M or M ⊕ M* question (§9, the factor 2 in tr Q²) is a separate owner question. Option 2 does not need it.
+
+## 13. Decision (owner card, 2027-01-02) and what was applied
+
+The owner chose **Option 2, "Correct the pages (Recommended)"**: *"The action stays. Seven or eight pages point to the spectral action instead. No number or definition changes. The checker reads the edited pages before it lands."* It is recorded in `docs/coordination/owner-rulings.md`.
+
+**Applied in this PR (§0c):** categorical-action-vs-chern-simons, chern-simons-as-knot-invariant, physicist-translation (the display loses its Yang–Mills term; g is no longer said to be fixed by the theory; G is tied to the gravity summand, N28), instanton-intro, weak-mixing-angle-what-is-missing, and skein-binding-lagrangian-derivation (part 2).
+
+**Unchanged and open, as the coordinator told the owner:** instanton-on-shell, wavefront-propagation, reidemeister-action-table and reidemeister-action-reading. **Not here:** hadron-q-self-correction goes with PR #22783.
+
+**Option 1 (the quartic action) is not adopted.** Its Lean (`QuarticActionMasslessDirection.lean`) moved to PR #22803, where it serves the research on the Yang–Mills gap. §§0–12 stay as the record of the proposal.
+
+## 14. Prepared card: instanton-on-shell (separate question)
+
+**Decision.** `instanton-on-shell` writes ‖F_∇‖² = c₂(A) + 2‖F_∇⁻‖², then "reducing the gauge sector to the topological term 𝒟_∇² = c₂(A)", and 𝓛_q|_instanton = c₂(A) + ψ*⊗𝒟_∇ψ. That identifies 𝒟_∇² with ‖F‖², a quantity quadratic in the curvature. `prop:qou-canonical-action` says 𝒟² is linear in the curvature and that the first curvature-squared term is in 𝒟⁴. The two cannot both stand as written.
+
+- **Option (a): state the Yang–Mills functional as its own object.** The page would speak of ‖F_∇‖² (the functional of `instanton-intro` and `categorical-self-duality`), not of 𝒟_∇², and drop "𝓛_q|_instanton = c₂(A) + …".
+  - Cost: one page, and wavefront-propagation, which cites it.
+  - Risk: none to numbers.
+  - Commits to: the instanton section being about a functional outside the canonical action.
+- **Option (b): keep the identification as a named reading.** The page keeps 𝒟_∇² = c₂(A) on instantons, marked as a reading that holds only if 𝒟² is read through a Clifford action (none is defined on 𝒟_∇; bean qou-nt09).
+  - Cost: one sentence.
+  - Risk: it keeps a statement that contradicts `prop:qou-canonical-action` unless the reading is made precise.
+  - Commits to: a new named reading.
+- **Default (no answer):** the page stays as it is, flagged open.
+- **Recommendation (my judgement): (a).** It removes the contradiction without a new reading, and `instanton-intro` already states the functional separately after this PR.
