@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T02:42:42Z",
- "generatedBy": "preview-index.yml run 53237242794",
+ "generatedAt": "2027-01-02T02:51:44Z",
+ "generatedBy": "preview-index.yml run 53238186090",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,18 +59,6 @@
   }
  },
  "prs": [
-  {
-   "number": 22750,
-   "title": "Hecke topic, group 6: Markov moves, multiplicative trace, separable Temperley\u2013Lieb algebra, normal form, BMW relations",
-   "stage": "ready",
-   "labels": [],
-   "head": "7620cda3e91171ce58831151d5148fe1ecdad417",
-   "branch": "claude/hecke-kg-backfill-6-2027-01-02",
-   "updatedAt": "2027-01-02T02:39:56Z",
-   "createdAt": "2027-01-02T02:39:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 21506,
    "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
