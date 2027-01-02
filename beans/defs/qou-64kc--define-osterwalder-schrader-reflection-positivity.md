@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2027-01-02T15:09:38Z
+updated_at: 2027-01-02T15:23:55Z
 parent: b9cj
 ---
 
@@ -55,3 +55,5 @@ Closed by the round-5 swarm manager. The work recorded above for this bean is no
 litlfred/qou#20835 merged. Five statements are replaced by what is proved, seven contradicted conjectures are retired, and the missing half of BondWordB10Modules.lean is restored.
 
 2027-01-02T15:09:38Z claimed: the conjecture itself, on branch claude/thermal-field-2027-01-02 (thread 'Settle the foundations and Bring conjectures').
+
+2027-01-02: Proved for any set of sites, with the condition on the product read as: the connected functions are the thermal functions. Branch claude/thermal-field-2027-01-02, audit docs/audits/2027-01-02-thermal-field-with-space.md. Waits on the owner's card. Open: a field that propagates in space. Thread 'Settle the foundations and Bring conjectures'.

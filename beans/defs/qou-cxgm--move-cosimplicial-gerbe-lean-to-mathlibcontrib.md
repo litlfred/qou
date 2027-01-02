@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-hierarchy
 created_at: 2027-01-02T15:09:38Z
-updated_at: 2027-01-02T15:09:38Z
+updated_at: 2027-01-02T15:23:55Z
 parent: qou-tcvs
 ---
 
@@ -17,3 +17,5 @@ New general Lean belongs in the fork (skill lean-mathlibext-curator, section 2a 
 CosimplicialGerbe, DualNumberMonad (new); CosimplicialTwistedCocycle, CosimplicialIdentities, TangentSimplicial, TangentComonad, TangentHopfAlgebra, AffineGroupPoints, CrossedGroupoidEquivalence, CrossedGroupoidDescent.
 
 MathlibExt.CrossedGroupoid and MathlibExt.HopfAntipodeAntimul are shims already. Not started.
+
+2027-01-02: PR #22910 is merged, so this can start. Also a candidate once it is on main: the first half (section Core) of CompactQuantumMetrics/OqSU2ThermalField.lean, branch claude/thermal-field-2027-01-02. Thread 'Settle the foundations and Bring conjectures'.

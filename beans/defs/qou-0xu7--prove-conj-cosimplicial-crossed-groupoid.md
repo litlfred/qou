@@ -2,7 +2,7 @@
 # qou-0xu7
 $schema: bean/1.0.0
 title: 'Prove conj:cosimplicial-crossed-groupoid (jet/descent maps form a cosimplicial crossed groupoid)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - lifting-and-descent
 created_at: 2026-12-11T19:35:46Z
-updated_at: 2027-01-02T11:52:00Z
+updated_at: 2027-01-02T15:23:55Z
 parent: b9cj
 targets:
     - 'conj:cosimplicial-crossed-groupoid'
@@ -52,3 +52,5 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 2026-12-22: PR #17438 merged 21:45Z (d2e1eaf5480d), so the commutative case and the twisted cocycle lift are on main. Open: q != 1.
 
 2027-01-02: Items 1 and 2 are settled over overlaps with commutative functions. Open over overlaps with non-commutative functions. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).
+
+2027-01-02: PR #22910 is merged: prop:cosimplicial-crossed-groupoid is proved for gerbes given by descent data on a cover (audit docs/audits/2027-01-02-cosimplicial-crossed-groupoid.md). Quantum group gerbes over overlaps with non-commutative functions are outside the statement. Thread 'Settle the foundations and Bring conjectures'.
