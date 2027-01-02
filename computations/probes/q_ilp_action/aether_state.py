@@ -3,7 +3,7 @@
 m_j(w) is the character of w on the block with rows (n - k, k), so the state is the sum of m_j(w) chi_j.
 counit:   (sum [d_j] m_j(w)) (sum [d_j] m_j(mirror)), the isospin x spin part of the full-trace action
 integral: sum m_j(w) m_j(mirror);  square: sum m_j(w)^2
-Each is multiplied by the colour singlet of all quarks, once or together with that of the mirror word."""
+Each is multiplied by the (unscaled) colour singlet of all quarks, once or together with that of the mirror word."""
 import sys
 from degrees import chi, mirror, value, apart
 from joined import inserted, perm, ctype, passes, P6

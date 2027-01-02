@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Pi
+import Mathlib.Tactic.Ring
 import QOU.Nuclear.ExchangeOnAether
 
 /-!
@@ -10,7 +11,9 @@ import QOU.Nuclear.ExchangeOnAether
 * `state_conj`: it depends only on the closed braid: a word and its conjugate give the same state.
 * `state_counit`: the counit of the state is the trace of the word.
 * `no_diagonal`: on states with two isospins, a matter term that is diagonal in isospin is never the product of
-  two traces, when the product of the two loop values does not vanish.
+  two traces, when the product of the two loop values does not vanish. Here the two states are independent.
+* `mixing`: the operator that reads a state by the counit and returns the sum of all isospins, each with its loop
+  value, does give the product.
 
 Audit: `docs/audits/2027-01-02-braid-word-to-aether-state.md`.
 -/
@@ -54,6 +57,12 @@ theorem no_diagonal (a D : ι → R) (h : ∀ x y : ι → R, ∑ i, D i * x i *
     {i k : ι} (hik : i ≠ k) : a i * a k = 0 := by
   have := h (Pi.single i 1) (Pi.single k 1)
   simpa [Pi.single_apply, hik, Finset.sum_ite_eq', eq_comm] using this
+
+omit [DecidableEq ι] in
+/-- **An operator that mixes isospins does give it**: `y ↦ (∑ a i * y i) • a`. -/
+theorem mixing (a x y : ι → R) : ∑ i, x i * (a i * ∑ k, a k * y k) = (∑ i, a i * x i) * ∑ i, a i * y i := by
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
 
 end Matter
 
