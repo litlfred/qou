@@ -1,15 +1,15 @@
-The bare singlet derivation ([electromagnetic coupling from antisymmetric braiding](#meqou-standard-model:prop:em-coupling-projection)) gives
+The bare formula ([electromagnetic coupling from antisymmetric braiding](#meqou-standard-model:prop:em-coupling-projection)) gives
 
 $$
   \frac{1}{\alpha_{\text{bare}}} \;=\; q\cdot[9]_q\cdot[10]_q
   \;\approx\; 136.823 \quad \text{at}\;\; q = q_0.
 $$
 
-This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of $1.55 \times 10^{-3}$ remains. Two candidate closures of this gap are open conjectures:
+This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no adjustable parameter, given its assumptions, among them that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}). A relative gap of $1.55 \times 10^{-3}$ remains. Two candidate closures of this gap are open conjectures:
 
 | Form | Statement | Residual at $q_0$ | Status |
 |------|-----------|-------------------|--------|
-| Bare | $q[9]_q[10]_q$ | $-1.55\times 10^{-3}$ | Derived |
+| Bare | $q[9]_q[10]_q$ | $-1.55\times 10^{-3}$ | Rests on assumptions, among them :refterm[N76]{#meqou-foundations:named-choice-n76} |
 | Form A (CS) | $\cdot\bigl(1+\delta_{CS}/(1-\delta_{CS}\kappa)\bigr)$ with $\kappa=1.722$ | $-4.68\times 10^{-7}$ | Conj.; $\kappa$ unproved; $\kappa \approx 1.9153$ needed for exact match |
 | Form B (gluon-octet) | $45[3]_q\,(1+\hbar_q^4[5]_q+8q(\hbar_q^4[5]_q)^2)$ | $+2.6\times 10^{-9}$ | Conj.; only $45$ rigorously derived; disagrees with Form A at $q\ne q_0$ |
 
@@ -58,7 +58,7 @@ Closure requires an off-diagonal approach or an additive form. The additive Brin
 
 **Implications**
 
-The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture, the parameter-free prediction reaches $\approx 4\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
+The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture and on the assumptions behind the bare formula, among them :refterm[N76]{#meqou-foundations:named-choice-n76}, the prediction reaches $\approx 4\;\mathrm{ppm}$ with no adjustable parameter. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
 
 **Promising lead: additive QED-style correction**
 

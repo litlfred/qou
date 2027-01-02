@@ -112,6 +112,29 @@ theorem kestenCoamenable_iff_polyBounded {n : ℕ} (hadm : Admissible (n : ℤ))
     polyBounded_iff_eq_two (ranks_fibreRanks _) (fun k => hadm k)]
   omega
 
+/-- **Growth dichotomy for the fibre ranks** (`prop:fibre-polynomial-growth`). Let `2 ≤ n` and let
+`d 0 = 1`, `d 1 = n`, `d (k + 2) = n * d (k + 1) - d k`. Then `d` is bounded by a polynomial in `k`
+exactly when `n = 2`; in that case `d k = k + 1`; for `3 ≤ n` it is at least `2 ^ k`; and the
+inequality `n ^ (2 * k) ≤ C * (k + 1) ^ m * catalan k` holds for some `C`, `m` exactly when `n = 2`.
+Non-negativity of the ranks is derived from `2 ≤ n`, not assumed. -/
+theorem fibreRanks_growth_dichotomy {n : ℕ} (hn : 2 ≤ n) {d : ℕ → ℤ}
+    (h : FibreRanks (n : ℤ) d) :
+    (PolyBounded d ↔ n = 2) ∧ (n = 2 → ∀ k : ℕ, d k = (k : ℤ) + 1) ∧
+      (3 ≤ n → ∀ k : ℕ, (2 : ℤ) ^ k ≤ d k) ∧ (KestenCoamenable n ↔ n = 2) := by
+  have hsucc : n = 2 → ∀ k : ℕ, d k = (k : ℤ) + 1 := by
+    rintro rfl
+    exact eq_succ_of_two h
+  have hpow : 3 ≤ n → ∀ k : ℕ, (2 : ℤ) ^ k ≤ d k := fun h3 =>
+    two_pow_le_of_three_le h (by exact_mod_cast h3)
+  have hd : ∀ k, 0 ≤ d k := by
+    intro k
+    rcases Nat.eq_or_lt_of_le hn with h2 | h3
+    · rw [hsucc h2.symm k]; positivity
+    · exact le_trans (by positivity) (hpow h3 k)
+  refine ⟨(polyBounded_iff_eq_two h hd).trans (by norm_cast), hsucc, hpow, ?_⟩
+  rw [kestenCoamenable_iff_le_two]
+  omega
+
 /-- Rank 3 is admissible and not coamenable. -/
 theorem three_admissible_not_coamenable :
     Admissible ((3 : ℕ) : ℤ) ∧ ¬ KestenCoamenable 3 :=
