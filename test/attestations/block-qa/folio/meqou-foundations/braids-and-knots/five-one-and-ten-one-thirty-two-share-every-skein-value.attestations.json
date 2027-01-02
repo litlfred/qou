@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/five-one-and-ten-one-thirty-two-share-every-skein-value",
+    "path": "folio/meqou-foundations/braids-and-knots/five-one-and-ten-one-thirty-two-share-every-skein-value"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "828a73ed04df",
+          "ts": "79ea89f658a6",
+          "lean": "b42bfca5222b",
+          "lean_statement": "8f9a622f8925"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a275a8fcfec35d30d16a9e3744fcacd4a664775",
+        "evidence": "Independent review agent, 2027-01-02, compared statement and proof with Skein.skein_pair and Skein.skein_value, every displayed formula by hand and with R-matrices for N = 2, 3, 4. It found no mathematical error. Its corrections (title limited to the HOMFLY-PT rule, division by [2], printed polynomials, credit) were applied and not reviewed again; the crossing matrix and weights added at the end were checked by script only. The two parallel copies and the identification of the knots are not in Lean; the note says so."
+      }
+    ]
+  }
+}
