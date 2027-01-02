@@ -1193,3 +1193,7 @@ W-FSC's #23027 (Phase 4) is merged; #23022 too (the overall electromagnetic weig
 ## 2027-01-02, about 20:55Z, swarm manager #2
 
 #23029 corrected, head 1d488a54fc11, with the checker. Results (Lean for every n): the chain is the cable q*K; K = difference operator plus m^2, m^2 = [2]-2, with grounded ends, ALREADY on prop:colour-ladder-massive-kenyon-chain (Green function [N]/[N+1]). The mirror in the landing row weighs 1/q, in the leaving row q; they are the half twists on ten and on nine strands. REFUTED: a mirror way as one open quantum channel (45 of 90 ways would pass with probability above 1); only the heaviest way can be the unit, which gives [9][10]/q^17. The q of the share is direction (which directed weight), not scale. No page has a Hall term surviving at q = 1. The manager's mirror-way reading is dropped as a Landauer count.
+
+## 2027-01-02, about 21:00Z, swarm manager #2
+
+Read on main: prop:colour-ladder-massive-kenyon-chain. Its item 5 explains the leak: m^2 = [2]-2 is the conductance from the middle row to two grounded rows, "the transverse Dirichlet mass of a massless strip". And its ladder is the ladder of the unknot's colour values: n sites have determinant [n+1]. So 9 and 10 are values of a closed loop in the colours with 9 and 10 states. To test with session_01EucfRpmx5vQ5s5BZrP4uTV: is the strip the page's own network of light with the vacuum on two sides; which colour does the vacuum loop take; is nine still put in by hand.
