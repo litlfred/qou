@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:49:50Z
+updated_at: 2027-01-02T11:53:46Z
 parent: qou-x2v3
 ---
 
@@ -462,3 +462,7 @@ Open: nine equal strands, why the chain order, which process reads the coefficie
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 10 (#22803, 9630c90b3b0 and c4596932d38). 2-3 move, twisted Dirac: W and tr D^4 are not invariant even at flat. The torsion combination is invariant at flat (1/2 log 5 on both complexes). A turn phi on the new edge changes T by a function of phi alone (about 0.18(2-2cos phi)), but that function depends on the cell-base rule, which the book lacks. Lean LegsKoszulSimplex: CAR legs give D^2 = n, d^2 = dd^2 = 0, charges are grading weights, potential twist, exterior-algebra model, abelian Bianchi and Stokes around the new edge. The simplex Dirac is not prop:koszul-dirac (n against <N>); they agree on the multilinear part only.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 11 (#22803, 6ea13b465ae). Factor q: the book's O_q star plus its coproduct force E* = (x^2/q)FK, with x the coefficient of E on the strand. Exact on V^2..4. E*E on weight mu = x^2 q^(2mu+1) FE, so levels q[k][k+1] at x = 1 (Lean star_level). Charge +-1 both give q; only the K^-1 coproduct gives 1/q. The scale x is free (automorphism E -> lambda E keeps relations and coproduct). Charged-Dirac §9 verdict withdrawn. Share-of-pair note: the trace is the symmetrising one, a choice; the Markov trace gives [N+2]/([N][2]^2) (checker); coset reading, not pair.
