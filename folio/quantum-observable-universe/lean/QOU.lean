@@ -1160,6 +1160,7 @@ import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
 import MathlibExt.CentralKill
+import MathlibExt.SplittingOrder
 import MathlibExt.SemilinearActionCenter
 import MathlibExt.CentralKillSemidirect
 import MathlibExt.ChainNaturality
@@ -1761,6 +1762,7 @@ import MathlibExt.StrandsMeetExample
 import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
+import MathlibExt.ChargeIndex
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
 import MathlibExt.ChargedMatter
