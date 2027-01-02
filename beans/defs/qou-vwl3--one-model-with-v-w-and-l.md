@@ -653,3 +653,7 @@ OPTION K done (session_01EucfRpmx5vQ5s5BZrP4uTV, draft #22908 head 1e37089859, c
 ## 2027-01-02, about 15:35Z, swarm manager #2
 
 BOHR CHECKED (session_01EucfRqUgHj8WssG2gQj3in, in #22896, new frozen head e289fbf526, checker not yet). r_n = a_0 D^2 = a_0(1 + 2k), T = q^k, k = (n^2 - 1)/2: exact algebra (Lean), under two open premises (items 1 and 2 of bohr-model-closure). Corrections to the entry of about 15:10Z: k is a half-integer for even n; a_0 is only a common factor and such an orbit exists for EVERY alpha (Lean), so hydrogen does not fix alpha. The book's Huygens spiral (Core/QSpiralClock.lean) grows by q per turn, not q^(3/2); "one meeting = light once round" is on no page found. Both halves of the 40.1 reading are added premises.
+
+## 2027-01-02, about 15:45Z, swarm manager #2
+
+#22803 (Dirac notes, 8 Lean files, two test programs) LANDED, merge 3d573bb5d8, at 776c6b445b: checker PASS at f00baa9a72, then only the two exception rows (owner card "Admit as tests (Recommended)" and "y" in chat); 16 ratchets clean by the author, CI green. Seen on main, not from this request: the whole-tree nonexact-compute check lists computations/probes/spin_half_loop_bound/polarisation.py (one literal) as new; no owner yet.
