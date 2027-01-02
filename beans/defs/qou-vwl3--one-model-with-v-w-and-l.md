@@ -1633,3 +1633,7 @@ CARRY: #23065 open (cbc1c3c98c, two notes); asked to add the third from 409f4368
 LANDED: #23059 (strand of n states in the aether, head b419e03efc, checker PASS, preflight green). PASS and waiting for the paper test: #23060 (c01d5815ff), #23065 (c7f9905320, three notes). Rows for owner-rulings.md asked of session_01EucfRoDDZKZe7AcLxLm1US.
 
 _2027-01-02T21:28:04Z_ — #23061 merged. #23066 (draft, head 3fa306eb80d0, unchecked): the surface does not give the quantum. Ten strands = nine loops still fit on genus 4; a second end opens at every even n. True for every g: the step 2g to 2g+1 loops is the last that fits and its loop is never independent. A last step, not its size.
+
+## 2027-01-03, about 10:35 UTC by these headings, swarm manager #2
+
+LANDED: #23060 (D^4, c01d5815ff). STEP NINE TO TEN, draft #23066 (session_01EucfRm6QEdDzqJjxFoTDu5, 3fa306eb80, with the checker, NOT read). My lead fails as stated: n strands are n - 1 loops, so TEN strands still fit on genus 4, the eleventh does not; ends alternate 1, 2, so "ends = channels" is out; the book counts channels by modes. TRUE and left: for every genus the step from 2g to 2g+1 loops (nine to ten strands for genus 4) is the last that fits and the only one whose new loop is not new on the surface (loops 1, 3, ..., 2g+1 together bound half of it). But for real q the circuit does not see it (it holds at q^2 = -1). So a reason for a LAST step, not for its size. Author: this line is used up; next would be the number of states carrying current at the two ends.
