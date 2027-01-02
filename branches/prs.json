@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:05:19Z",
- "generatedBy": "preview-index.yml run 53321571881",
+ "generatedAt": "2027-01-02T16:08:25Z",
+ "generatedBy": "preview-index.yml run 53322141728",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,79 @@
  },
  "prs": [
   {
-   "number": 22933,
-   "title": "Counting a fold: ordered Stokes on two joined tetrahedra (note, check, Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "92585652b425d56bae15c13a79cd9cfaee1a689c",
-   "branch": "claude/fold-stokes-count-2027-01-02",
-   "updatedAt": "2027-01-02T16:04:29Z",
-   "createdAt": "2027-01-02T15:54:06Z",
+   "number": 22939,
+   "title": "Precision Wave Q0V-1: stamp q0Value + provenance on 10 bit-exact witnesses (Q0_VALUE_MISSING 90 -> 80)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c025f99cfe4aa642fa30d0e47b97bd9ca97f0d6c",
+   "branch": "claude/precision-q0-value-missing-1-2027-01-02",
+   "updatedAt": "2027-01-02T16:08:13Z",
+   "createdAt": "2027-01-02T16:08:10Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22938,
+   "title": "precision(wave95): 16 bit-exact drains (structure_probe 3->0 float64 + 15 a-m stale-SHA)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "395b04b8cf5043d23867a2cbf0494d7e661222de",
+   "branch": "claude/precision-wave-95-2027-01-02",
+   "updatedAt": "2027-01-02T16:06:45Z",
+   "createdAt": "2027-01-02T16:06:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2027-01-02T16:06:33Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   },
+   "preview": "claude-project-thread-5nyo59",
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "ok",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22937,
+   "title": "Witness provenance refresh Wave P7: 27 bit-exact Z->N 0-float64-hit stale hex-SHA witnesses (100% <=45s pool exhausted, 0 .py edits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2a79bb409f203dfd1c58d27e378811e9b6b10d16",
+   "branch": "claude/witness-provenance-refresh-p7-2027-01-02",
+   "updatedAt": "2027-01-02T16:05:54Z",
+   "createdAt": "2027-01-02T16:05:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 21365,
@@ -493,30 +556,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
    },
    "preview": "claude-project-thread-rordpb"
-  },
-  {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2027-01-02T00:21:08Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   },
-   "preview": "claude-project-thread-5nyo59",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
   },
   {
    "number": 22582,
