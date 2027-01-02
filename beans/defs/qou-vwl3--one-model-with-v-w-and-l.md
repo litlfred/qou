@@ -902,3 +902,7 @@ _2027-01-02T16:32:47Z_ — Vacuum loop round L, draft #22955: the sum with frami
 ## 2027-01-02, about 17:05Z, swarm manager #2
 
 OWNER: "T(2,9), T(3,5)-->what is simplest ribbon that intertwines, or can we do something liek semidirect produt via su2 and that gives [9][10]?" Computed, NOT read: T(3,5) ~ a b a^2 b a^4 b; one b off gives a^8 b = T(2,8); one a on gives a^9 b = T(2,9): genus-one cobordism with two saddles, no annulus (Upsilon(1) = -3, -4). Forms E8 and A8, index 3. Double covers SU(2)/2I and SU(2)/Z_9; longest element orders 10 and 9. [9][10] is the quantum dimension on a DIRECT product of two SU(2)_q. The 9-state representation is regular for Z_9; the 10-state one is not regular for Z_10. No reason yet why light counts these states. Work: session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-02, about 17:15Z, swarm manager #2
+
+T(3,5) follow-up: drafts at e122117a3f on draft #22960, not yet read. Extra findings: force-carrier-spectral-interpretation says three results "force" [9][10], against N76 (a choice, proved free); intro-sm-26-parameters row 15 says "derived" where the cited page assumes; bound-state-frobenius-self-dual-channel gives each knot one channel, against the exact table; muon_linkSum (Lean name). Texts for the first two asked, the third if short. Cards after one reading. #22956 can land alone.
