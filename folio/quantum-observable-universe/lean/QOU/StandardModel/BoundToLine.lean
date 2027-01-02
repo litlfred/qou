@@ -220,7 +220,8 @@ variable {K : Type u₀} [CommRing K]
 
 /-- **The clause can be met, and the other axioms do not give it.** Let `s` and `u` be units of a field that are not roots of unity, and `k ≠ 0`.
 There is a quantum observable universe with the axioms of the Standard Model, in which every object with a dual is built from the strands and
-the odd exterior object is a dual of the even one. In it `V`, `W` have `q = s ^ 6` and the scales `s ^ (-3)`, `s ^ (-2)`, and the
+the odd exterior object is a dual of the even one. The matter of one generation is the even exterior object, and the matter of the three
+generations is three copies of it. In it `V`, `W` have `q = s ^ 6` and the scales `s ^ (-3)`, `s ^ (-2)`, and the
 line crosses itself by `u`. If `s = u ^ (5 k²)`, then `V` and `W` are bound to the line, and the axioms hold with the clause. If not, the scales of the two charged strands are different. -/
 theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1)
     (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
@@ -230,6 +231,8 @@ theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m
       (∀ X Y : D.Cat, ExactPairing X Y → MathlibExt.ForceOfAStrand.Generated
         (fun A => A = D.Y i ∨ A = D.Y j ∨ A = D.line g ∨ A = D.line g⁻¹) X) ∧
       (∀ (E : States D i j g (-2 * k) (3 * k) Even) (E' : States D i j g (-2 * k) (3 * k) (¬ Even ·)), Nonempty (ExactPairing E.obj E'.obj)) ∧
+      (∀ E : States D i j g (-2 * k) (3 * k) Even, Nonempty (E.obj ≅ ⨁ fun p : {p // Matter p} => M p.1) ∧
+        Nonempty ((⨁ fun _ : Fin 3 => ⨁ fun p : {p // Matter p} => M p.1) ≅ E.obj ⊞ E.obj ⊞ E.obj)) ∧
       (D.strand i).q = s ^ 6 ∧ (D.strand j).q = s ^ 6 ∧ (β_ (D.line g) (D.line g)).hom = (u : K) • 𝟙 _ ∧
       Axioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
         (-2 * k) (3 * k) 3 (fun _ => M) ∧
@@ -278,7 +281,9 @@ theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m
       (D.generated_of_dual_line hK (oneQDatum_qIntNeZero s hs) (c := c) (fun a => ⟨a.down.toAdd, ULift.ext (by
         change Multiplicative.ofAdd (1 : ℤ) ^ a.down.toAdd = a.down
         rw [← ofAdd_zsmul, smul_eq_mul, _root_.mul_one, ofAdd_toAdd])⟩) X Y),
-    fun E E' => (exterior_dual_iff D _ _ (g _).two (g _).two c _ _ e3 e2 (by decide) hg' E E').2 (by push_cast; ring), q2, q3, by rw [D.line_braiding, hc], ax, fun h => ⟨ax, ?_⟩, fun h e => h ?_⟩
+    fun E E' => (exterior_dual_iff D _ _ (g _).two (g _).two c _ _ e3 e2 (by decide) hg' E E').2 (by push_cast; ring),
+    fun E => (fun e => ⟨⟨e.symm⟩, ⟨threeCopies _ ≪≫ Limits.biprod.mapIso e (Limits.biprod.mapIso e e)⟩⟩)
+      (matterIso D (g _) (g _) c _ _ ≪≫ (E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _)).symm), q2, q3, by rw [D.line_braiding, hc], ax, fun h => ⟨ax, ?_⟩, fun h e => h ?_⟩
   · refine ⟨(D.strand (0 : Fin 2)).q, twoEigenvaluesAt_of_datum D (0 : Fin 2) (g _),
       (q2.trans q3.symm) ▸ twoEigenvaluesAt_of_datum D (1 : Fin 2) (g _), ?_⟩
     have hL : doubleBraiding (D.line c) (D.line c) = ((D.χ c c ^ 2 : Kˣ) : K) • 𝟙 _ := line_turn D c
