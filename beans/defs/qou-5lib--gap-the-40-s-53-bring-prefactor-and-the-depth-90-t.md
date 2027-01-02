@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T21:48:29Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-02T11:30:00Z
 parent: qou-frv1
 targets:
     - 'conj:n-v-bring-action'
@@ -99,3 +99,8 @@ The S5 orbit sizes of the shortest closed geodesics on Bring are 20, 30, 10, 60 
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Not a volume-conjecture item.** This is the electroweak comparison point v/m_e = 40·q₀⁹⁰ (already labelled a comparison, not a prediction, PR #9141), and the derivation of 40 and 90 is open. It belongs under the mass/EW epics, not qou-frv1. Recommend re-parenting. The mathematics stays open; no relabel is needed, since it is already a labelled comparison.
+
+## 2027-01-02 the leading-order page is a remark (litlfred/qou#22794 merged 11:19Z)
+
+The owner tapped "Yes, all three" (09:58Z). `rem:n-v-leading-order-derivation` now says that 120 and 90 are both selected. Lean `depth_exists_unique`: every prefactor has one fitting depth, so the fit of the pair is no evidence for it. The measured bound 6/1000 is no longer in the Lean.
+The derivation of 40 and 90, items (i) to (iv), is still open, so this bean stays open.
