@@ -17,6 +17,7 @@ sixteen words `σ₃ σ₂ σ₄ σ₃` with any signs (seven kinds). They were 
 
 * `Two.nn_eq`, `Four.nn_eq`: without colour the two pairs have the same values, exchanged by the mirror image.
 * `least_two`, `least_four`: with colour, for `1 < q ≤ 6 / 5`, the deuteron kind has a value below all values of two neutrons.
+  This is over all words of the tables; the constraint rows of the q-ILP exclude some of them from about `q = 1.19` on.
 * `largest_two`: for `1 < q`, `q ^ 2 ≤ 5 / 4`, it also has a value above all values of two neutrons.
 -/
 

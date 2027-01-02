@@ -9,7 +9,7 @@ isospin 1. T is the crossing of two whole nucleons.
 Status words: **Lean** = `QOU/Nuclear/BondCrossingFree.lean`; **exact** = exact rational arithmetic; **numeric** = double precision; both at the values of q named;
 **by hand** = a short argument here.
 
-**Later the same day:** the lead in point 3 is now proved for 1 < q ≤ 6/5, for words with two swaps; see [spin from the action](2027-01-02-spin-from-the-action.md), section 4.
+**Later the same day:** the lead in point 3 is now a statement with a Lean proof, for two-swap words that pass the rows (q up to 1.18); see [spin from the action](2027-01-02-spin-from-the-action.md), section 4.
 
 ## Answer
 

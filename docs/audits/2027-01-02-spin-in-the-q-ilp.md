@@ -10,7 +10,7 @@ values of q named; **by hand** = a short argument here; **premise** = assumed.
 The *crossing ratio* t of a label is as in `def:coherent-strands`: a label crosses itself by a on antisymmetric pairs and by −t·a on
 symmetric pairs. Colour W has t = q². N71 chooses t = q² for isospin F.
 
-**Later the same day:** the direction follows from the aether alone once spin is read as its second label; see [spin from the action](2027-01-02-spin-from-the-action.md).
+**Later the same day:** spin can be read as the second label of the aether, and the direction then follows from one exchange rule; see [spin from the action](2027-01-02-spin-from-the-action.md).
 
 ## Answer
 
