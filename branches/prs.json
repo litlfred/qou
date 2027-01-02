@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:27:25Z",
- "generatedBy": "preview-index.yml run 53284467569",
+ "generatedAt": "2027-01-02T10:30:23Z",
+ "generatedBy": "preview-index.yml run 53284646451",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,129 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "80bc1116972893da89b5991ce1e33609614b6ce6",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T10:30:07Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "bd5aea8d753d09df38c57ba3db86956e117b349a",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:30:07Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22799,
+   "title": "Fine-structure formula: q, 9 and 10 are assumptions; notes on what the axioms can produce",
+   "stage": "draft",
+   "labels": [],
+   "head": "ae789dccc55250850e670d5b86a9781ab1ab485a",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T10:29:36Z",
+   "createdAt": "2027-01-02T10:09:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22790,
+   "title": "Genus-4 knot pair: the choice is free, and picking it needs no surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "032f407ec87032848aaf160b14c4f59db8d33843",
+   "branch": "claude/n76-narrow-sentences-2027-01-02",
+   "updatedAt": "2027-01-02T10:29:08Z",
+   "createdAt": "2027-01-02T10:00:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQK5kSuzKbeDctFbKLG1VJw"
+   }
+  },
+  {
+   "number": 22791,
+   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
+   "stage": "draft",
+   "labels": [],
+   "head": "eac54c756e782a4b6a68bddd73d4f3a8bf4bd7f7",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:28:58Z",
+   "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22809,
+   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "stage": "ready",
+   "labels": [],
+   "head": "0b22e998adbb4892e068e61f2a90fc2157e6c39d",
+   "branch": "claude/observation-spectra-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:28:52Z",
+   "createdAt": "2027-01-02T10:25:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+   }
+  },
+  {
+   "number": 22811,
+   "title": "One photon loop on every strand: which charge it sees and what stays free",
+   "stage": "draft",
+   "labels": [],
+   "head": "c4e10231089a4798c071a5e53a9caac0c15576e7",
+   "branch": "claude/all-strands-fsc-2027-01-02",
+   "updatedAt": "2027-01-02T10:28:32Z",
+   "createdAt": "2027-01-02T10:28:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22810,
+   "title": "Probe: the model's strong energy prefers quartet packing only up to A = 28 (the n_q premise fails at A = 32, 36)",
+   "stage": "ready",
+   "labels": [],
+   "head": "55b6378831c10adc8f03aaf9c2a39da451d95d39",
+   "branch": "claude/h1e0-packing-energy-2027-01-02",
+   "updatedAt": "2027-01-02T10:28:11Z",
+   "createdAt": "2027-01-02T10:28:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22798,
+   "title": "beans: verdicts on the particle and molecule conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "b9769aef716ada7f53e5e10119ed03f5f052c1f5",
+   "branch": "claude/beans-particle-molecule-2027-01-02",
+   "updatedAt": "2027-01-02T10:27:36Z",
+   "createdAt": "2027-01-02T10:09:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
+   }
+  },
+  {
    "number": 22801,
    "title": "Two pages: the curve y^2 = x^5 - 1 is not embedded in Bring's surface",
    "stage": "ready",
@@ -72,33 +195,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22789,
-   "title": "Third move: dissolve the last section of the nuclear chapter; correct three pages on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "7853a10b53076059ad960a615e8815cc2542b6cd",
-   "branch": "claude/move-genus-two-quintic-2027-01-02",
-   "updatedAt": "2027-01-02T10:26:00Z",
-   "createdAt": "2027-01-02T09:59:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
-   "stage": "ready",
-   "labels": [],
-   "head": "605c7c2d9788496a61d83b4cf677508c4b84ab72",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:25:32Z",
-   "createdAt": "2027-01-02T10:25:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
    }
   },
   {
@@ -117,33 +213,6 @@
    }
   },
   {
-   "number": 22799,
-   "title": "Notes: what the axioms can produce of q[9][10], and what they cannot",
-   "stage": "draft",
-   "labels": [],
-   "head": "2f1805416d52e3e7dc22f0a6b0417189c4bd1659",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T10:22:46Z",
-   "createdAt": "2027-01-02T10:09:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2ebfae4c14ed022391b503db5d563f4046ce86d5",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:22:06Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22805,
    "title": "Audit: where \"knot\" should say \"braid\"",
    "stage": "draft",
@@ -152,18 +221,6 @@
    "branch": "claude/knot-wording-audit-2027-01-02",
    "updatedAt": "2027-01-02T10:21:02Z",
    "createdAt": "2027-01-02T10:19:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22791,
-   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
-   "stage": "draft",
-   "labels": [],
-   "head": "95b0b64d90dd087f87622d6f4d21f13cba61b23e",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:20:27Z",
-   "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -204,21 +261,6 @@
    "thread": {}
   },
   {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b50b300be63d6d4e573f24c77a0bb527d7245cbc",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:18:49Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
    "number": 22794,
    "title": "Settle three observation conjectures: two definitions and a remark",
    "stage": "ready",
@@ -249,21 +291,6 @@
    }
   },
   {
-   "number": 22798,
-   "title": "beans: verdicts on the particle and molecule conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "fce2fff508eb81b0d6a34fbd8c271b357a82fe67",
-   "branch": "claude/beans-particle-molecule-2027-01-02",
-   "updatedAt": "2027-01-02T10:09:40Z",
-   "createdAt": "2027-01-02T10:09:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
-   }
-  },
-  {
    "number": 22797,
    "title": "heavy-quark-yukawa-boundary-locks: the conjecture becomes a definition (one-rule ruling)",
    "stage": "ready",
@@ -291,21 +318,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22790,
-   "title": "Genus-4 knot pair: the choice is free, and picking it needs no surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "ca26af1c5bffa9e742554bf7c58321455be7264a",
-   "branch": "claude/n76-narrow-sentences-2027-01-02",
-   "updatedAt": "2027-01-02T10:00:22Z",
-   "createdAt": "2027-01-02T10:00:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQK5kSuzKbeDctFbKLG1VJw"
    }
   },
   {
