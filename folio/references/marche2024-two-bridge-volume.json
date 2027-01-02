@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "marche2024-two-bridge-volume",
+  "type": "article",
+  "title": "A formula for the volume of two-bridge knots",
+  "author": [
+    {
+      "family": "Marché",
+      "given": "Julien"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2403.07133",
+  "note": "arXiv:2403.07133 [math.GT]. Closed formula for the Bloch invariant of a two-bridge knot via Fox derivatives; quotes Lackenby's bound in terms of the continued-fraction length."
+}
