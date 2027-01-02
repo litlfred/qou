@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:46:51Z",
- "generatedBy": "preview-index.yml run 53326857012",
+ "generatedAt": "2027-01-02T16:52:50Z",
+ "generatedBy": "preview-index.yml run 53327559158",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,80 @@
   }
  },
  "prs": [
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "aa8e0e1da48bd6855c154dd5f1e739da692a16f3",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T16:50:48Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d9b2bf03a8ac0cd889edb927ac051f0b194a8989",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2027-01-02T16:49:19Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   },
+   "preview": "claude-project-thread-5nyo59"
+  },
+  {
+   "number": 22971,
+   "title": "lean-cache-restore: unpack the Lean 4.35 cache into the right folder",
+   "stage": "ready",
+   "labels": [],
+   "head": "f75b1912c28dc8848ed7eaf79aebed297184209b",
+   "branch": "claude/lean-cache-restore-layout",
+   "updatedAt": "2027-01-02T16:49:15Z",
+   "createdAt": "2027-01-02T16:49:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 22969,
+   "title": "T(2,9), T(3,5) and the folding of tetrahedra: equal numbers, no map (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "bff17ff58eca4b88708deed10a0060987a041c6f",
+   "branch": "claude/torus-knots-and-tetrahedral-folding-2027-01-02",
+   "updatedAt": "2027-01-02T16:48:38Z",
+   "createdAt": "2027-01-02T16:48:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22954,
+   "title": "Volume 1: a closing chapter, Information",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7434a020319799fbd5d6c52db28f5bc2ac5672fd",
+   "branch": "claude/information-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T16:48:19Z",
+   "createdAt": "2027-01-02T16:25:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21410,
    "title": "Define network resistance without a matrix, and stability by the word",
@@ -279,20 +353,6 @@
    }
   },
   {
-   "number": 22954,
-   "title": "Volume 1: a closing chapter, Information",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b04eac1da248985768f5ed769e322be185ca9757",
-   "branch": "claude/information-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T16:25:41Z",
-   "createdAt": "2027-01-02T16:25:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -374,30 +434,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2027-01-02T16:06:33Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   },
-   "preview": "claude-project-thread-5nyo59",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21365,
    "title": "New chapter: two photons make a particle pair",
    "stage": "draft",
@@ -411,21 +447,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d6c93ec986af3bd00c491aefb6ab4d7e36dd7634",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T16:03:39Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
   },
   {
    "number": 22776,
