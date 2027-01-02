@@ -9,7 +9,14 @@ Date: 2027-01-02. Status: **draft text only**. No page is changed. Work item `qo
 - The term of the **hypercharge** field, −¼ B², is row 1 of the Standard-Model table (`intro-sm-26-parameters`). Its status is *conditional*. Its strength sits in g′, rows 16 to 20.
 - The term of the **weak** field is row 2. The details of N64 cover "rows 2, 3 and 33", so not row 1.
 - The photon is a mixture of the two.
-- The short row of N64 says only "the gauge, fermion, and Hodge actions". So the table and the details do not say quite the same about row 1. Whether N64 is meant to cover it is a question for the owner.
+- The two places that state N64 do not say quite the same about row 1:
+
+| Place | Wording |
+|---|---|
+| Short row (`intro-named-choices`) | "the gauge, fermion, and Hodge actions, with their interactions, emerge at quadratic order" |
+| Details (`rem:effective-action-details`) | "the four-dimensional gauge, fermion and Hodge actions of the Standard-Model rows 2, 3 and 33 are the long-wavelength effective actions of the lattice" |
+
+  The first can be read as covering row 1, the second does not name it. Which one is meant is a question for the owner. It is not decided here.
 - N76, with further assumptions of its page, sets the value q[9][10].
 
 None of this comes from the canonical action, which has no term quadratic in the curvature. So text B is no new term beside the table, but it is **assumed, not derived**.
@@ -41,7 +48,7 @@ The part in brackets rests on #22869, which is open and not yet checked. I have 
 
 ## Text B: the photon's own term, written out
 
-Place: **open**. Either the details of N64 (`rem:effective-action-details`), if the owner says that N64 covers row 1, or beside row 1 of the table.
+Place: beside **row 1** of the Standard-Model table (`intro-sm-26-parameters`), where the hypercharge term stands.
 
 > **The term of the electromagnetic field.** After the vacuum has chosen its direction, the field of light is a potential with field strength F, normalised so that a body of electric charge Q couples to it with the strength Q. At long wavelength its action is (K/4) F_ij F_ij, with a positive real number K. This is the action of Maxwell. It is assumed and not derived, and K is an input. The field has no mass. At tree level two charges at rest have the energy Q_A Q_B / (4πK r), so α = 1/(4πK). The term gives the law of Coulomb. It does not give α.
 >
@@ -67,4 +74,4 @@ The form on faces also appears in the fourth power of the Dirac operator of a ce
 
 ## Recommendation
 
-**Text A first.** It states what is known and adds nothing. Text B can follow once the owner has said whether N64 covers row 1. Neither text changes the formula q[9][10], which stays a selected value with its assumptions.
+**Text A first.** It states what is known and adds nothing. Text B can follow beside row 1. The two wordings of N64 should be brought into agreement once the owner has said which one is meant. Neither text changes the formula q[9][10], which stays a selected value with its assumptions.

@@ -19,7 +19,7 @@ Two charges Q_A, Q_B at rest at a distance r. t is the duration asked for. The e
 **The duration is free, and this is why.**
 
 - The conditions leave exactly **one positive number f for each q**, the same for all charges and all distances: t = r/(f c_q). Every such number meets all conditions.
-- None of the four principles of the book fixes it. Two do not see it (cone, Haar state). One gives an energy without a distance (thermal step). One belongs to another case (self-dual lattice).
+- None of the four principles of the book fixes it. The cone gives a bound, and a value only with an added premise. The Haar state does not see it. One gives an energy without a distance (thermal step). One belongs to another case (self-dual lattice).
 - The classical orbit of a bound pair is not the meeting. In it alpha cancels out.
 - **A correction to the note before this one.** What is missing is the duration of one *meeting*, not of one whole *turn of the pair*. If the whole turn is given a duration proportional to r, the energies no longer add, and two opposite charges would not act on each other at all.
 - So "how long does a meeting take" and "what is the coefficient of the photon's own term" are **the same open question**. Time does not give an extra handle on alpha.
@@ -87,7 +87,7 @@ One number for the other (by hand). The earlier note on the form of the Coulomb 
 
 **3. The cone condition τ_q² P = q. Fixes the speed, not the duration.**
 - The cone is homogeneous: if (ω, u) lies on it, so does every multiple (Lean, `cone_scale`). It fixes the ratio, that is c_q, which is already used.
-- If a meeting needs a signal, the cone gives a **bound**: t ≥ r/c_q for one way, so f ≤ 1, or f ≤ 1/2 for there and back. That it is reached is a further premise. That a meeting needs a signal is one as well, and the ruling that the model has no virtual photons speaks against it.
+- If a meeting needs a signal, the cone gives a **bound**: t ≥ r/c_q for one way, so f ≤ 1, or f ≤ 1/2 for there and back. So the cone does not fail here, it stops one premise short. With the added premise "a meeting takes the light time of r" it gives f = 1. This premise is not in the book. That a meeting needs a signal is one as well, and the ruling that the model has no virtual photons speaks against it.
 
 **4. The Haar state. Fixes a volume, not a duration.**
 - h(1) = 1 fixes the unit of volume. Its only motion in time is the thermal step, so this is principle 2 again.
