@@ -51,6 +51,10 @@ def mp_pow52(n):
     return mp.power(n, mp.mpf(5) / 2)
 
 
+def _fmp(fr):
+    return mp.mpf(fr.numerator) / fr.denominator
+
+
 def _ns(fr, n):
     v = mp.mpf(fr.numerator) / fr.denominator / mp_pow52(n)
     return mp.nstr(v, 8)
@@ -246,7 +250,7 @@ def main():
                         cw += wt * prod
                     elif prod < 0:
                         dw += wt * (-prod); de += 1
-            return de, (float(dw / (cw + dw)) * 100 if (cw + dw) != 0 else 0.0)
+            return de, (_fmp(dw / (cw + dw)) * 100 if (cw + dw) != 0 else mp.mpf(0))
         de_h, dwp_h = edge_disc(A)
         de_ac, dwp_ac = edge_disc(AC)
         de_d2, dwp_d2 = edge_disc(AD)
@@ -256,7 +260,7 @@ def main():
         N = -cov_D2
         ratio = (N / P) if P != 0 else F(0)
         print(f"  {n:>3} beta3={bstr:>7} M1>0={str(M1>0):>5} P>0={str(P>0):>5} N>=0={str(N>=0):>5} "
-              f"N/P={float(ratio):.6f}  P/n^2.5={_ns(P, n)}  N/n^2.5={_ns(N, n)}")
+              f"N/P={mp.nstr(_fmp(ratio), 7)}  P/n^2.5={_ns(P, n)}  N/n^2.5={_ns(N, n)}")
         # cross-check M1 sign
         assert M1 > 0, f"M_1 must be > 0 (n={n})"
         assert cov_absc >= 0, f"Cov(Sum|c|,omega3) must be >=0 (n={n})"
@@ -270,8 +274,8 @@ def main():
     max_ratio = max(r for _, r in ratios)
     n_at_max = [n for n, r in ratios if r == max_ratio][0]
     print(f"#   N/P monotone increasing: {mono_inc};  decreasing: {mono_dec}")
-    print(f"#   max N/P over range = {float(max_ratio):.6f} at n={n_at_max}  (< 1 => P>N there)")
-    print(f"#   tail N/P = {float(ratios[-1][1]):.6f} (n={ratios[-1][0]}); limit 0.6605")
+    print(f"#   max N/P over range = {mp.nstr(_fmp(max_ratio), 7)} at n={n_at_max}  (< 1 => P>N there)")
+    print(f"#   tail N/P = {mp.nstr(_fmp(ratios[-1][1]), 7)} (n={ratios[-1][0]}); limit 0.6605")
     print()
     print("# beta_3 should match a clean rational (Fulman-type eigenvalue).")
     print("# identity_ok=True validates Cov(Sum_h,omega_3)=numer/(2(1-beta_3)) exactly.")

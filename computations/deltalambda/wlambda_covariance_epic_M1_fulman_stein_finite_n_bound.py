@@ -191,7 +191,7 @@ def main():
               f"(peak margin; a best case that STILL ignores the type mismatch):")
         N0_12 = solve_N0(fulman_thm12, tgt)
         N0_13 = solve_N0(fulman_thm13, tgt)
-        N0_conj40 = solve_N0(lambda n: conjectured_rate(n, 40.1), tgt)
+        N0_conj40 = solve_N0(lambda n: conjectured_rate(n, mp.mpf("40.1")), tgt)
         N0_conj1 = solve_N0(lambda n: conjectured_rate(n, 1), tgt)
         print(f"#   Thm 1.2  (40.1 n^-1/4, PROVED)          : N0 = {N0_12}")
         print(f"#   Thm 1.3  (assembled Stein bound)        : N0 = {N0_13}")
