@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "1.14.0",
-  "computedAt": "2026-08-30T14:06:24.324123+00:00",
-  "commitSha": "0878e35848247b7f0b5195c5082a212c88c774d9",
+  "computedAt": "2027-01-02T12:41:49.146189+00:00",
+  "commitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "assertions": [
     {
       "name": "symbolic_annihilation_all_N",
@@ -22,26 +22,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18082,
+  "durationMs": 18403,
   "computation": "aj-trefoil-operator-construct-verify",
   "scriptFile": "aj_trefoil_operator_construct_verify.py",
-  "scriptHash": "4f5548360407",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "975b51affb66",
+  "scriptCommitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -114,5 +117,7 @@
     }
   },
   "verdict": "AJ VERIFIED for the trefoil (corpus-side): the minimal-window order-1 inhomogeneous operator annihilates J_N(T(2,3)) exactly (symbolic q, N=1..10) and its q->1 homogeneous part matches the classical trefoil A-polynomial up to an L-free factor in M.",
-  "tier": "structural-exact annihilation; convention-sorted L-free-factor match at q=1"
+  "tier": "structural-exact annihilation; convention-sorted L-free-factor match at q=1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic AJ-operator construction and verification for the trefoil over generic q; no numeric q0 calibration pin enters the computation."
 }

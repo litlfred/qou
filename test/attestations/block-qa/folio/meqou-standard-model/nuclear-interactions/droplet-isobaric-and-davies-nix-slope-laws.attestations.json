@@ -72,6 +72,21 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against QOU.Nuclear.DropletIsobaricAndSlopeLaws.droplet_isobaric_and_davies_nix_slope_stage_t2_bundle over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]: Wigner-Casimir alpha-step invariance, droplet denominator growth, Davies-Nix sum-of-squares deficit < 8, and Rayleigh-Ritz quadrupole sign law.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
+      },
+      {
+        "field_hash": {
+          "md": "4381a04ee414",
+          "ts": "ad4788271cdf",
+          "lean": "a09d1297ab14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a415922fe4d565ba3d81d7dbe5c3ce9dd6678c0",
+        "evidence": "Independent review 2027-01-02: only the name of the ratio changed in the text; fccDropletRatioCleared4_mul_q and the bundle still prove what the page says."
       }
     ]
   }

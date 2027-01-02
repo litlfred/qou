@@ -5,18 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-droplet-isobaric-and-davies-nix-slope",
+  "@id": "papers/meqou-standard-model/blocks/def-droplet-isobaric-and-davies-nix-slope",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:droplet-isobaric-and-davies-nix-slope",
-  "kind": "conjecture",
-  "title": "Unscreened Davies--Nix Yukawa-folded Maxwell $1/r$ Coulomb, $(111)$ broken-bond $\\Lambda_{\\mathrm{FCC}}$ droplet neutron-skin stiffening, and Myers--\\'Swi\\k{a}tecki damped prolate heavy-$A$ binding slope",
+  "label": "def:droplet-isobaric-and-davies-nix-slope",
+  "kind": "definition",
+  "title": "Diffuse-charge Coulomb energy, droplet symmetry energy and damped prolate shape in the binding energy of heavy nuclei",
   "uses": [
+    "papers/meqou-standard-model/blocks/prop-droplet-skin-ratio-free",
     "papers/meqou-standard-model/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
-    "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "cites": [
     "references/davies-nix1976",
@@ -30,8 +32,10 @@
     "coulomb-energy",
     "droplet-model",
     "symmetry-energy",
-    "quadrupole-deformation"
+    "quadrupole-deformation",
+    "model-choice"
   ],
+  "leanRef": "qou:QOU.Nuclear.DropletIsobaricAndSlopeLaws.DropletIsobaricAndDaviesNixSlopeClass",
   "text": "droplet-isobaric-and-davies-nix-slope.md",
   "provenance": "authored"
 }

@@ -154,7 +154,12 @@ def main() -> int:
     wb.add_assertion("imq_small_and_sign_flipped",
                      computed=1.0 if (sign_flipped and small) else 0.0, expected=1.0, tolerance=0.5,
                      source="required Im(q)=eps from S: small (<10% Re q) AND sign-flipped mu/p — candidate (iii) signature")
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR  # noqa: E402
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {"proton": _Q_PROTON_STR, "muon": mp.nstr(_q_muon_at(50), 50, strip_zeros=False)},
+        "q0AnchorReason": "Evaluates the Im(q) decay projection at both the muon and proton q0 pins for side-by-side comparison.",
+    })
 
     print("\n  RESULT: c₃ bar-odd S ↔ conj:im-q-physical-role candidate (iii); the wall's")
     print("          open phase = the decay projection's small sign-flipped Im(q).")

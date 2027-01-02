@@ -1,5 +1,5 @@
 Over the three-strand words of the corpus, with linking sum
-$\mathrm{linkSum} = 2\,\mathrm{lk}$:
+$\mathrm{linkSum} = 2\,\mathrm{lk}$ [counted on $V$](#meqou-standard-model:def:electron-knot):
 
 1. the leptons $e = \sigma_1\sigma_2\sigma_1$, $\mu = \sigma_1^2\sigma_2^{-1}$,
    $\tau = \sigma_1^4\sigma_2^{-1}$ have linking sums $2, 2, 4$ and all carry charge $-1$;
