@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:40:49Z",
- "generatedBy": "preview-index.yml run 53285653162",
+ "generatedAt": "2027-01-02T10:43:56Z",
+ "generatedBy": "preview-index.yml run 53286024259",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,144 @@
  },
  "prs": [
   {
+   "number": 22826,
+   "title": "lean: Stale Lean Cleanup Train 19 (#21501 Wave 4 \u2014 31 clean cone<=15 modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47d8521a0ed6b2198b759e9a88631f83df55ec35",
+   "branch": "claude/stale-lean-train-19-2027-01-02",
+   "updatedAt": "2027-01-02T10:43:44Z",
+   "createdAt": "2027-01-02T10:43:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22811,
+   "title": "One photon loop on every strand: which charge it sees and what stays free",
+   "stage": "draft",
+   "labels": [],
+   "head": "3d69a3c743825e059e5d514b66f59ce84ff99a50",
+   "branch": "claude/all-strands-fsc-2027-01-02",
+   "updatedAt": "2027-01-02T10:43:37Z",
+   "createdAt": "2027-01-02T10:28:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22809,
+   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "stage": "ready",
+   "labels": [],
+   "head": "5b24373e8b86aa3e4908eb71cc9f4dba21a26dfa",
+   "branch": "claude/observation-spectra-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:43:35Z",
+   "createdAt": "2027-01-02T10:25:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+   }
+  },
+  {
+   "number": 22825,
+   "title": "per-theorem audit & baseline: open-namespace/Resolver upgrade (#21532) + Carl-approved Khesin (#20485) & Rad\u00f3 (#21539) rows",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd7c8ff3522dfd3beee943976e2ecdc3eb6a23d0",
+   "branch": "claude/per-theorem-audit-baseline-2027-01-02",
+   "updatedAt": "2027-01-02T10:43:07Z",
+   "createdAt": "2027-01-02T10:43:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 22824,
+   "title": "Archimedean mass chapter: apply the verdicts on its 20 open conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "d8c559cbf76f3c4d2ab77739fb7f9fa609d9fac4",
+   "branch": "claude/archimedean-mass-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:41:59Z",
+   "createdAt": "2027-01-02T10:41:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+   }
+  },
+  {
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "b14254f904d8ef590216782da4aa58cb71fc34a0",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T10:41:38Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22822,
+   "title": "Dense matter: claim the speed of sound only where it was computed",
+   "stage": "draft",
+   "labels": [],
+   "head": "1504d4228df5dd6ebd43a66caa1f2a517827dc4a",
+   "branch": "claude/sound-speed-wording-2027-01-02",
+   "updatedAt": "2027-01-02T10:41:02Z",
+   "createdAt": "2027-01-02T10:41:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22813,
+   "title": "Mark seven Habiro and mass-theory conjectures as readings",
+   "stage": "ready",
+   "labels": [],
+   "head": "2e96dbb1e1100fea6ad0f160cc57a9dd84ec5136",
+   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
+   "updatedAt": "2027-01-02T10:40:58Z",
+   "createdAt": "2027-01-02T10:32:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ffeb7afe61bf2e439594f05df1a3233b32f045b8",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:40:38Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
    "number": 22820,
    "title": "Rank of kappa on the Bruhat cells of Sp(4) for conj:fl-leaves-in-cells",
    "stage": "draft",
@@ -114,36 +252,6 @@
    "thread": {}
   },
   {
-   "number": 22811,
-   "title": "One photon loop on every strand: which charge it sees and what stays free",
-   "stage": "draft",
-   "labels": [],
-   "head": "37a8cd47bf911687627477b84384cc74ac6f408b",
-   "branch": "claude/all-strands-fsc-2027-01-02",
-   "updatedAt": "2027-01-02T10:38:50Z",
-   "createdAt": "2027-01-02T10:28:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22795,
-   "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3cfecd12b9cfc3d43c9a140d9785588dbc7f5f5c",
-   "branch": "claude/chiral-mass-laws-definition-2027-01-02",
-   "updatedAt": "2027-01-02T10:38:43Z",
-   "createdAt": "2027-01-02T10:04:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22804,
    "title": "Rank two from the degree bound, and the scale over any commutative ring",
    "stage": "ready",
@@ -171,21 +279,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
-   "number": 22813,
-   "title": "Mark seven Habiro and mass-theory conjectures as readings",
-   "stage": "ready",
-   "labels": [],
-   "head": "c895478a5f31f10810a15ffa05fb91a3ec13d46e",
-   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
-   "updatedAt": "2027-01-02T10:37:45Z",
-   "createdAt": "2027-01-02T10:32:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
    }
   },
   {
@@ -236,21 +329,6 @@
    }
   },
   {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5095ddc32410fefda785d2f558065dc114545cd5",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:35:44Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
    "number": 22815,
    "title": "Fourth cut: the section on the composite atomic braid",
    "stage": "draft",
@@ -285,21 +363,6 @@
    "createdAt": "2027-01-02T10:32:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
-   "stage": "ready",
-   "labels": [],
-   "head": "0b22e998adbb4892e068e61f2a90fc2157e6c39d",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:28:52Z",
-   "createdAt": "2027-01-02T10:25:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
-   }
   },
   {
    "number": 22805,
