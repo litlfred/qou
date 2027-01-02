@@ -14,7 +14,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -134,6 +134,6 @@ with mp.workdps(max(60, mp.mp.dps)):
     OUT["ok"] = not FAILED
     from q0_stamp import stamp_q0_anchor  # noqa: E402
     stamp_q0_anchor(OUT, __file__)
-    atomic_write_json(_HERE / "qbeta-energy-map.witness.json", OUT, indent=2, ensure_ascii=False)
+    atomic_write_json(_HERE / "qbeta-energy-map.witness.json", _WB.stamp_staleness_metadata(OUT, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, ensure_ascii=False)
     print(f"{len(OUT['checks']) - len(FAILED)}/{len(OUT['checks'])} checks passed")
     sys.exit(1 if FAILED else 0)
