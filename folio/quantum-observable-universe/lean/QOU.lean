@@ -18973,6 +18973,14 @@ import MathlibExt.ReversibleGates.PairStep
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.TangentDerivations
 import MathlibExt.TangentTowerPolynomial
+import QOU.BraidsAndKnots.TwistedDiracPlaquette
+import QOU.BraidsAndKnots.ChargedSphereLevels
+import QOU.BraidsAndKnots.LegsKoszulSimplex
+import MathlibExt.ExteriorLegs
+import QOU.BraidsAndKnots.TwistedDiracExchange
+import QOU.BraidsAndKnots.ChargedDiracClock
+import QOU.BraidsAndKnots.ExteriorChargeTrace
+import QOU.BraidsAndKnots.QuarticActionMasslessDirection
 import MathlibExt.VacuumFunctional
 import QOU.BraidsAndKnots.HalfTwistEveryItem
 import QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume
