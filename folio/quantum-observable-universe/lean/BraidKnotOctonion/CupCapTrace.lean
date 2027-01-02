@@ -16,6 +16,7 @@ trace is cyclic, so `cup ∘ cap` has trace `d · rank M'`.
   ratio of the ranks: `rank M' = s · rank M`.
 * `four_strands`: on four closed two-state strands (`rank M = catalan 2`, `rank M' = catalan 1`) the
   share is `1/2`, for an explicit cup and cap and every loop value `d ≠ 0`.
+* `channel_probability_free`: on two open strands, symmetry fixes no value for the projector.
 * `share_closed`, `share_half_iff`, `share_gt_quarter`: when the ranks are consecutive Catalan
   numbers, `2(2m + 1) s = m + 2`; this is `1/2` exactly for `m = 1` and always more than `1/4`.
 * `fcc_edge_in_two_tetrahedra`: every nearest-neighbour edge of the face-centred cubic lattice lies
@@ -65,6 +66,17 @@ theorem four_strands [IsDomain R] {d s : R} (hd : d ≠ 0)
   have h2 : Module.finrank R (R × R) = 2 := by rw [Module.finrank_prod, Module.finrank_self]
   rw [h2, Module.finrank_self] at h
   exact ⟨by rw [h2, catalan_two], by simp, by push_cast at h; exact h.symm⟩
+
+/-- **The channel probability is free.** The symmetric endomorphisms of two open strands are spanned
+by the identity `(1, 0)` and the projector `(0, 1)`. For every `s` there is exactly one linear
+functional that is `1` on the identity and `s` on the projector. -/
+theorem channel_probability_free (s : R) :
+    ∃! φ : R × R →ₗ[R] R, φ (1, 0) = 1 ∧ φ (0, 1) = s := by
+  refine ⟨LinearMap.fst R R R + s • LinearMap.snd R R R, by simp, ?_⟩
+  rintro ψ ⟨h1, h2⟩
+  ext
+  · simp [h1]
+  · simp [h2]
 
 section Share
 
