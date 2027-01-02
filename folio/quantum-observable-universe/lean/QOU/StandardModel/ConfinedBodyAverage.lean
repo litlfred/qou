@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 `P` is the idempotent of a body in the algebra of its strands. Everything is over a commutative ring.
 
-* `inner_value_is_trace`: if the body has only scalar endomorphisms, `P T P = c P`, then `c` is the
-  trace average of `T`: `τ (P T) = c τ (P)`. The average over the inside is forced.
+* `inner_value_is_trace`: if the body has only scalar endomorphisms, `P f P = c P`, then `c` is the
+  trace average of `f`: `τ (P f) = c τ (P)`. The average over the inside is forced.
 * `direction_gap`: for one crossing `s` and its inverse `s - h` the two values differ by `h`, for
   every `P`. So the average over the inside never identifies the two directions of one crossing.
 * `over_eq_under_iff`: a whole body passes over another as it passes under it exactly when their
@@ -34,12 +34,12 @@ section Inside
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **The average over the inside of a body is forced.** Here `P` is idempotent, `P T P = c P`, and
+/-- **The average over the inside of a body is forced.** Here `P` is idempotent, `P f P = c P`, and
 `τ` is any function that respects scalars and is cyclic, in particular every trace. -/
 theorem inner_value_is_trace (τ : A → R) (hsmul : ∀ (r : R) a, τ (r • a) = r * τ a)
-    (hτ : ∀ a b, τ (a * b) = τ (b * a)) {P T : A} {c : R} (hP : P * P = P) (hT : P * T * P = c • P) : τ (P * T) = c * τ P := by
-  have h1 : τ (P * T * P) = τ (P * T) := by rw [hτ, ← mul_assoc, hP]
-  rw [← h1, hT, hsmul]
+    (hτ : ∀ a b, τ (a * b) = τ (b * a)) {P f : A} {c : R} (hP : P * P = P) (hf : P * f * P = c • P) : τ (P * f) = c * τ P := by
+  have h1 : τ (P * f * P) = τ (P * f) := by rw [hτ, ← mul_assoc, hP]
+  rw [← h1, hf, hsmul]
 
 /-- **One crossing and its inverse differ by `h` inside every body.** -/
 theorem direction_gap {P s : A} {h : R} (hP : P * P = P) :

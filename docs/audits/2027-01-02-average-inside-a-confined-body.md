@@ -24,7 +24,7 @@ Two averages have to be kept apart.
 
 | Statement | Lean |
 |---|---|
-| If `P T P = cP` then `τ(PT) = c τ(P)` for every trace `τ`. So `c` is the trace average of `T`, where `τ(P)` is a unit | `inner_value_is_trace` |
+| If `P f P = cP` then `τ(Pf) = c τ(P)` for every trace `τ`. So `c` is the trace average of the process `f`, where `τ(P)` is a unit | `inner_value_is_trace` |
 | `P σ⁻¹ P = P σ P − hP` for every body | `direction_gap` |
 
 The first needs "only scalar endomorphisms" as its hypothesis. That is what *confined at this level* means here. It is a definition; the book does not prove it for a nucleon. It needs no order of the words. [The note of 2026-12-12](2026-12-12-basis-free-confinement-level-literature-and-statement.md) explains why the filtration by words of a Gröbner-Shirshov basis cannot serve: it depends on the order and does not match the blocks. Its own basis-free level is a candidate and is not used here.
@@ -80,6 +80,8 @@ The word of an atom has one letter between neighbouring nucleons. The general ru
 - **3. Keep the present average as a named exception for proton-neutron pairs.** The proton-neutron letter and its numbers stay as they are. This also holds while there is no answer.
 
 All of this assumes that the flavour label `F` of N71 crosses like `V`, and leaves out spin, place and charge. This question replaces the one in section 5 of the earlier note.
+
+**State on 2027-01-02.** The question was put to the owner and is not decided. So option 3 holds for now.
 
 ## Checks
 
