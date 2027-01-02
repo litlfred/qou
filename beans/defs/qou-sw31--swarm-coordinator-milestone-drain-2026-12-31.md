@@ -435,3 +435,17 @@ All of this comes as drafts. If the owner objects, stop these first.
 7. Premise H sentence in def:decay-energy-scale: small request (exposition session).
 
 Also merged: litlfred/qou#22704, #22649, #22734. On the merge list: litlfred/qou#22664. Open: precision gates on main (see above), litlfred/mathlib4 access (owner answers in the shells session).
+
+### Update, 2027-01-02 09:50Z: fine-structure gap (qou-vwl3), owner's direction
+
+Owner: work the gap; Li_2; all strands, particle by particle; tetrahedra; non-abelian Stokes; braiding; "keep pushing the tetrahedra w/ stoke and the minimization of the categorcial action"; "merge all green and ready".
+
+| Route | Session | State |
+|---|---|---|
+| Bring's surface, graded characters | session_01EucfRpmx5vQ5s5BZrP4uTV | closed, no-go in Lean, draft litlfred/qou#22776 |
+| Tetrahedra, counting the 8 cusp triangles | same | selected, not derived (figure-eight 8, Whitehead 6, Borromean 12) |
+| Response (Hessian) of the minimised action | same | started |
+| Bicomplex on channels, 6j with one V edge, no-go for few strands | session_01EucfRqUgHj8WssG2gQj3in | running |
+| All particles with L, V, W; is the crossing of L free? | session_01EucfRm6QEdDzqJjxFoTDu5 | running |
+
+Checked by manager #2 with matrices (n = 1..5, r^2 q = 1): one V once round V_n is q^n on V_(n+1), q^-(n+2) on V_(n-1); determinant on the fibre is 1, so a fibre determinant gives no power of q.
