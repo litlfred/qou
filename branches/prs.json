@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:43:30Z",
- "generatedBy": "preview-index.yml run 53312233663",
+ "generatedAt": "2027-01-02T14:46:50Z",
+ "generatedBy": "preview-index.yml run 53312523510",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,48 @@
  },
  "prs": [
   {
+   "number": 22869,
+   "title": "Note: from the meeting of two charges to a coupling",
+   "stage": "draft",
+   "labels": [],
+   "head": "4807b1acc219e690c2b83cc6bbf88f89e004a9c5",
+   "branch": "claude/meeting-to-coupling-2027-01-02",
+   "updatedAt": "2027-01-02T14:46:08Z",
+   "createdAt": "2027-01-02T12:26:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22864,
+   "title": "Foundations: a probe around a whole body does not see its inside",
+   "stage": "draft",
+   "labels": [],
+   "head": "f446425fb0e0d8fabbc9d68dd8aed9152665c5a3",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T14:45:58Z",
+   "createdAt": "2027-01-02T12:14:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22896,
+   "title": "Note and Lean: how long a meeting of two charges takes is free, and why",
+   "stage": "draft",
+   "labels": [],
+   "head": "9f9234d5a1ceeb0c21dcc50cdf0c7043636dff0c",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T14:43:52Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
    "number": 22898,
    "title": "Paper page and Lean: a basis of the operators that commute with all crossings",
    "stage": "ready",
@@ -96,33 +138,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22896,
-   "title": "Note and Lean: how long a meeting of two charges takes is free, and why",
-   "stage": "draft",
-   "labels": [],
-   "head": "3662d724fc8c0b3a7ce832814dfaff4c2c5a0d27",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T14:41:23Z",
-   "createdAt": "2027-01-02T14:41:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22864,
-   "title": "Foundations: a probe around a whole body does not see its inside",
-   "stage": "draft",
-   "labels": [],
-   "head": "dee9c080566f8c395fecafb93b69928a2f6214b4",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T14:40:47Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
@@ -261,18 +276,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
-  },
-  {
-   "number": 22869,
-   "title": "Note: from the meeting of two charges to a coupling",
-   "stage": "draft",
-   "labels": [],
-   "head": "97e3c8226d27a832c2a46b14f839650ec3227425",
-   "branch": "claude/meeting-to-coupling-2027-01-02",
-   "updatedAt": "2027-01-02T12:41:19Z",
-   "createdAt": "2027-01-02T12:26:11Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22783,
