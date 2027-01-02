@@ -30,7 +30,7 @@ export default table({
     "thm:woronowicz-3d-kostant-quillen-bismut-spinor",
     "meqou-geometry-and-mass:prop:bring-orientation-twist-flips-levi-grading",
     "prop:two-strand-hecke-exclusion-and-symmetric-channels",
-    "meqou-annexes:conj:sm-colour-stabilizer-action",
+    "meqou-annexes:prop:sm-colour-stabilizer-action",
     "meqou-standard-model:prop:categorical-proton-unique",
     "meqou-annexes:prop:neutral-lepton-fixes-charges",
     "prop:levi-grading-fermat-cubic",

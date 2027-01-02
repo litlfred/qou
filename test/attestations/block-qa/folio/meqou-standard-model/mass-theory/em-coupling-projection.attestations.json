@@ -284,6 +284,54 @@
         },
         "reviewed_tree": "175d85d2159ef708ee6ae3e50329f5d475509c77",
         "notes": "Lean em_coupling_projection_statement unchanged: singlet scalar and trace, crossing numbers 9 and 10, cleared relation with a unique solution, ring maps. That the two torus knots of genus 4 set the coupling is stated as an assumption in the block and the proof and is not claimed by Lean."
+      },
+      {
+        "field_hash": {
+          "md": "b2fb30b4e4ec",
+          "ts": "b7d2d40a3abc",
+          "lean": "359c2a0eb3a4",
+          "lean_statement": "36353f752d23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "66a987d622a58bef60873a43beec407620e21f50",
+        "evidence": "Read at 8c965b5266b8fc3c433f2618b30eb95255f34575. The page, its proof and em_coupling_projection_statement make the same claims: crossing numbers 9 and 10 (in Lean by the formula for torus knots, which the page cites); [9]_q[10]_q is not zero and is not a unit of R; the cleared relation has exactly one solution in the fraction field, is carried along ring maps, and has exactly one solution wherever [9]_q[10]_q is a unit. Lean takes the fraction field of Z[q, q^-1], the page that of R; the last clause covers the difference. The theorem has no hypotheses and is not vacuous. The numerator q^-1 and the choice of the two knots are assumptions on the page, and Lean claims nothing about either. The paragraph 'What is assumed' is commentary outside the Lean theorem; its algebra is in MathlibExt.CrossingOfAPair. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "ff8db45b1df5",
+          "ts": "b538b44cc496",
+          "lean": "62c75dfe2690",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-narrower-coupling-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "20d7b363dcf2c1b146ccf8577ee4dc631bfaaec4",
+        "evidence": "Independent review (not the author of the text) of the changed Setup sentence only; the rest of the block is unchanged since the previous verdict and was not reviewed again. (1) 'The other premises hold as well with 7,8 or 2,3': GenusFourKnotsEMCoupling.index_reading_free, three models over Z/101 with the same s = 3, inverse 34 and inverse 14 of q - 1/q, index pairs (9,10), (7,8), (2,3); the other clauses of em_coupling_projection_statement that serve as premises (singlet scalar and trace) contain no index. (2) 'In Frac(R) these three pairs give three different couplings': true, but no single Lean theorem in the repository states it. Derivation: each product [a][b] is a nonzero element of Z[q,1/q], so each coupling exists in Frac(R); a common coupling forces equal products (common_solution_forces_equal); Z[q,1/q] embeds in Frac(R), and the products differ there, being 90, 56, 6 at q = 1 (denominators_at_one). R inverts q - 1/q, so q = 1 is not a point of R: the evaluation must be made on Z[q,1/q], not on R. Second route on R itself: the map R -> Z/101, s -> 3 sends the products to 39, 85, 52. This second route was checked in Lean 4.35.0 in a scratch file (not committed), for any ring with such a map and an injective map to the target. GenusFourKnotsEMCoupling.lean compiled, no sorry, axioms propext, Classical.choice, Quot.sound; em-coupling-projection.lean was read, not rebuilt. Non-blocking: the proof page still calls the choice 'the assumption made in the statement', which is consistent but older wording."
+      },
+      {
+        "field_hash": {
+          "md": "fca06353deb7",
+          "ts": "b7d2d40a3abc",
+          "lean": "359c2a0eb3a4",
+          "lean_statement": "36353f752d23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-conflict-reconcile-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "47f1f682d994ce3204e99905e4c0ffd8af14aa7a",
+        "evidence": "Merged origin/main (8c965b5266b, numerator q^-1 stated as an assumption) with #22790 (genus-4 knot pair choice stated as proved free via GenusFourKnotsEMCoupling.index_reading_free, common_solution_forces_equal, denominators_at_one). Both previously independently verified against em_coupling_projection_statement (Lean unchanged, std axioms)."
       }
     ],
     "voice-branch-jargon": [
