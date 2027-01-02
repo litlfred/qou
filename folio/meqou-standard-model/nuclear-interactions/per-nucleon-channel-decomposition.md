@@ -1,4 +1,4 @@
-*The :defterm[per-nucleon channel decomposition]{#per-nucleon-channel-decomposition} of the :refterm[typed Garside element]{#typed-garside-element} for a :refterm[nucleus]{#stable-nucleus} of mass number $A$ is the factorization*
+*The :defterm[per-nucleon channel decomposition]{#per-nucleon-channel-decomposition} of the product of the typed crossings of all pairs of nucleons, in the order of the half twist, for a :refterm[nucleus]{#stable-nucleus} of mass number $A$ is the factorization*
 
 $$
   G(c_1, \ldots, c_A)
