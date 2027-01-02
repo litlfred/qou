@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:38:43Z",
- "generatedBy": "preview-index.yml run 53318583699",
+ "generatedAt": "2027-01-02T15:48:29Z",
+ "generatedBy": "preview-index.yml run 53319819384",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,71 @@
  },
  "prs": [
   {
-   "number": 22920,
-   "title": "The theorem on the vacuum supertrace moves to the speculations (tenth cut)",
+   "number": 22925,
+   "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
    "stage": "draft",
    "labels": [],
-   "head": "c6411f9411a55210040cc507a6f5e9169af592cf",
-   "branch": "claude/move-vacuum-supertrace-2027-01-02",
-   "updatedAt": "2027-01-02T15:38:18Z",
-   "createdAt": "2027-01-02T15:31:25Z",
+   "head": "41c6ec93591a41e221c371c17d62dc78795298bb",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T15:45:32Z",
+   "createdAt": "2027-01-02T15:39:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22928,
+   "title": "An electrical network of strands prefers swaps to a one-way loop",
+   "stage": "ready",
+   "labels": [],
+   "head": "51d2ab16a1c311f89315bde13607eabc02733a4f",
+   "branch": "claude/strands-as-conductors-2027-01-02",
+   "updatedAt": "2027-01-02T15:44:51Z",
+   "createdAt": "2027-01-02T15:44:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22905,
+   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
+   "stage": "draft",
+   "labels": [],
+   "head": "3b47c4227230aac91c1127cb758fdcf60f60abf5",
+   "branch": "claude/where-a-length-enters-2027-01-02",
+   "updatedAt": "2027-01-02T15:42:26Z",
+   "createdAt": "2027-01-02T14:59:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22927,
+   "title": "Quantum pressure with two braids: note, exact check, Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "28e3cec1ef84f96b3ce174449e5c648df3002558",
+   "branch": "claude/pressure-two-braids-2027-01-02",
+   "updatedAt": "2027-01-02T15:42:13Z",
+   "createdAt": "2027-01-02T15:42:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22926,
+   "title": "Surface of the strands: the datum gives one linear equation, not Bring's curve (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6a86f2ca011a6ab1eb272b3bf1fbd78075731218",
+   "branch": "claude/surface-of-the-strands-2027-01-02",
+   "updatedAt": "2027-01-02T15:39:15Z",
+   "createdAt": "2027-01-02T15:39:15Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -111,21 +168,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22905,
-   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
-   "stage": "draft",
-   "labels": [],
-   "head": "c6feb844d8bb1c39dec8fcbe8f9cabda4926d820",
-   "branch": "claude/where-a-length-enters-2027-01-02",
-   "updatedAt": "2027-01-02T15:28:48Z",
-   "createdAt": "2027-01-02T14:59:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
