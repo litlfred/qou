@@ -19120,3 +19120,27 @@ import QOU.MassTheory.BringResidueEnergyWeights
 import QOU.MassTheory.ElectronMassChartReading
 import QOU.MathlibExt.LiouvilleThirdLattice
 import QOU.Observations.QCltMarkovJonesVariance
+
+-- Stale Lean Cleanup Train 22 (#21501 Wave 5)
+import BraidKnotOctonion.BorromeanJonesValue
+import BraidKnotOctonion.ConfinementLevelOfBlocks
+import BraidKnotOctonion.FigureEightRowTrace
+import CompactQuantumMetrics.HochschildLowDegrees
+import HeckeTemperleyLieb.ConwayLinking
+import HeckeTemperleyLieb.CoxeterParabolicPair
+import HeckeTemperleyLieb.MeanderArcs
+import HeckeTemperleyLieb.MeanderGram
+import HeckeTemperleyLieb.MeanderRecursion
+import HeckeTemperleyLieb.SpechtHookDual
+import HeckeTemperleyLieb.SpechtHookSumZero
+import HeckeTemperleyLieb.SpechtRecognitionEveryItem
+import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
+import MathlibExt.ExteriorSquareRank
+import QOU.Core.BratteliWalkOrdered
+import QOU.Core.QHankelInversionEveryItem
+import QOU.MassTheory.Backing.YLambdaCyclotomicEveryItem
+import QOU.MassTheory.MassCategoricalDescentEveryItem
+import QOU.Nuclear.NucleonSplitSignEveryItem
+import QOU.Nuclear.TwoWeightPairSumEveryItem
+import QOU.Nuclear.TwoWeightSu4Casimir
+import QOU.Observations.BohrKineticEveryItem
