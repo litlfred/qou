@@ -657,3 +657,8 @@ BOHR CHECKED (session_01EucfRqUgHj8WssG2gQj3in, in #22896, new frozen head e289f
 ## 2027-01-02, about 15:45Z, swarm manager #2
 
 #22803 (Dirac notes, 8 Lean files, two test programs) LANDED, merge 3d573bb5d8, at 776c6b445b: checker PASS at f00baa9a72, then only the two exception rows (owner card "Admit as tests (Recommended)" and "y" in chat); 16 ratchets clean by the author, CI green. Seen on main, not from this request: the whole-tree nonexact-compute check lists computations/probes/spin_half_loop_bound/polarisation.py (one literal) as new; no owner yet.
+
+## 2027-01-02, about 15:55Z, swarm manager #2
+
+CHECKER: #22896 at e289fbf526 Lean PASS, notes pass after small changes (Bohr needs items 1 AND 2; text A: one sentence to reword, and A is true only once #22870 is in). #22904 at 283b151079 Lean PASS, note after three small changes. #22869 at 87deb20658 Lean PASS, d4-weight note NOT YET: re-gluing forces b = 0 with the turn of the new edge fixed; summed case rests on flat old edges; "no 1/r" is known only for weights without lengths and invariance under ALL moves. Weights that contain lengths are not covered (a lattice Maxwell action can be invariant): given to option L. #22870 PASS stands.
+OPTION K, neutral light (#22908 head 090100e9b1): the book does not give it, and it is not excluded (no proof for d = 2, no source held). The Q-form of 2026-12-30 is a definition in prop twisted-koszul-and-parametric-width-pullback item 2; reading it as the photon's coupling size is unsupported. Assessment of that page and its comparison page asked of the cuts session.
