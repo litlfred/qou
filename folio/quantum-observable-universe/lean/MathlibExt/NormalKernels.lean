@@ -16,7 +16,7 @@ with it up to a sign (`ker_le_center_of_twist`).
 For the map from the braid group on five strands to the Hecke algebra this leaves one block, of
 partition `(3,2)` and dimension five. `LargeNormals` for braid groups is a hypothesis here.
 
--- Ref: [long1986-normal-subgroups]
+-- Ref: [long1986]
 -/
 
 set_option autoImplicit false

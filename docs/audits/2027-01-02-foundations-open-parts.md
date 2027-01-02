@@ -20,6 +20,10 @@ faithful for n = 5 (Bigelow 1999) nor for larger n. The block (2,2,1) is g ↦ (
 relation. By `ker_le_center_of_twist` both are faithful modulo the centre or neither is. The full twist acts on (3,2) by q⁴, the
 sum of the contents being 2, so "modulo the centre" can be dropped.
 
+A rectangular partition has one removable box. So its block restricts to one block of H_{n−1}(q), and the Jucys–Murphy braid σ_{n−1}⋯σ₁σ₁⋯σ_{n−1}
+acts by q^{2c}, c the content of that box. For (3,3) this is q² and the full twist acts by q⁶, so A³Δ⁻² is in the kernel. For n = 6 this
+leaves (4,2) and (3,2,1). The sum of the contents of (3,2,1) is 0, so the full twist acts trivially there.
+
 Maria–Queffelec (arXiv:2512.06142, Theorem 22) give a braid in the kernel over 𝔽₂[q^{±1}] for n = 5. It was multiplied out again in the
 standard basis of H_5: the product is 1 modulo 2 and is not 1 over the integers.
 
@@ -42,3 +46,9 @@ No torsion: if a group has a left-invariant order with joins and x^m = 1, the jo
 this kind (Garside 1969; Dehornoy 2015). Its construction is not in Lean.
 
 Still cited: the centraliser of a pseudo-Anosov braid (F2), canonical reduction systems (F3).
+
+## 4. Independent check
+
+A second agent read the pages, this note and the Lean statements without running Lean, and recomputed the braid of Maria and Queffelec. It found no
+false theorem. It found that (3,3) drops out for six strands, that the Peter–Weyl page did not say that the Hopf algebra is an ordinary
+one, and several sentences that were too broad or incomplete; all are corrected. The corrections were not reviewed again.

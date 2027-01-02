@@ -141,7 +141,7 @@ noncomputable def conv (φ ψ : A →ₗ[R] R) : A →ₗ[R] R :=
 def fourier (D : ∀ i, n i → n i → A) (φ : A →ₗ[R] R) : ∀ i, n i → n i → R :=
   fun i a b => φ (D i a b)
 
-/-- **Peter–Weyl for a universe with a Schur family.** Let `h` be a normalised invariant integral on
+/-- **Peter–Weyl for a Hopf algebra with a Schur family.** Let `h` be a normalised invariant integral on
 a Hopf algebra `A` over a commutative ring, and `D` a family of finite free corepresentations that
 satisfies Schur's lemma, has invertible weights, and whose coefficients span `A`. Then the
 coefficients are a basis, the transform is a bijection onto all families of square arrays, and it
