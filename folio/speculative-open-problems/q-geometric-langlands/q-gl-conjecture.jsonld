@@ -15,13 +15,21 @@
   "title": "$q$-Geometric Langlands correspondence",
   "uses": [
     "papers/speculative-open-problems/blocks/def-q-hecke-eigensheaf",
-    "papers/speculative-open-problems/blocks/def-q-langlands-dual"
+    "papers/speculative-open-problems/blocks/def-q-langlands-dual",
+    "papers/speculative-open-problems/blocks/def-dq-module-bun-g",
+    "papers/speculative-open-problems/blocks/prop-dq-module-support",
+    "papers/speculative-open-problems/blocks/def-q-hecke-operator",
+    "papers/speculative-open-problems/blocks/prop-normalised-linear-equivalence"
   ],
   "cites": [
     "references/frenkel2007",
     "references/aganagic2018",
     "references/arinkin-gaitsgory2015",
-    "references/gaitsgory-raskin2024-glc1"
+    "references/gaitsgory-raskin2024-glc1",
+    "references/finkelberg-lysenko2010-twisted-satake",
+    "references/gaitsgory-lysenko2018-metaplectic",
+    "references/benzvi-nadler2016-betti",
+    "references/bogdanova2026-quantum-betti"
   ],
   "tags": [
     "tier:keystone",
