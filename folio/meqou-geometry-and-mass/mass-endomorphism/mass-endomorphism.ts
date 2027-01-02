@@ -106,6 +106,7 @@ export default chapter({
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
         "hecke-length-limit-page-vanishing",
+        "markov-trace-at-roots-of-unity",
         "qou-motivic-galois-instance",
         "qou-motivic-galois-instance-verification",
         "qou-motivic-galois-instance-per-cell",
