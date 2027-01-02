@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:26:05Z",
- "generatedBy": "preview-index.yml run 53229196391",
+ "generatedAt": "2027-01-02T01:29:25Z",
+ "generatedBy": "preview-index.yml run 53229440113",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,21 +60,58 @@
  },
  "prs": [
   {
-   "number": 22731,
-   "title": "Stale Lean Cleanup Train 16: harvest 33 standalone Lean v4.35 foundation modules from #21501",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5a8ea2b96be631647dd0aeca3cc510940bd66968",
-   "branch": "claude/stale-lean-rescue-train-16-2027-01-02",
-   "updatedAt": "2027-01-02T01:25:54Z",
-   "createdAt": "2027-01-02T01:25:51Z",
+   "number": 22734,
+   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "079b8ee169c5b196023585474b6e84052499cf26",
+   "branch": "claude/decay-form-name-2027-01-02",
+   "updatedAt": "2027-01-02T01:28:37Z",
+   "createdAt": "2027-01-02T01:28:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22733,
+   "title": "bean qou-nurv: neutrino page fixes finished",
+   "stage": "ready",
+   "labels": [],
+   "head": "3f62b462c9990956791e135dfe09f90e3fd5e5c1",
+   "branch": "claude/bean-nurv-done-2027-01-02",
+   "updatedAt": "2027-01-02T01:27:49Z",
+   "createdAt": "2027-01-02T01:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
+  },
+  {
+   "number": 22722,
+   "title": "Interactive page: particles folded on tetrahedra",
+   "stage": "ready",
+   "labels": [],
+   "head": "4ee00b55e18bc6e2b7806f6c21f1e862717cd1cd",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-02T01:27:17Z",
+   "createdAt": "2027-01-02T01:03:55Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
    }
+  },
+  {
+   "number": 22732,
+   "title": "Two nine-strand choices: Lean and audit (anchor free; charge grading vs one K)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c3742c0def2452905fe6ff1d966a2fe8ef7fa8cc",
+   "branch": "claude/nine-strand-choices-lean-2027-01-02",
+   "updatedAt": "2027-01-02T01:26:57Z",
+   "createdAt": "2027-01-02T01:26:57Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22730,
@@ -146,78 +183,6 @@
    }
   },
   {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "ready",
-   "labels": [],
-   "head": "816c00a225325129467ea2a9ef5b341b100ab0ea",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-02T01:24:09Z",
-   "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22728,
-   "title": "Neutrino pages: both seesaw scales are excluded; unknot-Sweedler powers are a fit",
-   "stage": "ready",
-   "labels": [],
-   "head": "a1d1f654419482dd258d8c3b8ce9dc59c82e8c23",
-   "branch": "claude/neutrino-two-scales-2027-01-01",
-   "updatedAt": "2027-01-02T01:23:44Z",
-   "createdAt": "2027-01-02T01:23:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 22727,
-   "title": "weak-axial-cabibbo-cayley: name the conflict between the closure-trace factor and the one-strand 5/3",
-   "stage": "ready",
-   "labels": [],
-   "head": "e11a932963897f8e2a24a94fd72f2e4de8455470",
-   "branch": "claude/axial-factor-conflict-note-2027-01-02",
-   "updatedAt": "2027-01-02T01:22:30Z",
-   "createdAt": "2027-01-02T01:22:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22708,
-   "title": "The neutrino from three strands: its own antiparticle, Majorana mass allowed",
-   "stage": "ready",
-   "labels": [],
-   "head": "bcd1746843d5154dc38f85e4c54ef0ef11e4de44",
-   "branch": "claude/neutrino-from-strands-2026-12-29",
-   "updatedAt": "2027-01-02T01:21:28Z",
-   "createdAt": "2027-01-02T00:04:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMX2bNnmQy92rXSxYShk2P21"
-   }
-  },
-  {
-   "number": 22726,
-   "title": "Show the lithium-6 fusion row for both nuclear shapes",
-   "stage": "ready",
-   "labels": [],
-   "head": "7f599f0e8d4bf06ba808c8c719bdbe285881f413",
-   "branch": "claude/lithium-six-both-shapes-2027-01-01",
-   "updatedAt": "2027-01-02T01:21:26Z",
-   "createdAt": "2027-01-02T01:21:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
    "number": 20052,
    "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
    "stage": "draft",
@@ -234,21 +199,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 22722,
-   "title": "Interactive page: particles folded on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "b4a85294567121954e0ed7846ba5272d35380dc4",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-02T01:08:11Z",
-   "createdAt": "2027-01-02T01:03:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
-   }
   },
   {
    "number": 21378,
