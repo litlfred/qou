@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-time-decides-the-loop-value",
     "papers/meqou-foundations/blocks/thm-curl-is-twist",
-    "papers/meqou-foundations/blocks/prop-strand-dimension-duality"
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
+    "papers/meqou-foundations/blocks/prop-two-eigenvalue-strand"
   ],
   "leanRef": "qou:QOU.BraidKnot.RibbonTwoEigenvalueLoop.two_eigenvalue_loop",
   "text": "time-decides-the-loop-value-proof.md",

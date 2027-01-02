@@ -15,6 +15,8 @@
   "title": "Time decides the loop value of a strand with two crossing eigenvalues",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
     "papers/meqou-foundations/blocks/thm-curl-is-twist",
     "papers/meqou-foundations/blocks/prop-strand-dimension-duality"
   ],
