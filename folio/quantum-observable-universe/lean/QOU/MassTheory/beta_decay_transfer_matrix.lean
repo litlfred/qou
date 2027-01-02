@@ -95,20 +95,21 @@ theorem delta_beta_scalar (q : ℝ) :
 
 /-- `4 det T_mix = −4 − (q − q⁻¹)²`, stated without a fraction. -/
 theorem four_det_T_mix (q : ℝ) : 4 * (T_mix q).det = -4 - (q - q⁻¹) ^ 2 := by
-  simp only [T_mix, betaTransfer, transferMatrixOf, Matrix.det_fin_two_of]; ring
+  simp only [T_mix, betaTransfer, transferMatrixOf, det_fin_two_of]; ring
 
-/-- Inside a chain `L * T * R`, replacing `T_mix` by `T_pp` changes the product by
-`½(q − q⁻¹) L R`, stated without a fraction. -/
-theorem chain_mix_pp (q : ℝ) (L R : Matrix (Fin 2) (Fin 2) ℝ) :
-    (2 : ℝ) • (L * T_pp q * R - L * T_mix q * R) = (q - q⁻¹) • (L * R) := by
-  rw [← Matrix.sub_mul, ← Matrix.mul_sub, ← Matrix.smul_mul, ← Matrix.mul_smul,
-    delta_beta_scalar, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+/-- The step from `T_nn` to `T_mix` is the same scalar: `2 • (T_mix − T_nn) = (q − q⁻¹) • 1`. -/
+theorem delta_beta_scalar_nn (q : ℝ) :
+    (2 : ℝ) • (T_mix q - T_nn q) = (q - q⁻¹) • 1 := by
+  rw [universal_delta_beta]; exact delta_beta_scalar q
 
-/-- The same for the conversion from `T_nn` to `T_mix`. -/
-theorem chain_nn_mix (q : ℝ) (L R : Matrix (Fin 2) (Fin 2) ℝ) :
-    (2 : ℝ) • (L * T_mix q * R - L * T_nn q * R) = (q - q⁻¹) • (L * R) := by
-  rw [← Matrix.sub_mul, ← Matrix.mul_sub, universal_delta_beta, Matrix.mul_sub, Matrix.sub_mul,
-    chain_mix_pp]
+/-- In any algebra, if `n • (a − b) = h • 1`, then replacing `b` by `a` inside a product
+`L * b * M` changes `n` times that product by `h • (L * M)`.  With `delta_beta_scalar` and
+`delta_beta_scalar_nn` this is the chain formula for the two decay steps. -/
+theorem chain_of_scalar {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {n h : R} {a b : A}
+    (H : n • (a - b) = h • (1 : A)) (L M : A) :
+    n • (L * a * M - L * b * M) = h • (L * M) := by
+  rw [← sub_mul, ← mul_sub, ← smul_mul_assoc, ← mul_smul_comm, H, mul_smul_comm, mul_one,
+    smul_mul_assoc]
 
 /-- **Beta-decay transfer matrices** (manuscript claims (i)–(iii)).
 
