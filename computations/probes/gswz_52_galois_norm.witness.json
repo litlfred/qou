@@ -3,7 +3,7 @@
  "probe": "gswz_52_galois_norm_probe",
  "engine": "python3-sympy-exact",
  "scriptFile": "gswz_52_galois_norm_probe.py",
- "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+ "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
  "beans": [
   "qou-xx9f",
   "qou-9p9y"
@@ -33,8 +33,8 @@
  },
  "scope": "scope-(a): Galois triple-product integrality of the printed 5_2 series verified exactly to h^3; E-factor shape identification recorded for xx9f; C_r value extraction open",
  "scriptHash": "ad418bad773d",
- "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
- "computedAt": "2026-12-30T13:53:05.549450+00:00",
+ "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
+ "computedAt": "2027-01-02T13:46:54.861290+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

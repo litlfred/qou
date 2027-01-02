@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:39.118170+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T13:41:23.902677+00:00",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "durationMs": 0,
   "computation": "m-baryon-volume-form",
   "scriptFile": "derive_m_baryon_volume_form.py",
-  "scriptHash": "c4f07627a2b8",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "5374726b7cf5",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
