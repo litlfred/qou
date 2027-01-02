@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T18:58:58Z",
- "generatedBy": "preview-index.yml run 53342826631",
+ "generatedAt": "2027-01-02T19:08:20Z",
+ "generatedBy": "preview-index.yml run 53344002505",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,33 @@
  },
  "prs": [
   {
+   "number": 23010,
+   "title": "Research note: coherently bound strands and the chain of curves",
+   "stage": "draft",
+   "labels": [],
+   "head": "494cd97b28bb9895f02990cf96573eeac86b91d3",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T19:06:24Z",
+   "createdAt": "2027-01-02T19:06:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23009,
+   "title": "Braid groups have no torsion; ten and thirty strands from one fact",
+   "stage": "ready",
+   "labels": [],
+   "head": "a548490ed17ce8910cae8e172b6a05702793a28a",
+   "branch": "claude/braid-facts-garside-2027-01-02",
+   "updatedAt": "2027-01-02T19:05:58Z",
+   "createdAt": "2027-01-02T19:05:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
@@ -107,38 +134,6 @@
    }
   },
   {
-   "number": 23007,
-   "title": "lean: Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic salvage)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1406cad28a51a62f281b650cab28ab6e19b2e3fd",
-   "branch": "claude/stale-lean-train-24-2027-01-02",
-   "updatedAt": "2027-01-02T18:21:27Z",
-   "createdAt": "2027-01-02T18:21:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 23006,
-   "title": "Site publish: free runner disk first, so the publish is not silently empty",
-   "stage": "ready",
-   "labels": [],
-   "head": "db9bce98615fbaf311472256c327149f03cf5d9d",
-   "branch": "claude/site-publish-disk-room-2027-01-02",
-   "updatedAt": "2027-01-02T18:21:23Z",
-   "createdAt": "2027-01-02T18:21:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
-   }
-  },
-  {
    "number": 21352,
    "title": "Particle words: turns, photon vertices, and antiparticles",
    "stage": "draft",
@@ -157,40 +152,6 @@
    "preview": "claude-project-thread-5nyo59"
   },
   {
-   "number": 23005,
-   "title": "precision(witness): Wave 98 \u2014 eliminate 6 float64 hits & wire q0 provenance on cluster_fusion + binding_energy_categorical_deuteron",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3f0237a3d341422c65cbe7fefe07c024a1cf7e92",
-   "branch": "claude/precision-wave-98-2027-01-02",
-   "updatedAt": "2027-01-02T18:07:46Z",
-   "createdAt": "2027-01-02T18:07:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 23003,
-   "title": "Witness provenance refresh Wave P9: 8 bit-exact heavy 45s-150s computations/[g-z]* 0-float64-hit stale hex-SHA witnesses (100% <=150s pool exhausted, 0 .py edits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "58a9584f948519c037990938505e4bda7bae1582",
-   "branch": "claude/witness-provenance-refresh-p9-2027-01-02",
-   "updatedAt": "2027-01-02T17:55:05Z",
-   "createdAt": "2027-01-02T17:55:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22954,
    "title": "Volume 1: a closing chapter, Information",
    "stage": "draft",
@@ -203,23 +164,6 @@
    "createdAt": "2027-01-02T16:25:40Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 23000,
-   "title": "Stale Non-Lean Train 18q: port flint.fmpq speedup from #20814 to sequential_capture_variance_probe (+3 -> 0 float64)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "14e66f0a62a4e7c83ebbfd66ef9fa824d72e09c6",
-   "branch": "claude/stale-nonlean-train-18q-2027-01-02",
-   "updatedAt": "2027-01-02T17:47:01Z",
-   "createdAt": "2027-01-02T17:46:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 21378,
@@ -256,21 +200,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 22992,
-   "title": "Stokes page states the 3D index conjecture; states of a triangulation; lowest shell fillings",
-   "stage": "ready",
-   "labels": [],
-   "head": "944dfc322d6d5ac5a6a640e61d3a09ae03aa89b5",
-   "branch": "claude/shell-and-stokes-definitions-2027-01-02",
-   "updatedAt": "2027-01-02T17:33:32Z",
-   "createdAt": "2027-01-02T17:16:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
   },
   {
    "number": 21350,
@@ -325,36 +254,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
    },
    "preview": "claude-project-thread-4gtp9r"
-  },
-  {
-   "number": 22995,
-   "title": "All solutions of degree k come from representations, the trefoil in degree three, and split links",
-   "stage": "ready",
-   "labels": [],
-   "head": "20942a9c3b4a16698b6a4e17b4cf423b8f28660b",
-   "branch": "claude/every-degree-k-solution-2027-01-02",
-   "updatedAt": "2027-01-02T17:20:09Z",
-   "createdAt": "2027-01-02T17:20:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22987,
-   "title": "No bond rule can ignore the nucleons in between, unless q = 1",
-   "stage": "ready",
-   "labels": [],
-   "head": "499dc219bfdade06e7774aa5765796473a19a766",
-   "branch": "claude/no-spectator-free-bond-2027-01-02",
-   "updatedAt": "2027-01-02T17:14:08Z",
-   "createdAt": "2027-01-02T17:14:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 22971,
