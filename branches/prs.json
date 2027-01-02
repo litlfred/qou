@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:32:27Z",
- "generatedBy": "preview-index.yml run 53317924662",
+ "generatedAt": "2027-01-02T15:35:32Z",
+ "generatedBy": "preview-index.yml run 53318100772",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,48 +60,19 @@
  },
  "prs": [
   {
-   "number": 22916,
-   "title": "Which gain makes nuclear bonds form and be neutral",
+   "number": 22922,
+   "title": "A reflection-positive field on the Reeb thermal circle, proved on any set of sites",
    "stage": "ready",
    "labels": [],
-   "head": "5e075d8a1fd0418e2f295d1df95349d40f998122",
-   "branch": "claude/what-pays-for-a-bond-2027-01-02",
-   "updatedAt": "2027-01-02T15:32:00Z",
-   "createdAt": "2027-01-02T15:17:41Z",
+   "head": "d29dfb8466de43ee640b6fd231a6e6752ec7dd9a",
+   "branch": "claude/thermal-field-2027-01-02",
+   "updatedAt": "2027-01-02T15:33:04Z",
+   "createdAt": "2027-01-02T15:33:03Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
-  },
-  {
-   "number": 22921,
-   "title": "Precision Wave F-Heavy: clear 11 float64 hits across 8 non-stale producers (bit-exact)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "952adfdb05360492aa7d4f3ff465135bd75bd9d4",
-   "branch": "claude/precision-wave-f-heavy-2027-01-02",
-   "updatedAt": "2027-01-02T15:31:35Z",
-   "createdAt": "2027-01-02T15:31:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22919,
-   "title": "Averages of a crossing: three checked notes with Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "d12c027abe0834f2bc9d862c8b049cc111bb0bfb",
-   "branch": "claude/averages-of-a-crossing-2027-01-02",
-   "updatedAt": "2027-01-02T15:31:27Z",
-   "createdAt": "2027-01-02T15:24:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22920,
@@ -542,30 +513,6 @@
    }
   },
   {
-   "number": 22528,
-   "title": "Lean: W0 and W1 for the quantum universe of a datum over a field, together with the Standard Model axioms",
-   "stage": "draft",
-   "labels": [],
-   "head": "819faed33065b8f3811bafbf70f7df361a8823bc",
-   "branch": "claude/observability-of-a-datum-2027-01-01",
-   "updatedAt": "2027-01-01T18:37:50Z",
-   "createdAt": "2027-01-01T17:58:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22548,
-   "title": "Lean: causal chirality descent of a model with one unit object for each component of a prefix",
-   "stage": "draft",
-   "labels": [],
-   "head": "598fd8da4745fb5241faaeb48d70c6231c3d29d2",
-   "branch": "claude/causal-components-of-a-model-2027-01-01",
-   "updatedAt": "2027-01-01T18:37:48Z",
-   "createdAt": "2027-01-01T18:37:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22461,
    "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
    "stage": "draft",
@@ -579,57 +526,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
    }
-  },
-  {
-   "number": 22544,
-   "title": "Lean: the odd states are the dual of a generation, as objects (S1), and the sum of three generations (S2)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8073508db4c072b88c6b2ea253b54d2198327356",
-   "branch": "claude/duality-of-generations-2027-01-01",
-   "updatedAt": "2027-01-01T18:33:11Z",
-   "createdAt": "2027-01-01T18:33:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22533,
-   "title": "Lean: every strand of a datum satisfies N0, N1, N2, W2 and W3 in its quantum universe",
-   "stage": "draft",
-   "labels": [],
-   "head": "c80eb5064d1ab3a746386458d5caedb58006d3d5",
-   "branch": "claude/strand-axioms-in-a-datum-2027-01-01",
-   "updatedAt": "2027-01-01T18:13:07Z",
-   "createdAt": "2027-01-01T18:13:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22525,
-   "title": "Lean: the quantum universe of a datum of strands and lines, with the Standard Model axioms as an instance",
-   "stage": "draft",
-   "labels": [],
-   "head": "2b70fbf5f4d49a50dea5ed8851d6dcce64edbafa",
-   "branch": "claude/quantum-universe-of-a-datum-2027-01-01",
-   "updatedAt": "2027-01-01T17:44:58Z",
-   "createdAt": "2027-01-01T17:44:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22519,
-   "title": "Lean: strands of different factors of a product are separated; the strand of O_q(SL_k) is elementary",
-   "stage": "draft",
-   "labels": [],
-   "head": "a0f471a18b44d097665d60b64cd001d96d3092bd",
-   "branch": "claude/elementary-strand-2027-01-01",
-   "updatedAt": "2027-01-01T17:28:38Z",
-   "createdAt": "2027-01-01T17:28:38Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22400,
