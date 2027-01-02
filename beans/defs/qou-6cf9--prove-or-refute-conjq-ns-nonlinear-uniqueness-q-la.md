@@ -2,16 +2,16 @@
 # qou-6cf9
 $schema: bean/1.0.0
 title: 'Prove or refute conj:q-ns-nonlinear-uniqueness (q-Ladyzhenskaya bound and uniqueness for q-NS)'
-status: todo
+status: completed
 type: task
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-07T23:48:18Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2027-01-02T11:22:00Z
 parent: b9cj
 targets:
-    - 'conj:q-ns-nonlinear-uniqueness'
+    - 'prop:q-ns-nonlinear-uniqueness'
 ---
 
 Tracking bean for conj:q-ns-nonlinear-uniqueness (folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts), relabelled from prop: to conj: because no Lean proof with a human semantic equivalent exists. Open: prove the q-Ladyzhenskaya inequality ||B(v)||_A <= C_q ||v||_A ||d_q v||_A and the uniqueness it feeds, or refute. Created by thread Drain fluid-dynamics and quantum-networks proofs (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).
@@ -26,3 +26,7 @@ Theme: q-fluid conjectures (card G2).
 ## 2027-01-02: PR 22819
 
 prop:q-ns-nonlinear-uniqueness proves the enstrophy bound for all time and uniqueness for finitely many modes whose advection does no work. The old bounds (energy where the Sobolev norm is needed) are false: prop:modal-plain-norm-bounds-fail. Close when the PR merges; the infinite-mode case is conj:q-ns-wellposedness (qou-t28w).
+
+## Summary of Changes
+
+PR 22819 merged 2027-01-02T11:19:51Z. The finite-mode statement is proved; the old bounds are disproved.
