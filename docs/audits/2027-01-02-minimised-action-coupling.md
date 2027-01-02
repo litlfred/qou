@@ -54,3 +54,13 @@ Set-up: `module-connection-twist` item 4 gives 𝒟 → 𝒟 + hθr, with h = 1 
 - **(ii) Is E = M forced?** Not derived. The state term pairs through the antipode S(ψ), so the dual enters somewhere; which module is twisted is a choice.
 - **(iii) Does the tetrahedral K equal tr(r²)?** Both are Schur complements, but they are responses of different things: the charge of a state here, the boundary holonomy of a cusp there. No identification is made.
 - **(iv) No propagating photon at second order?** True of tr 𝒟² alone, and the book says so itself in two places. But it contradicts the archimedean reading quoted in item 4 of this section.
+
+## 6. Correction (2027-01-02, after the independent read of PR #22791)
+
+- **§3 free factor 2 ("the unit of the action") is withdrawn.** It cited `volume-form-stationary` items 3 and 5. That page is about the form of a strand evaluated at a point, not about 𝔖_q. In 𝔖_q the coefficients are fixed by the definition: q on the gravity summand, 1 on tr(𝒟²), and 1 on the state coupling. The page that does treat a rescaling, `qou-canonical-action-scale`, says the action is not unique up to a scalar. So no overall unit of 𝔖_q is free, and K_L = 2 tr(E²) carries its coefficient as defined.
+- **What still stands.**
+  - Free factor 1, the scale of the generator ℓ, with K ∝ s².
+  - The absence of a boundary.
+  - In the twisted contact term of §5, the free scale λ of ∫_A.
+  - So the verdict "the axioms give ratios of couplings, not α" stands on free factor 1 and on λ, not on an overall unit.
+- **`schur_scale` (§2) is unaffected.** It is algebra about a rescaled form, not a claim that 𝔖_q can be rescaled.
