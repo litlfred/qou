@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-confinement-nf-structure-forcing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:confinement-nf-structure-forcing",
+  "kind": "proof",
+  "title": "The sign channel is a pole-order maximiser below the largest trace",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-nf-structure-forcing"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "specht-module",
+    "lp-duality",
+    "confinement"
+  ],
+  "text": "confinement-nf-structure-forcing-proof.md",
+  "provenance": "authored"
+}

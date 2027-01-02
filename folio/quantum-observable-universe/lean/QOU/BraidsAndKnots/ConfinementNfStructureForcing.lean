@@ -1,6 +1,14 @@
 import Mathlib.Tactic
 
 /-!
+**Superseded 2027-01-02.** The block is now `prop:confinement-nf-structure-forcing`:
+the channel program has a closed-form active set, the sign channel is a
+pole-order maximiser in it for every positive braid, and the claim fails for
+braids with inverse letters. See `QOU.BraidsAndKnots.ConfinementLocalisationCounterexample`.
+This abstract class is kept for downstream references only.
+-/
+
+/-!
 # QOU.BraidKnot.ConfinementNfStructureForcing — conjectural class (§3b), content-bearing
 
 **§3b class axiomatisation** for content block

@@ -1,5 +1,5 @@
 /-
-Partial proof of `conj:confinement-nf-structure-forcing`.
+Partial proof of `prop:confinement-nf-structure-forcing` (formerly a conjecture).
 
 LaTeX label:       prop:confinement-nf-partial-proof
 Audit:             docs/audits/2026-05-04-confinement-nf-structure-forcing-proof.md

@@ -319,6 +319,8 @@ export default chapter({
         "per-nucleon-shift-additive-linearity",
         "per-nucleon-shift-additive-linearity-proof",
         "confinement-nf-structure-forcing",
+        "confinement-nf-structure-forcing-proof",
+        "confinement-nf-structure-forcing-counterexamples",
         "lp-duality-hypothesis-class",
         "lp-duality-hypothesis-iff-bounded",
         "lp-duality-hypothesis-iff-bounded-proof",

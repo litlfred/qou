@@ -1,7 +1,7 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * Partial formal proof of `conj:confinement-nf-structure-forcing`.
+ * Partial formal proof of `prop:confinement-nf-structure-forcing` (formerly a conjecture).
  *
  * T3 (strong duality) and T1 (an optimal dual whose active set contains
  * every everywhere-tight constraint) are proved in Lean for the

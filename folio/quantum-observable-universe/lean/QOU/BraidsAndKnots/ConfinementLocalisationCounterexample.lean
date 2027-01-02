@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # Confinement localisation: a counterexample in `B₃`, and the sign channel
 
-Block `conj:confinement-nf-structure-forcing`, part 1. The operator-selection
+Block `prop:confinement-nf-structure-forcing` (formerly a conjecture, part 1). The operator-selection
 program of that block has a closed form: its active set is every Wedderburn
 channel whose trace at `q₀` is below the largest one. So "the pole-order
 maximiser `λ⋆` lies in the active set" says that `λ⋆` is not a channel of
