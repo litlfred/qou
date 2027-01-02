@@ -9,7 +9,7 @@ Lean: [`ConfinedFromOutside.lean`](../../folio/quantum-observable-universe/lean/
 ## Answer
 
 1. **Yes, it all cancels, and it is a theorem.** Let a probe go around a whole confined body, as often as you like, with anything happening inside in between. The diagram is a number that belongs to the inside, times the diagram of the body as one strand. The same number appears without the probe. So the ratio of the two does not see the inside, and nothing below the confinement level has to be calculated.
-2. **For a charge even less is needed.** If the probe reads one number on the body, the inside drops out whether the body is confined or not. This is proved for the line charge (hypercharge), read by carrying the line around. It is also proved for the electric charge, read by its symmetry. That a charged particle going around the body reads the electric charge alone needs one more assumption (section 3).
+2. **For a charge even less is needed.** If the probe reads one number on the body, the inside drops out whether the body is confined or not. This is proved for the line charge (hypercharge), read by carrying the line around. It is also proved for the electric charge, read by its symmetry. That a charged particle going around the body reads the electric charge alone needs three more assumptions (section 3).
 3. **It fails for a probe that goes around a part.** What such a probe reads is a mean whose weights are made by the inside.
 4. **It is not why the sum for 1/α is finite.** It is why no cut-off on the inside matters. The two sums the book has for 1/α are finite for other reasons (section 4).
 5. **What the fine-structure constant is for:** the strength with which bodies of unit charge act on each other, seen from outside. The theorem says that the electric charge read from a body does not depend on its inside. It gives no value, and the step from this reading to the constant is open.
@@ -60,7 +60,11 @@ This is `body_from_outside`. For a finite weighted sum over insides, all with th
 
 - **The weak part does not spoil it.** `g` contains the weight inside `V`, but it still commutes with every process of the book, and with the vacuum, because it is the symmetry that fixes the vacuum. So below the weak scale nothing is added to the inside that `g` does not commute with.
 - **The direction in `V` is needed for the body.** Proton and neutron have different charges. Before the vacuum has chosen a direction they are two states of one body, and `g` is not a number on it. The theorem is for a body taken after that choice, with one electric charge.
-- **The assumption that remains.** The theorem is about the symmetry, not about a particle. When a charged body goes around another one, the full turn has the electric part, and also weak parts that exchange the members of a pair. To read the electric charge alone one must assume: *at long distance only the part of the turn that belongs to the charge symmetry is left.* In physics this is so because the W and the Z are heavy. The book does not derive it.
+- **The vacuum vector may also be given back.** That needs the dual vector to be fixed by `g`, which holds by the same argument mirrored (by hand).
+- **The assumptions that remain** concern a charged body as the probe, not the symmetry. When it goes around another body, the full turn also has two weak parts: one exchanges the members of a pair (the W in physics), the other exchanges nothing (the Z). The weight inside `V` and the line charge each meet with their own strength. Together they read `Q` and a second, neutral combination. So one must assume:
+  1. *At long distance only the part of the turn that belongs to the charge symmetry is left.* In physics this is so because the W and the Z are heavy. The book does not derive it.
+  2. *That part is `g` to the power of the probe's charge, with one strength for all bodies.* Without this the reading depends only on `Q`, but it is not the product of the two charges.
+  3. The probe or the body is neutral in colour. This holds for confined bodies.
 
 **Where it fails.**
 
