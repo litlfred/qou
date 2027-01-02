@@ -17,3 +17,5 @@ $$
   \qquad \dim_q(\lambda) = \frac{[n]_q!}{\prod_{\square \in \lambda} [h(\square)]_q} .
 $$
 3. **Total mass.** If every $\{k\}_q$ is a unit, then $\sum_{\lambda \vdash n} \mathbb{M}_{n,q}(\lambda) = 1$.
+
+The balanced integers satisfy $[k]_{q^{-1}} = [k]_q$, and conjugation keeps hook lengths. So $[n]_q!$ and $\prod_{\square \in \lambda} [h(\square)]_q$ are unchanged when $q$ is replaced by $q^{-1}$ and when $\lambda$ is replaced by $\lambda'$.
