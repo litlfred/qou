@@ -8,7 +8,7 @@ Exact arithmetic in Q(sqrt D), D = (q-1)(q-5); every decision is an exact ration
 from decimal import Decimal, localcontext
 from fractions import Fraction as F
 import json, hashlib, pathlib, sys
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 
 def _frac_str(x: F, sig: int = 16) -> str:
@@ -120,11 +120,11 @@ if __name__ == "__main__":
     out["allPassed"] = all(r["residual_exact"] and r["decided"] for r in out["H2"]) and all(r["ratio_to_zero"] for r in out["H1"])
     src = pathlib.Path(__file__).read_bytes()
     out["scriptHash"] = hashlib.sha256(src).hexdigest()[:12]
-    stamped = q0_stamped(
+    stamped = _WB.stamp_staleness_metadata(q0_stamped(
         out,
         "independent",
         reason="reads no value of q0: exact Q(sqrt D) rational-arithmetic apparent-singularity checks at abstract rational q values",
-    )
+    ), script_path=__file__, engine=None, q0_anchor=False)
     p = pathlib.Path(__file__).with_name("c1-third-site-apparent.witness.json")
     p.write_text(json.dumps(stamped, indent=2) + "\n")
     print(json.dumps(stamped, indent=2))

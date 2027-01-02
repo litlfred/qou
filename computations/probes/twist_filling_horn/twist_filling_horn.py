@@ -18,7 +18,7 @@ from pathlib import Path
 import mpmath as mp
 from flint import acb, acb_poly, ctx
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default, WitnessBuilder as _WB
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
 set_compute_dps(40)
@@ -128,7 +128,7 @@ def main(argv):
         "rows": rows, "pruning": prune, "certified_pruning": certified,
     }
     Path(__file__).with_name("twist-filling-horn.witness.json").write_text(
-        json.dumps(q0_stamped(out, "independent", 'exact/symbolic computation; reads no q0 anchor'), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "independent", 'exact/symbolic computation; reads no q0 anchor'), script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 
 
 if __name__ == "__main__":

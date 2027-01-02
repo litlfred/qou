@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Axiomatic factors of the electroweak aether trace and host $q$-dimensions",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-g-action-on-aether"
+    "papers/meqou-standard-model/blocks/rem-g-action-on-aether"
   ],
   "tags": [
     "extracted-table"
