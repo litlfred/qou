@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:23:18Z",
- "generatedBy": "preview-index.yml run 53222119675",
+ "generatedAt": "2027-01-02T00:29:04Z",
+ "generatedBy": "preview-index.yml run 53222927399",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,6 +65,51 @@
  },
  "prs": [
   {
+   "number": 20445,
+   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
+   "branch": "claude/project-thread-rordpb",
+   "updatedAt": "2027-01-02T00:28:55Z",
+   "createdAt": "2026-12-27T04:35:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
+   },
+   "preview": "claude-project-thread-rordpb"
+  },
+  {
+   "number": 21508,
+   "title": "Page: clock version of Huygens for the q-spiral",
+   "stage": "draft",
+   "labels": [],
+   "head": "cc36913031f18806c90e0a0437a2e33023168dbb",
+   "branch": "claude/project-thread-92drbm",
+   "updatedAt": "2027-01-02T00:28:54Z",
+   "createdAt": "2026-12-29T08:57:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
+   }
+  },
+  {
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3f9f366512ae093329b60d17c50fcacdc06b30da",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2027-01-02T00:25:18Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22704,
    "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
    "stage": "draft",
@@ -114,24 +159,6 @@
    "createdAt": "2026-12-27T11:14:14Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21168,
-   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4e215aca28080ce1e761f935d5c5f04c59b83b4e",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2027-01-02T00:11:52Z",
-   "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20351,
@@ -590,27 +617,6 @@
    "createdAt": "2027-01-01T13:45:04Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22392,
-   "title": "conjecture lot (Bring worker): seven blocks restated on the owner's cards; colour-elliptic branch points simple in Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "2a7bbdf33f626290f4f01abc2c8feae53c159e03",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T13:37:47Z",
-   "createdAt": "2027-01-01T03:39:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22456,
@@ -1092,27 +1098,6 @@
    }
   },
   {
-   "number": 19940,
-   "title": "Correct def:chebyshev-torus-coefficients (owner card: broad meaning)",
-   "stage": "ready",
-   "labels": [],
-   "head": "64a6f91314a04c8977be9fb4faf8093c3bc60b6c",
-   "branch": "claude/chebyshev-torus-fix-2026-12-26",
-   "updatedAt": "2026-12-29T09:22:55Z",
-   "createdAt": "2026-12-26T13:36:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20395,
    "title": "Skein: restate the remaining (J) blocks in (H) (qou-8bxv, part 2)",
    "stage": "ready",
@@ -1148,21 +1133,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21508,
-   "title": "Page: clock version of Huygens for the q-spiral",
-   "stage": "draft",
-   "labels": [],
-   "head": "cc36913031f18806c90e0a0437a2e33023168dbb",
-   "branch": "claude/project-thread-92drbm",
-   "updatedAt": "2026-12-29T08:57:33Z",
-   "createdAt": "2026-12-29T08:57:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
    }
   },
   {
@@ -1553,24 +1523,6 @@
    "createdAt": "2026-12-26T21:57:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20445,
-   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
-   "branch": "claude/project-thread-rordpb",
-   "updatedAt": "2026-12-27T05:58:51Z",
-   "createdAt": "2026-12-27T04:35:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
-   },
-   "preview": "claude-project-thread-rordpb"
   },
   {
    "number": 20017,
