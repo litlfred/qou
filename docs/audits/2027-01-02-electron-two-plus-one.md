@@ -29,7 +29,7 @@ So the conflict is between two ways to read the same word: as an oriented link, 
 | `def:annular-particle-label`, `rem:lepton-boson-strand-label` | the electron winds three times round the axis, weight `3` | **real**: with one strand reversed the winding is `1`, and the class is not in the ring of the `A_m` with positive winding only |
 | `time-reversal-energy-barrier` | the oriented closure is the positive Hopf link and turns into the negative one | the signs exchange; the argument needs only that the two differ |
 | `electron-braid-closure-figure`, `pair-creation-energy`, `hydrogen-knot-structure-table1-data`, `physics-names-knot-operations-table-data`, `knot-periodic-table` | "positive Hopf link" | sign, wording only |
-| `prop:linking-does-not-fix-charge` | item 1 gives the leptons the linking sums `2, 2, 4` | signs: `-2, -2, -4`. The page also uses other muon and tau words than `def:lepton` |
+| `prop:linking-does-not-fix-charge` | item 1 gives the leptons the linking sums `2, 2, 4` | signs: `-2, -2, -4`. The page then used other muon and tau words than `def:lepton`, see section 4 |
 | `rem:chirality-trefoil-electron-positron` | writhe `+3`/`-3` and linking number `+1`/`-1` tell the electron from the positron | the linking signs exchange and the writhes become `-1`/`+1`; they still differ |
 | `def:lepton`, `tau-candidates-braid-closure-figure` | the linking number equals the generation | absolute value |
 | `lepton-number-categorical-properties`, `fundamental-particles-intro`, `electron-knot-example`, `intro-gg-hadron-highlights`, `metallic-character-knot-interpretation`, `hydrogen-partition-function` | "positive Hopf link" | sign, wording only |
@@ -51,19 +51,17 @@ If all three strands had hypercharge `y`, the electron and the antineutrino toge
 whether the word is read as an oriented link (section 2 applies) or as a word on `V` with separate hypercharges (then no row of section 2 is a conflict, and the pages only need to say that writhe and winding are
 taken on `V`).
 
-**Decided 2027-01-02.** Owner card answer, relayed by swarm manager #2, verbatim option *"On V, charge kept apart (Recommended)"*. `def:electron-knot` now says so, and seven pages link to it where they count linking, writhe or winding. So no row of section 2 is a conflict. Still open, for the
-owner:
+**Decided 2027-01-02.** Owner card answer, relayed by swarm manager #2, verbatim option *"On V, charge kept apart (Recommended)"*. `def:electron-knot` now says so, and seven pages link to it where they count linking, writhe or winding. So no row of section 2 is a conflict.
 
-- **`rem:beta-decay-skein-separation` puts the electron on one strand, strand 4,** and `def:beta-decay-skein` gives it three. Both hold if the fourth strand is the lepton strand whose partner is the antineutrino. With the antineutrino leaving read as a neutrino coming in, this strand is a neutrino before and an
-  electron after, as that page assumes. The electron's other two strands are then the second pair. Proposal, not applied. Before: "Put the nucleon on strands $1$ to $3$ and the electron on strand $4$." After: "Put the nucleon on strands $1$ to $3$ and, on strand $4$, the one of the electron's three strands whose
-  partner is the antineutrino; the electron's other two strands are the second pair and take no part in this coupling." That they take no part is a choice. They are joined to strand 4 by the electron's own word,
-  which this coupling does not contain.
-- **`prop:linking-does-not-fix-charge` uses `σ₁²σ₂⁻¹` for the muon and `σ₁⁴σ₂⁻¹` for the tau.** `def:lepton` has `σ₀⁴σ₁⁻¹` and `σ₀⁶σ₁⁻¹`. With those words the linking sums are `2, 4, 6` in place of `2, 2, 4`. The conclusion, that charge is not a function of the linking sum, rests on item 2 and not on item 1. The Lean
-  defines `muon` and `tau` as the page's words, so a change of the words changes these two definitions, `lepton_linkSums` and the first clause of the theorem together with the page.
+Two more pages are corrected by the owner's card answers of 2027-01-02 (relayed by swarm manager #2, all three options chosen):
+
+- **`rem:beta-decay-skein-separation`** (*"A: electron strand (Recommended)"*) had the electron on one strand, strand 4, and `def:beta-decay-skein` gives it three. Strand 4 is now the lepton strand whose partner is the antineutrino. With the antineutrino leaving read as a neutrino coming in, this strand is a neutrino
+  before and an electron after, as the page assumes. That the other two strands take no part in the coupling is stated as a choice.
+- **`prop:linking-does-not-fix-charge`** (*"B: muon and tau words (Recommended)"*) now has the muon and tau words of `def:lepton`. The linking sums are `2, 4, 6` in place of `2, 2, 4`. Page and Lean are changed together. The conclusion rests on item 2 and is the same.
 
 ## 5. Does an observation cost anything if it only conjugates?
 
-Decided 2027-01-02. Owner card answer, relayed by swarm manager #2, verbatim option *"Only the shift of q costs (Recommended)"*. The page is corrected along the lines below.
+Decided 2027-01-02. Owner card answer, relayed by swarm manager #2, verbatim option *"Only the shift of q costs (Recommended)"*. The page is corrected along the lines below. A second answer (*"C: cost of observing (Recommended)"*) adds the condition `δq > 0` to the sentence that the quantum energy cannot stay unchanged.
 
 - **Crossing energy gives the conjugation no cost.** `def:crossing-energy` is defined for braids and does not change under conjugation by braids. The result of an observation is in general not a braid, so it has no crossing energy at all. The conjugation changes no trace.
 - **The book already has a cost elsewhere.** An observation has two data, the direction `w` and the shift `δq` of the parameter. `observation-energy` computes the cost from the shift alone: "The first-order shift is the observation cost", that is `δq · ∂S/∂q`.
