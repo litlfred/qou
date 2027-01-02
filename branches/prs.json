@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:05:44Z",
- "generatedBy": "preview-index.yml run 53307862739",
+ "generatedAt": "2027-01-02T14:10:40Z",
+ "generatedBy": "preview-index.yml run 53308423952",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -66,9 +66,9 @@
    "labels": [
     "preview"
    ],
-   "head": "e0caf28e159df0e7ba8d7dc6fe0291abc3d3571c",
+   "head": "967f289b587b83208a95bb5a01b36c1b3218500a",
    "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T14:04:15Z",
+   "updatedAt": "2027-01-02T14:06:20Z",
    "createdAt": "2027-01-02T12:39:13Z",
    "author": "litlfred",
    "thread": {
