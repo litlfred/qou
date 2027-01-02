@@ -28,6 +28,8 @@ Two readings of the manager are tested. **Shapes:** a surface of genus `g` has `
 5. **Still put in:** the two conditions above, genus 4, and everything that makes a strength out of the two numbers (section 7).
 6. **Other sources give only the number, or need more:** the shapes `3g-3` (section 6), points on two sheets (sections 3 and 5), least cost (section 5a). For `x³ = y⁵` the dilation of the cone gives eight uneven steps and no `[9]`.
 
+7. **Both numbers come from one row** of nine sorted, closed strands: the word of eight equal letters with the other one last has the share `1/(q[9][10])` (section 3c). This holds for every `n`. That light is this share is put in.
+
 This is the known reading by the chain (`coupling-as-chain-response`) with a better reason for its nine. It is not a new derivation.
 
 ## 3. Points (S1 to S3)
@@ -76,6 +78,39 @@ So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (scri
 - *The ninth loop* is not one of the short ones, and it runs through the disc that closes the hole. Its phase there is a further assumption (`coupling-as-chain-response`, item 6).
 
 **Other degrees, without judging.** The formula is `[2g+1][2g+2]`. If the surface is the fibre of `T(t, 2t-1)`, `g = (t-1)²`: `[3][4]`, `[9][10]`, `[19][20]` for `t = 2, 3, 4`. If it is spanned by the arrows of `N = 2t-1` letters, `g = N-1`: `[5][6]`, `[9][10]`, `[13][14]`. The two rules for the genus agree only at `t = 3` (and `t = 1`).
+
+## 3c. Both numbers from one row (added last; the question is the manager's)
+
+*Question:* `[9]` is the norm of one of the ten states of `Sym⁹ V`. Do both factors then come from one row of nine strands? *Yes, as a share.*
+
+Take `n` strands `V`, sorted (least cost), and close them with the trace. Give `u` the weight `q` and `d` the weight `q⁻¹`. Divided by the whole `[n+1]`, every word of letters has a share, and the shares add to 1.
+
+> **The word `u…ud`, the other letter last, has the share `1/(q[n][n+1])`.**
+
+*Proof.* Closing the last strand of `n` sorted strands leaves `n-1` sorted strands (up to the factor). So the first `n-1` letters are all `u` with the share `q^(n-1)/[n]`. All `n` letters are `u` with the share `q^n/[n+1]`. The difference is the word `u…ud`:
+`q^(n-1)/[n] - q^n/[n+1] = (q^(n-1)[n+1] - q^n[n])/([n][n+1]) = q⁻¹/([n][n+1])`, since `[n+1] - q[n] = q^(-n)`. ∎ (Script: all words, `n ≤ 10`, at one value of `q`.)
+
+So the two rows are still there, as "the first `n-1` strands" and "all `n`", but inside *one* row. It is also the product of the state with one letter different, `q^(n-2)/[n+1]`, and the share of the last place in it, `q^(-(n-1))/[n]`.
+
+- **No free norm.** The share is a diagonal entry of the projector on the sorted strands. It does not change if the letters are rescaled.
+- **No free direction.** If the last strand is the one that is closed first, the order of the entries and the weights of the closing belong together.
+- **The factor `q` is the choice of the word.** `u…ud` gives `q⁻¹`, `d…du` gives `q`, `du…u` gives `q^(2n-3)`. So "`q` or `1/q`" becomes "which letter is the different one": `q⁻¹` if it is the letter of weight `q⁻¹`. The word is not singled out by its share: for each `n > 2` one more word has the same one (script, `n = 3, 9`).
+- **Only for `V`.** For three letters the whole is `[n+1][n+2]/[2]`.
+
+**One closed diagram with the value `[n][n+1]`?** Any map on the sorted strand that respects `V` is a number. So its closure is this number times `[n+1]`, and the question is only where the number `[n]` comes from.
+
+| Candidate | Value |
+|---|---|
+| sorted strands, closed | `[n+1]` |
+| take one strand out, put it back at each place with a factor `q` for each crossing, sort, close | `q^(n-1)[n][n+1]` |
+| the same, divided by the number of ways | `[n+1]` |
+| one letter changed and changed back, `EF`, closed | `q[2]²` for `n = 2`, so not `[n][n+1]` |
+| norm of the state with `k` letters different | `[n choose k]` |
+| loops of `n` and `n+1` linked once | `[n(n+1)]` up to sign |
+
+The second line is a sum of `n` diagrams and has the right value, up to a power of `q`. But its factor `[n]` comes from counting the places without dividing by them. The share needs no such choice, so I prefer it.
+
+**What it changes.** The comparison of two rows is gone, and so are the free end and the ninth loop: eight loops, nine strands. **What it puts in:** the nine strands are strands `V`, sorted and closed by the trace, and light belongs to this one word. The page `stationary-measure-is-pivotal-trace` has the trace as a probability, but for strands that are *not* sorted. In the reading of draft #23043 `d` is the neutral letter. Then the word has eight charged letters and one neutral, and not one charged letter. I know no page that picks it. It was found with the target known, among `2ⁿ` words.
 
 ## 3b. Two pictures of the manager, tested (parts eight and nine)
 
@@ -174,6 +209,8 @@ For the loops in a row, in the order of the steps:
 6. The factor in front, `q` or `1/q`.
 7. This number is the strength of light.
 
+**With section 3c** it is six: 1; 2 with one disc; 3; the nine strands are `V`, sorted and closed by the trace; the word `u…ud`; and 7, the number is the strength of light. Items 4 to 6 are replaced by the two about the strands and the word. This is a trade and not a proof: the new premises are on no page either.
+
 Seven. The page `coupling-as-chain-response` also lists seven. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops, nine places and the second length follow from 1 to 3, and no longer from "a longest chain of shortest loops" and "add one loop". What is not touched: 4 to 7.
 
 ## 8. Checks and limits
@@ -182,5 +219,5 @@ Seven. The page `coupling-as-chain-response` also lists seven. The flip note has
 - The map in section 3a is linear algebra (Cauchy and Binet); the determinant itself is `chainDet_geom` in Lean. I did not search whether a page already has the places.
 - By hand: the argument on the constant step, sections 4 and 5, the cutting loops.
 - The map in section 6 uses Klein's form `xy(x¹⁰ + 11x⁵y⁵ - y¹⁰)`. It splits the forms of degree 6 into 3 + 4. That the 3 is the second one and not `Sym² V` is standard (spin 3 under the icosahedral group is `3' + 4`).
-- The note was first written before the manager's third message. Sections 2, 3a, 5a and 7 are from after it.
+- The note was first written before the manager's third message. Sections 2, 3a, 3b, 3c, 5a and 7 are from after it.
 - **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993; argument in 5a); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.
