@@ -24,6 +24,13 @@ G3  q-symmetrisation. Deform with U_q(sl2)_spin x U_q(sl2)_flavour and the braid
     scope-(a) obstruction to deriving [3]_q from the strands with these data.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 from pathlib import Path
@@ -215,7 +222,7 @@ def _main() -> int:
         "G2_classical_SU6": {"fermi": str(fermi), "g_A_SU6": str(gt)},
         "G3_braid_eigenvalues_on_spin_flavour_pairs": {k: {"expr": v, "at_q0": ev(v)} for k, v in eig.items()},
     }
-    WITNESS.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    WITNESS.write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, default=str) + "\n")
     print(json.dumps(out, indent=1, default=str))
     return 0
 

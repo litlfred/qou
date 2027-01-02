@@ -1,9 +1,17 @@
-The local archimedean realisation functor $\tau_\infty \colon \widehat{\mathbb{Z}[q]} \to \mathbb{C}[\![q-1]\!]$ acts on the Habiro-ring volume. The global :refterm[archimedean realization functor]{#archimedean-realization-functor} $\mathcal{R}_{\mathrm{top}} \colon \widehat{\mathcal{M}} \to \mathbb{R}$ evaluates the motivic volume class. 
+One would like to read the hyperbolic volume of a knot as the archimedean value of an algebraic object in the
+Habiro ring. For the figure-eight knot this works, in two steps.
 
-Conjecturally, for every QOU braid $\beta$, the archimedean value of the Habiro-ring volume and the topological realization of the motivic volume coincide with the hyperbolic volume:
+- *Algebraic.* The Nahm equation of the Habiro summand gives the class $2[\zeta_6]$ in the Bloch group of
+  $\mathbb{Q}(\sqrt{-3})$. This is [proved](#meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class).
+- *Archimedean.* The regulator, the Bloch–Wigner function $D$, sends this class to
+  $2D(e^{i\pi/3}) = \mathrm{Vol}(4_1)$.
 
-$$
-  \mathrm{ev}_{q \to 1}\bigl(\tau_\infty(-\mathrm{Li}_2^q(-V_0(\beta)))\bigr) = \mathcal{R}_{\mathrm{top}}\bigl(\mu(\beta)\bigr) = V_{\mathrm{hyp}}(K_\beta).
-$$
+For a general braid $\beta$ there is no such statement here. It would need a class $\mu(\beta)$ constructed from the
+braid, and a Habiro-ring value $V_0(\beta)$ whose :refterm[archimedean
+realization]{#archimedean-realization-functor} $-\mathrm{Li}_2(-V_0(\beta))$ could be compared with the volume of
+the closure. Neither is constructed. Without a construction the equality is empty: $-\mathrm{Li}_2(-x)$ takes
+every value in $[0,\infty)$ for $x \ge 0$, so some $V_0$ always fits.
 
-For the figure-eight knot the conjecture factors in two steps. The first is algebraic and proved: the Nahm equation of the Habiro summand gives the class $2[\zeta_6]$ in the Bloch group of $\mathbb{Q}(\sqrt{-3})$ ([pre-Archimedean figure-eight class](#meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class)). The second is the archimedean regulator: $\mathrm{Vol}(4_1) = 2D(e^{i\pi/3})$.
+The precise open question in this direction is the [volume conjecture](#conj:kashaev-volume-conjecture) of Kashaev
+and of Murakami and Murakami \cite{kashaev1997,murakami-murakami2001}, which compares the volume with the growth of
+the coloured Jones polynomial at roots of unity.

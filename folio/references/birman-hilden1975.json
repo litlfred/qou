@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birman-hilden1975",
+  "type": "article-journal",
+  "title": "Heegaard splittings of branched coverings of S^3",
+  "author": [
+    {
+      "family": "Birman",
+      "given": "Joan S."
+    },
+    {
+      "family": "Hilden",
+      "given": "Hugh M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "213",
+  "page": "315-352",
+  "DOI": "10.1090/S0002-9947-1975-0380765-8",
+  "URL": "https://doi.org/10.1090/S0002-9947-1975-0380765-8",
+  "note": "Cited for the Heegaard splitting of the double cover of the 3-sphere branched over a link in bridge position."
+}

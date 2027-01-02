@@ -591,16 +591,57 @@ theorem fieldMinus_mem_low {N : ℕ} {x : A} (hx : x ∈ low q N) : fieldMinus q
     · rw [zero_smul]; exact Submodule.zero_mem _
     · exact Submodule.smul_mem _ _ (monoA_mem_low q (by omega))
 
-theorem isUnit_jk_sq {k : ℕ} (hk : 0 < k) : IsUnit (jk ((q : K) * q) k) := by
+omit hq in
+/-- If every `1 + q² + ⋯ + q^{2k}` is a unit, so is every `1 + q⁻² + ⋯ + q^{−2k}`. -/
+theorem isUnit_jk_of_qSqNum (hN : ∀ k : ℕ, IsUnit (qSqNum q k)) {k : ℕ} (hk : 0 < k) :
+    IsUnit (jk (qi * qi) k) := by
+  obtain ⟨c, rfl⟩ : ∃ c, k = c + 1 := ⟨k - 1, by omega⟩
+  have h := jk_flip q (c + 1)
+  have e : jk ((q : K) * q) (c + 1) = qSqNum q c := by
+    simp only [jk, qSqNum, pow_mul, sq]
+  rw [e] at h
+  refine isUnit_of_mul_isUnit_right (x := (q : K) ^ (2 * (c + 1))) ?_
+  rw [h]
+  exact (q.isUnit.pow _).mul (hN c)
+
+omit hq in
+/-- Every quantum integer `1 + q⁻² + ⋯ + q^{−2(k−1)}`, `k > 0`, is a unit. -/
+def QuantumIntegersUnits : Prop :=
+  ∀ k : ℕ, 0 < k → IsUnit (jk ((((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K))) k)
+
+omit hq in
+variable {q} in
+theorem QuantumIntegersUnits.u (hJ : QuantumIntegersUnits q) {k : ℕ} (hk : 0 < k) :
+    IsUnit (jk (qi * qi) k) := hJ k hk
+
+omit hq in
+/-- It is enough that every `1 + q² + ⋯ + q^{2k}` is a unit. -/
+theorem quantumIntegersUnits_of_qSqNum (hN : ∀ k : ℕ, IsUnit (qSqNum q k)) :
+    QuantumIntegersUnits q := fun _ hk => isUnit_jk_of_qSqNum q hN hk
+
+omit hq in
+theorem isUnit_norm_of_jk (hJ : QuantumIntegersUnits q) {n k : ℕ} (hk : k ≤ n) : IsUnit (norm q n k) := by
+  refine (IsUnit.prod_iff).2 fun l hl => ?_
+  have := mem_range.1 hl
+  exact ((q.isUnit.pow l).mul (q.isUnit.pow l)).mul ((hJ.u (by omega)).mul (hJ.u (Nat.succ_pos l)))
+
+theorem quantumIntegersUnits_of_not_root : QuantumIntegersUnits q := fun _ hk => isUnit_jk q hq hk
+
+omit hq in
+theorem isUnit_jk_sq_of_jk (hJ : QuantumIntegersUnits q) {k : ℕ} (hk : 0 < k) : IsUnit (jk ((q : K) * q) k) := by
   have h := jk_flip q k
   refine isUnit_of_mul_isUnit_right (x := (q : K) ^ 2) ?_
   rw [← h]
-  exact (q.isUnit.pow _).mul (isUnit_jk q hq hk)
+  exact (q.isUnit.pow _).mul (hJ.u hk)
 
+theorem isUnit_jk_sq {k : ℕ} (hk : 0 < k) : IsUnit (jk ((q : K) * q) k) :=
+  isUnit_jk_sq_of_jk q (quantumIntegersUnits_of_not_root q hq) hk
+
+omit hq in
 /-- **The leading monomial.** `F'^i F^j α^n`, with `i, j ≤ n`, is a unit times an ordered monomial of
 degree `n`, plus monomials of lower degree. The monomial is `α^{n−i−j} β^j γ^i` if `i + j ≤ n`, and
 `δ^{i+j−n} β^{n−i} γ^{n−j}` otherwise. -/
-theorem raw_lead {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
+theorem raw_lead_of_jk (hJ : QuantumIntegersUnits q) {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
     ∃ u : K, IsUnit u ∧ raw q n i j -
       u • pbwMono q ((n : ℤ) - i - j, min j (n - i), min i (n - j)) ∈ low q n := by
   induction j with
@@ -608,7 +649,7 @@ theorem raw_lead {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
     refine ⟨(∏ l ∈ range i, (q : K) ^ l) * descFact (qi * qi) n i, ?_, ?_⟩
     · refine ((IsUnit.prod_iff).2 fun l _ => q.isUnit.pow l).mul ((IsUnit.prod_iff).2 fun l hl => ?_)
       have := mem_range.1 hl
-      exact isUnit_jk q hq (by omega)
+      exact hJ.u (by omega)
     · have hidx : (((n : ℤ) - i - (0 : ℕ), min 0 (n - i), min i (n - 0)) : MonoIdx) =
           (((n - i : ℕ) : ℤ), 0, i) := by
         refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp <;> omega
@@ -629,7 +670,7 @@ theorem raw_lead {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
         refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
       rw [e1, pbwMono_nat, fieldMinus_monoA, smul_add, smul_smul, ← sub_sub] at h1
       refine ⟨_, hu.mul (((q.isUnit.pow j).mul (q.isUnit.pow i)).mul
-        (isUnit_jk q hq (k := m + 1 + i) (by omega))), ?_⟩
+        (hJ.u (k := m + 1 + i) (by omega))), ?_⟩
       rw [e2, pbwMono_nat]
       have h2 := Submodule.add_mem _ h1 (Submodule.smul_mem (low q n) u
         (show (if i = 0 then 0 else (q : K) ^ j * qi ^ (i - 1) * jk ((q : K) * q) i) •
@@ -647,9 +688,14 @@ theorem raw_lead {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
           (-((m + 1 : ℕ) : ℤ), n - i, c) := by
         refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
       rw [e1, pbwMono_neg_nat, fieldMinus_monoD, smul_smul] at h1
-      refine ⟨_, hu.mul ((((q⁻¹).isUnit.pow c).mul (isUnit_jk_sq q hq (Nat.succ_pos c))).mul
+      refine ⟨_, hu.mul ((((q⁻¹).isUnit.pow c).mul (isUnit_jk_sq_of_jk q hJ (Nat.succ_pos c))).mul
         (q.isUnit.pow (n - i))), ?_⟩
       rwa [e2, pbwMono_neg_nat]
+
+theorem raw_lead {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
+    ∃ u : K, IsUnit u ∧ raw q n i j -
+      u • pbwMono q ((n : ℤ) - i - j, min j (n - i), min i (n - j)) ∈ low q n :=
+  raw_lead_of_jk q (quantumIntegersUnits_of_not_root q hq) hi hj
 
 /-- The indices `(n, i, j)` with `0 ≤ i, j ≤ n`. -/
 abbrev SpinIdx := Σ n : ℕ, Fin (n + 1) × Fin (n + 1)
@@ -669,11 +715,12 @@ omit hq in
 theorem spinTrunc_mono {M N : ℕ} (h : M ≤ N) : spinTrunc (K := K) q M ≤ spinTrunc q N :=
   Submodule.span_mono (Set.image_mono fun _ hx => lt_of_lt_of_le hx h)
 
+omit hq in
 /-- **The Peter–Weyl pieces are the pieces of the degree filtration.** -/
-theorem spinTrunc_eq_low (N : ℕ) : spinTrunc (K := K) q N = low q N := by
+theorem spinTrunc_eq_low_of_jk (hJ : QuantumIntegersUnits q) (N : ℕ) : spinTrunc (K := K) q N = low q N := by
   refine le_antisymm (Submodule.span_le.2 ?_) ?_
   · rintro _ ⟨⟨n, i, j⟩, hn, rfl⟩
-    obtain ⟨u, -, h⟩ := raw_lead q hq (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2)
+    obtain ⟨u, -, h⟩ := raw_lead_of_jk q hJ (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2)
     have hn : n < N := hn
     have hi := i.2
     have hj := j.2
@@ -692,7 +739,7 @@ theorem spinTrunc_eq_low (N : ℕ) : spinTrunc (K := K) q N = low q N := by
     | succ N ih =>
       rw [low, Submodule.span_le]
       rintro _ ⟨⟨a, b, c⟩, hi, rfl⟩
-      simp only [Set.mem_setOf_eq, pbwDeg] at hi
+      simp only [Set.mem_ofPred_eq, pbwDeg] at hi
       have ih' := ih.trans (spinTrunc_mono q (Nat.le_succ N))
       rcases Nat.lt_or_ge (a.natAbs + b + c) N with h | h
       · exact ih' (pbwMono_mem_low q h)
@@ -704,23 +751,30 @@ theorem spinTrunc_eq_low (N : ℕ) : spinTrunc (K := K) q N = low q N := by
               Prod.ext (by simp only; omega) (Prod.ext (by simp only; omega) (by simp only; omega))⟩
           · exact ⟨N - b, N - c, by omega, by omega,
               Prod.ext (by simp only; omega) (Prod.ext (by simp only; omega) (by simp only; omega))⟩
-        obtain ⟨u, ⟨u, rfl⟩, hlow⟩ := raw_lead q hq hi' hj'
+        obtain ⟨u, ⟨u, rfl⟩, hlow⟩ := raw_lead_of_jk q hJ hi' hj'
         rw [e] at hlow
         have hraw : raw q N i j ∈ spinTrunc (K := K) q (N + 1) := by
           have h := Submodule.smul_mem _ (norm q N i)
             (spinCoeff_mem_spinTrunc (K := K) q (Nat.lt_succ_self N) hi' hj')
-          rwa [spinCoeff, smul_smul, Ring.mul_inverse_cancel _ (isUnit_norm q hq hi'), one_smul] at h
+          rwa [spinCoeff, smul_smul, Ring.mul_inverse_cancel _ (isUnit_norm_of_jk q hJ hi'), one_smul] at h
         have h1 := Submodule.sub_mem _ hraw (ih' hlow)
         rw [sub_sub_cancel] at h1
         have h2 := Submodule.smul_mem _ ((u⁻¹ : Kˣ) : K) h1
         rwa [smul_smul, Units.inv_mul, one_smul] at h2
 
+theorem spinTrunc_eq_low (N : ℕ) : spinTrunc (K := K) q N = low q N :=
+  spinTrunc_eq_low_of_jk q (quantumIntegersUnits_of_not_root q hq) N
+
+omit hq in
 /-- **Completeness**: the matrix coefficients of all spins span `O_q(SU(2))`. -/
-theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = ⊤ := by
+theorem span_spinCoeff_of_jk (hJ : QuantumIntegersUnits q) : Submodule.span K (Set.range (spinFamily (K := K) q)) = ⊤ := by
   rw [eq_top_iff, ← pbwMono_span q, monoSpan, Submodule.span_le]
   rintro _ ⟨i, rfl⟩
-  have h := (spinTrunc_eq_low q hq (pbwDeg i + 1)).ge (pbwMono_mem_low q (Nat.lt_succ_self _))
+  have h := (spinTrunc_eq_low_of_jk q hJ (pbwDeg i + 1)).ge (pbwMono_mem_low q (Nat.lt_succ_self _))
   exact Submodule.span_mono (Set.image_subset_range _ _) h
+
+theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = ⊤ :=
+  span_spinCoeff_of_jk q (quantumIntegersUnits_of_not_root q hq)
 
 /-- The matrix coefficients are linearly independent, by orthogonality. -/
 theorem linearIndependent_spinFamily : LinearIndependent K (spinFamily (K := K) q) := by

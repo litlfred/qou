@@ -224,6 +224,24 @@
         "reviewed_sha": "fb23f09cdd2ac928c1b11c34897df5f683e11fc8",
         "evidence": "One long noun chain ('the Gauss-Calugareanu-White-Fuller linking integrand reads that direction through unit tangents per unit arc length') but it parses aloud; rest is short-clause."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a5e0d92dece",
+          "ts": "2bb3ed3b18a8",
+          "lean": "793569c76ae4",
+          "lean_statement": "0554b3bbb7e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c0f70d6bdff8497a26929409b5a8df35d505dae",
+        "evidence": "Independent review 2027-01-02: the three items are the three parts of linking_normalization."
+      }
     ]
   }
 }

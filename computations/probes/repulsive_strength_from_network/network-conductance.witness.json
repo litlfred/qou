@@ -1,5 +1,4 @@
 {
- "scriptFile": "network_conductance_probe.py",
  "cands": {
   "K_2": "1.0",
   "K_3": "1.5",
@@ -42,5 +41,13 @@
   "N4_fcc_max_below_10": true
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "pure graph-conductance combinatorics; never reads q0"
+ "q0AnchorReason": "pure graph-conductance combinatorics; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:40.974673+00:00",
+ "scriptFile": "network_conductance_probe.py",
+ "scriptHash": "893e82d1b8ed",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -1,5 +1,4 @@
 {
- "scriptFile": "kappa_derivation_probe.py",
  "q0Anchor": "proton",
  "q0AnchorReason": "evaluates the crossing logarithm at the proton pin Q_50_DIGIT_STR",
  "preregistration": "PREREGISTRATION_I_kappa_derivation.md",
@@ -85,5 +84,14 @@
    "pass": true,
    "detail": "-297.483992193"
   }
- ]
+ ],
+ "scriptFile": "kappa_derivation_probe.py",
+ "scriptHash": "05491d8cac06",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:57.560042+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

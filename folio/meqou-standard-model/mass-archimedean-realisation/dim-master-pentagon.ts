@@ -1,23 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:dim-master-pentagon",
-  title:
-    "Ding–Iohara–Miki master Pentagon as unified ancestor of Macdonald + $q$-dilog Pentagons",
-  lean: {
-    ref: "qou:QOU.BraidsAndKnots.DimMasterPentagon",
-    validation: "not_checked",
-  },
+export default proposition({
+  label: "prop:dim-master-pentagon",
+  renamedFrom: ["conj:dim-master-pentagon"],
+  title: "The master pentagon in the Ding–Iohara–Miki algebra",
+  provedIn: { cite: "hu2025-skein-pentagon", locator: "Theorem 2.12 and Remark 2.13" },
+  tracking: ["qou-hu24"],
+  lean: { ref: "qou:QOU.BraidsAndKnots.PentagonSpecialisation.transport", validation: "not_checked" },
   uses: [
-    "meqou-foundations:prop:macdonald-hook-content-telescope",
-    "prop:pachner-pentagon-borromean",
-    "prop:borromean-bloch-group-element",
-  ],
-  cites: [
-    "ding-iohara1997",
-    "miki2007",
-    "feigin-hashizume2009",
-  ],
+    "meqou-foundations:def:q-dilogarithm",
+    ],
+  cites: ["hu2025-skein-pentagon", "zenkevich2023", "garsia-mellit2016", "ding-iohara1997", "miki2007", "feigin-hashizume2009"],
   tags: [
     "tier:S",
     "dim-algebra",
@@ -25,11 +18,9 @@ export default conjecture({
     "duality-d17",
     "macdonald",
     "q-dilogarithm",
-    "research-grade",
-    "axiom-class",
-    "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to cited proposition. The old sentence spoke of each operational pentagon flavour, which was not defined. The page now states the identity of Zenkevich (2023, Conjecture 1), proved by Hu (arXiv 2401.10817v2, Theorem 2.12 and Remark 2.13), who also credits an independent proof by Nakamura. The Lean reference is the formal step that a map respecting products carries a pentagon to a pentagon (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     {
       kind: "caveat",
       date: "2026-11-24",

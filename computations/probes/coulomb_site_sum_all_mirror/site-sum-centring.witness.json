@@ -1,5 +1,4 @@
 {
- "scriptFile": "centring_probe.py",
  "id": "coulomb-site-sum-centring",
  "prereg": "PREREGISTRATION-centring.md",
  "q0_anchor": "proton",
@@ -349,8 +348,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:53.213250+00:00",
+ "computedAt": "2027-01-02T11:48:41.717014+00:00",
  "scriptFile": "centring_probe.py",
- "scriptHash": "36771d782edb",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "17d3a8c76165",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0
 }

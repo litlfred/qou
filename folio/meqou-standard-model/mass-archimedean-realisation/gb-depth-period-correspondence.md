@@ -54,24 +54,25 @@ $n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
 part of the weight-$n$ periods spanned by classical polylogarithms and their
 products.
 
+**What is known.** For $n = 1$ the number-theoretic input of sharpness is classical: $\log 2$ is transcendental by Lindemann, and
+Baker's theorem gives the independence over $\overline{\mathbb{Q}}$ of logarithms of algebraic numbers that are
+independent over $\mathbb{Q}$. For $n \ge 2$ sharpness is open. Not even the irrationality of most of the values is
+known.
+
+**An open point in the inclusion.** The filtration contains $\exp_q$. Its classical values at algebraic numbers
+other than $0$ are transcendental, and $e$ is not expected to be a period. So the inclusion can hold only if
+$\tau_{\mathrm{arch}}$ does not produce such values from $\exp_q$, and this has to be part of the definition.
+
 **Structural content of the statement**
 
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper ([Uniqueness of the categorical Laplace transform](#meqou-foundations:prop:categorical-laplace-unique),
 [`q-resolvent`](#meqou-foundations:def:q-resolvent)) does exactly this for $\mathcal{H}_q$.
-What it does *not* yet pin down is **which algebraic relations on
-$\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
-present conjecture supplies the structural answer:
-
-- A relation $R(g_1,\dots,g_m) = 0$ among grouplikes survives
-  $\tau_{\mathrm{arch}}$ iff *all $g_i$ live in the same depth $G^{(n)}$
-  and the relation is an algebraic identity in the cellular structure of
-  $H_n(q)$* (provable over $\mathbb{Z}[q^{\pm 1}]$).
-- A relation that crosses depth or invokes a transcendental
-  identity among periods (e.g. the Bloch–Wigner 5-term relation,
-  hyperbolic gluing equations) is an **archimedean accident**: it
-  holds only in $\mathbb{R}$, not over $\mathcal{H}_q$ generically.
+An algebraic identity over $\mathbb{Z}[q^{\pm 1}]$ holds in every realisation. A further question, not part of the
+conjecture, is which relations among the real values come from relations in $\mathcal{H}_q$. Identities that look
+archimedean can have such a source. The five-term relation of the dilogarithm is the limit $q \to 1$ of a
+[pentagon that holds for generic $q$](#prop:dim-master-pentagon).
 
 **Surreal envelope**
 

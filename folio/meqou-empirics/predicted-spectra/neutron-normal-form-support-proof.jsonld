@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-neutron-normal-form-support",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:neutron-normal-form-support",
+  "kind": "proof",
+  "title": "Proof of the neutron normal form",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-neutron-normal-form-support",
+    "papers/meqou-empirics/blocks/conj-optimal-normal-form-valley-coefficients"
+  ],
+  "leanRef": "qou:QOU.Molecular.NeutronSupport.neutron_normal_form_support",
+  "leanVerified": true,
+  "text": "neutron-normal-form-support-proof.md",
+  "provenance": "authored"
+}

@@ -1,5 +1,5 @@
 /-
-# conj:archimedean-realisation-volume-compatibility — the motivic-realization coincidence, as a §3b class
+# rem:archimedean-realisation-volume-compatibility — the motivic-realization coincidence, as a §3b class
 
 **This file REFRAMES a placeholder; it does NOT prove the volume conjecture and does NOT close any
 gate** (AGENTS.md §"Axiomatization is NOT a Proof"). The previous body was the vacuous placeholder
@@ -41,7 +41,7 @@ set_option linter.dupNamespace false
 
 namespace QOU.Archimedean.RealisationVolumeCompatibility
 
-/-- **conj:archimedean-realisation-volume-compatibility (§3b class).** A QOU volume datum on a type
+/-- **rem:archimedean-realisation-volume-compatibility (§3b class).** A QOU volume datum on a type
 of braids carries **two distinct realizations** — the local archimedean realization `tauInfty` (the
 Habiro-ring `q₀`-evaluation `τ_∞`) and the topological / motivic realization `Rtop` — together with
 the hyperbolic volume `Vhyp`. The content (`compat`) is the **motivic coincidence**: both
