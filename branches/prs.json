@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:00:59Z",
- "generatedBy": "preview-index.yml run 53307156079",
+ "generatedAt": "2027-01-02T14:05:44Z",
+ "generatedBy": "preview-index.yml run 53307862739",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,23 @@
  },
  "prs": [
   {
+   "number": 22870,
+   "title": "Draft: bind V and W to the line L in S1",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e0caf28e159df0e7ba8d7dc6fe0291abc3d3571c",
+   "branch": "claude/strands-bound-to-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T14:04:15Z",
+   "createdAt": "2027-01-02T12:39:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
    "number": 22823,
    "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
    "stage": "ready",
@@ -74,23 +91,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22870,
-   "title": "Draft: bind V and W to the line L in S1",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "e0caf28e159df0e7ba8d7dc6fe0291abc3d3571c",
-   "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T13:27:31Z",
-   "createdAt": "2027-01-02T12:39:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
