@@ -1,4 +1,4 @@
-**Conjecture.** *Beyond order $\alpha(Z\alpha)^5$, the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval receives the recoil, self-energy, vacuum-polarisation, two-loop and finite-size contributions of the standard bound-state theory, with the coefficients published in the CODATA 2010 evaluation \cite{codata2010}. These coefficients fall into two kinds:*
+Beyond order $\alpha(Z\alpha)^5$, the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval receives the recoil, self-energy, vacuum-polarisation, two-loop and finite-size contributions of the standard bound-state theory, with the coefficients published in the CODATA 2010 evaluation \cite{codata2010}. These coefficients fall into two kinds:
 
 1. *closed-form coefficients, built from rational numbers, $\pi$, $\ln 2$, $\zeta(3)$ and the digamma function;*
 2. *tabulated coefficients, known only as numbers from all-order or numerical calculations, for example*
@@ -6,7 +6,7 @@ $$
 G_{\mathrm{SE}}(2S) - G_{\mathrm{SE}}(2P_{1/2}) \approx -30.21165 .
 $$
 
-The conjecture does not derive these coefficients from the model. It names them, so that any comparison built on them says what it rests on. Here $l = \ln 2$ and $\gamma$ is Euler's constant. The closed-form coefficients are stated at $n = 2$, together with the relation $\psi(2) + \gamma = 1$. From them it follows that
+They are quoted from the literature, not derived from the model. They are named here so that any comparison built on them says what it rests on. Here $l = \ln 2$ and $\gamma$ is Euler's constant. The closed-form coefficients are stated at $n = 2$, together with the relation $\psi(2) + \gamma = 1$. From them it follows that
 
 $$
 180\,(A_{61}(2S) - A_{61}(2P_{1/2})) = 320 + 960\,l ,

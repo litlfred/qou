@@ -21,7 +21,7 @@ rational function. `litCut w` is the jump read off the published electron factor
 
 Archimedean step: T3 realStateCut_eq_litCut
 
-LaTeX label: `conj:lamb-self-energy-real-state`
+LaTeX label: `thm:lamb-real-state-cut`
 
 -- Ref: [eides-grotch-shelyuto2001-light-hydrogenlike] electron factor of order `α(Zα)⁵`
 -/

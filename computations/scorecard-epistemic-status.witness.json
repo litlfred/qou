@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T09:28:14.410522+00:00",
-  "commitSha": "297fffc9ea067723aa61b02d93f66e55ea27d99e",
+  "computedAt": "2027-01-02T10:08:39.740037+00:00",
+  "commitSha": "5685c67085d3afa6059ea89c9ae607f05a0478da",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "eb3c64e38c5c",
-  "scriptCommitSha": "b7c871c8045549284e39d476385b4afc685255eb",
+  "scriptHash": "c3bb81de814b",
+  "scriptCommitSha": "3c2c57371811d26bb519772ba11009e67d5a3d2a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -33,10 +33,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -259,7 +257,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "depends_on": [
           {
             "row": "m_p",
@@ -291,7 +289,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -838,7 +836,7 @@
             "label": "conj:hbar-derivative-reading",
             "md": "folio/meqou-empirics/observations/hbar-derivative-reading.md",
             "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
-            "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared"
+            "title": "The muon mass relation reads the limiting hbar-slope of Kashaev's sequence"
           }
         ],
         "rests_on": [
@@ -1007,12 +1005,6 @@
         "basis_excerpt": "theorem lamb_higher_order_closed_form_identities",
         "gloss": "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop and finite size (model r_E^p); closed-form A_{61}, B_{62}, B_{40} identities and exact Euler-gamma cancellation are unconditionally discharged in Cluster2BCQEDKashaevAndStructuralDischargeBridge, isolating the minimal continuum leaf LambHigherOrderContinuumQEDLeaf (and TabulatedLambCoefficients)",
         "conjectures": [
-          {
-            "label": "conj:lamb-higher-order-terms",
-            "md": "folio/meqou-empirics/observations/lamb-higher-order-terms.md",
-            "lean_ref": "qou:QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients",
-            "title": "The higher-order terms of the hydrogen Lamb shift"
-          },
           {
             "label": "conj:lamb-self-energy-real-state",
             "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
@@ -1241,7 +1233,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "rests_on": [
           "D1",
           "D2",

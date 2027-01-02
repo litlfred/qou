@@ -208,6 +208,22 @@
         },
         "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
         "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "9b6efecff511",
+          "ts": "de288a959a33",
+          "lean": "9f23b7226d7b",
+          "lean_statement": "1484a1813a38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
+        "evidence": "limit_shape gives weak convergence of shapeLaw (law of the rescaled rows or columns on the product space) to the Dirac measure at the geometric sequence, for 0 < q < 1 with rows and for q > 1 with columns. Lean counts rows from 0, the page from 1. The proof uses the same neighbourhood, the same bound 4q n/(1-q^2) and the same transposition. The fluctuation sentence and q = 1 are citations."
       }
     ],
     "proof-rater-strategy-clarity": [

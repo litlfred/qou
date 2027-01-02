@@ -17,7 +17,7 @@ chord between neighbours (`chordSlope`).
 
 Archimedean step: T2 tendsto_neg_sq_mul_chordSlope
 
-LaTeX label: `conj:hbar-derivative-reading`
+LaTeX label: `prop:hbar-slope-limit`
 -/
 
 set_option autoImplicit false

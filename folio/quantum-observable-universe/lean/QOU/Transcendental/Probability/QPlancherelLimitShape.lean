@@ -17,7 +17,7 @@ square error of all coordinates together is at most a constant times `n`
 
 Archimedean step: T3 tendsto_shapeLaw
 
-LaTeX label: `conj:q-plancherel-asymptotic-skeleton`
+LaTeX label: `thm:q-plancherel-asymptotic-skeleton`
 
 -- Ref: [feray-meliot2012] Theorem 1
 -/
@@ -167,5 +167,14 @@ theorem tendsto_columnShape {q : ℝ} (h1 : 1 < q) :
   simp only [Units.val_inv_eq_inv_val, Units.val_mk0] at this
   rw [div_mul_eq_mul_div, le_div_iff₀ h2, mul_comm]
   exact this
+
+/-- **The limit shape for `q ≠ 1`.** The statement of `thm:q-plancherel-asymptotic-skeleton`: rows
+for `q < 1`, columns for `q > 1`. -/
+theorem limit_shape {q : ℝ} (h0 : 0 < q) :
+    (q < 1 → Tendsto (shapeLaw h0 YoungDiagram.rowLen) atTop
+      (𝓝 (diracProba fun i => (1 - q) * q ^ i))) ∧
+    (1 < q → Tendsto (shapeLaw h0 YoungDiagram.colLen) atTop
+      (𝓝 (diracProba fun i => (1 - q⁻¹) * q⁻¹ ^ i))) :=
+  ⟨fun h1 => tendsto_rowShape h0 h1, fun h1 => tendsto_columnShape h1⟩
 
 end QOU.QPlancherelProcess

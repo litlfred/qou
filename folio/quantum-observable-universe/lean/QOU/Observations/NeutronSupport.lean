@@ -220,4 +220,12 @@ theorem neutrons_prefixClosed (m : ℕ) :
   have := below_desc (a := j) (by simpa [Perm.mul_apply, adjT] using hlt) hw
   rwa [mul_assoc, adjT_mul_self, mul_one] at this
 
+/-- **The neutron normal form.** The statement of `prop:neutron-normal-form-support`. -/
+theorem neutron_normal_form_support (m : ℕ) :
+    let c := normalForm (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1))
+      (nucleus (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) 0 m)
+    (∀ w, c w ≠ 0 ↔ Below ((pairs 0 m).map Prod.fst).reverse (normalPermEquiv m w)) ∧
+      PrefixClosed c ∧ c (emptyWord m) ≠ 0 ∧ ∀ i, c (letter i) ≠ 0 :=
+  ⟨neutron_ne_zero_iff m, neutrons_prefixClosed m⟩
+
 end QOU.Molecular.NeutronSupport

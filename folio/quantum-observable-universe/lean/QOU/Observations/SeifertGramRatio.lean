@@ -17,7 +17,7 @@ intersection form of the surface. On rank `r` and with `q = s²`,
 That the two knots have Seifert pairings with these determinants is classical and is a hypothesis
 here. Everything is over a commutative ring.
 
-LaTeX label: `conj:seifert-gram-jacobian`
+LaTeX label: `prop:seifert-gram-jacobian`
 -/
 
 set_option autoImplicit false
@@ -106,6 +106,26 @@ theorem prefactor_iff (q : Rˣ) (k : ℕ) {x y : R}
     rw [← alex29_inv q, ← alex35_inv q]
     linear_combination (q : R) ^ k * (q : R) ^ 16 * hy + (q : R) ^ 16 * hk
   rw [← hu.mul_left_inj, hx, ← hqk.mul_right_inj, e, ← pow_add, two_mul]
+
+/-- **The ratio, its value at `s = 1`, and the power of `q`.** The statement of
+`prop:seifert-gram-jacobian`. -/
+theorem seifert_gram_jacobian {M₁ M₂ : Type*} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
+    [Module R M₂] [Module.Free R M₁] [Module.Free R M₂] (h₁ : Module.finrank R M₁ = 8)
+    (h₂ : Module.finrank R M₂ = 8) {V₁ V₁' : M₁ →ₗ[R] M₁} {V₂ V₂' : M₂ →ₗ[R] M₂}
+    (a₁ : ∀ s : Rˣ, LinearMap.det ((s : R) ^ 2 • V₁ - V₁') = alex29 ((s : R) ^ 2))
+    (a₂ : ∀ s : Rˣ, LinearMap.det ((s : R) ^ 2 • V₂ - V₂') = alex35 ((s : R) ^ 2)) :
+    (∀ s : Rˣ, ((s : R) ^ 2) ^ 8 *
+        (LinearMap.det (gram s V₁ V₁') * LinearMap.det (gram s V₂ V₂')) =
+      alex29 ((s : R) ^ 2) * alex35 ((s : R) ^ 2)) ∧
+    LinearMap.det (gram 1 V₁ V₁') * LinearMap.det (gram 1 V₂ V₂') = 1 ∧
+    ∀ (q : Rˣ) (k : ℕ) (x y : R), x * (alex29 (q : R) * alex35 (q : R)) = (q : R) ^ k →
+      y * (alex29 ((q⁻¹ : Rˣ) : R) * alex35 ((q⁻¹ : Rˣ) : R)) = ((q⁻¹ : Rˣ) : R) ^ k →
+      IsUnit (alex29 (q : R) * alex35 (q : R)) →
+      (x = y ↔ (q : R) ^ (2 * k) = (q : R) ^ 16) := by
+  refine ⟨fun s => seifert_gram_ratio h₁ h₂ s (a₁ s) (a₂ s), ?_,
+    fun q k x y hx hy hu => prefactor_iff q k hx hy hu⟩
+  have h := seifert_gram_ratio h₁ h₂ 1 (a₁ 1) (a₂ 1)
+  simpa [alex29_one, alex35_one] using h
 
 end Ratio
 
