@@ -5,13 +5,13 @@ Let $n$ be a number of particle strands and $p$ a number of strand–antistrand 
 - *Spin:* spin has rank two and crosses by the mirror word. So for the quark strands the characters of the mirror word must be non-negative too, on the blocks with at most two rows. Lepton strands have no such condition.
 - *Cost:* the number of crossings, then the number of active pairs, then the :defterm[full-trace action]{#full-trace-action}, the smaller value first. The three are compared in that order.
 
-The full-trace action is the product of three quantum traces:
+The full-trace action is one quantum trace over the product of three kinds of labels, with a projector inserted. The word acts on each kind as follows:
 
-- over the colours of the quark strands, with the crossing scaled as in the [labelled mass](#meqou-standard-model:def:labelled-mass-trace);
-- over $V$ and $F$ of all strands, with the word itself;
-- over the spins of the quark strands, with the mirror word.
+- on the colours of the quark strands by itself, with the crossing scaled as in the [labelled mass](#meqou-standard-model:def:labelled-mass-trace);
+- on $V$ and $F$ of all strands by itself;
+- on the spins of the quark strands by its mirror word.
 
-The projector on the states with the given active pairs and with the colour singlet is inserted. On quark strands the framing factors of isospin and spin cancel. On lepton strands the framing is corrected as in the labelled mass. Dividing by the trace of the identity would change no comparison, since the number of strands is fixed.
+The projector is onto the states in which the inactive pairs are in the singlet, the active pairs are not, and the colours of all other strands together form a singlet. When no pair is active, the trace is the product of three traces. For a crossing of two quark strands the scales of isospin and spin cancel. All other crossings are scaled as in the labelled mass. There is no division by loops. Dividing by the trace of the identity on all strands, without the projector, would change no comparison for $q > 0$, since the numbers of quark strands and of lepton strands are fixed.
 
 With $p = 0$ this is the problem on the particle's own strands. That no strand is created, that $p$ is given, and that the three costs are compared in this order are choices, and so is the form of the action. In particular, "crossings first" is not derived: [least action with a price for each crossing](#prop:priced-least-action) gives crossings before action only when the price is high enough, and the price is an input.
 

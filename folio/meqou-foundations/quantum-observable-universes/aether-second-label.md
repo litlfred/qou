@@ -1,4 +1,4 @@
-Let $X$ be an object of a category, and let $I$ and $J$ be two more objects. For modules over a ring $R$ take $I = J = R$, so that a state is a vector of $X$ and a functional a linear form on it. A *state* of $X$ is a map $x \colon I \to X$ and a *functional* is a map $\varphi \colon X \to J$. Let $\pi(\varphi, x)$ be elements of a set that satisfy the relation by which [the aether](#thm:aether-as-observer-colimit) is built from matrix coefficients: for every $f \colon X \to X$
+Let $X$ be an object of a category, and let $I$ and $J$ be two more objects. A *state* of $X$ is a map $x \colon I \to X$ and a *functional* is a map $\varphi \colon X \to J$. For modules over a ring $R$ take $I = J = R$, so that a state is a vector of $X$ and a functional a linear form on it. Let $\pi(\varphi, x)$ be elements of a set that satisfy the relation by which [the aether](#thm:aether-as-observer-colimit) is built from matrix coefficients: for every $f \colon X \to X$
 
 $$
   \pi(\varphi \circ f,\; x) = \pi(\varphi,\; f \circ x) .
