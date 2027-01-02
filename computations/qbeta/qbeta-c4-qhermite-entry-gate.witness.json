@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0 + mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:32:29.687690+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T14:19:28.968975+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "G1_cumulant_has_q1_pole",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 103,
+  "durationMs": 95,
   "computation": "qbeta-c4-qhermite-entry-gate",
   "scriptFile": "qbeta_c4_qhermite_entry_gate_probe.py",
   "scriptHash": "6fefae1ce899",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
