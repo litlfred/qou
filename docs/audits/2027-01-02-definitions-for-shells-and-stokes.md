@@ -1,8 +1,10 @@
 # Three missing definitions: shell condensation, the DT invariant, the BPS space
 
 Thread "Settle the Archimedean mass conjectures", 2027-01-02. It follows
-[the note on six open conjectures](2027-01-02-six-open-archimedean-conjectures.md). This is a proposal: no page of the paper
-is changed. The Lean is on this branch.
+[the note on six open conjectures](2027-01-02-six-open-archimedean-conjectures.md). **Outcome:** the owner
+chose "Yes, and keep shells open" (2027-01-02, 16:57Z). So section 2 and section 3 are on the pages, and the result of section 1 stands on two new pages beside
+the shell conjecture, which is unchanged. The new pages state section 1 by counting, with the unique filling in place of the vanishing of cohomology, and give the geometric form as a
+classical remark. The comparison with `det(4_1) = 5` stays on the Stokes page. In Lean, `triangulation_states` now proves the proposition of section 3 for any number of tetrahedra. The rest of this note is the proposal as it was made.
 
 | Conjecture | Proposed definition | What the conjecture becomes | Proved in Lean | Still open |
 |---|---|---|---|---|

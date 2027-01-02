@@ -17,6 +17,7 @@ characteristic of an explicit graded superspace, given by a basis.
   the index.
 * `figureEight`: the sum over the charges of the states of two tetrahedra. Every degree holds finitely many
   states, and the Euler characteristic is the index of the figure-eight knot and the series `S⁺₁₁`.
+* `glue`, `glue_euler`: the same for any number of tetrahedra, when only finitely many charges have a state below any bound.
 
 The frame matters. Without the change of frame, states with `m > 0` have degrees far below that of the index, which
 cancel, and the glued sum would have infinitely many states in one degree. So the space is a choice, and only its
@@ -412,5 +413,89 @@ theorem figureEight_euler :
     rw [figureEight, euler_sigma, ← FourOneIndex.sum_pairs_eq_rotIndex]
     simp only [euler_prod, tet_euler]
   exact ⟨h, fun j => (h _).trans (FourOneIndex.rotIndex_eq_stokes j)⟩
+
+/-! ### Any number of tetrahedra -/
+
+/-- The tensor product of the states of a list of tetrahedra with given charges. -/
+def tets : List (ℤ × ℤ) → Graded
+  | [] => parts 0
+  | p :: l => (tet p.1 p.2).prod (tets l)
+
+/-- The coefficients of the product of the indices of a list of tetrahedra. -/
+noncomputable def idx : List (ℤ × ℤ) → ℤ → ℤ
+  | [], k => if k = 0 then 1 else 0
+  | p :: l, k => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * idx l (k - c)
+
+theorem tets_low (l : List (ℤ × ℤ)) : (tets l).low = (l.map fun p => deg2 p.1 p.2).sum := by
+  induction l with
+  | nil => exact parts_low 0
+  | cons p l ih => change (tet p.1 p.2).low + (tets l).low = _; rw [tet_low, ih]; simp
+
+theorem tets_euler (l : List (ℤ × ℤ)) (k : ℤ) : (tets l).euler k = idx l k := by
+  induction l generalizing k with
+  | nil =>
+    rcases lt_trichotomy k 0 with h | h | h
+    · rw [idx, ite_eq_right h.ne]; exact euler_low _ (by rw [tets, parts_low]; exact h)
+    · subst h; rw [idx, ite_eq_left rfl]; exact (parts_euler 0 0).trans (by decide)
+    · rw [idx, ite_eq_right h.ne']
+      exact Finset.sum_eq_zero fun x hx => absurd (((parts 0).mem k x).1 hx) h.ne
+  | cons p l ih => simp only [tets, idx, euler_prod, tet_euler, ih]
+
+section Glue
+
+variable {Λ : Type} (c ε : Λ → ℤ) (p : Λ → List (ℤ × ℤ))
+  (hf : ∀ k : ℤ, {i | ((p i).map fun a => deg2 a.1 a.2).sum + c i ≤ k}.Finite)
+
+theorem glue_low (i : Λ) : ((tets (p i)).rescale 1 one_pos (c i) (ε i)).low =
+    ((p i).map fun a => deg2 a.1 a.2).sum + c i := by
+  change ((1 : ℕ) : ℤ) * (tets (p i)).low + c i = _
+  rw [tets_low]; simp
+
+include hf in
+theorem glue_bound : ∃ low : ℤ, ∀ i, low ≤ ((p i).map fun a => deg2 a.1 a.2).sum + c i := by
+  obtain ⟨b, hb⟩ := ((hf 0).image fun i => ((p i).map fun a => deg2 a.1 a.2).sum + c i).bddBelow
+  refine ⟨min b 0, fun i => ?_⟩
+  rcases le_or_gt (((p i).map fun a => deg2 a.1 a.2).sum + c i) 0 with h | h
+  · exact (min_le_left _ _).trans (hb ⟨i, h, rfl⟩)
+  · exact (min_le_right _ _).trans h.le
+
+/-- The states of glued tetrahedra: the direct sum over the charges `i` of the states of the tetrahedra
+`p i`, with the degree shifted by `c i` and the sign multiplied by `ε i`. -/
+noncomputable def glue : Graded :=
+  sigma (fun i => (tets (p i)).rescale 1 one_pos (c i) (ε i)) (glue_bound c p hf).choose
+    (fun i => by rw [glue_low]; exact (glue_bound c p hf).choose_spec i)
+    (fun k => by simp only [glue_low]; exact hf k)
+
+theorem glue_euler (k : ℤ) : (glue c ε p hf).euler k = ∑ᶠ i, ε i * idx (p i) (k - c i) := by
+  rw [glue, euler_sigma]
+  refine finsum_congr fun i => ?_
+  have h := euler_rescale (tets (p i)) 1 one_pos (c i) (ε i) (k - c i)
+  rw [tets_euler] at h
+  rw [← h]; congr 1; push_cast; ring
+
+end Glue
+
+/-- **The states of a triangulation.** No state of a tetrahedron lies below Garoufalidis's degree, and the
+Euler characteristic is the index. When only finitely many charges have a state below any bound, the glued
+states have the index sum as Euler characteristic. For the figure-eight knot this condition holds, and the
+Euler characteristic is the index of the knot and the series `S⁺₁₁`. -/
+theorem triangulation_states :
+    (∀ m e, (∀ x : (tet m e).State, deg2 m e ≤ (tet m e).deg x) ∧
+      ∀ k, (tet m e).euler k = tetCoeff m e k) ∧
+    (∀ {Λ : Type} (c ε : Λ → ℤ) (p : Λ → List (ℤ × ℤ))
+      (hf : ∀ k : ℤ, {i | ((p i).map fun a => deg2 a.1 a.2).sum + c i ≤ k}.Finite) (k : ℤ),
+      (glue c ε p hf).euler k = ∑ᶠ i, ε i * idx (p i) (k - c i)) ∧
+    (∀ k : ℤ, {a : ℤ × ℤ | deg2 a.1 a.2 + deg2 a.2 a.1 ≤ k}.Finite) ∧
+    (∀ k, figureEight.euler k = FourOneIndex.rotIndex k) ∧
+      ∀ j, figureEight.euler (2 * j) = cz (QCalculus.FigureEightStokesQSeries.stokesPlus ℤ).m00 j :=
+  ⟨fun m e => ⟨fun x => tet_low m e ▸ (tet m e).low_le x, tet_euler m e⟩,
+    fun c ε p hf k => glue_euler c ε p hf k,
+    fun k => by
+      have h := pairs_finite k
+      simp only [show ∀ a : ℤ × ℤ, ((tet a.1 a.2).prod (tet a.2 a.1)).low =
+        deg2 a.1 a.2 + deg2 a.2 a.1 from fun a => by
+          change (tet a.1 a.2).low + (tet a.2 a.1).low = _; rw [tet_low, tet_low]] at h
+      exact h,
+    figureEight_euler⟩
 
 end QOU.QBeta.TetrahedronStates

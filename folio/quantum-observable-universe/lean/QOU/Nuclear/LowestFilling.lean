@@ -15,6 +15,7 @@ occupy `n` different states.
   empty state lies below an occupied one.
 * `unique_iff_closed`: this set is unique exactly when `n` is the number of states in the first `K` shells,
   for some `K`.
+* `exists_unique_iff_closed`: there is exactly one set of `n` states of least energy exactly for these `n`.
 * `magic_iff`: for the seven capacities `2, 6, 12, 8, 22, 32, 44` these `n` are `0` and the seven magic numbers.
 
 The sets of least energy index the Schubert cells of the Grassmannian of `r`-dimensional subspaces of the
@@ -149,5 +150,27 @@ theorem magic_iff (n : ℕ) : (∃ K, n = closed capacity K) ↔ n = 0 ∨ n ∈
       · decide
       · revert n; decide
     exact this.imp fun _ h => h.2
+
+/-- Exactly one set of `n` states has the least energy if and only if `n` is a number of states of full shells. -/
+theorem exists_unique_iff_closed (E : Fin N → Γ) (hE : StrictMono E) (n : ℕ) :
+    (∃! S : Finset (Orbital d), S.card = n ∧ Lowest E S) ↔ ∃ K, n = closed d K := by
+  constructor
+  · rintro ⟨S, ⟨rfl, h⟩, hu⟩
+    exact (unique_iff_closed E hE S h).1 fun T hT hl => hu T ⟨hT, hl⟩
+  · rintro ⟨K, rfl⟩
+    obtain ⟨S, hS, hmin⟩ := exists_min_image (powersetCard (closed d K) (univ : Finset (Orbital d)))
+      (energy E) ⟨first d K, mem_powersetCard.2 ⟨subset_univ _, card_first K⟩⟩
+    have hc := (mem_powersetCard.1 hS).2
+    have h : Lowest E S := fun T hT =>
+      hmin T (mem_powersetCard.2 ⟨subset_univ _, hT.trans hc⟩)
+    exact ⟨S, ⟨hc, h⟩, fun T hT => (unique_iff_closed E hE S h).2 ⟨K, hc⟩ T (hT.1.trans hc.symm) hT.2⟩
+
+/-- **The fillings of least energy.** The criterion, the numbers with exactly one filling, and the seven
+capacities. -/
+theorem lowest_filling (E : Fin N → Γ) (hE : StrictMono E) :
+    (∀ S : Finset (Orbital d), Lowest E S ↔ ∀ x ∈ S, ∀ y ∉ S, E x.1 ≤ E y.1) ∧
+      (∀ n, (∃! S : Finset (Orbital d), S.card = n ∧ Lowest E S) ↔ ∃ K, n = closed d K) ∧
+      ∀ n, (∃ K, n = closed capacity K) ↔ n = 0 ∨ n ∈ MagicNumbers.magicSet :=
+  ⟨lowest_iff E, exists_unique_iff_closed E hE, magic_iff⟩
 
 end QOU.Nuclear.LowestFilling
