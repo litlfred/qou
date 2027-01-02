@@ -27,6 +27,8 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 
 ## 2. Answer in short
 
+*Part two, on the network with edge lengths and on whether the conductance is a property of `L`, starts at section 9. Its answer is in section 11.*
+
 **No derived ratio of two lengths, one of the charge line and one of light, was found. And in the book's own dimensions a length is not what is missing.**
 
 - The book has one unit of length, taken from a measured mass. Every other length is that unit times a pure number, or a number in a geometry whose size was set by hand.
@@ -50,8 +52,11 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | [Uniform sphere](../../folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md) | nuclear charge radius | ratio | chosen |
 | [Bag radius](../../folio/meqou-standard-model/eightfold-way/bag-pressure-balance-leaves-radius-free.md) | radius of a nucleon | free | proved free |
 | [Lattice of N64](../../folio/meqou-annexes/appendix-standard-model/bring-wall-lattice.md) | spacing `a` | unit | chosen, no value |
+| [Decay length on the lattice of N64](../../folio/meqou-annexes/appendix-standard-model/effective-action-details.md) | `q = e^(a/ξ)`, so `ξ/a = 1/ln q` | ratio | derived on the lattice; no page says which particle `ξ` belongs to |
 | [Bohr radius](../../folio/meqou-empirics/predicted-spectra/bohr-model-physical-scale.md) | `ħ/(mcα)` | ratio to the Compton length is `1/α` | rests on the hypothesis `κ = αħc` |
 | [H₂ bond length](../../folio/meqou-standard-model/molecular-construction/h2-bond-length-interpretation.md) | `q²` read as a length | ratio | a reading |
+| [Edge of the regular cells](../../folio/meqou-geometry-and-mass/q-geometry/q-cell-fcc-deficit-closed-form.md) | `2 ln q` in hyperbolic space | number | chosen edge, in units of the radius of curvature |
+| [Facets as capacitors](../../folio/meqou-foundations/braids-and-knots/facet-capacitor-reading.md) | edge `a` of the cells | unit | free; the page says that `ε` is not derived |
 | [Area of Bring's surface](../../folio/meqou-geometry-and-mass/q-geometry/hyperbolic-surface-harmonic-area-ratio.md) | `12π` at curvature −1 | number | derived, size set by curvature −1 |
 | [Closed geodesics of Bring's surface](../../folio/meqou-geometry-and-mass/brings-surface/bring-length-spectrum-traces.md) | the shortest and the next length | numbers, and their ratio | derived from a cited identification of the group |
 | [Link of Bring's cone](../../folio/meqou-geometry-and-mass/brings-surface/bring-cone-link-unit-tangent-bundle.md) | circle bundle with Euler number −6 | no length given | cited |
@@ -198,3 +203,89 @@ A and B are exchanged by `K → 1/(4π²K)`. Form A goes to 0 for `q → 1`, and
 - C1. Energy of a potential with values at the corners, linear on each tetrahedron. Expected: putting a new point into a tetrahedron and eliminating it changes nothing. Two tetrahedra against three: expected to differ.
 - C2. The same for a field on the edges, in four dimensions, with the energy volume times `F²`. Expected: a new point in a 4-simplex changes nothing. Three against three: expected to differ.
 - Any other result is reported as found.
+
+## 11. Answers of part two in short
+
+- **Is the conductance a property of `L`? No, not the ordinary one.** `L` gives the unit in which it is counted, because its charges are whole numbers. How many units there are belongs to the vacuum round `L`. The braiding is a property of `L`.
+- **Edge lengths can be put in, and `1/r` follows.** On the tetrahedra and octahedra the edge length then drops out of the force. What stays is the free constant `ε`.
+- **No law of a network fixes the scale of the conductances.** This is proved in Lean.
+- **If the ordinary conductance is zero, the charged world does collapse:** there is no light and no charge that can stand alone.
+
+## 12. The conductance and `L`
+
+**Textbook statement.** `α = Z₀/(2 R_K)`, the impedance of the vacuum over the quantum of resistance `h/e²`. So `α` is a ratio of two conductances, and no length is left over.
+
+**What `L` gives.** Charges are whole multiples of one charge. So a conductance has a natural unit, `e²/ħ`. In this unit the vacuum has the conductance `K = 1/(4πα)`.
+
+**What `L` does not give.** By P1, two models with the same `L` and different `K` are enough. Take the strands as they are, and add a network with the conductances `c`, or `t c`. No axiom S0 to S2 contains a conductance, so both are allowed (by hand, read from the axioms). Every network law holds for both (Lean, section 13).
+
+**The book's gyrator does not belong to `L`.** [The gyrator](../../folio/meqou-foundations/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.md) is the antisymmetric part of the cap of a strand with two states. `L` has one state, and a pairing on one state has no antisymmetric part (Lean, `no_gyrator_of_one_state`). I did not examine the pair of `L` and its dual.
+
+**No page ties the two conductances.** I found none that equates the conductance of the vacuum with the gyrator or with the braiding of `L`. Equality would be a new axiom. Section 10 has its formula.
+
+**The comparison.** P6 allows none here, because two forms are possible. The swarm manager asked for one, so I give both numbers, after the formulas were committed, and choose nothing by them. At the book's `q` and `c = 3/4`: form A gives `1/α ≈ 80.3`, form B gives `1/α ≈ 0.05`. Neither is the measured 137.0. So this axiom, in these two forms, is not a way to `α`.
+
+## 13. The scale of a network
+
+All of this is in [`NetworkScale.lean`](../../folio/quantum-observable-universe/lean/QOU/Electromagnetism/NetworkScale.lean), over any commutative ring. Multiply all conductances by a unit `t`.
+
+- Kirchhoff's law holds again, with all potentials divided by `t`. So all resistances are divided by `t`.
+- Eliminating inner points gives `t` times the old result. So **if re-gluing changes nothing at one scale, it changes nothing at any scale**.
+- The legs of Kennelly's star scale like the sides of the triangle.
+
+**The relation `xy + yz + zx = 1`** of [the triangle page](../../folio/meqou-geometry-and-mass/q-geometry/facet-stellar-area-split.md) survives only if `t² = 1`. So it looks like a law that fixes the scale. It is not: with conductances `k·cot` the sum is `k²`. The 1 on the right says that `k` was set to 1. The relation is about the angles of a triangle, and not about the vacuum.
+
+**In three dimensions and the clock** the same happens. Edge and face weights are lengths and areas times `K`, and each law is either without scale or contains `K` as a given number. The one condition that is different is duality, `K → 1/(4π²K)`. Its fixed point is `K = 1/(2π)`, so `α = 1/2`. This is known, and it is not the vacuum. I stop there.
+
+**Limit.** Sums over whole fluxes are not homogeneous in `K`. The Lean file says nothing about them.
+
+**Conductance 1 in the square of the Dirac operator.** [The page](../../folio/meqou-foundations/quantum-networks-and-entanglement/cellular-dirac-bridge.md) gets the weight 1 on every edge because it uses no weights. It says that a weighted network comes in by another codifferential. So the 1 is a choice. I found no page that gives it in units of `e²/ħ`.
+
+## 14. Edge lengths
+
+**They are in the book.** Cells with an edge `a` and facets with conductance `ε · area/gap` are on [the facet page](../../folio/meqou-foundations/braids-and-knots/facet-capacitor-reading.md), as a reading. Real edge lengths, dihedral angles and volumes are on several pages.
+
+**The force at long distance** (by hand, from two pages). Take the tetrahedra and octahedra of edge `a`. Put a point in each cell and the conductance `εa/√2` on each facet.
+1. Eliminate the tetrahedra. Each is a star with four equal legs, so it gives a quarter of a leg between every two of its octahedra. Two neighbouring octahedra share two tetrahedra, so their conductance is `εa/(2√2)`.
+2. The octahedra form the face-centred cubic lattice with neighbour distance `a`.
+3. [The page on Green functions](../../folio/meqou-standard-model/molecular-construction/lattice-green-function-decay.md), item 4, gives the potential of a unit charge at a distance `r`: **`1/(4πεr)`**.
+
+So `1/r` follows, and `a` drops out. `ε` is what is left, and the page says that it is not derived.
+
+**Re-gluing with edge lengths.** Exact check in fractions, one generic example each ([script](../../computations/probes/network_edge_lengths/regluing.py)). All four came out as written down before.
+
+| Move | Result |
+|---|---|
+| Potential: one tetrahedron into four by a new point | unchanged |
+| Potential: two tetrahedra into three | **changed** |
+| Edge field in four dimensions: one 4-simplex into five by a new point | unchanged |
+| Edge field in four dimensions: three into three | **changed** |
+
+*Why a new point changes nothing* (by hand). The field given by the outer values has a constant gradient, or a constant curvature, on the cell. It is also a field on the finer cells, and it already solves the inner equations. The energy is volume times a square, and volumes add.
+
+This uses the full energy of a linear field, and in the edge case the weights are not one number per face. It answers the checker's remark on [#22869](https://github.com/litlfred/qou/pull/22869): a weight with edge lengths can survive part of the moves and still have light. It does not survive all of them. And by section 13 the coefficient stays free in either case. I did not test the simpler rule "dual area over area" for each face.
+
+**The edge `2 ln q`** is measured in units of the radius of curvature. I found no page that joins this radius to the electron's length.
+
+## 15. If the ordinary conductance is zero
+
+| What happens at `K = 0` | Where it comes from |
+|---|---|
+| The equation of the field becomes `0 = J`. So only a vanishing current has a solution: no field of a charge, no `1/r`, no wave | Lean on main, `PairEnergy.no_quadratic_term` |
+| Only the meetings of `L` are left. They are phases, and [a line exerts no force](../../folio/meqou-foundations/one-strand-of-any-degree/strand-phase-force.md) | page |
+| Hydrogen has no levels. [The Bohr page](../../folio/meqou-empirics/predicted-spectra/bohr-model-from-scale-balance.md) needs a strength `κ`, and `κ ∝ 1/K` has no value here | page, and by hand |
+| Matter can induce a conductance | draft note on the strength at a length, [#22896](https://github.com/litlfred/qou/pull/22896), not on main |
+
+One warning on words: small `K` means a **strong** charge, because `α = 1/(4πK)`. So `K → 0` is not "no electricity". It is a field so soft that charges cannot be apart.
+
+**Does the existence of light bound `K`?** On a four-dimensional lattice with whole charges, yes. Light without mass exists when `K` is large enough ([Guth 1980](https://doi.org/10.1103/PhysRevD.21.2291); [Fröhlich and Spencer 1982](https://archives.ihes.fr/document/P_81_40.pdf)). For small `K` charges are confined. This is literature on that lattice theory and not a page of the book. I saw only abstracts and excerpts, and found neither paper in the library. It is an inequality for the coefficient on the lattice, and gives no value.
+
+**Atoms** give a second inequality. Dirac's ground level `mc² √(1 − α²)` is real only for `α ≤ 1`, so `K ≥ 1/(4π)`. This is textbook, for a point nucleus of charge 1.
+
+Nature satisfies the second inequality. The first has no number here to compare with.
+
+## 16. What part two does not show
+
+- It does not show that `K` can never be derived. It shows that no law of a network can do it, and that the strand axioms do not contain it.
+- The checks of re-gluing are single examples for the two negative results. For the two positive ones there is an argument by hand.
+- The product of strands and network in section 12 is read from the axioms and is not in Lean.
