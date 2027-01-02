@@ -25,6 +25,7 @@ Everything is over a commutative ring `K`.
 * `joinings_volume`: if the determinant is trivial it factors through the empty strand.
 * `volume_compress`: between such projections every process is an endomorphism of the empty strand.
 * `state_over_eq_under`: a state passes over and under every object alike.
+* `averages_inside_a_body`: these statements together, for a Hecke strand with units `r` and `q`.
 
 The symmetriser is the case `a ↦ -b`, `b ↦ -a` (`Letters.swap`).
 -/
@@ -272,5 +273,96 @@ theorem neutral_projection_over_eq_under {B : C} (v : B ⟶ 𝟙_ C) (u : 𝟙_ 
   rw [comp_whiskerRight, Category.assoc, Category.assoc, state_over_eq_under]
 
 end Neutral
+
+section Page
+
+open CategoryTheory MonoidalCategory MathlibExt.ForceOfAStrand
+
+universe v u w
+
+/-- `q^j (1 + q⁻² + ⋯ + q^(-2 j)) = [j + 1]`. -/
+theorem pow_mul_sum {K : Type*} [CommRing K] (q : Kˣ) : ∀ j : ℕ,
+    (q : K) ^ j * ∑ i ∈ Finset.range (j + 1), ((↑q⁻¹ : K) ^ 2) ^ i = qnum (q : K) ↑q⁻¹ (j + 1)
+  | 0 => by simp [qnum]
+  | j + 1 => by
+    have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+    rw [Finset.sum_range_succ', qnum, ← pow_mul_sum q j]
+    simp only [pow_succ ((↑q⁻¹ : K) ^ 2), ← Finset.sum_mul]
+    linear_combination (q : K) ^ j *
+      (∑ i ∈ Finset.range (j + 1), ((↑q⁻¹ : K) ^ 2) ^ i) * (↑q⁻¹ : K) * e
+
+/-- The factorial at `q⁻²` is `q^(-k (k - 1) / 2) [k]!`. -/
+theorem fact_inv_sq {K : Type*} [CommRing K] (q : Kˣ) (k : ℕ) :
+    fact ((↑q⁻¹ : K) ^ 2) k =
+      (↑q⁻¹ : K) ^ (k * (k - 1) / 2) * ∏ j ∈ Finset.range k, qnum (q : K) ↑q⁻¹ (j + 1) := by
+  rw [← Finset.sum_range_id_mul_two k |> fun h => (Nat.div_eq_of_eq_mul_left two_pos h.symm).symm,
+    ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, fact]
+  refine Finset.prod_congr rfl fun j _ => ?_
+  rw [← pow_mul_sum, ← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul]
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+variable [Preadditive C] [MonoidalPreadditive C]
+variable {R : Type w} [CommRing R] [Linear R C] [MonoidalLinear R C]
+
+/-- **Averages inside a body.** Composition is written in the order of the diagram.
+
+1. If `P f P = c P` for a projection `P`, then `τ (P f) = c τ (P)` for every trace `τ`.
+2. For a state `u` and `v` with `v ∘ u = 1`, the map `P = u ∘ v` is a projection, `P f P` is given by
+   the endomorphism `v f u` of the empty strand, and `P` passes over and under every object alike.
+3. For a Hecke strand with crossing `r g`, the sum over all joinings of `n + 1` copies is
+   `q^(-k (k - 1) / 2) [k]!` times the antisymmetriser, `k = n + 1`. With trivial determinant the
+   antisymmetriser factors through the empty strand.
+4. The sum is zero on a map on which one crossing acts by `r q`. -/
+theorem averages_inside_a_body :
+    (∀ {B : C} (τ : (B ⟶ B) → R), (∀ (t : R) f, τ (t • f) = t * τ f) →
+      (∀ f f' : B ⟶ B, τ (f ≫ f') = τ (f' ≫ f)) → ∀ {P f : B ⟶ B} {c : R}, P ≫ P = P →
+      P ≫ f ≫ P = c • P → τ (P ≫ f) = c * τ P) ∧
+    (∀ {B : C} (u : 𝟙_ C ⟶ B) (v : B ⟶ 𝟙_ C), u ≫ v = 𝟙 _ →
+      (v ≫ u) ≫ (v ≫ u) = v ≫ u ∧
+      (∀ f : B ⟶ B, (v ≫ u) ≫ f ≫ (v ≫ u) = v ≫ (u ≫ f ≫ v) ≫ u) ∧
+      ∀ X : C, (v ≫ u) ▷ X ≫ (β_ B X).hom = (v ≫ u) ▷ X ≫ (β_ X B).inv) ∧
+    ∀ (r q : Rˣ) (Y : C) (h : TwoEigenvalues ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) Y) (n : ℕ),
+      (∀ i, 0 < i → i ≤ n + 1 → IsUnit (qnum (q : R) ↑q⁻¹ i)) →
+      (joinings (strandLetters h n)).asHom =
+          ((↑q⁻¹ : R) ^ ((n + 1) * (n + 1 - 1) / 2) *
+            ∏ j ∈ Finset.range (n + 1), qnum (q : R) ↑q⁻¹ (j + 1)) •
+            antisymmetriser ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) Y (n + 1) ∧
+      (∀ S : VolumePair ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) Y (n + 1),
+        antisymmetriser ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) Y (n + 1) = S.vol ≫ S.covol) ∧
+      ∀ (i : Fin n) (e : copies Y (n + 1) ⟶ copies Y (n + 1)),
+        e ≫ cross Y n i = (↑r * ↑q : R) • e → e ≫ (joinings (strandLetters h n)).asHom = 0 := by
+  refine ⟨fun τ hs hc P f c hP hf => ?_, fun u v h => ⟨?_, volume_compress v u,
+    neutral_projection_over_eq_under v u⟩, fun r q Y h n hu => ?_⟩
+  · have t := congrArg τ hf
+    rw [hs, hc, Category.assoc, hP, hc] at t
+    exact t
+  · rw [Category.assoc, ← Category.assoc u, h, Category.id_comp]
+  have hq : ∀ i, qnum ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) (i + 1)
+      = (r : R) ^ i * qnum (q : R) ↑q⁻¹ (i + 1) := by
+    intro i
+    induction i with
+    | zero => simp [qnum]
+    | succ i ih =>
+      rw [qnum, ih, Units.val_mul, show qnum (q : R) ↑q⁻¹ (i + 1 + 1)
+        = (q : R) ^ (i + 1) + ↑q⁻¹ * qnum (q : R) ↑q⁻¹ (i + 1) from rfl]
+      ring
+  have hu' : ∀ i, 0 < i → i ≤ n + 1 → IsUnit (qnum ((r * q : Rˣ) : R) (↑r * ↑q⁻¹ : R) i) := by
+    rintro (_ | i) h0 hi
+    · exact absurd h0 (lt_irrefl 0)
+    · rw [hq]; exact (r.isUnit.pow i).mul (hu _ h0 hi)
+  have hQ : (↑r * ↑q⁻¹ : R) * ↑(r * q)⁻¹ = (↑q⁻¹ : R) ^ 2 := by
+    rw [mul_inv, Units.val_mul]
+    linear_combination (↑q⁻¹ : R) ^ 2 * r.mul_inv
+  refine ⟨by rw [joinings_strand h hu', hQ, fact_inv_sq], fun S => S.vol_covol.symm,
+    fun i e he => ?_⟩
+  have t := joinings_mul_other (A := End (copies Y (n + 1))) (strandLetters h n)
+    (e := End.of e) i (End.ext (by simpa using he))
+  have n0 : 0 < n := i.pos
+  have h2 : IsUnit (((r * q : Rˣ) : R) + ↑r * ↑q⁻¹) := by
+    have := hu' 2 two_pos (by omega)
+    simpa [qnum] using this
+  exact congrArg End.asHom ((h2.smul_eq_zero).1 t)
+
+end Page
 
 end QOU.BraidsAndKnots.SumOverJoinings
