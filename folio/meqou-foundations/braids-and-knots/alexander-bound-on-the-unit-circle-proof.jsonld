@@ -18,7 +18,8 @@
     "papers/meqou-foundations/blocks/rem-burau-invariant-form-prior-art"
   ],
   "cites": [
-    "references/squier1984"
+    "references/squier1984",
+    "references/stoimenow2006"
   ],
   "leanRef": "qou:QOU.LinkCarrier.qNat_mul_norm_conway_le",
   "text": "alexander-bound-on-the-unit-circle-proof.md",
