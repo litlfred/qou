@@ -423,3 +423,15 @@ All of this comes as drafts. If the owner objects, stop these first.
 - Merged since the handover: litlfred/qou#22667, #22652, #22658, #22676, #22654, #22403, #22722. On the merge list: #22704, #22649, then #22734.
 - Waiting for the owner: fine-structure text (qou-vwl3; numerator q^-1 stated as an assumption); five-line folded proton and neutron, #22735; one sentence on Premise H in def:decay-energy-scale; later the last sentence of the SU(2) theorem, #22738.
 - **Precision gates.** Each of the 45 gates of `scripts/precision-gates.sh` was run separately on #22390 at `b172eb2072`: 22 pass, 22 fail (15 blocking), one self-test fails. No log names a file of that request; the files named are on main. Not yet run on main itself, so "main is red" is likely, not shown. Witness shape guard and witness provenance drop need a serial re-run. Nobody works on this yet. #22390 stays a draft.
+
+### Update, 2027-01-02: owner "yes to all" (seven questions), passed on
+
+1. Flavour session may save the old sentences to `fsh-guts`, so litlfred/qou#22546 can land (held until then).
+2. Last two fourth-generation sentences corrected in a small new request (streamline session).
+3. First cut, litlfred/qou#22744, lands; next cuts one section at a time, each shown to the owner.
+4. SU(2) and unitarity, litlfred/qou#22738, with the W3 sentence for rank zero in the proof of prop:fundamental-strand-degree.
+5. Two-strand theorem, litlfred/qou#22742, with the fine-structure text, that page first, after the checker.
+6. Five lines on the folded proton and neutron, litlfred/qou#22735: landed.
+7. Premise H sentence in def:decay-energy-scale: small request (exposition session).
+
+Also merged: litlfred/qou#22704, #22649, #22734. On the merge list: litlfred/qou#22664. Open: precision gates on main (see above), litlfred/mathlib4 access (owner answers in the shells session).
