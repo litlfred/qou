@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:29:27Z",
- "generatedBy": "preview-index.yml run 53317593068",
+ "generatedAt": "2027-01-02T15:32:27Z",
+ "generatedBy": "preview-index.yml run 53317924662",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,60 @@
  },
  "prs": [
   {
-   "number": 22896,
-   "title": "Notes and Lean on alpha: duration, length, Bohr, conductance of the vacuum, gears",
-   "stage": "draft",
+   "number": 22916,
+   "title": "Which gain makes nuclear bonds form and be neutral",
+   "stage": "ready",
    "labels": [],
-   "head": "7c9fe9473f3f5f9e52396934004ac2b9a6540b73",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:29:13Z",
-   "createdAt": "2027-01-02T14:41:23Z",
+   "head": "5e075d8a1fd0418e2f295d1df95349d40f998122",
+   "branch": "claude/what-pays-for-a-bond-2027-01-02",
+   "updatedAt": "2027-01-02T15:32:00Z",
+   "createdAt": "2027-01-02T15:17:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22921,
+   "title": "Precision Wave F-Heavy: clear 11 float64 hits across 8 non-stale producers (bit-exact)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "952adfdb05360492aa7d4f3ff465135bd75bd9d4",
+   "branch": "claude/precision-wave-f-heavy-2027-01-02",
+   "updatedAt": "2027-01-02T15:31:35Z",
+   "createdAt": "2027-01-02T15:31:33Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
+  },
+  {
+   "number": 22919,
+   "title": "Averages of a crossing: three checked notes with Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "d12c027abe0834f2bc9d862c8b049cc111bb0bfb",
+   "branch": "claude/averages-of-a-crossing-2027-01-02",
+   "updatedAt": "2027-01-02T15:31:27Z",
+   "createdAt": "2027-01-02T15:24:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22920,
+   "title": "The theorem on the vacuum supertrace moves to the speculations (tenth cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b90b680b644ce9816e5fedd9a676bdad55c6c968",
+   "branch": "claude/move-vacuum-supertrace-2027-01-02",
+   "updatedAt": "2027-01-02T15:31:25Z",
+   "createdAt": "2027-01-02T15:31:25Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22783,
@@ -90,18 +131,6 @@
    }
   },
   {
-   "number": 22908,
-   "title": "Note: a Koszul bicomplex for light and matter (option K)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b9aa6ffe2d4cefefc1973e0072bb66bc6f6698ca",
-   "branch": "claude/light-matter-koszul-2027-01-02",
-   "updatedAt": "2027-01-02T15:29:01Z",
-   "createdAt": "2027-01-02T15:01:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22905,
    "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
    "stage": "draft",
@@ -115,18 +144,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22919,
-   "title": "Averages of a crossing: three checked notes with Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "e3e1c739db5c28ed97b824fda4babd7574303983",
-   "branch": "claude/averages-of-a-crossing-2027-01-02",
-   "updatedAt": "2027-01-02T15:24:36Z",
-   "createdAt": "2027-01-02T15:24:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22903,
@@ -156,21 +173,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22916,
-   "title": "Which gain makes nuclear bonds form and be neutral",
-   "stage": "ready",
-   "labels": [],
-   "head": "6d5b8e6f9319c97bd2833c5b14a76b65bb50a436",
-   "branch": "claude/what-pays-for-a-bond-2027-01-02",
-   "updatedAt": "2027-01-02T15:17:41Z",
-   "createdAt": "2027-01-02T15:17:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
