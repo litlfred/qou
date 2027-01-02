@@ -1383,3 +1383,7 @@ Collecting request for the finished notes and three rulings rows: #23041 (sessio
 
 LANDED: #23040 (first common tick of bound strands), whole request PASS at a6e45d017a: the principle does not hold for light.
 CHECKER on the heights note (6336b5e569): PASS for its three files. Useful for the blow-up: near the divisor of order 9, away from crossings, the surface has nine equal sheets permuted by the turn in one cycle. So nine STATES are there; what is missing for [9] is their weights q^-8 ... q^8. Asked session_01EucfRoTHPt78uvVaWdj8Qg whether turn and radius together open the circle into a line.
+
+## 2027-01-02, about 21:30 UTC, swarm manager #2
+
+#23041 (collecting request): checker PASS for the copied files at e548de9690; three rulings rows compared with the owner's messages by me, quotations right; one clause to be marked as my reading, list C (heights note, PASS at 6336b5e569, head 0a46f53a68) to be added, then land. #23039: Lean PASS at c7aed24ccb, three wordings left. Blow-up note of session_01EucfRoTHPt78uvVaWdj8Qg not yet in.
