@@ -319,13 +319,39 @@ private theorem exists_fixed_of_involution_odd {k : ℕ} (σ : Equiv.Perm (Fin (
   rw [Finset.card_univ, Fintype.card_fin, hcard_eq] at htot
   omega
 
+/-- Constructive radix-`B` encoding of a tuple `Fin n → ℕ`, avoiding `classical`. -/
+private def finTupleCode : ∀ {n : ℕ} (_B : ℕ), (Fin n → ℕ) → ℕ
+  | 0, _, _ => 0
+  | n + 1, B, f => f 0 + B * finTupleCode B (fun i : Fin n => f i.succ)
+
+private theorem finTupleCode_injective {n B : ℕ} (hB : 0 < B)
+    {f g : Fin n → ℕ} (hf : ∀ i, f i < B) (hg : ∀ i, g i < B)
+    (heq : finTupleCode B f = finTupleCode B g) : f = g := by
+  induction n with
+  | zero => funext i; exact Fin.elim0 i
+  | succ n ih =>
+    simp only [finTupleCode] at heq
+    have h0 : f 0 = g 0 := by
+      have hm := congrArg (· % B) heq
+      rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
+          Nat.mod_eq_of_lt (hf 0), Nat.mod_eq_of_lt (hg 0)] at hm
+      exact hm
+    have htail : finTupleCode B (fun i : Fin n => f i.succ) =
+        finTupleCode B (fun i : Fin n => g i.succ) := by
+      have hd := congrArg (· / B) heq
+      rw [Nat.add_mul_div_left _ _ hB, Nat.add_mul_div_left _ _ hB,
+          Nat.div_eq_of_lt (hf 0), Nat.div_eq_of_lt (hg 0), zero_add, zero_add] at hd
+      exact hd
+    have hsucc := ih (fun i => hf i.succ) (fun i => hg i.succ) htail
+    funext i
+    exact Fin.cases h0 (fun j => congrFun hsucc j) i
+
 /-- **Alternating odd-order determinant vanishes over EVERY `[CommRing R]`** (even characteristic `2`!,
-zero `Matrix`, zero `LinearMap`): for every `k : ℕ` and every `A : Fin (2*k+1) → Fin (2*k+1) → R`
-with `A i i = 0` and `A j i = -A i j`, `leibnizDet A = 0`. -/
+zero `Matrix`, zero `LinearMap`, zero `classical`): for every `k : ℕ` and every
+`A : Fin (2*k+1) → Fin (2*k+1) → R` with `A i i = 0` and `A j i = -A i j`, `leibnizDet A = 0`. -/
 theorem leibnizDet_skew_odd {k : ℕ} (A : Fin (2 * k + 1) → Fin (2 * k + 1) → R)
     (hdiag : ∀ i, A i i = 0) (hskew : ∀ i j, A j i = -A i j) :
     leibnizDet A = 0 := by
-  classical
   let term : Equiv.Perm (Fin (2 * k + 1)) → R :=
     fun σ => ((Equiv.Perm.sign σ : ℤ) : R) * ∏ i : Fin (2 * k + 1), A (σ i) i
   have hinv_neg : ∀ σ : Equiv.Perm (Fin (2 * k + 1)), term σ⁻¹ = -term σ := by
@@ -352,12 +378,17 @@ theorem leibnizDet_skew_odd {k : ℕ} (A : Fin (2 * k + 1) → Fin (2 * k + 1) �
     obtain ⟨i, hi⟩ := exists_fixed_of_involution_odd σ hinv
     simp only [term]
     rw [Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hi, hdiag]), mul_zero]
-  -- Partition `Perm (Fin (2 * k + 1))` using `e : Perm (Fin (2*k+1)) ≃ Fin _` into
-  -- `{σ = σ⁻¹}`, `{e σ < e σ⁻¹}`, `{e σ⁻¹ < e σ}`.
-  let e := Fintype.equivFin (Equiv.Perm (Fin (2 * k + 1)))
+  -- Constructive total order key on `Perm (Fin (2 * k + 1))` via radix-`(2*k+1)` encoding.
+  let code : Equiv.Perm (Fin (2 * k + 1)) → ℕ :=
+    fun σ => finTupleCode (2 * k + 1) (fun i => (σ i).val)
+  have hcode_inj : Function.Injective code := by
+    intro σ τ h
+    have hfun := finTupleCode_injective (Nat.succ_pos (2 * k))
+      (fun i => (σ i).isLt) (fun i => (τ i).isLt) h
+    exact Equiv.ext fun i => Fin.ext (congrFun hfun i)
   let S0 := Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * k + 1)) => σ⁻¹ = σ)
-  let Slt := Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * k + 1)) => e σ < e σ⁻¹)
-  let Sgt := Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * k + 1)) => e σ⁻¹ < e σ)
+  let Slt := Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * k + 1)) => code σ < code σ⁻¹)
+  let Sgt := Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * k + 1)) => code σ⁻¹ < code σ)
   have hd01 : Disjoint S0 Slt := by
     rw [Finset.disjoint_filter]; intro σ _ h0 h1; rw [h0] at h1; exact lt_irrefl _ h1
   have hd02 : Disjoint S0 Sgt := by
@@ -367,9 +398,9 @@ theorem leibnizDet_skew_odd {k : ℕ} (A : Fin (2 * k + 1) → Fin (2 * k + 1) �
   have hunion : S0 ∪ (Slt ∪ Sgt) = Finset.univ := by
     ext σ
     simp only [S0, Slt, Sgt, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
-    rcases lt_trichotomy (e σ) (e σ⁻¹) with h | h | h
+    rcases lt_trichotomy (code σ) (code σ⁻¹) with h | h | h
     · exact Or.inr (Or.inl h)
-    · exact Or.inl (e.injective h.symm)
+    · exact Or.inl (hcode_inj h.symm)
     · exact Or.inr (Or.inr h)
   have hsum_gt : (∑ σ ∈ Sgt, term σ) = -(∑ σ ∈ Slt, term σ) := by
     rw [← Finset.sum_neg_distrib]
