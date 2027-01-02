@@ -179,6 +179,8 @@ export default chapter({
         "markov-trace-hecke-functional-proof",
         "markov-trace-gram-determinant",
         "markov-trace-gram-determinant-proof",
+        "markov-trace-positive-window",
+        "markov-trace-positive-window-proof",
         "markov-trace-frobenius-selection",
         "markov-trace-frobenius-selection-proof",
         "markov-block-measure",
