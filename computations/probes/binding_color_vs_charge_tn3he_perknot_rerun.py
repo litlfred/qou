@@ -106,8 +106,8 @@ def split_report(name: str, w: dict, B0: dict, need: mp.mpf) -> dict:
     print(f"\n  [{name}]")
     for xy in ("pp", "pn", "nn"):
         print(f"    w[{xy}] = {mp.nstr(w[xy], 12)}")
-    print(f"    color T−³He split = {float(split):+.6f} MeV   "
-          f"= {float(frac * 100):+.2f} % of needed {float(need):+.5f} MeV")
+    print(f"    color T−³He split = {split:+.6f} MeV   "
+          f"= {frac * 100:+.2f} % of needed {need:+.5f} MeV")
     return {
         "weights": {k: str(v) for k, v in w.items()},
         "color_split_MeV": str(split),
@@ -121,14 +121,14 @@ def main() -> int:
     print("=" * 88)
     print("  COLOR vs CHARGE (T−³He) — per-knot density re-run (bean x5az)")
     print("=" * 88)
-    print(f"  q_0 = {mp.nstr(q0, 20)}   δ = {float(delta):.4e}   "
+    print(f"  q_0 = {mp.nstr(q0, 20)}   δ = {delta:.4e}   "
           f"λ_A(q_0) = {mp.nstr(lam_A, 12)} (fitted global; audit entry point)")
 
     # Per-block bonds (identical in pre- and post-swap parent versions).
     B0 = {xy: E0 * (_per_block(Z, N, False) - _per_block(Z, N, True))
           for xy, (Z, N) in {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}.items()}
     for xy in ("pp", "pn", "nn"):
-        print(f"  bond {xy}: B0 = {float(B0[xy]):+.4f} MeV")
+        print(f"  bond {xy}: B0 = {B0[xy]:+.4f} MeV")
 
     AME_T, AME_He = AME_B_TRITIUM_MEV_VALIDATION, mp.mpf("7.7180")
     need = AME_T - AME_He
@@ -187,7 +187,7 @@ def main() -> int:
     wb.data["verdict"] = verdict
     wb.data["refutation_scope"] = "scope-limited negative (a) per AGENTS.md"
     wb.add_assertion("density_base_cancels_splits_identical",
-                     computed=diff, expected=0.0, tolerance=1e-20)
+                     computed=diff, expected=0.0, tolerance="1e-20")
     wb.add_assertion("color_too_small_under_perknot_base",
                      computed=1 if too_small else 0, expected=1, tolerance=0)
     wb.save()
