@@ -180,3 +180,9 @@ Owner, 2027-01-02: *"quarks, protons etc all need to follow generic QOU model ru
 - These are ordinary traces. The categorical version replaces Q² by Y² plus the Casimir form of T₃² (§9).
 
 **Standard Model, last:** r_V = 3, N_g = 3, N_H = 1 gives tr Q² = 16 (reading A) or 32 (reading B), and sin²θ_W = 3/8 at the scale of that theorem (`sm_charge_square`).
+
+## 11. The factor 2/(3π): the same number from two unrelated places (checked 2027-01-02)
+
+- **In the spectral action**, with the coordinator's normalisation: 1/(4e²) = f₀ tr Q²/(24π²) gives 1/e² = f₀ tr Q²/(6π²). With α = e²/(4π), 1/α = 4π/e² = (2/(3π))·f₀·tr Q². Here 2/(3π) = 4π/(6π²): the 1/(24π²) of the four-dimensional heat kernel times the 4π of α = e²/4π. It *multiplies* f₀ tr Q², where tr Q² is 16 or 32 by reading (§9) and f₀ is free.
+- **On the fine-structure pages** (`alpha-em-derivation-open-problems`, reported by session_01EucfRqUgHj8WssG2gQj3in): 2/(3π) = b₁/Area = 2g/(4π(g − 1)) at g = 4, i.e. the number of harmonic 1-forms of Bring's surface over its Gauss–Bonnet area. It is an *additive* term in 1/α = q[9][10] + 2/(3π) + …, read as a photon zero-mode shift under `conj:photon-ir-zero-mode-bring`.
+- **Verdict.** Different origins, and different roles (a factor against a summand). No link is claimed; the agreement of the numbers is not evidence of one.
