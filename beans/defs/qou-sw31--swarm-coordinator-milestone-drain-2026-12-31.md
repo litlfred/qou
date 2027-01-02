@@ -485,3 +485,7 @@ Rulings rows to collect from request bodies: #22791, #22831, #22835, #22815, #22
 ## 2027-01-02 12:50Z, swarm manager #2
 
 Owner cards: electron crossings are counted on V, charge kept apart; an observation costs only the shift of q (wordings of three remarks). Both go to session_01EucfRoDDZKZe7AcLxLm1US for a new small request. #22844 (averages proposition, nucleon remark, neutron-proton sentence, electron sentence) approved, green, waits for the checker.
+
+## 2027-01-02 15:00Z, swarm manager #2
+
+Landed on the owner's cards: #22840 (charge symmetry) and #22837 (fifth cut: section on discrete symmetries of the atomic braid; pages confirmed in the Recycle Bin, retired-blocks/2027-01-02-braid-mass-discrete-symmetries). Next cut asked of session_01EucfRoTHPt78uvVaWdj8Qg. Owner-rulings rows to collect: #22844 (four), #22840 (with the #22811 row), #22837, besides the earlier ones.
