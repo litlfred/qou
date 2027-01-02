@@ -53,11 +53,11 @@
     "builds_on": "the A=3 probe (a3_precision_order_decomposition), #4320 (\u03bc\u2084 simplex), three-walls Route 3 (\u03bc\u2084<0 sign-swap), PR #4491 (frame-robustness)",
     "no_fit": true
   },
-  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
   "scriptFile": "a4_precision_order_decomposition_probe.py",
-  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "computedAt": "2026-12-25T15:26:14.322334+00:00",
+  "computedAt": "2027-01-02T13:31:12.388626+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

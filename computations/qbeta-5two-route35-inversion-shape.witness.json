@@ -141,10 +141,10 @@
   },
   "scriptFile": "qbeta_5two_route35_inversion_shape_probe.py",
   "scriptHash": "4062610b9776",
-  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
-  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-30T18:04:08.757966+00:00",
+  "computedAt": "2027-01-02T13:59:13.990979+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "pure complex dilogarithm Re continuity across [1,inf) branch cut; never reads q0"

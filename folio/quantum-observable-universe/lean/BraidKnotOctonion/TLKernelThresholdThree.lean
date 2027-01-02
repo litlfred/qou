@@ -156,7 +156,7 @@ noncomputable def rep : TL →ₐ[K] Mat := tlRep (R := K) q q⁻¹ 2 (mul_inv_c
 
 /-- `π ∘ θ`, the Temperley–Lieb quotient map `σ_i ↦ q − e_i`. -/
 noncomputable def P : Hecke K q q⁻¹ 2 →ₐ[K] TL :=
-  (skeinToTL hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq 2)
+  (skeinToTL (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq 2)
 
 theorem jimbo_eq_rep_P (y : Hecke K q q⁻¹ 2) : jimbo q hq 2 y = rep q hq (P q hq y) := by
   rw [jimbo_eq_tlRep_comp q hq 2]; rfl
@@ -341,7 +341,7 @@ local notation "TL" => TLFin K (q + q⁻¹) 2
 local notation "ee" => e K (q + q⁻¹) (adjFin (n := 2))
 
 theorem mem_tlKernelPulled_iff_P (x : Hecke K q q⁻¹ 2) :
-    theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) ↔ P q hq x = 0 := by
+    theta q hq 2 x ∈ tlKernelPulled (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) ↔ P q hq x = 0 := by
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker]; rfl
 
 /-- **`θ(ker π) ⊆ rad`, for every `q ≠ 0`.** -/
@@ -441,7 +441,7 @@ include hq in
 theorem exists_rad_not_tlKernel (hq21 : q ^ 2 + 1 ≠ 0)
     (h : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) = 0) :
     (∀ y, jimboTrace q hq 2 (jw q * y) = 0) ∧
-      theta q hq 2 (jw q) ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
+      theta q hq 2 (jw q) ∉ tlKernelPulled (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
   refine ⟨fun y => ?_, fun hx => P_jw_ne_zero q hq ((mem_tlKernelPulled_iff_P q hq _).mp hx)⟩
   obtain ⟨c, hc⟩ := jwT_mul q hq (P q hq y)
   rw [← tv_P q hq, map_mul, P_jw, hc, map_smul, ← P_jw q hq, tv_P q hq, jimboTrace_jw q hq hq21, h, zero_div,
@@ -453,7 +453,7 @@ the Jimbo trace form on `H₃` equals `θ(ker π)` iff `q⁴ + q² + 1 ≠ 0` an
 i.e. iff `[3]_q ≠ 0` and `[4]_q ≠ 0`. -/
 theorem rad_eq_tlKernel_iff (hq21 : q ^ 2 + 1 ≠ 0) :
     (∀ x : Hecke K q q⁻¹ 2, (∀ y, jimboTrace q hq 2 (x * y) = 0) ↔
-        theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
+        theta q hq 2 x ∈ tlKernelPulled (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       (q ^ 4 + q ^ 2 + 1 ≠ 0 ∧ q ^ 4 + 1 ≠ 0) := by
   constructor
   · intro hall

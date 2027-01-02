@@ -3,8 +3,8 @@
   "description": "T3 (bean pxvo): q=1 vanishing-order bookkeeping for the Z3 carrier class (kappa order 3; z critical, z-functionals even orders only => f(z)*kappa excluded as sole a_1 source) + the parity-vs-shadow tension flag. Pre-stated in ledger SS4-ter (commit 44b0b82c).",
   "audit_only": true,
   "tier": "structural-exact (symbolic series orders; no fit, no anchors)",
-  "computedAt": "2026-12-22T16:55:27.324662+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:18:06.043167+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_t3_carrier_q1_order_preflight_probe.py",
@@ -54,7 +54,7 @@
     "kernel_constraints": "QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean",
     "ea56": "QOU/QBeta/ZBarParity.lean"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

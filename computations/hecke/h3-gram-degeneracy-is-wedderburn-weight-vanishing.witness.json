@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:16.224812+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-02T14:12:00.045934+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "assertions": [
     {
       "name": "seminormal_braid_relation",
@@ -120,11 +120,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 1,
   "computation": "h3-gram-degeneracy-is-wedderburn-weight-vanishing",
   "scriptFile": "h3_gram_degeneracy_is_wedderburn_weight_vanishing.py",
-  "scriptHash": "597a464cc812",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptHash": "eabab1f37675",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

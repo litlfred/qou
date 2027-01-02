@@ -13,7 +13,7 @@
   "label": "rem:mass-tower-open-problems-classes",
   "kind": "remark",
   "title": "Hypothesis classes packaging the four open problems of the mass tower",
-  "interprets": "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode",
+  "interprets": "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode",
   "cites": [
     "references/borel1974",
     "references/bloch2000",

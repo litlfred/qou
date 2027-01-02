@@ -2501,15 +2501,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dn_arm3 = dndq["zero_fit_hamiltonian_arms"]["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]
     dn_arm5 = dndq["zero_fit_hamiltonian_arms"]["arm_5_lowest_energy_shape"]
     dn_sel_link = (
-        f"**[Conditional]({gl_rel})** (each nucleus takes whichever of the two computed shapes, spherical or prolate, has the lower energy; the measurement is not used) on "
-        "[`conj:droplet-isobaric-and-davies-nix-slope`](folio/meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md)"
+        f"**[Selected]({gl_rel})** (each nucleus takes whichever of the two computed shapes, spherical or prolate, has the lower energy; the measurement is not used), with terms chosen in "
+        "[`def:droplet-isobaric-and-davies-nix-slope`](folio/meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md)"
     )
     dn_cond_link = (
-        f"**[Conditional]({gl_rel})** on "
-        "[`conj:droplet-isobaric-and-davies-nix-slope`](folio/meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md)"
+        f"**[Selected]({gl_rel})**, with terms chosen in "
+        "[`def:droplet-isobaric-and-davies-nix-slope`](folio/meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md)"
     )
     binding_3d_band_rows.append(
-        f"| Davies–Nix unscreened $1/r$ Yukawa-diffuse Coulomb ($a = \\bar\\lambda_\\pi/2$) + droplet neutron-skin stiffening ($9 J/(4 Q) = [3]_{{q_0}}\\kappa_{{SS}}/4$; `0` fitted parameters; ${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(dn_arm1['B_56Fe_pred_MeV']), 2)} MeV`, `{_fmt_fixed(_m(dn_arm1['delta_B_56Fe_MeV']) / _m(ot_hq['fe56_B_AME_MeV']) * HUNDRED, 2, signed=True)}%`; ${{}}^{{208}}\\mathrm{{Pb}}\\to{{}}^{{238}}\\mathrm{{U}}$ slope residual `{_fmt_fixed(_m(dn_arm1['pb208_to_u238_slope_residual_MeV']), 2, signed=True)} MeV`; lower-energy shape per nucleus `{_fmt_fixed(_m(dn_arm5['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(dn_arm5['binding_median_pct']), 2)}%`; full prolate arm `{_fmt_fixed(_m(dn_arm3['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(dn_arm3['binding_median_pct']), 2)}%`) | `{int(dn_arm1['n_binding_nuclides'])}` | — | — | "
+        f"| Davies–Nix unscreened $1/r$ Yukawa-diffuse Coulomb ($a = \\bar\\lambda_\\pi/2$) + droplet neutron-skin stiffening ($\\kappa_{{SS}} = 9 J/(4 Q) = 9/(4 q_0)$; `0` fitted parameters; ${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(dn_arm1['B_56Fe_pred_MeV']), 2)} MeV`, `{_fmt_fixed(_m(dn_arm1['delta_B_56Fe_MeV']) / _m(ot_hq['fe56_B_AME_MeV']) * HUNDRED, 2, signed=True)}%`; ${{}}^{{208}}\\mathrm{{Pb}}\\to{{}}^{{238}}\\mathrm{{U}}$ slope residual `{_fmt_fixed(_m(dn_arm1['pb208_to_u238_slope_residual_MeV']), 2, signed=True)} MeV`; lower-energy shape per nucleus `{_fmt_fixed(_m(dn_arm5['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(dn_arm5['binding_median_pct']), 2)}%`; full prolate arm `{_fmt_fixed(_m(dn_arm3['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(dn_arm3['binding_median_pct']), 2)}%`) | `{int(dn_arm1['n_binding_nuclides'])}` | — | — | "
         f"**`{_fmt_fixed(_m(dn_arm1['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(dn_arm1['binding_median_pct']), 2)}%`** (`{_fmt_fixed(_m(dn_arm1['binding_weighted_pct']), 2)}%` weighted) | "
         f"`{_fmt_ppq(_m(dn_arm1['binding_median_pct']) / HUNDRED)}` | {dn_cond_link} |"
     )
@@ -2533,7 +2533,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`thm:nilsson-deformed-shell-and-oddodd-pairing`](folio/meqou-standard-model/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.md)"
     )
     nq_thm_link = (
-        f"**[Conditional]({gl_rel})**: "
+        f"**[Selected]({gl_rel})** (rests on choices of the model): "
         "[`thm:nilsson-deformed-shell-and-oddodd-pairing`](folio/meqou-standard-model/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.md)"
     )
     binding_3d_band_rows.append(
@@ -4229,7 +4229,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: the factor $q$ in the leading term $q[9]_q[10]_q$ is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless $q = 1$; **canonical form**; two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!); **structural uncertainty** from the unproved two-loop slot ([`conj:alpha-em-two-loop-bloch-schwinger`](folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md)): the four slots on record (C, slot 0, B1, B2) span `{_fmt_fixed(_m(_aas['arm_spread_ppb']), 2)} ppb` in $1/\\alpha$, `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_exp_codata']), 2)}` $\\sigma_{{\\mathrm{{exp}}}}$ and `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_pred_recorded']), 1)}`$\\times$ the $\\sigma_{{\\mathrm{{pred}}}}$ shown, which covers the calibration inputs only ([witness](computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json)) |"
+            f"{_st('alpha_form_c')}: the factor $q$ in the leading term $q[9]_q[10]_q$ is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless $q = 1$; **canonical form**; two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!); **structural uncertainty** from the unproved two-loop slot ([`def:alpha-em-two-loop-bloch-schwinger`](folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md)): the four slots on record (C, slot 0, B1, B2) span `{_fmt_fixed(_m(_aas['arm_spread_ppb']), 2)} ppb` in $1/\\alpha$, `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_exp_codata']), 2)}` $\\sigma_{{\\mathrm{{exp}}}}$ and `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_pred_recorded']), 1)}`$\\times$ the $\\sigma_{{\\mathrm{{pred}}}}$ shown, which covers the calibration inputs only ([witness](computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json)) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "

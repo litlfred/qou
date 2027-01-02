@@ -24,7 +24,16 @@ export default chapter({
         "q-beta-cos-resummation-proof",
         "q-beta-eigenphase-hecke-obstruction",
         "q-beta-eigenphase-hecke-obstruction-proof",
+        "three-strands-turn-by-every-angle",
+        "three-strands-turn-by-every-angle-proof",
         "q-beta-transfer-eigenphase",
+      ],
+    }),
+    section({
+      title: "A length for beta decay",
+      label: "sec:beta-decay-length",
+      blocks: [
+        "gram-weighted-qvalue",
       ],
     }),
     section({

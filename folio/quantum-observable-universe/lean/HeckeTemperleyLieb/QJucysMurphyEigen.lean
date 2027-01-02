@@ -618,6 +618,13 @@ theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} (q : K) (hq0 : q ≠ 0) (h
       (SeminormalRep.seminormalRep q hq0 hq2 (N - 1) hcard (barSymJMSum K q q⁻¹ (N - 1))) = _
   rw [SeminormalRep.seminormalRep_barSymJMSum q hq0 hq2 (N - 1) hcard, map_smul, map_one,
     cellContentCoshSum]
+  congr 1
+  refine Finset.sum_congr rfl fun c _ => ?_
+  have hrzp : ∀ m : ℤ, rzp q m = q ^ m := fun m => by
+    cases m with
+    | ofNat n => simp [rzp]
+    | negSucc n => simp [rzp, Ring.inverse_eq_inv', zpow_negSucc]
+  rw [hrzp, hrzp]
 
 
 

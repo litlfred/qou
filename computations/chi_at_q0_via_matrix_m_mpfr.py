@@ -453,6 +453,8 @@ def save_witness(record: dict, start_time: float) -> Path:
     wb.add_data("compute_time_sec", record["compute_time_sec"])
     wb.add_data("cache_path", record["out_path"])
     return _save_silent_witness(wb, {
+        "q0Anchor": "proton",
+        "q0Value": Q_50_DIGIT_STR,
         "pn_split_carried": False,
         "pn_split_note": PN_SPLIT_NOTE,
         "isospinDegeneracyNote": ISOSPIN_DEGENERACY_NOTE,

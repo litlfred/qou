@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:48.877160+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T13:40:02.363024+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "durationMs": 0,
   "computation": "crystal-yekutieli-probes-abcd",
   "scriptFile": "crystal_yekutieli_probes_abcd.py",
   "scriptHash": "99dcc515524e",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

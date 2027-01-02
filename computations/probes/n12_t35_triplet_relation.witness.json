@@ -106,10 +106,10 @@
   },
   "scriptFile": "n12_t35_triplet_relation.py",
   "scriptHash": "7f806a726b46",
-  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
-  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
+  "scriptCommitSha": "f89b5e6c36da36367b7a04c11298f33924930069",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-22T11:18:43.582298+00:00",
+  "computedAt": "2027-01-02T13:54:45.913567+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

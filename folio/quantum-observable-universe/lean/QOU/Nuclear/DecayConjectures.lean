@@ -79,14 +79,14 @@ end Classes
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The plain trace cannot tell the proton from the neutron, whatever the photon.**
 For the four-term photon `γ(φ₀,φ₁,φ₀₁) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` and any second photon
 `γ(ψ₀,ψ₁,ψ₀₁)`, the trace of the photon pair on the neutron weight space `W_n` equals the trace
 on the proton weight space `W_p`, for all six weights. The neutron representation is the proton
 one with `σ₀ ↔ σ₁`, which is an inner automorphism of `H₃`, so no photon weight separates them. -/
-theorem photonPair_trace_n_eq_p (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+theorem photonPair_trace_n_eq_p (q : R) (hq : IsUnit q) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     trace ((1 + φ₀ • B₁ q + φ₁ • B₂ q + φ₀₁ • (B₁ q * B₂Inv q)) *
         (1 + ψ₀ • B₁ q + ψ₁ • B₂ q + ψ₀₁ • (B₁ q * B₂Inv q))) =
       trace ((1 + φ₀ • A₁ q + φ₁ • A₂ q + φ₀₁ • (A₁ q * A₂Inv q)) *
@@ -94,14 +94,13 @@ theorem photonPair_trace_n_eq_p (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ�
   simp only [B₁, B₂, A₁, A₂, B₂Inv, A₂Inv]
   simp [Matrix.trace, Fin.sum_univ_three, Matrix.mul_apply, Matrix.add_apply,
     Matrix.one_apply]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (-(q - q⁻¹)*(2*q*φ₀₁*ψ₀₁ + φ₁*ψ₀₁
-      + ψ₁*φ₀₁ - φ₀*ψ₀₁ - φ₀₁*ψ₀ - 2*φ₀₁*ψ₀₁*q⁻¹)) * eq0
+  have eq0 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (-(q - qi) * (2 * q * φ₀₁ * ψ₀₁ + φ₁ * ψ₀₁
+      + ψ₁ * φ₀₁ - φ₀ * ψ₀₁ - φ₀₁ * ψ₀ - 2 * φ₀₁ * ψ₀₁ * qi)) * eq0
 
 /-- Under C1 and C2 the decay functional takes the proved closed form. -/
-theorem decayFunctional_eq_fV3 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem decayFunctional_eq_fV3 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R)
     (Mp Mn : Matrix (Fin 3) (Fin 3) R)
     [DecayFunctionalIsWeightTrace q ε] [NucleonElementsAreGammaGammaBase q Mp Mn] :
@@ -132,7 +131,7 @@ theorem sectorDecay_isWeightTrace (q : R) :
   ⟨fun Mp Mn => by
     rw [sectorDecayFunctional, QOU.QBeta.FlavourC1LabelledTrace.refinedDecay_eq_C1]
     simp only [QOU.QBeta.FlavourC1LabelledTrace.epsN', QOU.QBeta.FlavourC1LabelledTrace.epsP',
-      epsN, epsP, div_eq_mul_inv]⟩
+      epsN, epsP]⟩
 
 /-- The same from the named class with a colour factor that is `1` on the word. -/
 theorem isWeightTrace_of_cartanRefined (q : R) (F : List QOU.MassTheory.LabelledMassTrace.StrandLabel →
@@ -144,7 +143,7 @@ theorem isWeightTrace_of_cartanRefined (q : R) (F : List QOU.MassTheory.Labelled
   ⟨fun Mp Mn => by
     rw [QOU.QBeta.FlavourC1LabelledTrace.cartanRefined_C1 q (Ring.inverse q) (Ring.inverse (qd2 q ^ 3)) F w hF ε Mp Mn]
     simp only [QOU.QBeta.FlavourC1LabelledTrace.epsN', QOU.QBeta.FlavourC1LabelledTrace.epsP',
-      epsN, epsP, div_eq_mul_inv]⟩
+      epsN, epsP]⟩
 
 end Generic
 
@@ -166,7 +165,7 @@ theorem qbeta_eq_of_conjectures (q : ℝ) (hq : q ≠ 0)
     Qβ = |fV3 q| * E₀ := by
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
   rw [DecayEnergyScale.qbeta_eq (E₀ := E₀) (Qβ := Qβ) (ε := ε Mp Mn),
-    decayFunctional_eq_fV3 q hq hq2 ε Mp Mn]
+    decayFunctional_eq_fV3 q hq.isUnit hq2.isUnit ε Mp Mn]
 
 /-- Under C1–C3, on the selection range `1 < q ≤ 23/20`, the decay is not forbidden:
 `Q_β > 0`. (Contrast PR #8564: with the same element for both nucleons and no `T³` split,
@@ -181,7 +180,7 @@ theorem qbeta_pos_of_conjectures {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20)
   have hsq : q ^ 2 + 1 ≠ 0 := by positivity
   rw [qbeta_eq_of_conjectures q hq0 ε Mp Mn E₀ Qβ]
   have hf : fV3 q ≠ 0 := by
-    rw [← epsFlavour_V3_eq q hq0 hsq]
+    rw [← epsFlavour_V3_eq q hq0.isUnit hsq.isUnit]
     exact epsFlavour_V3_ne_zero hq1 hq2
   exact mul_pos (abs_pos.mpr hf) h3.scale_pos
 

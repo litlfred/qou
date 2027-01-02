@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy (exact in q)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:02:51.850069+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T14:00:13.247271+00:00",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "assertions": [
     {
       "name": "bar_action_on_Vhat_is_affine_in_C_and_weight_minus2_in_D",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 8,
   "computation": "qbeta-d-frame-bar-action-on-traced-volume",
   "scriptFile": "qbeta_d_frame_bar_action_on_traced_volume.py",
-  "scriptHash": "f1066893a59f",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "c94dba6eb961",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

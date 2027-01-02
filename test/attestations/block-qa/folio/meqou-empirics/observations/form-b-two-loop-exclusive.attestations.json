@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "92a3c2d400665277b2efffc1138549c9f035e799",
         "evidence": "Re-review after fix: statement and Lean formB_formC_exclusive agree (FormBMinimalKernelClass carries q>1, α>0, 2μ₁=a₀, a₀=1/(4π), additive assembly; FormCPinned fixes δ=ζ(3)−Li₃(q⁻²)); the proof now gives b₁ = 8 (genus 4), matching firstBetti 4 = 8 and c₂ = (q+q⁻¹)Δ/(64π²), and its route (Form B as the c₂=0 fixed point, coefficient uniqueness since α≠0, strict positivity of HΔ/(πb₁)) is the Lean proof explained in words."
+      },
+      {
+        "field_hash": {
+          "md": "a6034259c07b",
+          "ts": "a2248cc7d806",
+          "lean": "f00ca00e71d0",
+          "lean_statement": "e19e7f0e10d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bond-share-thread-review-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "121d05cc7f896dd3ad4f757d29e9ab0751761615",
+        "evidence": "Independent review at b14254f904 by a thread that did not write the change. Statement: q > 1, alpha > 0, no common solution; Lean formB_formC_exclusive takes FormBMinimalKernelClass (1 < q, 0 < alpha, 2 mu1 = a0, a0 = 1/(4 pi), additive assembly) and FormCPinned and derives False. FormCPinned does not carry the window T alpha <= 1 of the new Form C definition, so the Lean result is stronger and covers it. The proof (Form B as the c2 = 0 fixed point, equality of coefficients since alpha != 0, positivity of H Delta/(pi b1), b1 = 8) is the Lean argument. The new title says the same as the statement. Source read; no Lean build in this review."
       }
     ]
   }

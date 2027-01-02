@@ -4744,14 +4744,17 @@ import QOU.EightfoldWay.beta4_hook
 import QOU.Electromagnetism.ConfinedFromOutside
 import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
+import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
+import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
+import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -5949,6 +5952,7 @@ import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS
 import QOU.Nuclear.Driver14CharacterVarietyDTMenu
 import QOU.Nuclear.DropletIsobaricAndSlopeLaws
+import QOU.Nuclear.DropletSkinRatioFree
 import QOU.Nuclear.E0MuonUnit
 import QOU.Nuclear.E0WeightOneSided
 import QOU.Nuclear.ECatLPDualRadical
@@ -5960,6 +5964,7 @@ import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
 import QOU.Nuclear.EdgeShareRulesClosedQuartet
+import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -7101,6 +7106,8 @@ import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
 import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
+import QOU.Electromagnetism.MatterTermNotIntegerFormula
+import QOU.Electromagnetism.TwoDiracOperators
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -15573,6 +15580,7 @@ import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.CarrierGapIsThree
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.DeltaLIsNotACarrier
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.TwoCosTwoPiDivThree
+import QOU.Transcendental.Nuclear.EigenphaseEveryAngle
 import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EigenphaseQuantization.BraidEigenphaseQuantized
 import QOU.Transcendental.Nuclear.EigenphaseQuantization.CosRungLtOfBaseShortLadder
@@ -19011,3 +19019,16 @@ import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.StandardModel.MixedCableEveryItem
+
+-- Stale Lean Cleanup Train 21 (#20480 + #21540)
+import QOU.BraidsAndKnots.KZ4Order
+import QOU.Confinement.SilverRatioCrossingUnitCircle
+import QOU.Core.FiveTwoLevelSevenOrbit
+import QOU.Core.KZSegment
+import QOU.Core.MulPeriodicZpow
+import QOU.Core.PLScalingPieces
+import QOU.Core.PascalReindex
+import QOU.MassTheory.BringResidueEnergyWeights
+import QOU.MassTheory.ElectronMassChartReading
+import QOU.MathlibExt.LiouvilleThirdLattice
+import QOU.Observations.QCltMarkovJonesVariance

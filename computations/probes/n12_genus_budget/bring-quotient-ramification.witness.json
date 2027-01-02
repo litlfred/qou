@@ -225,9 +225,9 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0",
  "engine": "python",
- "computedAt": "2026-12-30T11:51:47.848088+00:00",
+ "computedAt": "2027-01-02T13:54:42.382410+00:00",
  "scriptHash": "e16460a1b54f",
- "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
- "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+ "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
  "durationMs": 0
 }
