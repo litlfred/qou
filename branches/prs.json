@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:41:00Z",
- "generatedBy": "preview-index.yml run 53291966659",
+ "generatedAt": "2027-01-02T11:44:13Z",
+ "generatedBy": "preview-index.yml run 53292394284",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,33 @@
  },
  "prs": [
   {
+   "number": 22845,
+   "title": "A confined body seen from outside: the inside cancels",
+   "stage": "draft",
+   "labels": [],
+   "head": "c3e937c2c32bc492188532d9fc4f75462bb53ab0",
+   "branch": "claude/confined-body-from-outside-2027-01-02",
+   "updatedAt": "2027-01-02T11:43:36Z",
+   "createdAt": "2027-01-02T11:32:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22837,
+   "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "a779918f5a75b5d0d6e1c7ec88850b2ea282b4fc",
+   "branch": "claude/move-braid-mass-cpt-2027-01-02",
+   "updatedAt": "2027-01-02T11:43:35Z",
+   "createdAt": "2027-01-02T11:14:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
    "number": 22852,
    "title": "Refute and restate conj:q-redei-triple-symbol with linking-corrected tangles",
    "stage": "ready",
@@ -87,18 +114,6 @@
    "thread": {}
   },
   {
-   "number": 22845,
-   "title": "A confined body seen from outside: the inside cancels",
-   "stage": "draft",
-   "labels": [],
-   "head": "a79e64635dc707d74b7ed7ad8e86082678c3225c",
-   "branch": "claude/confined-body-from-outside-2027-01-02",
-   "updatedAt": "2027-01-02T11:39:38Z",
-   "createdAt": "2027-01-02T11:32:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22840,
    "title": "The charge symmetry, its lens, and the charge part of a full turn",
    "stage": "draft",
@@ -109,21 +124,6 @@
    "createdAt": "2027-01-02T11:22:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22813,
-   "title": "Mark seven Habiro and mass-theory conjectures as readings",
-   "stage": "ready",
-   "labels": [],
-   "head": "602f58e37fbe22051300ca1a6c3eff091cdf6d4e",
-   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
-   "updatedAt": "2027-01-02T11:38:26Z",
-   "createdAt": "2027-01-02T10:32:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
-   }
   },
   {
    "number": 22828,
@@ -203,18 +203,6 @@
    "branch": "claude/braids-knots-kg-backfill-6-2027-01-02",
    "updatedAt": "2027-01-02T11:33:18Z",
    "createdAt": "2027-01-02T11:33:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22837,
-   "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "a779918f5a75b5d0d6e1c7ec88850b2ea282b4fc",
-   "branch": "claude/move-braid-mass-cpt-2027-01-02",
-   "updatedAt": "2027-01-02T11:33:03Z",
-   "createdAt": "2027-01-02T11:14:37Z",
    "author": "litlfred",
    "thread": {}
   },
