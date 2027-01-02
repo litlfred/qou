@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
-    "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+    "papers/meqou-standard-model/blocks/rem-g-action-on-aether",
     "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",

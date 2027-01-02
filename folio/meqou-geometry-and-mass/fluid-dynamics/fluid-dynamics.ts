@@ -146,6 +146,7 @@ export default chapter({
         "tilting-modules-tensor-powers-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
+        "u1-phase-tube",
         "bn-mtc-action",
         "bn-mtc-action-proof",
       ],

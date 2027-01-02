@@ -1,4 +1,6 @@
-The proposal is that the Frobenius–Hopf :refterm[aether]{#meqou-annexes:aether} $A$ in $\mathrm{Rep}(\mathrm{SU}_q(2))$ admits a unique $G$-equivariant structure under $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$. This structure is governed by four constraints linking the categorical data to the electroweak sector. The constraints are intended to give the symmetric-channel Frobenius trace $\mathcal{N}_{\rm sym}(q) = \mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ in closed form. The closed form depends on how the trace composes across the hosts, which is not yet fixed (see below).
+This remark records a proposal; it is not a conjecture, for three reasons. On the strand-pair slots described below, constraint (G-2) is false. Constraint (G-3) contains the measured weak vacuum value. The object whose trace is wanted is not fixed.
+
+The proposal was that the Frobenius–Hopf :refterm[aether]{#meqou-annexes:aether} $A$ in $\mathrm{Rep}(\mathrm{SU}_q(2))$ admits a unique $G$-equivariant structure under $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$. This structure is governed by four constraints linking the categorical data to the electroweak sector. The constraints are intended to give the symmetric-channel Frobenius trace $\mathcal{N}_{\rm sym}(q) = \mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ in closed form. The closed form depends on how the trace composes across the hosts, which is not yet fixed (see below).
 
 **The four constraints**
 
