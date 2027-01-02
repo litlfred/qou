@@ -934,3 +934,7 @@ OWNER: "like  T(2,9) and T(3,5) are associated to V and W and needed those 9 and
 
 LANDED: #22966 (light as a network of the line) at e1b13a91b9, merge 6f94479eee, checker PASS; no check runs on a note.
 OWNER: "use least action to get [9] ans [10] minimal for funadwmtnal strand counting across all sectors/interacrions". Computed, NOT read, any degrees d_i, N = sum d_i: the least number of crossings in which every pair of strands crosses is C(N,2) (half twist, each pair once) = sum C(d_i,2) + sum d_i d_j; (2,3): 1 + 6 + 3 = 10; without the VV pair 9. The book has prop:least-action-principle. Needs no surface, genus or knot. AGAINST: light with electric charges sees only 6 pairs, sum -2/3, and VV gives 0; no reason yet for [c] or for the product. With session_01EucfRm6QEdDzqJjxFoTDu5.
+
+## 2027-01-02, about 18:50Z, swarm manager #2
+
+SU(2) AND THE TWO KNOTS, draft #22968 at 123c7f8db1, checker asked, NOT yet read. The four facts hold (Lean for the finite parts). No semidirect or amalgamated product of Z_9 and 2I gives 9 and 10 by a rule: actions give the direct product, where every [m][n] exists. Of 13 rules fixed beforehand 3 give (9, 10), two of them the same count (crossings); others give (9, 30) three times, (9, 120), (9, 60) and more. (9, 30) are the Coxeter numbers of A8 and E8. No page gives light a reason to count these states. N76 stays a choice. Still to come from session_01EucfRqUgHj8WssG2gQj3in: general crossing formula, knots against surface.
