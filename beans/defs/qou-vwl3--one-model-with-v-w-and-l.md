@@ -1387,3 +1387,8 @@ CHECKER on the heights note (6336b5e569): PASS for its three files. Useful for t
 ## 2027-01-02, about 21:30 UTC, swarm manager #2
 
 #23041 (collecting request): checker PASS for the copied files at e548de9690; three rulings rows compared with the owner's messages by me, quotations right; one clause to be marked as my reading, list C (heights note, PASS at 6336b5e569, head 0a46f53a68) to be added, then land. #23039: Lean PASS at c7aed24ccb, three wordings left. Blow-up note of session_01EucfRoTHPt78uvVaWdj8Qg not yet in.
+
+## 2027-01-02, about 21:40 UTC, swarm manager #2
+
+W-FSC (owner's relay) confirms the share: P(V) [2]/([n][n+1]) times letter share q^-1/[2] = 1/(q[n][n+1]); the factor q then enters force and potential alike, so the trouble "q only in the force" does not arise here. Universality: u, d and the right-handed electron see the same alpha, so the joining V is not the probe's strand but one fixed V of the vacuum or observer.
+SIGN TRAP (mine, by hand, NOT read): the vacuum singles out the NEUTRAL letter. On V (letters 0, -1) that is the upper one, weight q, giving 1/alpha = [n][n+1]/q; on the dual of V it is the lower one, weight q^-1, giving q[n][n+1]. To be decided from the pages without the value. With session_01EucfRm6QEdDzqJjxFoTDu5.
