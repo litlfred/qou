@@ -11,7 +11,8 @@ every finite family of colours from which all colours of the strands follow, by 
 
 **What it gives for the bridge number.** In a position of the link with `m` bridges the colours of
 all arcs follow from those of the `m` bridges. So `m ≥ 2A + 1`. This last step is topology and is not
-part of this file.
+part of this file. `NuclearWordMeridians.meridians` turns the colouring into a bound on the number of
+meridians that generate the group of the link.
 
 **Why.** Each nucleon block has a colouring in which two quotients of colours do not commute
 (`nucleon_coloring`), so they generate a group that one element does not generate. In the free

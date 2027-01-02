@@ -5421,6 +5421,8 @@ import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonCover
 import QOU.MassTheory.GrushkoFolding
 import QOU.MassTheory.NuclearWordColourRank
+import QOU.MassTheory.NuclearWordMeridians
+import QOU.MassTheory.NuclearWordWirtinger
 import QOU.MassTheory.NucleonOrderingSymmetry
 import QOU.MassTheory.NucleonPSDDominant
 import QOU.MassTheory.NucleusBondValence
