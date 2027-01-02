@@ -995,3 +995,7 @@ GENUS note at 8daa84a22c: genus 4 needs all letters marked; 0, 0, 1, 4 for one t
 ## 2027-01-02, about 21:05Z, swarm manager #2
 
 LANDED: #22973, merge 4cf872803b. #22972 (least action, pairs) now with Lean at e6d81807d2, checker has it: no neutral line sees all pairs alike; all pairs alike iff one scale, -1/5 for (2,3). STRONG AND WEAK resolved: no contradiction with the pages if a side is labelled by what the tetrahedra share; this is a choice of label; the step that adds VV is the weak vertex. Light's share of all pairs is 1/4 whatever the charges, so the count of pairs cannot see the electric charge: no strength from it. #22975: Lean PASS, two corrections; 9 and 10 are the curls of chosen positive braids. Genus note PASS at 8daa84a22c; session_01EucfRpmx5vQ5s5BZrP4uTV carries it to a request of its own. Photon on the surface: rules E1 to E6 fixed by session_01EucfRqUgHj8WssG2gQj3in before the checks.
+
+## 2027-01-02, about 21:20Z, swarm manager #2
+
+LANDED: #22975 (light counts crossings; general classification) at 0aa5bece26, checker PASS, preflight green. For N >= 5 only degrees 2 and 3 carry a torus knot of the genus of the surface; crossings 2g+1, 2g+2 for the positive braids; with the curls removed light sees nothing of a single knot. #22972 (least action, pairs) at e6d81807d2: Lean PASS, one wording fix left. #22969: waits for its corrected head. Next: photon on the surface, session_01EucfRqUgHj8WssG2gQj3in.
