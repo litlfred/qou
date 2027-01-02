@@ -172,16 +172,16 @@ Asked by the swarm manager: is the flip with an outer triangle of the vacuum col
 
 - If these three are empty, the prism falls apart into one closed strand of colour `a` and one of colour `b`. Its value is the product of the two loops, `(-1)^(a+b) [a+1][b+1]`.
 - The new edge fuses the two strands: on `a` and `b` side by side the identity is the sum over `x` of `loop(x)/θ(a,b,x)` times "join to `x` and split again". Closed up, each term gives `θ · loop/θ = loop(x)`. This is the sum of the flip, term by term.
-- It is also the splitting on `products-of-two-quantum-symmetric-powers` at `N = 2`: the part `i` has `a+b+1-2i` states, so `x = a+b-2i`, each once (`2027-01-02-linked-loops-general.md`, section 4). There the sum is proved for the vacuum ring (`LinkedLoops.vacuum_sum`).
+- It is also the splitting on `products-of-two-quantum-symmetric-powers` at `N = 2`: the part `i` has `a+b+1-2i` states, so `x = a+b-2i`, each once (`2027-01-02-linked-loops-general.md`, section 4). For the neighbours `n`, `n+1` the sum is also proved in the vacuum ring (`LinkedLoops.vacuum_sum`); for all `a, b` it is `vacuum_triangle`.
 
 So this is one identity seen from two sides, and no new source for 8 and 9.
 
 **Is it a reason for the vacuum triangle? Only half.**
 
 - "An observation closes" is not enough. The prism with three lines between the triangles that are not empty is closed too. Closed means no open ends; the vacuum triangle means two pieces.
-- "An observation is a knot or link, without vertices" gives more. Then at each of the six vertices one line is empty. Up to further empty lines there are two cases:
-  1. the three lines between the triangles are empty. This is the vacuum triangle, with **two loops**;
-  2. one of these three lines and one line in each triangle are empty. This is **one loop** of one colour. The new edge then lies in a face with two empty edges, so `x = 0`, and the flip has a single term.
+- "An observation is a knot or link, without vertices" gives more. Then at each of the six vertices two lines carry one colour and one is empty, or all three are empty. So the lines that are not empty form closed loops in the prism (the list is the checker's):
+  1. **two loops:** only the two triangles, with the three lines between them empty. This is the vacuum triangle;
+  2. **one loop** of a colour `c`: one of the 14 single loops of the prism, with 3, 4, 5 or 6 lines. Then some face at the new edge has an empty spoke, so the flip has a *single term*, `x = 0` or `x = c`.
 - So *if* an observation has no vertices, the vacuum triangle follows as soon as there are two loops and not one. That premise comes to me as a relayed remark of the owner ("knot only observation cap cup"). I did not check it against a page, and I do not use it as proved.
 
 **Effect on the count in section 10.** Choice 1, "two loops beside each other", and "the outer triangle is vacuum" are one choice, not two. With the premise it shrinks to "two loops and not one". The count stays at five, and 8 strands stays open.
