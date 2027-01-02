@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brown1962-collar",
+  "type": "article",
+  "title": "Locally flat imbeddings of topological manifolds",
+  "author": [
+    {
+      "family": "Brown",
+      "given": "Morton"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "75",
+  "issue": "2",
+  "page": "331-341",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970177",
+  "note": "ACCESS: metadata from Crossref (api.crossref.org) read 2026-12-27; not in library/. Cited for the collar theorem: the boundary of a topological manifold has a collar, so a manifold with boundary deforms into its interior (InwardDeformation, bean qou-uw6b)."
+}
