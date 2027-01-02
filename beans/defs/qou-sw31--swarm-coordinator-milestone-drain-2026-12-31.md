@@ -481,3 +481,7 @@ New rule for all requests: owner-rulings.md stays as on main; the row goes into 
 Merged on owner cards: #22835, #22815 (fourth cut, 78a56ca50c), #22812 (9729d00eb8). Owner yes, to do: averages proposition and nucleon remark (small request, files from #22783, manager opens it after the page/Lean verdict); one sentence on the neutron-proton weight, one on the electron strands (session_01EucfRoDDZKZe7AcLxLm1US).
 #22805 passed the checker; its card (fermion, genus, block names, factor name) was closed by a chat message, no answer; defaults: no page changes yet.
 Rulings rows to collect from request bodies: #22791, #22831, #22835, #22815, #22812.
+
+## 2027-01-02 12:50Z, swarm manager #2
+
+Owner cards: electron crossings are counted on V, charge kept apart; an observation costs only the shift of q (wordings of three remarks). Both go to session_01EucfRoDDZKZe7AcLxLm1US for a new small request. #22844 (averages proposition, nucleon remark, neutron-proton sentence, electron sentence) approved, green, waits for the checker.
