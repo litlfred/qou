@@ -15,7 +15,7 @@
   "title": "Phase-scoped applicability: confinement theorems hold on open strata only",
   "uses": [
     "papers/speculative-open-problems/blocks/prop-confinement-phase-stratification",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-stability"
+    "papers/meqou-standard-model/blocks/prop-confinement-sdp"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-confinement-phase-boundaries",
   "tags": [
