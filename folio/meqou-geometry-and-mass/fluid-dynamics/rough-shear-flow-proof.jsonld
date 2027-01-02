@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-rough-shear-flow",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rough-shear-flow",
+  "kind": "proof",
+  "title": "Proof for the rough shear flow",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-rough-shear-flow"
+  ],
+  "text": "rough-shear-flow-proof.md",
+  "provenance": "authored"
+}
