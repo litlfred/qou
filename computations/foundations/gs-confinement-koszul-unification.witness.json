@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:58:23.406035+00:00",
-  "commitSha": "fa57aabeb5dbd5188d7a9a7384547972ff2ea069",
+  "computedAt": "2027-01-02T19:56:14.609509+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "sympy_zero_algebraic_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 16,
   "computation": "gs-confinement-koszul-unification",
   "scriptFile": "gs_confinement_koszul_unification_probe.py",
   "scriptHash": "6786de7dd294",
-  "scriptCommitSha": "3b32fd0690f7e1c0b70f4cc795b91c6e9f3d99dc",
+  "scriptCommitSha": "93f3983e2e9e886c54616646b10fdba15219f393",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 60,

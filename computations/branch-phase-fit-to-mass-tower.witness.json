@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:17:28.227778+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T19:52:32.451741+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "D_branch_phase_fit",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "branch-phase-fit-to-mass-tower",
   "scriptFile": "branch_phase_fit_to_mass_tower.py",
   "scriptHash": "0c8667e0d850",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

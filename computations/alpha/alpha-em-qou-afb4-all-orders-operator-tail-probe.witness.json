@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:49.327595+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:52:37.890939+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "walk_gram_multiplicativity_no_go_rate_exceeds_delta_f_at_q0",
@@ -58,7 +58,7 @@
   "computation": "alpha-em-qou-afb4-all-orders-operator-tail-probe",
   "scriptFile": "alpha_em_qou_afb4_all_orders_operator_tail_probe.py",
   "scriptHash": "aef86c01b470",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

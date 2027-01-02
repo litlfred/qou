@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:00:03.230255+00:00",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "computedAt": "2027-01-02T20:17:26.259594+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "best_variance_below_two_x",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 121190,
+  "durationMs": 141624,
   "computation": "fr-pullback-k1-k2",
   "scriptFile": "fr_pullback_k1_k2_test.py",
-  "scriptHash": "dfdac54c196c",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "ff46da12c3f1",
+  "scriptCommitSha": "8c9851f81c9b1efd5d0ff64a5ec88a0bd089acc6",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

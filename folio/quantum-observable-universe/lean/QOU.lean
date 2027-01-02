@@ -6811,6 +6811,7 @@ import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.TorusKnotOperators
 import QOU.StandardModel.EveryPairMeetsOnce
 import QOU.StandardModel.HeightsOnACircle
+import QOU.StandardModel.LeastCostStates
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
@@ -19272,6 +19273,14 @@ import QOU.StandardModel.SpinOneEmBetaNoGo
 import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
 import QOU.StandardModel.PhotonCurvatureGram
 import QOU.StandardModel.ElectronVertexCollapse
+
+-- FSC Phase 4–5 Pure-Algebraic [CommRing R] Theorems (zero Matrix, zero Field, zero sorry)
+import QOU.StandardModel.FscQuarkAntiquarkMonodromyIncoherence
+import QOU.StandardModel.FscNinthCurveNonUniformity
+import QOU.StandardModel.FscOddDiracChainFactorization
+import QOU.StandardModel.FscBalancedChainGyratorGalois
+import QOU.StandardModel.FscGenerationQDimSqrtQDescent
+import QOU.StandardModel.FscFourWayHopfWenzlCassiniUnity
 
 -- Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic library salvage)
 import BraidKnotOctonion.HeckeStarStructure

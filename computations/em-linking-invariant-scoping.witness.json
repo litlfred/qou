@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T15:17:44.425429+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T20:43:54.953597+00:00",
   "computation": "em-linking-invariant-scoping",
   "scriptFile": "em_linking_invariant_scoping.py",
   "scriptHash": "a59c5f994747",
@@ -85,8 +85,8 @@
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "commitSha": "a0c7e093f21bec2a1c72c05be80708431cb9f597",
-  "scriptCommitSha": "a0c7e093f21bec2a1c72c05be80708431cb9f597",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
+  "scriptCommitSha": "e5f2156b12778f75f4a627fe9e904e527dddd9c6",
   "durationMs": 0,
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
