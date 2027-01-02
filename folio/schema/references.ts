@@ -1248,6 +1248,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Osterwalder–Schrader (1973): Axioms for Euclidean Green's functions I ──
   { id: "osterwalder1973" },
+  { id: "chen-junge2023" },
 
   // ── Osterwalder–Schrader (1975): Axioms for Euclidean Green's functions II ──
   { id: "osterwalder1975" },

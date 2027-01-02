@@ -9983,6 +9983,7 @@ import QOU.Core.LaplaceProductObstruction
 import QOU.Core.MomentTransformUnique
 import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
+import QOU.Core.ThermalPoissonField
 import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills
 import QOU.Core.RowStart

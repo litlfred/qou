@@ -1,20 +1,25 @@
-On the :refterm[thermal circle]{#meqou-foundations:reeb-thermal-circle} the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ is [reflection positive](#meqou-geometry-and-mass:prop:haar-state-thermal-reflection-positivity). That circle carries Euclidean time only, and it is not the loop of the Hopf fibre. The conjecture is that it is the time direction of a Euclidean field theory with space.
+On the :refterm[thermal circle]{#meqou-foundations:reeb-thermal-circle} the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ is [reflection positive](#meqou-geometry-and-mass:prop:haar-state-thermal-reflection-positivity). That circle carries Euclidean time only. Space is added here as a set of sites, with the quantum group at each of them.
 
-**Conjecture.** *Let $q > 1$ be real, let $\beta = 2\ln q$, and let $L^2(h)$ be the completion of $\mathcal{O}_q(\mathrm{SU}(2))$ for $\langle x, y\rangle = h(x^* y)$. There are Schwinger functions $S_n$ on $(\mathbb{R}/\beta\mathbb{Z}) \times \mathbb{R}^3$, $n \ge 0$, and a linear map $J$ with dense image from finite sequences of test functions with support in the half circle $0 < \tau < \beta/2$ to $L^2(h)$, such that*
-
-1. *the $S_n$ are symmetric and invariant under the rotations of the circle and the Euclidean motions of $\mathbb{R}^3$, and $S_2$ is not the product of two one-point functions;*
-2. *$\sum_{m,n} S_{m+n}(\Theta f_m \otimes g_n) = \langle J f, J g \rangle$, with $\Theta$ the reflection $\tau \mapsto -\tau$ combined with complex conjugation and the reversal of the arguments;*
-3. *$J$ takes a translation of $f$ in $\tau$ by $\sigma$ that stays in the half circle to the Reeb step $\varphi_u$ with $u = e^{-\sigma}$, on the domain of that step;*
-4. *the product of the algebra is used: for $f$ and $g$ with times of $f$ before those of $g$, the vector $J(f \otimes g)$ depends on the product of $\mathcal{O}_q(\mathrm{SU}(2))$ and not only on the weights of the Reeb flow.*
-
-Condition 2 makes the $S_n$ reflection positive, so the inequality is not what is missing.
-
-**Conditions 1 to 3 alone are met by a free field.** Let $K$ be a Gaussian in the distance on $\mathbb{R}^3$, or another continuous, non-constant positive definite kernel invariant under Euclidean motions. Let $S_2(\tau,x;\tau',x') = \cosh\bigl(\tfrac{\beta}{2} - |\tau-\tau'|\bigr)\,K(x-x')$ for $|\tau - \tau'| \le \beta$, let the odd functions vanish, and let the higher ones be sums over pairings. For $0 < \tau, \tau' < \beta/2$ the reflected two-point function is
+Let $K$ be a linearly ordered commutative ring, let $q \in K^\times$ with $q^n - 1$ a unit for every $n \ge 1$, and let $A = \mathcal{O}_q(\mathrm{SU}(2))$ over $K$ with its star, its Haar state $h$ and its Reeb flow $\varphi_u$. Let $Z$ be a set of *sites* with weights $\nu_z \ge 0$ in $K$. An *insertion* $(u, f)$ is a unit $u \in K^\times$ with a map $f : Z \to A$ that is zero outside a finite set: the observable $f(z)$ is put at the site $z$ and at the point $u$ of the circle. The *connected function* of a non-empty word of insertions is the thermal function of the quantum group at one site, summed over the sites:
 $$
-  \cosh\bigl(\tfrac{\beta}{2}-\tau-\tau'\bigr)\,K = \tfrac12\bigl(e^{\beta/4-\tau}e^{\beta/4-\tau'} + e^{\tau-\beta/4}e^{\tau'-\beta/4}\bigr)\,K ,
+  \bigl\langle (u_1, f_1)\cdots(u_n, f_n) \bigr\rangle_c \;=\; \sum_{z \in Z} \nu_z\, h\bigl(\varphi_{u_1}(f_1(z)) \cdots \varphi_{u_n}(f_n(z))\bigr).
 $$
-a sum of two positive terms, on which translation by $\sigma$ acts by $e^{-\sigma}$ and $e^{\sigma}$. The Hilbert space is the Fock space of two copies of one infinite-dimensional space, of weights $1$ and $-1$. In it every integer weight has infinite multiplicity, as in $L^2(h)$ under the Reeb flow, so a unitary map matches the two. This uses the weights of the flow and nothing else of the quantum group. Condition 4 is therefore the content of the conjecture. It still has to be made precise: which part of the product a field at a point of space should see.
 
-**Why a circle and not a line.** For $u \ne 1$ no Reeb step $\varphi_u$ is a contraction for $h$. On a line, reflection positivity with bounded two-point functions makes the translations contractions \cite{osterwalder1973,osterwalder1975,glimm1981}. So at a fixed $q$ the Reeb parameter cannot be the time coordinate of a theory on $\mathbb{R}^4$. It is the time of a state of finite temperature, with inverse temperature $\beta$. A theory on $\mathbb{R}^4$ would need a limit in which the circle grows without bound against the unit of length, and the Osterwalder–Schrader theorem would then ask for the other axioms as well: temperedness, covariance under all Euclidean motions, symmetry and clustering. No such limit is stated here.
+*There is exactly one family $S$ of $K$-valued functions of words with $S(\text{empty word}) = 1$ and*
+$$
+  S(l) \;=\; \sum_{\pi}\; \prod_{B \in \pi}\, \langle l_B \rangle_c ,
+$$
+*the sum over all partitions $\pi$ of the letters of $l$ into non-empty blocks, where $l_B$ is the word of the letters in $B$ in the order of $l$. It has these properties.*
 
-Formal statements: [the reduction to $J$ and the failure of the contraction property](../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean).
+1. ***Reflection positivity.*** *With $\Theta$ the reflection of words, $(u, f) \mapsto (u^{-1}, f^*)$ in reverse order,* $\sum_{i,j} c_i c_j\, S(\Theta(l_i)\, l_j) \ge 0$ *for all words $l_i$ and all $c_i \in K$.*
+2. ***The circle closes.*** *$S\bigl((u, f)\, l\bigr) = S\bigl(l\, (q^{-2}u, f)\bigr)$: an insertion taken once round the thermal circle passes from the front of the word to its end.*
+3. ***Invariance.*** *$S$ does not change when all $u_i$ are multiplied by one unit, nor when the sites are permuted by a bijection that keeps the weights.*
+4. ***Independence.*** *If no insertion of $l$ shares a site with an insertion of $l'$, then $S(l\,l') = S(l)\,S(l')$.*
+
+For $q > 1$ and insertions at the points $q^{-2} < u \le 1$ of the circle, the word is read in time order, that is with decreasing $u$. Items 2 and 3 then say that the functions are well defined on the circle and invariant under its rotations.
+
+**What the field takes from the quantum group.** All of its thermal functions, and so its product: the connected function of $\beta$, $\gamma$ and $\beta\gamma$ at one site is $\nu_z\, h(\beta\gamma\beta\gamma) = \nu_z\, q^2\, h\bigl((\gamma^*\gamma)^2\bigr)$, which is positive when $\nu_z > 0$. In a Gaussian field all connected functions of three insertions vanish, so this field is not Gaussian.
+
+**What it does not contain.** By item 4 nothing passes from one site to another. The field has a time evolution at each site and no propagation in space.
+
+Over $\mathbb{C}$ the formula for $S$, its positivity and its thermal property are known for every von Neumann algebra with a weight, under the name *Poissonization* \cite{chen-junge2023}. The proof here is over an ordered ring, and it divides only by the $q^n - 1$.
