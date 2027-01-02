@@ -7167,6 +7167,7 @@ import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
 import QOU.Electromagnetism.NetworkScale
 import QOU.Electromagnetism.VacuumLoop
+import QOU.Electromagnetism.PairsOfLetters
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

@@ -16,6 +16,10 @@ Follows `2027-01-02-torus-knots-and-tetrahedral-folding.md` (#22969).
 - **A6. The tetrahedron index.** I say which charges it has in this figure, and whether V, W and L give them. No number is drawn from it.
 - No measured number is used.
 
+Two questions were added later, before their answers were written:
+- **A7. Strong and weak.** The manager proposes to label a side of the figure by the letters that its tetrahedra *share*. I ask whether this follows from `def:strand-force`, or is as free as the first labelling.
+- **A8. All diagonal parts at once.** Which process acts by all of them, and is the share of light in it fixed by projection?
+
 ## 2. Answer
 
 1. **The count is a theorem for every datum, and it needs no surface, genus or knot.** If every two of `N` strands must cross, the least number of crossings is `N(N−1)/2`. For `N = 5` it is 10. If one pair of neighbours must not cross, it is 9.
@@ -31,8 +35,10 @@ Follows `2027-01-02-torus-knots-and-tetrahedral-folding.md` (#22969).
 | with one pair left out: one less, exactly if the pair is adjacent | theorem, every `N` |
 | all pairs must cross | choice |
 | `VV` is left out in one process and not in the other | choice; the one reason found gives other numbers |
-| no neutral line sees all pairs alike | theorem, `N ≥ 3` |
-| all pairs alike under one scale, and only then | theorem, all `d`, `e` |
+| no neutral line sees all pairs alike | theorem, `N ≥ 3`, Lean |
+| all pairs alike under one scale, and only then | theorem, all `d`, `e`, Lean |
+| strong and weak by what the tetrahedra share | choice, agrees with the pages |
+| over all pairs light has the share `1/(N−1)` | theorem under one scale, for every neutral direction |
 | `[c]` at `q` | needs five strands of one kind, and braid minus mirror |
 | the product, and the extra factor `q` | no reason |
 
@@ -51,7 +57,7 @@ So "least action" is the right name for five strands of one kind, and for no oth
 
 ## 4. Who sees every pair with the same weight? (A2)
 
-**No line.** Let a line give letter `i` the charge `x_i`. A pair then has the weight `x_i x_j`. Suppose that all pairs have the same weight, that it is not 0, and `N ≥ 3`. Then `x_i x_k = x_j x_k` with `x_k ≠ 0`, so all charges are equal. But the charges of all letters add up to 0, since the volume is the vacuum. So `N x = 0`, and all charges are 0. ∎ (The charges are in a field of characteristic 0.)
+**No line.** Let a line give letter `i` the charge `x_i`. A pair then has the weight `x_i x_j`. Suppose that all pairs have the same weight, that it is not 0, and `N ≥ 3`. Then `x_i x_k = x_j x_k` with `x_k ≠ 0`, so all charges are equal. But the charges of all letters add up to 0, since the volume is the vacuum. So `N x = 0`, and all charges are 0. If all pairs have the weight 0, at most one charge is not zero, and by the sum it vanishes too. ∎ (Lean, `no_line_sees_all_pairs_alike`, over every commutative domain in which `N ≠ 0`.)
 
 This covers electric charge, with only 6 pairs not zero, and `L`, with the weights 9, −6 and 4. It holds for every `V_i`, `L_i` with a neutral total.
 
@@ -62,6 +68,8 @@ This covers electric charge, with only 6 pairs not zero, and `L`, with the weigh
 Each of the two equations gives `κ = de/(d+e)`, which is 6/5 for (2, 3). All pairs then have the weight `−1/(d+e)`. So
 
 > every pair of different letters has the same weight **if and only if** like and unlike strands have one scale.
+
+(Lean, `all_pairs_alike_iff` and `weight_of_all_pairs` for all degrees, `all_pairs_two_three` for (2, 3). That `de(d+e)t = 1` is the condition of one scale is `connecting_iff_all_scales` on main.)
 
 This is a third form of the known condition, beside "one scale" and "the connecting pair is exterior". It shows that the owner's picture, which treats all pairs alike, *is* the premise of one scale.
 
@@ -108,10 +116,40 @@ The second route needs less, and it holds for every datum. Both stop at the same
 
 So the index sees charges that depend on colour and position, and not the charge of a strand. It is no candidate for the charge of `L`.
 
-## 8. What was checked
+## 8. Strong and weak: which label is right? (A7)
+
+**The two labellings.** The same two tetrahedra can be named by the letters that are *left out* (one letter of `V` each) or by what they *share* (the triangle `W`). Both ways work for all degrees: `d` simplices share `W`, and `e` simplices share `V`. They are one fact said twice. So the figure alone does not choose, and there is no contradiction with the pages.
+
+**Does `def:strand-force` choose?** Not by itself. It gives the force of a strand on an object, and it does not speak of simplices. But it does say which pairs feel a force: `V` acts on `V` and not on `W`, and the other way round. So one can ask which strand finds a pair of its own among the edges:
+
+| | pairs `VV` | pairs `WW` | strands with a pair of their own |
+|---|---|---|---|
+| 2 tetrahedra, 9 edges | 0 | 3 | `W` only: strong |
+| 3 tetrahedra, 10 edges | 1 | 3 | both |
+
+- *First row:* this is a reason for "strong", and it agrees with the page.
+- *Second row:* the edges do not single out the weak side. What is weak is the *step* from 9 to 10, since it adds the pair `VV`. That fits the reading of T(3,5) as a vertex, and not as a force.
+- *Only for `d = 2`:* for `d ≥ 3` leaving out one letter of `V` at a time still shows all pairs `VV`. The manager's guess is right.
+
+**What the page says.** `force-carrier-spectral-interpretation` gives one sentence: the lower crossing number dominates, so T(2,9) goes with the strong force. That assigns the label and does not derive it. The page adds that the label does not change the product.
+
+**Result.** "Label by what is shared" agrees with the pages on both sides, and I recommend it. It is a *choice* with one supporting reason, in the first row. It makes no number. By #22969 it also gives no map from the figure to the knots.
+
+## 9. Which process acts by all diagonal parts? (A8)
+
+**The process.** It is the full turn of two bodies. For two states with the weights `λ` and `μ` the part that leaves both states as they are is `q^(2(λ,μ))`, and under one scale `(λ,μ)` is the sum of all diagonal parts. Beside it there are parts that change the states, by exchange of carriers. They do not drop out. So no process on a page acts by the diagonal parts *alone*. Keeping only them is a reading, as is "long distance" for light.
+
+**The share of light is fixed by projection, yes.** Under one scale the form on the letters is given, and light is the direction `Q`. The part along `Q` is `Q_A Q_B/∑Q_i²`, so `3/4 · Q_A Q_B`. Nothing is free once the scale and `Q` are given.
+
+**But over all pairs together the share does not see the charge.** For every neutral direction `x` the sum of `x_i x_j` over all ordered pairs is `−∑ x_i²` (Lean, `pairs_of_a_line`). Divided by `∑ x_i²` this is `−1`, whatever `x` is. So each neutral direction has the same part of the whole, `1/(N−1)`. For five letters light has one quarter, and the three other neutral directions have the rest.
+
+So the half turn of all strands knows that light is one direction of four. It does not know its charges. This is one more reason why counting all pairs cannot give the strength of light.
+
+## 10. What was checked
 
 - Script `computations/probes/least_action_pairs/checks.py`, exact: least words for 3, 4 and 5 strands, each pair left out, equal weight for degrees 2 to 8, the dimensions in section 7.
-- By hand, one reader: the rest. No Lean. The theorem of section 4 and "if and only if one scale" are short and hold in general, so they could be put into Lean.
+- Lean `QOU/Electromagnetism/PairsOfLetters.lean`, compiled directly, no `sorry`, standard axioms. It holds the theorem of section 4, "if and only if one scale", and the sum over pairs of section 9. The full library was not built.
+- By hand, one reader: the rest.
 - Not shown: that no other object sees all pairs alike.
 
 ## Literature
