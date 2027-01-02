@@ -536,3 +536,8 @@ Derivation asked of session_01EucfRpmx5vQ5s5BZrP4uTV, rule first. Swarm manager 
 ## 2027-01-02 18:10Z, swarm manager #2
 
 OWNER DECISION: "change SM axioms so V and W bound to L. where does that get us?". session_01EucfRm6QEdDzqJjxFoTDu5 prepares the page change (definition "bound to a charge line", one clause in S1, consequences with Lean, proof that the clause is not redundant, consistency model, list of pages that say otherwise). Checker first, then the exact wording to the owner by card. Consequences: u^(de(d+e)) = q, SM u^30 = q; electric turn exponent 3/4 (was a named reading, F8); sin^2 theta_W = 3/8 (was under a premise). Not fixed by it: the step from a turn to a coupling, the length at which it holds, the value of alpha.
+
+## 2027-01-02 18:30Z, swarm manager #2
+
+CORRECTION of the 17:15Z entry (Li_3): with the book's own clock T = q^((D^2-1)/2) (def:categorical-time, prop:super-time-square) a closed charged line on one plane behaves like ONE gear, Li_2, for q -> 1, and has no exact gears for q > 1. The two gears belong to the dilatation, not to T. Li_3 needs two planes and appears only in the limit. Source: session_01EucfRqUgHj8WssG2gQj3in, #22858 head beae3821d0, checker not yet. Open: states, statistics, spin. No shift by hand needed: the state's own twist makes the sum finite. Induced route CLOSED as a source of q[9][10] (every reading grows without bound for q -> 1).
+#22855 landed (electron counted on V, cost of observing), da0ae507c3.
