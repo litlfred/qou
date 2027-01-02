@@ -151,14 +151,14 @@ for given degrees/(order of character?)". Let `L` be a line with crossing `u` wi
 | N3, the determinant | Trivial for `V` and `W`, by the volume form. For the charged strands it is a line: `L^(6k)` for `V ⊗ L^(3k)` and `L^(-6k)` for `W ⊗ L^(-2k)` |
 | N4, the order of `L` | Infinite (elementary). A line of finite order is not the `L` of the Standard Model |
 | N5, enough roots in the ring | Not an axiom. Over a domain there are at most `d` values, so `L` leaves at most two choices for `V` and three for `W` |
-| N6, every such root occurs | Main has it for two lines (`every_root_occurs`) and for the general step (`CentralTwist`). New: two braidings that agree on the crossings of `V`, `W` and `L` with themselves satisfy the same `Axioms` (`axioms_of_self_crossings`). The twist changes none of these, leaves the associator alone, and agrees on duals, since both degrees change sign. So `l_V = -1` and `l_W` a cube root of 1 are allowed by `Axioms`. The twist on the explicit model itself is by hand |
+| N6, every such root occurs | Main has it for two lines (`every_root_occurs`) and for the general step (`CentralTwist`). New: two braidings that agree on the crossings of `V`, `W` and `L` with themselves satisfy the same `Axioms` (`axioms_of_self_crossings`). The twist changes none of these, leaves the associator alone, and agrees on duals, since both degrees change sign. So `l_V = -1` and `l_W` a cube root of 1 are allowed by `Axioms`. The twist on the explicit model itself is by hand. It needs that every object splits into parts of fixed degree and that no process changes the degree. Whether the twisted model keeps W0, W1 and the other strand axioms was not checked |
 
 For a line of finite order `N` the self-crossing satisfies `u^(2N) = 1` and `u^(N²) = 1`. So `u^N = 1` for odd `N`, and `u = i` at `N = 2` needs a
 nontrivial associator (by hand; known from pointed braided categories).
 
-**The roots do not reach matter.** In the smallest charges (`k = 1`) a state with `i` strands `W` and `j` strands `V` has line charge `3j - 2i`. The factors
-from `l_V` and `l_W`, in the turn of one state around another and in the crossing of a state with itself, are exactly those of a line with `u` replaced by
-`u l_V l_W` (Lean, `matter_turn`, `matter_self`). Since `u` is free, they add no new datum. For `k` with a common factor with 6 this was not shown.
+**The roots do not reach matter.** A state with `i` strands `W` and `j` strands `V` has line charge `k (3j - 2i)`. The factors from `l_V` and `l_W`, in the turn
+of one state around another and in the crossing of a state with itself, are exactly those of a line with `u` replaced by `u (l_V l_W)^k` (Lean, `matter_turn`,
+`matter_self`; that it holds for every `k` was pointed out by the checker). Since `u` is free, they add no new datum.
 
 **What this says about the photon.**
 - `L` gives one power, and all structure of channels comes from `X` with `Y`.
@@ -210,7 +210,7 @@ scale. Checked against the explicit model, whose scales are `r_V = s⁻³` and `
 
 - the three scales agree exactly if `s = u^(5k²)` (Lean, `one_scale_iff`), and then `q = u^(30k²)`;
 - with full turns alone, which need no choice of a scale for a crossing between two different strands, the condition is `s² = u^(10k²)`. It fixes `s`
-  up to sign, and `q = u^(30k²)` still follows (by hand);
+  up to sign if `L` goes around `W` trivially, else up to a sixth root of 1. Either way `q = u^(30k²)` still follows (by hand);
 - such a Standard Model exists for every unit `u` of a field that is not a root of unity (Lean, `exists_standardModel_one_scale`).
 
 So the premise is consistent with the axioms and not implied by them. The charge unit `k` stays free in it, but drops out of rule C (found by the two-strands session, by

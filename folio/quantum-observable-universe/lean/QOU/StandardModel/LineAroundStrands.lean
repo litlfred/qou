@@ -1,3 +1,4 @@
+import Mathlib.Data.ZMod.Basic
 import MathlibExt.StrandsMeet
 import QOU.StandardModel.StandardModelComplete
 
@@ -9,7 +10,7 @@ import QOU.StandardModel.StandardModelComplete
 * `axioms_of_self_crossings`: the formal axioms `Axioms` speak only of the crossings of `V`, `W` and `L` with themselves. Two braidings of one
   monoidal category that agree there satisfy the same axioms. So `Axioms` does not decide `r` and `s` by itself.
 * `matter_turn`, `matter_self`: on the matter states these roots are the same as another crossing of the line with itself. The state with `i`
-  strands `W`, `j` strands `V` and line charge `3 j - 2 i` gets from `r` and `s` the factors that come from replacing `u` by `u * r * s`.
+  strands `W`, `j` strands `V` and line charge `k (3 j - 2 i)` gets from `r` and `s` the factors that come from replacing `u` by `u * (r * s) ^ k`.
 -/
 
 set_option autoImplicit false
@@ -114,23 +115,39 @@ theorem zpow_eq_one_of_dvd {g : G} {n m : ℤ} (h : g ^ n = 1) (d : n ∣ m) : g
   rw [zpow_mul, h, one_zpow]
 
 /-- **The roots are not seen in the turn of one matter state around another.** State `(i, j)` has `i` strands `W`, `j` strands `V` and the line
-charge `3 j - 2 i`. The factors of `V` with `L` and of `W` with `L` are those of a line whose crossing with itself is multiplied by `r * s`. -/
-theorem matter_turn (hr : r ^ (2 : ℤ) = 1) (hs : s ^ (3 : ℤ) = 1) (i j i' j' : ℤ) :
-    r ^ (j * (3 * j' - 2 * i') + j' * (3 * j - 2 * i)) * s ^ (i * (3 * j' - 2 * i') + i' * (3 * j - 2 * i)) =
-      (r * s) ^ (2 * ((3 * j - 2 * i) * (3 * j' - 2 * i'))) := by
-  rw [mul_zpow, zpow_eq_one_of_dvd hr ⟨3 * j * j' - j * i' - j' * i, by ring⟩,
-    zpow_eq_one_of_dvd hr (Dvd.intro _ rfl), one_mul, one_mul, ← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
-  exact zpow_eq_one_of_dvd hs ⟨5 * i * j' + 5 * i' * j - 6 * j * j' - 4 * i * i', by ring⟩
-
-/-- **Nor in the crossing of a matter state with itself.** -/
-theorem matter_self (hr : r ^ (2 : ℤ) = 1) (hs : s ^ (3 : ℤ) = 1) (i j : ℤ) :
-    r ^ (j * (3 * j - 2 * i)) * s ^ (i * (3 * j - 2 * i)) = (r * s) ^ ((3 * j - 2 * i) ^ 2) := by
-  rw [mul_zpow]
+charge `k (3 j - 2 i)`. The factors of `V` with `L` and of `W` with `L` are those of a line whose crossing with itself is multiplied by
+`(r * s) ^ k`. -/
+theorem matter_turn (hr : r ^ (2 : ℤ) = 1) (hs : s ^ (3 : ℤ) = 1) (k i j i' j' : ℤ) :
+    r ^ (j * (k * (3 * j' - 2 * i')) + j' * (k * (3 * j - 2 * i))) * s ^ (i * (k * (3 * j' - 2 * i')) + i' * (k * (3 * j - 2 * i))) =
+      ((r * s) ^ k) ^ (2 * ((k * (3 * j - 2 * i)) * (k * (3 * j' - 2 * i')))) := by
+  rw [← zpow_mul, mul_zpow]
   congr 1
   · rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
-    exact zpow_eq_one_of_dvd hr ⟨-3 * j ^ 2 + 5 * i * j - 2 * i ^ 2, by ring⟩
+    refine zpow_eq_one_of_dvd hr ((ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).1 ?_)
+    push_cast
+    generalize (k : ZMod 2) = k, (i : ZMod 2) = i, (j : ZMod 2) = j, (i' : ZMod 2) = i', (j' : ZMod 2) = j'
+    revert k i j i' j'; decide
   · rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
-    exact zpow_eq_one_of_dvd hs ⟨5 * i * j - 3 * j ^ 2 - 2 * i ^ 2, by ring⟩
+    refine zpow_eq_one_of_dvd hs ((ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).1 ?_)
+    push_cast
+    generalize (k : ZMod 3) = k, (i : ZMod 3) = i, (j : ZMod 3) = j, (i' : ZMod 3) = i', (j' : ZMod 3) = j'
+    revert k i j i' j'; decide
+
+/-- **Nor in the crossing of a matter state with itself.** -/
+theorem matter_self (hr : r ^ (2 : ℤ) = 1) (hs : s ^ (3 : ℤ) = 1) (k i j : ℤ) :
+    r ^ (j * (k * (3 * j - 2 * i))) * s ^ (i * (k * (3 * j - 2 * i))) = ((r * s) ^ k) ^ ((k * (3 * j - 2 * i)) ^ 2) := by
+  rw [← zpow_mul, mul_zpow]
+  congr 1
+  · rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
+    refine zpow_eq_one_of_dvd hr ((ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).1 ?_)
+    push_cast
+    generalize (k : ZMod 2) = k, (i : ZMod 2) = i, (j : ZMod 2) = j
+    revert k i j; decide
+  · rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
+    refine zpow_eq_one_of_dvd hs ((ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).1 ?_)
+    push_cast
+    generalize (k : ZMod 3) = k, (i : ZMod 3) = i, (j : ZMod 3) = j
+    revert k i j; decide
 
 end Matter
 
