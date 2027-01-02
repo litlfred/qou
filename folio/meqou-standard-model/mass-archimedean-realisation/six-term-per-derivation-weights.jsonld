@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-six-term-per-derivation-weights",
+  "@id": "papers/meqou-standard-model/blocks/def-six-term-per-derivation-weights",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:six-term-per-derivation-weights",
-  "kind": "conjecture",
-  "title": "Per-derivation weights for the six-term mass formula",
+  "label": "def:six-term-per-derivation-weights",
+  "kind": "definition",
+  "title": "The six-term assembly of the binding energy",
   "uses": [
     "papers/meqou-standard-model/blocks/def-six-term-mass-expression",
     "papers/meqou-geometry-and-mass/blocks/prop-chirality-dual-space-derivation",

@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-hecke-monodromy-step-two"
+    "papers/meqou-standard-model/blocks/prop-hecke-monodromy-step-two"
   ],
   "cites": [
     "references/kohno1987",

@@ -815,7 +815,14 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Birman 1974 ───────────────────────────────────────────────
   { id: "bellingeri2004" },
+  { id: "birman-hilden1975" },
   { id: "birman1974" },
+  { id: "garsia-mellit2016" },
+  { id: "grushko1940" },
+  { id: "hu2025-skein-pentagon" },
+  { id: "przytycki1998-3-coloring" },
+  { id: "wada1992" },
+  { id: "zenkevich2023" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
   { id: "kassel1995" },
@@ -1191,6 +1198,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "lambropoulou1994" },
+  { id: "lehrer-zhang2015" },
+  { id: "hu-xiao2010" },
 
   // Orellana (1998/1999) is NOT registered here. It was already registered
   // 2026-06-28 further down this file, under the same id `orellana1998` and

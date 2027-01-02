@@ -318,11 +318,13 @@
   "R2_on_S3": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-29T23:18:10.457809+00:00",
+ "computedAt": "2027-01-02T11:48:52.858824+00:00",
  "scriptFile": "adelic_restatements_probe.py",
- "scriptHash": "8c9febd3fe6e",
- "commitSha": "1d4ff19927c84ce322f05e340231e7dcb47f80e0",
+ "scriptHash": "ecf08ec6c734",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
  "q0AnchorReason": "q symbolic; S2 reads reading3 flags from h2-ruled-electron.witness.json (proton pin)"
 }

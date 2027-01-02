@@ -10,7 +10,7 @@ export default remark({
   },
   uses: [
     "meqou-foundations:thm:bar-involution-cosymmetry-folding",
-    "conj:dim-master-pentagon",
+    "prop:dim-master-pentagon",
     "rem:dilog-saddle-regime",
   ],
   cites: [

@@ -82,10 +82,9 @@ The values predicted by the conjecture:
 | 11 | 4 | 5 | 4 |
 | 13 | 5 | 6 | 5 |
 
-**Generalises the depth-3 conjecture**
+At depth $3$ the values for more primes are in [a table](#tbl:cyclotomic-depth3-dimension-synthesis-table2-data).
 
-The [depth-3 dimension synthesis conjecture](#conj:cyclotomic-depth3-dimension-synthesis)
-predicts $(K - 3)/2$ at $n = 3$.  This conjecture extends the prediction to:
+**Odd and even depth**
 
 - All odd $n$: same $(K - 3)/2$ formula.
 - All even $n$: $(K - 1)/2$ — one MORE dimension than the odd case.
