@@ -85,7 +85,7 @@ noncomputable def tv (n : ℕ) : TLFin K (q + q⁻¹) n →ₗ[K] K :=
 
 theorem tv_P (n : ℕ) (y : Hecke K q q⁻¹ n) : tv q hq n (P q hq n y) = jimboTrace q hq n y := by
   show _ = ((1 + q ^ 2) ^ (n + 1))⁻¹ • qtrLin q (n + 1) (jimbo q hq n y)
-  rw [jimbo_eq_tlRep_comp q hq n]; rfl
+  rw [jimbo, jimbo_eq_tlRep_comp q q⁻¹ (mul_inv_cancel₀ hq) n]; rfl
 
 /-- **The Jimbo trace descends to a Markov trace on the Temperley–Lieb tower**, with
 parameter `ε = q/(q² + 1)`. -/

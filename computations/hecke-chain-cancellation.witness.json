@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:52:05.537134+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T16:13:12.984726+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "chains_not_matching_the_term_count_shape",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 226,
+  "durationMs": 262,
   "computation": "hecke-chain-cancellation",
   "scriptFile": "hecke_chain_cancellation.py",
   "scriptHash": "bc86e340d26b",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

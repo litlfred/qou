@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:32:24.120848+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T16:28:58.117452+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "controls_pass",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 10,
   "computation": "alpha-em-torsion-perloop",
   "scriptFile": "alpha_em_torsion_perloop_probe.py",
   "scriptHash": "6b63ae78a8b1",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

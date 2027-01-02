@@ -236,13 +236,13 @@ lemma stable_coefR : σ.Stable (LinearMap.range (coefR c)) := by
 
 end Ring
 
-section Field
+section FreeModule
 
-variable {K : Type*} [Field K] {q : Kˣ} {M N : Type*} [AddCommGroup M] [Module K M]
+variable {K : Type*} [CommRing K] {q : Kˣ} {M N : Type*} [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N]
   {ρ : QWt q a d (Module.End K M)} {σ : QWt q a d (Module.End K N)}
 
-lemma eq_zero_of_coefL {c : M ⊗[K] N} (h : ∀ φ, coefL c φ = 0) : c = 0 := by
+lemma eq_zero_of_coefL [Module.Free K N] {c : M ⊗[K] N} (h : ∀ φ, coefL c φ = 0) : c = 0 := by
   let b := Module.Free.chooseBasis K N
   refine (TensorProduct.equivFinsuppOfBasisRight (M := M) b).injective ?_
   rw [map_zero]
@@ -255,7 +255,7 @@ lemma eq_zero_of_coefL {c : M ⊗[K] N} (h : ∀ φ, coefL c φ = 0) : c = 0 := 
   | tmul x y => simp
   | add x y hx hy => rw [map_add, Finsupp.add_apply, hx, hy, map_add, map_add]
 
-lemma eq_zero_of_coefR {c : M ⊗[K] N} (h : ∀ φ, coefR c φ = 0) : c = 0 := by
+lemma eq_zero_of_coefR [Module.Free K M] {c : M ⊗[K] N} (h : ∀ φ, coefR c φ = 0) : c = 0 := by
   let b := Module.Free.chooseBasis K M
   refine (TensorProduct.equivFinsuppOfBasisLeft (N := N) b).injective ?_
   rw [map_zero]
@@ -273,21 +273,21 @@ variable (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hd : ∀ i, a i i = 
   (hc : (ρ.tensor σ hs hd hl).Invt c) (hc0 : c ≠ 0)
 include hc hc0
 
-lemma range_coefL (h : ρ.IsSimple) : LinearMap.range (coefL c) = ⊤ :=
+lemma range_coefL [Module.Free K N] (h : ρ.IsSimple) : LinearMap.range (coefL c) = ⊤ :=
   (h _ (stable_coefL hs hd hl hc)).resolve_left fun h1 =>
     hc0 (eq_zero_of_coefL fun φ => (Submodule.mem_bot K).mp (h1 ▸ ⟨φ, rfl⟩))
 
-lemma range_coefR (h : σ.IsSimple) : LinearMap.range (coefR c) = ⊤ :=
+lemma range_coefR [Module.Free K M] (h : σ.IsSimple) : LinearMap.range (coefR c) = ⊤ :=
   (h _ (stable_coefR hs hd hl hc)).resolve_left fun h1 =>
     hc0 (eq_zero_of_coefR fun φ => (Submodule.mem_bot K).mp (h1 ▸ ⟨φ, rfl⟩))
 
-end Field
+end FreeModule
 
 /-- A vector of weight `0` killed by all `E_i` in a finite-dimensional module is invariant, if
-`[m] ≠ 0` for `m ≠ 0`. -/
-lemma invt_of_prim {K : Type*} [Field K] {q : Kˣ} {ht : (I → ℤ) →+ ℤ}
+`[m]` is a unit for `m ≠ 0`. -/
+lemma invt_of_prim {K : Type*} [CommRing K] {q : Kˣ} {ht : (I → ℤ) →+ ℤ}
     (hht : ∀ i, 0 < ht (root a i)) (hd : ∀ i, a i i = 2)
-    (hgen : ∀ (i : I) (m : ℤ), m ≠ 0 → qIntZ (q ^ d i) m ≠ 0) {M : Type*} [AddCommGroup M]
+    (hgen : ∀ (i : I) (m : ℤ), m ≠ 0 → IsUnit (qIntZ (q ^ d i) m)) {M : Type*} [AddCommGroup M]
     [Module K M] {ρ : QWt q a d (Module.End K M)} {x : M} (hP : ρ.P 0 x = x)
     (hE : ∀ i, ρ.E i x = 0) : ρ.Invt x := by
   refine ⟨hP, hE, fun i => ?_⟩

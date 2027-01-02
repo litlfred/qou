@@ -10,6 +10,9 @@ export default conjecture({
     "meqou-foundations:def:categorical-reeb-derivation",
     "meqou-geometry-and-mass:def:local-cohomology-group",
     "def:dq-module-bun-g",
+    "meqou-foundations:prop:tannaka-krein-equivalence",
+    "meqou-foundations:prop:oq-su2-coend",
+    "ex:tannaka-krein-su2",
   ],
   tags: [
     "tannaka-krein",

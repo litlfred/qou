@@ -9,9 +9,6 @@ $$
 
 *Here $\oplus$ concatenates shell data when the combined $Z$ remains SDP-feasible. Partial dressing ($0 < Z' < Z_{\max}$) yields **ions**.*
 
-**Stability under dressing.**
-*The Frobenius-stability index of $P_{\mathrm{dressed}}$ is monotonically non-decreasing along the dressing chain toward closed-shell noble-gas configurations ($Z \in \{2, 10, 18, 36, 54, 86\}$). Each shell closure is a $\mu \ge 2$ multi-operator fixed point of the SDP. Breaking the bond requires simultaneously breaking every tight dual block. Noble-gas objects are therefore local terminal objects of the dressing sub-diagram of $\mathbf{Conf}$.*
-
 **Functoriality of the Markov trace.**
 *Under dressing, the Markov trace transforms as:*
 

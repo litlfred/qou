@@ -95,68 +95,68 @@ theorem weakVertex_sub_letterR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : I
 
 end RingForms
 
-variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   [Ring A] [Algebra K A]
 variable {q : K} {σ : A}
 
-private theorem isUnit_add_inv' (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
-
 /-- Every element splits along the two lines. -/
-theorem split_lines (hq2 : q + q⁻¹ ≠ 0) (x : A) :
+theorem split_lines (hq2 : IsUnit (q + Ring.inverse q)) (x : A) :
     x = x * leftLine q σ + x * rightLine q σ :=
-  split_linesR (isUnit_add_inv' hq2) x
+  split_linesR hq2 x
 
 /-- The two lines are orthogonal. -/
-theorem leftLine_mul_rightLine (hq : q ≠ 0) (hs : IsLetter q σ) :
+theorem leftLine_mul_rightLine (hq : IsUnit q) (hs : IsLetter q σ) :
     leftLine q σ * rightLine q σ = 0 := by
   by_cases h : 1 < |q|
   · rw [leftLine_of_one_lt h, rightLine_of_one_lt h, Pp_mul_Pm hq hs]
-  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, Pm_mul_PpR hq.isUnit hs]
+  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, Pm_mul_PpR hq hs]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `σ⁻¹ − σ = −h`. -/
-theorem flip_sub_self (q : K) (σ : A) : Helicity.flip q σ - σ = -((q - q⁻¹) • (1 : A)) := by
-  simpa only [Ring.inverse_eq_inv'] using flip_sub_selfR q σ
+theorem flip_sub_self (q : K) (σ : A) :
+    Helicity.flip q σ - σ = -((q - Ring.inverse q) • (1 : A)) :=
+  flip_sub_selfR q σ
 
 /-- **The weak vertex as a split**: `σ⁻¹` on the left line, `σ` on the right line. -/
-theorem weakVertex_eq_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
+theorem weakVertex_eq_split (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q σ) :
     weakVertex q σ = Helicity.flip q σ * leftLine q σ + σ * rightLine q σ :=
-  weakVertex_eq_splitR hq.isUnit (isUnit_add_inv' hq2) hs
+  weakVertex_eq_splitR hq hq2 hs
 
 /-- **D-H3, letter level (derived).** The vertex insertion `weakVertex − σ` equals
 `−(q − q⁻¹)` times the left projector, in both regimes. -/
-theorem weakVertex_sub_letter (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
-    weakVertex q σ - σ = -((q - q⁻¹) • leftLine q σ) := by
-  simpa only [Ring.inverse_eq_inv'] using weakVertex_sub_letterR hq.isUnit (isUnit_add_inv' hq2) hs
+theorem weakVertex_sub_letter (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q))
+    (hs : IsLetter q σ) :
+    weakVertex q σ - σ = -((q - Ring.inverse q) • leftLine q σ) :=
+  weakVertex_sub_letterR hq hq2 hs
 
 /-- The insertion annihilates the right line: the right line does not couple. -/
-theorem insertion_mul_rightLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
+theorem insertion_mul_rightLine (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q))
+    (hs : IsLetter q σ) :
     (weakVertex q σ - σ) * rightLine q σ = 0 := by
   rw [weakVertex_sub_letter hq hq2 hs, neg_mul, smul_mul_assoc,
     leftLine_mul_rightLine hq hs, smul_zero, neg_zero]
 
 /-- On the left line the insertion acts by the scalar `−h`. -/
-theorem insertion_mul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ)
-    (hidem : leftLine q σ * leftLine q σ = leftLine q σ) :
-    (weakVertex q σ - σ) * leftLine q σ = -((q - q⁻¹) • leftLine q σ) := by
+theorem insertion_mul_leftLine (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q))
+    (hs : IsLetter q σ) (hidem : leftLine q σ * leftLine q σ = leftLine q σ) :
+    (weakVertex q σ - σ) * leftLine q σ = -((q - Ring.inverse q) • leftLine q σ) := by
   rw [weakVertex_sub_letter hq hq2 hs, neg_mul, smul_mul_assoc, hidem]
 
 /-- The left line is idempotent. -/
-theorem leftLine_idem (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
+theorem leftLine_idem (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q σ) :
     leftLine q σ * leftLine q σ = leftLine q σ := by
   by_cases h : 1 < |q|
   · rw [leftLine_of_one_lt h, Pp_idem hq hq2 hs]
-  · rw [leftLine_of_not_one_lt h, Pm_idemR hq.isUnit (isUnit_add_inv' hq2) hs]
+  · rw [leftLine_of_not_one_lt h, Pm_idemR hq hq2 hs]
 
 /-- **One-sided ⇔ proportional to the left projector**, inside the letter algebra. -/
-theorem one_sided_iff_smul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ)
-    (a b : K) :
+theorem one_sided_iff_smul_leftLine (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q))
+    (hs : IsLetter q σ) (a b : K) :
     (a • (1 : A) + b • σ) * rightLine q σ = 0 ↔
       ∃ c : K, a • (1 : A) + b • σ = c • leftLine q σ := by
   constructor
   · intro h0
-    obtain ⟨μ, hμ⟩ := leftLine_eigen_sigma hq.isUnit hs
+    obtain ⟨μ, hμ⟩ := leftLine_eigen_sigma hq hs
     refine ⟨a + b * μ, ?_⟩
     rw [split_lines (σ := σ) hq2 (a • (1 : A) + b • σ), h0, add_zero, add_mul,
       smul_mul_assoc, smul_mul_assoc, one_mul, hμ, smul_smul, add_smul]
@@ -164,48 +164,56 @@ theorem one_sided_iff_smul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs 
     rw [hc, smul_mul_assoc, leftLine_mul_rightLine hq hs, smul_zero]
 
 /-- **Skein form, `|q| > 1`.** The `q`-weighted skein difference is `h·[2]·leftLine`. -/
-theorem skein_eq_leftLine (hq2 : q + q⁻¹ ≠ 0) (h : 1 < |q|) :
-    q • σ - q⁻¹ • Helicity.flip q σ = (q - q⁻¹) • ((q + q⁻¹) • leftLine q σ) := by
+theorem skein_eq_leftLine (hq2 : IsUnit (q + Ring.inverse q)) (h : 1 < |q|) :
+    q • σ - Ring.inverse q • Helicity.flip q σ =
+      (q - Ring.inverse q) • ((q + Ring.inverse q) • leftLine q σ) := by
   rw [skein_asym_eq hq2, leftLine_of_one_lt h]
 
 /-- **Skein form, `|q| ≤ 1`.** The same weighting then gives the right line. -/
-theorem skein_eq_rightLine (hq2 : q + q⁻¹ ≠ 0) (h : ¬ 1 < |q|) :
-    q • σ - q⁻¹ • Helicity.flip q σ = (q - q⁻¹) • ((q + q⁻¹) • rightLine q σ) := by
+theorem skein_eq_rightLine (hq2 : IsUnit (q + Ring.inverse q)) (h : ¬ 1 < |q|) :
+    q • σ - Ring.inverse q • Helicity.flip q σ =
+      (q - Ring.inverse q) • ((q + Ring.inverse q) • rightLine q σ) := by
   rw [skein_asym_eq hq2, rightLine_of_not_one_lt h]
 
 /-- **Skein form, label-free.** Weight the positive crossing by its own eigenvalue `t` of
 modulus `> 1`, whichever root label (`q` or `−q⁻¹`) that is. The difference is then
 `(t − t⁻¹)(t + t⁻¹)·leftLine`. -/
-theorem skein_dominant_root (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) {t : K}
-    (ht : t = q ∨ t = -q⁻¹) (h1 : 1 < |t|) :
-    t • σ - t⁻¹ • Helicity.flip q σ = (t - t⁻¹) • ((t + t⁻¹) • leftLine q σ) := by
+theorem skein_dominant_root (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) {t : K}
+    (ht : t = q ∨ t = -Ring.inverse q) (h1 : 1 < |t|) :
+    t • σ - Ring.inverse t • Helicity.flip q σ =
+      (t - Ring.inverse t) • ((t + Ring.inverse t) • leftLine q σ) := by
   rcases ht with rfl | rfl
   · exact skein_eq_leftLine hq2 h1
-  · have ht2 : (-q⁻¹) + (-q⁻¹)⁻¹ ≠ 0 := by
-      rw [bracket_neg_inv]; exact neg_ne_zero.mpr hq2
+  · have ht2 : IsUnit ((-Ring.inverse q) + Ring.inverse (-Ring.inverse q)) := by
+      rw [bracket_neg_invR (Or.inl hq)]; exact hq2.neg
     have hlt : ¬ 1 < |q| := by
-      have hpos : 0 < |q| := abs_pos.mpr hq
-      rw [abs_neg, abs_inv] at h1
-      exact not_lt.mpr ((one_lt_inv₀ hpos).mp h1).le
-    rw [← flip_neg_inv (q := q) (s := σ), skein_asym_eq ht2, Pp_neg_inv,
-      leftLine_of_not_one_lt hlt]
+      rw [abs_neg] at h1
+      intro hq1
+      have hmul : 1 < |q| * |Ring.inverse q| := by
+        have hpos : (0 : K) < |Ring.inverse q| := lt_trans zero_lt_one h1
+        have := mul_lt_mul_of_pos_right hq1 hpos
+        rw [one_mul] at this
+        exact lt_trans h1 this
+      rw [← abs_mul, Ring.mul_inverse_cancel q hq, abs_one] at hmul
+      exact lt_irrefl 1 hmul
+    rw [← flip_neg_invR (q := q) (s := σ) (Or.inl hq), skein_asym_eq ht2,
+      Pp_neg_invR (Or.inl hq), leftLine_of_not_one_lt hlt]
 
 /-- **The skein difference is the insertion up to `−[2]`** (`|q| > 1`). -/
-theorem skein_eq_neg_bracket_insertion (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
+theorem skein_eq_neg_bracket_insertion (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q))
     (hs : IsLetter q σ) (h : 1 < |q|) :
-    q • σ - q⁻¹ • Helicity.flip q σ = -((q + q⁻¹) • (weakVertex q σ - σ)) := by
+    q • σ - Ring.inverse q • Helicity.flip q σ =
+      -((q + Ring.inverse q) • (weakVertex q σ - σ)) := by
   rw [skein_eq_leftLine hq2 h, weakVertex_sub_letter hq hq2 hs, smul_neg, neg_neg,
     smul_smul, smul_smul, mul_comm]
 
-/-- The insertion vanishes iff `h = 0`, provided the left line is nonzero. -/
-theorem insertion_eq_zero_iff (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ)
-    (hL : leftLine q σ ≠ 0) :
-    weakVertex q σ - σ = 0 ↔ q - q⁻¹ = 0 := by
+/-- The insertion vanishes iff `h = 0`, provided the left line is nonzero and scalar
+multiplication has no zero divisors. -/
+theorem insertion_eq_zero_iff [NoZeroSMulDivisors K A] (hq : IsUnit q)
+    (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q σ) (hL : leftLine q σ ≠ 0) :
+    weakVertex q σ - σ = 0 ↔ q - Ring.inverse q = 0 := by
   rw [weakVertex_sub_letter hq hq2 hs, neg_eq_zero]
-  constructor
-  · intro h0
-    by_contra hh
-    exact hL (by simpa [hh] using congrArg (fun x => (q - q⁻¹)⁻¹ • x) h0)
-  · intro hh; rw [hh, zero_smul]
+  exact ⟨fun h => (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_right hL,
+    fun h => by rw [h, zero_smul]⟩
 
 end QOU.QuarkState.WeakVertexLeftProjector

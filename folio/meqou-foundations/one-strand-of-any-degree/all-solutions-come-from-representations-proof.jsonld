@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-all-solutions-come-from-representations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:all-solutions-come-from-representations",
+  "kind": "proof",
+  "title": "Proof that all solutions come from representations",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-all-solutions-come-from-representations"
+  ],
+  "text": "all-solutions-come-from-representations-proof.md",
+  "provenance": "authored"
+}

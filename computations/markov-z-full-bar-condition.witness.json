@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:44:40.236927+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T16:13:19.031630+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "checks_failed",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1015,
+  "durationMs": 1735,
   "computation": "markov-z-full-bar-condition",
   "scriptFile": "markov_z_full_bar_condition_probe.py",
   "scriptHash": "95b8e7bcb85c",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
