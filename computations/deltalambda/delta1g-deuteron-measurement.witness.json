@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:03:39.585929+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2027-01-02T19:58:57.628092+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "deuteron_is_single_bond_so_delta1g_needs_no_fabrication",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 23,
   "computation": "delta1g-deuteron-measurement",
   "scriptFile": "delta1g_deuteron_measurement_probe.py",
   "scriptHash": "ba412acc48f8",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptCommitSha": "2fa0ff1e602ab8b0ca21a21b91ec182d0a0b53a8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,7 +44,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

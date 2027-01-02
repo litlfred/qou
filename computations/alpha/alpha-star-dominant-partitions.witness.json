@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:17:27.941184+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T19:52:41.066180+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "dominant_partition_predicts_alpha_star",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 8,
   "computation": "alpha-star-dominant-partitions",
   "scriptFile": "alpha_star_dominant_partitions.py",
   "scriptHash": "238ee8cf3e31",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
