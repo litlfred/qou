@@ -49,7 +49,7 @@ side, and score `Q_β` on the γγ base `V³` with that `ε`. Beans `qou-99qc`, 
   `Q_β = |ε(Δ)|·E₀`; the probe computes it. The identification of `ε_flavour` with `ε(Δ)` is the
   owner's ruling of 2026-11-20, not a theorem here.
 * Anything about the sign of `m_n − m_p` (see the audit, §5).
-* No numerical value enters. Generic `[Field R]` except item 3, which needs an order (§7c).
+* No numerical value enters. Generic `[CommRing R]` (with `IsUnit` hypotheses) except item 3, which needs an order (§7c).
 
 **Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
 (`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
@@ -93,110 +93,133 @@ end Defs
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Field form of `qd2`. -/
-theorem qd2_eq (q : R) : qd2 q = q + q⁻¹ := by simp [qd2]
+private lemma ring_inv_inv {q : R} (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  conv_lhs => rw [← hq.unit_spec, Ring.inverse_unit, Ring.inverse_unit, inv_inv, hq.unit_spec]
 
-/-- Field form of `epsP`. -/
-theorem epsP_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
-    epsP q M = q * trace M / qd2 q ^ 3 := by simp [epsP, div_eq_mul_inv]
+private lemma isUnit_ring_inv {q : R} (hq : IsUnit q) : IsUnit (Ring.inverse q) := by
+  rw [← hq.unit_spec, Ring.inverse_unit]
+  exact hq.unit⁻¹.isUnit
 
-/-- Field form of `epsN`. -/
-theorem epsN_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
-    epsN q M = q⁻¹ * trace M / qd2 q ^ 3 := by simp [epsN, div_eq_mul_inv]
+/-- Division form of `qd2` whenever `Ring.inverse` agrees with `⁻¹`. -/
+theorem qd2_eq [Inv R] (hinv : ∀ a : R, Ring.inverse a = a⁻¹) (q : R) : qd2 q = q + q⁻¹ := by
+  simp [qd2, hinv]
 
-/-- The closed form of `ε_flavour(V³)`. -/
-def fV3 (q : R) : R := (q ^ 2 - 1) * polyP q / (q ^ 4 * (q ^ 2 + 1) ^ 3)
+/-- Division form of `epsP` whenever `a / b = a * Ring.inverse b`. -/
+theorem epsP_eq [Div R] (hdiv : ∀ a b : R, a / b = a * Ring.inverse b)
+    (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsP q M = q * trace M / qd2 q ^ 3 := by
+  simp [epsP, hdiv]
 
-theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0 := by
-  simp only [qd2_eq]
-  intro h
-  apply hq2
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
-  rw [← this, h, mul_zero]
+/-- Division form of `epsN` whenever `Ring.inverse` agrees with `⁻¹` and `a / b = a * Ring.inverse b`. -/
+theorem epsN_eq [Div R] [Inv R] (hinv : ∀ a : R, Ring.inverse a = a⁻¹)
+    (hdiv : ∀ a b : R, a / b = a * Ring.inverse b)
+    (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsN q M = q⁻¹ * trace M / qd2 q ^ 3 := by
+  simp [epsN, hinv, hdiv]
+
+/-- The closed form of `ε_flavour(V³)` over any commutative ring via `Ring.inverse`. -/
+def fV3 (q : R) : R := (q ^ 2 - 1) * polyP q * Ring.inverse (q ^ 4 * (q ^ 2 + 1) ^ 3)
+
+theorem isUnit_qd2 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (qd2 q) := by
+  have h : qd2 q = (q ^ 2 + 1) * Ring.inverse q := by
+    unfold qd2
+    linear_combination -q * Ring.mul_inverse_cancel q hq
+  rw [h]
+  exact hq2.mul (isUnit_ring_inv hq)
+
+theorem qd2_ne_zero [Nontrivial R] (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    qd2 q ≠ 0 :=
+  (isUnit_qd2 q hq hq2).ne_zero
 
 /-- **The flavour functional on `V³`, closed form.** -/
-theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem epsFlavour_V3_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     epsFlavourV3 q = fV3 q := by
-  unfold epsFlavourV3 fV3 polyP
-  simp only [epsN_eq, epsP_eq, qd2_eq]
-  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
-  simp only [Ring.inverse_eq_inv']
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+  unfold epsFlavourV3 fV3 polyP epsN epsP
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  have e2 : qd2 q = (q ^ 2 + 1) * Ring.inverse q := by
+    unfold qd2
+    linear_combination -q * Ring.mul_inverse_cancel q hq
   rw [e2]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try have eq2 := mul_inv_cancel₀ hq2
-  all_goals try have eqs := mul_inv_cancel₀ hs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-  all_goals try subst hST
-  · linear_combination (T^3*q⁻¹^4*(q^3*q⁻¹ - q^2*q⁻¹^2 + q^2 - q*q⁻¹ - 1)*(q^12 - 3*q^10
-      + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2 + 1)) * eq0
+  have eq0 := Ring.mul_inverse_cancel q hq
+  have eq2 := Ring.mul_inverse_cancel _ hq2
+  have hqi := isUnit_ring_inv hq
+  have hinv_prod : Ring.inverse (((q ^ 2 + 1) * Ring.inverse q) ^ 3) =
+      q ^ 3 * Ring.inverse (q ^ 2 + 1) ^ 3 := by
+    rw [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ring_inv_inv hq]
+  have hinv_den : Ring.inverse (q ^ 4 * (q ^ 2 + 1) ^ 3) =
+      Ring.inverse (q ^ 2 + 1) ^ 3 * Ring.inverse q ^ 4 := by
+    rw [Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  rw [hinv_prod, hinv_den]
+  generalize Ring.inverse (q ^ 2 + 1) = T at eq2 ⊢
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (T ^ 3 * qi ^ 4 * (q ^ 3 * qi - q ^ 2 * qi ^ 2 + q ^ 2 - q * qi - 1) *
+    (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1)) * eq0
 
 /-- **Bar involution swaps the two flavour components.** The proton component evaluated at
-`q⁻¹` is the neutron component at `q`. -/
-theorem epsP_bar_eq_epsN (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    epsP q⁻¹ (borromeanV3A q⁻¹) = epsN q (borromeanV3B q) := by
-  have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  simp only [epsP_eq, epsN_eq, qd2_eq]
-  rw [trace_borromeanV3A q⁻¹ hqi.isUnit, trace_borromeanV3B q hq.isUnit, inv_inv]
-  simp only [Ring.inverse_eq_inv']
-  have e1 : q⁻¹ + q = (q ^ 2 + 1) / q := by
-    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
-  rw [e1, e2]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try have eq2 := mul_inv_cancel₀ hq2
-  all_goals try have eqs := mul_inv_cancel₀ hs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-  all_goals try subst hST
-  · linear_combination (q^3*T^3*q⁻¹*(q - q⁻¹)*(q + q⁻¹)*(q*q⁻¹ + 1)*(q^8*q⁻¹^4
-      + q^6*q⁻¹^6 - 3*q^6*q⁻¹^4 + q^6*q⁻¹^2 + q^4*q⁻¹^8 - 3*q^4*q⁻¹^6 + 4*q^4*q⁻¹^4 - 3*q^4*q⁻¹^2
-      + q^4 + q^2*q⁻¹^6 - 3*q^2*q⁻¹^4 + q^2*q⁻¹^2 + q⁻¹^4)) * eq0
+`Ring.inverse q` is the neutron component at `q`. -/
+theorem epsP_bar_eq_epsN (q : R) (hq : IsUnit q) (_hq2 : IsUnit (q ^ 2 + 1)) :
+    epsP (Ring.inverse q) (borromeanV3A (Ring.inverse q)) = epsN q (borromeanV3B q) := by
+  have hqi := isUnit_ring_inv hq
+  unfold epsP epsN
+  rw [trace_borromeanV3A (Ring.inverse q) hqi, trace_borromeanV3B q hq, ring_inv_inv hq]
+  have hqd : qd2 (Ring.inverse q) = qd2 q := by
+    unfold qd2; rw [ring_inv_inv hq, add_comm]
+  rw [hqd]
+  have e2 : qd2 q = (q ^ 2 + 1) * Ring.inverse q := by
+    unfold qd2; linear_combination -q * Ring.mul_inverse_cancel q hq
+  rw [e2, mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ring_inv_inv hq]
+  have eq0 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse (q ^ 2 + 1) = T at *
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (q ^ 3 * T ^ 3 * qi * (q - qi) * (q + qi) * (q * qi + 1) *
+    (q ^ 8 * qi ^ 4 + q ^ 6 * qi ^ 6 - 3 * q ^ 6 * qi ^ 4 + q ^ 6 * qi ^ 2 + q ^ 4 * qi ^ 8
+      - 3 * q ^ 4 * qi ^ 6 + 4 * q ^ 4 * qi ^ 4 - 3 * q ^ 4 * qi ^ 2 + q ^ 4 + q ^ 2 * qi ^ 6
+      - 3 * q ^ 2 * qi ^ 4 + q ^ 2 * qi ^ 2 + qi ^ 4)) * eq0
 
 /-- **`ε_flavour(V³)` is exactly bar-odd.** -/
-theorem fV3_bar_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : fV3 q⁻¹ = -fV3 q := by
+theorem fV3_bar_odd (q : R) (hq : IsUnit q) (_hq2 : IsUnit (q ^ 2 + 1)) :
+    fV3 (Ring.inverse q) = -fV3 q := by
   unfold fV3 polyP
-  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq)]
-    linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
+  have hqi := isUnit_ring_inv hq
+  have eq0 := Ring.mul_inverse_cancel q hq
+  have e : Ring.inverse q ^ 2 + 1 = (q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+    linear_combination -(q * Ring.inverse q + 1) * eq0
   rw [e]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try have eq2 := mul_inv_cancel₀ hq2
-  all_goals try have eqs := mul_inv_cancel₀ hs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-  all_goals try subst hST
-  · linear_combination (T^3*(q*q⁻¹ + 1)*(q^12*q⁻¹^2 - 4*q^10*q⁻¹^2 + q^10
-      + q^8*q⁻¹^12 - 4*q^8*q⁻¹^10 + 6*q^8*q⁻¹^8 - 8*q^8*q⁻¹^6 + 8*q^8*q⁻¹^4
-      + q^6*q⁻¹^10 - 4*q^6*q⁻¹^8 + 6*q^6*q⁻¹^6 - 8*q^6*q⁻¹^4 + q^4*q⁻¹^8 - 4*q^4*q⁻¹^6
-      + 6*q^4*q⁻¹^4 + q^2*q⁻¹^6 - 4*q^2*q⁻¹^4 + q⁻¹^4)) * eq0
+  have hinvL : Ring.inverse (Ring.inverse q ^ 4 * ((q ^ 2 + 1) * Ring.inverse q ^ 2) ^ 3) =
+      Ring.inverse (q ^ 2 + 1) ^ 3 * q ^ 10 := by
+    have hmul : Ring.inverse q ^ 4 * ((q ^ 2 + 1) * Ring.inverse q ^ 2) ^ 3 =
+        (q ^ 2 + 1) ^ 3 * Ring.inverse q ^ 10 := by ring
+    rw [hmul, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ring_inv_inv hq,
+      mul_comm]
+  have hinvR : Ring.inverse (q ^ 4 * (q ^ 2 + 1) ^ 3) =
+      Ring.inverse (q ^ 2 + 1) ^ 3 * Ring.inverse q ^ 4 := by
+    rw [Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  rw [hinvL, hinvR]
+  generalize Ring.inverse (q ^ 2 + 1) = T at *
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (T ^ 3 * (q * qi + 1) * (q ^ 12 * qi ^ 2 - 4 * q ^ 10 * qi ^ 2 + q ^ 10
+      + q ^ 8 * qi ^ 12 - 4 * q ^ 8 * qi ^ 10 + 6 * q ^ 8 * qi ^ 8 - 8 * q ^ 8 * qi ^ 6
+      + 8 * q ^ 8 * qi ^ 4 + q ^ 6 * qi ^ 10 - 4 * q ^ 6 * qi ^ 8 + 6 * q ^ 6 * qi ^ 6
+      - 8 * q ^ 6 * qi ^ 4 + q ^ 4 * qi ^ 8 - 4 * q ^ 4 * qi ^ 6 + 6 * q ^ 4 * qi ^ 4
+      + q ^ 2 * qi ^ 6 - 4 * q ^ 2 * qi ^ 4 + qi ^ 4)) * eq0
 
-theorem epsFlavour_V3_bar_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq2' : (q⁻¹) ^ 2 + 1 ≠ 0) : epsFlavourV3 q⁻¹ = -epsFlavourV3 q := by
-  rw [epsFlavour_V3_eq q⁻¹ (inv_ne_zero hq) hq2', epsFlavour_V3_eq q hq hq2, fV3_bar_odd q hq hq2]
+theorem epsFlavour_V3_bar_odd (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    epsFlavourV3 (Ring.inverse q) = -epsFlavourV3 q := by
+  have hqi := isUnit_ring_inv hq
+  have hq2' : IsUnit (Ring.inverse q ^ 2 + 1) := by
+    have e : Ring.inverse q ^ 2 + 1 = (q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+      linear_combination -(q * Ring.inverse q + 1) * Ring.mul_inverse_cancel q hq
+    rw [e]
+    exact hq2.mul (hqi.pow 2)
+  rw [epsFlavour_V3_eq (Ring.inverse q) hqi hq2', epsFlavour_V3_eq q hq hq2, fV3_bar_odd q hq hq2]
 
 /-- **The per-sector normalised split vanishes** (scope (b) for that functional): dividing each
 weight space by its own dimension leaves the plain traces, which are equal. -/
-theorem normalised_split_V3_eq_zero (q : R) (hq : q ≠ 0) :
-    trace (borromeanV3B q) / 3 - trace (borromeanV3A q) / 3 = 0 := by
-  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit, sub_self]
+theorem normalised_split_V3_eq_zero (q : R) (hq : IsUnit q) :
+    trace (borromeanV3B q) * Ring.inverse 3 - trace (borromeanV3A q) * Ring.inverse 3 = 0 := by
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq, sub_self]
 
 /-- The antipode image `σ ↦ σ⁻¹` of `V = σ₁σ₂⁻¹` on `W_p`: `σ₁⁻¹σ₂`. -/
 def mirrorVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁Inv q * A₂ q
@@ -205,32 +228,34 @@ def mirrorVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁Inv q * A₂ q
 def invVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₂ q * A₁Inv q
 
 /-- **The mirror of `V³` has the same weight-space trace.** -/
-theorem trace_mirror_V3A (q : R) (hq : q ≠ 0) :
+theorem trace_mirror_V3A (q : R) (hq : IsUnit q) :
     trace (mirrorVA q * mirrorVA q * mirrorVA q) = trace (borromeanV3A q) := by
-  rw [trace_borromeanV3A q hq.isUnit]
+  rw [trace_borromeanV3A q hq]
   simp [mirrorVA, A₁Inv, A₂, Matrix.trace_fin_three]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4
-      + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2
-      + q^6 - 5*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 + 3*q^4
-      + 3*q^3*q⁻¹^5 - 5*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
-      + 15*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 3*q*q⁻¹ + 3*q⁻¹^4) * eq0
+  have eq0 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (q ^ 11 * qi ^ 5 + q ^ 10 * qi ^ 4 - 3 * q ^ 9 * qi ^ 5 + q ^ 9 * qi ^ 3
+      - 3 * q ^ 8 * qi ^ 4 + q ^ 8 * qi ^ 2 + 3 * q ^ 7 * qi ^ 5 - 3 * q ^ 7 * qi ^ 3
+      + q ^ 7 * qi + 3 * q ^ 6 * qi ^ 4 - 3 * q ^ 6 * qi ^ 2 + q ^ 6 - 5 * q ^ 5 * qi ^ 5
+      + 3 * q ^ 5 * qi ^ 3 - 3 * q ^ 5 * qi - 5 * q ^ 4 * qi ^ 4 + 3 * q ^ 4 * qi ^ 2
+      + 3 * q ^ 4 + 3 * q ^ 3 * qi ^ 5 - 5 * q ^ 3 * qi ^ 3 - 12 * q ^ 3 * qi
+      + 3 * q ^ 2 * qi ^ 4 + 15 * q ^ 2 * qi ^ 2 - 3 * q * qi ^ 5 - 12 * q * qi ^ 3
+      - 3 * q * qi + 3 * qi ^ 4) * eq0
 
 /-- **`V⁻³` has the same weight-space trace as `V³`.** -/
-theorem trace_inv_V3A (q : R) (hq : q ≠ 0) :
+theorem trace_inv_V3A (q : R) (hq : IsUnit q) :
     trace (invVA q * invVA q * invVA q) = trace (borromeanV3A q) := by
-  rw [trace_borromeanV3A q hq.isUnit]
+  rw [trace_borromeanV3A q hq]
   simp [invVA, A₁Inv, A₂, Matrix.trace_fin_three]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4
-      + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2
-      + q^6 - 5*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 + 3*q^4
-      + 3*q^3*q⁻¹^5 - 5*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
-      + 15*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 3*q*q⁻¹ + 3*q⁻¹^4) * eq0
+  have eq0 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse q = qi at eq0 ⊢
+  linear_combination (q ^ 11 * qi ^ 5 + q ^ 10 * qi ^ 4 - 3 * q ^ 9 * qi ^ 5 + q ^ 9 * qi ^ 3
+      - 3 * q ^ 8 * qi ^ 4 + q ^ 8 * qi ^ 2 + 3 * q ^ 7 * qi ^ 5 - 3 * q ^ 7 * qi ^ 3
+      + q ^ 7 * qi + 3 * q ^ 6 * qi ^ 4 - 3 * q ^ 6 * qi ^ 2 + q ^ 6 - 5 * q ^ 5 * qi ^ 5
+      + 3 * q ^ 5 * qi ^ 3 - 3 * q ^ 5 * qi - 5 * q ^ 4 * qi ^ 4 + 3 * q ^ 4 * qi ^ 2
+      + 3 * q ^ 4 + 3 * q ^ 3 * qi ^ 5 - 5 * q ^ 3 * qi ^ 3 - 12 * q ^ 3 * qi
+      + 3 * q ^ 2 * qi ^ 4 + 15 * q ^ 2 * qi ^ 2 - 3 * q * qi ^ 5 - 12 * q * qi ^ 3
+      - 3 * q * qi + 3 * qi ^ 4) * eq0
 
 /-- The four-term photon `γ(φ) = 1 + φ₀σ₁ + φ₁σ₂ + φ₀₁·σ₁σ₂⁻¹` on the proton weight space
 (generators numbered from 1; the fourth term is the chiral vertex `V`). -/
@@ -274,8 +299,9 @@ theorem polyP_neg {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) : polyP q < 0 :=
 theorem epsFlavour_V3_neg {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) : epsFlavourV3 q < 0 := by
   have hq : q ≠ 0 := by positivity
   have hq2' : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [epsFlavour_V3_eq q hq hq2']
+  rw [epsFlavour_V3_eq q hq.isUnit hq2'.isUnit]
   unfold fV3
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by nlinarith) (polyP_neg hq1 hq2)
   · positivity

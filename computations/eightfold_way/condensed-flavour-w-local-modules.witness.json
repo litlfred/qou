@@ -158,11 +158,17 @@
     "k = 4 is the only tested level with a non-self-dual dim-3 pair": true,
     "solving phase class is unique at every level": true
   },
+  "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+  "computedAt": "2027-01-02T13:54:45.272253+00:00",
+  "durationMs": 0,
+  "engine": "python",
   "fitted_parameters": 0,
   "preregistration": "computations/eightfold_way/PREREGISTRATION_condensed_flavour_w.md",
   "producer": "computations/eightfold_way/condensed_flavour_w_local_modules_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "exact cyclotomic arithmetic over Q(zeta_L) with L = 8(k+2); no substrate q0 evaluation",
   "schema": "witness/v1",
-  "scriptFile": "condensed_flavour_w_local_modules_probe.py"
+  "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+  "scriptFile": "condensed_flavour_w_local_modules_probe.py",
+  "scriptHash": "254be5833ad8"
 }

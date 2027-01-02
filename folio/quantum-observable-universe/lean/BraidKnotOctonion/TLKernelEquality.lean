@@ -43,18 +43,18 @@ variable {K : Type*} [Field K]
 
 /-- The skein quotient map sends `σ_i` to `e_i - q⁻¹`. -/
 theorem skeinToTL_σ {q : K} (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (Hecke.σ K q q⁻¹ n i)
+    skeinToTL (mul_inv_cancel₀ hq0) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (Hecke.σ K q q⁻¹ n i)
       = e K (q + q⁻¹) adjFin i - algebraMap K _ q⁻¹ := by
-  show heckeToTL _ (isTypeADiagram_AMat n) (skeinCoxeterEquiv q hq0 n (Hecke.σ K q q⁻¹ n i)) = _
+  show heckeToTL _ (isTypeADiagram_AMat n) (skeinCoxeterEquiv (mul_inv_cancel₀ hq0) n (Hecke.σ K q q⁻¹ n i)) = _
   rw [skeinCoxeterEquiv_σ, map_smul, heckeToTL_T, u, smul_sub, smul_smul, inv_mul_cancel₀ hq0,
     one_smul, Algebra.algebraMap_eq_smul_one]
 
 /-- **After `θ`, the skein quotient map sends `σ_i` to `q - e_i`** — the generator image of
 `heckeToTLGeneric`. -/
 theorem skeinToTL_theta_σ {q : K} (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (theta q hq0 n (Hecke.σ K q q⁻¹ n i))
+    skeinToTL (mul_inv_cancel₀ hq0) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (theta q hq0 n (Hecke.σ K q q⁻¹ n i))
       = algebraMap K _ q - e K (q + q⁻¹) adjFin i := by
-  rw [theta_σ, map_sub, map_smul, map_one, skeinToTL_σ, Algebra.algebraMap_eq_smul_one,
+  rw [theta_σ, map_sub, map_smul, map_one, skeinToTL_σ hq0, Algebra.algebraMap_eq_smul_one,
     Algebra.algebraMap_eq_smul_one]
   module
 
@@ -63,11 +63,11 @@ variable [CharZero K]
 /-- **The `θ`-twisted skein quotient map is `heckeToTLGeneric`.** -/
 theorem skeinToTL_comp_theta {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (n : ℕ) :
-    (skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0)).comp (theta q hq0 n)
+    (skeinToTL (mul_inv_cancel₀ hq0) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0)).comp (theta q hq0 n)
       = heckeToTLGeneric hq0 hq2 n := by
   apply Hecke.hom_ext
   intro i
-  rw [AlgHom.comp_apply, skeinToTL_theta_σ, heckeToTLGeneric_σ]
+  rw [AlgHom.comp_apply, skeinToTL_theta_σ hq0, heckeToTLGeneric_σ]
 
 /-- `heckeToTLGeneric x = 0` exactly on the trace radical. -/
 theorem heckeToTLGeneric_eq_zero_iff {q : K} (hq0 : q ≠ 0)
@@ -82,7 +82,7 @@ theorem heckeToTLGeneric_eq_zero_iff {q : K} (hq0 : q ≠ 0)
 theorem theta_mem_tlKernelPulled_iff {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) {δ : K} (hδ : q * δ = q ^ 2 + 1) (n : ℕ)
     (x : Hecke K q q⁻¹ n) :
-    theta q hq0 n x ∈ tlKernelPulled hq0 n hδ
+    theta q hq0 n x ∈ tlKernelPulled (mul_inv_cancel₀ hq0) n hδ
       ↔ x ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)) := by
   obtain rfl : δ = q + q⁻¹ := by
     linear_combination q⁻¹ * hδ - (δ - q) * mul_inv_cancel₀ hq0
@@ -95,14 +95,14 @@ exactly when `θ y` is in the trace radical. -/
 theorem mem_tlKernelPulled_iff {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) {δ : K} (hδ : q * δ = q ^ 2 + 1) (n : ℕ)
     (y : Hecke K q q⁻¹ n) :
-    y ∈ tlKernelPulled hq0 n hδ
+    y ∈ tlKernelPulled (mul_inv_cancel₀ hq0) n hδ
       ↔ theta q hq0 n y ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)) := by
   rw [← theta_mem_tlKernelPulled_iff hq0 hq2 hδ n, theta_theta]
 
 /-- **`θ(tlKernelPulled) ⊆ rad(wtrace)`** — the twisted inclusion, as a corollary. -/
 theorem theta_mem_rad {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {δ : K} (hδ : q * δ = q ^ 2 + 1) (n : ℕ) {x : Hecke K q q⁻¹ n}
-    (hx : x ∈ tlKernelPulled hq0 n hδ) :
+    (hx : x ∈ tlKernelPulled (mul_inv_cancel₀ hq0) n hδ) :
     theta q hq0 n x ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)) :=
   (mem_tlKernelPulled_iff hq0 hq2 hδ n x).mp hx
 
@@ -117,7 +117,7 @@ theorem q_mul_delta {q : K} (hq0 : q ≠ 0) : q * (q + q⁻¹) = q ^ 2 + 1 := by
 but not in the trace radical.  (Field form; the ring form is `ker_not_le_radOf_two`.) -/
 theorem ker_not_le_rad_two {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {δ : K} (hδ : q * δ = q ^ 2 + 1) :
-    ∃ x ∈ tlKernelPulled hq0 2 hδ,
+    ∃ x ∈ tlKernelPulled (mul_inv_cancel₀ hq0) 2 hδ,
       x ∉ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 2)) := by
   refine ⟨skeinRelator q hq0, skeinRelator_mem q δ hq0 hδ, fun hx => ?_⟩
   have hvan := (TraceQuotGeneric.mem_rad_iff_twoRow_blocks_vanish hq0 hq2 2
@@ -141,16 +141,16 @@ The commutative-ring statement is
 `QOU.MassTheory.Backing.HeckeRadicalIsTlKernel.hecke_radical_is_tl_kernel`. -/
 theorem hecke_radical_is_tl_kernel_field {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    (∀ i : Fin n, skeinToTL hq0 n (δ := q + q⁻¹) (q_mul_delta hq0) (Hecke.σ K q q⁻¹ n i)
+    (∀ i : Fin n, skeinToTL (mul_inv_cancel₀ hq0) n (δ := q + q⁻¹) (q_mul_delta hq0) (Hecke.σ K q q⁻¹ n i)
         = e K (q + q⁻¹) adjFin i - algebraMap K _ q⁻¹)
-    ∧ (∀ y : Hecke K q q⁻¹ n, y ∈ tlKernelPulled hq0 n (δ := q + q⁻¹) (q_mul_delta hq0)
+    ∧ (∀ y : Hecke K q q⁻¹ n, y ∈ tlKernelPulled (mul_inv_cancel₀ hq0) n (δ := q + q⁻¹) (q_mul_delta hq0)
         ↔ theta q hq0 n y ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)))
     ∧ (∀ x : Hecke K q q⁻¹ n, theta q hq0 n (theta q hq0 n x) = x)
     ∧ (∀ x : Hecke K q q⁻¹ n,
         proj q hq0 hq2 n x = 0 ↔ x ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)))
     ∧ (∃ Φ : Quot q hq0 hq2 n ≃ₐ[K] TLFin K (q + q⁻¹) n, ∀ i : Fin n,
         Φ (proj q hq0 hq2 n (Hecke.σ K q q⁻¹ n i)) = algebraMap K _ q - e K (q + q⁻¹) adjFin i)
-    ∧ (∃ x ∈ tlKernelPulled hq0 2 (δ := q + q⁻¹) (q_mul_delta hq0),
+    ∧ (∃ x ∈ tlKernelPulled (mul_inv_cancel₀ hq0) 2 (δ := q + q⁻¹) (q_mul_delta hq0),
         x ∉ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 2))) :=
   ⟨skeinToTL_σ hq0 n, mem_tlKernelPulled_iff hq0 hq2 _ n, theta_theta q hq0 n,
     proj_eq_zero_iff hq0 hq2 n, ⟨traceQuotTLEquiv hq0 hq2 n, traceQuotTLEquiv_σ hq0 hq2 n⟩,

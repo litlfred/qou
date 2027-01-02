@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bowman-enyang-goodman2018",
+  "type": "article",
+  "title": "The cellular second fundamental theorem of invariant theory for classical groups",
+  "author": [
+    {
+      "family": "Bowman",
+      "given": "Christopher"
+    },
+    {
+      "family": "Enyang",
+      "given": "John"
+    },
+    {
+      "family": "Goodman",
+      "given": "Frederick M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1610.09009",
+  "URL": "https://arxiv.org/abs/1610.09009",
+  "note": "arXiv version 4 (2018), to appear in International Mathematics Research Notices. Appendix A, which is only in the arXiv version, states Härterich's theorem (Theorems A.2 and A.5)."
+}

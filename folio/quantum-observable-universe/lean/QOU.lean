@@ -4748,6 +4748,7 @@ import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
+import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
@@ -7103,6 +7104,8 @@ import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
 import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
+import QOU.Electromagnetism.MatterTermNotIntegerFormula
+import QOU.Electromagnetism.TwoDiracOperators
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -19022,3 +19025,16 @@ import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.StandardModel.MixedCableEveryItem
+
+-- Stale Lean Cleanup Train 21 (#20480 + #21540)
+import QOU.BraidsAndKnots.KZ4Order
+import QOU.Confinement.SilverRatioCrossingUnitCircle
+import QOU.Core.FiveTwoLevelSevenOrbit
+import QOU.Core.KZSegment
+import QOU.Core.MulPeriodicZpow
+import QOU.Core.PLScalingPieces
+import QOU.Core.PascalReindex
+import QOU.MassTheory.BringResidueEnergyWeights
+import QOU.MassTheory.ElectronMassChartReading
+import QOU.MathlibExt.LiouvilleThirdLattice
+import QOU.Observations.QCltMarkovJonesVariance

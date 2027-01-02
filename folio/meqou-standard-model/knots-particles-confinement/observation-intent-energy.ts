@@ -17,6 +17,7 @@ export default remark({
     "meqou-foundations:prop:observation-energy",
   ],
   authorNotes: [
+    { kind: "note", date: "2027-01-02", body: "Owner card answer 2027-01-02, verbatim option \"C: cost of observing (Recommended)\": with a shift of q greater than zero." },
     { kind: "note", date: "2027-01-02", body: "Owner card answer 2027-01-02, verbatim option \"Only the shift of q costs (Recommended)\"." },
   ],
 });

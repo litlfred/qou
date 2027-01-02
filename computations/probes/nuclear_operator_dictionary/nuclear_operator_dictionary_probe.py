@@ -12,6 +12,13 @@ Sections
   E. Not preregistered: U_q(sl2) one-body operators commute with the Hecke action
      (Schur-Weyl), so no Tower observable can see T_+, T_-, T_z.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -249,7 +256,7 @@ results["description"] = ("Exact Q(q) signatures of edge changes on H_3 Tower ob
                           "2x2 transfer matrices; preregistered in PREREGISTRATION.md")
 results["q0Anchor"] = "independent"
 results["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
-out.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
+out.write_text(json.dumps(_WB.stamp_staleness_metadata(results, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, sort_keys=True) + "\n")
 nfail = sum(not v["pass"] for v in results["checks"].values())
 print(f"{len(results['checks']) - nfail}/{len(results['checks'])} checks pass")
 sys.exit(1 if nfail else 0)

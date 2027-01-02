@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:22.239189+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2027-01-02T13:19:02.236659+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "assertions": [
     {
       "name": "no_derived_weighting_reaches_ame",
@@ -87,11 +87,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 40,
+  "durationMs": 53,
   "computation": "binding-cut-entropy-derived-weightings",
   "scriptFile": "binding_cut_entropy_derived_weightings_probe.py",
-  "scriptHash": "dad585ff88fb",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "ff471816cf51",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -157,5 +157,7 @@
     "This does NOT refute an entanglement-cost contribution to binding. An overshoot of ~2x with the right sign and order of magnitude is not an exclusion, and a term entering with a coefficient or alongside others is untouched. What is established is that E_0*S_cut alone, under every weighting the framework already fixes, is about twice too large.",
     "ONE isotope. LR branching data exists only for the deuteron, so nothing here speaks to 3H, 4He or beyond -- and a single point could not have distinguished a derivation from a coincidence even had it hit.",
     "SHARPENS the genericity caveat of binding_cut_entropy_sign_is_forced_probe.py: a weighting CAN in principle reach anything in [0, max], but no DERIVED one does -- they cluster at ~2x and the only low region is the trivial block. The earlier caveat was right in principle and too weak in fact."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

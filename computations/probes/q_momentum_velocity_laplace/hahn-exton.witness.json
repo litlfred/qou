@@ -70,9 +70,12 @@
  ],
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-26T16:53:52.770837+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T13:07:10.185958+00:00",
  "scriptFile": "probe_hahn_exton.py",
- "scriptHash": "c8fce876e7e4",
- "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
+ "scriptHash": "fc32ca731a89",
+ "commitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "scriptCommitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
