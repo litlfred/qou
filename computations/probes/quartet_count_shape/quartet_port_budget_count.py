@@ -4,6 +4,13 @@ Production's contact complex has E(A) nearest-neighbour contacts. Under P1 + P2 
 whole nucleus holds at most 3A bond units. Production uses E/2; W4 adds 3 per complete quartet. The global
 budget therefore needs 6A - E - 6 n_q >= 0. Integers only.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, "..", ".."))
@@ -39,5 +46,5 @@ def _str_f64(o):
     if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
     if isinstance(o, list): return [_str_f64(v) for v in o]
     return o
-json.dump(_str_f64(out), open(os.path.join(H, "quartet-port-budget-count.witness.json"), "w"), indent=1)
+json.dump(_WB.stamp_staleness_metadata(_str_f64(out), script_path=__file__, engine=None, q0_anchor="proton"), open(os.path.join(H, "quartet-port-budget-count.witness.json"), "w"), indent=1)
 print(json.dumps(out))

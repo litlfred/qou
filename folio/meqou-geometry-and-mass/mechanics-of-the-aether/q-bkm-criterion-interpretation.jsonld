@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The $q$-BKM bound as an obstruction indicator at the aether boundary",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-q-bkm"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-bkm"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-q-bkm",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-q-bkm",
   "text": "q-bkm-criterion-interpretation.md",
   "provenance": "authored"
 }

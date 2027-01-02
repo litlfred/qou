@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-degree-k-crossing-is-a-product-of-passes",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:degree-k-crossing-is-a-product-of-passes",
+  "kind": "theorem",
+  "title": "A crossing of degree $k$ is a product of $k(k-1)/2$ crossings of degree two",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles",
+    "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-degree-k-crossing-is-a-product-of-passes"
+  ],
+  "cites": [
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990",
+    "references/gruen2022-symmetric-r-matrix"
+  ],
+  "tags": [
+    "braiding",
+    "r-matrix",
+    "quantum-dilogarithm",
+    "link-diagram"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Degree.crossing_eq_passes",
+  "text": "degree-k-crossing-is-a-product-of-passes.md",
+  "provenance": "authored"
+}

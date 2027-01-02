@@ -81,5 +81,12 @@
   "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:31.567173+00:00",
+ "scriptHash": "3c0f758c27e7",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-oriented-skein-category-presentation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oriented-skein-category-presentation",
+  "kind": "proposition",
+  "title": "The oriented skein category by generators and relations",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-oriented-skein-category-presentation"
+  ],
+  "cites": [
+    "references/brundan2017",
+    "references/turaev1994",
+    "references/turaev1990-operator-invariants"
+  ],
+  "tags": [
+    "oriented-skein-category",
+    "homfly",
+    "tangles",
+    "ribbon-category"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.Diagram.oriented_skein_presentation",
+  "text": "oriented-skein-category-presentation.md",
+  "provenance": "authored"
+}

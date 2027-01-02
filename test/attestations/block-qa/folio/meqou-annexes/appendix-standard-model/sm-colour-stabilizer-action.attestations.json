@@ -366,6 +366,24 @@
         "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
         "evidence": "Re-verified after repointing retired Annex C cross-references to #meqou-foundations:prop:rank-three-octonion-and-jimbo-three-strand-commutation and #meqou-foundations:prop:three-strand-sl3-schur-weyl-commutant: direct third-person prose with zero branch jargon or rhetorical traps."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "602e231f9c3c",
+          "ts": "23d8bbd43175",
+          "lean": "a8f141b4d535",
+          "lean_statement": "42b36c37f712"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "R",
+          "version": "v1"
+        },
+        "reviewed_tree": "8947550147e4e4a8604f7855146eeb962d90ff43",
+        "evidence": "Independent review 2027-01-02: matches colourCrossingGauge_rank_three at q = 1 for the standard unit; scope wording fixed after the review."
+      }
     ]
   }
 }

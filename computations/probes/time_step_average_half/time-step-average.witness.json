@@ -1,5 +1,4 @@
 {
- "scriptFile": "time_step_probe.py",
  "premise": "0.054989291375690403796",
  "F1_h/2": {
   "value": "0.10453014939781965772",
@@ -37,5 +36,13 @@
   "hit": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:55.303427+00:00",
+ "scriptFile": "time_step_probe.py",
+ "scriptHash": "b059a958df41",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

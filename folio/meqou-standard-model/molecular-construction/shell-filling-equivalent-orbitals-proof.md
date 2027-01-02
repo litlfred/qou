@@ -1,0 +1,7 @@
+Both parts compare two sites: a rule of the form "if $t$ is occupied then $s$ is full" holds at every optimum exactly when $s$ is strictly cheaper than $t$.
+
+**The comparison.** Let $s \ne t$ be sites. If $s$ is strictly cheaper than $t$, then $s$ is full at every optimum that occupies $t$, by part (1) of :ref[prop:shell-filling-exchange]. If $s$ is not strictly cheaper than $t$, fill every site strictly cheaper than $t$, and $t$ itself. This occupation $x$ is optimal for its own electron count. For any other occupation $y$ with the same total, each product $(c_u - c_t)(y_u - x_u)$ is non-negative: if $u$ is filled, both factors are at most $0$, and if $u$ is empty, both are at least $0$. Summing over $u$ gives $\sum_u c_u y_u \ge \sum_u c_u x_u$, since the totals of $x$ and $y$ agree. It occupies $t$ and leaves $s$ empty, so the rule fails.
+
+**Hund.** Take $t$ to be the second slot of an orbital of shell $v$ and $s$ the first slot of an orbital of shell $v$. The costs are $\varepsilon_v + U_v$ and $\varepsilon_v$, so $s$ is strictly cheaper than $t$ exactly when $U_v > 0$. This is the same inequality for every pair of orbitals, and there is at least one orbital.
+
+**Aufbau.** Let $s$ be a site of a shell $i < v$ and $t$ a site of shell $v$. The dearest site $s$ of shell $i$ costs $\varepsilon_i + U_i$ and the cheapest site $t$ costs $\varepsilon_v$, because the repulsions are not negative. So every $s$ is strictly cheaper than every $t$ exactly when $\varepsilon_i + U_i < \varepsilon_v$ for each such shell $i$. $\square$

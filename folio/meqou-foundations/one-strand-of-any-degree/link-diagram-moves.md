@@ -4,8 +4,9 @@
 
 **What is not proved here.**
 
-- A split crossing for strands of degree $k \ge 3$, and for a general model.
+- A solution of the equations for strands of degree $k \ge 3$. [The equations are derived](#thm:link-diagram-of-degree-k), from a formula for the crossing that is cited.
+- A model in which several kinds of quanta are exchanged in one factor.
 - The other solutions of the equations. For each link above one solution is given for each root of its equation, and no statement is made about the rest.
-- A colour with a highest state. The sum then has extra terms at that state.
+- That the octahedra of a diagram glue to the complement of the link and two more points. [The equations of their edges are proved](#prop:regions-are-octahedron-edges), and the topology is cited.
 
 For alternating links there is another way from the diagram to a sum of this kind, through the stable coefficients of the coloured Jones polynomial \cite{garoufalidis-le2011-nahm}.

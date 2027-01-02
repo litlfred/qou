@@ -1,0 +1,12 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koike1989",
+  "type": "article-journal",
+  "title": "On the decomposition of tensor products of the representations of the classical groups: by means of the universal characters",
+  "author": [{ "family": "Koike", "given": "Kazuhiko" }],
+  "issued": { "date-parts": [[1989]] },
+  "container-title": "Advances in Mathematics",
+  "volume": "74",
+  "page": "57-86",
+  "note": "Data taken from the reference list of Hadji and Morton (arXiv:math/0408078v2, [8]); the article itself was not read."
+}

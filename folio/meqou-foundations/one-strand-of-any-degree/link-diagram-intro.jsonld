@@ -15,6 +15,7 @@
   "title": "From a link diagram to Nahm's equation",
   "uses": [
     "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles",
+    "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles",
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
     "papers/meqou-foundations/blocks/thm-links-from-braid-words"
   ],

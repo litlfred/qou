@@ -48,7 +48,7 @@ theorem no_zero_weight_of_card {S : Finset (Fin 4)} (h1 : 1 ≤ S.card) (h3 : S.
   · simp [h] at h1
   · rw [h] at h3; simp at h3
 
-/-- **Premise (no instance).** A cell's bond loops close exactly when its antisymmetric spin–isospin state has
+/-- **Choice (instance: `closesOnlyOnZeroWeight_invariant`).** A cell's bond loops close exactly when its antisymmetric spin–isospin state has
 zero `SU(4)` weight. -/
 class ClosesOnlyOnZeroWeight (closes : Finset (Fin 4) → Prop) : Prop where
   iff_zero : ∀ S, closes S ↔ WeightZero S

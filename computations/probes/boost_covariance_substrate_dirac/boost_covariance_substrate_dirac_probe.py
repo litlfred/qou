@@ -16,6 +16,13 @@ PRE-REGISTERED (before the first run):
       it would derive q0 from the substrate (forbidden, owner ruling 2026-08-02).
 Exact sympy; no floats.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 from pathlib import Path
 import sympy as sp
@@ -66,4 +73,4 @@ out = {"description": "qou-2k68 route 2b: traced square of substrateDirac at d+2
        # symbolic in q throughout; no q0 enters (forbidden here, owner ruling 2026-08-02)
        "q0Anchor": "independent",
        "q0AnchorReason": "symbolic in q throughout; no numeric q0 enters (owner ruling 2026-08-02)"}
-Path(__file__).with_name("boost-covariance-substrate-dirac.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+Path(__file__).with_name("boost-covariance-substrate-dirac.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=2) + "\n")

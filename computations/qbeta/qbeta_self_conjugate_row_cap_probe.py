@@ -44,6 +44,13 @@ LP. So the enumeration stands whichever way that question goes — and the quest
 is the successor.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import subprocess
@@ -200,7 +207,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-self-conjugate-row-cap.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    out.write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=False), indent=2, ensure_ascii=False) + "\n")
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

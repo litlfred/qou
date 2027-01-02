@@ -18,9 +18,12 @@
  "ratio_ex1_over_ex2": "q**2",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact sympy identities in the symbol q; no pin is read",
- "engine": "python",
- "computedAt": "2026-12-22T18:56:15.559700+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:48:01.288774+00:00",
  "scriptFile": "writhe_framing_probe.py",
- "scriptHash": "a3b0652fe95a",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "cc8215da68fe",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

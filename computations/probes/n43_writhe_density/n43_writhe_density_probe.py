@@ -70,6 +70,7 @@ res["W3"] = {"holds": res["W1"]["holds"] and res["W2"]["holds"],
 res["W4"] = {"twist_on_block_l": "q^(2 l (l+1)) * 1 (vector channel, l(l+1) type, not l.s)"}
 res["all_hold"] = res["W1"]["holds"] and res["W2"]["holds"]
 print(json.dumps(res, indent=1))
-(H / "n43-writhe-density.witness.json").write_text(json.dumps(q0_stamped(
-    {"description": "N43 F3: writhe density as vector carrier; exact sympy; preregistered W1-W4", **res}, 'proton'),
-    indent=1) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"description": "N43 F3: writhe density as vector carrier; exact sympy; preregistered W1-W4", **res}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="proton")
+(H / "n43-writhe-density.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T22:40:13.543590+00:00",
-  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
-  "durationMs": 8,
+  "computedAt": "2027-01-02T09:15:31.864729+00:00",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "durationMs": 6,
   "computation": "mass-table-bring-phi-q-h4-sweep",
   "scriptFile": "mass_table_bring_phi_q_h4_sweep.py",
-  "scriptHash": "875c912a580a",
-  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
+  "scriptHash": "33e27237cbab",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -46,5 +46,6 @@
     "isotope_rows": []
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "sweeps Bring color-tube + compact-q-dilog h^4 candidate across proton-pinned Family A isotope mass table"
 }

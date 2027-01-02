@@ -11,7 +11,7 @@ def _gcd(a: int, b: int) -> int:
     while b:
         a, b = b, a % b
     return a
-from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped, WitnessBuilder as _WB  # noqa: E402,F401
 import sympy as sp
 
 H = os.path.dirname(os.path.abspath(__file__))
@@ -74,4 +74,4 @@ out["jump_factor"] = str(sp.factor(zD - sp.Rational(1, 2)))
 out["all_predictions_hold"] = ok
 assert ok and not out["stop_rule_triggered"]
 print(json.dumps(out, indent=1, default=_mpfj))
-_awj(os.path.join(H, "integrality-nogo.witness.json"), q0_stamped(out, "independent", 'exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read'), indent=1)
+_awj(os.path.join(H, "integrality-nogo.witness.json"), _WB.stamp_staleness_metadata(q0_stamped(out, "independent", 'exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read'), script_path=__file__, engine="sympy", q0_anchor=False), indent=1)

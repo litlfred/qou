@@ -2,12 +2,12 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import QOU.Confinement.GramQuotientDetD
 
 /-!
-# Co-Located Complete Proof Bundle for `prop:gram-matrix-h3-symbolic`
+# Co-Located Complete Proof Bundle for `rem:frobenius-gram-matrix-spectra`
 
-Strengthens the formalization of [`prop:gram-matrix-h3-symbolic`](gram-matrix-h3-symbolic.md)
-so that every claim of the proposition and its proof narrative
-([`gram-matrix-h3-symbolic-proof.md`](gram-matrix-h3-symbolic-proof.md)) is machine-checked
-inside the referenced theorem `gram_matrix_h3_symbolic_complete`:
+Strengthens the formalization of [`prop:frobenius-gram-matrix`](../../meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix.md):
+the exact rank, the radical and the roots of the determinant, as read in
+[`rem:frobenius-gram-matrix-spectra`](../../meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.md), are machine-checked
+inside the theorem `gram_matrix_h3_symbolic_complete`:
 
 1. **Trace realization, symmetry, and normalization (all `z, h` over `[CommRing R]`):**
    `G[i, j] = tr_M(b_i b_j)` (`QOU.Machinery.H3.gramMatrix_eq`), `(gramMatrix z h).IsSymm`,
@@ -29,7 +29,7 @@ inside the referenced theorem `gram_matrix_h3_symbolic_complete`:
    polynomial form `(q^2 + 1) * z ≠ q^3` and `(q^3 + q) * z ≠ -1`, plus rational specialization
    when `q^2 + 1 ≠ 0` and `q^3 + q ≠ 0`).
 
--- Ref: [leitner2026] prop:gram-matrix-h3-symbolic — content block
+-- Ref: [leitner2026] rem:frobenius-gram-matrix-spectra — content block
 -- Ref: [halverson_ram_1998] Halverson & Ram, characters and Gram determinants of Hecke algebras
 -- Ref: [wenzl1988] Wenzl, Invent. Math. 92 (1988) 349-383
 -/
@@ -166,8 +166,8 @@ theorem general_gramMatrix_det_ne_zero_iff {K : Type*} [Field K] (q z : K) (hq :
       (mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr h3))
       (mem_nonZeroDivisors_of_ne_zero fun h => h4 (eq_neg_of_add_eq_zero_left h)))
 
-/-- **Complete Theorem Bundle for `prop:gram-matrix-h3-symbolic`.**
-Conjoins Items 1–4 of `gram-matrix-h3-symbolic.md` without omission:
+/-- **Complete Theorem Bundle for `rem:frobenius-gram-matrix-spectra`.**
+Conjoins items 1–4 of the header without omission:
 1. trace pairing identification, symmetry, and `G[0, 0] = 1` for every `(z, h)`;
 2. exact polynomial factorization of `det G(q, z)` over `[Field K]` (`q ≠ 0`);
 3. at canonical weight `z = q³/(q² + 1)`, `det G = 0`, leading `5 × 5` minor `≠ 0`,

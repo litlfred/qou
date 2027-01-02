@@ -15,7 +15,7 @@ export default remark({
     "meqou-geometry-and-mass:def:quantum-bloch-group",
     "def:q-langlands-dual",
     "conj:mirror-3d-3d-correspondence",
-    "conj:quantum-langlands-dual",
+    "prop:quantum-langlands-dual",
   ],
   cites: [
     "thurston1978",
