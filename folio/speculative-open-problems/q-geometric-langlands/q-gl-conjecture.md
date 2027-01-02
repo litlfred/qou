@@ -23,16 +23,19 @@ $$
 
 This equivalence is parametrised by the non-torsion locus $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ and satisfies five properties:
 
-1. **Hecke compatibility**: For every $q$-Hecke operator $\mathbf{T}_{x,\lambda}^{(q)}$ ([q-Hecke operator](#def:q-hecke-operator)), $\mathbb{L}_q$ intertwines the action on the left with the action of $V_\lambda^{(q)}$ on $\mathrm{LocSys}_{\check{G}_q}(X)$:
+1. **Hecke compatibility**: Let $\kappa$ be the level of the [$\mathcal{D}_q$-modules](#def:dq-module-bun-g), $\Lambda$ the cocharacter lattice, and
+   $$
+     \Lambda^\sharp(q, \kappa) = \{\lambda \in \Lambda : q^{\kappa(\lambda, \mu)} = 1 \text{ for all } \mu \in \Lambda\}.
+   $$
+   For every point $x$ and every dominant $\lambda \in \Lambda^\sharp(q, \kappa)$, $\mathbb{L}_q$ intertwines the twisted Hecke functor $\mathbf{T}_{x,\lambda}^{(q)}$ ([q-Hecke operator](#def:q-hecke-operator)) with tensoring by the tautological bundle $V_\lambda^\sharp(-)_x$ of the metaplectic dual group $G^\sharp$, whose coweight lattice is $\Lambda^\sharp(q, \kappa)$ \cite{finkelberg-lysenko2010-twisted-satake, gaitsgory-lysenko2018-metaplectic}:
    $$
      \mathbb{L}_q \circ \mathbf{T}_{x,\lambda}^{(q)}
      \simeq
-     V_\lambda^{(q)}(-)_x \otimes \mathbb{L}_q.
+     V_\lambda^\sharp(-)_x \otimes \mathbb{L}_q.
    $$
-   This is the eigensheaf-matching condition: intertwining the
-   $q$-Hecke action with tensoring by $V_\lambda^{(q)}$ is what makes
-   $\mathbb{L}_q$ a Langlands correspondence rather than an arbitrary
-   equivalence of categories.
+   This presupposes that $\mathrm{Rep}(G^\sharp)$ acts on the spectral side. Only these $\lambda$ give Hecke functors: at a bundle induced from a degree $\lambda \notin \Lambda^\sharp$ every $\mathcal{D}_q$-module has stalk zero ([support](#prop:dq-module-support)). If $q^n - 1$ is a unit for every $n \neq 0$, then $\Lambda^\sharp(q, \kappa)$ is the radical of $\kappa$, so for a non-degenerate level only $\lambda = 0$ is left and the condition is empty. If $q$ has finite order $N$, then $\Lambda^\sharp(q, \kappa)$ consists of the $\lambda$ with $N \mid \kappa(\lambda, \mu)$ for all $\mu$.
+
+   **Normalisation.** Where the Hecke condition is empty, it is completed by a Whittaker normalisation: $\mathbb{L}_q$ sends the Poincaré sheaf to the structure sheaf \cite{benzvi-nadler2016-betti, bogdanova2026-quantum-betti}. An equivalence that is linear for the action and normalised in this way is unique, by the [uniqueness of a normalised linear equivalence](#prop:normalised-linear-equivalence).
 
 2. **Fibre-functor factorisation**: the equivalence factors through
    the fibre functor $\tau$:
