@@ -528,7 +528,9 @@ theorem content_ladder_every_item :
     · rw [QOU.SchurWeyl.qJM]
     · rw [QOU.SchurWeyl.qJM, dif_pos i.2]
     · rw [← e]; exact QOU.SchurWeyl.FullTwist.fullTwist_central F q q⁻¹ n x
-    · exact (murphyProd_twoRow_pauli q hq0 hq2 a b n hab hN).1
+    · refine (murphyProd_twoRow_pauli q q⁻¹ (mul_inv_cancel₀ hq0)
+        (QOU.SchurWeyl.GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) a b n hab hN).1.trans ?_
+      rw [QOU.SchurWeyl.GenericParameter.rzpow_eq_zpow]
   · have := four_contentSum_two_row (m - 1) 0
     push_cast [Nat.cast_sub hm] at this ⊢
     linear_combination this
