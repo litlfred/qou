@@ -42,8 +42,11 @@
       "pass": true
     }
   ],
-  "engine": "python",
-  "computedAt": "2026-12-23T00:34:28.908534+00:00",
-  "scriptHash": "284c671bb5f5",
-  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada"
+  "scriptHash": "fa70e30cd615",
+  "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:33:02.581889+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

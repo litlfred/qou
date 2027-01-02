@@ -2,7 +2,7 @@ The [trefoil and cinquefoil in Bring's surface](#prop:bring-trefoil-cinquefoil-c
 
 In Bring's genus-$4$ Seifert fibre $\Sigma_4$, the chiral channel and the $\zeta_5$ symmetry are carried by distinct torus knots linked by the ambient $S_5$ automorphism group:
 - **Chiral channel**: The trefoil $T_{2,3}$ ($g=1$) represents the colour-tube cubic's three sheets $(r,g,b)$.
-- **$\zeta_5$ carrier**: The cinquefoil $T_{2,5}$ ($g=2$) embeds the :refterm[hyperelliptic quintic]{#hyperelliptic-quintic} $\mathcal{X}_5$ via the first Lagrange resolvent $w_1$ of the cyclic $\mathbb{Z}_5 \subset S_5$.
+- **$\zeta_5$ carrier**: The cinquefoil $T_{2,5}$ ($g=2$) represents the symmetry of order $5$. The first Lagrange resolvent $w_1$ of the cyclic $\mathbb{Z}_5 \subset S_5$ carries it. The :refterm[hyperelliptic quintic]{#hyperelliptic-quintic} $\mathcal{X}_5$ is a separate curve of genus $2$, whose symmetry of order $5$ has the same characters.
 
 **The $\zeta_5$ symmetry is not a symmetry of the cubic fibre.** A group $G$ of order $5$ acts trivially on any set $X$ of three points: the orbit of a point $x$ has size $|G|/|G_x|$, which divides $5$, so it is $1$ or $5$; it is at most $|X| = 3$, so it is $1$, and every element of $G$ fixes $x$ (Lean `order_five_acts_trivially_on_three`). Applied to the three-point colour fibre of the colour-tube cubic, the $5$-fold $\zeta_5$ symmetry cannot be a covering symmetry of that fibre.
 
