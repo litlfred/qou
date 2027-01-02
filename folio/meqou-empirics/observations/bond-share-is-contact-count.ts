@@ -23,5 +23,6 @@ export default definition({
       body: "Tracked by bean qou-iqgk: what proves, refutes or supersedes this conjecture.",
     },
     { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 20:43:24Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM2FAhwwGx8bUpehhKPfvTBn), option \"Also rewrite the bond-share page\". The named choice is now that a bond is read on a closed tetrahedron, from which the share 1/2 follows by `prop:bond-share-closed-strands`; a bond in no tetrahedron stays a second choice. No number changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/bond-share-2027-01-01/`." },
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:34:24Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMVQz5Ldj6pRHVf7eFDPnFi3), option \"Yes, and rewrite the page\" on \"Open a math PR that replaces two bond-share choices by one rule?\". The two named choices of 2027-01-01 (a closed tetrahedron; 1/2 also outside a tetrahedron) are replaced by one: a bond is read on its largest group (`prop:bond-share-largest-group`). The deuteron bond is the only exception in the scored placement. No number changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/bond-share-2027-01-02/`." },
   ],
 });
