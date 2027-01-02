@@ -19,7 +19,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-empirics/blocks/rem-em-coupling-chern-simons",
     "papers/meqou-empirics/blocks/rem-alpha-em-derivation-open-problems",
-    "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode"
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
   "text": "em-coupling-projection-discussion.md",

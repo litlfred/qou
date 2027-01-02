@@ -54,11 +54,27 @@ A natural ansatz deforms the Gram matrix by a framing correction $\mathcal{A}$ i
 
 Both sub-cases live in the multiplicative $q$-rational family. The 100-dps PSLQ scan over the 54-element basis ruled out this family. Any Gram deformation preserving block-diagonal structure on $V_{(2)} \oplus V_{(1,1)}$ cannot close the gap.
 
-Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#conj:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. Pentagon coherence of the aether factors the QOU mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch--Suslin pentagon uniqueness forces every real-valued archimedean realization to coincide with the Bloch--Wigner dilogarithm $D$, so the $\pi$ in $2/(3\pi)$ appears as an archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
+Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#def:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. Pentagon coherence of the aether factors the QOU mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch--Suslin pentagon uniqueness forces every real-valued archimedean realization to coincide with the Bloch--Wigner dilogarithm $D$, so the $\pi$ in $2/(3\pi)$ appears as an archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
 
 **Implications**
 
-The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture and on the assumptions behind the bare formula, among them :refterm[N76]{#meqou-foundations:named-choice-n76}, the prediction reaches $\approx 4\;\mathrm{ppm}$ with no adjustable parameter. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
+The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#rem:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture and on the assumptions behind the bare formula, among them :refterm[N76]{#meqou-foundations:named-choice-n76}, the prediction reaches $\approx 4\;\mathrm{ppm}$ with no adjustable parameter. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
+
+**What the axioms say about the strength of the electric force**
+
+The axioms do not give the size of $\alpha$. With the assumptions named here they give how the force depends on the charges and on the distance, and exactly one number is left.
+
+Let $q > 1$ be real and let the line $L$ [cross itself by a positive number](#meqou-standard-model:prop:strength-of-the-line). Suppose that $V$ and $W$ are [bound to $L$](#meqou-foundations:def:bound-to-a-line), as in [the Standard Model](#meqou-standard-model:def:standard-model). In the exponent of a [full turn](#meqou-foundations:def:strand-force) of two bodies, the part that belongs to their electric charges $Q_A$ and $Q_B$ is then $2c \ln q \cdot Q_A Q_B$, with $c = \tfrac34$. This uses one reading: at long distance only the part along the electric charge is kept.
+
+This exponent is not yet a force. It contains no distance. Suppose further that the exponent divided by a duration is an energy, that energies add, and that no mass enters. Then, in units with $\hbar = c_{\mathrm{light}} = 1$, the energy is $\alpha\, Q_A Q_B / r$ with
+
+$$
+  \alpha \;=\; 2 f c \ln q .
+$$
+
+The number $f$ is the same for all charges. It says how often two charges meet in the time that light needs for their distance $r$. Every positive value of $f$ is compatible with these assumptions. The formula $q\,[9]_q[10]_q$ above is a choice of this number (:refterm[N76]{#meqou-foundations:named-choice-n76}).
+
+Three attempts to fix $f$ do not fix it. The duration of a meeting stays free under these assumptions. For an action built from the second and fourth powers of the twisted Dirac operator of a cell complex, with weights that contain no lengths, invariance under the $2$–$3$ move removes the term of light. Refining a lattice in four dimensions classically selects no strength. Other principles are not excluded.
 
 **Promising lead: additive QED-style correction**
 
@@ -81,7 +97,7 @@ $$
 | $+ \alpha/(4\pi)$ | 137.036007 | $+5.7 \times 10^{-8}$ |
 | CODATA 2022 | $137.035999177(21)$ | reference |
 
-The first correction is conjectural ([Photon IR zero-mode on Bring's surface](#conj:photon-ir-zero-mode-bring)). The conjecture identifies it with the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
+The first correction is conjectural ([Photon IR zero-mode on Bring's surface](#rem:photon-ir-zero-mode-bring)). The conjecture identifies it with the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
 
 $$
   \frac{2}{3\pi}

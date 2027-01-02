@@ -1,4 +1,4 @@
-Four nucleons that fill all four spin–isospin states form a complete quartet; a nucleus has $n_q = \min(\lfloor Z/2 \rfloor, \lfloor N/2 \rfloor)$ of them. Alone, such a quartet is ⁴He, where each nucleon has degree $3$ and the [port cap](#meqou-standard-model:conj:three-strand-port-cap) gives each of its six bonds the full share $1$. Production gives every bond only the bulk share $\tfrac12$.
+Four nucleons that fill all four spin–isospin states form a complete quartet; a nucleus has $n_q = \min(\lfloor Z/2 \rfloor, \lfloor N/2 \rfloor)$ of them. Alone, such a quartet is ⁴He, where each nucleon has degree $3$ and the [port cap](#meqou-standard-model:def:three-strand-port-cap) gives each of its six bonds the full share $1$. Production gives every bond only the bulk share $\tfrac12$.
 
 The quartet cell term gives a complete quartet the difference as a cell energy $w_4$, half the pair energy of its six bonds:
 $$2\,w_4 \;=\; (4 + 2w)\,b,$$

@@ -1,6 +1,12 @@
 {
  "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns, or an owner card admits an exploratory probe that runs outside production (the reason row says so).",
  "python": {
+  "computations/probes/twisted_dirac_state_response_probe.py": {
+   "*": "Exploratory diagnostic probe (qou-vwl3, PR #22803): log det' and tr D^4 of twisted Hodge-Dirac operators on small cell complexes, computed with mpmath at fixed precision (no float); the twisted eigenvalues are not exact. It feeds no predicted value, paper text or proof; the notes report diagnostic, mostly negative results. Owner card 2027-01-02 \"Admit as tests (Recommended)\"."
+  },
+  "computations/probes/twisted_dirac_two_three_move_probe.py": {
+   "*": "Exploratory diagnostic probe (qou-vwl3, PR #22803): log det' and tr D^4 of twisted Hodge-Dirac operators on small cell complexes, computed with mpmath at fixed precision (no float); the twisted eigenvalues are not exact. It feeds no predicted value, paper text or proof; the notes report diagnostic, mostly negative results. Owner card 2027-01-02 \"Admit as tests (Recommended)\"."
+  },
   "computations/probes/shell_smoothing_box/large_nucleus_expansion.py": {
    "*": "Diagnostic script: smooth part of the shell term as a large-nucleus expansion, with numerical levels, quadrature and a fit of two coefficients; feeds no predicted value or proof, only the table of a negative result. Owner card tap 2027-01-01 19:58:35Z \"Yes, admit it\", PR #22588."
   },

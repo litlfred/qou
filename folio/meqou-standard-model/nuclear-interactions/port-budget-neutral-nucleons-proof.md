@@ -1,0 +1,3 @@
+*Item 1.* A bond that carries a single strand has difference $\pm 1$ at each end, which is not a multiple of three. So an occupied neutral bond uses at least two ports of each nucleon it joins. A nucleon has six ports, which leaves room for at most three such bonds.
+
+*Item 2.* Label the nucleons by the integers modulo seven, with a strand from $x$ to $x+1$, $x+2$ and $x+3$. Three strands leave $x$, and three arrive, from $x-1$, $x-2$ and $x-3$. The six non-zero residues are $\pm 1, \pm 2, \pm 3$. So for $x \ne y$ exactly one of $y - x$ and $x - y$ is $1$, $2$ or $3$, and the two nucleons share exactly one strand. Each of the six other nucleons is therefore bonded to $x$ by one strand, and a bond of one strand is not neutral. $\square$

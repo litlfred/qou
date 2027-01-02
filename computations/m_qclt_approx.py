@@ -90,7 +90,6 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 import _path_bridge as _pb  # noqa: E402
 import json  # noqa: E402
 import time
-from math import comb
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -158,10 +157,10 @@ def _b_qclt_fac(Z, N, E0, L):
     mean; `allpairs` is the literal complete-graph sum (overbinds ~A² at large A).
     """
     A = Z + N
-    n_pp, n_pn, n_nn = comb(Z, 2), Z * N, comb(N, 2)
+    n_pp, n_pn, n_nn = Z * (Z - 1) // 2, Z * N, N * (N - 1) // 2
     sigma_L = n_pp * L["pp"] + n_pn * L["pn"] + n_nn * L["nn"]
     bonds_chain = A - 1
-    bonds_allpairs = comb(A, 2)
+    bonds_allpairs = A * (A - 1) // 2
     Lbar = sigma_L / bonds_allpairs if bonds_allpairs else mp.mpf(0)
     return {
         "n_pp": n_pp, "n_pn": n_pn, "n_nn": n_nn,
@@ -341,7 +340,7 @@ def main() -> int:
         "err_full_production_equals_nucleon_gap",
         computed=mp.nstr(max(errs_prod), 6),
         expected=mp.nstr(gap_prod, 6),
-        tolerance=1e-1,
+        tolerance="0.1",
         source="m_qCLT_approx − CODATA mass = the m_p gap (binding cancels)",
     )
     # The spectral correction WORSENS the canonical leading term (qou-7loj).

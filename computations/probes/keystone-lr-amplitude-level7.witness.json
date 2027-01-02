@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:48:41.439288+00:00",
-  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "computedAt": "2027-01-02T14:24:15.572022+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "amplitude_character_reproduces_value_map_targets_level7",
@@ -34,7 +34,7 @@
   "computation": "keystone-lr-amplitude-level7",
   "scriptFile": "keystone_lr_amplitude_level7.py",
   "scriptHash": "e1a7469f64c0",
-  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "scriptCommitSha": "2e42cb378655f6e15b918ec7cba5cd4f599f10d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

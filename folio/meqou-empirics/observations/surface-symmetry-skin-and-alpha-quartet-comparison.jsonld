@@ -18,7 +18,9 @@
     "papers/meqou-empirics/blocks/def-surface-skin-exchange-quartet-terms",
     "papers/meqou-empirics/blocks/prop-exchange-and-skin-lower-mirror-splitting",
     "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",
-    "papers/meqou-foundations/blocks/def-aether-parameter"
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors",
+    "papers/meqou-foundations/blocks/prop-hexadecapole-axisymmetric-jet-shape-factors"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
   "cites": [

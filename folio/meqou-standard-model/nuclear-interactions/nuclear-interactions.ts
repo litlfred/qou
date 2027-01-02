@@ -225,24 +225,6 @@ export default chapter({
     }),
 
     section({
-      title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
-      label: "sec:kirchhoff-port-few-body-bbn",
-      blocks: [
-        "kirchhoff-port-few-body-bbn-intro",
-        "light-nuclei-v3-bond-deficit",
-        "light-nuclei-v3-bond-deficit-proof",
-        "kirchhoff-tellegen-ckm-light-binding",
-        "kirchhoff-tellegen-ckm-light-binding-proof",
-        "kirchhoff-tellegen-port-reduction-reading",
-        "kirchhoff-tellegen-light-binding-signs",
-        "deuteron-and-hall-post-three-body",
-        "deuteron-and-hall-post-three-body-proof",
-        "fujita-miyazawa-3n-bbn-qvalues",
-        "fujita-miyazawa-3n-bbn-qvalues-proof",
-      ],
-    }),
-
-    section({
       title: "Nuclear Binding Regimes and Magic Numbers",
       label: "sec:nuclear-binding",
       blocks: [
@@ -295,36 +277,7 @@ export default chapter({
       ],
     }),
 
-    section({
-      title: "Derived Light-Atom Normal Forms",
-      label: "sec:derived-atoms",
-      blocks: [
-        "derived-atoms-intro",
-        "hydrogen-derived-nf",
-        "hydrogen-derived-nf-table1-data",
-        "hydrogen-derived-nf-table2-data",
-        "helium-hopf-diagram",
-        "helium4-derived-nf",
-        "li6-derived-nf",
-        "li6-derived-nf-table-data",
-        "o16-derived-nf",
-      ],
-    }),
-
     // ── §4. Transfer matrices and beta-decay transitions ─────────
-    section({
-      title: "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value",
-      label: "sec:garside-gram",
-      blocks: [
-        "garside-gram-intro",
-        "typed-garside-element",
-        "typed-garside-element-adjacent-comparison",
-        "gram-weighted-qvalue",
-        "gram-weight-eigenstructure",
-        "tau-decay-q-value",
-      ],
-    }),
-
     // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1):
     // these blocks use nuclear words, so they stay with the nuclei.
     section({
@@ -338,6 +291,12 @@ export default chapter({
         "three-strand-port-cap",
         "port-cap-network-saturation",
         "port-cap-network-saturation-proof",
+        "port-budget-neutral-nucleons",
+        "port-budget-neutral-nucleons-proof",
+        "neutral-bonds-least-action",
+        "neutral-bonds-least-action-proof",
+        "gain-for-neutral-bonds",
+        "gain-for-neutral-bonds-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",
@@ -401,6 +360,7 @@ export default chapter({
         "transfer-beta-decay-q-beta-spectral-intro",
         "q-beta-form-a-n1-symbolic-table-data",
         "q-value-transition",
+        "tau-decay-q-value",
         "beta-decay-interpretation",
         "nucleon-nf-observability",
         "beta-decay-energy-scale",

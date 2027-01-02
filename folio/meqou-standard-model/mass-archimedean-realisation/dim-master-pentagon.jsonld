@@ -22,7 +22,13 @@
     "references/garsia-mellit2016",
     "references/ding-iohara1997",
     "references/miki2007",
-    "references/feigin-hashizume2009"
+    "references/feigin-hashizume2009",
+    "references/schiffmann-vasserot2011",
+    "references/schiffmann-vasserot2013",
+    "references/burban-schiffmann2012",
+    "references/morton-samuelson2021",
+    "references/bittmann-chandler-mellit-novarini2023",
+    "references/faddeev-kashaev1994"
   ],
   "tags": [
     "tier:S",
@@ -32,7 +38,7 @@
     "macdonald",
     "q-dilogarithm"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PentagonSpecialisation.transport",
+  "leanRef": "qou:QOU.BraidsAndKnots.EllipticHallFromSpherical.pentagon",
   "text": "dim-master-pentagon.md",
   "leanSource": "dim-master-pentagon.lean",
   "provenance": "authored"

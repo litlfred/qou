@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-kz-flat-every-n"
   ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-hecke-monodromy-step-two"
+  ],
   "cites": [
     "references/kohno1987",
     "references/drinfeld1990",
@@ -29,6 +32,8 @@
     "picard-lefschetz",
     "kz-connection"
   ],
+  "leanRef": "qou:QOU.Mass.RootHalfTurn.hecke_monodromy",
+  "sorryFree": true,
   "text": "hecke-monodromy-step-two.md",
   "provenance": "authored"
 }
