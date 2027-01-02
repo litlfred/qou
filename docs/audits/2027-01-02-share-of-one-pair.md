@@ -26,12 +26,12 @@ Known before this commit: the identity Σ_{w∈S_n} q^{2ℓ(w)} = q^{n(n−1)/2}
 
 ## 2. Answer
 
-**Candidate (2) gives the share exactly, with the book's own trace, and with the factor q^−(2N−1).**
+**Candidate (2) gives the share exactly, with the book's symmetrising trace τ(σ_w) = δ_{w,1} (a choice: the photon is heard through the Markov trace, which gives a different number, §8), and with the factor q^−(2N−1).**
 Candidates (1) and (3) give nothing. No charge enters.
 
 ## 3. Candidate (2): conditional expectation of the symmetriser
 
-- **The trace is the book's.** The symmetrising trace τ(σ_w) = δ_{w,1}, with Schur elements
+- **The trace is one of the book's two traces, chosen here.** The symmetrising trace τ(σ_w) = δ_{w,1}, with Schur elements
   c_triv = q³[3]! and c_sign = [3]!/q³ at n = 3 (`f-bor-borromean-observable-normaliser`).
 - **The process.** The τ-preserving conditional expectation E: H_{N+1} → H_{N−1} keeps σ_w when w fixes
   the last two strands and sends it to 0 otherwise. Let x_n = Σ_{w∈S_n} q^{ℓ(w)} σ_w. Then σ_i x_n = q x_n
@@ -78,8 +78,9 @@ front, it would have to come from somewhere else.
 | (2) E(e_{N+1}) / e_{N−1} | 1/([N][N+1]) | q^−(2N−1) (sign block: q^+(2N−1)) | none |
 | (3) weight of one position | 1/N | — | none |
 
-So a process gives the share: the conditional expectation of the book's symmetrising trace, from N + 1 to
-N − 1 strands, on the symmetric state. It comes with q^−(2N−1) and no charge. Whether that power of q can
+So a process gives the share of one coset (§8) for the symmetrising trace: its conditional expectation from
+N + 1 to N − 1 strands, on the symmetric state. Through the Markov trace, by which the photon is heard, the
+same process gives [N + 2]/([N][2]²) instead. It comes with q^−(2N−1) and no charge. Whether that power of q can
 be removed or matched, and where Q₁Q₂ could enter, is open.
 
 ## 8. Correction from the checker (2027-01-02): which trace

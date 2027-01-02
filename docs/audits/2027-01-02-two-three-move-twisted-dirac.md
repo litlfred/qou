@@ -128,3 +128,14 @@ are exact at q = 1.
   faces inside a solid cell the book gives no rule, the same missing rule as §2 item 4. The turns of the
   two original tetrahedra add nothing in the abelian case: by `bianchi` their boundary turns sum to
   zero identically.
+
+## 6. Addendum (checker, 2027-01-02)
+
+- The flat torsion is exact: with exact integers, exp(2T) = 5 on both complexes, so T = ½ log 5 exactly,
+  not only to 39 digits. The checker reproduced ΔW = 3.42960, the table of §2 item 3 and the relabelled
+  values 0.5210 and 2.2308.
+- **The weight of the turn depends on the face rule as well as on the cell rule.** With the book's face
+  rule (the last edge run backwards, with factor −H) the leading coefficient is 0.18, as in §2. If the
+  last edge of a face is taken directly instead (factor −1), it is −0.06, so even the sign changes, and
+  0.27 after relabelling. The book fixes the face rule (`twisted-plaquette-curvature`), so the values of
+  §2 stand for that rule, but the weight depends on both the face rule and the cell rule.

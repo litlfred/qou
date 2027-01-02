@@ -184,13 +184,13 @@ self-adjoint D of the book" is withdrawn. Replacement below.
 - **S4, levels.**
   - E*E = (x²/q)FKE = x² q^(2μ+1) FE on weight μ (**Lean** `ChargedSphereLevels.star_level`: q⁻¹FKE = qFEK
     from KE = q²EK).
-  - So with x = 1, unit charge (μ = 0) gives **q[k][k+1]**: measured 13/4 = q[1][2] and
+  - So with x = 1, unit charge (μ = 0) gives **q[k][k+1]**: computed 13/4 = q[1][2] and
     1729/144 = q[2][3] on V^⊗4 at q = 3/2. With x = 2 the levels are 4 times these. Charge N gives the
     factor x² q^N.
   - F*F = (q/x²)K⁻¹EF gives q[k][k+1] on weight 0 as well, for x = 1.
   - So charge +1 and charge −1 give the **same** factor q, not q and 1/q.
   - The coproduct E⊗1 + K⊗E gives the same as the book's (E* = (x²/q)FK again; checked). Only the
-    coproduct E⊗K⁻¹ + 1⊗E, which has K⁻¹, gives E* = qx²FK⁻¹ and the levels q⁻¹[k][k+1] (13/9 measured).
+    coproduct E⊗K⁻¹ + 1⊗E, which has K⁻¹, gives E* = qx²FK⁻¹ and the levels q⁻¹[k][k+1] (13/9 computed).
     The factor q or 1/q follows whether the coproduct of E carries K or K⁻¹, which is the exchange
     q ↔ q⁻¹.
   - I found no page that ties this choice to q > 1 being the physical value. The formula holds for any
@@ -203,3 +203,12 @@ strand, the self-adjoint operator built from E has, for unit charge, exactly the
 including the factor q of L. What remains a choice is the scale of E (x = 1), which no structure on
 U_q fixes, and the pairing of U_q with O_q, which is done by hand here. The self-adjoint D itself is
 still not on a page.
+
+## 12. Addendum (checker, 2027-01-02): a symmetry condition in place of the convention x = 1
+
+On weight 0 the factors are x²q for E*E and q/x² for F*F, and their product is q² for every x. Asking
+that charge +1 and charge −1 have the same levels gives x⁴ = 1. For real x this means x² = 1, and then
+exactly the factor q. Checked by hand from §11. This replaces the convention x = 1 by a symmetry
+condition between the two charges. It is still a condition someone must state. The choice of K against
+K⁻¹ in the coproduct stays a choice. Wording fix: the values 13/4, 1729/144 and 13/9 are computed, not
+measured.
