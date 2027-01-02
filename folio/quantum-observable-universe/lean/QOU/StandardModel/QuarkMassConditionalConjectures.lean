@@ -13,7 +13,7 @@ The Standard Model ledger (`tbl:intro-sm-26-parameters`, rows 25 and 26) reports
 masses `m_t, m_c, m_b, m_s, m_d` and the ratio `m_u / m_d` as Conditional. Each row rests on
 one unproved hypothesis, stated here as a content-bearing class with no instance:
 
-* `HeavyQuarkYukawaBoundaryLocks` (`conj:heavy-quark-yukawa-boundary-locks`): the boundary
+* `HeavyQuarkYukawaBoundaryLocks` (`def:heavy-quark-yukawa-boundary-locks`): the boundary
   locks hold for the model's Yukawa couplings with one Georgi–Jarlskog Clebsch, the
   `q`-Clebsch `g = -q^{±4}[3]_q`, and charm coefficient `c₁₀ = g²`; at `q = 1` they are the
   classical locks of `HeavyQuarkGeorgiJarlskogBridgeClass`.
@@ -26,7 +26,7 @@ Everything is over a commutative ring `R`, with `q` a unit (`q * qinv = 1`); no 
 division, no analysis. Consequences of each class are proved; consistency is shown by a
 rational model, which is not registered as an instance.
 
--- Ref: [leitner2026] conj:heavy-quark-yukawa-boundary-locks — content block
+-- Ref: [leitner2026] def:heavy-quark-yukawa-boundary-locks — content block
 -- Ref: [leitner2026] conj:chiral-light-quark-mass-laws — content block
 -/
 
@@ -37,7 +37,7 @@ open QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 /-- The cleared quantum integer `[3]_q = q² + 1 + q⁻²`, with `qinv` standing for `q⁻¹`. -/
 def qThree {R : Type*} [CommRing R] (q qinv : R) : R := q ^ 2 + 1 + qinv ^ 2
 
-/-- **Conjecture (`conj:heavy-quark-yukawa-boundary-locks`).** The model's ultraviolet Yukawa
+/-- **Definition (`def:heavy-quark-yukawa-boundary-locks`).** The model's ultraviolet Yukawa
 couplings satisfy the boundary locks with one Georgi–Jarlskog Clebsch `g`, the `q`-Clebsch
 `g = -q^{±4} [3]_q` (both signs of the exponent allowed):
 `y_t = g_U`, `y_b = y_τ`, `y_μ = -g y_s`, `y_d = -g y_e`, and the charm lock
