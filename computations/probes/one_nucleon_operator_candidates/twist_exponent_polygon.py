@@ -37,8 +37,6 @@ for (a0,aD,aC),(b0,bD,bC) in itertools.combinations(ineqs,2):
     D=F(-a0*bC+b0*aC,1)/det; C=F(-aD*b0+bD*a0,1)/det
     if all(c0+cD*D+cC*C>=0 for c0,cD,cC in ineqs): pts.append((C,D))
 pts=sorted(set(pts)); print("corners",[(str(c),str(d)) for c,d in pts])
-import math
-eps=math.log(1.1107) if False else None
 
 ineqs=list(ineqs)
 def okF(C,D): return all(c0+cD*D+cC*C>0 for c0,cD,cC in ineqs)

@@ -14,5 +14,5 @@ d=min(ratios); print(float(d))
 import math
 # pick delta = power-of-ten-ish integer <= d
 delta=10**int(math.floor(math.log10(float(d)))); print(delta, all(c[i]+delta*sp.binomial(n,i)<=0 for i in range(n+1)))
-open('coeffs.txt','w').write(repr((c,delta)))
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'coeffs.txt'),'w').write(repr((c,delta)))
 print(max(len(str(x)) for x in c))

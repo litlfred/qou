@@ -6,8 +6,11 @@ because the postulates give energies of placed sets of nucleons, not levels of o
 thread: this note looks for an operator; it changes no row, page or label. No measured level chose anything. The
 magic numbers 2, 8, 20, 28, 50, 82, 126 are the property tested, as in `TotalSpinShellNoGo`.
 
-Lean: `QOU/Nuclear/OneNucleonOperatorCandidates.lean`, no `sorry`, standard axioms. Scripts:
-`computations/probes/one_nucleon_operator_candidates/` (exploratory; the Lean carries every claim below).
+Lean: `QOU/Nuclear/OneNucleonOperatorCandidates.lean`, no `sorry`, standard axioms. Exact scripts:
+`computations/probes/one_nucleon_operator_candidates/` (the order polygon and the integer certificate). The
+floating-point scans of the q-oscillator are exploratory and kept outside the repository, in the project files folder
+`one-nucleon-operator-2027-01-02/` (`q_oscillator_scan.py`, `q_oscillator_qls_scan.py`, `conf.py`); every number
+marked "script" below comes from them, and the Lean carries every other claim.
 
 ## Literature
 
@@ -47,7 +50,7 @@ and `0j_(15/2)`. The first asks for a spin-orbit strength above one bound, the s
 (an integer Bernstein certificate). Numerically the window closes at `q = 1.05479`. The paper's q-angular momentum is
 defined at the aether parameter, `q₀ = 1.10998`; `q₀` and `q₀²` lie in the proved range, so at those values no
 spin-orbit strength works. Raychev et al. use a q-deformed `L(q)·S(1/q)` term instead; the Lean does not treat
-it. A script with their term (`q_oscillator_qls_scan.py`) gives the same outcome numerically: no strength at `q₀` or
+it. A script with their term (`q_oscillator_qls_scan.py`, project files) gives the same outcome numerically: no strength at `q₀` or
 `q₀²`.
 
 **Not chosen.** The script finds that at `q = q₀^(1/2) = 1.05356`, just below the edge, a narrow window
