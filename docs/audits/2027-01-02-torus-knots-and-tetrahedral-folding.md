@@ -118,7 +118,7 @@ What it does *not* give:
 - *A strength.* The total does not change under the move, so it holds nothing that depends on the number of cells. The weight has no free strength that the move could fix. `q` stays free.
 - *The numbers 9 and 10.* They do not occur in it.
 - *A cost.* Its terms have both signs. So it is not a weight of the kind used for the line in #22966.
-- *The charge that flows along an edge.* In the identity `e₃` runs over all whole numbers on *one* edge, while the charges outside stay fixed. A charge that balances at every corner cannot run on a single edge. So `e₃` is not the charge of #22966. Another reading, for example a charge around a loop, is not excluded.
+- *The charge that flows along an edge.* The index puts on each tetrahedron the numbers `m`, `e`, `−m−e` on its three pairs of opposite edges. They add up to 0 at every corner, and `e₃` shows on no edge: the tenth edge has the total 0. These numbers have no direction, while a charge that flows along an edge has one. If the three letters of `W` are treated alike, they all vanish on the nine edges (#22972, section 7). So they are not the charge of a strand. Another reading, for example a charge around a loop, is not excluded.
 
 Also, the invariance is for ideal triangulations for which the sum exists. Not every triangulation has one.
 
