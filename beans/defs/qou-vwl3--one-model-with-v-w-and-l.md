@@ -845,3 +845,7 @@ NEW IDEA OF THE OWNER: "why not for L do non-abelian stokes calucation wtih vacu
 ## 2027-01-02, about 23:50Z, swarm manager #2
 
 LANDED: #22941 (corrected start values) at eeda1acb9c, checker PASS, one note, no preflight for docs only. The bound 1/alpha(electron) < (41/19) x0 + 9 allows x0 = 80.3 (about 182), so the vacuum-loop value is not excluded as a start value.
+
+## 2027-01-02, about 23:58Z, swarm manager #2
+
+OWNER: "2-double loop?". Responses of the vacuum to a charge n on L, exact, NOT read: one mirror loop n^2 (1/alpha at the start 80.29), one loop per side of a face 2 n^2 (40.1), one loop winding twice 4 n^2 (20.1), one loop with framing -2 n^2/2 (160.6), loop and mirror 0. Number and framing of the loops must come from the gluing of two tetrahedra; added to the test of session_01EucfRm6QEdDzqJjxFoTDu5. Nothing chosen.
