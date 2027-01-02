@@ -469,7 +469,11 @@ The knot $T_{2,9}$ is read as the strong binding and $T_{3,5}$ as the weak verte
 
 ## 6. `intro-sm-26-parameters`, row 15
 
-The row marks "Chiral V − A doublet action & universality" as derived. For universality it cites `tau-leptonic-universality`, which says: "lepton universality is an assumption of the factorised model rather than an output of it". That page is also only about the two channels of the tau. It says nothing about quarks, so `g_{2,ℓ} = g_{2,q}` has no source there. The word "derived" stays for the doublet action, which has its own source in the row; I did not check that source here.
+The row marks "Chiral V − A doublet action & universality" as derived. For universality it cites `tau-leptonic-universality`, which says: "lepton universality is an assumption of the factorised model rather than an output of it". That page is also only about the two channels of the tau, and says nothing about quarks.
+
+**The source is another one: the axioms S0 to S2 of `def:standard-model`.** Matter is three copies of one generation, and quarks and leptons in it are built from the same strand V. So there is one weak coupling for e, μ, τ and the quarks. The status for this is "SM axioms", as in row 3. It is not "derived", because three equal copies are an axiom. That the vertex T(3,5) is the same for each lepton is a separate statement, and that one is an assumption.
+
+The word "derived" stays for the doublet action, which has its own source in the row; I did not check that source here.
 
 
 **`meqou-foundations/introduction/intro-sm-26-parameters.md`**
@@ -485,7 +489,7 @@ Chiral $V - A$ doublet action & universality :refterm[derived]{#meqou-annexes:es
 AFTER
 
 ```markdown
-Chiral $V - A$ doublet action :refterm[derived]{#meqou-annexes:estimate-status-derived}; universality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on the factorised decay model, which assumes it |
+Chiral $V - A$ doublet action :refterm[derived]{#meqou-annexes:estimate-status-derived}; universality :refterm[SM axioms]{#meqou-annexes:estimate-status-sm-axioms} (S0 to S2: three copies of one generation, one strand $V$) |
 ```
 
 2. 
@@ -513,7 +517,7 @@ Exact $e\text{--}\mu\text{--}\tau$ charged-current universality ($g_{2,\ell} = g
 AFTER
 
 ```markdown
-No test: one coupling $g_2$ for $e$, $\mu$, $\tau$ and the quarks is put in
+No test: one coupling $g_2$ for $e$, $\mu$, $\tau$ and the quarks is put in by the axioms
 ```
 
 
