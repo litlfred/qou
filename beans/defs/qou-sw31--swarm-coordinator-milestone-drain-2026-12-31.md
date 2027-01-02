@@ -475,3 +475,9 @@ Merged today after owner cards: #22789, #22801, #22799, #22811, #22822, #22804, 
 Approved, waiting: fourth cut #22815 ("Yes, when green (Recommended)", after its last text is re-read); four instanton wordings (new small request).
 #22812: four owner answers being applied. #22805: second note, four owner questions (genus filter, what makes a fermion, block labels, name of the "knot factor"), card after the checker.
 New rule for all requests: owner-rulings.md stays as on main; the row goes into the request body under "Owner-rulings row"; the manager adds the rows in one collecting request (to do: rows of #22791, #22831, #22815, #22812).
+
+## 2027-01-02 11:20Z, swarm manager #2
+
+Merged on owner cards: #22835, #22815 (fourth cut, 78a56ca50c), #22812 (9729d00eb8). Owner yes, to do: averages proposition and nucleon remark (small request, files from #22783, manager opens it after the page/Lean verdict); one sentence on the neutron-proton weight, one on the electron strands (session_01EucfRoDDZKZe7AcLxLm1US).
+#22805 passed the checker; its card (fermion, genus, block names, factor name) was closed by a chat message, no answer; defaults: no page changes yet.
+Rulings rows to collect from request bodies: #22791, #22831, #22835, #22815, #22812.
