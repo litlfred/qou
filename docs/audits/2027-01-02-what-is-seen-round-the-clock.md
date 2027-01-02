@@ -18,7 +18,8 @@ Follows `2027-01-02-why-the-closings-vanish.md`. That note left open why V and W
 3. **The book's clock does.** One tick multiplies a corner by a power of `q`. What is not whole in the exponent is `-k²/5`. It depends on the level only, and it is the same for `k` and `5 - k`. So the broken part of the tick sorts everything into three classes: the empty strand, `{1, 4}` and `{2, 3}`.
 4. **These are the known particles.** Class `{1, 4}` is the lepton doublet with the right down quark. Class `{2, 3}` is the quark doublet with the right up quark and the right electron. (Each with its antiparticles.)
 5. **Genus four in one sentence:** S1 makes the trace of `F` zero, and the class `{2, 3}` is not seen. This replaces "one condition of degree 2 and one of degree 3" by *one* condition, and equal weights come with it.
-6. **Still open:** no page says why the class `{2, 3}` should not be seen. And "round the clock" needs `q²` to be a fifth root of one, but the book's `q` is real.
+6. **Electric charge** tells the two classes apart: only `{1, 4}` has neutral states. But taken seriously it gives spheres and not genus 4 (section 6a).
+7. **Still open:** no page says why the class `{2, 3}` should not be seen. And "round the clock" needs `q²` to be a fifth root of one, but the book's `q` is real.
 
 ## 3. Which page makes the level meaningful?
 
@@ -75,6 +76,28 @@ At the `N`-th part of a turn the values are all roots of `x^N - 1`. So all level
 - **Not the Higgs strand.** The Higgs strand has the tick of V, `q^(9/5)`, and is one corner of this class. The level adds the corner of W. On Bring's surface neither corner is zero in general.
 - **Not the observer.** I found no page that makes the observer a single strand of this kind.
 
+## 6a. Is electric charge the reason? (the manager's second lead)
+
+Added after the rules; the target was known. The vacuum leaves one letter of V neutral. The other has the charge 1, and each letter of W has `-1/3`.
+
+**The observation is right.** Only the levels 0, 1, 4 and 5 have a state of charge zero. It is the empty strand, the neutral letter of V, "the charged letter of V with all of W", and everything together. Levels 2 and 3 have none (script).
+
+**What "seen" could mean.** Let `F` commute with the charge, and call its values `x₀` on the neutral letter and `x₁, …, x₄` on the charged ones.
+
+| Meaning | Result |
+|---|---|
+| average of the trace over the charge turn | keeps only neutral states. On the levels 2 and 3 it is zero for *every* `F`. **No condition on `F`**, and no surface |
+| the trace itself shows nothing charged, on every level | the charged parts vanish on all levels. Then `x₁, …, x₄` are a clock of *four*, and `x₀` is free. **Six spheres through one point, not genus 4.** With `tr F = 0` also `x₀ = 0`, and six points are left |
+| a level without a neutral state has trace zero, the other levels are free | `e₂ = e₃ = 0`, and with S1 Bring's surface |
+
+So the first meaning gives the equation in another sense, as the manager suspected. The second one is the consistent principle, and it gives the *wrong* surface. Only the third one works. But it lets the charged states in the levels 1 and 4 be seen and forbids those in 2 and 3. This is a rule for picking levels, not a statement that the vacuum keeps the charge symmetry.
+
+**S1 is still needed** to remove level 1. Level 4 is the one that stays.
+
+**Other degrees.** Let the vacuum leave one letter of V neutral and treat the other `d - 1` alike. Then the charges are `1` and, on W, `-(d-1)/e`. The levels with a neutral state are exactly `0, 1, N-1, N` if and only if `d - 1` and `e` have no common factor (script for `d` up to 5, `e` up to 6; the reason is `a e = j (d-1)`). So it is **not special** for 2 and 3: for `d = 2` it holds for every `e`. But it does tell 2 and 3 apart: if the strand of degree *three* had the neutral letter, levels 2 and 3 would have neutral states as well.
+
+**Verdict:** refuted as a derivation. It stays as a hint, because it names a real difference between the two classes. The count of choices is the same: "the class `{2, 3}` is not seen" is replaced by the rule in the last row.
+
 ## 7. Opponent
 
 1. **Two readings again.** `tr F = 0` is for an infinitesimal `F`. The traces on the levels 2 and 3 use `F` as a map. An infinitesimal `F` has trace `0` on *every* level once `tr F = 0`.
@@ -82,7 +105,7 @@ At the `N`-th part of a turn the values are all roots of `x^N - 1`. So all level
 3. **No turn walks along the surface.** For a turn, level 1 is the conjugate of level 4, up to a phase. If one vanishes, both do, and only the clock is left.
 4. **It is still an identity.** That all middle levels vanish for the roots of `x⁵ - 1` is plain algebra. New is only that the broken part of the tick sorts by level.
 5. **Real `q`.** At real `q` nothing vanishes at the ladder. Another session works on this.
-6. **Why this class?** Seeing the leptons and the down quark but not the up quark and the electron is not something one observes.
+6. **Why this class?** Seeing the leptons and the down quark but not the up quark and the electron is not something one observes. Section 6a has the best hint so far.
 
 ## 8. Choices
 
@@ -97,7 +120,7 @@ So the count is **the same** for genus 4, and one less for Bring's surface itsel
 
 ## 9. Checks and limits
 
-- Script `computations/audits/what_is_seen_round_the_clock.py`: corners and levels for all ten ways, ticks and classes, genera, singular points modulo 7 and 11, ladders up to 8.
+- Script `computations/audits/what_is_seen_round_the_clock.py`: corners and levels for all ten ways, ticks and classes, genera, singular points modulo 7 and 11, ladders up to 8, neutral states for other degrees, and the six spheres of section 6a by a count modulo 13.
 - Lean `QOU/BringsSurface/LevelsByTheClock.lean`: `corner_tick`, `charge_level`, `mirror`.
 - By hand or standard: the smoothness in section 4, the cost 9 of a singular point, the genus formulas.
 - The tick on `Λⁱ` of a strand is the usual Casimir number. The traces of section 4 are at `q = 1`, or for `F` that commutes with the crossings. A braided form is not worked out.

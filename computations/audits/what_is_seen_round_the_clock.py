@@ -102,4 +102,26 @@ for n in range(2, 9):
             continue
         assert all(at_root(ladder(n, k)) for k in range(1, n)) == (m == n)
 print("ladder of n: all levels between vanish exactly if the step is a primitive n-th root of one, n = 2..8")
+
+
+# 5. Electric charge: the vacuum leaves one letter of V neutral. Charges times e: the other d-1 letters e, W -(d-1)
+def neutral_levels(d, e):
+    letters = [0] + [e] * (d - 1) + [-(d - 1)] * e
+    assert sum(letters) == 0
+    return {k for k in range(d + e + 1) if any(sum(c) == 0 for c in combinations(letters, k))}
+
+
+print("levels with a neutral state, (2,3):", neutral_levels(2, 3), " (3,2):", neutral_levels(3, 2))
+assert neutral_levels(2, 3) == {0, 1, 4, 5} and neutral_levels(3, 2) == {0, 1, 2, 3, 4, 5}
+for d, e in product(range(2, 6), range(1, 7)):
+    assert (neutral_levels(d, e) == {0, 1, d + e - 1, d + e}) == (gcd(d - 1, e) == 1)
+# Nothing charged seen on any level: charged part = level minus its neutral states. Count points over F_13:
+# x0 the neutral letter, x1 the charged one, x2..x4 on W. Six lines through (1,0,0,0,0), and with trace 0 six points
+p = 13
+e = lambda x, k: sum(prod(c) for c in combinations(x, k)) % p
+found = [x for x in product(range(p), repeat=5)
+         if not (x[1] + sum(x[2:])) % p and not e(x, 2) and not e(x, 3) and not (e(x, 4) - prod(x[1:])) % p]
+assert len(found) == p + 6 * (p - 1) * p             # the line x1=..=x4=0, and six planes through it
+assert len([x for x in found if sum(x) % p == 0 and any(x)]) == 6 * (p - 1)
+print("nothing charged seen: six spheres through one point; with trace zero six points")
 print("all checks pass")
