@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:00:45Z",
- "generatedBy": "preview-index.yml run 53226282838",
+ "generatedAt": "2027-01-02T01:09:15Z",
+ "generatedBy": "preview-index.yml run 53227344748",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22722,
+   "title": "Interactive page: particles folded on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "b4a85294567121954e0ed7846ba5272d35380dc4",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-02T01:08:11Z",
+   "createdAt": "2027-01-02T01:03:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+   }
+  },
   {
    "number": 21378,
    "title": "Define the photon as a natural operator, with chart forms in one section",
