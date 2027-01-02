@@ -485,3 +485,61 @@ if __name__ == "__main__" and "--paths" in sys.argv:
         print(f"base vertex {base3}, direct edges: nonzero Hessian eigenvalues", [mp.nstr(x, 10) for x in ev if abs(x) > mp.mpf(10) ** -15])
     ev = hess(0, 1)
     print("base vertex 0, two-edge paths via vertex 1:", [mp.nstr(x, 10) for x in ev if abs(x) > mp.mpf(10) ** -15])
+
+
+# ---------------------------------------------------------------------------
+# Section 16: flat twists by harmonic 1-cochains on the 3 x 3 torus (method test).
+# ---------------------------------------------------------------------------
+
+def torus3(n=3, m=3):
+    idx = lambda i, j: (i % n) * m + (j % m)
+    F = []
+    hor, ver, dia = set(), set(), set()
+    for i in range(n):
+        for j in range(m):
+            a, b, c, d = idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1)
+            F.append(tuple(sorted((a, b, c))))
+            F.append(tuple(sorted((a, d, c))))
+            hor.add((a, b)); ver.add((a, d)); dia.add((a, c))
+    return list(range(n * m)), F, hor, ver, dia
+
+
+if __name__ == "__main__" and "--torus-flat" in sys.argv:
+    mp.mp.dps = 40
+    nn, mm = [int(x) for x in (sys.argv[sys.argv.index("--torus-flat")+1:] + ["3", "3"])[:2]]
+    V, F, hor, ver, dia = torus3(nn, mm)
+    E = edges_of(F)
+    # harmonic 1-cochains: winding 1 along the first (second) cycle, oriented from (i,j) forward
+    def cochain(kind):
+        al = []
+        for (a, b) in E:
+            val = 0
+            for (p, r) in [(a, b), (b, a)]:
+                sgn = 1 if (p, r) == (a, b) else -1
+                if kind == "A" and ((p, r) in hor or (p, r) in dia):
+                    val = sgn
+                if kind == "B" and ((p, r) in ver or (p, r) in dia):
+                    val = sgn
+            al.append(mp.mpf(val))
+        return al
+    A, Bc = cochain("A"), cochain("B")
+    print("fluxes of A, B (should vanish):", max(abs(x) for x in fluxes(E, F, A)), max(abs(x) for x in fluxes(E, F, Bc)))
+    def spectrum(alpha):
+        u = {e: mp.exp(mp.mpc(0, 1) * alpha[n]) for n, e in enumerate(E)}
+        D = build_general(V, E, F, u)
+        return sorted(mp.re(x) for x in mp.eighe(D * D, eigvals_only=True))
+    ev0 = spectrum([0] * len(E))
+    nz = sum(1 for x in ev0 if abs(x) < mp.mpf(10) ** -15)
+    print(f"torus: V={len(V)} E={len(E)} F={len(F)}; zero modes at the trivial connection = {nz}")
+    t = mp.mpf(10) ** -8
+    w0 = mp.fsum(mp.log(x) for x in ev0[nz:]) / 2
+    res = {}
+    for name, (a, b) in {"A": (1, 0), "B": (0, 1), "A+B": (1, 1), "A-B": (1, -1)}.items():
+        al = [t * (a * A[n] + b * Bc[n]) for n in range(len(E))]
+        ev = spectrum(al)
+        lifted = [x / t ** 2 for x in ev[:nz]]
+        w = mp.fsum(mp.log(x) for x in ev[nz:]) / 2
+        res[name] = ((w - w0) / t ** 2, lifted)
+        norm2 = mp.fsum(((a * A[n] + b * Bc[n]) ** 2) for n in range(len(E)))
+        print(f"    l2 norm^2 of cochain = {mp.nstr(norm2, 12)}; (W'-W0)/(t^2 norm^2) = {mp.nstr((w - w0)/t**2/norm2, 12)}")
+        print(f"  {name}: lifted eigenvalues / t^2 = {[mp.nstr(x, 10) for x in lifted]}; (W' - W0)/t^2 = {mp.nstr((w - w0)/t**2, 12)}")

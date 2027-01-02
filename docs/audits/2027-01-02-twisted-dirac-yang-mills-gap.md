@@ -292,3 +292,47 @@ Coordinator, relaying the owner's *"keep pushinf on FSC"*: the new lead is to ta
 **Method test before genus 2–4.** On the 3 × 3 torus (g = 1) the harmonic 1-cochains are known exactly: constant winding along the two cycles. For g = 1, Sym² H⁰(K) and H⁰(2K) both have dimension 1 and there is no relation, so the torus tests the method only.
 
 No comparison with a measured value.
+
+## 17. Method test on the torus (g = 1)
+
+Probe: `twisted_dirac_state_response_probe.py --torus-flat n m` (mpmath, dps 40, t = 1e-8). The n × m
+torus is cut into triangles by the diagonals (i,j)→(i+1,j+1). Two harmonic 1-cochains are used as the
+background: A (horizontal and diagonal edges = 1) and B (vertical and diagonal edges = 1). Both have
+zero flux on every face and zero divergence at every vertex. The probe checks the fluxes exactly.
+Their periods are n and m, not 1, so they are multiples of the integral classes.
+
+The trivial connection has 4 zero modes on every size, b₀ + b₁ + b₂ = 1 + 2 + 1. All 4 lift under a
+flat twist.
+
+| torus | W″(A) | W″(B) | W″(A+B) | W″(A−B) | lifted eigenvalues / t², at A |
+|---|---|---|---|---|---|
+| 3×3 | −1.5 | −1.5 | −4.5 | −1.5 | 1/3, 1/3, 2, 2 |
+| 3×4 | −1.78870 | −2.57007 | −6.87053 | −1.84701 | 1/3, 1/3, 2, 2 |
+| 4×4 | −2.80556 | −2.80556 | −8.41667 | −2.80556 | 1/3, 1/3, 2, 2 |
+| 3×5 | −1.89665 | −4.05225 | −9.98784 | −1.90995 | 1/3, 1/3, 2, 2 |
+
+Here W″ = (W(t) − W(0))/t², with the 4 lifted modes removed from both.
+
+What this shows:
+
+(a) **The response is a quadratic form on H¹.** Every row satisfies W″(A+B) + W″(A−B) = 2(W″(A) + W″(B)).
+So the 2×2 matrix is fixed by the table; on 3×4 it is [[−1.789, −1.256], [−1.256, −2.570]].
+
+(b) **The form is definite, of full rank 2.** On the square tori (3×3, 4×4) it is proportional to
+s² + su + u². That is the metric of the triangular lattice, which these tori carry. On 4×4 it is exactly
+−(0.0876736…)·‖α‖², with ‖α‖² the ℓ² norm of the cochain. On the non-square tori it is not
+proportional to the ℓ² norm: A and B respond differently.
+
+(c) **The lifted eigenvalues follow a simple pattern, the same on every size.** For the constant
+function, the lowest twisted eigenvalue is ‖α‖²/V = 2 to second order. The top-degree mode gives
+1/3. Both come from the combinatorics of one face or one vertex.
+
+(d) **This test cannot answer question 1.** At g = 1, Sym²H⁰(K) and H⁰(2K) both have dimension 1, so
+there is no relation to vanish on. A real symmetric form on H¹(Σ;ℝ) splits, once a complex structure
+is chosen, into a Hermitian part on H^{1,0} (dimension g²) and the real part of a Sym²(H^{1,0}) piece
+(dimension g(g+1)). Only the second part can factor through H⁰(2K). The test at genus ≥ 3 must fix a
+complex structure on the triangulated surface, for example from the combinatorial period matrix, and
+split the form. That is the next step; it is not done here.
+
+(e) Question 3 stays "no" for this operator (§16(c)). There is no q in the U(1)-twisted Hodge–Dirac
+operator, so nothing can grade 10 and 9 into [10] and [9].
