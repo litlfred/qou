@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "conway1970",
+  "type": "chapter",
+  "title": "An enumeration of knots and links, and some of their algebraic properties",
+  "author": [
+    {
+      "family": "Conway",
+      "given": "J. H."
+    }
+  ],
+  "container-title": "Computational Problems in Abstract Algebra",
+  "publisher": "Pergamon Press",
+  "page": "329-358",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  }
+}
