@@ -1691,3 +1691,7 @@ REPORTS, NOT read by the checker yet. (A) session_01EucfRm6QEdDzqJjxFoTDu5, draf
 ## 2027-01-03, about 15:05 UTC by these headings, swarm manager #2
 
 Electric-charge lead for genus 4: REFUTED as a derivation (section 6a of "What is seen round the clock?", #22783 head c50a223401, not read by the checker). Averaged over the charge turn levels 2 and 3 vanish for every F, no condition; "nothing charged is seen" gives the wrong surface (six spheres or six points). Stays a hint: neutral states only on levels 0, 1, N-1, N exactly when d-1 and e have no common factor. Genus four still needs its two conditions put in (tr F = 0, class {2,3} not seen).
+
+## 2027-01-03, about 15:30 UTC by these headings, swarm manager #2
+
+"What is seen round the clock?" PASS at 766aff0d83 (#22783; note, script, LevelsByTheClock.lean); session_01EucfRoDDZKZe7AcLxLm1US carries it. The clock sorts by level only because V and W, bound to L, have one common scale; number of choices for genus four the same at best. #23079 (circle and real line) waits for two wordings and one condition (q > 1), plus the vernier and "every place pays one mark" from my later messages.
