@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:42:54Z",
- "generatedBy": "preview-index.yml run 53326392487",
+ "generatedAt": "2027-01-02T16:46:51Z",
+ "generatedBy": "preview-index.yml run 53326857012",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,41 @@
  },
  "prs": [
   {
-   "number": 22956,
-   "title": "The knot T(3,5) is the vertex of beta decay, not a carrier of the weak force",
+   "number": 21410,
+   "title": "Define network resistance without a matrix, and stability by the word",
+   "stage": "ready",
+   "labels": [],
+   "head": "72b75d3e4a939365ec31115bcd997d113da67af7",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2027-01-02T16:45:23Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
+  {
+   "number": 22946,
+   "title": "Huygens' principle for the clock, and the q-spiral",
    "stage": "draft",
    "labels": [],
-   "head": "35589bbc222a0b64f1baba99b9e9bc4adf9bfcd7",
-   "branch": "claude/torus-3-5-weak-vertex-2027-01-02",
-   "updatedAt": "2027-01-02T16:42:43Z",
-   "createdAt": "2027-01-02T16:30:31Z",
+   "head": "824258217179f9100e6bc350b2fe76c29c03130e",
+   "branch": "claude/clock-huygens-q-spiral-2027-01-02",
+   "updatedAt": "2027-01-02T16:45:08Z",
+   "createdAt": "2027-01-02T16:19:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22960,
+   "title": "Draft texts: pages on the weak vertex, the genus-four pair and the denominator [9][10]",
+   "stage": "draft",
+   "labels": [],
+   "head": "875ad8c0fdabfd071533a1fb71860dcc154ce26e",
+   "branch": "claude/torus-pair-repairs-note-2027-01-02",
+   "updatedAt": "2027-01-02T16:44:48Z",
+   "createdAt": "2027-01-02T16:36:07Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -75,18 +102,33 @@
    }
   },
   {
-   "number": 21410,
-   "title": "Define network resistance without a matrix, and stability by the word",
+   "number": 21429,
+   "title": "Ideal q-tetrahedron and the figure-eight complement",
    "stage": "draft",
    "labels": [],
-   "head": "aee0eee8099a9660a1c045bc22298a6f35b9a70a",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2027-01-02T16:42:14Z",
-   "createdAt": "2026-12-28T20:58:40Z",
+   "head": "9ada554d0dbeb3d173d0f1b8663fded69b60e9e8",
+   "branch": "claude/project-thread-og7oqt",
+   "updatedAt": "2027-01-02T16:44:24Z",
+   "createdAt": "2026-12-28T21:51:17Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
+   "number": 22956,
+   "title": "The knot T(3,5) is the vertex of beta decay, not a carrier of the weak force",
+   "stage": "draft",
+   "labels": [],
+   "head": "35589bbc222a0b64f1baba99b9e9bc4adf9bfcd7",
+   "branch": "claude/torus-3-5-weak-vertex-2027-01-02",
+   "updatedAt": "2027-01-02T16:43:42Z",
+   "createdAt": "2027-01-02T16:30:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -100,33 +142,6 @@
    "createdAt": "2027-01-02T16:40:28Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22966,
-   "title": "Light as a network of the charge line: sign settled, number of turns free (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d2e5554b0ee0d19a3f1eaa8f9ac03e022d225742",
-   "branch": "claude/light-as-a-network-of-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T16:39:51Z",
-   "createdAt": "2027-01-02T16:39:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22960,
-   "title": "Draft texts: pages on the weak vertex, the genus-four pair and the denominator [9][10]",
-   "stage": "draft",
-   "labels": [],
-   "head": "dc0a2043a9c5159b4a4d4f5e919c2f9892ff2a43",
-   "branch": "claude/torus-pair-repairs-note-2027-01-02",
-   "updatedAt": "2027-01-02T16:38:35Z",
-   "createdAt": "2027-01-02T16:36:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22962,
@@ -304,18 +319,6 @@
    "branch": "claude/dehn-twist-surgery",
    "updatedAt": "2027-01-02T16:22:14Z",
    "createdAt": "2026-12-28T22:28:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22946,
-   "title": "Huygens' principle for the clock, and the q-spiral",
-   "stage": "draft",
-   "labels": [],
-   "head": "824258217179f9100e6bc350b2fe76c29c03130e",
-   "branch": "claude/clock-huygens-q-spiral-2027-01-02",
-   "updatedAt": "2027-01-02T16:20:49Z",
-   "createdAt": "2027-01-02T16:19:39Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -910,21 +913,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 21429,
-   "title": "Ideal q-tetrahedron and the figure-eight complement",
-   "stage": "draft",
-   "labels": [],
-   "head": "d5ac436f49a8543e65aa3ec877e1d7cc82bddd15",
-   "branch": "claude/project-thread-og7oqt",
-   "updatedAt": "2026-12-28T22:37:18Z",
-   "createdAt": "2026-12-28T21:51:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
   },
   {
