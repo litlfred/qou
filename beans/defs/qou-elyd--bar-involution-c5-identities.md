@@ -19,7 +19,7 @@ Page: braids-and-knots/bar-involution-c5-algebraic-identities.
 
 ## Done when
 - [ ] One Lean theorem states the corrected claims.
-- [ ] Second reading (read 2027-01-02 at dead94eb323c, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2027-01-02 at 189f25cd8f47); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,8 @@ functionals on `H_3(q)`.
 
 How it was checked: the theorem compiles here on Lean 4.24 in the version before the port (commit 409ce42ff3) and uses only `propext`,
 `Classical.choice`, `Quot.sound`. Its statement is the same at dead94eb323c; I compared the texts. I did not compile the Lean 4.35 version.
+
+Settled at 189f25cd8f47. The weights are now stated with the characters: `s_i -> q`, `s_i -> -q^-1` and the trace of the two-dimensional representation, as an equality of
+functionals on `H_3(q)`, in both directions. The theorem also gives a representation for every factorisation `b c = 1 - 1/[2]^2`.
+How it was checked: I compiled the changed files here on Lean 4.24, without changes, on the older versions of the files below them. The theorems use only
+`propext`, `Classical.choice`, `Quot.sound`. I did not compile on Lean 4.35. The author reports the build of the dependent files as unfinished.

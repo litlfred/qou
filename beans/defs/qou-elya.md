@@ -19,7 +19,7 @@ Page: algebraic-gns-completion.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2027-01-02 at dead94eb323c, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2027-01-02 at 189f25cd8f47); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,9 @@ as zero on the `n`-th tensor power of `C^2`. (c) The explicit null element `sum_
 
 How it was checked: the theorem compiles here on Lean 4.24 in the version before the port (commit 887061bd1bf9) and uses only `propext`,
 `Classical.choice`, `Quot.sound`. Its statement is the same at dead94eb323c; I compared the texts. I did not compile the Lean 4.35 version.
+
+Settled at 189f25cd8f47. `markov_hilbert_space_every_item` now states all three claims: the trace and `tr(x* x)` as sums over the words with the products of the
+positive letter weights `q^(+-1)/(q + q^-1)`; null exactly if `x` acts as zero; the explicit element of `H_3(q)`, null and not zero, and the value
+`1 + 2q^-2 + 2q^-4 + q^-6` of the character `s_i -> -q^-1` on it.
+How it was checked: I compiled the changed files here on Lean 4.24, without changes, on the older versions of the files below them. The theorems use only
+`propext`, `Classical.choice`, `Quot.sound`. I did not compile on Lean 4.35. The author reports the build of the dependent files as unfinished.
