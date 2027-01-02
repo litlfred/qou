@@ -180,16 +180,16 @@
     }
   ],
   "witness": {
-    "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
-    "scriptHash": "d51fa0fe1762",
+    "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+    "scriptHash": "bd5b3015ba8b",
     "producer": "computations/probes/h6_deuteron_free_word_chi_lambda_probe.py"
   },
   "scriptFile": "h6_deuteron_free_word_chi_lambda_probe.py",
-  "scriptHash": "d51fa0fe1762",
-  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
+  "scriptHash": "bd5b3015ba8b",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "engine": "python",
-  "computedAt": "2026-12-15T20:11:41.343487+00:00",
+  "computedAt": "2027-01-02T01:54:20.179216+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

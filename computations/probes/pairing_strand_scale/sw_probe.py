@@ -19,6 +19,9 @@ out={'y11':mp.nstr(y11,12),'y2':mp.nstr(y2,12),
  'S3':{'v':mp.nstr(S3,12),'rel_vs_y2':mp.nstr(rel(S3,y2),4)},
  'identity_N2':'[3]/[2]^2 = 1 - q^2/(q^2+1)^2 exactly (since [2]^2 = [3]+1)',
  'dimq27_over_dimq_S2_isospin':mp.nstr(d27/n(3),8)}
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / 'sw.witness.json').open('w', encoding='utf-8') as _wf:
-    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)
 print(out)

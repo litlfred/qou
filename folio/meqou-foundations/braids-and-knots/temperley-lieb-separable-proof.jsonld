@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-temperley-lieb-separable",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:temperley-lieb-separable",
+  "kind": "proof",
+  "title": "Proof: When the Temperley–Lieb algebra is separable",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-separable",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/wenzl1987-projections"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLSeparableAllN.tlFin_hasSep",
+  "text": "temperley-lieb-separable-proof.md",
+  "provenance": "authored"
+}

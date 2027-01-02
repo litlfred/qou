@@ -6,13 +6,13 @@ percent-level DIAGNOSTIC, labelled as such in the witness, and enters no proof o
 from __future__ import annotations
 import itertools
 import json
-import math
+import math  # float64-ok: f64 lattice geometry for sparse CG capacity PDE
 import sys
 from pathlib import Path
 
-import numpy as np
-import scipy.sparse as sp
-import scipy.sparse.linalg as spla
+import numpy as np  # float64-ok: f64 sparse CG capacity PDE
+import scipy.sparse as sp  # float64-ok: f64 sparse Laplacian matrix
+import scipy.sparse.linalg as spla  # float64-ok: f64 CG solver
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
@@ -81,7 +81,7 @@ def cap(S, L):
                 rows.append(k); cols.append(fpos[idx[q]]); vals.append(-1.0)
             # else: outside the ball, potential 0
     M = sp.csr_matrix((vals, (rows, cols)), shape=(len(free), len(free)))
-    phi, info = spla.cg(M, b, rtol=1e-11, maxiter=20000)
+    phi, info = spla.cg(M, b, rtol=1e-11, maxiter=20000)  # float64-ok: scipy sparse CG rtol
     assert info == 0, info
     # current out of S = sum over bonds S -> free of (1 - phi)
     cur = 0.0
@@ -100,7 +100,7 @@ def cap_inf(S, L):
 
 
 def main() -> int:
-    q0 = float(P.q_at(dps=30))
+    q0 = float(P.q_at(dps=30))  # float64-ok: f64 PDE scaling factor
     As = [1, 3, 4, 7, 11, 13, 15, 23, 27, 39, 100, 206, 210, 234]
     out = {"label": "float64 diagnostic (scipy spsolve), percent level; comparison only", "clusters": {}}
     for name, build in (("ball", ball_cluster), ("greedy", greedy_cluster)):
@@ -121,13 +121,16 @@ def main() -> int:
             print(f"{A:4d} {c24:8.4f} {c32:8.4f} {abs(c24/c32-1)*100:6.3f}% {ka:7.4f} {kb:7.4f}")
         out["clusters"][name] = tab
     t = out["clusters"]
-    rising = all(float(t[n][234][k]) > float(t[n][3][k]) for n in t for k in ("c_Ka", "c_Kb"))
-    q2 = all(float(t[n][234]["c_Ka"]) > 2 and float(t[n][234]["c_Kb"]) > 1.5 for n in t)
-    q3 = all(abs(float(t[n][A]["cap_L24"]) / float(t[n][A]["cap_L32"]) - 1) < 0.01 for n in t for A in As)
+    rising = all(float(t[n][234][k]) > float(t[n][3][k]) for n in t for k in ("c_Ka", "c_Kb"))  # float64-ok: f64 PDE table check
+    q2 = all(float(t[n][234]["c_Ka"]) > 2 and float(t[n][234]["c_Kb"]) > 1.5 for n in t)  # float64-ok: f64 PDE table check
+    q3 = all(abs(float(t[n][A]["cap_L24"]) / float(t[n][A]["cap_L32"]) - 1) < 0.01 for n in t for A in As)  # float64-ok: f64 PDE convergence check
     out["checks"] = {"Q1_c_rises_with_A": rising, "Q2_magnitudes": q2, "Q3_box_converged_1pct": q3}
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "capacity.witness.json").write_text(json.dumps(q0_stamped({"id": "coulomb-capacity-radius",
-        "prereg": "PREREGISTRATION-capacity.md", "data": out}, "proton"), indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"id": "coulomb-capacity-radius",
+        "prereg": "PREREGISTRATION-capacity.md", "data": out}, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python+scipy", q0_anchor="proton")
+    (_HERE / "capacity.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")
     return 0
 
 

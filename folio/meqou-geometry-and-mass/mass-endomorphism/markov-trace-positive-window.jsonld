@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-positive-window",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-positive-window",
+  "kind": "proposition",
+  "title": "When the Markov trace of the Hecke algebra is positive",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-gram-determinant",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-gram-star-positive"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-markov-trace-positive-window"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "markov-trace",
+    "positivity",
+    "hecke-algebra",
+    "wedderburn-weights"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.PositiveWindow.forall_pos_iff",
+  "text": "markov-trace-positive-window.md",
+  "provenance": "authored"
+}
