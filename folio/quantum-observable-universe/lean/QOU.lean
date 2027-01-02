@@ -4756,6 +4756,7 @@ import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
+import QOU.Electromagnetism.GenusFourRibbon
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.InducedLineStrength
