@@ -1,3 +1,5 @@
+This is the word of the neutrino. The particle itself is [defined from the three strands](#def:sm-neutrino), and the word is a separate choice: [it does not follow from the axioms](#rem:sm-neutrino-scope).
+
 The **:defterm[neutrino]{#neutrino-knot}** corresponds to the unknot $\unknot$, called $0_1$ in the knot tables.
 
 $$
