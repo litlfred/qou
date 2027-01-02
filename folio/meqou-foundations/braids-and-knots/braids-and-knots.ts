@@ -217,6 +217,8 @@ export default chapter({
             "coproduct-of-the-quantum-weyl-element-proof",
             "quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
             "quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns-proof",
+            "basis-of-the-operators-that-commute-with-all-crossings",
+            "basis-of-the-operators-that-commute-with-all-crossings-proof",
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",
             "chi-sym-alt-atomic-word-remark",

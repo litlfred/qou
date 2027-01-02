@@ -25,8 +25,9 @@ freely**. So the commuting operators form a free module, with the basis dual to 
 
 No quantum integer has to be a unit, or even nonzero.
 
--- Ref: R. Dipper, G. James, *The q-Schur algebra*, Proc. LMS 59 (1989) 23–50, Theorem 1.4 and
--- *q-tensor space and q-Weyl modules*, Trans. AMS 327 (1991) 251–282: the standard basis.
+-- Ref: R. Dipper, G. James, *Representations of Hecke algebras of general linear groups*, Proc. LMS
+-- 52 (1986) 20–52, Theorem 3.4; *The q-Schur algebra*, Proc. LMS 59 (1989) 23–50; *q-tensor space
+-- and q-Weyl modules*, Trans. AMS 327 (1991) 251–282, Theorem 1.4: the standard basis.
 -/
 
 namespace QOU.SchurWeyl.QSchurStandardBasis
