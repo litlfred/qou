@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:04:41Z
+updated_at: 2027-01-02T12:12:08Z
 parent: qou-x2v3
 ---
 
@@ -541,3 +541,5 @@ OWNER DECISION: "change SM axioms so V and W bound to L. where does that get us?
 
 CORRECTION of the 17:15Z entry (Li_3): with the book's own clock T = q^((D^2-1)/2) (def:categorical-time, prop:super-time-square) a closed charged line on one plane behaves like ONE gear, Li_2, for q -> 1, and has no exact gears for q > 1. The two gears belong to the dilatation, not to T. Li_3 needs two planes and appears only in the limit. Source: session_01EucfRqUgHj8WssG2gQj3in, #22858 head beae3821d0, checker not yet. Open: states, statistics, spin. No shift by hand needed: the state's own twist makes the sum finite. Induced route CLOSED as a source of q[9][10] (every reading grows without bound for q -> 1).
 #22855 landed (electron counted on V, cost of observing), da0ae507c3.
+
+_2027-01-02T12:12:08Z_ — 2027-01-02: #22845 landed. Draft #22862 (InducedLineStrength.lean, audit 2027-01-02-strength-of-the-line-induced-by-matter): the line strength kappa = de/(d+e) comes from three premises (one scale; the connecting pair V, dual W exterior with nothing left over; plain count of loops with one common constant); none is a theorem of the axioms. Exterior object of S1 exists for every strength. Rule D for all matter fails at real q. Self-consistent loops: no exact solution; second order depends on loop number, sign, trace. Strength stays open. #22857: checker's points taken in at aedbd7d0352. Next: draft text of a proposition on a confined body seen from outside.
