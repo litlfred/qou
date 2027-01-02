@@ -16,13 +16,15 @@ Let T be the clock on a state space H of a charged strand, Z(n) the trace of T^n
 
 Nothing is compared with 1/alpha. The numbers 9 and 10 play no role.
 
+**Correction, added later.** The clock used below is the dilatation of the quantum plane. The book defines one turn differently, as the time operator T. With T the quantum plane gives no exact gears, and Li_2 in the limit. See `2027-01-02-the-closed-charged-line.md`. What is said below about the dilatation stays true.
+
 ## 2. Answer in short
 
 1. **Yes, there is a Li_3, and the book's quantum plane supplies both gears.** They are its two coordinates.
 2. **The fourth power is not where the second gear comes from.** A power of D changes the step of the clock or the factor in front, not the number of gears.
 3. **The owner's link is right in another sense.** The second derivative of the Li_3 function and the quadratic curvature term of tr D^4 stand at the same place in an action: both multiply the square of the field.
 4. **It gives the part of 1/alpha that comes from matter.** The part that is there without matter stays free, unless one assumes that it is zero.
-5. **No number is computed.** Six of the seven items of rule R5 are not fixed by the book.
+5. **No number is computed.** Most of the items of rule R5 are not fixed by the book.
 
 ## 3. Where a second gear can come from
 
@@ -58,7 +60,7 @@ With Z(n) = 1/(q^n − q^-n)², let W(x) be the sum over the states of one gener
 | Item | Fixed? |
 |---|---|
 | State space H | **No.** The quantum plane is in the book. That each charged strand carries functions on it as further states is a premise |
-| Step of the clock | **No.** Λ⁻¹ alone, without the shift by one, gives 1/(1 − q^(−2n))², and then the sum at x = 1 diverges. The Laplacian and its square give two further steps |
+| Step of the clock | **Yes, as T** (see the correction at the top). For the dilatation used here: no. Λ⁻¹ alone, without the shift by one, gives 1/(1 − q^(−2n))², and then the sum at x = 1 diverges. The Laplacian and its square give two further steps |
 | Bosons or fermions | **No** for this sum. The earlier Form C note has the same choice as a premise |
 | Spin factor | **No** |
 | Factor in front (4π and the like) | **No.** It comes with the definition of alpha in a continuum theory |
