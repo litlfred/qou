@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/def-muon",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
+    "papers/meqou-standard-model/blocks/def-categorical-neutron",
     "papers/meqou-standard-model/blocks/def-higgs-field"
   ],
   "tags": [

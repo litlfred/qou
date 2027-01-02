@@ -153,7 +153,7 @@ def compute_roots():
     n_roots_of_unity = sum(
         1 for c in classified if c["root_of_unity_order"] is not None
     )
-    moduli = [float(c["modulus"]) for c in classified]
+    moduli = [float(c["modulus"]) for c in classified]  # float64-ok: frozen witness JSON float diagnostic
     return {
         "n_roots": len(classified),
         "n_real": n_real,
@@ -280,9 +280,9 @@ def _numerical_at_substrate_impl():
 
     # P_8(u_0) ratios to each candidate (a "near match" signal):
     ratios = {}
-    p8_u0_f = float(p8_u0)
+    p8_u0_f = float(p8_u0)  # float64-ok: frozen witness ratio diagnostic
     for name, val_str in candidates.items():
-        val = float(val_str)
+        val = float(val_str)  # float64-ok: frozen witness ratio diagnostic
         if val != 0:
             r = p8_u0_f / val
             ratios[name] = {

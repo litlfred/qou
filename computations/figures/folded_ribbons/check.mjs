@@ -10,7 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../../..");
 const win = {}; new Function("window", fs.readFileSync(path.join(ROOT, "simulators/lib/folded-ribbons-data.js"), "utf8"))(win);
-const F = win.FoldedRibbons;
+new Function("window", fs.readFileSync(path.join(ROOT, "simulators/lib/braid-ribbons.js"), "utf8"))(win);
+const F = win.FoldedRibbons, QUARKS = { proton: "uud", neutron: "udd" };
 const die = (m) => { console.error("folded_ribbons: " + m); process.exit(1); }, ok = (c, m) => c || die(m);
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -71,7 +72,7 @@ function jonesOfWord(w, n) {
 const canon = (p) => JSON.stringify(Object.entries(p).map(([e, c]) => [+e, c]).sort((a, b) => a[0] - b[0]));
 // a segment meets the inside of a triangle
 const pierces = (p, q, [a, b, c]) => { const n = cross(sub(b, a), sub(c, a)), s = dot(n, sub(p, a)), t = dot(n, sub(q, a)); if (s * t >= 0) return false; const x = mix(p, q, s / (s - t)); return [[a, b], [b, c], [c, a]].every(([u, v]) => dot(n, cross(sub(v, u), sub(x, u))) > 1e-9); };
-const LINK = { neutrino: [], electron: [1], muon: [2], proton: [0, 0, 0], "figure-eight": [] };
+const LINK = { neutrino: [], electron: [1], muon: [2], proton: [0, 0, 0], neutron: [0, 0, 0], "figure-eight": [] };
 const report = {};
 for (const [id, f] of Object.entries(F)) {
   const T = [], tets = new Map(), halves = [];
@@ -104,9 +105,15 @@ for (const [id, f] of Object.entries(F)) {
   const holes = shared.reduce((s, [, c]) => s + c, 0) - shared.length - TT.length + new Set(TT.map((_, i) => root(i))).size;
   report[id] = { triangles: T.length, tetrahedra: tets.size, holes, half: halves, linking: lk };
   const slug = f.def.slice(4), dir = path.join(ROOT, "folio/meqou-standard-model/particles-defined", slug + ".md"), md = fs.readFileSync(dir, "utf8").replace(/\s+/g, "");
-  const [tex, word] = { neutrino: ["\\sigma_0\\inB_2", [1]], electron: ["\\sigma_0\\sigma_1\\sigma_0", [1, 2, 1]], muon: ["\\sigma_0^4\\sigma_1^{-1}", [1, 1, 1, 1, -2]], proton: ["(\\sigma_0\\sigma_1^{-1})^3", [1, -2, 1, -2, 1, -2]], "figure-eight": ["\\sigma_0\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}", [1, -2, 1, -2]] }[id];
+  const [tex, word] = { neutrino: ["\\sigma_0\\inB_2", [1]], electron: ["\\sigma_0\\sigma_1\\sigma_0", [1, 2, 1]], muon: ["\\sigma_0^4\\sigma_1^{-1}", [1, 1, 1, 1, -2]], proton: ["(\\sigma_0\\sigma_1^{-1})^3", [1, -2, 1, -2, 1, -2]], neutron: ["\\mathcal{B}_3", [1, -2, 1, -2, 1, -2]], "figure-eight": ["\\sigma_0\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}", [1, -2, 1, -2]] }[id];
   // different words can close to the same link, so the word is compared on its own
   ok(JSON.stringify(f.word) === JSON.stringify(word), `${id}: the word is not the one in the block`);
+  if (QUARKS[id]) {
+    ok(f.kinds.join("") === QUARKS[id] && f.kinds.length === f.rings.length, `${id}: the rings carry ${f.kinds}`);
+    ok(md.includes("\\mathcal{B}_3(" + f.kinds.map((k) => `\\mathfrak{${k}}`).join(",") + ")"), `${id}: the quarks are not those of ${slug}.md`);
+    f.kinds.forEach((k) => ok(JSON.stringify(win.BraidRibbons.LANES[k].map((l) => l[2])) === "[3,2]", `${id}: a quark strand has not three and two lines`));
+    ok(halves.every((h) => h % 2 === 0), `${id}: with an odd half twist the two halves of a strand would change places`);
+  }
   ok(md.includes(tex), `${id}: ${tex} is not in ${slug}.md`);
 }
 fs.writeFileSync(path.join(HERE, "checks.json"), JSON.stringify(report, null, 1) + "\n");

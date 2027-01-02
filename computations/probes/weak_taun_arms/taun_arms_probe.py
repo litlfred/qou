@@ -24,5 +24,8 @@ for arm in tau0:
     e = mp.mpf("1e-6")
     out[f"A1_dlntau_dlnb_{arm}"] = mp.nstr((mp.log(tau(arm, q0*(1+e))) - mp.log(tau(arm, q0*(1-e))))/(mp.log(1+e)-mp.log(1-e)), 6)
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / "taun_arms.witness.json").open("w", encoding="utf-8") as _wf:
-    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)

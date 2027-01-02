@@ -47,6 +47,21 @@
    0
   ]
  },
+ "neutron": {
+  "triangles": 36,
+  "tetrahedra": 18,
+  "holes": 7,
+  "half": [
+   0,
+   0,
+   0
+  ],
+  "linking": [
+   0,
+   0,
+   0
+  ]
+ },
  "figure-eight": {
   "triangles": 28,
   "tetrahedra": 16,

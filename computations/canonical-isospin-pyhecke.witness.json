@@ -1,17 +1,17 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:34.440649+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 313,
+  "computedAt": "2027-01-02T01:53:41.018068+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+  "durationMs": 250,
   "computation": "canonical-isospin-pyhecke",
   "scriptFile": "canonical_isospin_pyhecke.py",
-  "scriptHash": "58296d7936f0",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "009271ef64af",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 30,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": -30,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -37,7 +37,7 @@
     "thm:jones-markov-trace",
     "rem:commutative-crossing-energy"
   ],
-  "timestamp": "2026-12-16T07:30:34.409001+00:00",
+  "timestamp": "2027-01-02T01:53:40.989470+00:00",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "precision": 30
@@ -48,42 +48,42 @@
       "N": 0,
       "include_inter": false,
       "tr_M_q0": "0.5054042265039308",
-      "walltime_sec": "0.17847514152526855"
+      "walltime_sec": "0.13324785232543945"
     },
     "n   (Z=0, N=1)": {
       "Z": 0,
       "N": 1,
       "include_inter": false,
       "tr_M_q0": "0.5054042265039308",
-      "walltime_sec": "0.0004999637603759766"
+      "walltime_sec": "0.00046896934509277344"
     },
     "D   (Z=1, N=1)": {
       "Z": 1,
       "N": 1,
       "include_inter": true,
       "tr_M_q0": "0.13044803500008947",
-      "walltime_sec": "0.0021440982818603516"
+      "walltime_sec": "0.0020329952239990234"
     },
     "T   (Z=1, N=2)": {
       "Z": 1,
       "N": 2,
       "include_inter": true,
       "tr_M_q0": "0.03740955111904189",
-      "walltime_sec": "0.007508993148803711"
+      "walltime_sec": "0.00727081298828125"
     },
     "³He (Z=2, N=1)": {
       "Z": 2,
       "N": 1,
       "include_inter": true,
       "tr_M_q0": "0.03740955111904189",
-      "walltime_sec": "0.007421970367431641"
+      "walltime_sec": "0.007122993469238281"
     },
     "⁴He (Z=2, N=2)": {
       "Z": 2,
       "N": 2,
       "include_inter": true,
       "tr_M_q0": "0.009655642311246992",
-      "walltime_sec": "0.028802871704101562"
+      "walltime_sec": "0.023679018020629883"
     }
   },
   "q0Anchor": "proton",
