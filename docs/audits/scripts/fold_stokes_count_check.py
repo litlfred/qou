@@ -94,8 +94,19 @@ check('outward-oriented: every edge has exponent sum 0', all(v == 0 for v in out
 
 # Gauge: cycle rank before and after the move
 check('independent loops: 9-4 = 5, then 10-4 = 6', (9 - (5 - 1), 10 - (5 - 1)) == (5, 6))
-# Apex fold of one tetrahedron: 3 kites of 3 letters, the 6 spoke letters cancel
-check('apex fold: 9 letters, 6 spokes cancel, 3 base letters remain', (3 * 3, 6, 3 * 3 - 6) == (9, 6, 3))
+# Apex fold of one tetrahedron: K12 K23 K31 with K_ij = g_i b_ij g_j^-1, reduced as a free word
+word = []
+for i, j in [(1, 2), (2, 3), (3, 1)]:
+    word += [(f'g{i}', 1), (f'b{i}{j}', 1), (f'g{j}', -1)]
+red = []
+for x in word:
+    if red and red[-1][0] == x[0] and red[-1][1] == -x[1]:
+        red.pop()
+    else:
+        red.append(x)
+check('apex fold: 9 letters before reduction', len(word) == 9)
+check('apex fold: 4 spoke letters cancel; g1 and g1^-1 remain around the 3 base letters',
+      red == [('g1', 1), ('b12', 1), ('b23', 1), ('b31', 1), ('g1', -1)])
 
 # Telescoped Stokes on a crossing with eigenvalues q, -1/q
 q = sp.symbols('q', nonzero=True); t = 1/q; h = q - t

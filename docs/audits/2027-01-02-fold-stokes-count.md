@@ -33,9 +33,9 @@ No other holonomy is assumed. In particular, nothing puts a crossing σ on an ed
 
 ## 2. Answer
 
-**The fold does not stack crossings on one pair of strands, so no n can be read off.** The book's folds multiply transports along edges that join *different* pairs of corners. If one puts crossings of a single pair on all edges anyway (no page does), they commute. On the closed surface each edge then enters once in each direction, so the exponents cancel: **n = 0, for every net, before and after the move.** What survives gauge is 5 independent loops before the move and 6 after it. A net's boundary word has 8 letters. Euler walks exist as the manager counted (proved for every e), but no page gives a step a cost, a step is neither a letter nor a state of any bundle, and no page has the two-loop vacuum diagram. **No rule on the pages returns 9 and 10.**
+**The fold does not stack crossings on one pair of strands, so no n can be read off.** The book's folds multiply transports along edges that join *different* pairs of corners. If one puts crossings of a single pair on all edges anyway (no page does), they commute. On the closed surface each edge then enters once in each direction, so the exponents cancel: **n = 0, for every net, before and after the move.** What survives gauge is 5 independent loops before the move and 6 after it. A net's boundary word has 8 letters. Euler walks exist as the manager counted. Lean proves where a walk must start and end for every odd e, and that none exists after the move for even e > 0; existence is proved only at e = 3. But no page gives a step a cost, a step is neither a letter nor a state of any bundle, and no page has the two-loop vacuum diagram. **No rule on the pages returns 9 and 10.**
 
-Checks: `docs/audits/scripts/fold_stokes_count_check.py` (integers and sympy, exact, 49/49). Lean: `QOU/BraidsAndKnots/FoldStokesCount.lean`, 16 theorems, no `sorry`, no warnings, axioms at most `propext`, `Classical.choice`, `Quot.sound`.
+Checks: `docs/audits/scripts/fold_stokes_count_check.py` (integers and sympy, exact, 50/50). Lean: `QOU/BraidsAndKnots/FoldStokesCount.lean`, 16 theorems, no `sorry`, no warnings, axioms at most `propext`, `Classical.choice`, `Quot.sound`.
 
 ## 3. The telescoped Stokes form
 
@@ -45,33 +45,33 @@ In any ring, for a unit s with inverse s′ and s − s′ = h central (`telesco
 
 This is Mathlib's `Commute.geom_sum₂_mul`. The scalar case is already in the corpus as `QOU.MTower.StrandBindingCost.sub_mul_qIntSym`.
 - On the eigenvalue q of a crossing the sum is h[n] (`symmetric_telescope`).
-- On −q⁻¹, n + 1 crossings give (−1)ⁿ h[n + 1] (`antisymmetric_telescope`). So it is a scalar h[n] for n odd and ± h[n] by state for n even, as the manager found.
+- On −q⁻¹, n + 1 crossings give (−1)ⁿ h[n + 1] (`antisymmetric_telescope`). So, for the crossing without its scale r (eigenvalues q and −q⁻¹), it is a scalar h[n] for n odd and ± h[n] by state for n even, as the manager found. A strand of the model crosses itself by r·g, and r·g minus its inverse is then in general not a number.
 - Consecutive terms differ by s², that is by q² on an eigenstate. This is where a spacing q² comes from: from n crossings **of one pair of strands, stacked in one order**.
 
 ## 4. Writing the book's fold in this form (S2, S3)
 
 - *Tetrahedron, Stokes law* (`thm:shaped-tetrahedra-qsc-and-nonabelian-stokes` item 1). It reads f₀₁₂ f₀₂₃ = f₁₂₃⁽⁰⁾ f₀₁₃. Each facet holonomy is three transports g_ij on three edges with three different pairs of corners. The transports lie in an arbitrary group G, and no page identifies them with a crossing σ of one pair of strands.
 - *Hinge fold* (`prop:qtetrahedron-hinge-fold-stokes`): four face holonomies H₁ = K_{R} H₂ K_L⁻¹, each again a product of three transports on three different edges.
-- *Apex fold* (`prop:kron-apex-fold-stokes`). Its ordered product K₁₂K₂₃K₃₁ has 3 kites × 3 letters = 9 letters. The 6 spoke letters cancel in pairs (g_j⁻¹ g_j), leaving the 3-letter base loop conjugated by g₁.
-  - This 9 is a count of letters before cancellation, and the 6 that cancel are gauge: they are the spokes, a spanning tree of the apex.
+- *Apex fold* (`prop:kron-apex-fold-stokes`). Its ordered product K₁₂K₂₃K₃₁ has 3 kites × 3 letters = 9 letters. Of the 6 spoke letters, 4 cancel in pairs (g₂⁻¹g₂ and g₃⁻¹g₃); g₁ and g₁⁻¹ remain as a conjugation. So: 4 cancel, 2 remain as a conjugation, 3 base letters.
+  - This 9 is a count of letters before cancellation. The spokes are gauge: they form a spanning tree of the apex.
   - It belongs to one tetrahedron and its apex, not to the two joined tetrahedra.
 
 So the letters are **not** crossings of one pair of strands, and the telescoped form does not apply (S3). No n is assigned.
 
 *If one places crossings of one pair on every edge anyway* (a choice no page makes): powers of one element commute, so the ordered product is σ to the sum of the exponents (`zpow_prod`).
-- On the closed surface of the two tetrahedra each of the 9 edges lies on two faces and enters once in each direction, so each exponent sum is 0 (script). The product is 1 and **n = 0** (`zpow_prod_of_sum_zero`).
+- On the closed surface of the two tetrahedra each of the 9 edges lies on two faces and enters once in each direction. An edge passed backwards gives the inverse crossing: this is the page's rule U_ji = U_ij⁻¹, carried over to the choice. So each exponent sum is 0 (script). The product is 1 and **n = 0** (`zpow_prod_of_sum_zero`).
 - This holds for each of the **75 nets**, the spanning trees of the dual graph.
 - The 2-3 move adds only an inner edge and leaves the outer surface unchanged, so n = 0 after it too.
 
 ## 5. The four questions of the folding test
 
-**(a) The ordered Stokes product on the closed surface.** A net of the 6 outer faces has 5 folds and 4 cut edges in every one of the 75 nets, and its boundary word has 2 · 4 = 8 letters, each cut edge twice. For a flat connection the product is 1. For a curved one it is the 3-curvature defect Ω of item 1, one per tetrahedron. After gauge (S4) there are 5 independent loops before the move and 6 after it.
+**(a) The ordered Stokes product on the closed surface.** A net of the 6 outer faces has 5 folds and 4 cut edges in every one of the 75 nets, and its boundary word has 2 · 4 = 8 letters, each cut edge twice. For edge transports the closed product is 1, whatever the curvature: item 1 of the page holds "for any edge parallel transports". The defect Ω appears only if faces carry values of their own ("arbitrary v₀-basepointed surface holonomies"). After gauge (S4) there are 5 independent loops before the move and 6 after it.
 
 **(b) Which edges contribute; the cost of a fold.** After gauge the 5 (or 6) edges off a spanning tree contribute, and which ones they are depends on the tree chosen. The only fold cost on a page is the hinge cost of `prop:qtetrahedron-hinge-fold-stokes`: ΔE = ½(‖I − K_L‖² + ‖I − K_R‖²) ≥ ¼‖I − H₁H₂ᵀ‖², which is 128 h²/[2]⁴ for its Cayley connection. That cost is not a power q² per step. The twisted Dirac square and fourth power on main (`docs/audits/2027-01-02-d4-weight-from-the-two-three-move.md`) change by 24 and by 144 + 36(2 − 2 cos φ) under the move, not by a factor q² per edge.
 
-**(c) Successive weights q², a round of three giving q³.** Weights differing by q² arise only from stacked crossings of one pair (§3) or from the loop of one strand (§7). The fold gives neither. No page gives a round of three the factor q³.
+**(c) Successive weights q², a round of three giving q³.** On the pages read, weights differing by q² arise only from stacked crossings of one pair (§3) or from the loop of one strand (§7). The fold gives neither. No page gives a round of three the factor q³.
 
-**(d) Independence of the net.** The count 8 and the closed product 1 (flat), or Ω (curved), do not depend on the net. The ordered product itself changes with the net and the base point only by conjugation. So the net is no source of a number. What survives is 5 and 6 (S7).
+**(d) Independence of the net.** The count 8 and the closed product 1 (for edge transports, whatever the curvature) do not depend on the net. The ordered product itself changes with the net and the base point only by conjugation. So the net is no source of a number. What survives is 5 and 6 (S7).
 
 ## 6. Walks that use each edge once
 
@@ -104,15 +104,15 @@ Tests of the owner's "walk that does nothing":
 | crossings of one pair placed on all edges (choice) | commute; every edge once each way; n = 0 for all 75 nets, before and after the move |
 | letters of a net's boundary word | 8 (4 cut edges twice), every net |
 | independent loops after gauge | 5 before, 6 after the move |
-| apex fold of one tetrahedron | 9 letters, 6 of them spokes that cancel; 3 remain |
+| apex fold of one tetrahedron | 9 letters: 4 spoke letters cancel, 2 remain as a conjugation, 3 base letters |
 | fold cost on a page | hinge cost 128 h²/[2]⁴; not q² per step |
-| weights q² apart | only from stacked crossings of one pair, or the loop of one strand |
-| Euler walks | tip to tip for e odd, closed after the move (Lean, all e); 132 and 528 at e = 3 |
+| weights q² apart | on the pages read, only from stacked crossings of one pair, or the loop of one strand |
+| Euler walks | where they start and end, for every odd e, and none after the move for even e > 0 (Lean); existence at e = 3 (Lean); 132 and 528 at e = 3 |
 | flat closed walk | holonomy 1 (Lean) |
 | cost per step, event product, further q | on no page |
 | colours 8 and 9 | allowed on a face with an odd third colour; signs differ; summed in the state sum; no reason to fix them |
 
 ## 9. Files
 
-- `docs/audits/scripts/fold_stokes_count_check.py`: exact, 49/49.
+- `docs/audits/scripts/fold_stokes_count_check.py`: exact, 50/50.
 - `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FoldStokesCount.lean`: 16 theorems.
