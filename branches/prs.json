@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:31:51Z",
- "generatedBy": "preview-index.yml run 53291201444",
+ "generatedAt": "2027-01-02T11:35:06Z",
+ "generatedBy": "preview-index.yml run 53291213047",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,133 @@
  },
  "prs": [
   {
+   "number": 22849,
+   "title": "Lean: Langlands duality on unequal-parameter Hecke algebras (item 3)",
+   "stage": "ready",
+   "labels": [],
+   "head": "047cad2c494fcd162d458cf5ac5ba1c58e4c3a60",
+   "branch": "claude/hecke-langlands-dual-algebra-2027-01-02",
+   "updatedAt": "2027-01-02T11:34:29Z",
+   "createdAt": "2027-01-02T11:34:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1d7e4ee4b6bdf3d1e735c84a47ff6d90805e6c20",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:34:24Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22848,
+   "title": "Lean for the cases of the thirty-strand argument on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "8ce719fa9b89aef5ac43ad1d9bc6a3e2e6a0e692",
+   "branch": "claude/bring-thirty-strands-lean-2027-01-02",
+   "updatedAt": "2027-01-02T11:34:00Z",
+   "createdAt": "2027-01-02T11:33:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22847,
+   "title": "Paper pages: Markov traces for the solid torus and for framed braids (bean qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "61d133d239a1d1ddc4e29a08a7465c0d3dbac8d5",
+   "branch": "claude/braids-knots-kg-backfill-6-2027-01-02",
+   "updatedAt": "2027-01-02T11:33:18Z",
+   "createdAt": "2027-01-02T11:33:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22818,
+   "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
+   "stage": "ready",
+   "labels": [],
+   "head": "830000de3ca8496786f597750da95f733a556f47",
+   "branch": "claude/bring-twisted-averages-2027-01-02",
+   "updatedAt": "2027-01-02T11:33:14Z",
+   "createdAt": "2027-01-02T10:36:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22837,
+   "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "a779918f5a75b5d0d6e1c7ec88850b2ea282b4fc",
+   "branch": "claude/move-braid-mass-cpt-2027-01-02",
+   "updatedAt": "2027-01-02T11:33:03Z",
+   "createdAt": "2027-01-02T11:14:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22846,
+   "title": "Define the skein-threshold class and restate conj:p-vs-np-qou",
+   "stage": "ready",
+   "labels": [],
+   "head": "dca00aa610d5c6abb0c02f0d7c17679d4ac7ce8d",
+   "branch": "claude/bqp-q-definition-2027-01-02",
+   "updatedAt": "2027-01-02T11:32:52Z",
+   "createdAt": "2027-01-02T11:32:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22845,
+   "title": "A confined body seen from outside: the inside cancels",
+   "stage": "draft",
+   "labels": [],
+   "head": "1c240553c384f6060393294a50c931e635406b74",
+   "branch": "claude/confined-body-from-outside-2027-01-02",
+   "updatedAt": "2027-01-02T11:32:20Z",
+   "createdAt": "2027-01-02T11:32:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22842,
+   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "9355edb1bd2d93226be583802effc41f6f5cef61",
+   "branch": "claude/droplet-eigenphase-2027-01-02",
+   "updatedAt": "2027-01-02T11:32:15Z",
+   "createdAt": "2027-01-02T11:29:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22844,
    "title": "N33 is a choice, the electron of beta decay, and averages inside a body",
-   "stage": "draft",
+   "stage": "ready",
    "labels": [],
    "head": "7e43822c92b826ae806271bfe9ee7a3f5f77d21f",
    "branch": "claude/two-choices-n33-electron-2027-01-02",
-   "updatedAt": "2027-01-02T11:31:31Z",
+   "updatedAt": "2027-01-02T11:31:42Z",
    "createdAt": "2027-01-02T11:31:31Z",
    "author": "litlfred",
    "thread": {}
@@ -84,18 +204,6 @@
    "thread": {}
   },
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "555b849b60eb586ded48faa24c86d0a7a564b391",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:30:33Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22828,
    "title": "Notes: where the number 9 in the fine-structure formula could come from",
    "stage": "draft",
@@ -108,21 +216,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22842,
-   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "9355edb1bd2d93226be583802effc41f6f5cef61",
-   "branch": "claude/droplet-eigenphase-2027-01-02",
-   "updatedAt": "2027-01-02T11:29:14Z",
-   "createdAt": "2027-01-02T11:29:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -193,48 +286,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22839,
-   "title": "beans: close qou-cojh and note qou-5lib after PR 22794",
-   "stage": "ready",
-   "labels": [],
-   "head": "c547c57c4adbf894987f4ef9ea3ff6b0b3edc918",
-   "branch": "claude/beans-close-observation-relabels-2027-01-02",
-   "updatedAt": "2027-01-02T11:21:04Z",
-   "createdAt": "2027-01-02T11:21:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22838,
-   "title": "The modular transform does not act on the Hecke parameter: a conjecture becomes a proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "71623af6031518f738ae735efc1bf1b1cbd1038d",
-   "branch": "claude/modular-law-hecke-parameter-2027-01-02",
-   "updatedAt": "2027-01-02T11:20:31Z",
-   "createdAt": "2027-01-02T11:20:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22837,
-   "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "688ccd0704b791ac71d0861923b6c8d97becdefd",
-   "branch": "claude/move-braid-mass-cpt-2027-01-02",
-   "updatedAt": "2027-01-02T11:14:37Z",
-   "createdAt": "2027-01-02T11:14:37Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22809,
@@ -323,21 +374,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 22818,
-   "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
-   "stage": "ready",
-   "labels": [],
-   "head": "a112e37ecde60f8633f293b6382f5c6fdbfc06c2",
-   "branch": "claude/bring-twisted-averages-2027-01-02",
-   "updatedAt": "2027-01-02T10:36:01Z",
-   "createdAt": "2027-01-02T10:36:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
