@@ -620,3 +620,7 @@ CORRECTION of option 2 on alpha: the book ALREADY assumes the photon's term (nam
 ## 2027-01-02, about 14:55Z, swarm manager #2
 
 SEARCH FOR THE ONE NUMBER (session_01EucfRpmx5vQ5s5BZrP4uTV, #22869 head after 3173ba4c2f, exact sympy, checker not yet). 2-3 move with a turn phi on the new edge, with cells: change of tr D^2 = 24, of tr D^4 = 144 + 36(2 - 2 cos phi). Unchanged for every phi only if the weight of D^4 is 0: re-gluing forbids the light term, it does not fix its weight. Refinement: in four dimensions every weight is a classical fixed point. Expected and under proof: invariance under all re-gluing means no local degrees of freedom, so no 1/r. Self-dual point of compact U(1) (e g = 2 pi, by hand, normalisation to be checked): alpha = 1/2 for every q, excluded as the vacuum's value. Scope-limited negatives; alpha stays one free number.
+
+## 2027-01-02, about 15:00Z, swarm manager #2
+
+CORRECTION of the 14:50Z entry: the photon's term is in the book, but NOT as part of N64. The details of N64 name only the weak, strong and Hodge terms; the hypercharge term is row 1 of the list of Standard Model terms and is conditional (checker). The short N64 row says "gauge actions"; row and details should agree. Conclusion unchanged: nothing is added, the strength is an input. f and K are one number under named premises, K taken at long wavelength. The cone is a bound, not an exclusion: with the added premise "a meeting takes the light time of r" f = 1.
