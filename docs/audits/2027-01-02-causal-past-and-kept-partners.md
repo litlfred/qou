@@ -25,14 +25,16 @@ argument here; **cited** = standard, reference given; **chosen**, **reading** = 
 - **Parts of the window that share no event do not act on each other.** The window makes no entanglement between them, and one may be left out exactly.
   If the strands were already entangled when they came in, they stay entangled; the window cannot tell.
 - **Inside one connected part nothing may be left out** in general.
-- **A pair made inside the window keeps its partner.** Whatever is done to one of the two alone can be read back from the pair. This is a theorem. If that strand
+- **A pair made inside the window keeps its partner.** Whatever is done to one of the two alone can be read back from the pair, as long as
+  nothing irreversible is done to the partner. This is a theorem. If that strand
   then meets other strands, all of them have to be kept to read it back.
 - **A strand that comes in from below stays open.** No partner is claimed. Closing it with the weighted trace is a choice of state at the lower
   boundary.
 - **Playing wave steps backwards leaves a number behind**, `1 + f h - f^2` for a step of weight `f`. Its quantum part `f h` is proportional to the Planck
   factor. Its classical part `1 - f^2` is there without any quantum effect.
 - **For equal strands with `σ - σ⁻¹ = h`, at order zero in the Planck factor a braid is seen only as a permutation.** Which strand went over appears at first order, and deeper
-  entanglement at higher orders. Strands that pick up a plain phase, such as line strands, do not have this property: there the phase remembers the crossing at every order.
+  entanglement at higher orders. A strand that picks up a plain phase `u` when it crosses its like is different: if `u² ≠ 1` at order zero, the
+  crossing is already visible there.
 
 ## 2. The window
 
@@ -127,7 +129,7 @@ does not change this: looking twice gives the one record divided in two (coassoc
 **The wave step does remember.** (Lean, any commutative ring.)
 
 - `(1 + f σ)(1 - f σ⁻¹) = 1 + f h - f² = (q - f)(f + q⁻¹)`, if `σ - σ⁻¹ = h = q - q⁻¹` (`forth_back_crossing`; the factorisation is by hand).
-- The weight of the way back is determined if `σ` is not a number: with weight `g` a part `(f + g) σ` is left (`return_weight`).
+- The weight of the way back is determined if `1` and `σ` are linearly independent: with weight `g` a part `(f + g) σ` is left (`return_weight`).
 - A word of `n` steps played back in the opposite order leaves the product `∏ (1 + fᵢ h - fᵢ²)`, wherever the crossings were (`forth_back_word`).
 - For different kinds of strands use the full turn `M`. If `M + c M⁻¹ = e` is a scalar, then `(1 + f M)(1 + f c M⁻¹) = 1 + f e + f² c` (`forth_back`).
   If `M` satisfies no such quadratic equation, one step back is not enough. Independent strands have `M = 1`.
@@ -144,7 +146,8 @@ weight. It is zero exactly when `f = q` or `f = -q⁻¹` over a domain: then the
 **Other sources of memory.** A `q` that differs between the two crossings, and a curl of a strand with itself, which leaves its twist. Not worked out here.
 
 **Correction to "a part may be left out exactly".** This holds for parts that were never joined. Parts that were joined by wave steps and separated by
-exactly the reversed steps with weights `-f` may be left out up to the scalar above. Parts separated in any other way may not be left out.
+exactly the reversed steps with weights `-f` may be left out up to the scalar above. Parts separated in another way in general may not;
+a bare `σ σ⁻¹` is an exception, since it leaves nothing.
 
 ## 7. The neutron-proton split (N33) in this language
 
@@ -166,8 +169,8 @@ By section 4 no page may read the closure of an incoming strand as a fact about 
 contradiction. Neither reading supplies the two sectors: the projections `P_n`, `P_p` commute with the braids but not with the whole symmetry, so they need a chosen direction that tells `u` from `d`.
 
 The all-strands session has a general lemma for the same obstacle (`same_reading` in `GenericChargeVertex.lean`, its branch, not yet checked by a second reader): a change of states that commutes with every process, and that the
-functional does not see, gives both states the same value. It fits here: the plain trace does not see the exchange of `u` and `d` and gives `t` twice. The weighted trace does see it, and this is the whole split. It applies if
-the two sectors belong to one object, the three-strand space, as they do here.
+functional does not see, gives both states the same value. The plain exchange of `u` and `d` is not such a change: it commutes with the braids only
+at `h = 0`. An isomorphism between the two sectors that commutes with the braids, such as the raising operator where it is invertible, does the same work: it gives the plain trace `t` in both. The weighted trace is not the same on the two sectors, and this is the whole split.
 
 ## 8. Proposed page texts (not applied)
 
@@ -182,7 +185,7 @@ open: their past, a partner or a closure is not part of the data."
 
 Crossings below the window are not part of the sum. If they matter, take a larger window that contains them.
 
-**Second option: keep the closed case beside it.** Add: "If every strand is closed, the sum is one of [localized knots](#def:localized-knot)." Then the pages that need knots cite this case, and `def:localized-knot` stays as it is. I recommend this.
+**Second option: keep the closed case beside it.** Add: "Separately, a *closed* bundle initial condition is a formal sum of [localized knots](#def:localized-knot) $(p_i, K_i)$." Then the pages that need knots cite this case, and `def:localized-knot` stays as it is. I recommend this.
 
 **8.2 `rem:bundle-initial-conditions-remark`**
 
@@ -210,8 +213,8 @@ neither is that the strands of such a limit are closed."
 
 **8.4 The principle** (a proposition with the theorem of section 4, and one remark)
 
-"Take a window of finitely many events in a quantum observable universe. Parts of it that are not connected by shared strands do not act on each other, and the value of the window is the tensor product over its connected parts, up to sorting the strands. If a pair is made by a cup inside the window,
-the partner is kept: whatever is done to the other strand alone afterwards can be read back from the pair. Nothing is claimed about strands that enter from below, neither a partner nor that they are independent."
+"Take a window of finitely many events in a quantum observable universe. Parts of it that are not connected by shared strands do not act on each other, and the value of the window is the tensor product over its connected parts, up to sorting the strands. If a pair is made by a cup inside the window, or its state at some event of the window is an invertible multiple of the cup,
+the partner is kept: whatever is done to the other strand alone afterwards can be read back from the pair, as long as nothing irreversible is done to the partner. Nothing is claimed about strands that enter from below, neither a partner nor that they are independent."
 
 **8.5 The Planck factor** (remark)
 
@@ -226,7 +229,7 @@ The remark inserts one crossing. `def:observation` conjugates. They differ: one 
 
 Before: "In the braid picture, an observation inserts a new crossing into the braid word."
 
-After: "In the braid picture, an observation acts on a closed state by conjugation with $e^{w_p}$ ([observation](#def:observation)). Since $w_p$ is divisible by $h$, the change is the commutator $[w_p, \psi]$ to first order, and no trace changes."
+After: "In the braid picture, an observation acts on a closed state by conjugation with $e^{w_p}$ ([observation](#def:observation)). Since $w_p$ is divisible by $h$, the change is the commutator $[w_p, \psi]$ to first order. The conjugation changes no trace."
 
 The next sentences, "Each observation is one crossing injected at a discrete Planck step, supplying one bit of information" and the one on three crossings, say the same as the old text and must change too. `rem:observation-braid-not-predetermined` and the chapter
 intros repeat it. Which of the two is meant, a conjugation or one inserted crossing, is the owner's to say: `def:observation` speaks only of closed states, and for open strands the two really differ.
