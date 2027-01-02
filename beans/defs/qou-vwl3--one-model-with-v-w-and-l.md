@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:38:57Z
+updated_at: 2027-01-02T10:43:43Z
 parent: qou-x2v3
 ---
 
@@ -320,3 +320,5 @@ Leads with session_01EucfRqUgHj8WssG2gQj3in, all found after the number, none ch
 Charge line (litlfred/qou#22811, head 37a8cd47bf, Lean, second part not read twice): a turn of an invertible line around X is exactly one process of X, natural and multiplicative; no channels seen; order N sees degree d only through gcd(N, d). The determinant rule for the charge does NOT follow from a turn of L: the photon also uses the weight inside V.
 
 Twisted Dirac (#22803): tr (d + d')^4 = 4 tr(d^2 d'^2) + 2 tr((d d')^2), Lean, any ring and cyclic trace. Response of matter: +1/16 sum theta^2 on the tetrahedron boundary, local by symmetry; not local and path dependent on the double; zero modes lift on the torus. The Koszul sum needs a degree weight t with |t| < 1/q; none found in the book.
+
+_2027-01-02T10:43:43Z_ — 2027-01-02, #22811: checker PASS at 37a8cd47bf91. The roots l_V, l_W act on matter like u replaced by u (l_V l_W)^k for every charge unit k (Lean matter_turn, matter_self).
