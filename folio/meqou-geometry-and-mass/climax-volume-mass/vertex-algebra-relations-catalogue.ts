@@ -12,7 +12,7 @@ export default remark({
     "meqou-foundations:rem:hodge-laplacian-relation",
     "prop:cohomological-embedding",
     "meqou-foundations:rem:instanton-on-shell",
-    "meqou-foundations:conj:cosimplicial-crossed-groupoid",
+    "meqou-foundations:prop:cosimplicial-crossed-groupoid",
   ],
   cites: ["kassel1995", "jones1987", "yekutieli2010"],
   authorNotes: [
