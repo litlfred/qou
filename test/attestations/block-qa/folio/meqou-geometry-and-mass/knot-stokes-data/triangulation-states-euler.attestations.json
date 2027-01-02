@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler",
+    "path": "folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "08c5d84cfb90",
+          "ts": "74c01dd99b40",
+          "lean": "3b7edbe7e2b1",
+          "lean_statement": "80535c857ae1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab256742023894b6240140916cc6bec8ce76ba95",
+        "evidence": "Independent review 2027-01-02, two passes: statement (a) to (c), proof and QOU.QBeta.TetrahedronStates.triangulation_states agree, including charge changes, condition (F) and odd degrees; exact checks for small charges and the eight odd states in degree 2. Lean compiled, standard axioms."
+      }
+    ]
+  }
+}

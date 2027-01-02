@@ -25,5 +25,5 @@ $$
 $$
 So if $d(a,b) + d(b,a) \le k$, then $(a,b)$ lies in a square of side $2k$, and (F) holds. By (b) the Euler characteristic is $\sum_{a,b} I(a,b) I(b,a)$, which is [the series $S^+_{11}$](#prop:figure-eight-index-stokes-entry). $\blacksquare$
 
-**Where the change of charges is used.** If the formula for $m \le 0$ were also used for $m > 0$, the charges $(a,0)$ with $a > 1$ would have states of negative degree. Also, for every $a > 0$ the pair $(a,0)$, $(0,a)$ would have a state of degree $0$, so this degree would be infinite. The Euler characteristic of
+**Where the change of charges is used.** If the formula for $m \le 0$ were also used for $m > 0$, the charges $(a,0)$ with $a > 1$ would have states of negative degree. Also, for every $a > 0$ the pair $(a,0)$, $(0,a)$ would have a state of degree $0$, so there would be infinitely many states of degree $0$. The Euler characteristic of
 that sum is not defined.

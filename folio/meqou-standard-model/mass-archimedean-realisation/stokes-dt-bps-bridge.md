@@ -16,8 +16,8 @@ $$
 $$
 
 **What is assumed.** That $S^+$ exists with entries in $\mathbb{Z}[x^{\pm1}][[q]]$ is part of the conjecture. It needs the Borel transform of $\Phi$ to continue with singularities only at the expected points, which is Conjecture 3(a) and (b) of the source. The
-source prints the ring $\mathbb{Z}(x,q)$ in the conjecture and notes later that $t$ has to be allowed \cite[footnote~1, eq.~(199)]{garoufalidis-gu-marino2023peacock}. For $5_2$ it notes that, with the conventions for the index in \cite{beem-dimofte-pasquetti2014}, the second argument is $t^{-(i+j)}x^{-1}$ \cite[footnote~2, eq.~(314)]{garoufalidis-gu-marino2023peacock}. So the order of the
-indices depends on conventions. The statement about the first entry is not affected.
+source prints the ring $\mathbb{Z}(x,q)$ in the conjecture and notes later that $t$ has to be allowed \cite[footnote~1, eq.~(199)]{garoufalidis-gu-marino2023peacock}. For $5_2$ it notes that, with the conventions for the index in \cite{beem-dimofte-pasquetti2014}, the second argument is $t^{-(i+j)}x^{-1}$, up to a diagonal prefactor \cite[footnote~2, eq.~(314)]{garoufalidis-gu-marino2023peacock}. By the symmetry $I_K(m,e) = I_K(-m,-e)$ this
+exchanges $i$ and $j$, so the order of the indices depends on conventions. The statement about the first entry is not affected.
 
 **What is known**
 
@@ -36,7 +36,7 @@ constants that belong to the pair $(\sigma_1,\sigma_1)$ are the coefficients of 
 The source also conjectures that the Stokes constants are integers that correspond to Donaldson--Thomas invariants and to BPS degeneracies \cite[Conjecture~3(d)]{garoufalidis-gu-marino2023peacock}. It refers to the invariants of Kontsevich and Soibelman, to the degeneracies of Gaiotto, Moore and Neitzke, and to the BPS states of the three-dimensional theory of the knot complement, but it names no category and no lattice of charges. The conjecture above is the more precise form. Its left side is defined as soon as Conjecture 3(a) and (b) holds, and its
 right side always when the index exists, because the index is a lattice sum over the tetrahedra of a triangulation and is computed without any Stokes constant.
 
-One may ask for a space whose dimension is the index. As ordinary dimensions this is impossible, since the index has negative coefficients. As an Euler characteristic it is [possible whenever the index sum satisfies a finiteness condition](#meqou-geometry-and-mass:prop:triangulation-states-euler), but the space found in this way depends on the
+One may ask for a space whose dimension is the index. As ordinary dimensions this is impossible, since the index can have negative coefficients, as for $4_1$. As an Euler characteristic it is [possible whenever the index sum satisfies a finiteness condition](#meqou-geometry-and-mass:prop:triangulation-states-euler), but the space found in this way depends on the
 triangulation. A space of BPS states that depends on the knot alone is not constructed here. For closed three-manifolds such a space is proposed in \cite{gukov-pei-putrov-vafa2017}.
 
 **A different count.** The coloured HOMFLY-PT homology of a knot is related to open BPS states \cite{gukov-stosic2012}, and it gives other numbers. By the conjectural correspondence between knots and quivers \cite{kucharski-reineke-stosic-sulkowski2017} each generator of the homology is a node of a quiver. The quiver of $4_1$ has

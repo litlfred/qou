@@ -18,7 +18,8 @@
     "papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-index-degree"
   ],
   "cites": [
-    "references/dimofte-gaiotto-gukov2013"
+    "references/dimofte-gaiotto-gukov2013",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015"
   ],
   "tags": [
     "tetrahedron-index",
