@@ -77,8 +77,21 @@ from codata_constants import (  # noqa: E402 (codata sweep)
     M_P_MEV_VALIDATION,
 )
 import sys
-from math import factorial, prod
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+
+def _prod(vals) -> int:
+    out = 1
+    for v in vals:
+        out *= v
+    return out
 
 import mpmath as mp
 import sympy as sp
@@ -210,9 +223,9 @@ def main() -> int:
                 for i, rl in enumerate(p) for j in range(rl)]
 
     parts_3 = [(3,), (2, 1), (1, 1, 1)]
-    d_lambda_h3 = {p: factorial(3) // prod(_hooks_3(p)) for p in parts_3}
+    d_lambda_h3 = {p: _factorial(3) // _prod(_hooks_3(p)) for p in parts_3}
     sum_d_sq_h3 = sum(d * d for d in d_lambda_h3.values())   # = 1+4+1 = 6
-    dim_H3 = factorial(3)                                    # = 6
+    dim_H3 = _factorial(3)                                    # = 6
     bracket_2_at_q1 = mp.mpf(2)          # [2]_q → 2 as q → 1
     yekutieli_edge_cells, n_strands = 4, 3
     print(f"  (H_3 hook-length dims: "

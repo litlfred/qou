@@ -90,7 +90,8 @@ def main() -> None:
         dq2 = q_int(c, q) ** 2
         chir = (c == 0)
         blocks[name] = {"content": c, "D_q2": fmt(dq2), "chirality_cell": chir}
-        print(f"  {name:>9}{c:>15}{float(dq2):>16.4f}{('YES ←' if chir else 'no'):>17}")
+        from decimal import Decimal as _Decimal
+        print(f"  {name:>9}{c:>15}{_Decimal(mp.nstr(dq2, 20)):>16.4f}{('YES ←' if chir else 'no'):>17}")
     print()
     print("  ⇒ the CHIRAL channel is exactly the (2,1) standard block "
           "(c_λ=0, D_q²=0,")

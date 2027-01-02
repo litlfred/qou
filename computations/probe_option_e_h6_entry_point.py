@@ -206,25 +206,30 @@ WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="mpmat
 out["scriptFile"] = _os.path.basename(__file__)
 atomic_write_json(out_path, out, indent=2, ensure_ascii=True)
 
+from decimal import Decimal as _Decimal
+
+def _dec(x):
+    return _Decimal(mp.nstr(x, 20))
+
 print("Phase 2 H_6 entry-point probe complete")
 print("=" * 60)
 print(f"  Inputs: option-e-phase1-gram-h6.witness.json")
-print(f"  q_0 ≈ {float(q0):.6f}, (1+q_0)/2 ≈ {float(half_one_plus_q_target):.6f}")
+print(f"  q_0 ≈ {_dec(q0):.6f}, (1+q_0)/2 ≈ {_dec(half_one_plus_q_target):.6f}")
 print()
 print(f"  Cross-checks:")
 print(f"    all blocks invertible:  {all_invertible}")
 print(f"    Σ dim_λ² = 720:         {sum_of_squares_ok} (got {total_dim_sq})")
 print(f"    χ_λ(w_0) cross-check:   {chi_cross_check_ok} "
-      f"(max residual {float(max_chi_residual):.2e})")
+      f"(max residual {_dec(max_chi_residual):.2e})")
 print()
 print(f"  Per-block tr(ρ_λ(σ_1)) and (1+tr)/2 vs (1+q_0)/2 ≈ "
-      f"{float(half_one_plus_q_target):.4f}:")
+      f"{_dec(half_one_plus_q_target):.4f}:")
 print(f"    {'λ':<14s} {'dim':>4s} {'tr(σ_1)':>10s} {'(1+tr)/2':>12s} "
       f"{'diff':>12s}")
 for t in sigma_1_traces:
     print(f"    {t['partition']:<14s} {t['dim']:>4d} "
-          f"{float(mp.mpf(t['tr_sigma_1'])):>10.4f} "
-          f"{float(mp.mpf(t['one_plus_tr_over_2'])):>12.4f} "
-          f"{float(mp.mpf(t['diff_from_target'])):>+12.4f}")
+          f"{_dec(mp.mpf(t['tr_sigma_1'])):>10.4f} "
+          f"{_dec(mp.mpf(t['one_plus_tr_over_2'])):>12.4f} "
+          f"{_dec(mp.mpf(t['diff_from_target'])):>+12.4f}")
 print()
 print(f"  Witness: {out_path}")
