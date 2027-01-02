@@ -15,6 +15,7 @@
   "title": "The strands can account for every dualisable object",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-strand-degree",
     "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
@@ -26,7 +27,7 @@
     "existence",
     "sector"
   ],
-  "leanRef": "qou:QOU.StandardModel.exists_standardModel_exterior",
+  "leanRef": "qou:QOU.StandardModel.exists_bound_model",
   "text": "standard-model-strands-suffice.md",
   "provenance": "authored"
 }

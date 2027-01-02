@@ -13,7 +13,7 @@
   "label": "prose:conditional-hypotheses-ports-beta-leptons-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-strand-port-cap"
+    "papers/meqou-standard-model/blocks/def-three-strand-port-cap"
   ],
   "text": "conditional-hypotheses-ports-beta-leptons-intro.md",
   "provenance": "authored"

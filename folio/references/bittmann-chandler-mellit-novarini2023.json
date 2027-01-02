@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bittmann-chandler-mellit-novarini2023",
+  "type": "article-journal",
+  "title": "Type A DAHA and doubly periodic tableaux",
+  "author": [
+    {
+      "family": "Bittmann",
+      "given": "Léa"
+    },
+    {
+      "family": "Chandler",
+      "given": "Alex"
+    },
+    {
+      "family": "Mellit",
+      "given": "Anton"
+    },
+    {
+      "family": "Novarini",
+      "given": "Chiara"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "container-title": "Advances in Mathematics",
+  "volume": "416",
+  "page": "108919",
+  "number": "arXiv:2110.03258",
+  "URL": "https://arxiv.org/abs/2110.03258"
+}
