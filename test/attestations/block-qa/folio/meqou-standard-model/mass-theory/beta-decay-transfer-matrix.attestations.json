@@ -335,7 +335,7 @@
         },
         "reviewed_tree": "26f53ce54a50101ec3b14d4aee60f3fdc87f575f",
         "severity": "minor",
-        "evidence": "QOU.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix proves the traces, the determinants including 4 det T_mix = -4 - (q - 1/q)^2, the equality of the two differences and the scalar form, for every real q. The chain formula is chain_of_scalar. Algebra redone exactly by hand.",
+        "evidence": "QOU.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix proves the traces, the determinants including 4 det T_mix = -4 - (q - 1/q)^2, the equality of the two differences and the scalar form, for every real q. The chain formula is chain_of_scalar. Algebra redone exactly with sympy.",
         "notes": "Read at 384d9db701. True but not in the cited theorem: uniqueness of the nn convention, the coefficient-ring remarks, 'not itself a group element for q != 1, -1'."
       }
     ],
