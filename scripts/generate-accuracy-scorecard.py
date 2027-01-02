@@ -146,6 +146,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
     ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (legacy 2-subshell BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, selected 1/20 + C1/C2)"),
     ("computations/nuclear/alpha-spectrum-preformation.witness.json", "§3.5a, §4 (zero-fit 30-subshell BCS S_alpha retiring hardcoded 1/20: 0.111 dex med / 0.156 dex mean RMF & 0.119 / 0.166 dex CK on canonical 6, 0.157 / 0.222 dex across 24.2 decades, conditional)"),
+    ("computations/probes/alpha-decay-shape-versions.witness.json", "§3.5a (alpha half-lives with the daughter deformation from the polar placement and from the radial placement of the tetrahedral binding, both shown, selected)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s; tau_n* uses the literature Wilkinson f_C (F25 External input), conditional)"),
@@ -1529,6 +1530,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dre = loaded["computations/probes/diatomic-re-conditional-rows.witness.json"]["data"]
     bcsa = loaded["computations/nuclear/bcs-alpha-preformation.witness.json"]["data"]
     aspr = loaded["computations/nuclear/alpha-spectrum-preformation.witness.json"]["data"]
+    adsv = loaded["computations/probes/alpha-decay-shape-versions.witness.json"]["data"]
     acdb = loaded["computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json"]["data"]
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
     ewut = loaded["computations/standard_model/electroweak-unitarity-triangle.witness.json"]["data"]
@@ -6065,15 +6067,24 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     prol_cond_link = (
-        f"**[Selected]({gl_rel})** (rests on the polar placement and its distance bound $135$, a choice of the model): "
+        f"**[Selected]({gl_rel})** (both placements of the daughter are listed and neither is preferred: first the polar placement with its distance bound $135$, a choice of the model, then the radial placement of the tetrahedral binding energy; [no bound is singled out](folio/meqou-standard-model/nuclear-interactions/polar-bound-not-fixed.md)): "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+    )
+    # The daughter 206Pb lies inside the 208-site core, where the two placements are the same.
+    assert adsv["emitters"]["210Po"]["polar"] == adsv["emitters"]["210Po"]["radial"]
+    prol_po210_link = (
+        f"**[Selected]({gl_rel})** (the daughter has fewer than $208$ nucleons, so the polar and the radial placement give the same value): "
         "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     dex_u238_prol = _m(rs_u238["dex_prolate_plus_seniority"])
+    # The radial placement gives the daughter 234Th no deformation, so its version is the spherical one.
+    assert _m(adsv["emitters"]["238U"]["radial"]["daughter_beta2"]) == 0
+    dex_u238_sph = _m(rs_u238["dex_sphere_plus_seniority"])
     alpha_gamow_rows.append(
         f"| **`238U` + Fröman Prolate $\\beta_2^{{\\mathrm{{FCC}}}}={_fmt_fixed(_m(rs_u238['daughter_beta2_FCC']), 3)}$ + $S_{{\\mathrm{{mid}}}}=25/54$** | `(92, 146, 238)` | "
         f"`{_fmt_fixed(_m(rs_u238['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(rs_u238['T_half_exp_s']), 3)}` | "
-        f"`{_fmt_sci(_m(rs_u238['T_half_prolate_plus_seniority_s']), 3)}` | **`{_fmt_fixed(dex_u238_prol, 3, signed=True)}`** | "
-        f"**`{_fmt_fixed(mpf(10) ** abs(dex_u238_prol), 2)}x`** | {prol_cond_link}: zero-fit ${{}}_1F_1(\\tfrac{{1}}{{2}};\\tfrac{{3}}{{2}};3B_2)$ (`{_fmt_fixed(_m(rs_u238['froman_transmission_enhancement']), 2)}x` barrier gain) unblocks `+0.405` / `+0.739 dex` |"
+        f"`{_fmt_sci(_m(rs_u238['T_half_prolate_plus_seniority_s']), 3)}`<br>`{_fmt_sci(_m(rs_u238['T_half_sphere_plus_seniority_s']), 3)}` | `{_fmt_fixed(dex_u238_prol, 3, signed=True)}`<br>`{_fmt_fixed(dex_u238_sph, 3, signed=True)}` | "
+        f"`{_fmt_fixed(mpf(10) ** abs(dex_u238_prol), 2)}x`<br>`{_fmt_fixed(mpf(10) ** abs(dex_u238_sph), 2)}x` | {prol_cond_link}: zero-fit ${{}}_1F_1(\\tfrac{{1}}{{2}};\\tfrac{{3}}{{2}};3B_2)$ (`{_fmt_fixed(_m(rs_u238['froman_transmission_enhancement']), 2)}x` barrier gain) unblocks `+0.405` / `+0.739 dex` |"
     )
     med_prol_coh = _m(rs_coh["prolate_plus_seniority_median_abs_dex"])
     alpha_gamow_rows.append(
@@ -6128,20 +6139,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_m(aspr_po210.get('Q_alpha_exp_MeV', aspr_po210.get('Q_alpha_AME_MeV'))), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
             f"`{_fmt_sci(aspr_po210_t_rmf, 3)}` | **`{_fmt_fixed(aspr_po210_dex_rmf, 3, signed=True)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** abs(aspr_po210_dex_rmf), 2)}x`** | "
-            f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"
+            f"{prol_po210_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"
         ),
         (
             f"| **Heavy cohort ($N=6$) + Fröman Prolate + 30-Subshell Spectrum BCS (production, zero `1/20`)** | `210..214Po, 222Rn, 226Ra, 238U` | "
             f"AME2020 | — | — | "
-            f"**Mean `{_fmt_fixed(aspr_c6_rmf_mean, 3)}` / Med `{_fmt_fixed(aspr_c6_rmf_med, 3)}`** | "
-            f"**`{_fmt_fixed(mpf(10) ** aspr_c6_rmf_med, 2)}x` med** | "
+            f"Mean `{_fmt_fixed(aspr_c6_rmf_mean, 3)}` / Med `{_fmt_fixed(aspr_c6_rmf_med, 3)}`<br>"
+            f"Mean `{_fmt_fixed(_m(adsv['cohorts']['canonical_6_RMF_radial']['mean_abs_dex']), 3)}` / Med `{_fmt_fixed(_m(adsv['cohorts']['canonical_6_RMF_radial']['median_abs_dex']), 3)}` | "
+            f"`{_fmt_fixed(mpf(10) ** aspr_c6_rmf_med, 2)}x` med<br>`{_fmt_fixed(mpf(10) ** _m(adsv['cohorts']['canonical_6_RMF_radial']['median_abs_dex']), 2)}x` med | "
             f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, retiring hardcoded `1/20` and selected `(27/26, 33/26)` chamber ratios) cuts bare prolate WKB `{_fmt_fixed(aspr_c6_bare_mean, 3)} / {_fmt_fixed(aspr_c6_bare_med, 3)} dex` to **`{_fmt_fixed(aspr_c6_rmf_mean, 3)} / {_fmt_fixed(aspr_c6_rmf_med, 3)} dex`** (`N43` RMF: `212Po` `{_fmt_fixed(_m(aspr_po212['dex_BCS_30sub_RMF']), 3, signed=True)}`, `214Po` `{_fmt_fixed(_m(aspr_po214['dex_BCS_30sub_RMF']), 3, signed=True)}`, `238U` `{_fmt_fixed(_m(aspr_u238['dex_BCS_30sub_RMF']), 3, signed=True)} dex`) and **`{_fmt_fixed(aspr_c6_ck_mean, 3)} / {_fmt_fixed(aspr_c6_ck_med, 3)} dex`** (Kenyon–Reeb $C_K$) |"
         ),
         (
             f"| **Extended 24-decade cohort ($N=12$) + Fröman Prolate + 30-Subshell Spectrum BCS (production, zero `1/20`)** | `210..218Po, 220..222Rn, 224..226Ra, 230..232Th, 238U` | "
             f"AME2020 | — | — | "
-            f"**Mean `{_fmt_fixed(aspr_c12_ck_mean, 3)}` / Med `{_fmt_fixed(aspr_c12_ck_med, 3)}`** | "
-            f"**`{_fmt_fixed(mpf(10) ** aspr_c12_ck_med, 2)}x` med** | "
+            f"Mean `{_fmt_fixed(aspr_c12_ck_mean, 3)}` / Med `{_fmt_fixed(aspr_c12_ck_med, 3)}`<br>"
+            f"Mean `{_fmt_fixed(_m(adsv['cohorts']['extended_12_CK_radial']['mean_abs_dex']), 3)}` / Med `{_fmt_fixed(_m(adsv['cohorts']['extended_12_CK_radial']['median_abs_dex']), 3)}` | "
+            f"`{_fmt_fixed(mpf(10) ** aspr_c12_ck_med, 2)}x` med<br>`{_fmt_fixed(mpf(10) ** _m(adsv['cohorts']['extended_12_CK_radial']['median_abs_dex']), 2)}x` med | "
             f"{prol_cond_link}: zero-fit 30-subshell BCS across `24.2` decades retiring hardcoded `1/20` cuts bare prolate WKB `{_fmt_fixed(aspr_c12_bare_mean, 3)} / {_fmt_fixed(aspr_c12_bare_med, 3)} dex` to **`{_fmt_fixed(aspr_c12_ck_mean, 3)} / {_fmt_fixed(aspr_c12_ck_med, 3)} dex`** ($C_K$) and **`{_fmt_fixed(aspr_c12_rmf_mean, 3)} / {_fmt_fixed(aspr_c12_rmf_med, 3)} dex`** (`N43` RMF) |"
         ),
     ])

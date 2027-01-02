@@ -696,6 +696,8 @@ export default chapter({
         "prolate-fcc-quadrupole-wkb",
         "polar-placement-needs-bound",
         "polar-placement-needs-bound-proof",
+        "polar-bound-not-fixed",
+        "polar-bound-not-fixed-proof",
       ],
     }),
 
