@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:47.629948+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:52:23.905852+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "v4_tensor_v9half_18_strata_all_odd_no_singlet",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 9,
   "computation": "alpha-em-f36-two-copy-woronowicz-haar-probe",
   "scriptFile": "alpha_em_f36_two_copy_woronowicz_haar_probe.py",
   "scriptHash": "52f74d227d2a",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

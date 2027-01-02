@@ -62,9 +62,27 @@ from __future__ import annotations
 
 import sys
 import time
+from decimal import Decimal
 from fractions import Fraction
-from math import comb, factorial
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -138,7 +156,7 @@ def hook_length_f(partition) -> int:
     for i, row in enumerate(partition):
         for j in range(row):
             denom *= (row - j) + (conj[j] - i) - 1
-    return factorial(n) // denom
+    return _factorial(n) // denom
 
 
 def content_sum(partition) -> int:
@@ -152,7 +170,7 @@ def closed_counts(partition):
     if n < 2:
         return (0, 0, 0)
     f = hook_length_f(partition)
-    ratio = Fraction(content_sum(partition), comb(n, 2))
+    ratio = Fraction(content_sum(partition), _comb(n, 2))
     nr = Fraction(f) * (1 + ratio) / 2
     nc = Fraction(f) * (1 - ratio) / 2
     if nr.denominator != 1 or nc.denominator != 1:
@@ -186,7 +204,7 @@ def main() -> int:
         timing.append((lam, t_brute, t_closed))
     tot_brute = sum(t for _, t, _ in timing)
     tot_closed = sum(t for _, _, t in timing)
-    speedup = (tot_brute / tot_closed) if tot_closed > 0 else float("inf")
+    speedup = (tot_brute / tot_closed) if tot_closed > 0 else Decimal("Infinity")
     worst = max(timing, key=lambda r: r[1])
 
     ok = not mismatches and mix_nonzero == 0

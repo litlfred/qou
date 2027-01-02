@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-08T19:08:33.839245+00:00",
-  "commitSha": "73cc6b8020004818be69b683651f87e0898bd6fc",
+  "computedAt": "2027-01-02T21:28:05.795851+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "weightRatio_self_inv_cocycle_smul_max_residual",
@@ -126,15 +126,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 10,
   "computation": "relational-quantum-pressure-gradient-probe",
   "scriptFile": "relational_quantum_pressure_gradient_probe.py",
   "scriptHash": "317babddf8e2",
-  "scriptCommitSha": "73cc6b8020004818be69b683651f87e0898bd6fc",
+  "scriptCommitSha": "abf61fe760b27b17698495da14f90c36c6346823",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {

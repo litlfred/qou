@@ -19,12 +19,14 @@ def mu_lambda(part):
 def hook_dim(part):
     n = sum(part)
     conj = [sum(1 for r in part if r > j) for j in range(part[0])] if part else []
-    import math
     hooks = 1
     for i, row in enumerate(part):
         for j in range(row):
             hooks *= (part[i] - j) + (conj[j] - i) - 1
-    return math.factorial(n) // hooks
+    fact = 1
+    for i in range(2, n + 1):
+        fact *= i
+    return fact // hooks
 
 def main():
     part2 = (2,)

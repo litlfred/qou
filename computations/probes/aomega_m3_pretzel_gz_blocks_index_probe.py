@@ -342,7 +342,7 @@ def numerics(H_series):
     rhs_nosign = -1 / (2 * tau) * hq["0"] * hqt_nosign["2"] + hq["1"] * hqt_nosign["1"] - tau / 2 * hq["2"] * hqt_nosign["0"] \
         + (hq["3"] * hqt_nosign["4"] - hq["4"] * hqt_nosign["3"] + hq["5"] * hqt_nosign["5"]) / tau
     # LHS: 2 e^{pi i/4} (q/qt)^{1/24} Z, Z = (q/qt)^{-1/24} int_{R + i c_b/2 + i eps} ...  => 2 e^{pi i/4} * integral
-    eps = float(mp.im(cb)) * 0.5 + 0.15 * float(mp.im(cb))
+    eps = mp.im(cb) * mp.mpf("0.5") + mp.mpf("0.15") * mp.im(cb)
     f316 = lambda s: Phi(s + 1j * eps) ** 2 * Phi(2 * (s + 1j * eps) - cb) * mp.exp(-1j * mp.pi * (2 * (s + 1j * eps) - cb) ** 2)
     pts = [-16, -8, -4, -2, -1, 0, 1, 2, 4, 8, 16]
     I316 = mp.quad(f316, pts)
@@ -420,20 +420,32 @@ def main():
     print(f"   series vs numeric: {num['series_vs_numeric_max_abs_diff_at_q=0.05_(truncation q^8)']}")
     print(f"   G4 Prop 3.8: lhs {num['G4']['lhs_2e^{i pi/4}int(3.16)']} rhs {num['G4']['rhs_prop3.8']} ratio {num['G4']['ratio']} (without (-1)^delta: {num['G4']['ratio_without_(-1)^delta']})")
     print(f"   G5 (3.16) vs (56): ratio {num['G5']['ratio']} |.| {num['G5']['abs_ratio']}")
-    r_sign = complex(num["G4"]["ratio"].replace(" ", ""))
-    r_nosign = complex(num["G4"]["ratio_without_(-1)^delta"].replace(" ", ""))
+    import mpmath as mp
+
+    def _parse_mpc_str(s: str):
+        t = s.strip().strip("()").replace(" ", "")
+        if not t.endswith("j"):
+            return mp.mpc(mp.mpf(t), 0)
+        body = t[:-1]
+        for idx in range(len(body) - 1, 0, -1):
+            if body[idx] in "+-" and body[idx - 1] not in "eE":
+                return mp.mpc(mp.mpf(body[:idx]), mp.mpf(body[idx:]))
+        return mp.mpc(0, mp.mpf(body or "1"))
+
+    r_sign = _parse_mpc_str(num["G4"]["ratio"])
+    r_nosign = _parse_mpc_str(num["G4"]["ratio_without_(-1)^delta"])
     check("G4-Prop 3.8 holds numerically: 2 e^{i pi/4} * int(3.16) == the tau-weighted pairing with h_j(1/tau) = H_j^-(q~) "
           "and NO (-1)^{delta_j} sign (ratio 1 to 1e-12); with the printed (+-1)^{delta_j} read as a sign on the lower "
           "half-plane side the identity FAILS — recorded as the measured convention",
-          abs(r_nosign - 1) < 1e-12 and abs(r_sign - 1) > 1e-3, **num["G4"])
+          abs(r_nosign - 1) < mp.mpf("1e-12") and abs(r_sign - 1) > mp.mpf("1e-3"), **num["G4"])
     check("G0-numeric implementation of the twelve agrees with the exact series at q = 0.05 (limited by the numerical "
           "eps-derivatives of the generating functions, ~1e-8)",
-          float(num["series_vs_numeric_max_abs_diff_at_q=0.05_(truncation q^8)"]) < 1e-6,
+          mp.mpf(num["series_vs_numeric_max_abs_diff_at_q=0.05_(truncation q^8)"]) < mp.mpf("1e-6"),
           max_abs_diff=num["series_vs_numeric_max_abs_diff_at_q=0.05_(truncation q^8)"])
-    g5 = complex(num["G5"]["ratio"].replace(" ", ""))
+    g5 = _parse_mpc_str(num["G5"]["ratio"])
     check("G5-the (3.16) integrand form e^{-pi i (2x-c_b)^2} and the GK (56)/Part 11 form e^{-2 pi i x^2} are DIFFERENT "
           "functions of b (ratio not a unit; the A = 4 form is the A = 2 form's mirror, Part 11) — same knot, opposite "
-          "orientation, and the index does not see it", abs(abs(g5) - 1) > 1e-3, **num["G5"])
+          "orientation, and the index does not see it", abs(abs(g5) - 1) > mp.mpf("1e-3"), **num["G5"])
 
     verdict = ("HELD-TEXT PAIRING, IMPLEMENTED AND GATED: GZ's twelve q^{1/2}-series for the (-2,3,7) pretzel reproduce their "
                f"printed (3.17) {'exactly' if ok17 else 'WITH MISMATCHES'}; the quadratic relation "

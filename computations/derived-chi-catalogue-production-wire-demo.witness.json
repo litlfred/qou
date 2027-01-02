@@ -1,8 +1,8 @@
 {
   "engine": "python+pyhecke_native",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:47:35.874869+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "computedAt": "2027-01-02T20:52:42.139898+00:00",
+  "commitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "assertions": [
     {
       "name": "wire_up_safe_for_tritium",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 120,
+  "durationMs": 787,
   "computation": "derived-chi-catalogue-production-wire-demo",
   "scriptFile": "derived_chi_catalogue_production_wire_demo.py",
-  "scriptHash": "72bae07aee22",
-  "scriptCommitSha": "c4ab12b6302fa62343f303820d6efb8e2667719d",
+  "scriptHash": "26140fe9cd1f",
+  "scriptCommitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -29,8 +29,17 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/derived_chi_catalogue_production_wire_demo.py"
+    ],
+    "reproduce": "python3 -u computations/derived_chi_catalogue_production_wire_demo.py"
   },
   "description": "Phase 3 production wire-up demo. For every λ ⊢ 9 in the Tritium catalogue, verifies `catalogue.lookup_derived` returns the same q-Laurent as a direct `pyhecke_native.chi_q_via_gp` call. If all pass, the wire-up pattern is safe to roll out to `closed_form_tau_M.py` and the per-atom mass-table sweep.",
   "data": {
@@ -38,9 +47,11 @@
     "matches": 30,
     "catalogue_misses": 0,
     "compute_mismatches": 0,
-    "catalogue_lookup_ms": 0.019668892491608858,
-    "direct_compute_ms": 103.94587798509747,
-    "speedup": 5284.785507340734,
-    "interpretation": "30/30 cells match direct compute; wire-up speedup 5284.8× (catalogue replaces 0.10s of GP reduction with 0.02ms of dict lookups). Production sites can now adopt the lookup_derived pattern with confidence."
-  }
+    "catalogue_lookup_ms": 0.039957056287676096,
+    "direct_compute_ms": 770.1545403106138,
+    "speedup": 19274.556533038485,
+    "interpretation": "30/30 cells match direct compute; wire-up speedup 19274.6× (catalogue replaces 0.77s of GP reduction with 0.04ms of dict lookups). Production sites can now adopt the lookup_derived pattern with confidence."
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic q-Laurent polynomial identity between catalogue lookup and direct Geck-Pfeiffer compute for Tritium (A=3, n=9); independent of q_0."
 }

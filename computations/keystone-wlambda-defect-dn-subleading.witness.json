@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:52:11.431832+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T21:36:17.012579+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "taylor_C_n_matches_proved_exact_closed_form",
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5078,
+  "durationMs": 4479,
   "computation": "keystone-wlambda-defect-dn-subleading",
   "scriptFile": "keystone_wlambda_defect_dn_subleading.py",
   "scriptHash": "1e30e59b382e",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 60,
