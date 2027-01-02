@@ -683,3 +683,7 @@ OWNER: "is it a propertly of L, the conductance?". Swarm manager's reading, unch
 ## 2027-01-02, about 16:35Z, swarm manager #2
 
 OWNER: "if no conductance classical, all collapses?". Swarm manager's reading, unchecked, literature from memory: with K = 0 only the braiding of L remains: no wave, no 1/r, no atoms. Matter can induce K, but only for a ratio of lengths of 10^38 with charged fermions alone (option R), excluded with the full Standard Model. Integer charges make the group compact, so light exists only above a smallest conductance (confinement below); Dirac's ground level needs alpha < 1. So existence of light and atoms gives inequalities, not a value. Question G to session_01EucfRm6QEdDzqJjxFoTDu5.
+
+## 2027-01-02, about 16:45Z, swarm manager #2
+
+LANDED: #22870 (V and W bound to L in S1, matter without roots), merge d48275d16d at 9fe771925b; #22864 (confined body from outside, nucleon remark), merge 6142a68357 at 3437568fe3. Both by owner card, second reader's PASS and record at the exact head, checker's PASS for the same texts, CI preflight green (the preview step of #22870 was still pending). Cut 8 (#22906): three text repairs asked by the second reader (helium-4 is not weakly bound). #22783 not ready, author runs a trial merge.
