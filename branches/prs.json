@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:47:41Z",
- "generatedBy": "preview-index.yml run 53224907588",
+ "generatedAt": "2027-01-02T00:57:37Z",
+ "generatedBy": "preview-index.yml run 53226077684",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,19 +65,50 @@
  },
  "prs": [
   {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "113554165a54985536543e1cf5aeaa275c64c4cc",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-02T00:46:33Z",
-   "createdAt": "2027-01-01T22:29:57Z",
+   "number": 22721,
+   "title": "Stale Lean Cleanup Train 13: salvage 20 library Lean v4.35 modules (#21350, #21360, #21364, #21365, #21378)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "44592d3cb7428b2dbb133c0e415a902f9e7acbff",
+   "branch": "claude/stale-lean-rescue-train-13-2027-01-02",
+   "updatedAt": "2027-01-02T00:57:17Z",
+   "createdAt": "2027-01-02T00:57:14Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
+  },
+  {
+   "number": 22720,
+   "title": "Stale Lean Cleanup Train 12: salvage #20351, #21498, #21448 onto 5-vol Lean v4.35 main",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a264a41884ea7a72ca676ec691001a5d86627ae9",
+   "branch": "claude/stale-lean-rescue-train-12-2027-01-02",
+   "updatedAt": "2027-01-02T00:56:47Z",
+   "createdAt": "2027-01-02T00:56:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e7b461f9bdbf7e4d6956a0defaabbc4fb41c4715",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-02T00:47:58Z",
+   "createdAt": "2027-01-01T03:59:35Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21508,
@@ -609,18 +640,6 @@
    "branch": "claude/habiro-augmentation-filtration-2027-01-01",
    "updatedAt": "2027-01-01T13:45:04Z",
    "createdAt": "2027-01-01T13:45:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7d0cec14302c172c5f7e68f27ff9f5f8916f7921",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-01T13:30:54Z",
-   "createdAt": "2027-01-01T03:59:35Z",
    "author": "litlfred",
    "thread": {}
   },
