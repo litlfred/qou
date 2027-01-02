@@ -1456,3 +1456,12 @@ OWNER: "GS NF calculation... (or koszul versoin) says 8 in row?" Computed, NOT r
 ## 2027-01-03, about 00:20 UTC by these headings, swarm manager #2
 
 W-FSC (owner's relay) confirms: least cost picks Sym^n V for every n; row against tree decides, only a row of curves gives the braid group of strands. With the owner's earlier word "only a chain gives strands that can be braided" the lead becomes: STRANDS = A ROW OF CURVES ON THE SURFACE; longest row on genus g: 2g curves with one hole, 2g+1 with two; genus four 8 and 9, determinants [9], [10]; every genus [2g+1][2g+2]. Row and tree lie on the same surface, so two sheets or T(2,9) are not needed and Bring may stay. NOT read. Open: why the longest, why both, genus four, 8 curves against 8 strands, and the strength. D_8 has genus three and is no case here. With session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-03, about 00:35 UTC by these headings, swarm manager #2
+
+BLOW-UP NOTE: draft #23047 at d40265da06 (session_01EucfRoTHPt78uvVaWdj8Qg; note, Lean without sorry, script), with the checker, NOT read.
+YES: (1) for general N a functor N -> Proj R[x_1..x_N]/(e_1..e_(N-2)): a sphere at N = 3, 4, Bring at N = 5. (2) T(3,5) comes from P(V) through Klein's T^2 + H^3 = 1728 f^5, x = H, y = f; Bring's three sheets branch exactly over the twelve zeros of f; there sits the (3,2) step with 9 and 10; no page asks for it. (3) Bring over a disc with ten of the twelve points is the T(3,5) fibre, as a cover.
+NO: no map from the sphere to the surface, only back; as a complex curve Bring is no fibre of T(3,5); no page action picks a divisor; no reason for [9][10], brackets or light. Six choices.
+CORRECTION of my entries "radius of the cone = Wick time": it FAILS against the pages. The dilation is the time LOOP (weights 1,1); the thermal step has weights 1,0, moves the sphere and does not pass to the plane of T(3,5). So the spiral "Reeb turn and Wick radius in one" has no page behind it.
+REAL GAP: a blow-up inside the braided category, on that ring with its Hecke action.
+#23043 final head ea15572426, whole note PASS, to be landed when green.
