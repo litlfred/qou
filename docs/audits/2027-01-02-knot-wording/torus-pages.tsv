@@ -1,0 +1,78 @@
+page	verdict	ruling_row	note
+folio/meqou-annexes/appendix-knot-periodic-table/knot-periodic-table.md	settled, text to follow	2865	"the particle spectrum is complete" goes: the list of torus knots is not the source. The boson sentence waits for question 2
+folio/meqou-annexes/appendix-knot-periodic-table/knot-periodic-table-sim.md	owner question 2		"fermions are knots, bosons are links" for all T(2,n) entries
+folio/meqou-annexes/appendix-standard-model/torus-genus-index-reading.md	agrees already	2866, 18	says it is a reading and that the choice is open
+folio/meqou-empirics/observations/fine-structure-data.md	settled or retired, page leaves	2866	the labels "strong" and "weak" on T(2,9) and T(3,5) go
+folio/meqou-empirics/observations/higgs-t28.md	settled, text to follow	1495, 2869	name the conjecture when it calls even links bosons
+folio/meqou-empirics/observations/hydrogen-knot-structure.md	agrees already	2868	already reworded
+folio/meqou-empirics/predicted-spectra/alpha-em-shift-multiplicative-chain-proof.md	agrees already	2866	assumption named
+folio/meqou-empirics/predicted-spectra/archimedean-hartree-crystal-alpha-em-categorical-intro.md	settled, text to follow	2866	"force-carrier knots" becomes "the two torus knots of genus 4"
+folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md	settled, text to follow	2866	same words
+folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table6-data.md	settled, text to follow	2866	same words
+folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.md	settled, text to follow	2866	same words
+folio/meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md	settled, text to follow	2866	assumption named; the words "force-carrier" remain once
+folio/meqou-empirics/predicted-spectra/intro-stable-nucleus-torus-knots.md	settled, text to follow	2866	"force-carrier knots" in the last sentence
+folio/meqou-empirics/predicted-spectra/knot-operator-selection-multichannel.md	owner question 3		blocks labelled by six torus knots
+folio/meqou-empirics/predicted-spectra/lepton-number-categorical-properties.md	settled, text to follow	2865, 752	"torus knots exhaust the fermion spectrum" goes; the trefoil electron stays as backup
+folio/meqou-empirics/predicted-spectra/lepton-tower-witness.md	settled, text to follow	2865, 752	same sentence
+folio/meqou-empirics/predicted-spectra/linking-relations-table.md	settled, text to follow	2865	"construct every particle from the seven generators" goes
+folio/meqou-empirics/predicted-spectra/outro-predicted-spectra.md	settled, text to follow	2866	"genus-4 torus-knot force carriers"
+folio/meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring-mechanism.md	settled, text to follow	2866	"carries the force-carrier pair"
+folio/meqou-empirics/predicted-spectra/predicted-spectra.ts	settled, text to follow	2565, 2865	section title "Stable nucleus and torus knots": a nucleus closes to a link, one unknot per strand
+folio/meqou-empirics/predicted-spectra/rj-inner-product-interpretation.md	owner question 3		weights on two torus knots
+folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-interpretation.md	owner question 3		"every irrep is recoverable from the torus knots"
+folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-table1-data.md	owner question 3		table of the six knots
+folio/meqou-empirics/predicted-spectra/spectral-qvalue-shell-rules-intro.md	owner question 3		opens that section
+folio/meqou-foundations/braids-and-knots/knot-exhaustiveness.md	owner question 1		"the spectral filter excludes knots with genus above 4"
+folio/meqou-foundations/introduction/intro-sm-26-parameters.md	settled, text to follow	2866	"T(2,9) strong-binding knot"
+folio/meqou-foundations/models-of-qous/step-algebraic.md	agrees already		names knot groups only as a topic
+folio/meqou-foundations/models-of-qous/step-geometric.md	settled, text to follow	2865	"the mass of every knot on one fixed surface": name the assumption, and say braid
+folio/meqou-geometry-and-mass/brings-surface/archimedean-condition-genus-completeness-genus-ideal-characterisation-intro.md	agrees already		mathematics
+folio/meqou-geometry-and-mass/brings-surface/archimedean-preamble.md	agrees already		mathematics
+folio/meqou-geometry-and-mass/brings-surface/cohomological-embedding.md	agrees already	2865	restated as a theorem on surfaces
+folio/meqou-geometry-and-mass/brings-surface/cohomological-embedding-chebyshev-genus-intro.md	agrees already		the match is called a reading on its page
+folio/meqou-geometry-and-mass/brings-surface/cohomological-embedding-hodge.md	agrees already		says "a reading, not a theorem"
+folio/meqou-geometry-and-mass/brings-surface/cohomological-embedding-table2-data.md	agrees already		table of that reading
+folio/meqou-geometry-and-mass/brings-surface/descartes-knot-eigenbasis-derivation.md	owner question 3		"knot-labelled summands"
+folio/meqou-geometry-and-mass/brings-surface/embeddability-closure.md	settled, text to follow	2865	a true statement; the title "under knot-particle generation" goes
+folio/meqou-geometry-and-mass/brings-surface/embeddability-closure-interpretation.md	owner question 1		"a genus-5 particle would be unobservable"
+folio/meqou-geometry-and-mass/brings-surface/embeddability-closure-spectral-filter.md	owner question 1		the filter itself; one reason given for it is wrong
+folio/meqou-geometry-and-mass/brings-surface/fivefold-symmetry-table2-data.md	agrees already		counts the six knots
+folio/meqou-geometry-and-mass/brings-surface/generation-completeness.md	settled, text to follow	2865	true for all knots; "generation scheme" goes
+folio/meqou-geometry-and-mass/brings-surface/generation-completeness-interpretation.md	owner question 1		"projection onto knots of genus at most 4"
+folio/meqou-geometry-and-mass/brings-surface/generation-completeness-proof.md	agrees already		mathematics
+folio/meqou-geometry-and-mass/brings-surface/genus-filtration-ideal-derivation.md	agrees already		mathematics
+folio/meqou-geometry-and-mass/brings-surface/torus-knot-generators.md	agrees already	2865	the theorem of the ruling
+folio/meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-relations-catalogue.md	owner question 3		"every observable is a combination of 6 torus-knot words"
+folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table2-data.md	settled, text to follow	2869	row U2, "matter = knots, force = links": the premise the owner dropped
+folio/meqou-standard-model/knots-particles-confinement/fermion-boson-knot-link-table-data.md	owner question 2		the columns Fermion and Boson
+folio/meqou-standard-model/knots-particles-confinement/fermion-boson-weight.md	owner question 2	1495	the conjecture itself
+folio/meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness.md	settled, text to follow	2866	keep the classification; "form the force-carrier sector of any QOU" goes
+folio/meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness-proof.md	settled, text to follow	2866	same words
+folio/meqou-standard-model/knots-particles-confinement/force-knot-identification.md	settled, text to follow	2866, 1559	only the part on electromagnetism stays
+folio/meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md	settled, text to follow	2865, 1559	particles are words in the strands V, W, L
+folio/meqou-standard-model/knots-particles-confinement/knot-particle-generation.md	settled or retired, page leaves	2863, 2865	the cutoff m + n ≤ N(χ) is still there
+folio/meqou-standard-model/knots-particles-confinement/knot-particle-generation-table-data.md	settled or retired, page leaves	1559	T(3,4) and T(3,5) still carry force names
+folio/meqou-standard-model/knots-particles-confinement/pion-mass-hyperbolic-threshold.md	settled or retired, page leaves		no source claim of its own
+folio/meqou-standard-model/knots-particles-confinement/skein-particle-generation-intro.md	settled or retired, page leaves	2865	half of its section leaves
+folio/meqou-standard-model/knots-particles-confinement/three-generations-even-ladder.md	agrees already		conditional, and says so
+folio/meqou-standard-model/knots-particles-confinement/torus-knot-generators-interpretation.md	settled or retired, page leaves	861	backup family, so labelled
+folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.md	settled or retired, page leaves	2865, 1559	strong, weak and colour names on torus knots
+folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.md	agrees already	2853	counts spin-1/2 strands; the model for question 2
+folio/meqou-standard-model/knots-particles-confinement/unmapped-torus-knots.md	settled or retired, page leaves	2865, 1559	"assigns identities to five of the seven"
+folio/meqou-standard-model/knots-particles-confinement/winding-eigenforms-proof.md	agrees already	1495	a theorem on T(2,n)
+folio/meqou-standard-model/mass-archimedean-realisation/archimedean-functor-uniqueness-context.md	settled or retired, page leaves	2865	"the spectrum consists entirely of knots"
+folio/meqou-standard-model/mass-archimedean-realisation/lepton-bring-surface-h3-3channel.md	settled or retired, page leaves	752	two-strand backup
+folio/meqou-standard-model/mass-archimedean-realisation/mass-from-generators.md	settled or retired, page leaves	2865	"seven basic generators" as an input
+folio/meqou-standard-model/mass-archimedean-realisation/spectral-decomposition-qvalue.md	settled or retired, page leaves		product over the six knots
+folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.md	settled or retired, page leaves		retired route, says so
+folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension-context.md	settled or retired, page leaves		retired route, says so
+folio/meqou-standard-model/mass-habiro-plancherel/frobenius-norm-collapse-magic-shell-resolvent-intro.md	settled or retired, page leaves		section opening
+folio/meqou-standard-model/mass-habiro-plancherel/intro-spectral-sequence-chirality-confinement.md	settled, text to follow	2866	"each force-carrying torus knot"
+folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula.md	settled or retired, page leaves		retired route, says so
+folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula-context.md	settled or retired, page leaves		goes with it
+folio/meqou-standard-model/mass-theory/calibration-inputs.md	settled, text to follow	2865	"the dictionary is determined by χ = −6, no choice" goes
+folio/meqou-standard-model/nuclear-interactions/nucleon-nf-observability.md	settled or retired, page leaves		rests on an older rule
+folio/meqou-standard-model/nuclear-interactions/symmetry-preserving-leptons.md	settled or retired, page leaves	752	two-strand backup
+folio/meqou-standard-model/particles-defined/beta-decay-skein.md	agrees already	2869	T(3,5) named as an assumption
+folio/meqou-standard-model/particles-defined/categorical-meson.md	agrees already	2565	the Hopf link is a pure-braid closure
