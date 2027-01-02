@@ -37,4 +37,47 @@ assert all(sum(k in pair for pair in joints) == 3 for k in lines)
 # 3. A charge of both strands does not meet the conditions of degree 2 and 3
 F = (3, 3, -2, -2, -2)
 print("joint traces of the charge:", [sum(x ** k for x in F) for k in (1, 2, 3)])
+
+
+# 4. The figure of six faces and nine edges: which joints does each closing open, if it gets a value?
+V, W = (0, 1), (2, 3, 4)
+faces = [(v, w) for v in V for w in W]                    # the values that vanish; the other three do not
+edges = {(k, l): tuple(sorted(set(range(5)) - set(k) - set(l))) for k, l in joints}
+assert sorted(edges.values()) == [c for c in combinations(range(5), 2) if c != (0, 1)]
+
+
+def glue(opened):
+    """Spheres glued along the opened joints: pieces with their genus, and the joints left."""
+    piece = {f: {f} for f in faces}
+    for k, l in opened:
+        if piece[k] is not piece[l]:
+            piece[k] |= piece[l]
+            for f in piece[k]:
+                piece[f] = piece[k]
+    parts = {frozenset(c) for c in piece.values()}
+    genera = sorted(sum(k in c for k, _ in opened) - len(c) + 1 for c in parts)
+    left = len(joints) - len(opened)
+    return genera, left, sum(genera) + left - len(parts) + 1
+
+
+by_V = [e for e, pair in edges.items() if not set(pair) & set(V)]      # x1 and x2 vanish at this joint
+by_W = [e for e in edges if e not in by_V]                             # two of x3, x4, x5 vanish
+print("opened by the closing of V:", len(by_V), " pieces, joints left, genus:", glue(by_V))
+print("opened by the closing of W:", len(by_W), " pieces, joints left, genus:", glue(by_W))
+assert glue(by_V) == ([0, 0, 0], 6, 4) and glue(by_W) == ([1, 1], 3, 4) and glue(list(joints)) == ([4], 0, 4)
+
+# a real point of the pinched surface, with V and W not zero
+x = (0, 1, 0, 1, -2)
+assert sum(x) == x[0] * x[1] == x[2] * x[3] * x[4] == 0
+
+# 5. Four of the nine joints whose loops do not cut the surface apart: trees on the six faces
+trees = 0
+for left in combinations(joints, 5):
+    genera, _, _ = glue(list(left))
+    trees += genera == [0]
+print("ways to choose four such joints:", trees)
+assert trees == 75
+# general degrees: faces, joints
+count = lambda d, e: (d * e, d * (d - 1) // 2 * e + d * e * (e - 1) // 2)
+assert count(3, 2) == (6, 9)
 print("all checks pass")
