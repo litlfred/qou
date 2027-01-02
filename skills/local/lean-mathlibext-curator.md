@@ -154,8 +154,10 @@ thematic areas. add LCC as secondary hierarchy. Support multiple."*
    The check is `python3 scripts/mathlib-contrib-naming-audit.py`
    (`MATHLIB_CONTRIB_SRC=<fork>/MathlibContrib` to point at a checkout). Its
    baseline `docs/audits/mathlib-contrib-naming-baseline.json` only drains:
-   `--check` fails on a new finding. Declarations keep their namespaces;
-   renaming them is a separate change.
+   `--check` fails on a new finding. After the 75-file batch of 2027-01-01, a
+   file whose declarations carry the `QOU` namespace loses it when it moves, one
+   subject at a time, and the same request updates every `lean.ref` that cites
+   it (owner, 2027-01-01).
 
    **A batch, end to end** (batches of about 1,000, one owner approval each):
    1. `python3 scripts/lean-placement-plan.py --write` on current qou main.
