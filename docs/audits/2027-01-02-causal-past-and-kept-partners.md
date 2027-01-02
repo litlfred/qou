@@ -132,7 +132,7 @@ does not change this: looking twice gives the one record divided in two (coassoc
 - The weight of the way back is determined if `1` and `σ` are linearly independent: with weight `g` a part `(f + g) σ` is left (`return_weight`).
 - A word of `n` steps played back in the opposite order leaves the product `∏ (1 + fᵢ h - fᵢ²)`, wherever the crossings were (`forth_back_word`).
 - For different kinds of strands use the full turn `M`. If `M + c M⁻¹ = e` is a scalar, then `(1 + f M)(1 + f c M⁻¹) = 1 + f e + f² c` (`forth_back`).
-  If `M` satisfies no such quadratic equation, one step back is not enough. Independent strands have `M = 1`.
+  If `M` satisfies no such quadratic equation, one step back is not enough. For independent strands `M` is a number: a root of 1 that depends on the two degrees, and 1 in the explicit model.
 
 **The power `k`.** For single crossings with weights `f` that do not depend on `h`, each pair of cancelled steps brings at most one factor `h`, so `n` pairs reach at most `hⁿ`. The power counts cancelled pairs and not the linking in between. For full turns the count differs, since
 `σ² + σ⁻² = 2 + h²`.
@@ -168,7 +168,7 @@ So the split of the shares, `h t / [2]³`, comes entirely from how much weight e
 By section 4 no page may read the closure of an incoming strand as a fact about its past. So the conflict reported earlier is weaker: N33 is a definition that needs a reason, and not a
 contradiction. Neither reading supplies the two sectors: the projections `P_n`, `P_p` commute with the braids but not with the whole symmetry, so they need a chosen direction that tells `u` from `d`.
 
-The all-strands session has a general lemma for the same obstacle (`same_reading` in `GenericChargeVertex.lean`, its branch, not yet checked by a second reader): a change of states that commutes with every process, and that the
+The all-strands session has a general lemma for the same obstacle (`same_reading` in `GenericChargeVertex.lean`, PR #22811, checked by a second reader): a change of states that commutes with every process, and that the
 functional does not see, gives both states the same value. The plain exchange of `u` and `d` is not such a change: it commutes with the braids only
 at `h = 0`. An isomorphism between the two sectors that commutes with the braids, such as the raising operator where it is invertible, does the same work: it gives the plain trace `t` in both. The weighted trace is not the same on the two sectors, and this is the whole split.
 
@@ -179,10 +179,12 @@ Owner card answers of 2027-01-02, relayed by swarm manager #2: 8.1 *"Yes, closed
 The owner added for 8.6, verbatim: "observation, say phtoon interacting as cap/cup is not bisecting the strands or anything... it is like a lens on the strnads... hence the tangent.... its how we are cmoing in on the tetraheda (for example)...". The remark has this as one
 sentence marked as a picture. No page says that an observation cuts strands. `prose:intro-observation-as-cut` calls an observation a *cut* in the sense of Dedekind, a pair of rational bounds; that is a different meaning and is unchanged.
 
-The texts below are the proposals as they were shown. Applied differently: the isotopy equivalence, the category and the flow are now stated for closed initial conditions.
+The texts below are the proposals as they were shown. Applied differently: the isotopy equivalence, the category and the flow are now stated for closed initial conditions; 8.4 became a proposition of three items with a
+proof; 8.5 speaks of the images of braids and says "can be visible"; 8.6 has the sentence on the lens, and the example in `rem:observation-braid-not-predetermined` is a computed conjugation.
 
 **Not applied, for a separate answer:** `rem:observation-closure-reading`. Before: "On this reading an observation is a closure." After: "On this reading the result of an observation is read on a closure." Also `rem:observation-intent-energy` says
-"Every observation costs at least one crossing's worth of $\hbar_q$", which speaks of inserted crossings.
+"Every observation costs at least one crossing's worth of $\hbar_q$", and "the crossing energy of the injected crossing", and
+`rem:observation-physical-roles` speaks of "which combination of the crossings ... the probe injects". These speak of inserted crossings.
 
 **8.1 `def:bundle-initial-conditions`** (the same definition restated, label kept)
 

@@ -7,6 +7,6 @@ Suppose the flow winds three colour fibres into $\psi = \sigma_1\sigma_2$, and a
 $$
   e^{w}\,\psi\,e^{-w} = \sigma_1\sigma_2 + h\,(\sigma_2 - \sigma_1\sigma_2\sigma_1) + O(h^2) .
 $$
-This is a combination of braids and no longer one braid. The direction $w$ is chosen by the observer and is not part of $\mathcal{S}_0$.
+Through order $h^2$ this agrees with the braid $\sigma_1^2\,\psi\,\sigma_1^{-2}$. From order $h^3$ on it is no longer one braid: the coefficient of $h^3\sigma_2$ is $7/6$, and a braid has only integer coefficients. The direction $w$ is chosen by the observer and is not part of $\mathcal{S}_0$.
 
 The open map structure of observation implies that the set of reachable sections is larger than the set determined by the initial conditions alone.

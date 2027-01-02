@@ -2,9 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:window-keeps-partner",
-  title: "What is joined stays whole: a window keeps the partner of a pair",
+  title: "A window factors over parts that do not meet, and keeps the partner of a pair",
   lean: { ref: "qou:MathlibExt.KeptPartner.pairState_bijective", validation: "leanok" },
-  uses: [],
+  uses: ["def:rigid-monoidal-category"],
   proofs: ["prf:window-keeps-partner"],
   tags: ["entanglement", "duality", "causal", "antimatter", "window"],
   authorNotes: [
