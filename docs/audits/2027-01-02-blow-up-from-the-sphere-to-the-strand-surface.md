@@ -25,14 +25,14 @@ The rules were committed in 0b82f1ddea before the script was run.
 
 ## 2. Answer in short
 
-1. **Yes, one construction gives both the sphere and the generalized Bring surface.** Take the cone of `N` letters with all power sums but the last two equal to zero, and blow up its tip. The divisor is a sphere for `N = 3` and `N = 4`, and Bring's surface for `N = 5`. Dividing by the permutations gives a plane with a closed braid in it, `T(N−1, N)`, for every `N`.
+1. **One construction, for every `N`, gives both the sphere and the generalized Bring surface.** They are two members of a family. Nothing leads from one member to the next. Take the cone of `N` letters with all power sums but the last two equal to zero, and blow up its tip. The divisor is a sphere for `N = 3` and `N = 4`, and Bring's surface for `N = 5`. Dividing by the permutations gives a plane with a closed braid in it, `T(N−1, N)`, for every `N`.
 2. **No map goes from the sphere to the surface.** Every such map is constant. The maps go the other way: Bring to the sphere, three sheets.
-3. **`T(3,5)` does belong to the observation sphere**, by a theorem that is already a page: Klein's quotient of `P(V)` by the 60 icosahedral moves. Bring's own cone gives `T(4,5)` instead.
-4. **The orders 9 and 10 sit at the five-fold point of that sphere, over the twelve points where Bring's three sheets meet.** This is exact. It was found with the targets known, and no page asks for that divisor.
+3. **`T(3,5)` belongs to the sphere `P(V)`**, by a theorem that is already a page: Klein's quotient of `P(V)` by the 60 icosahedral moves. That the sphere of an observation is this `P(V)` is not adopted on the pages. Bring's own cone gives `T(4,5)` instead.
+4. **The orders 9 and 10 sit at the five-fold point of that sphere, over the twelve points where two of Bring's three sheets meet.** This is exact. It was found with the targets known, and no page asks for that divisor.
 5. **Bring's surface is not a fibre of `T(3,5)` as a complex curve, not even after a deformation that respects the dilation.** It agrees with the fibre as a cover of a disc, up to stretching.
 6. **The radius of the cone is not the book's Wick time.** The book's thermal step has other weights, and it does not pass to the plane where `T(3,5)` lies.
 7. **Taking the letters of a strand as the sheets does not give `T(3,5)`.** The book's colour cubic does this for degrees 3 and 2. It has genus 1 and six branch points (section 10.1).
-8. **No page action picks a divisor**, and nothing here gives the product `[9][10]` or light. The divisor does carry nine and ten layers, but not as two independent strands. Six choices separate the construction from it.
+8. **No page action picks a divisor**, and nothing here gives the product `[9][10]` or light. The divisor does carry nine and ten layers, but not as two independent strands. Seven choices separate the construction from it.
 
 ## 3. Literature
 
@@ -65,7 +65,9 @@ the letters with all elementary symmetric sums but the last two set to zero. Whe
 | 5 | 3, 2 | Bring, genus 4 | 2, 4, 5 | `T(4,5)` |
 | `N` | sum `N` | genus from the page | 2, `N−1`, `N` | `T(N−1, N)` |
 
-So "from the sphere to the generalized Bring surface" is one functor of `N`, not a map between two surfaces. It sees only `N`, not the separate strands. Reading the letters as coordinates, and letting letters of different strands change places, stay chosen, as in the earlier audit.
+So "from the sphere to the generalized Bring surface" is a family over `N`, not a map between two surfaces. The functor is `A ↦ Proj A` on graded rings, and `A_N` is functorial only for renaming the `N` letters. There is no arrow from `N` to `N+1`: setting `x_{N+1} = 0` in `A_{N+1}` gives `A_N/(e_{N−1})` and not `A_N`. The construction sees only `N`, not the separate strands.
+
+Only `N = 3` is the ordinary blow-up of a plane, the page's exceptional divisor. The divisor has self-intersection `−(N−2)!`, so `−1, −2, −6` for `N = 3, 4, 5`. At `N = 4` the divisor is a sphere, but the cone is the cone over a conic. Reading the letters as coordinates, and letting letters of different strands change places, stay chosen, as in the earlier audit.
 
 **At other `q`.** On the page `hecke-action-bring-cone` the Hecke algebra `H_N(Q)` acts on this cone, and it commutes with every `e_k`. So the cover over the plane keeps a Hecke action for every `Q`. The plane and the curve in it do not depend on `Q`. A blow-up inside the braided category, with the tip replaced by an ideal object, is on no page: open.
 
@@ -85,7 +87,7 @@ Over ℂ the functions on `V` that the double icosahedral group leaves alone are
 
 Its points of order 3 and 5 are `H = 0` and `f = 0`, and the closed braid passes through the point of order 2.
 
-**Bring over it.** The page's degree-3 map `π_3 : Bring → P(V)` respects `A_5`. It is given by a form with degree 3 in each of two variables. Where two sheets meet, a polynomial of degree 12 on `V` vanishes, and it is invariant. Up to a factor `f` is the only one. So **Bring's three sheets meet exactly over the twelve zeros of `f`**. The chain is
+**Bring over it.** The page's degree-3 map `π_3 : Bring → P(V)` respects `A_5`. It is given by a form with degree 3 in each of two variables. Where two sheets meet, a polynomial of degree 12 on `V` vanishes, and it is invariant. Up to a factor `f` is the only one. So **two of Bring's three sheets meet exactly over the twelve zeros of `f`**, and nowhere else. The chain is
 
 > Bring → `P(V)` → last divisor of `x³ = y⁵`.
 
@@ -119,7 +121,7 @@ Two warnings. The curve `x^d = y^{d+e}` is itself a choice: the functor of secti
 - *As a cover of a disc: yes, up to moves of the branch points.* The manager's second idea is right. Bring has 12 simple branch points over `P(V)`. Take a disc around ten of them such that the sheets make a three-cycle along its edge. The script found one orbit among all 19,683 such covers for each three-cycle. The edge is then one loop and the genus 4. The fibre of `T(3,5)`, slightly deformed, is also such a cover. So the two agree as covers. If the sheets return to themselves along the edge, there are three loops and the genus is 3, so the disc has to be chosen. Bring has discs of the first kind: start with the two points left out, which must have different exchanges.
 - *Up to stretching: yes*, and this says no more than equal genus and one edge.
 
-So the fibre of `T(3,5)` and Bring share the cover, but not the complex structure or the symmetry. Which "generalized Bring" do the pages mean? The power-sum curve. Its cone has one divisor, with all letters of weight one. On it `p_2` has order 2 and `p_3` has order 3, and there is no chain. In its quotient plane the neighbours have orders 16, 15 and 4, 5.
+So the fibre of `T(3,5)` and Bring share the cover, but not the complex structure or the symmetry. Which "generalized Bring" do the pages mean? The power-sum curve. Its cone has one divisor, with all letters of weight one. On the cone `p_2` and `p_3` are zero. The functions left are `e_4` and `e_5`, with orders 4 and 5, and there is no chain. In its quotient plane the neighbours have orders 16, 15 and 4, 5.
 
 **(d) What would make (3,2) visible?** The powers that count in the turn are 3, 5 and 15, for the reason the manager gave. Checked on all six curves. The neighbour (3,2) has Euler number 0, so it is a tube and not a piece. Something must end on it. The smallest such thing is a second curve through a general point of it, `x = c s³, y = s²`, which is itself a closed braid `T(2,3)`. Its linking number with the closed braid `T(3,5)` is the order of `x³ − y⁵` along it, **9**. The 10 is the order of `y⁵` alone: five times its linking number 2 with the axis `y = 0`. A cap and a cup on this divisor would be such a second closed braid. No page puts one there. And the 10 is hidden behind the 9 unless `x³` is taken away.
 
@@ -140,18 +142,22 @@ The book has two commuting circles and says that they are different (`def:reeb-t
 - Weights `(a, b)` on `V` are `b` loops and `a − b` thermal steps. So a divisor with unequal weights uses both circles. With `α, γ` as the coordinates, (3,2) is two loops and one thermal step. This holds on `V` itself, not on the plane of `T(3,5)`.
 - **On that plane there is no thermal step.** As a linear map it scales one coordinate only. Such a map, for a unit of infinite order, does not carry the orbits of the icosahedral group to orbits, because the maps that do are this group times the dilations. Only the dilation passes to the quotient. The same holds for Bring's cone, whose symmetry is finite.
 
+- **The two are never both there.** For `q ≠ ±1` the coordinates of the quantum plane do not commute, and its only linear symmetries are the two scalings, so the icosahedral group does not act. At `q = 1` the group acts, and the thermal step is the identity. (Pointed out by the independent reader.)
+- **What is true in the idea:** the radius is an imaginary time in the usual sense, but of the *loop*: the same weights, with a unit of size other than 1 in place of a phase. The pages use the name Wick time for the thermal step only.
+
 So "Wick time happens inside the blow-up" holds on `V`: the thermal step acts on the blown-up plane and moves the sphere between two fixed points. It does not hold at `T(3,5)`. The sentence in the work item that the radius gives true orders is right for orders of the *loop*.
 
 ## 8. Choices between the construction and `[9][10]`
 
-1. The sphere divided by the 60 moves, not Bring's cone divided by the 120: `T(3,5)` and not `T(4,5)`.
-2. The chain of ordinary blow-ups. The functor itself makes only the last divisor.
-3. The neighbour at the five-fold point.
-4. A dilation step read as a tick of Wick time, against the page.
-5. The step `q²` between layers and the centring, which turn nine layers into `[9]` (section 10.2).
-6. The product of the two.
+1. The sphere of an observation is the `P(V)` of Klein's theorem. The page says "not adopted here".
+2. The sphere divided by the 60 moves, not Bring's cone divided by the 120: `T(3,5)` and not `T(4,5)`.
+3. The chain of ordinary blow-ups. The functor itself makes only the last divisor.
+4. The neighbour at the five-fold point.
+5. A dilation step read as a tick of Wick time, against the page.
+6. The step `q²` between layers and the centring, which turn nine layers into `[9]` (section 10.2).
+7. The product of the two.
 
-Steps 1 and 3 have some support in the pages. Steps 4, 5 and 6 have none.
+Steps 2 and 4 have some support in the pages. The others have none.
 
 ## 9. What is left
 
