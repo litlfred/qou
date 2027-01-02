@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:57:45Z",
- "generatedBy": "preview-index.yml run 53219463350",
+ "generatedAt": "2027-01-02T00:00:59Z",
+ "generatedBy": "preview-index.yml run 53219740914",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,20 +70,33 @@
  },
  "prs": [
   {
-   "number": 22685,
-   "title": "Scorecard: relabel the 24 nuclear rows Selected (owner card 2027-01-01)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8f784d10fc3ed66547d1db4d5c00c63d5877d420",
-   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
-   "updatedAt": "2027-01-01T23:57:04Z",
-   "createdAt": "2027-01-01T22:58:20Z",
+   "number": 22667,
+   "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "fd1be9130d2d0f19b0ced9921d6dbf92c3fde751",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-02T00:00:22Z",
+   "createdAt": "2027-01-01T22:25:49Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22704,
+   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9a17bc2eb663d52a3692ceef680874336495ec65",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-02T00:00:15Z",
+   "createdAt": "2027-01-01T23:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
   },
   {
@@ -100,18 +113,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
-  },
-  {
-   "number": 22704,
-   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5adf0bbb15fe840fa53faa127b4d0da31366162e",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T23:49:36Z",
-   "createdAt": "2027-01-01T23:49:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22582,
@@ -153,21 +154,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22667,
-   "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "516e5cbb6fce8415fd6dd24269fe7a7acffbfc5b",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T23:31:54Z",
-   "createdAt": "2027-01-01T22:25:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
    }
   },
   {
