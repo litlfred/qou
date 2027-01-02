@@ -143,3 +143,19 @@ Lean: `QOU/BraidsAndKnots/ChargedSphereLevels.lean`, lean-direct, `-DautoImplici
   U(1) charge of the Hopf fibration. I have not found a page that says whether the book reads it as
   hypercharge or as electric charge, so I do not name it. §5 holds either way: it is about a charge
   entering as a shift.
+
+## 10. Rules for re-checking §9 (the checker's finding, 2027-01-02), fixed before the check
+
+The checker reports that the book's star on O_q(SU(2)) (`prop:oq-su2-star-bialgebra`), read on U_q through
+the strand V, gives E* = q⁻¹FK, and that a self-adjoint D built from E then has levels q[k][k+1].
+
+- **S1.** Derive from the book's coproduct (`prop:uq-sl2-bialgebra`: ΔE = E⊗K + 1⊗E, ΔF = F⊗1 + K⁻¹⊗F)
+  and its relations which forms x ↦ x* with K* = K are compatible: Δ(x*) = (*⊗*)Δ(x), anti-multiplicative,
+  involutive. Say which constants remain free.
+- **S2.** Fix the remaining constant on the strand V with an orthonormal standard basis, and say
+  which convention does the fixing.
+- **S3.** Check the result exactly on V^⊗2 and V^⊗3 at q = 3/2, with the orthonormal product basis: the
+  adjoint, taken as the transpose, must equal the formula.
+- **S4.** Give the levels of E*E and F*F on weight 0 and on weight μ, and say which factor of q appears.
+  Give the same for the other coproducts (E⊗1 + K⊗E, and E⊗K⁻¹ + 1⊗E).
+- **S5.** Level 9 and the charge-Q result of §5 are not re-decided here.
