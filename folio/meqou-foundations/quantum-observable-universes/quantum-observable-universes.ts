@@ -848,6 +848,8 @@ export default chapter({
         "rational-wedderburn-sdp-semialgebraic-loci-proof",
         "quadrupole-axisymmetric-jet-shape-factors",
         "quadrupole-axisymmetric-jet-shape-factors-proof",
+        "hexadecapole-axisymmetric-jet-shape-factors",
+        "hexadecapole-axisymmetric-jet-shape-factors-proof",
         "fcc-zonotope-shadow-quadrupole-stiffness",
         "fcc-zonotope-shadow-quadrupole-stiffness-proof",
       ],

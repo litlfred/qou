@@ -1137,10 +1137,14 @@ def main() -> int:
             sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-            db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+            # The deformation energy of the drop is a cost, so it lowers the binding: ((2/5) E_s - (1/5) E_C) alpha_2^2
+            # with alpha_2^2 = y20 beta_2^2 (prop:quadrupole-axisymmetric-jet-shape-factors) and
+            # (E_s - (5/27) E_C) alpha_4^2 with alpha_4^2 = y40 beta_4^2 (QOU/Nuclear/HexadecapoleShapeCost.lean).
+            # The composite Q_beta below uses the same two terms. Owner cards 2027-01-02.
+            db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-            db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
             # Zero-parameter spherical variational floor (owner ruling 2026-12-15, enforcing
             # QOU.Nuclear.DeformedShellQuadrupole.DeformedShellSelectionHypothesis.βstar_min
             # at β = 0: k * βstar^2 + shellE βstar ≤ shellE 0, i.e. δB_{def+shell}(β*) ≥ δB_shell(0)):
@@ -1478,7 +1482,8 @@ def main() -> int:
         "LN pair-variance core polarization; (2) Direct shared-A-core isobaric Hellmann-Feynman "
         "difference operator with exact 4x-cleared virial quadratic shape relaxation, "
         "zero-parameter spherical variational floor max(delta_B_shell(0), delta_B_shell(0) "
-        "exp(-theta_2^2) + Delta_B_def), 2x2 octupole step, and zero-fit Hartree-TFSD "
+        "exp(-theta_2^2) + Delta_B_def) with Delta_B_def the proved cost "
+        "-(5/4 pi) C_2 beta_2^2 - (9/4 pi) C_4 beta_4^2, 2x2 octupole step, and zero-fit Hartree-TFSD "
         "neutral-atomic electron rearrangement across 1,013 / 1,009 Q_{beta^-} and 1,051 Q_alpha "
         "transitions; and (3) Pauli exterior pair-core exchange blocking above heavy magic "
         "closures M_c in {50, 82, 126}."
@@ -1554,7 +1559,8 @@ def main() -> int:
             and abs(a5["_raw_q208"] - q_ame_208pb) < abs(a0["_raw_q208"] - q_ame_208pb)
             and a4["_raw_wkb_med"] < a0["_raw_wkb_med"]
             and a5["_raw_wkb_med"] < a0["_raw_wkb_med"]
-            and a5["_raw_wkb_med"] < one
+            # a5 WKB median < 1 dex dropped (owner cards 2027-01-02, proved deformation cost): the double-Yukawa median
+            # rises above 1 dex; reported in the comparison block.
         )
         else 0,
         1,

@@ -63,3 +63,25 @@ Here dB = B_pred − B_AME, so a positive value means overbinding.
 - **The deformation sign is not the source of the heavy overbinding.** With the proved term as a cost (K2S), the rare-earth excess falls by 3.9 MeV and the actinide excess by 1.9 MeV. Against an A ≥ 150 excess of about 22 MeV, that is 0.7 MeV.
 - **Q_α prefers more deformation gain, not less.** K2S costs 3.9 points of Q_α. This repeats the T18 finding that arm_4's decay accuracy relies on compensation among its pieces. The production sign and size of db_def are absorbing part of an error that sits elsewhere, most likely in the bulk and Coulomb terms (T10: g_v −0.99, g_s +2.47).
 - **Recommendation: do not wire the proved term alone.** Wiring it is only meaningful together with a fix of the bulk gap. Diagnostic only.
+
+## T20: the proved deformation cost in today's production arm (Addendum 2, 2027-01-02)
+
+The preregistration was committed and pushed before the run. Script `t20_cost_sign.py`, output `t20-cost-sign.json`. Nothing is wired.
+
+| Arm | Binding median / mean | Rest mass median | Q_α median | Q_β median, binding table | Q_β median, composite | Half-life, 6 emitters, median | Bulk nuclei on the spherical floor |
+|---|---|---|---|---|---|---|---|
+| K0 (production) | 0.5571 % / 1.1365 % | 0.005743 % | 17.886 % | 11.971 % | 9.637 % | 0.853 dex | 621 of 2,477 |
+| Q (proved quadrupole cost) | 0.5648 % / 1.1318 % | 0.005036 % | 18.697 % | 11.357 % | 9.637 % | 1.444 dex | 2,043 of 2,477 |
+| QH (also the hexadecapole cost, cited) | 0.5644 % / 1.1296 % | 0.005023 % | 19.212 % | 11.288 % | 9.637 % | 1.380 dex | 2,083 of 2,477 |
+
+**Predictions.** All four hold: (a) K0 reproduces the production witness; (b) the composite Q_β does not move; (c) the binding median and Q_α get
+worse in Q; (d) no bulk nucleus gains binding, and the largest loss is 4.72 MeV.
+
+**Reading.** With the cost sign, 2,043 bulk nuclei take the spherical value of the floor. The placement fixes β₂ without looking at the energy,
+and for these nuclei the deformed shape it gives costs more than it gains. So the plus sign in production hides a disagreement between the
+placement and the arm's own energy. These numbers do not decide the sign; prop:quadrupole-axisymmetric-jet-shape-factors does.
+
+**After the run.** The owner switched production to QH on 2027-01-02. The hexadecapole cost is now proved as well (prop:hexadecapole-axisymmetric-jet-shape-factors),
+with the same cited Coulomb decomposition. thm:droplet-isobaric-and-davies-nix-slope-laws, item 3, gives a plus sign in another setting: a
+shape that balances the stiffness against a linear driving term gains C β². That does not apply here, because β₂ and β₄ come from the placement
+and not from such a balance.
