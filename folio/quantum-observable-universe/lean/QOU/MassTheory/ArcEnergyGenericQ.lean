@@ -9,9 +9,10 @@ import Mathlib.Tactic.FinCases
 
 Companion to `QOU.MassTheory.ClosingArcEnergy`, which treats `q = 1`.
 
-On the two-dimensional strand `V` a closing arc (one cup and one cap) with
-label `a` weighs `q^(2a - 3)`, that is `q⁻¹` or `q`
-(`thm:braid-closure-quantum-trace`). Give an arc the energy `f a` by its label.
+On the two-dimensional strand `V` a closing arc (one cup and one cap) with the
+paper's label `a ∈ {1, 2}` weighs `q^(2a - 3)`, that is `q⁻¹` or `q`
+(`thm:braid-closure-quantum-trace`). Here the index `a : Fin 2` is the label
+minus one, so it weighs `q^(2a - 1)`. Give an arc the energy `f a` by its label.
 
 * `two_mul_arc_energy`: on two labels every arc energy is a label-free part
   plus a multiple of the label weight `w a = ±1`. So a reading that gives the
@@ -19,7 +20,8 @@ label `a` weighs `q^(2a - 3)`, that is `q⁻¹` or `q`
   does not change under `q ↦ q⁻¹`) adds `n` times one number to every state of
   every closure on `n` strands.
 * The rest of the file is about the weight part. Its mean over the states of a
-  closure is `dZ / Z`, where `Z(t) = Tr(t^H ρ(β))` on `V^⊗3` and `dZ = t ∂_t Z`,
+  closure, with the state-sum weights (which can be negative) and where `Z ≠ 0`,
+  is `dZ / Z`, where `Z(t) = Tr(t^H ρ(β))` on `V^⊗3` and `dZ = t ∂_t Z`,
   both at `t = q`. By quantum Schur–Weyl duality (Jimbo 1986; checked exactly for
   the four words by `computations/probes/cap_cup_energy_generic_q/arc.py`, not
   proved here) `Z = A s₃ + B s₂₁`, where `s₃ = t³ + t + t⁻¹ + t⁻³`,
@@ -30,8 +32,8 @@ label `a` weighs `q^(2a - 3)`, that is `q⁻¹` or `q`
   `q⁴ (s₃' s₂₁ - s₃ s₂₁') = 2 (q² - 1)(q² + 1)³`.
 * `trace_*`: `B` for the electron `σ₀σ₁σ₀`, muon `σ₀⁴σ₁⁻¹`, tau `σ₀⁶σ₁⁻¹` and
   the proton `(σ₀σ₁⁻¹)³`.
-* `proton_differs`: for `q² ≠ 1` and `q² ≠ -1`, the proton's mean weight
-  differs from a lepton's unless `q` is a root of an explicit polynomial `P`.
+* `proton_differs_*`: for `q² ≠ 1` and `q² ≠ -1`, `dZ_p Z_l ≠ dZ_l Z_p` unless
+  `q` is a root of an explicit polynomial `P`.
   `P_at_one` shows `P(1) = -2`, so `P` is not the zero polynomial.
 
 The ring is any commutative ring; `qi` stands for `q⁻¹` through `q * qi = 1`.
@@ -153,7 +155,8 @@ def s21 : R := q + qi
 def s3d : R := 3 * q ^ 3 + q - qi - 3 * qi ^ 3
 def s21d : R := q - qi
 
-/-- Two words with Schur–Weyl coefficients `(A₁, B₁)` and `(A₂, B₂)` have
+/-- Two words with Schur–Weyl coefficients `(A₁, B₁)` and `(A₂, B₂)` (so, where
+both `Z` are nonzero, equal mean weights exactly when the right side is zero) have
 `dZ₁ Z₂ - dZ₂ Z₁ = (A₁B₂ - A₂B₁)(s₃' s₂₁ - s₃ s₂₁')`. -/
 theorem mean_cross (A1 B1 A2 B2 : R) :
     (A1 * s3d (q := q) (qi := qi) + B1 * s21d (q := q) (qi := qi)) *
@@ -220,7 +223,9 @@ theorem P_at_one : Pe (q := (1 : R)) = -2 ∧ Pmu (q := (1 : R)) = -2 ∧
 
 /-- **The proton can differ.** Over a domain with `2 ≠ 0`, with `q² ≠ 1` and `q² ≠ -1`, if
 `q` is not a root of `P` then the mean label weight of the proton's closure is
-not that of the lepton's: `dZ_p Z_l ≠ dZ_l Z_p`. -/
+not that of the lepton's: the theorem proves `dZ_p Z_l ≠ dZ_l Z_p`, which means
+the mean weights differ wherever both `Z` are nonzero. The electron and tau
+versions follow. -/
 theorem proton_differs_mu [IsDomain R] (h : q * qi = 1) (h0' : (2 : R) ≠ 0)
     (h1 : q ^ 2 - 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (hP : Pmu (q := q) ≠ 0) :
     (1 * s3d (q := q) (qi := qi) + Bp q qi * s21d (q := q) (qi := qi)) *
