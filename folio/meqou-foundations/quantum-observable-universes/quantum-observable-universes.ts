@@ -742,6 +742,7 @@ export default chapter({
         "quantum-integer-peter-weyl",
         "quantum-integer-peter-weyl-proof",
         "categorical-fourier-peter-weyl",
+        "categorical-fourier-peter-weyl-proof",
         "categorical-fourier-transform-unique",
         "categorical-fourier-transform-unique-proof",
       ],
