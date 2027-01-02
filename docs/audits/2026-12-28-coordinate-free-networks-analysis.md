@@ -151,6 +151,25 @@ Both are proved in Lean, in
 [`WordStability.lean`](../../folio/quantum-observable-universe/lean/QOU/Confinement/WordStability.lean).
 The three verdicts in the audit of section 6 change from "depends" to "sound".
 
+## 9. Demand: coefficients or traces
+
+[The demand profile](../../folio/meqou-standard-model/nuclear-interactions/demand-profile.md) of an
+element `x` collects its negative coefficients in the basis `T_w`. Two elements with the same trace
+pairings can have different coefficients, because the trace form on `H_3(q)` has a radical. And a
+stable word can have negative coefficients. For the proton's word `(s0 s1^-1)^3`, with
+`z = q^3/(q^2+1)`, computed in exact rational arithmetic and rounded here:
+
+| `q` | negative coefficients of `T_w` | smallest pairing `tr(T_v x)` |
+|---|---|---|
+| 111/100 | -0.0095 and -0.0437 | 0.3425 |
+| 13/10 | -0.1917 and -0.2817 | 0.4511 |
+
+If demand is read from the pairings, `dem(x) = {(v, tr(T_v x)) : tr(T_v x) < 0}`, then no demand is
+the same as stable, by definition. A vector of pairings is always orthogonal to the radical, so the
+solvability condition of item 3 of
+[knot-operator selection](../../folio/meqou-standard-model/knots-particles-confinement/knot-operator-selection.md)
+always holds. Not decided; the computed demand tables use the coefficients and would change.
+
 ## Status on 2027-01-02
 
 The counts in section 6 are of 2026-12-28. Since then the paper was split into five volumes and
