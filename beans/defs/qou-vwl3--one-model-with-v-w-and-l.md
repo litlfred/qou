@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T09:34:52Z
+updated_at: 2027-01-02T09:41:20Z
 parent: qou-x2v3
 ---
 
@@ -210,3 +210,7 @@ Papers not reachable: arXiv:math/0609002 (Vallette); Backelin-Froberg, Koszul al
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 (Bring worker, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): does Bring's genus-4 canonical ring give 9 and 10 by a rule? NO-GO for every grading. Rule committed first (c3aab7531b1): q-version = graded character. No one-parameter automorphisms (finite Aut); no grading makes the degree-2 Koszul sequence exact with characters [10]_q and [9]_q, since [10]-[9] is not a monomial (Lean QOU.BringsSurface.CanonicalKoszulQIntegerNoGo.diff_ne_monomial); even ch(Sym2) = [10]_q alone is impossible for any grading of a 4-dim space, both conventions. Quantum-matrix torus: q*[3]^2*([3]^2+1) = 105.546 vs q[9][10] = 136.823 at q0; principal grading 104.2 to 120.0. Only the integer coincidence 3g-3 = 2g+1, g(g+1)/2 = 2g+2 at g = 4 survives; no numerator, no division. Not covered: q-versions that are not graded characters (quantum dimensions). Note docs/audits/2027-01-02-bring-canonical-ring-nine-ten.md.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 2 (cusp cells, owner lead '8 from tetrahedra'): note docs/audits/2027-01-02-cusp-cells-nine-ten.md on PR #22776 (head e64725e45dc), rule committed before values. 4_1 canonical decomposition: 2 tetrahedra, 8 cusp triangles, max cusp area = 8*sqrt3/4 exactly — the 8 is invariant. But [9][10] needs two free choices (one strand per 2-cell vs edges 12 / vertices 4; symmetric power) and selecting 4_1 for every charged particle; numerator not derived (cusp shape 2sqrt3 i, twist needs framing). Controls: 5_2 16 cells -> [17][18]; Whitehead 6 squares -> [7][8]; Borromean 12 -> [13][14]; electron closure not hyperbolic -> nothing. Verdict: selected, not derived. Stays open.
