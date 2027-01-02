@@ -38,5 +38,5 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
   - [x] M_R is not fixed by the axioms.
   - [x] Owner tap 2026-12-29 17:17Z "Yes, prepare the page and a PR" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSxo3gFK1tsHqQ7gKW9e978). Pages written in 18f504a95: `def:sm-neutrino`, `prop:sm-neutrino-self-dual`, `prop:sm-no-hidden-label`, `rem:sm-neutrino-scope`; `def:neutrino-knot` keeps the word and is retitled. Lean imported in `QOU.lean`. KG check and paper preflight pass; strangler diff shows only the two missing agreement reviews.
   - [x] 2027-01-02: draft PR #22708 opened from the same branch: pages moved to `folio/meqou-standard-model/sm-one-generation/`, the theorem now takes the Lean structure `Axioms` as its hypothesis, `def:neutrino-knot` gains one sentence and is not retitled. Both propositions passed an independent agreement review.
-  - [ ] The owner reads PR #22708; it stays a draft until the owner's tap.
+  - [x] Owner tap 2027-01-02 01:21Z "Yes, mark it ready"; PR #22708 merged 01:26Z.
   - [x] Lean model with V, W and L together: `axioms_hold` in `StandardModelOfDatum.lean`, on main.
