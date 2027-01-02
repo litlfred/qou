@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T01:53:22.987234+00:00",
-  "commitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
+  "computedAt": "2027-01-02T19:13:58.368971+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "cross_anchor_c3_swing_resolvable",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 6,
   "computation": "qbeta-reeb-sinh-fmap-brane-tower-probe",
   "scriptFile": "qbeta_reeb_sinh_fmap_brane_tower_probe.py",
-  "scriptHash": "2f28ce9cc36c",
-  "scriptCommitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
+  "scriptHash": "24b51923b67c",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -147,5 +147,9 @@
     "interpretation": "A POSITIVE would identify ℓ_3 (the GAP-A-3 brane-tower level) and the f-map simultaneously. A NEGATIVE (no integer ℓ_3 with cross-anchor agreement under these six closed-form f-map candidates) sharpens the open structural question: either the brane-tower index is not a small integer (rational? anchor-dependent?) or the f-map family must extend beyond u^k, h^k, and the cosh/u/h products tested here."
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "q0AnchorReason": "cross-anchor test comparing c3 brane-tower level ell at both q_proton (q_at) and q_muon (q_muon_at)"
 }

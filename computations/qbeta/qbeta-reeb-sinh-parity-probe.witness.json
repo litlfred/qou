@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T02:01:23.922665+00:00",
-  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+  "computedAt": "2027-01-02T19:13:58.696470+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "at_least_one_sinh_candidate_matches_c3_sign",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "qbeta-reeb-sinh-parity-probe",
   "scriptFile": "qbeta_reeb_sinh_parity_probe.py",
-  "scriptHash": "471c1ce12e15",
-  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+  "scriptHash": "0dcc78ce3cbe",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -134,5 +134,9 @@
     "interpretation": "Reeb sinh is the parity-admissible (bar-odd, Lean-proved) Reeb component for c_3. Numerically it matches the c_3 sign but its observable slope is ~1/u³ too small, so it cannot be a direct observable closed form (consistent with #1880). It is a fibre-level source: the ladder inversion supplies the 1/u³ amplification. This is a non-refuted structural lead — the Reeb→fibre-q-difference route is the way to attack the data-blocked recurrence axis structurally."
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "q0AnchorReason": "cross-anchor slope comparison of Reeb sinh scalars vs c3 target at both q_proton (q_at) and q_muon (q_muon_at)"
 }

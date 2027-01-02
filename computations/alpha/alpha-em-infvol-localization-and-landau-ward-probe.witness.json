@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:06:57.549679+00:00",
-  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "computedAt": "2027-01-02T19:13:42.134886+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 45,
   "computation": "alpha-em-infvol-localization-and-landau-ward-probe",
   "scriptFile": "alpha_em_infvol_localization_and_landau_ward_probe.py",
-  "scriptHash": "abfffc6fe71e",
-  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "scriptHash": "d8288c9c077a",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -218,5 +218,9 @@
     }
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475",
+    "muon": "1.10997859564273904668179512938000175270006556102901155697404576999909508142903107715858220812493797382996"
+  },
   "q0AnchorReason": "evaluates infinite-volume localization and Landau-gauge Ward-Takahashi thresholds at both canonical proton and muon q0 pins in q0Comparison"
 }

@@ -28,7 +28,8 @@
   "interprets": "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
   "cites": [
     "references/woronowicz1989",
-    "references/beggs-majid2020"
+    "references/beggs-majid2020",
+    "references/majid1998-braided-reconstruction"
   ],
   "tags": [
     "dirac",

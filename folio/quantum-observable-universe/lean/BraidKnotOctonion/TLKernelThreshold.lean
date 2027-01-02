@@ -107,7 +107,7 @@ noncomputable def markovTower (hq21 : q ^ 2 + 1 ≠ 0) : MarkovTower (q + q⁻¹
       rw [Algebra.algebraMap_eq_smul_one, map_smul, T.tr_one, smul_eq_mul, mul_one]
     rw [← P_incl, ← P_tlE q hq (n + 1) (Fin.last n), ← map_mul, tv_P, tv_P, hT, hT, tlE,
       mul_sub, map_sub, T.tr_markov, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one,
-      map_smul, T.tr_incl, smul_eq_mul, eps]
+      map_smul, T.tr_incl, smul_eq_mul, eps, Ring.inverse_eq_inv']
     simp only [div_eq_mul_inv]
     linear_combination (-(q * T.tr n y)) * mul_inv_cancel₀ hq21
 
@@ -143,7 +143,7 @@ theorem rad_eq_tlKernel_iff (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
         theta q hq n x ∈ tlKernelPulled (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       ∀ k, 3 ≤ k → k ≤ n + 2 → qint (q + q⁻¹) k ≠ 0 := by
   rw [rad_eq_tlKernel_iff_nondegenerate q hq hq21 n,
-    nondegenerate_iff _ (delta_mul_eps q hq hq21) n]
+    nondegenerate_iff _ (delta_mul_eps q q⁻¹ (mul_inv_cancel₀ hq) hq21.isUnit) n]
 
 /-! ## In terms of `q` -/
 

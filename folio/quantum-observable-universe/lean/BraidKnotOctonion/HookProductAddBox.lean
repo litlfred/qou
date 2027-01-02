@@ -110,7 +110,9 @@ theorem level_identity {Q : F} (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → 
     refine hgen ((r + x.2 : ℕ) - (x.1 : ℤ)) (by omega) ?_
     rw [zpow_sub₀ hQ0, zpow_natCast, zpow_natCast, pow_add]
     exact (div_eq_one_iff_eq (pow_ne_zero _ hQ0)).2 (sub_eq_zero.1 h).symm
-  have key := sum_addable_wenzlWeight Q hQ0 hgen hbr (Ne.symm (sub_ne_zero.1 hQ1)) hr
+  have hgenU : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n) := fun n hn =>
+    (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (n : ℤ) (by exact_mod_cast hn.ne')))).isUnit
+  have key := sum_addable_wenzlWeight Q hQ0.isUnit hgenU hbr.isUnit hr
   have hterm : ∀ s : {s : ℕ × ℕ // IsAddableCell μ s},
       wenzlWeight r Q (addCellOrSelf μ s.1) = wenzlWeight r Q μ / (1 - Q ^ r) *
         ((Q ^ s.1.1 - Q ^ r * Q ^ s.1.2) *
@@ -118,7 +120,9 @@ theorem level_identity {Q : F} (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → 
     intro s
     have hs : s.1 ∉ μ.cells := fun h => s.2.1 ((YoungDiagram.mem_cells _).1 h)
     have hH' := hookProd_ne_zero hgen (addCell μ s.1 s.2)
-    rw [addCellOrSelf_of s.2, wenzlWeight, wenzlWeight, schurPrincipal_eq hQ0,
+    rw [addCellOrSelf_of s.2, wenzlWeight, wenzlWeight]
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
+    rw [schurPrincipal_eq hQ0,
       schurPrincipal_eq hQ0, QOU.Mathlib.card_addCell, one_sub_pow_eq_mul_levelBracket,
       show (addCell μ s.1 s.2).cells = insert s.1 μ.cells from rfl, prod_insert hs, pow_succ (1 - Q), pow_succ (levelBracket r Q)]
     have hp := pow_ne_zero #μ.cells hQ1
@@ -128,7 +132,7 @@ theorem level_identity {Q : F} (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → 
         (mul_ne_zero (mul_ne_zero (mul_ne_zero hp hH) (mul_ne_zero hb (mul_ne_zero hQ1 hbr))) hH')]
     ring
   have hw : wenzlWeight r Q μ ≠ 0 := by
-    rw [wenzlWeight, schurPrincipal_eq hQ0]
+    rw [wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv, schurPrincipal_eq hQ0]
     exact div_ne_zero (div_ne_zero hN (mul_ne_zero (pow_ne_zero _ hQ1) hH)) (pow_ne_zero _ hbr)
   have h1r : 1 - Q ^ r ≠ 0 := by
     rw [one_sub_pow_eq_mul_levelBracket]

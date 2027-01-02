@@ -141,12 +141,14 @@ theorem sum_dim_schurElement_rowLens_eq (r n : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
     have hwz : QOU.SchurWeyl.wenzlWeight r Q ν.1
         * QOU.SchurWeyl.levelBracket r Q ^ ν.1.cells.card
         = QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1 := by
-      rw [QOU.SchurWeyl.wenzlWeight]
+      rw [QOU.SchurWeyl.wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv]
       exact div_mul_cancel₀ _ hZn
     rw [hsch, ← hwz, ν.2]
     ring
+  have hgenU : ∀ m : ℕ, 0 < m → IsUnit (1 - Q ^ m) := fun m hm =>
+    (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (m : ℤ) (by exact_mod_cast hm.ne')))).isUnit
   rw [Finset.sum_congr rfl (fun ν _ => hterm ν), ← Finset.sum_mul,
-      QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one Q hQ0 hgen hbr hQ1 n, one_mul,
+      QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one Q hQ0.isUnit hgenU hbr.isUnit n, one_mul,
       WenzlJonesMarkovNormalisation.levelBracket_eq r Q hQ1]
 
 /-- `[r+1]_Q ≠ 0` for `Q > 0`: the level bracket over a nonempty range is a sum of

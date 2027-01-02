@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "d33572b70af019e5c9c2b27e27f80477a9680e70",
         "evidence": "Independent reviewer, 2027-01-02: statement, hypotheses (T), (Z), (R) and proof compared with ten_and_thirty, TubeReduction, local_commute, block, exchange, TriangleSubgroups. Wording of (R), the exchanged-tube case and the finite case corrected afterwards to match Lean; corrections not reviewed again."
+      },
+      {
+        "field_hash": {
+          "md": "df6929955760",
+          "ts": "4190c13e3c45",
+          "lean": "ac44e58d4ef2",
+          "lean_statement": "000bf1e34f8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b2d0af6f2fd28da172d3438aacc0a63b35974a51",
+        "evidence": "Independent review agent 2027-01-02 compared the changed page with ThirtyStrands.braid_labellings: (a), (b) under (R), (c) without hypothesis, agrees. The unchanged parts of (a) and (b) were reviewed in the earlier round of the same day."
       }
     ]
   }
