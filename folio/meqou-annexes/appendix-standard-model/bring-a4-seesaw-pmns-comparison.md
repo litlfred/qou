@@ -24,4 +24,4 @@ At the proton-pinned modulus $q_0 \approx {{ qou.computations.standard_model.see
 | $14$ | $6.936 \times 10^{10}$ | $0.05053$ | $0.04061$ |
 | needed by the measured $\Delta m_{31}^2$ with $m_1 = 0$ \cite{juno2026} | | $0.0501$ | $0.0501$ |
 
-  The exponent $14$ was kept because it comes closest. With the running included it still misses by about a fifth, and every smaller exponent misses by a factor of fifteen or more. So none of the eight versions agrees with the measured splitting, and this conclusion does not depend on which exponent is chosen. It does depend on the Dirac coupling $m_{D,3} = \sqrt{q_0}\,m_\tau$ and on a single heavy neutrino.
+  The exponent $14$ was kept because it comes closest. With the running included it still misses by about a fifth, and every smaller exponent misses by a factor of fifteen or more. So none of the eight versions agrees with the measured splitting, and this conclusion does not depend on which exponent is chosen. It does depend on the Dirac coupling $m_{D,3}$ stated above and on a single heavy neutrino.

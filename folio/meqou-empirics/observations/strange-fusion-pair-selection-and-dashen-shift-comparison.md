@@ -19,7 +19,7 @@ Because $[3]_{q_0}[4]_{q_0} \approx 12.50866587 > 1$, an equal chiral-limit elec
 
 **All fifteen pairs.** The pair $(3, 4)$ was kept because its ratio came closest to the measured one; the two rules of Item 1, lowest channel $[2]$ and highest channel $[6]$, were found afterwards, and nothing in the model requires them. Each pair is therefore a version of the ratio. The table also gives the two other numbers of the paper that are built from $R = [a]_{q_0}[b]_{q_0}$: the quark-mass ratio $m_s/\hat m = 2R - 1$ of [the strange-ratio proposition](#meqou-annexes:prop:strange-ratio-from-kaon-pion-core), and the element $|V_{us}^\star|$ of [the $3 \times 3$ skew-Cayley comparison](#rem:electroweak-unitarity-triangle-comparison).
 
-| pair | channels | $\sqrt{[a]_{q_0}[b]_{q_0}}$ | $m_s/\hat m$ | $|V_{us}^\star|$ |
+| pair | channels | $\sqrt{[a]_{q_0}[b]_{q_0}}$ | $m_s/\hat m$ | $\lvert V_{us}^\star\rvert$ |
 |:--|:--|--:|--:|--:|
 | $(1, 2)$ | $[2]$ to $[2]$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p12.ratio_core | precision: 5 }}$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p12.ms_over_mhat | precision: 4 }}$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p12.V_us_star | precision: 5 }}$ |
 | $(1, 3)$ | $[3]$ to $[3]$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p13.ratio_core | precision: 5 }}$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p13.ms_over_mhat | precision: 4 }}$ | ${{ qou.computations.standard_model.every-version-quark-seesaw-kaon.data.kaon_pion_pair.p13.V_us_star | precision: 5 }}$ |
