@@ -38,10 +38,9 @@ section Ticks
 variable {G ι : Type*} [CommGroup G]
 
 theorem prod_zpow_sum (s : Finset ι) (f : ι → ℤ) (ζ : G) : ∏ i ∈ s, ζ ^ f i = ζ ^ ∑ i ∈ s, f i := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih => rw [prod_insert ha, sum_insert ha, zpow_add, ih]
+  | cons a s ha ih => rw [prod_cons, sum_cons, zpow_add, ih]
 
 /-- **One tick is trivial on every state.** `ω i` is the phase of one tooth of gear `i`, and the line turned by `ζ` makes up for it on one
 strand of each kind. Then it does so on every state with `m i` strands (or antistrands) of each kind. -/
