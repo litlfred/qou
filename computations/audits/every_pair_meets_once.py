@@ -143,6 +143,7 @@ for d in (3, 5):
         n_knots += 1
         if cuts([i for i, _ in th], 5):
             n_full += 1
+            assert d == 3 or min(Counter(w).values()) == 1      # that crossing can be untwisted
             f = alexander(w, d)
             assert sum(f) == 1 and len(f) == 10 - d + 2     # degree 2g of a positive braid
             found.setdefault(f, []).append(w)
@@ -245,4 +246,50 @@ nine = [r for r in permutations(range(6, 10)) if fits(stairs(4, r), t35)]
 print("nine passes with the polynomial of T(3,5), among the 24 tried:", [stairs(4, r) for r in nine][:3])
 assert not any(fits((7,) + r, t35) for r in permutations(range(1, 7)))
 print("no picture with seven passes has it")
+
+
+# 7. Outside closed braids (diagram found by the independent reader). All crossings positive.
+def drawing(code):
+    """code: list of (crossing, over?) along the thread. Faces, loops after smoothing, reduced?"""
+    n = len(code)
+    at = {x: k for k, x in enumerate(code)}
+    # counterclockwise at a positive crossing: over out, under out, over in, under in
+    turn = {}
+    for c in {c for c, _ in code}:
+        o, u = at[c, True], at[c, False]
+        ring = [(o, "out"), (u, "out"), (o, "in"), (u, "in")]
+        for i in range(4):
+            turn[ring[i]] = ring[(i + 1) % 4]
+    far = lambda x: ((x[0] + 1) % n, "in") if x[1] == "out" else ((x[0] - 1) % n, "out")
+    left, faces = set(turn), []
+    while left:
+        x = start = min(left)
+        face = []
+        while True:
+            left.discard(x)
+            face.append(code[x[0]][0])
+            x = turn[far(x)]
+            if x == start:
+                break
+        faces.append(face)
+    seen, loops = set(), 0
+    for k in range(n):                      # smoothing: come in on one strand, go out on the other
+        if k not in seen:
+            loops += 1
+        while k not in seen:
+            seen.add(k)
+            c, o = code[(k + 1) % n]
+            k = at[c, not o]
+    return len(faces), loops, all(len(set(f)) == len(f) for f in faces)
+
+
+word = "2u 1o 0u 3o 6u 0o 4u 5o 7u 4o 1u 8o 9u 2o 5u 7o 3u 6o 8u 9o"
+other = [(int(x[0]), x[1] == "o") for x in word.split()]
+ours = passages(torus(3, 5), 3)
+for name, code in (("T(3,5)", ours), ("the other", other)):
+    faces, loops, reduced = drawing(code)
+    assert faces == 12 and reduced          # 10 - 20 + 12 = 2: it can be drawn on the sphere
+    assert cuts([c for c, _ in code], 5)
+    alternating = all(code[i][1] != code[i - 1][1] for i in range(20))
+    print(name, "loops", loops, "genus", (10 - loops + 1) // 2, "alternating", alternating)
 print("all checks pass")

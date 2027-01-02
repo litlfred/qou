@@ -20,7 +20,7 @@ Owner, 2027-01-02, relayed by the swarm manager: *"and need to use torus knots c
 1. **There is a true map, and not only a count.** The thread of `T(t, 2t-1)` falls by itself into `N = 2t-1` pieces, and every two pieces cross exactly once. This holds for all `t` (Lean).
 2. **It is the edge of a general rule.** `T(p, m)` has `m` such pieces. All pairs meet exactly when `m ≤ 2p-1`, and no pair meets twice exactly when `m ≥ 2p-1` (Lean). So for `m` pieces, `T(t, 2t-1)` has the fewest strands with which everything meets, and nothing is done twice.
 3. **The pieces are not the letters of `V` and `W`.** They are pieces of one thread, all alike. That they number `t + (t-1)` is a count.
-4. **The torus knot follows only with conditions added:** one closed thread, and all crossings of one kind. For five pieces it is then the only result that cannot be drawn with fewer crossings. Without these conditions there are others.
+4. **The torus knot follows only with conditions added:** one thread, drawn as a closed braid, with all crossings of one kind. For five pieces `T(3,5)` is then the only result that cannot be drawn with fewer crossings. Without the braid there are other knots with the same exchange and the same cost.
 5. **9 and 10 come together only for `t = 3`, and no bracket follows.** This does not derive `[9][10]`.
 
 ## 3. The map (P2)
@@ -33,7 +33,7 @@ For `m = 2t-1` each difference mod `m`, up to sign, occurs once. So each pair oc
 
 **Letters?** No, for three reasons.
 - *One thread.* All pieces have the same kind of strand. By S0 a strand does not change from `V` to `W`.
-- *Symmetry.* A turn by one step moves every piece to the next. It respects no division into `t-1` and `t` pieces.
+- *Symmetry.* A turn by one step moves every piece to the next. It is one cycle on the pieces, so it keeps no proper part of them, and no division into `t-1` and `t` pieces.
 - *At each moment* `t` pieces are on the braid and `t-1` are not. This gives the two degrees as numbers, but every piece takes both parts in turn.
 
 **The steps between letters.** With `N` letters of degrees `t-1` and `t` there are `2N-1 = 4t-3` different steps, the crossings of `T(2, 4t-3)`. Here I find only the count. The crossings of that knot are all alike and lie in a circle. The steps lie on a line, with a middle one, zero.
@@ -65,11 +65,14 @@ So the product is still put in. I also have no map from the steps between letter
 | Conditions added | Result |
 |---|---|
 | none | many; for `N` open strands the half twist, which is the known least word |
-| one thread, all crossings of one kind, `N = 5`, ten letters | on 3 strands: 42 words of 682, all of them `T(3,5)`. On 5 strands: 1760 words of 260880, all with the Alexander polynomial of `T(3,4)`, which has a diagram with 8 crossings |
+| one thread, closed braid, all crossings of one kind, `N = 5`, ten letters | on 3 strands: 42 words of 682, all of them `T(3,5)`. On 5 strands: 1760 words of 260880, and in each one letter occurs only once, so a crossing can be untwisted |
 | the same, and the knot has no diagram with fewer crossings | `T(3,5)` only |
+| one thread, all crossings of one kind, but no braid | others (found by the independent reader). One has genus 3 and not 4. Its drawing is alternating with nothing to untwist, so it needs ten crossings |
 | one thread, signs free | others: the diagram of `T(3,5)` with alternating signs has the same pieces and is the knot 10_123 |
 
-Ten letters cannot give a knot on 2 or 4 strands. On 7 or more strands the genus is at most 2, and I did not search there. By genus such a knot is not `T(3,5)`; that it has a diagram with fewer crossings I take from the knot tables, from memory. For `N = 7` and more I made no search of words, so there the uniqueness is open.
+*Other numbers of strands.* A word with ten letters cannot give a knot on an even number of strands, by parity. On 7 or more strands there are at least six kinds of letters. Ten letters are too few to use each twice, so again a crossing can be untwisted. So for closed braids and `N = 5` the list is complete. For `N = 7` and more I made no search of words, and there the uniqueness is open.
+
+*Without the braid.* The reader searched all drawings on the sphere with five pieces and positive crossings. Fifty labelled ones are alternating with nothing to untwist, and none of them is `T(3,5)`. I checked one of them, which is in the script. Perhaps "largest genus" could replace the braid condition. That is not checked.
 
 **By count alone the torus knot is not forced.** Torus knots with `N(N-1)/2` crossings:
 
@@ -80,7 +83,7 @@ Ten letters cannot give a knot on 2 or 4 strands. On 7 or more strands the genus
 
 For even `N` no torus knot has the property of section 3, since `2p-1` is odd. `T(4,5)` has 15 crossings but 5 pieces, and some pairs meet twice.
 
-**"Least" does not choose the conditions.** That all pairs must meet, that the thread is one, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
+**"Least" does not choose the conditions.** That all pairs must meet, that the thread is one, that it runs as a closed braid, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
 
 ## 5. Neighbouring degrees (P4)
 
@@ -108,6 +111,7 @@ The knot needs only that `N` is odd; its number of strands is then `(N+1)/2`. Fo
 
 - Lean: [`QOU/StandardModel/EveryPairMeetsOnce.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/EveryPairMeetsOnce.lean), no `sorry`. That its labels describe the usual diagram of the torus knot is a definition there. The script reads the same labels off the braid word, for `p < 9`, `m < 20`.
 - Script: `computations/audits/every_pair_meets_once.py`, whole numbers only. "All of them `T(3,5)`" is shown by braid moves, not by the polynomial alone.
+- An earlier version of this note said that `T(3,5)` is the only result for one thread with crossings of one kind. That was too wide. I had searched closed braids only.
 - A first run of the search counted words that leave a strand untouched. Those close to links. They are removed.
 - The letters of `V` and `W` are counted with the line as 1, as the manager asked.
-- **Literature.** Crossing number and genus of torus knots: standard (Murasugi 1991), from memory. Petal number: E.-K. Lee and S.-J. Lee, *Petal grid diagrams of torus knots*, J. Knot Theory Ramifications (2023), [doi 10.1142/S0218216523500992](https://doi.org/10.1142/S0218216523500992), [arXiv 2310.19486](https://export.arxiv.org/abs/2310.19486), Theorem B and Corollary 4.10, read in the arXiv version. Cited from there: H. Kim, S. No, H. Yoo, J. Knot Theory Ramifications 31 (2022) 2250096, Theorem 1; Z. Nie, *Petal diagram for simple braids* (arXiv, 2023), who has Theorem B independently; C. Adams and others, *Knot projections with a single multi-crossing*, J. Knot Theory Ramifications 24 (2015) 1550011; lower bound by N. Kuiper's superbridge index, Math. Ann. 278 (1987) 193-210. That 10_123 is the closure of the alternating word, and that it needs ten crossings: knot tables, from memory. I found no source for "every pair of pieces meets once" (one search); it is easy, so it may well be known.
+- **Literature.** Crossing number and genus of torus knots: standard (Murasugi 1991), from memory. Petal number: E.-K. Lee and S.-J. Lee, *Petal grid diagrams of torus knots*, J. Knot Theory Ramifications (2023), [doi 10.1142/S0218216523500992](https://doi.org/10.1142/S0218216523500992), [arXiv 2310.19486](https://export.arxiv.org/abs/2310.19486), Theorem B and Corollary 4.10, read in the arXiv version. Cited from there: H. Kim, S. No, H. Yoo, J. Knot Theory Ramifications 31 (2022) 2250096, Theorem 1; Z. Nie, *Petal diagram for simple braids* ([arXiv 2310.09569](https://export.arxiv.org/abs/2310.09569)), who has Theorem B independently; C. Adams and others, *Knot projections with a single multi-crossing*, J. Knot Theory Ramifications 24 (2015) 1550011; lower bound by N. Kuiper's superbridge index, Math. Ann. 278 (1987) 193-210. That 10_123 is the closure of the alternating word: knot tables, from memory. That an alternating drawing with nothing to untwist has the least number of crossings: Kauffman, Murasugi, Thistlethwaite (1987), from memory. I found no source for "every pair of pieces meets once" (one search); it is easy, so it may well be known.
