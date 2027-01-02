@@ -6667,6 +6667,7 @@ import QOU.QBeta.ClaspTrace
 import QOU.QBeta.HabiroDigitExpansion
 import QOU.QBeta.LadderKernelConstraints
 import QOU.QBeta.QDifferenceLadder
+import QOU.QGeometricLanglands.DqModule
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QGeometricLanglands.BringTwistedAveragesVanish
 import QOU.QuantumGroup.BringSharedCircle

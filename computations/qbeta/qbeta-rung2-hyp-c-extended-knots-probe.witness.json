@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T20:04:49.365356+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T14:18:39.287413+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "trefoil_cubic_taylor_equals_9",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 376,
+  "durationMs": 195,
   "computation": "qbeta-rung2-hyp-c-extended-knots-probe",
   "scriptFile": "qbeta_rung2_hypC_extended_knots_probe.py",
   "scriptHash": "2565078124a7",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
