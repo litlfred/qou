@@ -20,7 +20,8 @@
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
     "papers/meqou-standard-model/blocks/prop-simplicial-jm4-topological-regime-boundary",
-    "papers/meqou-foundations/blocks/def-aether-parameter"
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement",
   "cites": [

@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import CompactQuantumMetrics.OqSU2Dualizing
@@ -4801,6 +4802,7 @@ import QOU.FluidDynamics.ModalEstimates
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.PlaneFieldCalculus
 import QOU.FluidDynamics.PolynomialQuantumStress
+import QOU.FluidDynamics.PressureTwoBraids
 import QOU.FluidDynamics.QIntSquareBounds
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
@@ -7137,6 +7139,7 @@ import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
+import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
