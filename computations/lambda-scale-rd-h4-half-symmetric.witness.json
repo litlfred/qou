@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T07:30:47.326140+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T16:13:23.266946+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "h4_stab_transposition_characters_at_q1",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1087,
+  "durationMs": 1657,
   "computation": "lambda-scale-rd-h4-half-symmetric",
   "scriptFile": "lambda_scale_rd_h4_half_symmetric.py",
   "scriptHash": "261042847fc1",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
