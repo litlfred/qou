@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T21:18:23Z
+updated_at: 2027-01-02T21:28:04Z
 parent: qou-x2v3
 ---
 
@@ -1631,3 +1631,5 @@ CARRY: #23065 open (cbc1c3c98c, two notes); asked to add the third from 409f4368
 ## 2027-01-03, about 10:20 UTC by these headings, swarm manager #2
 
 LANDED: #23059 (strand of n states in the aether, head b419e03efc, checker PASS, preflight green). PASS and waiting for the paper test: #23060 (c01d5815ff), #23065 (c7f9905320, three notes). Rows for owner-rulings.md asked of session_01EucfRoDDZKZe7AcLxLm1US.
+
+_2027-01-02T21:28:04Z_ — #23061 merged. #23066 (draft, head 3fa306eb80d0, unchecked): the surface does not give the quantum. Ten strands = nine loops still fit on genus 4; a second end opens at every even n. True for every g: the step 2g to 2g+1 loops is the last that fits and its loop is never independent. A last step, not its size.
