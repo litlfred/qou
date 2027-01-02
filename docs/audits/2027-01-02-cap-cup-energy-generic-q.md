@@ -4,7 +4,10 @@ Date: 2027-01-02. Thread "Derive the 12 in the proton mass formula".
 Follows `2027-01-02-cap-cup-energy-one-nucleon.md` (PR 23042, which is stated
 at `q = 1`). The readings of a turn as an energy are those of the bond
 thread's note `2027-01-02-what-tells-two-neutrons-from-the-deuteron.md`
-(branch `claude/energy-from-the-vacuum-2027-01-02`). None is picked here.
+(on the bond thread's branch `claude/energy-from-the-vacuum-2027-01-02`, not in
+this tree). None is picked here. In this note A1 is `|log_q t|`, A2 is
+`φ(t) = |t - 1|`, A3 is `|t⁻¹ - 1|`, A4 is `t + t⁻¹ - 2`, and A5 is one turn for
+the whole nucleon.
 
 Lean: `QOU/MassTheory/ArcEnergyGenericQ.lean` (standard axioms only). Exact
 scripts: `computations/probes/cap_cup_energy_generic_q/`.
@@ -23,7 +26,7 @@ the other.
 - **It fails** for readings that see the direction of a turn, such as A2
   (`|t - 1|`) and A3 (the same with the clock reversed). Then the energy per
   state has a part that depends on the word, and the proton differs from each
-  lepton at every `q > 1` except at most finitely many.
+  lepton at every `q > 1` except at most finitely many (the roots of `P` and of the proton's `Z`).
 - **It still gives no 12.** That part is a function of `q` that vanishes at
   `q = 1`. It is not a constant. It can equal `-12 m_e` only at a chosen `q`
   with a chosen unit and strength, and choosing those to get 12 would be
@@ -48,7 +51,7 @@ For a reading `φ` of the arc's turn `t`, we have `f(0) = φ(q⁻¹)` and
 | A1, size of the exponent | 1, 1 | none |
 | A4, `t + t⁻¹ - 2` | `q + q⁻¹ - 2` twice | none |
 | A2, `|t - 1|` | `1 - q⁻¹`, `q - 1` | `(q + q⁻¹ - 2)/2` times `H` |
-| A3, clock reversed | `q - 1`, `1 - q⁻¹` | `-(q + q⁻¹ - 2)/2` times `H` |
+| A3, clock reversed, `φ(t) = |t⁻¹ - 1|` | `q - 1`, `1 - q⁻¹` | `-(q + q⁻¹ - 2)/2` times `H` |
 | A5, one turn for the whole nucleon | not an arc energy | — |
 | C1, C2, colour | a nucleon's colour turn is 1 (bond note) | — |
 
@@ -56,7 +59,9 @@ For a reading `φ` of the arc's turn `t`, we have `f(0) = φ(q⁻¹)` and
 
 The weight operator `H` on `V^⊗n` commutes with the braiding, and the arc
 weights are `q^H` (`thm:braid-closure-quantum-trace`). So the mean weight over
-the states of a closure is `dZ/Z` at `t = q`, with `Z(t) = Tr(t^H ρ(β))` and
+the states of a closure is `dZ/Z` at `t = q`. This is a mean with the
+state-sum weights, which can be negative (a `σ⁻¹` brings in `-(q - q⁻¹)`), and it
+is defined where `Z ≠ 0`. Here with `Z(t) = Tr(t^H ρ(β))` and
 `dZ = t ∂_t Z`.
 
 On three strands, quantum Schur–Weyl duality (Jimbo 1986) gives
@@ -65,7 +70,7 @@ On three strands, quantum Schur–Weyl duality (Jimbo 1986) gives
 representation of `H₃`. This split is checked exactly for the four words by
 `arc.py`. It is not proved in Lean.
 
-- Two words have the same mean weight exactly when
+- Where `Z₁ Z₂ ≠ 0`, two words have the same mean weight exactly when
   `(A₁B₂ - A₂B₁)(s₃' s₂₁ - s₃ s₂₁') = 0` (`mean_cross`).
 - The second factor is `2 (q² - 1)(q² + 1)³ / q⁴` (`W_eq`). It is zero only at
   `q² = 1`, which is why everything agrees at `q = 1`.
@@ -83,8 +88,10 @@ representation satisfies the Hecke and braid relations, `S0_hecke`,
 | proton `(σ₀σ₁⁻¹)³` | `1` | `-(q¹² - 3q¹⁰ + 3q⁸ - 4q⁶ + 3q⁴ - 3q² + 1)/q⁶` |
 
 - **The proton differs** (`proton_differs_e`, `_mu`, `_tau`). Over a domain
-  with `2 ≠ 0` and `q² ≠ ±1`, the proton's mean weight differs from the
-  lepton's unless `P(q) = 0`, for an explicit polynomial `P` with `P(1) = -2`
+  with `2 ≠ 0` and `q² ≠ ±1`, `dZ_p Z_l ≠ dZ_l Z_p` unless `P(q) = 0`. Where
+  both `Z` are nonzero this says that the mean weights differ. The proton's `Z`
+  has a root near 1.659, where its mean weight has a pole. The polynomial `P`
+  is explicit, for an explicit polynomial `P` with `P(1) = -2`
   (`P_at_one`).
 - The only roots of `P` above 1 are near 1.515 (electron), 1.613 (muon) and
   1.613 (tau), found numerically outside the proof. So for
@@ -98,8 +105,9 @@ representation satisfies the Hecke and braid relations, `S0_hecke`,
   functions of `q`, and both vanish at `q = 1`. For A2 the first factor is
   `(q + q⁻¹ - 2)/2`, of order `h²` with `h = ln q`, and the mean weight is of
   order `h`. So the difference between proton and lepton is of order `h³`.
-- A function that vanishes at `q = 1` and is not zero is not constant. So it
-  is not the `q`-independent `-12 m_e`.
+- Its size in units of `m_e` is not fixed by the model. It needs a unit and a
+  strength, and as `q → 1` it vanishes like `h³`. A fixed `-12 m_e` would need
+  those chosen from the target, which is fitting.
 - It could equal `-12 m_e` at one `q`, in a unit chosen for that purpose. With
   A2 at `q` near 1.11 the proton's total is lower than the muon's by about
   `0.0018` units, computed numerically outside the proof. Matching that to
