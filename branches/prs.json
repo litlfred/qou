@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T17:02:33Z",
- "generatedBy": "preview-index.yml run 53328579935",
+ "generatedAt": "2027-01-02T17:05:35Z",
+ "generatedBy": "preview-index.yml run 53328914517",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,36 @@
  },
  "prs": [
   {
+   "number": 22979,
+   "title": "Neutrino mixing: the framing is free, pages show all twelve versions (owner tap)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a67c3165aa263e7e3acee40ae8f5064f130d9de5",
+   "branch": "claude/neutrino-framing-choice-2027-01-02",
+   "updatedAt": "2027-01-02T17:04:02Z",
+   "createdAt": "2027-01-02T17:04:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22969,
+   "title": "T(2,9), T(3,5) and the folding of tetrahedra: equal numbers, no map (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "82fcbb7e7cbc6fa6bfc1c55441b0293cf605b527",
+   "branch": "claude/torus-knots-and-tetrahedral-folding-2027-01-02",
+   "updatedAt": "2027-01-02T17:02:55Z",
+   "createdAt": "2027-01-02T16:48:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
    "number": 22978,
    "title": "Preview index: run twice an hour, so the main site publish can get its push in",
    "stage": "ready",
@@ -72,21 +102,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
-   }
-  },
-  {
-   "number": 22975,
-   "title": "Light counts crossings, and the two knots for a general datum",
-   "stage": "draft",
-   "labels": [],
-   "head": "0aa5bece26b250efae338cd7f6757398f4575c4c",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T17:02:19Z",
-   "createdAt": "2027-01-02T16:56:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -115,18 +130,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22973,
-   "title": "Dual networks: time on a line, Thomson, resistances and duality, far field (note, check, Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8e423863aad6f71718127d171fa740b2157393d8",
-   "branch": "claude/dual-networks-lean-2027-01-02",
-   "updatedAt": "2027-01-02T16:59:33Z",
-   "createdAt": "2027-01-02T16:54:18Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22783,
@@ -230,18 +233,6 @@
    }
   },
   {
-   "number": 22974,
-   "title": "Which one-nucleon operators from the paper give the closures (Lean and audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9157dd6e180cf10ee852c12e395852309a2142d4",
-   "branch": "claude/one-nucleon-operator-2027-01-02",
-   "updatedAt": "2027-01-02T16:54:57Z",
-   "createdAt": "2027-01-02T16:54:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21352,
    "title": "Particle words: turns, photon vertices, and antiparticles",
    "stage": "draft",
@@ -258,18 +249,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
    },
    "preview": "claude-project-thread-5nyo59"
-  },
-  {
-   "number": 22969,
-   "title": "T(2,9), T(3,5) and the folding of tetrahedra: equal numbers, no map (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bff17ff58eca4b88708deed10a0060987a041c6f",
-   "branch": "claude/torus-knots-and-tetrahedral-folding-2027-01-02",
-   "updatedAt": "2027-01-02T16:48:38Z",
-   "createdAt": "2027-01-02T16:48:38Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21410,
