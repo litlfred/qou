@@ -183,4 +183,16 @@ theorem trace_dirac_fourth (d d' : A)
 
 end FourthPower
 
+/-- **Exterior leg against symmetric leg for a q-doublet.** With `q · qi = 1` and the cleared
+q-integers `q^n − qi^n` (that is, `(q − qi)·[n]`), the recursion
+`[n+1] − [2]·[n] + [n−1] = 0` holds. It is the coefficient form of `λ₋ₜ(V)·σₜ(V) = 1` for the
+doublet, `(1 − [2] t + t²)·Σ_N [N+1] tᴺ = 1`. So the graded exterior sum is the inverse of the
+graded symmetric sum, and its logarithm is minus the other's. -/
+theorem koszul_doublet_recursion {R : Type*} [CommRing R] (q qi : R) (h : q * qi = 1) (n : ℕ) :
+    (q ^ (n + 2) - qi ^ (n + 2)) - (q + qi) * (q ^ (n + 1) - qi ^ (n + 1)) + (q ^ n - qi ^ n) = 0 := by
+  have e1 : (q + qi) * q ^ (n + 1) = q ^ (n + 2) + q ^ n * (q * qi) := by ring
+  have e2 : (q + qi) * qi ^ (n + 1) = qi ^ (n + 2) + qi ^ n * (q * qi) := by ring
+  rw [h] at e1 e2
+  linear_combination (-1 : R) * e1 + e2
+
 end QOU.BraidsAndKnots.TwistedDiracPlaquette

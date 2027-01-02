@@ -10,8 +10,8 @@ Owner, 2027-01-02, relayed by swarm manager #2: *"keep working the D^4 and twist
 
 ## 2. Lead A: composing steps
 
-- **The book's step in 𝒟 is exponential.** The heat kernel (`q-heat-kernel-spectral-decomposition`) solves ∂ₜu = −Δu exactly, u(t) = Σ_λ e^{−μ_λ t} e_λ u₀. For an exponential step, log U^n = −nt𝒟² exactly: composing steps gives **no** 𝒟⁴ in the connected (logarithmic) part. The truncated step U = 1 − t𝒟², which would give C(n,2)t²𝒟⁴ in Uⁿ and −nt²/2·𝒟⁴ in log Uⁿ, is not a definition of the book. The book's other step, the ordered wave step `wave-step`, S(f, g) = (1 + fσ₀)(1 + gσ₁), is linear in the crossings of H₃(q), not a step in 𝒟. **Refuted at scope (a)** as a route to 𝒟⁴ from composition.
-- **What survives in another form.** The *trace* of the heat kernel, tr e^{−t𝒟²} = tr 1 − t·tr 𝒟² + (t²/2)·tr 𝒟⁴ − …, does contain 𝒟⁴, with its coefficient fixed by t relative to 𝒟². But tr e^{−t𝒟²} is a spectral action, not the book's canonical action. Using it would be a change of action, with one number t, and it would not keep `categorical-hamiltonian` as it is. Recorded, not proposed.
+- **No step in 𝒟 is defined on the pages cited. CORRECTED after the independent read.** The first version said that "the book's step in 𝒟 is exponential", citing `q-heat-kernel-spectral-decomposition`. That page is not about 𝒟: its Δ is the content-Casimir element of the Hecke algebra H_n(q), not 𝒟². The book's ordered wave step `wave-step`, S(f, g) = (1 + fσ₀)(1 + gσ₁), uses each crossing at most once; it contains fg·σ₀σ₁, so it is not linear in the crossings. It is also a step in H₃(q), not in 𝒟. The truncated step U = 1 − t𝒟², which would give C(n,2)t²𝒟⁴ in Uⁿ and −nt²/2·𝒟⁴ in log Uⁿ, is not a definition of the book either. **So lead A has no step in 𝒟 to compose, and it is refuted at scope (a).**
+- **What survives in another form.** For an operator 𝒟, the trace of its heat kernel, tr e^{−t𝒟²} = tr 1 − t·tr 𝒟² + (t²/2)·tr 𝒟⁴ − …, does contain 𝒟⁴, with its coefficient fixed by t relative to 𝒟². But tr e^{−t𝒟²} is a spectral action, not the book's canonical action. Using it would be a change of action, with one number t, and it would not keep `categorical-hamiltonian` as it is. Recorded, not proposed.
 
 ## 3. Lead B: an auxiliary field
 
@@ -19,6 +19,8 @@ Owner, 2027-01-02, relayed by swarm manager #2: *"keep working the D^4 and twist
 - **Refuted at scope (a): it needs new terms.** The canonical action has tr 𝒟² with coefficient 1 and the gravity summand q·tr(R_∫) linear in R_∫. It has no term tr(s𝒟²) with an endomorphism s, and no −a·tr(s²). With s = R_∫ one would need tr(R_∫𝒟²) and −a·tr(R_∫²), neither of which is on a page. With s the Higgs datum of N73 one would need the same two terms. So the lead requires a new term and a new number a.
 
 ## 4. Lead C: the curvature in the fourth power of the book's Hodge–Dirac operator
+
+**Scope (added after the independent read).** Everything in this section is about the Hodge–Dirac operator of a cell complex. The action uses another operator, 𝒟_∇ = q⁻¹∇ + ħ_q ι_ξ∇ in End(A), for which tr 𝒟² contains q⁻² t(X²), which is linear in the curvature when X² is read as the curvature, and no grading makes it vanish. **No page identifies the two operators.** This is the same mismatch as §0, point 5 of PR #22791.
 
 The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac operator of the Hodge pair on (X₀ ⊕ X₂) ⊕ X₁, with no condition on d₁d₀. Its square has the even part L = Δ₀ ⊕ Δ₂ + F + F′, with the curvature F = d₁d₀ : X₀ → X₂ and the cocurvature F′ = δ₀δ₁ : X₂ → X₀. The page itself calls the curvature block "the cellular form of Clifford multiplication by the curvature 2-form".
 
@@ -28,13 +30,21 @@ The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac op
 - **The plaquette.**
   - `twisted-plaquette-curvature` shows that for phases u_i on the edges of a face, the face map of the twisted coboundary is (H − 1)φ(v₀), with H the holonomy round the face.
   - With the codifferential taken as the adjoint (δ = d̄ᵗ) and unit phases (ū u = 1), F′ = F̄ᵗ. Then τ(F′F) = Σ_faces (H − 1)‾(H − 1) = Σ_faces (2 − H − H̄) (`wilson_face`).
-  - **So tr 𝒟⁴ contains 4·Σ_faces(2 − 2 Re H_face), the Wilson plaquette action of U(1) lattice gauge theory, with coefficient 4, fixed** (2 from the even part, 2 from the odd part). The first version said 2; that counted the even part only.
+  - **So tr 𝒟⁴ contains 4·Σ_faces(2 − 2 Re H_face), the Wilson plaquette action of U(1) lattice gauge theory, with coefficient 4** (2 from the even part, 2 from the odd part). The first version said 2; that counted the even part only.
+  - **Conditions.** This holds for abelian phases, for δ taken as the conjugate transpose of d (a choice of inner product: every cell has weight 1), and, for the rest 2τ((dd′)²) to be free of holonomies, on a complex with no edge from a vertex to itself, no two vertices joined by two edges, no face using an edge twice, and no two faces sharing two edges. The coefficient 4 is fixed only with the inner-product choice. The step from τ(F′F) to the sum over faces is prose, not Lean. The independent read confirmed the factor 4 numerically, with random phases, on the tetrahedron boundary and on a 3 × 3 torus, where tr 𝒟⁴ − 4Σ(2 − 2 Re H) is constant (192 and 720).
   - The page is stated over a commutative ring, i.e. for abelian phases. The non-abelian case needs matrix phases and is not covered.
 - **Triangles.** The walk behind τ(F′F) is vertex → edge → face → edge → vertex, four steps of d and δ, whatever the number of edges of the face. So a triangulation has its first face term at order four, not six.
 - **Consequence for the gap.** Lead C answers *where* a term quadratic in the curvature sits: exactly in tr 𝒟⁴, as the Wilson action, with nothing at order two. It does not put tr 𝒟⁴ into the action. The question of bean qou-nt09, "F∧⋆F at order two", therefore has the answer **no at order two, yes at order four** for this operator.
 - **Not shown.** The remaining term 2τ((dd′)²) is independent of the holonomies only when no two vertices are joined by two edges and no two faces share two edges. That is a remark, not proved here. The exact computations of swarm manager #2 on one face and on a tetrahedron are consistent with it.
 
-## 5. A fourth lead, from the state coupling (not in the coordinator's list; to pursue)
+## 5. A fourth lead, from the state coupling (not in the coordinator's list)
+
+**CORRECTED after the independent read: the expansion below does not give a second-order term, and its factor ½ should be 1. It is kept for the record; §8 is the computation.** Four problems:
+- **(a) It is not second order near the flat connection.** On a torus, Δ₀ and Δ₂ lose their zero modes only through the holonomies, so their inverses grow as F′F shrinks. The checker reports that τ(Δ₀⁻¹F′Δ₂⁻¹F) stays near 1.85 while Σ(2 − 2 Re H) falls from 3.3 to 0.005. So it is of order zero, not two. I report these numbers from the checker; I did not reproduce them.
+- **(b) The Laplacians depend on the holonomies too.** log det Δ₀ goes from 9.3 to 2.7 over the same range, so the Laplacians' own determinants are part of the response.
+- **(c) With Euler characteristic ≠ 0, det 𝒟 = 0 for every connection.** On the tetrahedron boundary the even part has dimension 8 and the odd part 6, so "Laplacians invertible" cannot apply. A pseudo-determinant is needed, as §8 uses.
+- **(d) The factor.** det 𝒟² = det(even)·det(odd), and the two agree when 𝒟 is invertible. So log|det 𝒟| carries factor 1 on the even part, not ½.
+
 
 - **The mechanism.** Integrating the state out of ⟨ψ, 𝒟ψ⟩ gives det 𝒟, i.e. an effective term −log det 𝒟 = −½ log det 𝒟². For the even part, the Schur determinant formula gives det L = det Δ₂ · det(Δ₀ − F′Δ₂⁻¹F) exactly, when the Laplacians are invertible. So −½ log det L contains +½·τ(Δ₀⁻¹F′Δ₂⁻¹F) at second order in F.
   - This is a Wilson-type term, positive when Δ is positive and F′ = F̄ᵗ.
@@ -47,10 +57,10 @@ The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac op
 
 ## 6. Verdict
 
-- **Lead A.** Refuted as composition, because the book's step is exponential. It survives only as a change of action to the heat-kernel trace.
+- **Lead A.** Refuted at scope (a): no step in 𝒟 is defined on the pages cited. A heat-kernel trace would be a change of action.
 - **Lead B.** Refuted at scope (a): it needs new terms.
-- **Lead C.** Proved. The curvature is absent from tr 𝒟² and appears in tr 𝒟⁴ exactly as 4 × the Wilson plaquette action, for abelian phases. It locates the Yang–Mills term but does not derive tr 𝒟⁴ in the action.
-- **Lead D.** The induced term from the state coupling would give a Wilson-type term with coefficients fixed by the Laplacians and without changing the action. It is the one lead that could meet all of §1, pending an owner ruling on whether integrating out the state is admissible. **No coupling was evaluated.**
+- **Lead C.** Proved **for the Hodge–Dirac operator of a complex**: the curvature is absent from tr 𝒟² and appears in tr 𝒟⁴ as 4 × the Wilson plaquette action, for abelian phases, unit cell weights and the combinatorial conditions of §4. No page identifies this operator with 𝒟_∇. It locates the Yang–Mills term but does not derive tr 𝒟⁴ in the action.
+- **Lead D.** **Open.** The §5 expansion does not give a second-order term. The exact computation of §8 gives one on the tetrahedron boundary, with the coefficient 1/16, and a non-local one on the cup-and-cap double. On complexes where zero modes lift, the torus for instance, the response is not analytic, and a mass or a removal of modes enters. **No coupling was evaluated.**
 
 
 ## 7. Lead D: rule (committed before any number)
@@ -77,7 +87,7 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 - 𝒟 = d + d†, and W = ½ log det′(𝒟²) = log|det′ 𝒟|, the exterior reading.
 - The second-order kernel is computed by polarization at step t = 10⁻¹².
 
-**Zero modes.** At the flat connection 𝒟 has two zero modes on both complexes. At small flux they stay exactly zero (below 10⁻³⁶ in units of t²); they are not lifted. So W is analytic. With a mass, the m² → 0 limit (m² = 10⁻², 10⁻⁴, 10⁻⁶) converges to the value with the zero modes dropped. **The zero-mode treatment needs no free number on these complexes.**
+**Zero modes.** At the flat connection 𝒟 has two zero modes on both complexes. At small flux they stay exactly zero (below 10⁻³⁶ in units of t²); they are not lifted. So W is analytic. With a mass, the m² → 0 limit (m² = 10⁻², 10⁻⁴, 10⁻⁶) converges to the value with the zero modes dropped. **The zero-mode treatment needs no free number on these two complexes.** This is not general: on a torus (χ = 0) the independent read finds zero modes that lift through the holonomies (§5 a, b), and there W is not analytic and a mass or a removal of modes enters.
 
 **Tetrahedron boundary (S²: 4 vertices, 6 edges, 4 faces).**
 - The second-order kernel in the edge phases is exactly −(1/16)·BᵀB, with B the face–edge incidence (flux θ_f = (Bα)_f); the residual is 4·10⁻²⁶.
@@ -97,3 +107,17 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 - **Charges.** For a module E = ⊕_s E_s of charges r_s, abelian phases u ↦ u^{r_s} and log det factorises, so the coefficient becomes (1/16)·Σ_s r_s² on the tetrahedron boundary. So the charges enter as tr r², with the factor 2 of reading A against reading B (§9 of PR #22791). This is stated from the factorisation, not computed.
 
 **Not done.** No comparison with a measured coupling. Non-abelian holonomies were not computed. Larger complexes were not computed: those would decide locality away from the forced symmetry of the tetrahedron.
+
+
+## 9. The Koszul bicomplex with two photons (owner: "koszul bicomplkex two phtoons with tiwsted dirac operator says what?")
+
+**Rule (committed with this section, before any value).** The claims below are the coordinator's first answer, checked here. No value is computed or compared.
+
+1. **Two photons is the order of the coupling.** The response to one photon is tr r, which is 0 on the matter object; to two photons it is tr r², the second variation in the twist. This is correct by definition: the coupling is the second variation (§8).
+2. **On the exterior leg the twist acts by wedge and contraction,** with a∧b + b∧a = 0 and a∧ι_b + ι_b a∧ = ⟨a, b⟩. So two photons enter the square only through the scalar ⟨a, b⟩, a contact term, and there is no a∧a self-coupling. For an abelian phase the curvature is da only. This is consistent with lead C, where the abelian curvature enters through F = d² alone. For W and colour, a∧a survives.
+3. **The full bicomplex S^p ⊗ Λ^q gives no response.** It is exact in positive total degree, so for every n > 0 the alternating sum Σ_q (−1)^q ch(S^{n−q} ⊗ Λ^q) vanishes as a character, and so does every derivative of it, including tr r². The symmetric leg cancels the exterior leg. Correct.
+4. **Hence the response comes from one leg only:** the even exterior object of S2, without its symmetric partners. tr r² is then fixed by the charges. What remains free is the complex and the scale, as in §8.
+
+**The coordinator's question: is the exterior determinant minus the log of the symmetric one?**
+- As generating functions in a degree variable t, yes: exactness gives λ₋ₜ(V)·σₜ(V) = 1. For the q-doublet this is (1 − [2]t + t²)·Σ_N [N+1]tᴺ = 1, whose coefficient form is the recursion [n+1] − [2][n] + [n−1] = 0 (`koszul_doublet_recursion`, Lean, over any commutative ring). So log λ₋ₜ = −log σₜ.
+- **Convergence.** The symmetric series Σ_N [N+1]tᴺ = 1/((1 − qt)(1 − q⁻¹t)) converges for |t| < q⁻¹ when q > 1. So q does not regulate the series by itself: a degree weight t with t < q⁻¹ is needed, and choosing t is a further datum. If the book fixes a degree weight (for instance a Planck factor), the response would become a definite function of q. I found no page that does. The book's weighting "𝒟² = r^{N−1}[N]" was not located, so it is not used here.
