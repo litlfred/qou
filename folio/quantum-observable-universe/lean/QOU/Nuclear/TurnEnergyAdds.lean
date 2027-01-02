@@ -9,16 +9,17 @@ set_option autoImplicit false
 /-!
 # Which function of a turn is an energy, if energies of independent pieces add
 
-Pieces that do not meet have the product of their turns as their turn. If the energy is a function `f` of the turn and the energies of
-such pieces add, then `f (x y) = f x + f y`.
+Assumed, not proved: the energy of separate pieces is a function `f` of the product of their turns. If energies add, then
+`f (x y) = f x + f y`.
 
-* `label_one`: eight pieces of label one half have the same turn as three pieces of label one (`a ^ 8 = b ^ 3`), so `3 f b = 8 f a`.
-  The energy is the exponent up to its unit.
-* `inverse_pair`: pieces with inverse turns have opposite energies. `never_below`: if no energy is below zero, all are zero.
+* `zpow_mul`: on the powers of one turn `g`, `f` is the exponent times `f g`.
+* `label_one`: if `a ^ 8 = b ^ 3`, then `3 f b = 8 f a`. The turns of label one half and label one satisfy this.
+* `inverse_pair`: inverse turns have opposite energies. `inverse_zero`: if neither is below zero, both are zero.
+  `never_below`: if `f` is at least zero on the whole group, it is zero.
 * `difference_defect`, `backward_defect`: the forward and the backward difference do not add, and the defects are exact.
-* `forward_favours`, `backward_favours`: the two differences order a turn and its inverse in opposite ways.
-* `gains`: with the two labels apart and `3 a₂ = 8 a₁`, `3 b₂ = 8 b₁`, three times the gains. `neutrons_iff`: two neutrons do not
-  bind exactly when `3 b₁ ≤ a₁`.
+* `forward_favours`, `backward_favours`: the sizes of the two differences order a turn and its inverse in opposite ways.
+* `gains`: with an energy for each label, `3 a₂ = 8 a₁` and `3 b₂ = 8 b₁`, three times the gains. The two labels may have different
+  functions, of any sign. `neutrons_iff`: two neutrons gain nothing exactly when `3 b₁ ≤ a₁`.
 -/
 
 namespace QOU.Nuclear.TurnEnergyAdds
@@ -50,6 +51,21 @@ theorem inverse_pair {f : G → R} (h : Adds f) {x y : G} (hxy : x * y = 1) : f 
   have := h x y
   rw [hxy, one_zero h] at this
   linear_combination -this
+
+theorem zpow_mul {f : G → R} (h : Adds f) (g : G) (n : ℤ) : f (g ^ n) = n * f g := by
+  cases n with
+  | ofNat n => simpa using pow_mul h g n
+  | negSucc n =>
+    have a := inverse_pair h (inv_mul_cancel (g ^ (n + 1)))
+    rw [pow_mul h] at a
+    rw [zpow_negSucc, a]
+    push_cast [Int.negSucc_eq]
+    ring
+
+theorem inverse_zero [LinearOrder R] [IsStrictOrderedRing R] {f : G → R} (h : Adds f) {x y : G} (hxy : x * y = 1)
+    (hx : 0 ≤ f x) (hy : 0 ≤ f y) : f x = 0 ∧ f y = 0 := by
+  have a := inverse_pair h hxy
+  constructor <;> linarith
 
 theorem never_below [LinearOrder R] [IsStrictOrderedRing R] {f : G → R} (h : Adds f) (h0 : ∀ x, 0 ≤ f x) (x : G) :
     f x = 0 := by

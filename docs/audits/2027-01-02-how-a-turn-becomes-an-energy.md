@@ -24,73 +24,74 @@
 
 ## 2. Results in short
 
-1. **The function is not free if energies of independent pieces add.** The paper states this rule for trace ratios. Applied to turns it leaves only the exponent, up to one unit. So neither |t − 1| nor |1 − 1/t| is such an energy, and the split of the split note is lost.
-2. **Without that rule it is free.** The clock, the time difference and the Hamiltonian contain both t − 1 and 1 − 1/t, and these two order the deuteron and two neutrons in opposite ways.
-3. **An energy of the whole turn that adds cannot stay above the vacuum.** If it is never negative, it is zero.
-4. **With isospin and spin read apart, one ratio is left.** Each label has its exponent and its own weight. Equal weights give the tie. Two neutrons are unbound only when spin counts at most a third of isospin. The paper does not fix this ratio.
-5. So the open question is no longer which distance. It is **why spin should weigh less than isospin.**
+1. **The clock alone does not fix the function.** The time difference and the Reeb step give both |t − 1| and |1 − 1/t|, and these order the deuteron and two neutrons in opposite ways.
+2. **The paper's own rule for an energy does fix it, if it may be used for turns.** N18 says: the energy is a logarithm of a weight, and it adds over independent parts. Used for turns, it leaves the exponent with its sign, up to one unit. |t − 1| and |1 − 1/t| are then excluded, also as sizes.
+3. **That energy separates the two strongly,** by +4 and −4 units. But one nucleon, tritium and helium-4 then all have energy zero. So the stop at helium-4 is lost, and one of the two pairs lies below the vacuum.
+4. **Both together need two units.** If isospin and spin are read apart, each with its own additive energy above the vacuum, helium-4 is kept. Then the ratio of spin to isospin is free. Two neutrons are unbound only when it is at most one third.
+5. **Against all of this stands the mass of the paper,** which does not see a turn: an unknot has mass 1 with either framing. Read from the mass, a bare turn has no energy.
+
+So the distance is not derived. What is derived is the alternative: one function for all turns, or helium-4, but not both.
 
 ## 3. Energies that add
 
-**What the paper says.** `prop:binding-functional-is-the-log`: trace ratios of independent pieces multiply, "energy, on the other hand, is extensive", so the map from one to the other sends products to sums. The page says this of trace ratios. That it holds for turns too is the step taken here. The reason is the same: two pieces that do not meet have M = 1, so by `prop:categorical-time-calculus`, item 3, the turn of both together is the product of their turns.
+**Setting.** Separate pieces each make their own turn. Their joint turn is T_X ⊗ T_Y, with the product of the two numbers as its value. It is not T of the pair, which also contains the meeting M. That the energy of several separate pieces is a function f of this joint turn is a premise. With it, "energies add" means f(xy) = f(x) + f(y).
 
-**It fixes the function.** Let f be the energy as a function of the turn, with f(xy) = f(x) + f(y) for independent pieces.
+**Three steps are assumed here,** and only the second is in the paper for other quantities.
 
-- Label ½ has the turn q^(3/2), label one has q⁴. Eight separate pieces of label ½ have the turn q¹², and so have three separate pieces of label one. Hence 3 f(q⁴) = 8 f(q^(3/2)) (Lean `label_one`). These are the exponents 3/2 and 4, up to the unit.
-- No logarithm, limit or continuity is used. It needs only that one function is applied to every turn.
+1. The energy depends on the pieces only through their joint turn. Without this every f adds, because one may simply sum f over the pieces.
+2. Energies of independent parts add. This is N18, stated for the cost of a slot and for pieces of a link, and `prop:binding-functional-is-the-log` for trace ratios.
+3. It may be used for turns. No page says so. `prop:full-twist-two-row-isospin` gives the same number q^(2T(T+1)) and says that it does not claim a nuclear energy.
 
-**Which candidates add?**
+**They fix f up to a unit.** All turns here are powers of q^(1/2), and q is not a root of unity. An f that adds is then determined by its value on q^(1/2) (Lean `zpow_mul`): f is the exponent times a unit. The unit may depend on q. A direct way to see the ratio of the two labels: eight separate pieces of label ½ have isospin turn q¹², and so have three separate pieces of label one. So 3 f(q⁴) = 8 f(q^(3/2)) (`label_one`).
 
-| candidate | adds over independent pieces? |
+`thm:trace-energy-rule` has the same result for the trace: no polynomial of it adds, and with q as a variable the additive rule is q∂_q of the value divided by the value. For a power qⁿ that is n.
+
+**What fails to add as a function of the joint turn:**
+
+| candidate | defect for turns x and y |
 |---|---|
-| exponent with its sign | yes |
-| size of the exponent, each label apart | yes, within one label |
-| t − 1, the time difference and the Reeb derivation | no: the defect is (x − 1)(y − 1), exactly (Lean `difference_defect`) |
-| 1 − 1/t, the form of ħ_q | no: the defect is −(1 − 1/x)(1 − 1/y) (Lean `backward_defect`) |
-| (t − 1)², the form in the Hamiltonian | no |
-| [j][j + 1]ħ_q, the rotational term | no for q ≠ 1: [1][2] is not 8/3 of [½][3/2]. It is at q = 1 |
+| t − 1, the time difference | (x − 1)(y − 1) (Lean `difference_defect`) |
+| 1 − 1/t | −(1 − 1/x)(1 − 1/y) (Lean `backward_defect`) |
+| (t − 1)² | not zero |
+| the size of the exponent | not zero when x and y turn in opposite directions |
+| [j][j + 1] | not zero for q ≠ 1: [1][2] is not 8/3 of [½][3/2] |
 
-The defect of t − 1 is the twist in the paper's twisted Leibniz rule for the Reeb derivation. `prop:reeb-derivation-weights` shows the link between the two: for a step u = 1 + ε with ε infinitesimal, the standard part of (uⁿ − 1)/ε is n. So the derivative of the clock is the exponent, and the difference is its finite form.
+## 4. What follows for nuclei
 
-## 4. Two ways to use it
+**One function for all turns.** Isospin turns by q^x and spin by q^(−y) (N77). Then f(q^(−y)) = −f(q^y). So it makes no difference whether the labels are read together or apart: a piece has the energy (x − y) times the unit.
 
-**The whole turn.** A piece has the turn q^(x − y), with x for isospin and y for spin (N77). Then f is a multiple of x − y.
+- The deuteron and two neutrons have inverse turns and opposite energies (Lean `inverse_pair`). If neither is below the vacuum, both are zero, and then f is zero on every turn (Lean `inverse_zero`, and q not a root of unity). So "one function", "adds" and "the vacuum is lowest" cannot all hold, unless a turn costs nothing.
+- One nucleon, tritium and helium-4 have energy zero. Four nucleons are best as two deuterons, or as two pairs of the other kind.
+- *The sign.* The rule on the page is B = −α ln t with α > 0, and N18 has a positive scale too. If t is the turn of the joined piece divided by those of its parts, this gives the deuteron +4α ln q and two neutrons −4α ln q, for q > 1 and the clock in which isospin turns by a positive power. So with its sign the rule binds the deuteron and not two neutrons. It does not bind tritium or helium-4. I report this and do not use it to choose.
 
-- The deuteron and two neutrons have inverse turns. So their energies are opposite (Lean `inverse_pair`): one of them is below the vacuum, or both are zero.
-- More generally an energy that adds and is never below the vacuum is zero (Lean `never_below`). So "energy of the whole turn", "energies add" and "the vacuum is lowest" cannot all hold, unless nothing has an energy.
-- One nucleon, tritium and helium-4 have turn 1 and energy zero. If the deuteron is the lower one, five nucleons are best as two deuterons and one nucleon. The sign of the unit is not fixed.
+**One function for each label.** Isospin has its own additive energy with unit u, spin has its own with unit v, and both are at least zero. This gives up "one function for all turns". Within one label all turns go the same way, so the vacuum can be lowest. The gains are 3u − v, 3v − u, 3u + 3v and 6u + 6v for the deuteron, two neutrons, tritium and helium-4 (Lean `gains`).
 
-**Each label apart.** The isospin turn has an energy of its own, and so has the spin turn. Each adds and can stay above the vacuum, because within one label all turns go the same way. With u for the weight of isospin and v for that of spin the gains are 3u − v, 3v − u, 3u + 3v and 6u + 6v for the deuteron, two neutrons, tritium and helium-4 (Lean `gains`). This is the general column of the closing note. Helium-4 is where growth stops.
+- Growth stops at helium-4, as in the closing note.
+- The split is 4(u − v). Equal units give the tie, but that they are equal is a further choice.
+- Two neutrons are unbound, or exactly at zero, for 3v ≤ u (Lean `neutrons_iff`). Nothing in the rule compares u and v.
 
-- Two neutrons are unbound exactly for 3v ≤ u (Lean `neutrons_iff`).
-- If one function gives both, with the size of the exponent, then u = v and the two tie.
-- Nothing in the rule compares the unit of isospin with that of spin.
+## 5. Without N18 for turns
 
-## 5. If energies need not add
+**The clock.** |t − 1| is the size of the eigenvalue of the time difference d_T = T − id. |1 − 1/t| is the same for the inverse clock. Both are zero at the vacuum and positive elsewhere. For t > 1 with inverse s, the first puts t further away than s, and the second puts s further away (Lean `forward_favours`, `backward_favours`). The pages on T, d_T and the Reeb step name no energy, so they do not decide between the two.
 
-Then the paper leaves f free. To show this it is enough to give two functions that use only the clock and order the pairs differently:
+**The Hamiltonian.** Its page defines energy, and says that every energy in the paper is a projection of it. I have not shown that it gives |t − 1| or |1 − 1/t|. It is quadratic in the Reeb term, and its clock momentum is not fixed by the axioms (`2026-12-29-nucleus-clock-momentum-criterion.md`). The reading on two nucleons in `2026-12-26-two-nucleon-hamiltonian-levels.md` sees isospin only, and the order of isospin 0 and 1 there depends on that momentum. So the Hamiltonian does not decide as it stands.
 
-- |t − 1| is the size of the eigenvalue of the time difference d_T = T − id.
-- |1 − 1/t| is the same for the inverse clock, d = id − T⁻¹. The same backward form defines ħ_q = 1 − q⁻¹.
+**The mass.** In `def:mass-identity` the mass is taken relative to the vacuum loop, and by `def:neutrino-knot` the unknot has mass 1 with framing +1 and −1. So the energy read from it is zero for a bare turn. An energy of the turn therefore needs the framing that the mass leaves out. `2026-12-19-additive-energy-from-framed-trace.md` and the proof of mass–energy equivalence name the logarithm of the framed trace as an open candidate. This is the strongest argument in the paper against any energy of a turn.
 
-Both are zero at the vacuum and positive elsewhere. For t > 1 with inverse s, the first puts t further away than s, and the second puts s further away (Lean `forward_favours`, `backward_favours`). Every statement about T, d_T and the Reeb step is about maps and mentions no energy, so it holds whichever function is called the energy.
+**Crossings.** `def:crossing-energy` is an energy that sees direction, +q for a positive and −1/q for a negative crossing. It is a function of a braid word and not of the turn of a label, so it does not choose f.
 
-**The Hamiltonian does not decide either.** `def:categorical-hamiltonian` gives an energy at a clock momentum Π, and its page evaluates it at 2a₂ by convention. `2026-12-29-nucleus-clock-momentum-criterion.md` shows that the axioms do not fix Π. The reading of its operators on two nucleons in `2026-12-26-two-nucleon-hamiltonian-levels.md` sees isospin only, and the order of isospin 0 and 1 depends on Π.
-
-**The trace.** One turn of a closed strand multiplies its trace by t. So the trace gives the number t and not a function of it. Its rule for an energy is the logarithm of section 3.
-
-**A tension in the paper.** The rest term of `def:q-energy` is itself a trace. Traces of independent pieces multiply, so this term does not add, while the logarithm page says that energies do. Both are on main. I only note it.
+**Rest energy.** The rest term of `def:q-energy` is a trace and does not add. The paper says so itself (`rem:q-energy-terms-and-limits`), and keeps it apart from the binding cost of N18.
 
 ## 6. What each reading gives
 
-q = 1.11, one space state, exclusion at q = 1, each row in its own unit:
+q = 1.11, one space state, exclusion at q = 1. Each row in its own unit. The energy of separate pieces is the sum over the pieces.
 
-| reading | adds | deuteron | two neutrons | tritium | helium-4 |
+| reading | a function of the joint turn that adds | deuteron | two neutrons | tritium | helium-4 |
 |---|---|---|---|---|---|
-| exponent, whole turn, sign for the deuteron | yes | 4 | −4 | 0 | 0 |
-| exponent, labels apart, equal weights | yes | 2 | 2 | 6 | 12 |
-| exponent, isospin only | yes | 3 | −1 | 3 | 6 |
-| exponent, spin only | yes | −1 | 3 | 3 | 6 |
+| exponent with sign | yes | 4 | −4 | 0 | 0 |
+| exponent, a unit for each label, u = v | within each label | 2 | 2 | 6 | 12 |
+| the same, v = 0 (isospin only) | within the label | 3 | −1 | 3 | 6 |
+| the same, u = 0 (spin only) | within the label | −1 | 3 | 3 | 6 |
 | forward difference | no | 0.288 | 0.111 | 0.629 | 1.257 |
 | backward difference | no | 0.111 | 0.288 | 0.629 | 1.257 |
 | square of the forward difference | no | −0.017 | −0.169 | 0.099 | 0.199 |
@@ -99,18 +100,22 @@ q = 1.11, one space state, exclusion at q = 1, each row in its own unit:
 | rotational term, isospin only | no | 0.149 | −0.051 | 0.149 | 0.298 |
 
 - In `def:q-energy` the rotational term is the angular momentum of one particle. Read literally for a nucleus, that is spin only. It binds two neutrons and not the deuteron.
-- A fifth nucleon adds nothing to helium-4 in any row but the first. In the rows with one label only, helium-4 gains no more than two of the better pair.
+- In the first row helium-4 gains nothing and two deuterons gain 8. In the rows with one label only, helium-4 gains no more than two of the better pair. In all rows a fifth nucleon adds nothing to the best set of four.
 
-## 7. What is left
+## 7. What is left to decide
 
-1. The rule "energies of independent pieces add" for turns. The paper has it for trace ratios. If it is accepted, the function is the exponent.
-2. Labels read apart, or the whole turn.
-3. The ratio of spin to isospin, one number, if they are read apart. Or the sign, if the whole turn is read.
-4. The unit, one number.
+1. May N18 be used for turns, that is steps 1 and 3 of section 3? If not, f is open.
+2. If yes: one function for all turns, or one for each label. The first separates the deuteron from two neutrons and loses helium-4. The second keeps helium-4 and leaves one ratio free.
+3. Whether a turn has an energy at all, since the mass does not see it.
+4. The unit, for each q.
 5. Closing in every label, one space state, exclusion at q = 1, N71 and N77, as in the notes before.
 
-None of this is chosen here. I recommend to take the rule of point 1, because the paper already argues for it, and it removes the split that I had found before.
+None of this is chosen here.
+
+**What would close the gap.** A derivation of v/u, the cost of a spin turn against that of an isospin turn. Or a term besides the turn that holds tritium and helium-4 together when the turn alone gives zero.
 
 ## 8. Lean and scripts
 
-`QOU/Nuclear/TurnEnergyAdds.lean`, over a commutative group of turns and a commutative ring of energies. By hand: that pieces that do not meet multiply their turns, the table of labels, and the argument of section 5 that the paper's statements mention no energy. Script `turn_energy.py` in the project folder `nuclear-bond-gain/vacuum`, floating point.
+`QOU/Nuclear/TurnEnergyAdds.lean`, over a commutative group of turns and a commutative ring of energies. By hand: the premises of section 3, the table of labels, the last two defects, and the readings of the paper's pages. Script `turn_energy.py` in the project folder `nuclear-bond-gain/vacuum`, floating point; the rows with one label only are by hand from section 4.
+
+Reviewed once by an independent reader. Sixteen points were corrected, one of them a wrong conclusion, and the corrected text was not read again.
