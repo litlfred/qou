@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:04:15Z",
- "generatedBy": "preview-index.yml run 53220034671",
+ "generatedAt": "2027-01-02T00:07:19Z",
+ "generatedBy": "preview-index.yml run 53220344923",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,20 +70,18 @@
  },
  "prs": [
   {
-   "number": 22707,
-   "title": "Stale Lean Cleanup Train 9: Salvage #22393 (filtration lot), #22407 (surreals one-rule), #20489 (tracking fields)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "abe84e995cb7e93f742323a2faf690b8c7d1e724",
-   "branch": "claude/stale-lean-rescue-train-9-2027-01-01",
-   "updatedAt": "2027-01-02T00:03:23Z",
-   "createdAt": "2027-01-02T00:03:20Z",
+   "number": 22708,
+   "title": "The neutrino from three strands: its own antiparticle, Majorana mass allowed",
+   "stage": "draft",
+   "labels": [],
+   "head": "bcd1746843d5154dc38f85e4c54ef0ef11e4de44",
+   "branch": "claude/neutrino-from-strands-2026-12-29",
+   "updatedAt": "2027-01-02T00:04:09Z",
+   "createdAt": "2027-01-02T00:04:07Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMX2bNnmQy92rXSxYShk2P21"
    }
   },
   {
@@ -530,29 +528,6 @@
    "thread": {}
   },
   {
-   "number": 22393,
-   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b55e6f2ee610701dec423aca2849fe8de20dbe31",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T13:40:29Z",
-   "createdAt": "2027-01-01T03:39:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22392,
    "title": "conjecture lot (Bring worker): seven blocks restated on the owner's cards; colour-elliptic branch points simple in Lean",
    "stage": "ready",
@@ -608,24 +583,6 @@
    "createdAt": "2027-01-01T03:59:35Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22407,
-   "title": "Surreal appendix: four conjecture blocks restated under the one-rule card (proved parts as propositions, readings as remarks)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8fed6344d76f8c62aed820f0dd6e0a65a5f4ee86",
-   "branch": "claude/conjecture-lot-surreals-2027-01-01",
-   "updatedAt": "2027-01-01T13:22:20Z",
-   "createdAt": "2027-01-01T04:04:48Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22401,
@@ -1639,27 +1596,6 @@
    "createdAt": "2026-12-26T21:57:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20489,
-   "title": "Docs: tower-weight growth comments and three tracking fields",
-   "stage": "ready",
-   "labels": [],
-   "head": "e0e94b3554aaf181e1c9bfb40d15f197f37838d7",
-   "branch": "claude/project-thread-066mo0",
-   "updatedAt": "2026-12-27T07:55:00Z",
-   "createdAt": "2026-12-27T07:20:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6dpvByZmfxNxuzADw"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20445,
