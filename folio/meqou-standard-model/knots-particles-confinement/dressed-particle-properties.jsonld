@@ -12,7 +12,7 @@
   ],
   "label": "rem:dressed-particle-properties",
   "kind": "remark",
-  "title": "Composition, stability, and Markov-trace functoriality of dressing",
+  "title": "Composition and Markov-trace functoriality of dressing",
   "uses": [
     "papers/meqou-standard-model/blocks/def-dressed-particle"
   ],
@@ -20,7 +20,6 @@
   "tags": [
     "dressing",
     "composition",
-    "noble-gas",
     "markov-trace",
     "confinement-category"
   ],

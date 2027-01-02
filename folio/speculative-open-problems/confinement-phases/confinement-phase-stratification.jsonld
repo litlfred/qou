@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-confined-particle",
     "papers/meqou-standard-model/blocks/prop-confinement-sdp",
-    "papers/meqou-standard-model/blocks/prop-confinement-topological",
     "papers/meqou-standard-model/blocks/def-confinement-category"
   ],
   "tags": [

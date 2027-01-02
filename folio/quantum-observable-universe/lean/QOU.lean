@@ -2960,6 +2960,7 @@ import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
+import QOU.Audit.KauffmanCoend
 import QOU.Audit.TwistedHeckeLattice
 import QOU.Audit.VertexDivisor
 import QOU.BraidsAndKnots.AJMinimality
@@ -5827,6 +5828,7 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.ExchangeQILP
 import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
@@ -5909,6 +5911,7 @@ import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
 import QOU.Nuclear.ChargedCurrentChiralitySelection
+import QOU.Nuclear.ClosureCurveShellProfile
 import QOU.Nuclear.ChiralHolonomyChargeSymmetry
 import QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness
 import QOU.Nuclear.ChiralityGradedCount
@@ -5986,6 +5989,7 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
@@ -6693,6 +6697,7 @@ import QOU.QBeta.HabiroDigitExpansion
 import QOU.QBeta.LadderKernelConstraints
 import QOU.QBeta.QDifferenceLadder
 import QOU.QGeometricLanglands.DqModule
+import QOU.QGeometricLanglands.TorusCase
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QGeometricLanglands.BringTwistedAveragesVanish
 import QOU.QuantumGroup.BringSharedCircle
