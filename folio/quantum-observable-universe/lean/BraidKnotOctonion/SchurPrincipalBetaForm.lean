@@ -127,24 +127,27 @@ That is the branching ratio, and the remaining work is to identify `∏_{i<j}(1 
 The only hypothesis beyond `μ` having at most `r` rows is that the hook product is nonzero — the
 same genericity `schurPrincipal_eq_zero_iff` already carries, and exactly what makes the
 `schurPrincipal` quotient well-posed in the first place. -/
-theorem schurPrincipal_mul_const {R : Type*} [Field R] (Q : R) {r : ℕ} {μ : YoungDiagram}
+theorem schurPrincipal_mul_const {R : Type*} [CommRing R] (Q : R) {r : ℕ} {μ : YoungDiagram}
     (hr : μ.colLen 0 ≤ r)
-    (hD : (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0) :
+    (hD : ∀ c ∈ μ.cells, IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) :
     QOU.QBeta.WenzlWeight.schurPrincipal r Q μ
         * (∏ i ∈ Finset.range r, descFactF (fun n => 1 - Q ^ n) (r - 1 - i))
       = Q ^ QOU.QBeta.WenzlWeight.nPart μ
           * ∏ i ∈ Finset.range r, ∏ k ∈ Finset.range (r - (i + 1)),
               (1 - Q ^ (betaR r μ i - betaR r μ (i + 1 + k))) := by
-  have hnum : (∏ c ∈ μ.cells, (1 - Q ^ ((r : ℤ) + QOU.QBeta.WenzlWeight.content c)))
+  have hnum : (∏ c ∈ μ.cells, (1 - QOU.QInteger.ringZpow Q ((r : ℤ) + QOU.QBeta.WenzlWeight.content c)))
       = ∏ c ∈ μ.cells, (1 - Q ^ (r - c.1 + c.2)) :=
-    Finset.prod_congr rfl fun c hc => by rw [schurNumExponent hr hc, zpow_natCast]
+    Finset.prod_congr rfl fun c hc => by rw [schurNumExponent hr hc, QOU.QInteger.ringZpow_natCast]
   have hkey := contentProd_mul_descFactF_eq (fun n => 1 - Q ^ n) hr
-  try simp only at hkey
-  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, Finset.prod_div_distrib, hnum, div_eq_mul_inv]
+  have hprod : (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c))
+      * (∏ c ∈ μ.cells, Ring.inverse (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun c hc => Ring.mul_inverse_cancel _ (hD c hc)
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal, Finset.prod_mul_distrib, hnum]
   linear_combination (Q ^ QOU.QBeta.WenzlWeight.nPart μ
-      * (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c))⁻¹) * hkey
+      * ∏ c ∈ μ.cells, Ring.inverse (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) * hkey
     + (Q ^ QOU.QBeta.WenzlWeight.nPart μ * ∏ i ∈ Finset.range r, ∏ k ∈ Finset.range (r - (i + 1)),
-        (1 - Q ^ (betaR r μ i - betaR r μ (i + 1 + k)))) * mul_inv_cancel₀ hD
+        (1 - Q ^ (betaR r μ i - betaR r μ (i + 1 + k)))) * hprod
 
 /-! ## Two facts for the branching ratio
 

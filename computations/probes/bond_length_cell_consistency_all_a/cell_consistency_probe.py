@@ -4,7 +4,7 @@ mpmath, proton pin; no nuclear datum read."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parents[2] / "computations" / "probes" / "coulomb_lattice_strand_sum"))
 import lattice_strand_sum_probe as L  # noqa: E402
@@ -49,7 +49,7 @@ def main():
         print("  d*(A):", " ".join("%d:%.3f" % (A, _Dec(mp.nstr(mp.mpf(d), 18))) for A, d in rows if A in (3, 4, 7, 12, 16, 24, 32, 40, 50, 60)))
         out["arms"][arm] = {"d_star_over_lambda": {str(A): mp.nstr(d, 10) for A, d in rows}, "spread_11_59": mp.nstr(spread, 30), "slope": mp.nstr(sl, 30), "intercept": mp.nstr(ic, 30), "R2": mp.nstr(r2, 30)}
     out["checks"] = chk
-    (_HERE / "cell-consistency.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "cell-consistency.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
 
 
 main()

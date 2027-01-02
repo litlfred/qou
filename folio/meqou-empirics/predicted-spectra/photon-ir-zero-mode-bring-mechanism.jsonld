@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Hodge mechanism, dimensional reduction, and Habiro placement of the photon IR zero-mode",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-photon-ir-zero-mode-bring",
+    "papers/meqou-empirics/blocks/rem-photon-ir-zero-mode-bring",
     "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
     "papers/meqou-geometry-and-mass/blocks/prop-jet-sw-tau-decomposition",
     "papers/meqou-foundations/blocks/prop-alpha-em-habiro-bar-involution"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-photon-ir-zero-mode-bring",
+  "interprets": "papers/meqou-empirics/blocks/rem-photon-ir-zero-mode-bring",
   "tags": [
     "alpha-em",
     "bring-surface",

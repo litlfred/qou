@@ -3,8 +3,8 @@
   "description": "The \u0394_\u03bb chirality sign sgn(w_0^{S_{\u03bb'}})=(-1)^{n(\u03bb)}=q^{2n(\u03bb)}|_{q=i} is a cyclotomic (q=i, non-semisimple H_5) fibre signature -- absent at real q_0 (q^{2n(\u03bb)}>0). Locates the sign; does not derive \u0394_\u03bb.",
   "auditOnly": "docs/audits/2026-07-11-gemini-session-c3-overclaim-continuum-and-lean-audit.md",
   "tier": "symbolic-exact (sympy; algebraic identities at q=i and real q_0)",
-  "computedAt": "2026-12-22T17:59:14.071670+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-02T13:31:50.130958+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
   "engineVersion": "1.14.0",
   "scriptFile": "deltalambda_sign_cyclotomic_locus_probe.py",
@@ -60,7 +60,7 @@
     "open": "exact chiral operator realizing q^{2n(\u03bb)}; magnitude |\u0394_\u03bb|=dim (Track A)",
     "gate": "\u0394_\u03bb gate -- structural locating result, no fit, nothing wired"
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

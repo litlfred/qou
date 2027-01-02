@@ -11,6 +11,13 @@ Upper bound: 120 words of length <= 6 whose exact integer determinant at q = q0 
 Lower bound: functionals phi in Z[q]^120 with phi . v_w = 0 identically in Z[q] for EVERY word w
 of length <= 5. Modular arithmetic is used only to FIND certificates; every certificate is
 checked exactly over Z / Z[q]. No floating point. Never reads q0 of the paper."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, sys, random
 from pathlib import Path
 from flint import fmpz_poly, fmpz_mat, nmod_mat, fmpz
@@ -219,7 +226,7 @@ def main():
         else:
             out['P2'] = 'fail-verification'
     out['L_exact'] = kmax if (out['F_kmax_full_rank_certified'] and out.get('words_failing') == 0) else None
-    Path(__file__).with_name(f'photon-stopping-depth-exact-n{n}.witness.json').write_text(json.dumps(out, indent=1))
+    Path(__file__).with_name(f'photon-stopping-depth-exact-n{n}.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != 'annihilators'}), flush=True)
 
 

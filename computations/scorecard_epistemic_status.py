@@ -417,7 +417,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "alpha_form_c": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                      "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
                      "the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; "
-                     "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
+                     "the value c2 of the alpha^2 term is free (prop:two-loop-coefficient-free)"),
     "rydberg_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                        "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
@@ -679,7 +679,7 @@ for _rid in ("q_beta_free_neutron", "m_n", "delta_m_np"):
     assert _old[0] == "Conditional", (_rid, _old[0])
     ROWS[_rid] = ("Selected", RULINGS, "Fifth of the five one-rule PRs",
                   "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; "
-                  "also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: "
+                  "also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: "
                   + _old[3])
 
 # Conditional row -> the paper conjectures it rests on (owner, 2026-12-04: "condtional needs
@@ -689,7 +689,7 @@ for _rid in ("q_beta_free_neutron", "m_n", "delta_m_np"):
 # the scorecard and dashboard as "no paper conjecture yet" for the missing part.
 # Owner card 2026-12-14 "Add both, list them on the rows": conj:bridge-a-factorizable-action on
 # every row computed through the Hecke/Markov tower (audit 2026-12-07-bridge-a-one-postulate.md §6,
-# Tier 1); conj:weak-amplitude-weight-trace on the neutron rows.
+# Tier 1); def:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     # binding_one_cell_edge_share left this map on 2026-12-17 (Selected; it named conj:one-cell-edge-share-rule and the production conjectures)
@@ -746,7 +746,7 @@ CONJECTURES: dict[str, list[str]] = {
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "h_lamb_derived_chain": ["conj:lamb-self-energy-real-state"],
-    "h_lamb_all_orders": ["conj:lamb-higher-order-terms", "conj:lamb-self-energy-real-state"],
+    "h_lamb_all_orders": ["conj:lamb-self-energy-real-state"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
@@ -811,7 +811,7 @@ NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
     "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
-    # The weak-amplitude reading is conj:weak-amplitude-weight-trace (owner card 2026-12-14).
+    # The weak-amplitude reading is def:weak-amplitude-weight-trace (owner card 2026-12-14).
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
     # 2026-12-31 (W12 #22175): formal Lean zero-global-instance leaf carriers created for mu_p_mu_n and ew_cartan_sin2tw_boundary.
     "bbn_mass5_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
@@ -1098,6 +1098,10 @@ _ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "binding_contact_budget": ["def:bond-share-is-contact-count"],
     "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
     "q_beta_nine_strand": ["def:nine-strand-electron-anchor", "def:nine-strand-saddle-factorises"],
+    # Owner card tap 2027-01-02 10:12:37Z, "Relabel all three, choices as clauses": Form C is a
+    # definition with c2 as its choice, and the zero mode is the leading-order clause of Form B.
+    "alpha_form_c": ["def:alpha-em-two-loop-bloch-schwinger", "def:em-coupling-bring-zero-mode"],
+    "alpha_form_b": ["def:em-coupling-form-b-additive", "def:em-coupling-bring-zero-mode"],
 }
 _ONE_RULE_EXCERPT = "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected"
 # What each relabelled row was Conditional on before, kept for the record (the map below holds

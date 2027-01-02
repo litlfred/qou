@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-02T10:29:21.685033+00:00",
-  "commitSha": "c72ef7d463f3dbd37bb9ceb0363eef921bbe7268",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-02T12:17:05.112287+00:00",
+  "commitSha": "5f62c41e2fb73fa41b72029c2b5d9aa9c60cd617",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "864c76114e96",
-  "scriptCommitSha": "c72ef7d463f3dbd37bb9ceb0363eef921bbe7268",
+  "scriptHash": "d57240dbfa4e",
+  "scriptCommitSha": "5f62c41e2fb73fa41b72029c2b5d9aa9c60cd617",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -259,7 +257,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "depends_on": [
           {
             "row": "m_p",
@@ -291,7 +289,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -838,7 +836,7 @@
             "label": "conj:hbar-derivative-reading",
             "md": "folio/meqou-empirics/observations/hbar-derivative-reading.md",
             "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
-            "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared"
+            "title": "The muon mass relation reads the limiting hbar-slope of Kashaev's sequence"
           }
         ],
         "rests_on": [
@@ -924,7 +922,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
+        "gloss": "rests on a choice of the model, stated as def:em-coupling-form-b-additive, def:em-coupling-bring-zero-mode; also selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -940,7 +938,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; conditional on AlphaEmTwoLoopBlochSchwingerClass",
+        "gloss": "rests on a choice of the model, stated as def:alpha-em-two-loop-bloch-schwinger, def:em-coupling-bring-zero-mode; also selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; the value c2 of the alpha^2 term is free (prop:two-loop-coefficient-free)",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {
@@ -1007,12 +1005,6 @@
         "basis_excerpt": "theorem lamb_higher_order_closed_form_identities",
         "gloss": "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop and finite size (model r_E^p); closed-form A_{61}, B_{62}, B_{40} identities and exact Euler-gamma cancellation are unconditionally discharged in Cluster2BCQEDKashaevAndStructuralDischargeBridge, isolating the minimal continuum leaf LambHigherOrderContinuumQEDLeaf (and TabulatedLambCoefficients)",
         "conjectures": [
-          {
-            "label": "conj:lamb-higher-order-terms",
-            "md": "folio/meqou-empirics/observations/lamb-higher-order-terms.md",
-            "lean_ref": "qou:QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients",
-            "title": "The higher-order terms of the hydrogen Lamb shift"
-          },
           {
             "label": "conj:lamb-self-energy-real-state",
             "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
@@ -1241,7 +1233,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "rests_on": [
           "D1",
           "D2",

@@ -42,7 +42,7 @@ export default table({
     "prop:odd-rank-exterior-chirality",
     "meqou-empirics:prop:tau-leptonic-universality",
     "meqou-empirics:prop:em-coupling-fixed-point",
-    "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
+    "meqou-empirics:def:alpha-em-two-loop-bloch-schwinger",
     "meqou-standard-model:ident:electroweak-higgs-torus-link-triplet",
     "meqou-empirics:ident:electroweak-vev-fixed-point",
     "meqou-standard-model:prop:koide-fibre-generation-weight",

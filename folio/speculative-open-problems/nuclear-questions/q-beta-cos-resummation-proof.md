@@ -1,4 +1,4 @@
-The proposition contains one definition and three claims: the factor is a contraction; for any operator with eigenvalues $e^{\pm i\alpha}$ on $V_{(2,1)}$, half the trace equals the factor; and the bar involution does not negate $\alpha$. None of them needs more than the definitions. Whether the $\beta$-decay transfer matrix has these eigenvalues is [a separate conjecture](#conj:q-beta-transfer-eigenphase), and [no element of $H_3(q)$ with coefficients rational in $q$](#prop:q-beta-eigenphase-hecke-obstruction) has them.
+The proposition contains one definition and three claims: the factor is a contraction; for any operator with eigenvalues $e^{\pm i\alpha}$ on $V_{(2,1)}$, half the trace equals the factor; and the bar involution does not negate $\alpha$. None of them needs more than the definitions. The operator the model uses is [the $\beta$-decay turn](#def:q-beta-transfer-eigenphase), whose angle is chosen.
 
 **The contraction.** For every real $\alpha$, $-1 \leq \cos\alpha \leq 1$, so $|\mathfrak{Q}_\beta^{\mathrm{cos}}| = |\mathfrak{Q}_\beta^{\mathrm{base}}|\,|\cos\alpha| \leq |\mathfrak{Q}_\beta^{\mathrm{base}}|$. Dressing a base by the factor can lower its magnitude or leave it unchanged, never raise it. In particular a base that falls short of a target cannot be brought up to it by this factor, whatever the value of $q$.
 
@@ -8,7 +8,7 @@ $$
   \tfrac12\,\mathrm{tr}\bigl(M|_{V_{(2,1)}}\bigr) = \tfrac12\bigl(e^{i\alpha} + e^{-i\alpha}\bigr) = \cos\alpha .
 $$
 
-Equivalently, the characteristic polynomial is $t^2 - 2\cos\alpha\,t + 1$, so trace $2\cos\alpha$ and determinant $1$ characterise the posited spectrum. So multiplying any base by half this trace therefore multiplies it by $\cos\alpha$. The cosine is even in $\alpha$, so the two eigenphases enter symmetrically and the sign convention for $\alpha$ is invisible.
+Equivalently, the characteristic polynomial is $t^2 - 2\cos\alpha\,t + 1$, so trace $2\cos\alpha$ and determinant $1$ characterise the posited spectrum. Multiplying any base by half this trace therefore multiplies it by $\cos\alpha$. The cosine is even in $\alpha$, so the two eigenphases enter symmetrically and the sign convention for $\alpha$ is invisible.
 
 **The bar involution does not negate $\alpha$.** An even factor would follow from bar symmetry if $q \mapsto q^{-1}$ sent $\alpha$ to $-\alpha$. Since $h(q^{-1}) = -h(q)$, that would need $z(q^{-1}) = z(q)$. Directly,
 

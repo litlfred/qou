@@ -379,10 +379,10 @@
   "q0Anchor": "independent",
   "scriptFile": "qcollatz_height_criterion_coverage.py",
   "scriptHash": "3a7c9251b835",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-  "commitSha": "0b7b1f8e2ea2faff36f3c9ce280bae24823f6fcc",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "engine": "python",
-  "computedAt": "2026-12-19T05:13:17.489452+00:00",
+  "computedAt": "2027-01-02T14:02:18.293902+00:00",
   "durationMs": 0,
   "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: How much of the q-Collatz word space does the height criterion exclude?."
 }

@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qcg_state_derivation_probe.py",
   "schema": "qou-probe-witness/v1",
   "description": "Derivation tests for ProtonQCGSpinFlavourState (bean qou-jbnv); see PREREGISTRATION.md",
   "q0Anchor": "proton",
@@ -43,5 +42,13 @@
     "mu_ratio_codata": "-1.4598980213071661817",
     "G_required_q0": "1.694428615976347888",
     "gap_fraction_supplied": "0.689650702711"
-  }
+  },
+  "scriptFile": "qcg_state_derivation_probe.py",
+  "scriptHash": "f924d6a84044",
+  "scriptCommitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T12:40:02.794011+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }
