@@ -3409,11 +3409,13 @@ import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
 import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
+import QOU.BringsSurface.ArrowChains
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BaryonIntegrand
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
+import QOU.BringsSurface.ChainFreeEnd
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings

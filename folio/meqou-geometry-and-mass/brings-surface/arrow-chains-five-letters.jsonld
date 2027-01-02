@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-arrow-chains-five-letters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:arrow-chains-five-letters",
+  "kind": "proposition",
+  "title": "Chains of arrows between five letters",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-arrow-chains-five-letters"
+  ],
+  "tags": [
+    "brings-surface",
+    "combinatorics",
+    "quadratic-form",
+    "chain"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.ArrowChains.arrow_chains_statement",
+  "text": "arrow-chains-five-letters.md",
+  "provenance": "authored"
+}
