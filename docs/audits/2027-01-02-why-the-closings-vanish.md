@@ -35,7 +35,7 @@ What the pages say that a closing does:
 Both readings are on the pages: maps for gauge motions, sums for charges. The book does not choose one for an `F` on the sum of V and W.
 
 - **A closing reads a number. It does not set it to zero.** It gives zero only if `F` already sends a state of the strand to nothing.
-- **The page's observation** (`def:observation`) is `ψ ↦ e^w ψ e^(-w)`. This changes no eigenvalue, so no determinant becomes zero.
+- **The page's observation** (`def:observation`) is `ψ ↦ e^w ψ e^(-w)`. This changes no eigenvalue, so no determinant becomes zero. Its second part is a shift of the parameter `q`, and that does not make a determinant zero either.
 - **A gauge motion is the opposite case.** For a map, S1 says `det F_V · det F_W = 1` on the charged strands. So neither of them can be zero.
 - **Open joints allow observables.** A real point on only one of the six spheres is a smooth point of the pinched curve. If the conditions are changed a little, with real numbers, a real point stays near it. Almost all such small changes give a smooth surface (standard). So there are smooth surfaces with real values. On Bring's surface there is none only because there the sum of squares is zero.
 
@@ -57,7 +57,7 @@ Use what does not depend on the frame: `s = x₁+x₂` and `p = x₁x₂` on V, 
 
 The clock is the point `1, z, z², z³, z⁴` with `z` a fifth root of one. It is not a member of the family but a point, and the question is which members contain it. With arbitrary numbers there are many: two conditions on four numbers.
 
-**With rational numbers there is exactly one, Bring's surface.** Give two ticks to V and three to W, in any of the ten ways. The reason is short. At the clock `e = s² - p`, so the first condition says `(1+b) p = (a+b) s²`. But `s²/p = 2 + zᵏ + z⁻ᵏ` is not rational; it contains the square root of five. So both brackets are zero, `b = -1` and `a = 1`. The second condition goes the same way.
+**With rational numbers there is exactly one, Bring's surface.** Give two ticks to V and three to W, in any of the ten ways. (The ten ways are one case: turning the clock and `z ↦ zᵏ` carry every pair of ticks to every other.) The reason is short. At the clock `e = s² - p`, so the first condition says `(1+b) p = (a+b) s²`. But `s²/p = 2 + zᵏ + z⁻ᵏ` is not rational; it contains the square root of five. So both brackets are zero, `b = -1` and `a = 1`. The second condition goes the same way.
 
 More fully (script, all ten ways): among `s, t`, among `s², p, e` and among `s³, sp, se, c`, the rational relations at the clock are
 
@@ -69,11 +69,12 @@ More fully (script, all ten ways): among `s, t`, among `s², p, e` and among `s�
 
 Here `t = x₃+x₄+x₅` was left free. So the trace condition and the *equal weights* come out too. They are not put in.
 
-**Lean** (`QOU/BringsSurface/RelationsAtTheClock.lean`): `power_sums`, `quadratic_unique`, `cubic_unique`. The ring is any commutative ring, and the numbers come from any subring in which `p` and `s²` satisfy no relation. That the clock has this property over the rational numbers is in the script, not in Lean.
+**Lean** (`QOU/BringsSurface/RelationsAtTheClock.lean`): `power_sums`, `quadratic_unique`, `cubic_unique`. The ring is any commutative ring, and the numbers come from any subring over which `p` and `s²` satisfy no relation. `cubic_unique` also needs that `s` is not a zero divisor. Both start from the relations `p = s² - e` and `c = sp - se`. These follow from vanishing sums of squares and cubes if 2 and 3 are not zero divisors. That the clock has this property over the rational numbers is in the script, not in Lean.
 
 **What this is worth.**
 - It is a reason for the equal weights and for the three conditions together: *the closings have at every point the relations that they have at the clock*.
 - It is not a derivation. In plain mathematics it says that the five ticks are the roots of `x⁵ - 1`, whose middle coefficients are zero.
+- **Bring does not pick the clock** (the checker). *Any* point of Bring's surface where `s²/p` is not rational picks Bring in the same way, for example the five roots of `x⁵ + ux + v` for general rational `u, v`. So "the clock is on it" puts in only this: the coefficients of `x⁴`, `x³` and `x²` vanish. What is special about the clock is that `u` is zero too.
 - "Up to degree 3" is a choice. In degree 4 the clock has one more rational relation, `tr F⁴ = 0`, and with it only points are left. That the closings themselves have degrees 1, 2 and 3 is a hint for stopping there, not a reason.
 - The pinched surface does not contain the clock, since there no value is zero.
 
@@ -86,7 +87,7 @@ Here `t = x₃+x₄+x₅` was left free. So the trace condition and the *equal w
 | | the clock is on the surface: chosen |
 | | rational numbers: chosen. With the square root of five there are more members |
 
-So I do **not** claim fewer choices. They are of a better kind: no weight and no number is put in. For which surface it is, this is stronger than the pinched one. For real values it is weaker, since Bring's surface has none.
+So I do **not** claim fewer choices. No weight and no number is put in by hand, but "the clock is on it" already says that three coefficients vanish. For which surface it is, this is stronger than the pinched one. For real values it is weaker, since Bring's surface has none.
 
 ## 7. Checks and limits
 

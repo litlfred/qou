@@ -11,9 +11,11 @@ import Mathlib.Tactic.Ring
 
 An operator has the values `x₁, x₂` on a strand of degree two and `x₃, x₄, x₅` on a strand of degree
 three, with sum zero. Write `s = x₁ + x₂`, `p = x₁ x₂`, `e` and `c` for the second and third elementary
-symmetric polynomial of `x₃, x₄, x₅`. If the sums of squares and of cubes vanish, and no relation
-`m p = n s²` holds with `m, n` in a subring `k`, then the only relations `p = a s² + b e` and
-`c = d s³ + f s e` with coefficients in `k` are `p = s² - e` and `c = s³ - 2 s e`.
+symmetric polynomial of `x₃, x₄, x₅`. Suppose that `p = s² - e` and `c = s p - s e`. By `power_sums` this holds if the sums of squares and of
+cubes vanish and `2` and `3` are not zero divisors. Suppose also that no relation `m p = n s²` holds with
+`m, n` in a subring `k`, except `m = n = 0`. Then the only relation `p = a s² + b e` with coefficients in
+`k` is `p = s² - e`. If `s` is not a zero divisor, the only relation `c = d s³ + f s e` with coefficients
+in `k` is `c = s³ - 2 s e`.
 -/
 
 namespace QOU.BringsSurface.RelationsAtTheClock
