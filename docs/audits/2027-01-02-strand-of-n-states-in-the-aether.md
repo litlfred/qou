@@ -14,3 +14,94 @@ Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page te
 - **D6. Choices are counted.** No coupling, no measured value.
 
 **Known before the script ran:** the two sums from the manager; by hand, that the charge `−1` gives `[n][n−1]`, that the divisor made just before the last has self-intersection −2, that the book's quantum sphere has no matrix quotient, and that the coend has only pieces with an odd number of states. The script checks these and decides one thing that I do not know: whether `V ⊗ Sym^{n−1} W` has the value `[n][n+1]` for an *independent* `W` of degree 3, with no link between `W` and `V` (so far I only expect it).
+
+The rules were committed in d2f4615a5d before the script was run. One correction to them: the value of `Sym⁸ W` for an independent `W` was already in `2027-01-02-what-can-produce-nine-ten.md`. So nothing in the script was unknown to the book's audits except the count of curves in section 4.
+
+## 2. Answer in short
+
+1. **Does the surface destroy the block?** On a surface with a handle, yes. On a ring, no. And the divisor with orders 9 and 10, without the two points where it meets its neighbours, *is* a ring. So the aether fits this divisor, and not a handle.
+2. **The layers are the block, as more than a list.** A sphere of self-intersection −2, thickened to order `n`, has as its functions the block `End(X_n)` with its products replaced by their leading parts.
+3. **With one unit of charge the same sphere gives `[n][n+1]`.** With one unit of the opposite charge it gives `[n][n−1]`. Nothing found here chooses the sign.
+4. **The aether alone never gives the product.** Its pieces all have an odd number of states, and the pieces of `[n][n+1]` all have an even number. One strand `V` must be added from outside. Then both neighbours appear together: `V` beside the block gives `[n][n+1] + [n][n−1]`.
+5. **It is not the observer's sphere of the book.** That sphere has self-intersection −1, and its quantum version has no matrix quotient at real `q ≠ 1`.
+6. So "9 and 10 are nested" in #23047 is not the last word: one order, 9, and one `V` give the product. But the sign, the single `V`, and the reading of the order stay chosen. Seven choices are counted in section 8.
+
+## 3. The two sums
+
+`Hom(X_n, X_m)` splits once into each strand with `|n − m| + 1, …, n + m − 1` states, in steps of 2 (Clebsch–Gordan). So, as lists of pieces and as numbers:
+
+| charge | pieces, number of states | sum | what it is |
+|---|---|---|---|
+| 0 | 1, 3, …, 2n − 1 | `[n]²` | `End(X_n)`, a block of the aether |
+| +1 | 2, 4, …, 2n | `[n][n+1]` | `Hom(X_n, X_{n+1})` |
+| −1 | 2, 4, …, 2n − 2 | `[n][n−1]` | `Hom(X_n, X_{n−1})` |
+
+Lean: `block_sum`, `charged_sum`, over every commutative ring. The first row is standard and was used in `2027-01-02-top-level-of-a-finite-sphere.md`. The second is the sum of linked loops from #23038, now with a space behind it.
+
+## 4. The sphere
+
+**Every curve has a −2 sphere.** In the chain of blow-ups for `x^p = y^m`, the divisor made one step before the last has self-intersection −2. Reason: when it is made it has −1, the last blow-up is at a point on it, and nothing comes after. The script checks 248 curves. For `T(3,5)` it is (3,2), of order 9. For `T(2,9)` it is (5,1), also of order 9. For `T(4,5)` it is (4,3), of order 15.
+
+**Its functions.** The neighbourhood of a smooth sphere of self-intersection −2 is standard (Grauert; the obstructions vanish, because the normal line is negative). It is the space of the line `O(−2)` over the sphere. Functions on it are the even forms in two variables, and cutting at order `n` leaves the degrees `0, 2, …, 2n − 2`. These have `1, 3, …, 2n − 1` states.
+
+**Is it the algebra `End(X_n)`?** Not the same algebra: functions commute and matrices do not. But they are related exactly. Over ℚ, and at `q = 1`:
+
+- `End(X_n)` is a quotient of the enveloping algebra of `sl_2`. Filter by the number of factors, and keep leading parts only.
+- The leading part of the Casimir becomes 0. So the algebra of leading parts is a quotient of the functions on the null cone `h² + 4ef = 0`, which are the even forms in two variables.
+- The layers `0, …, n − 1` have the same size on both sides. So the algebra of leading parts of `End(X_n)` **is** the functions on the thickened sphere. ∎
+
+The null cone is on the page `def:exceptional-divisor`, item 1, as the image of `P(V)` under the degree-two map. So the page has the cone, and the block is its first non-commutative form.
+
+**At `q ≠ 1`.** The page `internal-coend-reflection-equation-algebra` gives an algebra map from the aether to `End(M)` for every object `M`. For `M = X_n` and `q` not a root of unity it is onto: it hits each piece of `End(X_n)`, because the `k`-th power of the raising operator is not zero for `k < n`. So the block is a quotient of the whole aether with its braided product. It is cut out by a value of the Casimir.
+
+**W-FSC's statement "the sphere cut at degree 8 is `End(Sym⁸ V)`".** As a list of strands it is right. As algebras it is not, for the sphere of the book:
+
+- The functions up to degree 8 are not closed under products.
+- The book's quantum sphere (weight 0 in `O_q(SL_2)`) has no matrix quotient of size `n ≥ 2`. Let `z = βγ`. Then `x_+` multiplies an eigenvalue of `z` by `q²` and `x_−` divides it. With `x_− x_+ = q² z(1 + qz)` and `x_+ x_− = z(1 + q^{−1}z)`, a finite ladder with `z ≠ 0` must start at `−q` and end at `−q^{−1}`. That needs `q^{2k+2} = 1` for some `k ≥ 0` (Lean, `no_matrix_level`). If `z` has only the eigenvalue 0, a simple quotient has `z = 0` and size 1. ∎
+- Other spheres of Podleś do have such quotients: those whose two roots differ by the factor `q^{2n}` (script, `n = 2` to 7). These are the q-fuzzy spheres of Grosse, Madore and Steinacker, [hep-th/0005273](https://arxiv.org/abs/hep-th/0005273). For real `q` they are the discrete series of Podleś. Seen in a search, not read.
+
+## 5. One unit of charge
+
+- **The place for it.** Sections of `O(1)` on the same thickened sphere are the *odd* forms in two variables, of degrees `1, 3, …, 2n − 1`. Together with the even ones they are all functions on the plane `V`. So the page's own blow-up of `V`, divided by `±1`, has two halves: the even half gives the block, the odd half gives the charged part. One unit of charge is the odd half. This is natural.
+- **The sign.** Cut `V` after degree `2n − 1`, and the odd half is `[n][n+1]`. Cut after degree `2n − 2`, and it is `[n][n−1]`. The even half is `[n]²` both times. So the sign is the question whether the last odd layer is kept. **With order 9 both `[9][10]` and `[9][8]` are allowed.** I found no page that decides.
+- **Not from the aether.** On the page just quoted, `M = X_n ⊕ X_{n+1}` was proposed, with `Hom(X_n, X_{n+1})` as an off-diagonal part. The map from the aether does not reach it. All pieces of the aether have an odd number of states, all pieces of the off-diagonal part an even number, and a morphism between them is zero. ∎
+- **With one `V` added.** `V ⊗ End(X_n) = Hom(X_n, X_{n+1}) ⊕ Hom(X_n, X_{n−1})` (Lean, `one_strand_beside`). For `n = 9`: 162 = 90 + 72. To keep only the first part one must project `V ⊗ X_n` to its symmetric part. This is the sign again.
+- **One `V` and eight alike `W`.** `V ⊗ Sym^{n−1} W` has the same *value* `[n][n+1]` for `W` of degree 3, **also when `W` is independent of `V`**, if both are counted at the same `q`: `[2]` times `[n][n+1]/[2]`. The *pieces* agree only after `W` is read as `Sym² V`, and no page does this: in the book `W` and `V` are independent. So this third description is an equality of numbers, and the eight alike `W` are not in the aether, where `W*` and `W` alternate.
+
+## 6. Handles or a ring
+
+- **Handle.** The states of a surface with one hole and `g` handles are made from `A^{⊗g}`. The turn along one loop of a handle keeps each block. The turn along the other loop mixes all blocks (Lyubashenko; from general knowledge, not read). So the part with one chosen `X` is not kept by the moves of the surface. **The objection is right**, for `V` and for the strand of nine states alike.
+- **Ring.** Ben-Zvi, Brochier and Jordan make the same object `A` the algebra of the *annulus* (quoted on the page). The moves of a ring that fix its edges are the powers of one turn. This turn is the clock, and on the block `X_n` it is one number. **So a ring keeps every block.**
+- **Which one is the divisor?** The divisor (3,2) meets two others. Without these two points it is a sphere with two holes, a ring. That is why it has Euler number 0. So the aether sits on this divisor without any handle.
+
+This answers the objection for the block. It does not choose which block. That the order `n` of the curve along the ring is the size of the block is a reading. Two facts speak for it: the function has `n` sheets there, and the thickened closed sphere has the size of the block. But the closed sphere has the symmetry of `V`, while the ring has only a turn. I have no map that joins the two.
+
+**Why only the `V` part of a row?** The manager asks whether "the strands of a row can be braided among each other" singles out `V`. In `A^{⊗g}` the row is `X*, X, X*, X, …`. For `V` the area form makes `V*` and `V` alike, so all `2g` strands are alike and every braid acts on the row. For `W` a crossing of neighbours changes the order of `W*` and `W`, and only braids that restore the order act. So the property is true and separates `V` from `W`. But no page demands it, and the row of `W` is a valid row with a smaller group. `W` is not excluded. In the block picture `W* ⊗ W = 1 + 8` stands beside `V* ⊗ V = 1 + 3`, with the same rights.
+
+## 7. The observer's sphere
+
+| | the page's sphere | the sphere of the block |
+|---|---|---|
+| made by | blowing up a point of a plane | one step before the last blow-up |
+| self-intersection | −1 | −2 |
+| circle bundle | `S³`, the page's Reeb bundle | `S³/±1` |
+| layers to order `n` | 1, 2, 3, …, n | 1, 3, 5, …, 2n − 1 |
+| states | `n(n+1)/2` | `n²` |
+
+The second is the first divided by `±1`: squaring along the fibres, and the same `P(V)` below. So there is an exact relation, but they are two spheres. That the observer's sphere is the divisor of the curve is not on any page.
+
+## 8. Choices
+
+1. The curve `T(3,5)`, and a divisor of it.
+2. The order of a function read as the size of the block.
+3. The whole sphere used for the layers, although the curve leaves only a torus of its symmetry.
+4. One strand `V` added, and no more.
+5. The sign: `n + 1` and not `n − 1`.
+6. The count with the clock's `q` (the quantum trace).
+7. Any step from this number to a strength.
+
+Against #23047 this is better in one place: the product needs one order and one `V`, not two orders. No choice has gone away because a page decides it. The strongest single step would be a page reason for choice 5.
+
+## 9. Checks
+
+Lean: `QOU/Electromagnetism/StrandInTheAether.lean`, compiled with Lean 4.35 after building its three own imports, no `sorry`, axioms at most `propext`, `Classical.choice`, `Quot.sound`. Script: `computations/probes/strand_in_the_aether/blocks.py`, exact; all checks passed. By hand: the algebra of leading parts, the map onto the block, the two proofs marked ∎ in sections 4 and 5, and section 6.

@@ -7206,6 +7206,7 @@ import QOU.Electromagnetism.VacuumStrip
 import QOU.Electromagnetism.LastTick
 import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.LinkedLoops
+import QOU.Electromagnetism.StrandInTheAether
 import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
