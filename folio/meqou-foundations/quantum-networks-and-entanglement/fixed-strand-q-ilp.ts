@@ -2,10 +2,10 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:fixed-strand-q-ilp",
-  defines: ["fixed-strand-q-ilp", "inactive-pair", "bound-piece"],
+  defines: ["fixed-strand-q-ilp", "inactive-pair", "bound-piece", "full-trace-action"],
   lean: { ref: "qou:QOU.StandardModel.FixedStrandQILP.cost" },
   title: "The q-ILP with a fixed number of strands",
-  uses: ["def:confinement-ilp", "meqou-standard-model:def:confined-particle", "meqou-standard-model:def:labelled-mass-trace", "prop:priced-least-action"],
+  uses: ["def:confinement-ilp", "meqou-standard-model:def:confined-particle", "meqou-standard-model:def:labelled-mass-trace", "prop:priced-least-action", "def:categorical-action", "meqou-standard-model:def:quark-spin", "meqou-standard-model:rem:skein-binding-lagrangian-derivation"],
   tags: ["ilp", "confinement", "strand-count", "inactive-pair", "gluon", "beta-decay"],
   authorNotes: [
     {
@@ -25,6 +25,12 @@ export default definition({
       date: "2027-01-02",
       body:
         "Owner card tap 2027-01-02 16:14:37Z (\"Yes, say it and open\"): the page now says that the order of the three costs is a choice. The order itself is unchanged. Lean QOU/Nuclear/ExchangeOrderPrice.lean (`apart_least`, `two_swaps_cheaper_iff`, `join_price`). Audit: docs/audits/2027-01-02-q-ilp-order-of-comparison.md. Old wording: fsh-guts retired-blocks/q-ilp-order-is-a-choice-2027-01-02.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body:
+        "Owner card tap 2027-01-02 19:00:53Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM8Yso94aGFsUiYK2nQeBgdK), verbatim option \"Open it, count goes to 14\": spin condition added (two-row blocks of the mirror word; a word of odd length on three quark strands then has character 0 on (2,1)), the full-trace action defined, with smaller first, and the statement that the problem is not derived from the categorical action. No cheapest state changes; among states with an active pair the spin triplet ties with the isospin triplet (rem:active-pair-order, by hand): particles apart pass the spin rows at the tested q (two nucleons, q = 1.01 to 1.38). Audit: docs/audits/2027-01-02-spin-from-the-action.md. Old wording: fsh-guts retired-blocks/spin-in-the-q-ilp-2027-01-02.",
     },
   ],
 });

@@ -15,6 +15,7 @@
   "title": "Proof of the bounds of ten and thirty strands",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-equivariant-braid-labellings",
+    "papers/meqou-foundations/blocks/prop-braid-group-torsion-centre",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes"
   ],
   "text": "bring-equivariant-braid-labellings-proof.md",

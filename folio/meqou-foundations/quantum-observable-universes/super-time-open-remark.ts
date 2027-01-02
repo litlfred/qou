@@ -14,6 +14,7 @@ export default remark({
     "thm:woronowicz-3d-kostant-quillen-bismut-spinor",
     "prop:q-kostant-square-casimir",
     "def:fixed-strand-q-ilp",
+    "meqou-standard-model:def:quark-spin",
     "prop:braiding-dirac-twist-defect",
   ],
   cites: ["kostant1999"],

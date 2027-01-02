@@ -1,0 +1,820 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T19:28:01.029269+00:00",
+  "commitSha": "94aa9e77ba05c9dd47e0009debe30a97e0e41a45",
+  "assertions": [
+    {
+      "name": "rust_mu_p_contributions_equal_sympy_reference",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Every mu_p contribution from the Rust kernel equals the sympy reference evaluated at the same exact rational q, for every case, shape (dim <= 9) and evaluation point."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12883,
+  "computation": "derived-chi-catalogue-mu-p-rust-crosscheck",
+  "scriptFile": "derived_chi_catalogue_mu_p_rust_crosscheck.py",
+  "scriptHash": "1bcc1c84edc0",
+  "scriptCommitSha": "94aa9e77ba05c9dd47e0009debe30a97e0e41a45",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.10.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "22419dbad81eee5a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/derived_chi_catalogue_mu_p_rust_crosscheck.py"
+    ],
+    "reproduce": "python3 -u computations/derived_chi_catalogue_mu_p_rust_crosscheck.py"
+  },
+  "description": "Port gate for the Rust mu_p kernel (bean qou-bi43): pyhecke_native.chi_mu_p_contributions_exact vs the sympy chi_lambda_mu_p_contributions, per mu_p, exact rational equality at q0 and two small rationals, on the Test 5-7 split words.",
+  "data": {
+    "max_dim_pure_python": 9,
+    "points": [
+      [
+        "q0",
+        "693736614219613004744793184756730549921561951171/625000000000000000000000000000000000000000000000"
+      ],
+      [
+        "3/2",
+        "3/2"
+      ],
+      [
+        "7/5",
+        "7/5"
+      ]
+    ],
+    "n_checks": 60,
+    "n_equal": 60,
+    "records": [
+      {
+        "case": "test5_n6",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test5_n6",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          6
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test6_deuteron_23",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          9
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          9
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          9
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          8,
+          1
+        ],
+        "dim": 8,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          8,
+          1
+        ],
+        "dim": 8,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          8,
+          1
+        ],
+        "dim": 8,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 8,
+        "point": "q0",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 8,
+        "point": "3/2",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 8,
+        "point": "7/5",
+        "n_mu_p": 2,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "q0",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "3/2",
+        "n_mu_p": 1,
+        "equal": true
+      },
+      {
+        "case": "test7_a3_n9",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "point": "7/5",
+        "n_mu_p": 1,
+        "equal": true
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1278,6 +1278,7 @@ def main() -> int:
 
         out_path = wb.save({
             "q0Anchor": "comparison",
+            "q0Values": {"proton": q_p_str, "muon": q_m_str},
             "q0AnchorReason": (
                 "evaluates infinite-volume localization and Landau-gauge Ward-Takahashi "
                 "thresholds at both canonical proton and muon q0 pins in q0Comparison"
