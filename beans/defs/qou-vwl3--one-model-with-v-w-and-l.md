@@ -999,3 +999,8 @@ LANDED: #22973, merge 4cf872803b. #22972 (least action, pairs) now with Lean at 
 ## 2027-01-02, about 21:20Z, swarm manager #2
 
 LANDED: #22975 (light counts crossings; general classification) at 0aa5bece26, checker PASS, preflight green. For N >= 5 only degrees 2 and 3 carry a torus knot of the genus of the surface; crossings 2g+1, 2g+2 for the positive braids; with the curls removed light sees nothing of a single knot. #22972 (least action, pairs) at e6d81807d2: Lean PASS, one wording fix left. #22969: waits for its corrected head. Next: photon on the surface, session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-02, about 21:30Z, swarm manager #2
+
+PHOTON ON THE SURFACE, first exact result of session_01EucfRqUgHj8WssG2gQj3in, NOT read: Bring's surface has 20 shortest closed curves, each meets 6 others once. The longest chain among them has EIGHT curves, none has nine: nine strands, not ten, with no hole put in by hand. Two that meet span the one-holed torus of rem:bring-systole-torus-skein (60 pairs, one family under S_5): three strands, the chart. Against: 1320 chains in 11 families, each breaks S_5. Corrects #22975: straight curves contain no A8, shortest ones do. Open: why light follows shortest curves, longest chain, trace, factor q. Checker to count independently.
+#22969 and #22972: one text correction each left, do not land the heads 82fcbb7e7c and e6d81807d2.
