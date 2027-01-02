@@ -12,8 +12,7 @@ For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K 
 
 While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed :refterm[neutrino]{#neutrino-knot} $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$, drawn as mirror pictures of each other, are distinguished by framing rather than knot type.
 
-A :refterm[hadron]{#hadron} is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p \oplus \mathcal{L}_H$, where the subscript designates colour-tube coupling and $\oplus$ denotes linking. The :refterm[proton]{#categorical-proton} is:
+A :refterm[hadron]{#hadron} of three strands is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p$, where the subscript designates colour-tube coupling. For a Borromean baryon the strands are joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$. The :refterm[proton]{#categorical-proton} is:
 $$
-  \mathfrak{p} = [\mathfrak{K}_u, \mathfrak{K}_u, \mathfrak{K}_d]_p
-  \oplus \mathcal{L}_H.
+  \mathfrak{p} = [\mathfrak{K}_u, \mathfrak{K}_u, \mathfrak{K}_d]_p.
 $$
