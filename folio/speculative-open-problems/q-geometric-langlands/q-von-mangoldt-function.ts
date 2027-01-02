@@ -6,7 +6,7 @@ export default definition({
   lean: { ref: "qou:QOU.BringsSurface.QVonMangoldtFunction",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:brings-coordinate-ring", "meqou-foundations:def:aether-parameter-planck"],
+  uses: ["meqou-foundations:def:brings-coordinate-ring", "meqou-foundations:prop:brings-coordinate-ring-collapse", "meqou-foundations:def:aether-parameter-planck"],
   defines: ["q-von-mangoldt-function"],
   tags: [
     "von-mangoldt",

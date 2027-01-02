@@ -15,6 +15,7 @@
   "title": "Genus, $S_5$-symmetry and its Hecke deformation on Bring's curve",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
+    "papers/meqou-foundations/blocks/prop-brings-coordinate-ring-collapse",
     "papers/meqou-foundations/blocks/prop-hecke-action-bring-cone"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-brings-coordinate-ring",

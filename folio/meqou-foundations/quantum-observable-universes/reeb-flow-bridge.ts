@@ -9,5 +9,6 @@ export default remark({
     "def:categorical-reeb-derivation",
     "def:reeb-time-loop",
     "def:brings-coordinate-ring",
+    "prop:brings-coordinate-ring-collapse",
   ],
 });

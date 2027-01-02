@@ -3,9 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:brings-coordinate-ring",
   title: "Non-commutative coordinate ring of Bring's curve",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.BringsCoordinateRing",
-    validation: "not_checked",
-  },
+  lean: { ref: "qou:QOU.QuantumPowerSum.OqBring", validation: "leanok" },
   uses: ["def:frobenius-hopf-aether"],
   defines: ["brings-coordinate-ring"],
   tags: ["brings-curve", "coordinate-ring", "genus-4", "S5-symmetry"],

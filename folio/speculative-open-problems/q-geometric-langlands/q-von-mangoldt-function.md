@@ -1,6 +1,6 @@
 To measure the arithmetic weight of fundamental defects in a [quantum observable universe](#meqou-foundations:def:quantum-observable-universe), the classical von Mangoldt function is deformed. 
 
-Define the :defterm[$q$-von Mangoldt function]{#q-von-mangoldt-function} over the maximal ideals $\mathfrak{m}$ of the coordinate ring $\mathcal{O}_q(\mathcal{B})$. Let $N(\mathfrak{m})$ denote the norm of $\mathfrak{m}$, given by the cardinality of its residue field. Set:
+Define the :defterm[$q$-von Mangoldt function]{#q-von-mangoldt-function} over the closed points $\mathfrak{m}$ of Bring's curve $\mathcal{B}$ over a finite field of characteristic other than $2$, $3$ and $5$, identifying a point with its maximal ideal in an affine chart. Let $N(\mathfrak{m})$ denote the norm of $\mathfrak{m}$, given by the cardinality of its residue field. The parameter $q$ enters only through $\hbar_q$. The maximal ideals of $\mathcal{O}_q(\mathcal{B})$ would not serve, because when $q$, $1 - q$ and $1 + q$ are invertible [that ring collapses](#meqou-foundations:prop:brings-coordinate-ring-collapse) and keeps only the vertex of the cone. Set:
 
 $$
 \Lambda_q(\mathfrak{m}) = \begin{cases}

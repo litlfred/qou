@@ -15,6 +15,7 @@
   "title": "The $q$-von Mangoldt function",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
+    "papers/meqou-foundations/blocks/prop-brings-coordinate-ring-collapse",
     "papers/meqou-foundations/blocks/def-aether-parameter-planck"
   ],
   "tags": [
