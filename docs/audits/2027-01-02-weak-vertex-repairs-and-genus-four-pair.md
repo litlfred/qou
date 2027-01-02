@@ -1,0 +1,410 @@
+# Repair of two result pages, and a neutral name for the pair T(2,9), T(3,5)
+
+2027-01-02. Draft texts for the owner. **No page is changed by this file.** Every BEFORE below was checked by script to occur exactly once on main `0a848dacf9d9`.
+
+**Why.** The owner decided on 2027-01-02, as relayed by swarm manager #2, that T(3,5) is called the vertex of beta decay, an assumption, and not a carrier. Draft #22956 applies this to 25 pages. Three things are left:
+
+1. Two result pages still say "mediator" and "mediated". An independent reader compared both with Lean and gave both "warn", for older faults.
+2. The name "force-carrier pair" for T(2,9), T(3,5) still calls T(3,5) a carrier.
+3. Row 1 of the table of the 26 parameters calls the same pair the carriers of a U(1).
+
+No number, formula or named choice changes in any part. #22956 does not depend on this file: what the two pages say is out of date, but it contradicts no formula or result on the 25 pages.
+
+## 1. `tau-leptonic-universality`
+
+**Faults.**
+
+- The cited theorem `tau_leptonic_universality` proves `BR_e f(x_μ) = BR_μ f(x_e)` for any function in place of the logarithm. The quotient on the page is `tau_leptonic_universality_real`, which already exists in `QOU/Transcendental/MassTheory/TauLeptonicUniversalityReal.lean`.
+- The quotient needs `f(m_μ²/m_τ²) ≠ 0` and a trace that is not zero. The page states neither.
+- The proof page says a composed amplitude depends on the daughter "because H₃(q) is not commutative". That is not the reason: the trace of a product can depend on a factor in a commutative algebra too.
+- The proof page says the lepton number "requires" separate link components. Its definition adds up charges and says nothing about components.
+- The proof page divides by a total width. Lean has one shared factor and no width.
+
+
+**`meqou-empirics/predicted-spectra/tau-leptonic-universality.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+Here $x = (m_\ell / m_\tau)^2$:
+```
+
+AFTER
+
+```markdown
+Here $x = (m_\ell / m_\tau)^2$ with positive masses. Assume that $\mathrm{tr}_{\mathrm{Markov}}(T_{3,5}) \neq 0$ and $f(m_\mu^2/m_\tau^2) \neq 0$, so that the quotients below exist:
+```
+
+2. 
+
+BEFORE
+
+```markdown
+the cross-family mediator on the Bring surface.
+```
+
+AFTER
+
+```markdown
+which is assumed to be the weak vertex.
+```
+
+
+**`meqou-empirics/predicted-spectra/tau-leptonic-universality-proof.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+The model takes the vertex to create the daughter lepton as a separate link component, so the weak part of the amplitude is the trace of the vertex alone and carries no information about which lepton is produced.
+```
+
+AFTER
+
+```markdown
+The model takes the weak part of the amplitude to be the trace of the vertex alone, which carries no information about which lepton is produced.
+```
+
+2. 
+
+BEFORE
+
+```markdown
+The $T_{3,5}$ vertex mediates the crossing change from the parent tau carrier $\mathfrak{K}_\tau$ to the daughter lepton $\mathfrak{K}_\ell$. The factorised model treats the daughter and the two neutrinos ($\nu = \mathbf{1}$) as new components of the link, created by the vertex. They are not multiplied onto the vertex on the same strands. This keeps the link components separate, as the categorical [lepton number](#meqou-standard-model:def:lepton-number-categorical) requires, and it gives
+```
+
+AFTER
+
+```markdown
+The knot $T_{3,5}$ is assumed to be the vertex at which the parent tau $\mathfrak{K}_\tau$ becomes the daughter lepton $\mathfrak{K}_\ell$. In the factorised model the words of the daughter and of the two neutrinos ($\nu = \mathbf{1}$) are not multiplied onto the vertex, and only the trace of the vertex is kept:
+```
+
+3. 
+
+BEFORE
+
+```markdown
+does depend on the daughter, because $H_3(q)$ is not commutative.
+```
+
+AFTER
+
+```markdown
+can depend on the daughter, because the daughter word then stands inside the trace.
+```
+
+4. 
+
+BEFORE
+
+```markdown
+Each leptonic branching fraction is the squared matrix element times the phase-space factor $f(x)$ at $x = (m_\ell/m_\tau)^2$, divided by the same total width. In the ratio the total width cancels, the matrix elements cancel by the previous step, and
+```
+
+AFTER
+
+```markdown
+Each leptonic branching fraction is the squared matrix element times the phase-space factor $f(x)$ at $x = (m_\ell/m_\tau)^2$, times one constant that is the same for both channels and not zero; it contains the total width. So both fractions are one common nonzero factor times $f$. By the assumption $f(m_\mu^2/m_\tau^2) \neq 0$ the fraction for $\mu$ is not zero, the common factor cancels in the quotient, and
+```
+
+
+**In the `.ts` files.** `lean.ref` of the proposition becomes `qou:QOU.Archimedean.tau_leptonic_universality_real`. The proof no longer uses `def:lepton-number-categorical`, so that entry of `uses` goes. A new author note says that the cited theorem is the case of the real logarithm, that the algebraic identity holds over any ordered commutative ring, and that the 2026-08-07 note names an old path.
+
+**What agrees after this.** `TauLeptonicContext` has the shared nonzero factor, the two factorisations, positive masses and `BR_μ ≠ 0`. Since `BR_μ` is the shared nonzero factor times `f(x_μ)`, `BR_μ ≠ 0` and `f(x_μ) ≠ 0` say the same there. That the shared factor is the trace of T(3,5) stays an assumption of the page.
+
+**Remark, by hand, not for the page.** `f(x_μ) ≠ 0` holds whenever `0 < m_μ < m_τ`. Put `g = −f′/4 = 2 + 3x − 6x² + x³ + 6x ln x`. Then `g(1) = g′(1) = 0` and `g″ = 6(x−1)²/x ≥ 0`, so `g′ < 0` and `g > 0` on (0,1). So `f` falls strictly there to `f(1) = 0`. There is no Lean proof of this.
+
+## 2. `beta-decay-transfer-matrix`
+
+**Faults.**
+
+- "det T_mix ≠ −1" is not in the cited theorem. Its value is `−1 − (q − q⁻¹)²/4`, which is −1 at q = ±1.
+- The last sentence says that beta decay "scales all channels". Proved is that a scalar matrix is added.
+- "governs every beta transition in every nucleus" is not proved.
+- The chain formula on the proof page is right but not in Lean, and the proof page leaves out the determinants.
+
+
+**`meqou-standard-model/mass-theory/beta-decay-transfer-matrix.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The difference of the crossing transfer matrices before and after a neutron becomes a proton is a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every :refterm[nucleus]{#stable-nucleus}.
+```
+
+AFTER
+
+```markdown
+is modelled by inserting the $T_{3,5}$ torus knot with $10$ crossings. When a neutron of a pair becomes a proton, the crossing transfer matrix of the pair changes by a 2$\times$2 matrix $\Delta_\beta(q)$ of Laurent polynomials in $q$. It is the same matrix for the step from nn to mixed and for the step from mixed to pp.
+```
+
+2. 
+
+BEFORE
+
+```markdown
+$\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$.
+```
+
+AFTER
+
+```markdown
+$\sigma^{\pm 1}$, not itself a group element, and its determinant is
+$\det T_{\mathrm{mix}} = -1 - \tfrac{1}{4}(q - q^{-1})^2$.
+```
+
+3. 
+
+BEFORE
+
+```markdown
+The decay matrix is a scalar multiple of the identity — beta decay
+uniformly scales all channels by $\frac{1}{2}(q - q^{-1})$.*
+```
+
+AFTER
+
+```markdown
+The decay matrix is a scalar multiple of the identity: each of the two
+steps adds $\frac{1}{2}(q - q^{-1})\,\mathbb{I}$ to the transfer matrix of the pair.*
+```
+
+
+**`meqou-standard-model/mass-theory/beta-decay-transfer-matrix-proof.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+The coefficient $\tfrac12$ is why
+```
+
+AFTER
+
+```markdown
+The determinant of $T(c, d)$ is $cdh + d^2 - c^2$. At $c = 1$ it is $-1$ for $d = 0$ and for $d = -h$, and $-1 - \tfrac{h^2}{4}$ for $d = -\tfrac{h}{2}$. The coefficient $\tfrac12$ is why
+```
+
+
+**In Lean.** Three small theorems are added to `QOU/MassTheory/beta_decay_transfer_matrix.lean`, and the first becomes one more part of `beta_decay_transfer_matrix`. No other module uses that theorem. I compiled the three against the module on main: no `sorry`, and only `propext`, `Classical.choice`, `Quot.sound`. The changed bundle itself is not compiled yet.
+
+```lean
+theorem four_det_T_mix (q : ℝ) : 4 * (T_mix q).det = -4 - (q - q⁻¹) ^ 2 := by
+  simp only [T_mix, betaTransfer, transferMatrixOf, Matrix.det_fin_two_of]; ring
+
+theorem chain_mix_pp (q : ℝ) (L R : Matrix (Fin 2) (Fin 2) ℝ) :
+    (2 : ℝ) • (L * T_pp q * R - L * T_mix q * R) = (q - q⁻¹) • (L * R) := by
+  rw [← Matrix.sub_mul, ← Matrix.mul_sub, ← Matrix.smul_mul, ← Matrix.mul_smul,
+    delta_beta_scalar, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+
+theorem chain_nn_mix (q : ℝ) (L R : Matrix (Fin 2) (Fin 2) ℝ) :
+    (2 : ℝ) • (L * T_mix q * R - L * T_nn q * R) = (q - q⁻¹) • (L * R) := by
+  rw [← Matrix.sub_mul, ← Matrix.mul_sub, universal_delta_beta, Matrix.mul_sub, Matrix.sub_mul,
+    chain_mix_pp]
+```
+
+The docstring there, "Beta decay is mediated by the `T_{3,5}` torus knot, whose insertion at the converting quark produces" Δ_β, becomes "Beta decay is modelled by inserting the torus knot `T_{3,5}`. No relation between that insertion and" Δ_β "is proved". The `.ts` caveat "says that T(3,5) mediates beta decay" is changed in the same way.
+
+After parts 1 and 2 are on the pages, both need a fresh independent reading. I make no claim about its outcome.
+
+## 3. "Force-carrier pair" becomes "genus-four pair"
+
+**Reasons.**
+
+- T(3,5) is not a carrier (owner, 2027-01-02).
+- "Carrier" already has a formal definition in `strand-force`: the object G_Y split off from Y* ⊗ Y. Neither knot is shown to be one.
+- No page below needs a carrier. Each uses only the two crossing numbers, the two Chern–Simons invariants, or the characters of the two braids.
+
+The name means torus **knots**. With links counted there are four torus links of genus 4.
+
+**What stays.** The label `prop:force-carrier-bring-uniqueness`, the file names and the Lean name stay, so no reference breaks. The same holds for `rem:force-carrier-spectral-interpretation` and `rem:force-carrier-channels-generic-q`. A reader sees the titles, not the labels.
+
+**The defining page.**
+
+
+**`meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+and these form the force-carrier sector of any QOU built on $\Sigma_4$.
+```
+
+AFTER
+
+```markdown
+and they are called the genus-four pair. The name does not say that either knot carries a force.
+```
+
+
+**`meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness-proof.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+The rule asks a force-carrier knot to use the whole genus of Bring's surface, so its Seifert genus must be $4$.
+```
+
+AFTER
+
+```markdown
+The rule asks for torus knots that use the whole genus of Bring's surface, so the Seifert genus must be $4$.
+```
+
+2. 
+
+BEFORE
+
+```markdown
+This equality serves as the definition of a saturating force carrier
+```
+
+AFTER
+
+```markdown
+This equality serves as the definition of a saturating knot
+```
+
+3. 
+
+BEFORE
+
+```markdown
+so the force-carrier sector is exactly
+```
+
+AFTER
+
+```markdown
+so the genus-four pair is exactly
+```
+
+4. 
+
+BEFORE
+
+```markdown
+so the two force carriers are told apart
+```
+
+AFTER
+
+```markdown
+so the two knots are told apart
+```
+
+
+**Uses on 26 other pages.** The last column says what the pair is used for.
+
+| Page | Before | After | Used for |
+|---|---|---|---|
+| `master-atlas-particles` | `` genus-$4$ force-carrier pair `` | `` genus-four pair `` | crossing numbers, Chern–Simons invariants |
+| `fine-structure-data` | `` The Chern-Simons invariants of the force-carrier torus knots `` | `` The Chern-Simons invariants of the genus-four pair `` | Chern–Simons invariants |
+| `fine-structure-data` | `` of the force-carrier pair $(T_{2,9} `` | `` of the genus-four pair $(T_{2,9} `` | Chern–Simons invariants |
+| `em-coupling-chern-simons` | `` of the force-carrier torus knots $T_{2,9}$ `` | `` of the genus-four pair of torus knots $T_{2,9}$ `` | Chern–Simons invariants |
+| `em-coupling-chern-simons` | `` on the force-carrier configuration `` | `` on the genus-four pair `` | Chern–Simons invariants |
+| `em-coupling-projection-discussion` | `` of the force-carrier torus knots $T_{2,9}$ `` | `` of the genus-four pair of torus knots $T_{2,9}$ `` | Chern–Simons invariants |
+| `em-coupling-projection-interpretation` | `` The force-carrier braids $T_{2,9}$ and $T_{3,5}$ embed `` | `` The braids of the genus-four pair, $T_{2,9}$ and $T_{3,5}$, embed `` | crossing numbers |
+| `em-coupling-projection-table2-data` | `` (force-carrier blow-up centres) `` | `` (blow-up centres at the genus-four pair) `` | Chern–Simons invariants |
+| `cs-gram-determinant-ratio` | `` spanned by the force carriers $T_{2,9}$ `` | `` spanned by the genus-four pair $T_{2,9}$ `` | Chern–Simons pairing |
+| `photon-ir-zero-mode-bring-mechanism` | `` The surface carries the force-carrier pair `` | `` The surface carries the genus-four pair `` | crossing numbers |
+| `archimedean-hartree-crystal-alpha-em-categorical-intro` | `` categorical traces of the force-carrier knots `` | `` categorical traces of the genus-four pair `` | crossing numbers, as decorations |
+| `em-completeness-gauge-coupling-e-hartree-categorical-intro` | `` with the force-carrier knots `` | `` with the genus-four pair `` | characters |
+| `intro-em-completeness-gauge-coupling` | `` The [force-carrier remark](#rem:force-carrier-spectral-interpretation) explains first why the carrier sector adds `` | `` The [remark on the genus-four pair](#rem:force-carrier-spectral-interpretation) explains first why the pair adds `` | crossing numbers |
+| `intro-stable-nucleus-torus-knots` | `` The genus-four uniqueness of the force-carrier knots is proved `` | `` That the genus-four pair is the only one is proved `` | classification only |
+| `outro-predicted-spectra` | `` the genus-$4$ torus-knot force carriers `` | `` the genus-four pair of torus knots `` | a list |
+| `alpha-em-categorical-trace-ratio-interpretation` | `` traces of the two force carriers `` | `` traces of the genus-four pair `` | crossing numbers, as decorations |
+| `alpha-em-categorical-trace-ratio-interpretation` | `` For each force carrier $T_{m,p}$ `` | `` For each knot $T_{m,p}$ of the pair `` | crossing numbers, as decorations |
+| `alpha-em-categorical-trace-ratio-interpretation` | `` [the force-carrier channels at generic $q$] `` | `` [the channels of the genus-four pair at generic $q$] `` | characters |
+| `e-hartree-categorical-derivation-table6-data` | `` Carries force-carrier content? `` | `` Content of the genus-four pair? `` | characters |
+| `e-hartree-categorical-derivation-table6-data` | `` no obvious force-carrier alignment `` | `` no obvious alignment with the pair `` | characters |
+| `e-hartree-categorical-derivation-table8-data` | `` \| Force carrier \| `` | `` \| Knot \| `` | strands |
+| `e-hartree-categorical-derivation` | `` The squared force-carrier complexity normaliser `` | `` The squared complexity normaliser of the genus-four pair `` | crossing numbers |
+| `e-hartree-categorical-derivation` | `` The force-carrier sum is `` | `` The sum over the two channels of the pair is `` | characters |
+| `e-hartree-categorical-derivation` | `` It amplifies the force-carrier channel by `` | `` It amplifies this sum by `` | characters |
+| `e-hartree-categorical-derivation` | `` the operator-selection weight of a single force-carrier knot. It is not a per-crossing factor. Translating between per-knot weight `` | `` the operator-selection weight of the genus-four pair. It is not a per-crossing factor. Translating between the weight of the pair `` | crossing numbers; `[9]` and `[10]` are both in it, so it is not the weight of a single knot |
+| `th229-coupled-drift-ratios` | `` \| Bare force-carrier $\alpha `` | `` \| Bare $\alpha `` | the bare formula |
+| `electroweak-higgs-torus-link-triplet-table1-data` | `` \| Force-carrier sector \| `` | `` \| Torus knots or links used \| `` | EM column: crossing numbers. EW column: the links, which stay the carriers |
+| `electroweak-triplet-far-commuting-minimal-proof` | `` the force-carrier saturation $\{T(2,9) `` | `` the genus-four pair $\{T(2,9) `` | genus only |
+| `chern-simons-as-knot-invariant` | `` on a force-carrier knot configuration `` | `` on a configuration of torus knots `` | Chern–Simons invariants; item 3 is changed in #22956 |
+| `force-carrier-intertwining-correspondence` | `` On four strands a torus-knot force carrier does not select one Wedderburn channel `` | `` On four strands neither knot of the genus-four pair selects one Wedderburn channel `` | characters |
+| `force-carrier-intertwining-correspondence` | `` every block is met by both carriers `` | `` every block is met by both knots `` | characters |
+| `force-carrier-intertwining-correspondence` | `` singled out by the carrier's characters `` | `` singled out by the characters of the knot `` | characters |
+| `bound-state-frobenius-self-dual-channel` | `` The molecular $\mathrm{H}_2$ force-carrier Wedderburn channels `` | `` The molecular $\mathrm{H}_2$ Wedderburn channels assigned to the genus-four pair, `` | partitions; see the last section |
+| `torus-knot-delta-q-writhe` | `` force-carrier evaluations `` | `` evaluations `` | crossing numbers, of T(3,4) too |
+| `torus-knot-delta-q-writhe` | `` presents every force carrier with $m < p$ `` | `` presents every torus knot with $m < p$ `` | crossing numbers |
+| `torus-knot-delta-q-writhe` | `` across both presentations of each carrier `` | `` across both presentations of each knot `` | crossing numbers |
+| `q-dimension-layer-remark` | `` to map force-carrier knots into `` | `` to map torus knots into `` | characters |
+| `q-dimension-layer-remark` | `` for the Bring torus-knot force carriers `` | `` for the genus-four pair `` | crossing numbers |
+| `intro-spectral-sequence-chirality-confinement` | `` to each force-carrying torus knot `` | `` to each torus knot that they use `` | crossing numbers |
+| `intro-spectral-sequence-chirality-confinement` | `` on four strands a force carrier does not select a single `` | `` on four strands neither knot of the genus-four pair selects a single `` | characters |
+
+**Titles, in the `.ts` files.**
+
+| File | Before | After |
+|---|---|---|
+| `force-carrier-spectral-interpretation.ts` | `` Force-carrier sector has no degrees of freedom `` | `` The genus-four pair adds no degrees of freedom `` |
+| `alpha-em-categorical-trace-ratio-interpretation.ts` | `` $h^2$ over force-carrier categorical traces `` | `` $h^2$ over the categorical traces of the genus-four pair `` |
+| `em-coupling-projection-table1-data.ts` | `` and force-carrier Chern–Simons invariants `` | `` and Chern–Simons invariants of the genus-four pair `` |
+| `e-hartree-categorical-derivation-table6-data.ts` | `` with force-carrier torus knots `` | `` with the genus-four pair of torus knots `` |
+| `e-hartree-categorical-derivation-table8-data.ts` | `` of the force-carrier pair `` | `` of the genus-four pair `` |
+| `electroweak-higgs-torus-link-triplet-table1-data.ts` | `` between electromagnetic and electroweak–Higgs force-carrier sectors `` | `` between the electromagnetic and the electroweak–Higgs formulas `` |
+| `force-carrier-intertwining-correspondence.ts` | `` The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet `` | `` The genus-four pair $T_{2,9}$, $T_{3,5}$ on four strands meets `` |
+
+Comments and author notes in `.ts` files and the tags keep the old words; they are not printed.
+
+**Left as they are,** because "carrier" there is about something else:
+
+| Page | What is called a carrier |
+|---|---|
+| `strand-force` | the formal definition |
+| `electroweak-higgs-torus-link-triplet-table2-data`, `-table3-data`, `hoefsmit-ew-cell-content-context`, `weak-spectral-completeness-ranks` | the links of W, Z and Higgs |
+| `unmapped-torus-knots` and `torus-knot-prime-powers` after #22956, `knot-particle-dictionary-table1-data` and `-table4-data`, `knot-particle-generation-table-data`, `knot-formula-table-table2-data`, `jet-planck-steps-table1-data` and `-table2-data` | T(3,4), read as colour binding |
+| `color-confinement-observation` | T(2,9), the strong force |
+| `meson-color-tube-uniqueness`, `binding-alpha-shift-extension` and its context, `magic-A-binding-formula` and its context | other knots, per meson or per nucleus |
+| `skein-finiteness-bound-interpretation` | the earlier two-strand model |
+| `borromean-quark`, `beyond-by-relation`, `pion-mass-hyperbolic-threshold`, `q-hecke-seminormal-character-closure` | general remarks |
+
+## 4. `intro-sm-26-parameters`, row 1
+
+The row is about the kinetic term of hypercharge. The choice N76 gives the pair a part in the electromagnetic coupling only, and no page derives a carrier of this U(1) from it. `force-knot-identification` says that electromagnetism is no knot.
+
+
+**`meqou-foundations/introduction/intro-sm-26-parameters.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+Cartan $\mathrm{U}(1)$ carrier pair $\{T(2,9), T(3,5)\}$ on genus-$4$ :refterm[Bring's surface]{#brings-surface} ($b_1(\Sigma_4) = 8$; [gauge truncation](#meqou-annexes:rem:sm-gauge-truncation))
+```
+
+AFTER
+
+```markdown
+no knot is assigned to this $\mathrm{U}(1)$ as its carrier; the genus-four pair $\{T(2,9), T(3,5)\}$ on :refterm[Bring's surface]{#brings-surface} ($b_1(\Sigma_4) = 8$; [gauge truncation](#meqou-annexes:rem:sm-gauge-truncation)) enters only the electromagnetic coupling, by the choice :refterm[N76]{#named-choice-n76}
+```
+
+
+## 5. Seen on the way, no text proposed
+
+1. `force-carrier-spectral-interpretation` says "Three independent results force the denominator" `[9][10]` and calls it "a topological invariant". **This contradicts N76**, which says that the two integers are a choice, proved free. It also says "The lower crossing number dominates gauge boson exchange" without a reason. Renaming the pair does not repair this.
+2. `intro-sm-26-parameters`, row 15, marks the universality as "derived" and cites `tau-leptonic-universality`. That page says that universality is an assumption of its model.
+3. `bound-state-frobenius-self-dual-channel` and two tables assign the channel (3,1) to T(3,5) and (2,1,1) to T(2,9). `force-carrier-intertwining-correspondence` shows that both knots meet every block, so the assignment has no stated basis.
+4. The Lean theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word.
+
+## 6. Literature
+
+Nothing here is a new result. The phase-space factor `f` is the textbook factor of a decay into three bodies, two of them massless, and the page already takes it as an input. No citation is added, because no source was opened for this note. The genus formula for torus knots is the one already cited on the classification page.
+
