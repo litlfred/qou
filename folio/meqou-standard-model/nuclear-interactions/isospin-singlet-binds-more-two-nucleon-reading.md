@@ -18,6 +18,8 @@ weight comes from. The alternative story, in which the interface is keyed on the
 nucleon content of the pair, is not only unnecessary; it is unavailable (see
 [the content-keyed refutation](#prop:content-keyed-interface-refuted)).
 
+The ordering uses isospin alone: if spin is weighted by the same rule, and the weight of a pair is the product of its isospin weight and its spin weight, then the deuteron ($T = 0$, $S = 1$) and two neutrons ($T = 1$, $S = 0$) both have the weight $\mu_-\mu_+$, and the two channels tie at every $q$.
+
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
