@@ -99,8 +99,10 @@ def main() -> int:
             "residual_raw_MeV": mp.nstr(r_raw, DPS),
             "ratio": mp.nstr(ratio, DPS) if ratio is not None else None,
         }
-        print(f"  {iso:4s}|  {float(e_def):10.3f}     |  {float(r_raw):10.3f}          |  "
-              f"{float(ratio):8.3f}" if ratio is not None else f"  {iso}: r_raw = 0")
+        from decimal import Decimal as _Dec
+        _df = lambda _x: _Dec(mp.nstr(mp.mpf(_x), 18))
+        print(f"  {iso:4s}|  {_df(e_def):10.3f}     |  {_df(r_raw):10.3f}          |  "
+              f"{_df(ratio):8.3f}" if ratio is not None else f"  {iso}: r_raw = 0")
 
     tracks = bool(ratios_list
                   and all(mp.mpf(1) / mp.mpf(2) <= r <= mp.mpf(2) for r in ratios_list))
