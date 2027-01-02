@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:21:58Z",
- "generatedBy": "preview-index.yml run 53309719143",
+ "generatedAt": "2027-01-02T14:30:30Z",
+ "generatedBy": "preview-index.yml run 53310693214",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -77,23 +77,6 @@
    }
   },
   {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "10d35244720b18c95ac8bd06330b01cd097c21db",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T13:38:18Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
    "number": 22864,
    "title": "Draft text: a confined body seen from outside (proposition for the book)",
    "stage": "draft",
@@ -161,48 +144,6 @@
    "branch": "claude/meeting-to-coupling-2027-01-02",
    "updatedAt": "2027-01-02T12:41:19Z",
    "createdAt": "2027-01-02T12:26:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22860,
-   "title": "Sixth cut: the typed Garside element and the weighted decay energy",
-   "stage": "draft",
-   "labels": [],
-   "head": "cd44131476092f8efc1d5f6e4be33c478f22ed49",
-   "branch": "claude/move-garside-gram-2027-01-02",
-   "updatedAt": "2027-01-02T12:25:11Z",
-   "createdAt": "2027-01-02T12:05:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 21303,
-   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
-   "stage": "ready",
-   "labels": [],
-   "head": "aef359604e5f3190029b4d8a742b3a3f23319d4f",
-   "branch": "claude/strangler-fast-default-2026-12-28",
-   "updatedAt": "2027-01-02T12:24:51Z",
-   "createdAt": "2026-12-28T14:57:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 22853,
-   "title": "Paper pages: kernel of the Hecke action on tensor powers, products of two quantum symmetric powers (bean qou-5dio)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9a2eae494b387519508154071ab99811225f4c94",
-   "branch": "claude/braids-knots-kg-backfill-8-2027-01-02",
-   "updatedAt": "2027-01-02T11:54:18Z",
-   "createdAt": "2027-01-02T11:44:53Z",
    "author": "litlfred",
    "thread": {}
   },
