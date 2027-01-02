@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:30:24Z",
- "generatedBy": "preview-index.yml run 53303642492",
+ "generatedAt": "2027-01-02T13:40:25Z",
+ "generatedBy": "preview-index.yml run 53305088663",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,40 @@
   }
  },
  "prs": [
+  {
+   "number": 22879,
+   "title": "lean: Stale Lean Cleanup Train 21 (close #20480 + #21540, transcendental debt 2214 -> 2186)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8fda18d424366da0e10d8c86fe34bb2eb66364e0",
+   "branch": "claude/stale-lean-train-21-2027-01-02",
+   "updatedAt": "2027-01-02T13:39:21Z",
+   "createdAt": "2027-01-02T13:39:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "10d35244720b18c95ac8bd06330b01cd097c21db",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T13:38:18Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
   {
    "number": 22870,
    "title": "Draft: bind V and W to the line L in S1",
@@ -146,23 +180,6 @@
    "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "10d35244720b18c95ac8bd06330b01cd097c21db",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T12:36:31Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
   },
   {
    "number": 21540,
