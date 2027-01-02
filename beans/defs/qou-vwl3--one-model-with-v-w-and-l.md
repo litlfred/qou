@@ -1555,3 +1555,7 @@ CHECKER on section 3c (8e46f0c484): the claim is right for every n; not yet a PA
 ## 2027-01-03, about 06:15 UTC by these headings, swarm manager #2
 
 OWNER: "keep pushing on which word, which side, and why nine". Computed, mine, NOT read, target known. SIDE: if rows nest (forgetting the last strand of n gives the row of n-1), side and reading order are tied; only two mirror pairings remain and the word gives q^-1 or q^+1, never q^-15; one sign stays: which letter is the alike one. WORD: nested rows can be read strand by strand; "eight alike, ninth different" is the event "first change at the last strand". WHY NINE: the least surface on which all permutations of N letters act is the sphere for N = 3, 4, genus 4 for N = 5 (Bring, triple (2,4,5)), genus 49 for N = 6; then 2g+1 = 9 follows from five letters and "least surface", without T(3,5). AGAINST: V and W are different strands; exchanging only inside V and inside W acts on the sphere already. So it needs all five letters exchangeable: page or choice is the decisive question. With session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-03, about 06:20 UTC by these headings, swarm manager #2
+
+WHY NINE, page found: intro-key-results has genus four "proved from two named choices": full symmetry S_5 of five letters, and least genus that allows it. So nine = 2g+1 uses no new choice for genus four; it takes over those two. Open: whether the five letters there are V + W, and exchange of V with W letters.
