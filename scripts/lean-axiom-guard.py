@@ -725,7 +725,7 @@ QOU.Confinement.MostowTriangulationBridge | QOU.Encounter.MostowTriangulationBri
 QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.horizontal | clean
 QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.height_eq_zero | clean
 QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.vadd_height | clean
-QOU.Transcendental.MassTheory.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.vadd_mem_upperHalfSpace | clean
+QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.vadd_mem_upperHalfSpace | clean
 QOU.Transcendental.MassTheory.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.vaddInvariantMeasure | clean
 QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.vadd_right_injective | clean
 QOU.Core.HorizontalTranslationGroup | QOU.Core.HorizontalTranslationGroup.eq_zero_of_vadd_eq | clean
@@ -900,12 +900,9 @@ QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive | QOU.MathlibExt.Man
 # fiveTwoShape_im_pos. Steps (i)-(ii) of the qou-f8lit route to VOL_4_1 < VOL_5_2.
 # Step (iv) (certified Lambda at angles that are NOT rational multiples of pi) is NOT
 # attempted here and needs interval arithmetic on sin the corpus does not have.
-QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.realRoot_gt | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.realRoot_lt | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_re | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_im | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_re_bounds | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.radicand_bounds | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_im_bounds | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds | QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_normSq_gt_one | clean
 
@@ -927,34 +924,38 @@ QOU.Transcendental.BraidKnotOctonion.LobMonotonicity | QOU.Archimedean.LobMonoto
 # FiveTwoAngleSum translates VOL_5_2 (a Bloch-Wigner value) into the ANGLE
 # functional Rivin concavity is stated for. The corpus already had fiveTwoTet
 # and volume_eq_lob_sum; only the composition was missing.
-QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum | QOU.Knot.FiveTwoVolume.fiveTwoTet_angle_sum | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum | QOU.Knot.FiveTwoVolume.fiveTwoTet_angle₁_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum | QOU.Knot.FiveTwoVolume.fiveTwoTet_angle₂_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum | QOU.Knot.FiveTwoVolume.fiveTwoTet_angle₃_pos | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum | QOU.Knot.FiveTwoVolume.VOL_5_2_eq_three_mul_lob_sum | clean
 
 # FiveTwoNinthPower proves the 5_2 smallest dihedral angle exceeds 2*pi/9 --
 # the angle condition qou-52ch's Rivin-concavity chord bound needs. Reached
 # WITHOUT any value of a transcendental function: z^3 = z - 1 makes z^9 a
 # quadratic in z, and Im(z^9) > 0 collapses to Re z < 2/3.
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.realRoot_gt_three_sevenths | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.branch_upper | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.branch_lower | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.ninth_power_im_pos_reduced | clean
+# 2027-01-02: the 5₂ root-data lemmas moved to ring statements in QOU.Core.FiveTwoShapeRoot
+# (MathlibContrib.Data.Real.FiveTwoShapeRoot; commit 6cfcdde01b, Dec 24), and the named angle
+# copies went to the fsh-guts bin (strangler shard S1). These rows follow them.
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.cubic | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.s_bounds | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.s_nonneg | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.s_pos | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.s_sq | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.t_lt_one | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.t_mul_s_lt | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.t_pos | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.three_lt_seven_t | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.three_x_lt_four | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.twenty_t_lt_nine | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.two_lt_five_t | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.two_sub_t_lt_s | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.x_pos | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.x_sq_lt | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.y_lt_x | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.RootData.y_pos | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.four_mul_pow_nine | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.landen_cubic | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.pow_nine | clean
+QOU.Core.FiveTwoShapeRoot | QOU.Core.FiveTwoShapeRoot.shape_mul_inv | clean
+QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.two_mul_zz | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.fiveTwoShape_ne_zero | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_cubic | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_pow_nine | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.normSq_mul_realRoot | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.normSq_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_im_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_re_eq | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_re_lt_two_thirds | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_pow_nine_im_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_re_pos | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.disc_pos' | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_im_eq | clean
-QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_im_lt_re | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.sqrt_three_mul_zz_im_gt_re | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_arg_eq_arctan | clean
 QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.zz_arg_lt_pi_div_four | clean
