@@ -4,7 +4,7 @@ $$
   D_\beta \;=\; \begin{pmatrix} 0 & \beta_{Y,X} \\ \beta_{X,Y} & 0 \end{pmatrix} .
 $$
 
-The :defterm[pairing]{#categorical-pairing} of $P$ with $Q$ is the morphism
+The :defterm[particle pairing]{#categorical-pairing} of $P$ with $Q$ is the morphism
 
 $$
   \langle P \mid Q \rangle \;=\; \mathrm{cap}_Y \circ (P \otimes Q) \circ D_\beta^2 \circ \mathrm{cup}_Y \;\colon\; X \longrightarrow X ,

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/photon-observation/electron-reading-values",
-    "path": "folio/quantum-observable-universe/photon-observation/electron-reading-values"
+    "id": "folio/meqou-standard-model/photon-observation/electron-reading-values",
+    "path": "folio/meqou-standard-model/photon-observation/electron-reading-values"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "0129a4970870668e2323a203e348b77e88b42953",
         "evidence": "electron_values: commutative ring, q unit, (q²+1)z=q³, cyclic trace with the same three Markov values; conclusions are the two cleared identities of the text; proof reduces powers of σ₀ then clears q²+1 as written."
+      },
+      {
+        "field_hash": {
+          "md": "27386705d81a",
+          "ts": "2e1fdc87bfab",
+          "lean": "dc3781ec2fa0",
+          "lean_statement": "5f681224d40c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "electron_values: same hypotheses (q nonzero, q^2+1 nonzero, Hecke relation for s0, two Markov rules) and the same two fractions; intermediate forms are trace_delta and trace_delta_mul. Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
       }
     ]
   }

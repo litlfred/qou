@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices",
-    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices"
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/categorical-pairing-matrices",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/categorical-pairing-matrices"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "0129a4970870668e2323a203e348b77e88b42953",
         "evidence": "pairing_statement: same free modules with finite bases, cup, weighted cap y⊗f↦f(Ky), entries as diagonal sum with K before Q, and closed reading as trace of (LP⊗KQ)T; the Lean proof moves K onto the closed strand and sums coordinates, as in the text."
+      },
+      {
+        "field_hash": {
+          "md": "abeed1c4748a",
+          "ts": "cf43ccfabd76",
+          "lean": "a819865e9c18",
+          "lean_statement": "60b9776db986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "matrix_statement: entry formula with K inserted on the closed strand, and Tr((LP x KQ)T) for both strands closed. Cap convention K_{kj} on e_j x e^k agrees (capM). Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
       }
     ]
   }

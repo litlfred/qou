@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle",
-    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle"
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/pilot-wave-triangle",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/pilot-wave-triangle"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "600763d3c2ce4ff82a5d91c62d45cfaa886cb497",
         "evidence": "Items 1-4 are the four conjuncts of triangle_statement: coevaluation and evaluation mates; twist_dual plus naturality for the leg turns and the unit twist for the whole pair; meeting_both_legs; meeting_dual_leg with the inverse exchanges in order, which is T_{Y,X}^{-1}. The narrative slides the bead over the bend and undoes one crossing, as the Lean does."
+      },
+      {
+        "field_hash": {
+          "md": "83d4dc62e0d2",
+          "ts": "fa6b7f799f28",
+          "lean": "1d5734c5cf49",
+          "lean_statement": "17d0237204ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "Items 1-4 are the four conjuncts of triangle_statement: coevaluation and evaluation mates; twist_dual plus naturality for the leg turns and the unit twist for the whole pair; meeting_both_legs; meeting_dual_leg with the inverse exchanges in order, which is T_{Y,X}^{-1}. The narrative slides the bead over the bend and undoes one crossing, as the Lean does. Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
       }
     ]
   }

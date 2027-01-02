@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/photon-observation/electron-photon-reading",
-    "path": "folio/quantum-observable-universe/photon-observation/electron-photon-reading"
+    "id": "folio/meqou-standard-model/photon-observation/electron-photon-reading",
+    "path": "folio/meqou-standard-model/photon-observation/electron-photon-reading"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "0129a4970870668e2323a203e348b77e88b42953",
         "evidence": "electron_reading_statement unchanged; only its module was renamed. Re-read against the narrative: same hypotheses and conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "f4752702500e",
+          "ts": "86e20498f23d",
+          "lean": "dc3781ec2fa0",
+          "lean_statement": "5f681224d40c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "electron_reading_statement: four conjuncts match items 1-4 with the same hypotheses (braid relation, inverse of s1, cyclic linear trace, central t). Proof uses delta_mul as the narrative does. Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
       }
     ]
   }

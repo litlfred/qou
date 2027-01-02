@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-forms",
-    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-forms"
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/categorical-pairing-forms",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/categorical-pairing-forms"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
         "evidence": "pairing_forms conjuncts match items 1-5 in order: interaction 1; the two orders of P and Q under ptrR; P after and before the probe operator; twist form; closed reading and its symmetry. The narrative proof uses the same steps (diracSquare_eq, naturality of the meeting, balancing, conjugation by the braiding)."
+      },
+      {
+        "field_hash": {
+          "md": "a2f45a362e74",
+          "ts": "8c6b7b91ec01",
+          "lean": "8c5e3bbe76fa",
+          "lean_statement": "28a91da3a7ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "pairing_forms conjuncts match items 1-5 in order: interaction 1; the two orders of P and Q under ptrR; P after and before the probe operator; twist form; closed reading and its symmetry. The narrative proof uses the same steps (diracSquare_eq, naturality of the meeting, balancing, conjugation by the braiding). Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
       }
     ]
   }
