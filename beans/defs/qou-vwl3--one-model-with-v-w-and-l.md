@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T22:10:56Z
+updated_at: 2027-01-02T22:20:24Z
 parent: qou-x2v3
 ---
 
@@ -1695,3 +1695,5 @@ Electric-charge lead for genus 4: REFUTED as a derivation (section 6a of "What i
 ## 2027-01-03, about 15:30 UTC by these headings, swarm manager #2
 
 "What is seen round the clock?" PASS at 766aff0d83 (#22783; note, script, LevelsByTheClock.lean); session_01EucfRoDDZKZe7AcLxLm1US carries it. The clock sorts by level only because V and W, bound to L, have one common scale; number of choices for genus four the same at best. #23079 (circle and real line) waits for two wordings and one condition (q > 1), plus the vernier and "every place pays one mark" from my later messages.
+
+_2027-01-02T22:20:24Z_ — #23079 (draft, head a4ac337166b7): two clocks with Lean TwoClocks.lean. One strand more = one mark (generator) of the scales [n],[n+1], for every n; the mark does not fix the factor 1/q, the two largest shares do. The half in alpha = (Z0/2)(e^2/h) is 2pi/4pi. Best wording: one charge on nine strands, a tenth joins, the largest chance falls by 1/(q[9][10]) (fact known from one-charge-on-a-row). Still put in: the row, nine, the fall counts, chance = strength.
