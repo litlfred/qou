@@ -5871,6 +5871,7 @@ import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps
 import QOU.Nuclear.CoulombCellMirrorInvariance
+import QOU.Nuclear.CoulombCellLengthOrCharacter
 import QOU.Nuclear.CoulombCellPionEigenvalue
 import QOU.Nuclear.CoulombHeckePairWeight
 import QOU.Nuclear.CoulombIsospinChannel
@@ -6143,6 +6144,7 @@ import QOU.Nuclear.NucleonSU4TwoCoupling
 import QOU.Nuclear.NucleonSectorCountRigidity
 import QOU.Nuclear.NucleonSplitScale
 import QOU.Nuclear.DecayScaleLiteralH
+import QOU.Nuclear.DecayScaleOrderMatching
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
 import QOU.Nuclear.NucleonSplitTwoScale
