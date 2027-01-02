@@ -116,6 +116,8 @@ export default chapter({
         "averages-inside-a-body-proof",
         "strand-dimension-duality",
         "strand-dimension-duality-proof",
+        "time-decides-the-loop-value",
+        "time-decides-the-loop-value-proof",
         "multiplicative-families-of-shapes",
         "multiplicative-families-of-shapes-proof",
         "strand-pair-endomorphisms",
