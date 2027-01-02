@@ -2915,9 +2915,11 @@ import QCalculus.FigureEightJumpConstants
 import QCalculus.FigureEightJumpSeries
 import QCalculus.FiveTwoJumpSeries
 import QCalculus.FigureEightStokesDeterminant
+import QCalculus.FigureEightStokesMirror
 import QCalculus.FiveTwoStokesColumn
 import QCalculus.FiveTwoStokesDeterminant
 import QCalculus.FiveTwoStokesQSeries
+import QCalculus.FiveTwoStokesMirror
 import QCalculus.FiveTwoStokesSource
 import QCalculus.GGMFigureEightAllIndices
 import QCalculus.GGMFigureEightWronskian
