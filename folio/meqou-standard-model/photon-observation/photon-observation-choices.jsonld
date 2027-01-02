@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-photon-observation-choices",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-observation-choices",
+  "kind": "remark",
+  "title": "What is chosen",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-photon-observation",
+    "papers/meqou-standard-model/blocks/prop-electron-photon-reading",
+    "papers/meqou-standard-model/blocks/ex-joined-photon-representative",
+    "papers/meqou-standard-model/blocks/def-tuned-receptor",
+    "papers/meqou-foundations/blocks/def-pilot-wave"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-photon-observation",
+  "tags": [
+    "photon",
+    "observation",
+    "pairing"
+  ],
+  "text": "photon-observation-choices.md",
+  "provenance": "authored"
+}

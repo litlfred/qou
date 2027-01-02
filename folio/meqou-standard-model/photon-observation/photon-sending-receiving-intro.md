@@ -1,0 +1,5 @@
+So far the photon has been sent. Its strands open and close, the particle stays, and the result is a process on the particle. There is a second situation, in which a photon arrives and something waits for it. This section describes it with the same pairing.
+
+The change is which strand is closed. For a [reception](#def:photon-reception) the receptor's strand opens and closes and the photon stays. [Sending and receiving](#prop:photon-sending-receiving) give the same number once everything is closed, and different processes before that. A receptor therefore acts on an arriving photon as a filter, and it is [tuned](#def:tuned-receptor) when the filter keeps one channel and removes the rest.
+
+The last proposition shows what sorts the channels. A turn made on the way multiplies each of them by its own power of $q$, so [listening to a few turns](#prop:photon-channels-by-turns) with the right weights picks out one channel, and the numbers of the photon can be recovered from what tuned receptors report.

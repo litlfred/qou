@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-joined-photon-representative",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:joined-photon-representative",
+  "kind": "example",
+  "title": "A joined photon depends on its representative",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-photon-seen-by-some-reading",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-particle-conjugacy-class",
+    "papers/meqou-standard-model/blocks/prop-photon-observation-four-terms"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pairing",
+    "electron"
+  ],
+  "leanRef": "qou:MathlibExt.HeckePlaneReading.representative_matters",
+  "text": "joined-photon-representative.md",
+  "provenance": "authored"
+}

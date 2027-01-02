@@ -248,6 +248,38 @@ export default chapter({
       ],
     }),
 
+    // Owner card 2026-12-28 17:26Z: the pairing of two particles.
+    section({
+      title: "The pairing of two particles",
+      label: "sec:vacuum-pairing",
+      blocks: [
+        "vacuum-pairing-intro",
+        "categorical-pairing",
+        "categorical-pairing-forms",
+        "categorical-pairing-forms-proof",
+        "categorical-pairing-matrices",
+        "categorical-pairing-matrices-proof",
+        "pairing-one-exchange",
+        "pairing-one-exchange-proof",
+        "pairing-repeats",
+        "pairing-cases-remark",
+      ],
+    }),
+
+    // Owner card 2026-12-28 22:26Z: the pilot wave enters right after the pairing.
+    section({
+      title: "The pilot wave",
+      label: "sec:vacuum-pilot-wave",
+      blocks: [
+        "vacuum-pilot-wave-intro",
+        "pilot-wave",
+        "pilot-wave-triangle",
+        "pilot-wave-triangle-proof",
+        "pilot-waves-joined",
+        "pilot-waves-joined-proof",
+      ],
+    }),
+
     section({
       title: "The Koszul pair of a strand",
       label: "sec:vacuum-koszul",

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/photon-observation/photon-observation-four-terms",
+    "path": "folio/meqou-standard-model/photon-observation/photon-observation-four-terms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "84ec45b405be",
+          "ts": "53d76f3555d6",
+          "lean": "41ff2a888068",
+          "lean_statement": "c67307ed5a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "observation_fourTerm conjuncts match items 1-3; Lean allows any three processes a,b,c, the block is the case s0, s1, s0 s1^-1. kappa is chosen before P in both."
+      },
+      {
+        "field_hash": {
+          "md": "84ec45b405be",
+          "ts": "6d1c2f7f44fa",
+          "lean": "8c5e3bbe76fa",
+          "lean_statement": "28a91da3a7ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "82203c719dbd91fbf31472a35cd11b243a276982",
+        "evidence": "observation_fourTerm conjuncts match items 1-3; Lean allows any three processes a,b,c, the block is the case s0, s1, s0 s1^-1. kappa is chosen before P in both. Re-recorded 2027-01-02 after the move to the volume layout: the text differs from the reviewed version only in link targets, and the Lean statement only in the spelling the 4.35 port needed."
+      }
+    ]
+  }
+}

@@ -118,6 +118,7 @@ export const meqouVolumes: MeqouVolume[] = [
     title: "The Standard Model and Matter",
     chapters: [
       "particles-defined",
+      "photon-observation",
       "sm-forces-and-charges",
       "sm-qed",
       "sm-qcd",
