@@ -1,4 +1,4 @@
-The bare formula ([electromagnetic coupling from antisymmetric braiding](#meqou-standard-model:prop:em-coupling-projection)) gives
+The bare formula ([The bare electromagnetic coupling and the torus knots of genus $4$](#meqou-standard-model:prop:em-coupling-projection)) gives
 
 $$
   \frac{1}{\alpha_{\text{bare}}} \;=\; q\cdot[9]_q\cdot[10]_q

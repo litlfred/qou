@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "okamoto1958",
+  "type": "article-journal",
+  "title": "Intrinsic Quadrupole Moment and the Resonance Width of Photonuclear Reactions",
+  "author": [
+    {
+      "family": "Okamoto",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "110",
+  "issue": "1",
+  "page": "143-153",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.110.143",
+  "note": "Checked against Crossref (doi:10.1103/PhysRev.110.143) on 2027-01-02: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

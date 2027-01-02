@@ -1126,9 +1126,12 @@
    ]
   }
  ],
- "engine": "python",
- "computedAt": "2026-12-26T15:38:29.646979+00:00",
  "scriptFile": "through_truncation_probe.py",
- "scriptHash": "ca57990974ee",
- "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
+ "scriptHash": "775ea06b6cd8",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "flint",
+ "computedAt": "2027-01-02T10:32:53.602537+00:00",
+ "durationMs": 0,
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
