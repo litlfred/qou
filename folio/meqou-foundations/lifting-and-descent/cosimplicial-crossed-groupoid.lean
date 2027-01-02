@@ -7,9 +7,10 @@ import Mathlib.Algebra.Group.Basic
 /-!
 # QOU.CosimplicialCrossedGroupoid — Cosimplicial crossed groupoid structure
 
-The recursive brane tower carries a cosimplicial object in the category
-of crossed groupoids: coface maps from jet prolongation, codegeneracy
-maps from descent, and the crossed structure from conjugation of
+This module is an early sketch and is not the statement of the paper, which is
+`MathlibExt.DualNumberMonad.cosimplicial_crossed_groupoid`. It names one coface
+from jet prolongation and one codegeneracy from descent per level; these do not
+satisfy the cosimplicial identities. It also records the crossed structure from conjugation of
 1-morphisms on 2-morphisms via the adjoint representation of SU_q(2).
 
 ## References

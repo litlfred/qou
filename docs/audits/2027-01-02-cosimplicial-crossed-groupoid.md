@@ -16,8 +16,9 @@ given by a descent datum for a functor from algebras to crossed groupoids (Yekut
 identities and the descent data along. Setting ε = 0 shows that the strictly compatible lift is unique.
 
 - *Crossed structure.* The structure maps are morphisms of crossed groupoids, so they respect it, also when the twisting is not trivial.
-- *2-morphisms between levels.* They are identities in the lift. A prescribed a⁽⁰⁾ is absorbed by a gauge transformation at level 0.
-- *Transition maps in Aut(Aₙ), as in the lifting triples, with a fixed band.* T is a functor and its structure maps are natural, so g ↦ Tⁿ(g) does it.
+- *2-morphisms between levels.* They are identities in the lift. A prescribed a⁽⁰⁾ in 𝒢₀ is absorbed by a gauge transformation at level 0.
+- *Transition maps in Aut(Aₙ), as in the lifting triples, with a fixed band.* T is a functor and its structure maps are natural, so the
+  transition maps Tⁿ(g) with g in Aut(A) are compatible. No structure maps between the full groups Aut(Aₙ) are claimed.
 - *Quantum groups.* Over commutative overlaps the points lie on the torus, where the lift exists. Over non-commutative overlaps the points do not form
   a group, no notion of gerbe is fixed, and the recursive brane tower is not defined. This is outside the statement, old and new.
 
@@ -54,4 +55,6 @@ are cosimplicial is the standard (bar) construction, a classical fact.
 
 A second agent read the pages, this note and the Lean statements without running Lean. It found the theorem and its proof right, and the first text too broad:
 it had skipped transition maps in Aut(Aₙ) with a fixed band, it had dropped a prescribed a⁽⁰⁾, and its example with O_q(SU(2)) had nothing in it, because the units
-of that algebra are not the points of the quantum group. The first two are now proved and the example is replaced. The corrections were not reviewed again.
+of that algebra are not the points of the quantum group. The first two are now proved and the example is replaced. A second reading of the corrected text found five
+smaller points, among them the limits of the version with Aut(Aₙ), a Lean statement weaker than its description, and a sentence on the
+archimedean functor; these are corrected and were not read a third time.

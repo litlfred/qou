@@ -18,7 +18,9 @@
     "papers/meqou-foundations/blocks/def-recursive-brane-tower",
     "papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities",
     "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group",
-    "papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure"
+    "papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure",
+    "papers/meqou-foundations/blocks/prop-twisted-cocycle-lift",
+    "papers/meqou-foundations/blocks/prop-characters-and-weights"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-cosimplicial-crossed-groupoid"

@@ -315,19 +315,21 @@ theorem exists_cosimplicial_lift {F : Faces J} (d : Descent F ((levels 𝒢 K).o
   · rw [← descMap_comp, ← Functor.map_comp, Monad.const_coface n i hi]
   · rw [← descMap_comp, ← Functor.map_comp, Monad.const_codegen n j hj]
 
-/-- **The lift with a prescribed comparison at level `0`.** Let `d'` be gauge equivalent to `d`, for example through
-`2`-morphisms `a` that compare the transition maps of the two lowest levels. Then there are strictly compatible `dₙ`
-such that `d₀` is gauge equivalent to the image of `d`, through the image of the given gauge transformation. -/
+/-- **The lift with a prescribed comparison at level `0`.** Let `(f, c)` be a gauge transformation of `d` at level `0`,
+for example `(𝟙, a)` with `a` comparing the transition maps of the two lowest levels. Then there are strictly compatible
+`dₙ` such that `d₀` is the image of the transformed datum, and the image of `(f, c)` carries the image of `d` to `d₀`. -/
 theorem exists_cosimplicial_lift_of_gauge {F : Faces J} (d : Descent F ((levels 𝒢 K).obj (M.iter 0))) {y}
     (f : d.x ⟶ y) (c : (((levels 𝒢 K).obj (M.iter 0)).obj F.o₁).two (pt ((levels 𝒢 K).obj (M.iter 0)) F.v₀ d.x)) :
     ∃ dn : ∀ n, Descent F ((levels 𝒢 K).obj (M.iter (n + 1))),
-      (∃ f' c', IsGauge (descMap ((levels 𝒢 K).map (M.coface 0 0)) d) (dn 0) f' c' ∧
-        c' = nc ((levels 𝒢 K).map (M.coface 0 0)) c) ∧
+      dn 0 = descMap ((levels 𝒢 K).map (M.coface 0 0)) (transport d f c) ∧
+      IsGauge (descMap ((levels 𝒢 K).map (M.coface 0 0)) d)
+        (descMap ((levels 𝒢 K).map (M.coface 0 0)) (transport d f c))
+        (Hom.arr (((levels 𝒢 K).map (M.coface 0 0)).app F.o₀) rfl rfl f) (nc ((levels 𝒢 K).map (M.coface 0 0)) c) ∧
       (∀ n i, i ≤ n + 1 → descMap ((levels 𝒢 K).map (M.coface (n + 1) i)) (dn n) = dn (n + 1)) ∧
       ∀ n j, j ≤ n → descMap ((levels 𝒢 K).map (M.codegen n j)) (dn (n + 1)) = dn n := by
   obtain ⟨dn, h₀, h⟩ := exists_cosimplicial_lift M 𝒢 K (transport d f c)
   have hg : IsGauge d (transport d f c) f c := ⟨rfl, rfl⟩
-  exact ⟨dn, h₀ ▸ ⟨_, _, hg.map _, rfl⟩, h⟩
+  exact ⟨dn, h₀, hg.map _, h⟩
 
 /-- **The strict lift is unique.** Let `ρ : M ⟶ 𝟭` satisfy `ρ η = 1`. Descent data `dₙ` that every coface
 carries to the next one are the constant images of exactly one descent datum at level `0`. -/
