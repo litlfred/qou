@@ -1431,3 +1431,8 @@ CHOICES IN THIS READING: FOUR (two loops oppositely charged; the state between t
 ## 2027-01-02, about 23:20 UTC, swarm manager #2
 
 LANDED: #23039 (tetrahedral flip and light; two loops as one object; the share 1/(q[n][n+1])) at c673eb5766, whole request PASS, tests green. #23043 (the letter, one V, the divider) not yet: the checker agrees with the main answer, but q^-1 rests on page conventions (sign of T3, side of the trace), and the neutral state is one of n with the same share, so 8 and "the one of nine" stay choices. My "four choices" was too low; the corrected note will give the count.
+
+## 2027-01-02, about 23:30 UTC, swarm manager #2
+
+NINE POINTS, read by an opponent (session_01EucfRm6QEdDzqJjxFoTDu5): at present a PICTURE, not a reason. Against: Bring has no two-sheeted map (page quantum-gap-collapse-serre-remark); the closed surface has ten swap points, nine only with one at infinity; a shift by one against the chain on main, where [9] and [10] belong to 8 and 9 CURVES; genus four put in; q = 1 only. Passed to session_01EucfRnEmnZw1188mv9C5Em with the alternative: 8 and 9 as the curves of the chain on the surface of genus four with one and with two holes (2g, 2g+1), general genus.
+EQUAL SHARING of the vacuum over its joint states gives 1/([n][n+1]) without q; not a weaker premise. #23043 new head aa6e2470b6, with the checker.
