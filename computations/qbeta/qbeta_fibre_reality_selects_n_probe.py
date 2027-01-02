@@ -228,6 +228,8 @@ def main() -> int:
             "allPassed": allp,
         }
         dest = _HERE.parent / "qbeta-fibre-reality-selects-n.witness.json"
+        from qou_substrate.witness import WitnessBuilder as _WB
+        _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
         atomic_write_json(dest, out, indent=2, ensure_ascii=True)
         print(f"\n  witness -> {dest.relative_to(_COMP.parent)}")
         return 0 if allp else 1
