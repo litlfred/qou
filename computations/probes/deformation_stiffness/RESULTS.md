@@ -85,3 +85,52 @@ placement and the arm's own energy. These numbers do not decide the sign; prop:q
 with the same cited Coulomb decomposition. thm:droplet-isobaric-and-davies-nix-slope-laws, item 3, gives a plus sign in another setting: a
 shape that balances the stiffness against a linear driving term gains C β². That does not apply here, because β₂ and β₄ come from the placement
 and not from such a balance.
+
+## T21 — the proved cost in the 19 older comparison rows (2027-01-02)
+
+Preregistered in Addendum 3. Runner `t21_older_rows.py`, figures `t21-older-rows.json`. K is today's calculation, C has the proved cost, and F has
+the cost and the spherical floor of production. Medians in %, half-lives in dex.
+
+| Row | Figure | K | C | F |
+|---|---|---:|---:|---:|
+| Davies–Nix, prolate | binding | 1.052 | 0.816 | – |
+| Davies–Nix, lower-energy shape | binding | 1.057 | – | 0.678 |
+| Davies–Nix, prolate | Q_β | 24.43 | 21.39 | – |
+| Davies–Nix, lower-energy shape | Q_β | 24.06 | – | 19.85 |
+| Davies–Nix, prolate | Q_α all / A ≥ 150 | 18.58 / 16.37 | 27.52 / 26.26 | – |
+| Davies–Nix, lower-energy shape | Q_α all / A ≥ 150 | 19.83 / 17.17 | – | 28.73 / 27.36 |
+| Nilsson attenuation | binding | 1.018 | 0.861 | 0.959 |
+| Nilsson attenuation | Q_β, skewed / symmetric shell | 11.32 / 11.15 | 13.46 / 13.01 | 11.51 / 10.60 |
+| Two-harmonic + Nilsson, skewness 4 | Q_α A ≥ 150 | 21.19 | 22.47 | 19.66 |
+| Two-harmonic + Nilsson, skewness 4 | half-life | 1.653 / 1.599 | 2.083 / 1.796 | 1.858 / 1.796 |
+| Shared A−4, single Yukawa | binding | 0.561 | 0.835 | 0.573 |
+| Shared A−4, single / double Yukawa | Q_α all | 18.77 / 22.71 | 23.55 / 24.88 | 20.65 / 21.20 |
+| Shared A−4, single / double Yukawa | half-life | 1.420 / 0.692 | 2.232 / 2.001 | 2.117 / 1.949 |
+| Atlas weld | binding | 0.560 | 0.818 | 0.562 |
+| Atlas weld | rest mass | 0.00571 | 0.00721 | 0.00504 |
+| Atlas weld | composite Q_β (binding quoted beside it) | 9.705 (0.560) | 9.705 (0.818) | 9.705 (0.562) |
+| Signed Landé–Nordheim | composite Q_β (binding quoted beside it) | 9.727 (0.562) | 9.727 (0.834) | 9.727 (0.567) |
+| Hellmann–Feynman Nilsson | Q_β, parabola arm / single-Yukawa arm | 15.63 / 9.986 | 14.90 / 9.986 | 14.90 / 9.986 |
+| 3D Landé–Nordheim, six emitters | Q_β | 63.88 | 63.88 | 63.88 |
+| Hartree–Thomas–Fermi–Scott | Q_β | 9.725 | 9.725 | 9.725 |
+| Hartree–Thomas–Fermi–Scott | Q_α, A ≥ 220 / half-life | 6.239 / 0.687 | 11.77 / 2.057 | 12.31 / 1.993 |
+| Second harmonic + K₄ quartet | Q_α all / A 150–209 | 15.59 / 19.45 | 16.98 / 25.79 | 14.52 / 21.45 |
+| `c1bP` | binding | 0.528 | – | 0.621 |
+| `c1bP` | Q_α | 20.07 | – | 20.07 |
+| `c1bP` | two-mass Q_β | 11.75 | – | 10.75 |
+
+The `c1bP` calculation has the floor already, so its C run stands in the last column.
+
+**Predictions.** (a) holds: K reproduces the committed witness of all eight calculations; the fast ones agree in every recorded figure, `c1bP` in every
+median. (b) holds. (c) holds by construction, since C₂ and C₄ are bounded below by 0. (d) holds: the `c1bP` bindings inside its own domain and its Q_α do not change.
+
+**Reading.**
+- Three rows do not depend on the deformation energy of the binding at all: 3D Landé–Nordheim, Hartree–Thomas–Fermi–Scott Q_β and `c1bP` Q_α.
+  The choice should not be listed on them.
+- The energy from the proof is not uniformly better or worse. In F, binding and Q_β improve most for Davies–Nix, and Q_α and the half-lives mostly get worse.
+- Several producers assert an improvement as a pass condition, such as a Davies–Nix Q_α median below 18 %. In C and F such assertions fail in every calculation
+  except `c1bP` (and isobaric in C). They would have to be restated as reported numbers if the rows change.
+- `c1bP` runs on a copy of production from before the pairing at each nucleus's own mass number (2027-01-01). That copy was left as it is.
+- The Nilsson and isobaric calculations have no β₄, so they get only the quadrupole cost.
+
+Nothing is wired. Whether the published rows change, and with the floor or without it, is the owner's choice.
