@@ -116,3 +116,33 @@ for one unit of charge is [3]_q p in item 1 and h²p in item 2.
   - the two 2026-12-30 audit notes.
   I did not check what each of these concludes from the Q-form. Correcting the page is a content change,
   for the owner.
+
+## 5. Corrections after the checker (2027-01-02) — these override §§2–4 where they differ
+
+1. **B2, the rescaling does arise, as a change of basis.** Multiplying K^{p,j} by t^p turns d into t·d and ∂
+   into t⁻¹·∂, and leaves the square unchanged. So the swarm manager's objection applies: the book has only
+   fixed both coefficients to 1. What is right: the square is (the product of the two coefficients)·⟨N⟩, so
+   the equal weight holds in every such basis and carries no information about the size of a light letter.
+2. **B3 and §4(a), the reason is wrong and the claim too strong.** "More than two eigenvalues" is right for
+   general q but not at q = 1. There the crossing of V*⊗V with itself is the plain exchange, with eigenvalues
+   1 and −1, and the theorem applies, so at q = 1 there is a pair with neutral letters and equal weight. The
+   unit object is a second example at every q: its crossing is 1, so j ≤ 1. So "the equal weight survives
+   only where light and matter are parts of the same charged strand" is withdrawn.
+   **The correct and stronger reason (checker):** d turns one exterior letter into one symmetric letter and
+   commutes with the symmetry, so the two letters carry the same charge. If the light letter is neutral, its
+   matter letter is neutral too. Neutral light with charged matter is excluded for every map that exchanges
+   one letter for one letter.
+   **What would have to be different for charged matter and neutral light:** a map that takes one matter
+   letter to one matter letter plus one light letter, or moves a compensating letter. That is the vertex
+   itself, matter → matter ⊗ light. It is not a Koszul pair, and `prop:koszul-dirac` says nothing about it.
+3. **B5 and §4(b), "contradiction" and "internally inconsistent" are too strong.** The page's item 2 is a
+   definition for a different vertex. V = σ₀σ₁⁻¹ has V + V⁻¹ = −(1 + h²) on the Hecke doublet; at h = 0 it is
+   a rotation of order three. The vertex of the charge form has V + V⁻¹ = 2 − Q²h², which is 2 at h = 0. So
+   they are two different vertices, and Q = 1 in the second is not the photon vertex. The algebra on the
+   page is right. **Corrected statement: the 2026-12-30 audit note gives the charge form as the photon's
+   coupling size, but the photon vertex does not satisfy its condition at Q = 1.**
+   One more fact (checker): the charge form does not fit repeated charge either. If V + V⁻¹ = 2 − h², then
+   V² + V⁻² = 2 − 4h² + h⁴, not 2 − 4h². So for a charge-Q vertex V^Q the form holds only to leading order in h.
+4. **§4(b), the file list.** The checker's narrower search found the page, its proof and the Lean file, but
+   not the probes. I found the probes by a search for the Lean names; as stated there, I did not check what
+   they conclude.
