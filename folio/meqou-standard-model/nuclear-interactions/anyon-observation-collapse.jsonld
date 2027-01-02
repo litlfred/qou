@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/rem-root-of-unity-anyon-reading",
     "papers/meqou-foundations/blocks/prop-hecke-one-dimensional-exchange-channels"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether",
+  "interprets": "papers/meqou-foundations/blocks/prop-hecke-one-dimensional-exchange-channels",
   "tags": [
     "anyon",
     "ladder",

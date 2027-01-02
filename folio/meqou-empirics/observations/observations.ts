@@ -264,6 +264,8 @@ export default chapter({
         "borromean-diquark-quadrupole-split-conjecture",
         "cabibbo-flavor-breaking-and-exchange-moment-conjecture",
         "cottingham-np-split-conjecture",
+        "baryon-residue-ground-state",
+        "baryon-residue-ground-state-proof",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",

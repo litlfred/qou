@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/baryon-residue-ground-state",
+    "path": "folio/meqou-empirics/observations/baryon-residue-ground-state"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "637525e0a43b",
+          "ts": "916e1ffb0430",
+          "lean": "3403937c9171",
+          "lean_statement": "255576b67b16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2027-01-01-gauge-algebra",
+          "version": "v1"
+        },
+        "reviewed_tree": "11859e9cca4c9053246f9475de9be0d17a3d2ede",
+        "evidence": "PASS on recheck. baryonMod_of_floor (BaryonModGroundHalfMassFloor.lean:50-68): linearly ordered commutative ring, n >= 2, B p = 1, 0 <= E p, hstep = condition 1 (channels out of p), hone = condition 2, hfloor = condition 3 with |B| and n - 1 exact; both conclusions match BaryonNumberModSuperselection. Not vacuous (B in Z, E = |B|, n = 3) and not circular. Every proof step checked.",
+        "notes": "Independent adversarial review, not the author; Lean read, not built by the reviewer (the author compiled it lean-direct, exit 0). A first round failed the wording: allowed channels had no starting state. Corrected as the reviewer proposed, then rechecked."
+      }
+    ]
+  }
+}

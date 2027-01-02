@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:hecke-anyonic-aether",
+  interprets: "meqou-foundations:prop:hecke-one-dimensional-exchange-channels",
   label: "rem:anyon-observation-collapse",
   title:
     "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",

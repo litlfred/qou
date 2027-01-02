@@ -13,7 +13,7 @@ commutative ring `K`, with `q qi = 1` and `(σᵢ - q)(σᵢ + qi) = 0`.
   of a braid is a unit, so the module that a braid generates is the regular module for every
   braid, and does not tell two braids apart.
 
--- Ref: [leitner2026] conj:hecke-anyonic-aether
+-- Ref: [leitner2026] rem:hecke-anyonic-aether
 -/
 
 set_option autoImplicit false
