@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kalelkar-schleimer-segerman2024",
+  "type": "article",
+  "title": "Connecting essential triangulations I: via 2-3 and 0-2 moves",
+  "author": [
+    {
+      "family": "Kalelkar",
+      "given": "Tejas"
+    },
+    {
+      "family": "Schleimer",
+      "given": "Saul"
+    },
+    {
+      "family": "Segerman",
+      "given": "Henry"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2405.03539",
+  "number": "arXiv:2405.03539",
+  "note": "ACCESS: arXiv version 1 read 2027-01-02; Corollaries 1.2 and 1.3."
+}
