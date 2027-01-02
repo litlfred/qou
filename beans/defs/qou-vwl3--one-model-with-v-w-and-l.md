@@ -389,3 +389,10 @@ Owner: the photon operator is in Volume 0 (def:observation, rem:observation-phot
 2027-01-02 part 8: charged Dirac on the sphere (#22803, 555b849b60e). From the book's q-Casimir, FE on weight mu = [j-mu][j+mu+1] = [k][k+N] with N = 2mu+1 (Lean ChargedSphereLevels). Unit charge gives [k][k+1]. The q of L = X+X- is a scale choice of X_pm, not from the Dirac square. Charge Q gives [k][k+Q], which contradicts coupling ~ Q^2. The level-9 choice by D^2/D^4 is selected. No page puts the electron on P(V). Quantum literature (Dabrowski-Sitarz, Landi-Zampini, Hajac-Majid) is not in library/.
 
 _2027-01-02T11:33:38Z_ — 2027-01-02: #22840 (draft) holds the charge symmetry (renamed from photon stabiliser) and the gears; result: it commutes with the clock but is not one of its turns. New branch claude/confined-body-from-outside-2027-01-02: inside of a confined body cancels for a probe around the whole (Lean ConfinedFromOutside.lean). Not the reason the sums for 1/alpha are finite. Open: vacuum loops of confined strands; turn to coupling; independence of V, W, L. Draft: #22845.
+
+## 2027-01-02 12:30Z, swarm manager #2 (owner: "keep pushing on the FSC, derive the 10 strands from general QOU")
+
+Derivation attempt, NOT CHECKED, sent to two sessions: one generation is the exterior algebra of E = W_x + V_y, rank n = d + e; every letter has a leg that adds and a leg that removes, so 2n legs; a process that keeps matter parity uses two legs; ordered pairs 2n(2n-1), for d = 2, e = 3: 10 x 9. Numerically checked at q = 1 for four pairs (d,e): anticommuting legs, n(2n-1) independent two-leg operators, charges in their span. It acts on all 32 states, leptons included, and does not depend on the number of generations.
+q-integers: prop koszul-dirac item 2, (d + partial)^2 = r^(N-1)[N]_q on N Hecke strands.
+Gaps: legs as Hecke strands (gl or so type); why alpha is the share of one pair; factor q; the value was known beforehand.
+Dropped: charge as the "+1": charge Q gives [k][k+Q], against Q^2 (Lean ChargedSphereLevels, #22803 head 555b849b60). D^2/D^4 minimum picks no level without a chosen number.
