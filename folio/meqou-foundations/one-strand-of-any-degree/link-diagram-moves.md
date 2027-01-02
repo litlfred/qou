@@ -5,8 +5,8 @@
 **What is not proved here.**
 
 - That every representation of the link group with transvections as meridians reaches general position for $k \ge 3$. [In general position it solves the equations](#thm:solutions-from-representations), and [the figure-eight knot has an exact solution for $k = 3$](#prop:figure-eight-in-degree-three). The equations themselves [are derived](#thm:link-diagram-of-degree-k) from a formula for the crossing that is cited. Representations with other meridians are not treated.
-- A model in which several kinds of quanta are exchanged in one factor.
+- That a model with several kinds of quanta always satisfies the conditions of [the theorem that splits them into one factor for each kind](#thm:several-kinds-of-quanta), above all that the kinds have an order in which none releases a later one.
 - The other solutions of the equations. For each link above one solution is given for each root of its equation, and no statement is made about the rest.
-- That the octahedra of a diagram glue to the complement of the link and two more points. [The equations of their edges are proved](#prop:regions-are-octahedron-edges), and the topology is cited.
+- That the octahedra of a diagram glue to the complement of the link and two more points. [The equations of their edges](#prop:regions-are-octahedron-edges) and [the fundamental group](#thm:glued-octahedra-have-the-link-group) are proved, the step from the space to generators and relations by hand, and the identification of the spaces is cited.
 
 For alternating links there is another way from the diagram to a sum of this kind, through the stable coefficients of the coloured Jones polynomial \cite{garoufalidis-le2011-nahm}.

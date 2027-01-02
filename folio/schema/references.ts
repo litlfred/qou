@@ -2362,6 +2362,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
   { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },
