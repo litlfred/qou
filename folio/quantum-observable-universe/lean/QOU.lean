@@ -6015,7 +6015,12 @@ import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
 import QOU.Nuclear.ExchangeGyrator
+import QOU.Nuclear.AllowedExchange
+import QOU.Nuclear.EnergyPerBond
+import QOU.Nuclear.LeastActionPassing
 import QOU.Nuclear.SpectatorFreeBond
+import QOU.Nuclear.WholeNucleonExchange
+import QOU.Nuclear.WholeNucleonExclusion
 import QOU.Nuclear.SpinIsospinBond
 import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.OppositeCrossings
