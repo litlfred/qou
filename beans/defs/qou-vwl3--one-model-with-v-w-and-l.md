@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:27:33Z
+updated_at: 2027-01-02T10:28:56Z
 parent: qou-x2v3
 ---
 
@@ -288,3 +288,5 @@ _2027-01-02T10:20:33Z_ — 2027-01-02, all strands, third part (same branch and 
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 5b: PR #22803 head 85e2c6b. Lead C factor corrected 2 -> 4; general law tr(d+d')^4 = 4 tr(d^2 d'^2) + 2 tr((dd')^2) proved (Lean trace_dirac_fourth). Lead D rule committed, then probe computations/probes/twisted_dirac_state_response_probe.py: on the tetrahedron boundary the state response is +(1/16) sum_f theta_f^2, exact and local (symmetry forces locality), zero modes not lifted, no free number; on the cup+cap double it is non-local and depends on the 3-cell transport-path choice. Charges enter as tr r^2 via factorisation. Still open: non-abelian holonomies, larger complexes, the owner ruling on admissibility. #22791 checker fixes at 95b0b64.
+
+_2027-01-02T10:28:56Z_ — 2027-01-02: draft #22811 open for the all-strands note and three Lean files (owner card: Open the draft). Landing needs the owner's second yes. One action with one trace over the states is a named candidate there, not an assumption. Stays open.
