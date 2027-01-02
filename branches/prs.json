@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:07:30Z",
- "generatedBy": "preview-index.yml run 53276140160",
+ "generatedAt": "2027-01-02T09:10:44Z",
+ "generatedBy": "preview-index.yml run 53276301677",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -418,18 +418,6 @@
     "build": "ok",
     "anyFail": false
    }
-  },
-  {
-   "number": 19480,
-   "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
-   "stage": "ready",
-   "labels": [],
-   "head": "10a6fd64cccbb27ab9f05a51b033274cdd3cf2e5",
-   "branch": "claude/s-c-gammav-volume",
-   "updatedAt": "2027-01-02T00:07:40Z",
-   "createdAt": "2026-12-25T18:25:26Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22582,
