@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:30:30Z",
- "generatedBy": "preview-index.yml run 53310693214",
+ "generatedAt": "2027-01-02T14:33:36Z",
+ "generatedBy": "preview-index.yml run 53310741122",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,53 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "43fdb7e5e3579e2d00a075d25b94839922fd6158",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T14:32:41Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22865,
+   "title": "Define D_q-modules on Bun_G",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ad20987251aea912bf2ea3f3c64e0232025960d1",
+   "branch": "claude/dq-modules-bun-g-2027-01-02",
+   "updatedAt": "2027-01-02T14:32:17Z",
+   "createdAt": "2027-01-02T12:14:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
+   }
+  },
+  {
+   "number": 22887,
+   "title": "Representations solve the equations of a link diagram of degree k, with an exact figure-eight example",
+   "stage": "ready",
+   "labels": [],
+   "head": "60002396e5777204d976e6973cd1c14d08dd505f",
+   "branch": "claude/degree-k-solutions-2027-01-02",
+   "updatedAt": "2027-01-02T14:31:06Z",
+   "createdAt": "2027-01-02T14:31:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
    "number": 22870,
    "title": "Draft: bind V and W to the line L in S1",
    "stage": "draft",
@@ -89,23 +136,6 @@
    "thread": {}
   },
   {
-   "number": 22865,
-   "title": "Define D_q-modules on Bun_G",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a5e406c50de5b3f68f9851d7df56b852686819f7",
-   "branch": "claude/dq-modules-bun-g-2027-01-02",
-   "updatedAt": "2027-01-02T13:20:17Z",
-   "createdAt": "2027-01-02T12:14:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
-   }
-  },
-  {
    "number": 22873,
    "title": "Production counts the deformation energy as the proved cost (quadrupole and hexadecapole)",
    "stage": "ready",
@@ -118,21 +148,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ec5020b8f20df5b7fac4e728b2cc7b0b7db57902",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:41:47Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
    }
   },
   {
