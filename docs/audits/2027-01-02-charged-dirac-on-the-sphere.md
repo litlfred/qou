@@ -29,3 +29,99 @@ l(l+1). On the quantum sphere, [n][n+1] would then be D_1², and 1/α the level 
 
 Known before this commit: the formula D_N² = m² − N²/4 (classical, from memory: Wu–Yang monopole
 harmonics) and its product form, and the note in PR #22828.
+
+## 2. What the library and the book hold
+
+- **The library holds none of the quantum sources.** Dąbrowski–Sitarz (the Dirac operator on the
+  Podleś sphere), Landi–Zampini (the calculi and gauged Laplacians on the quantum Hopf fibration) and
+  Hajac–Majid (the q-monopole) are all in `folio/references/`. None is ingested in `library/`
+  (checked: `INDEX.md` and the directory names). I have read none of them, so I cite none of them for
+  a spectrum.
+- **The book has the charge-1 line, but no twisted Dirac operator with a spectrum.**
+  `OqSU2HaarYukawaAndPodlesHiggs.lean`, §2, defines the charge +1 spinor column (α, γ) and the
+  Hajac–Majid projector on the Podleś sphere, with no spectrum. The first-order operator of
+  `thm:woronowicz-3d-kostant-quillen-bismut-spinor`, item 2, has the chiral shape
+  P D_+ = D_+ = D_+ Q and Q D_- = D_- = D_- P. It is stated on SU_q(2) and is not twisted by a charge.
+- **The book has the q-Casimir of U_q(su(2)).** `prop:q-casimir-exists` (Lean `qCasimir_mem_center`)
+  gives C_q = FE + (qK + q⁻¹K⁻¹ − [2])/(q − q⁻¹)². `rem:q-casimir-eigenvalue` says it acts on V_j as
+  [j][j+1].
+
+## 3. R1 and R2: the levels on a weight sector
+
+On a vector of weight μ in V_j (K = q^(2μ)), the K-part of C_q is [μ][μ+1]. So
+
+> F E = [j][j+1] − [μ][μ+1] = [j − μ][j + μ + 1].
+
+The second equality is a Laurent identity. **Lean** `ChargedSphereLevels.level_difference` and
+`cleared_product`, over every commutative ring, no `sorry`.
+
+Write k = j − μ = 0, 1, 2, … and N = 2μ + 1. Then
+
+> **level k = [k][k + N]**, equal to (m − N/2)(m + N/2) at q = 1, with m = j + 1/2.
+
+- At q = 1 this is the classical formula of the reading: D_N² = m² − N²/4 on S² for the monopole of
+  charge N. R1 is met by this derivation, not by a source read.
+- For N = 1 (μ = 0, the functions on the sphere) the level is [k][k+1].
+- **The identification is not in the book.** Reading FE on the weight-μ sector as one chiral block
+  of the square of the twisted Dirac D_N = [[0, E], [F, 0]] (weights μ + 1 and μ) is the standard
+  picture. I have it from memory and from the chiral shape above, not from a page or a read source. So
+  the quantum statement "D_N² = [m − N/2][m + N/2]" is *derived for FE on a weight sector*, and
+  *not established* as a statement about the book's Dirac operator.
+
+**The factor q and the order.** In this symmetric normalisation, EF and FE agree on the weight-0
+sector: both give [j][j+1], and there is **no factor q**. The factor q in L = X_+X_- (PR #22828)
+comes from the normalisation of the left-invariant fields X_±: on the sphere,
+X_-X_+ = q⁻²X_+X_-. It does not come from squaring a Dirac operator. So **L = D_1² does not hold
+with the factor q**. L is q times the unit-charge block, and the q is a choice of scale in X_±.
+
+## 4. R3: the electron on P(V)
+
+No page puts the electron on a sphere P(V) with a charge. Searched: "P(V)" with "electron" or
+"charge" in every `.md` under `folio/`, no hit. The electron of the book is σ₀σ₁σ₀ ∈ B₃ with Hopf-link
+closure, a braid, not a section over a sphere.
+
+## 5. R4: charge Q, against the rule that a coupling goes as Q²
+
+Written before comparing: for charge Q, level k is [k][k + Q], k = 0, 1, 2, …
+
+- The reading 1/α = level 9 of unit charge then gives, for charge Q, 1/α_Q = [9][9 + Q] if the level
+  stays at 9, or [k][k + Q] at some other k.
+- A coupling that goes as Q² needs 1/α_Q = [9][10]/Q². Already at Q = 2 this fails: [9][11] is larger
+  than [9][10], while [9][10]/4 is smaller. No integer k gives [k][k+2] = [9][10]/4 at q = 1
+  (k(k+2) = 22.5 has no integer solution).
+- **Plainly: the charge-Q levels contradict coupling ∝ Q².** In this operator the charge enters the
+  spectrum as a shift, not as a factor. The coupling of the book's photon enters D through the
+  connection, as in §§7 and 18. It is not an eigenvalue.
+- A second point, not needed for the verdict: the charge of a line on the sphere is an integer N (in
+  units where the electron is 1). Fractional charges 1/3 and 2/3 have no line bundle on S². So quarks
+  cannot enter this picture as lines.
+
+## 6. R5: does D²/D⁴ pick the level?
+
+- The canonical action of the book has no D⁴ term (Option 2, PR #22791, merged).
+- The spectral action Tr f(D²/Λ²) sums over all levels. It picks no level unless the cut-off Λ and the
+  function f are chosen.
+- A quartic a·tr D⁴ − b·tr D² has, per level x, its minimum at x = b/(2a). The ratio b/a decides
+  which level is nearest, and nothing in the book fixes it. Setting it to reach level 9 is the tuning the
+  rule forbids.
+- **Verdict: selected.** No level is picked without a chosen number.
+
+## 7. R6: zero modes and the index
+
+Level k = 0 is the kernel. Its multiplicity is 2j + 1 = 2μ + 1 = N, the index of D_N, the degree of
+the line. For unit charge there is one zero mode, the constant function. The zero modes carry the
+charge as a count. **They play no part in 1/α:** level 9 is the tenth level, far from the kernel, and
+I found nothing in the book that ties the two together.
+
+## 8. Summary
+
+| Question | Answer |
+|---|---|
+| D_N² = [m − N/2][m + N/2]? | Derived for FE on a weight sector, from the book's q-Casimir (Lean). Its reading as the square of a twisted Dirac operator is standard but not on a page, and the quantum sources are not in the library. |
+| L = D_1² with q and the order X_+X_-? | No. The symmetric square has no q. The q of L comes from the scale of X_±. |
+| Electron on P(V) with a charge? | No page. |
+| Charge Q | Level [k][k + Q]. It contradicts coupling ∝ Q². |
+| Level 9 from D²/D⁴ | Selected: it needs a chosen ratio or cut-off. |
+| Zero modes | Index N; no role in 1/α. |
+
+Lean: `QOU/BraidsAndKnots/ChargedSphereLevels.lean`, lean-direct, `-DautoImplicit=false`, exit 0.
