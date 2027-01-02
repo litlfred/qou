@@ -75,6 +75,21 @@
         },
         "reviewed_tree": "9f07967673818567d0f49568d9933c00a4ebba63",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "2218fda726a2",
+          "ts": "b6e132edd349"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:37:23.000Z",
+        "reviewed_tree": "70b6fa972a83241d4b93bc173224e3e479f207a1",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the targets of links that moved. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ]
   }

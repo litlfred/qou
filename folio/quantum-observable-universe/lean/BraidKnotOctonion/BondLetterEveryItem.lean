@@ -1,121 +1,128 @@
 import MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # No positive basis for a bond letter, over an ordered commutative ring
 
-`bond_letter_every_item`: no expansion of a bond letter with nonnegative coefficients in the diagram basis or in the Kazhdan–Lusztig basis.
+`E1 d` and `E2 d` are the two generators of the Temperley–Lieb algebra `TL₃` with loop value `d` on `K²`, and
+`W q qi = (q - E1)(qi - E2)` is the action of the letter `σ₁ σ₂⁻¹`.
+
+`bond_letter_every_item`: no expansion of the letter with nonnegative coefficients in endomorphisms with nonnegative trace, in particular
+in the diagram basis or in the Kazhdan–Lusztig basis.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Nuclear.BondLetterPositiveBasisNoGo
 
-open Matrix
+/-- The endomorphism of `K²` with a given array of entries. -/
+noncomputable def toEnd (K : Type*) [CommRing K] := (LinearMap.toMatrixAlgEquiv' (R := K) (n := Fin 2)).symm
 
-section Ordered
+section Ring
+
+variable {K : Type*} [CommRing K]
+
+noncomputable def E1 (d : K) : Module.End K (Fin 2 → K) := toEnd K (e1 d)
+noncomputable def E2 (d : K) : Module.End K (Fin 2 → K) := toEnd K (e2 d)
+
+/-- The bond letter `σ₁ σ₂⁻¹`. -/
+noncomputable def W (q qi : K) : Module.End K (Fin 2 → K) := (q • 1 - E1 (q + qi)) * (qi • 1 - E2 (q + qi))
+
+/-- The images of the diagram basis. -/
+noncomputable def tlEnd (d : K) : Fin 5 → Module.End K (Fin 2 → K) := ![1, E1 d, E2 d, E1 d * E2 d, E2 d * E1 d]
+
+/-- The images of the Kazhdan–Lusztig basis, with `C₁ = d - E1` and `C₂ = d - E2`. -/
+noncomputable def klEnd (d : K) : Fin 6 → Module.End K (Fin 2 → K) :=
+  let c₁ := d • 1 - E1 d
+  let c₂ := d • 1 - E2 d
+  ![1, c₁, c₂, c₁ * c₂, c₂ * c₁, c₁ * c₂ * c₁ - c₁]
+
+theorem trace_toEnd (M) : LinearMap.trace K _ (toEnd K M) = M.trace := by
+  rw [LinearMap.trace_eq_matrix_trace K (Pi.basisFun K (Fin 2))]
+  exact congrArg _ (LinearMap.toMatrixAlgEquiv'.apply_symm_apply M)
+
+theorem det_toEnd (M) : LinearMap.det (toEnd K M) = M.det := by
+  rw [← LinearMap.det_toMatrix' (toEnd K M)]
+  exact congrArg _ (LinearMap.toMatrixAlgEquiv'.apply_symm_apply M)
+
+theorem W_eq (q qi : K) : W q qi = toEnd K (V q qi) := by
+  simp only [W, E1, E2, V, sig, map_mul, map_sub, map_smul, map_one]
+
+theorem E1_apply (d : K) (v : Fin 2 → K) : E1 d v = ![d * v 0 + v 1, 0] := by
+  funext i
+  change ∑ j, e1 d i j * v j = _
+  rw [Fin.sum_univ_two]; fin_cases i <;> simp [e1]
+
+theorem E2_apply (d : K) (v : Fin 2 → K) : E2 d v = ![0, v 0 + d * v 1] := by
+  funext i
+  change ∑ j, e2 d i j * v j = _
+  rw [Fin.sum_univ_two]; fin_cases i <;> simp [e2]
+
+theorem klEnd_eq (d : K) : klEnd d = ![1, toEnd K (C1 d), toEnd K (C2 d), toEnd K (C1 d * C2 d), toEnd K (C2 d * C1 d), 0] := by
+  have h1 : d • 1 - E1 d = toEnd K (C1 d) := by simp only [E1, C1, map_sub, map_smul, map_one]
+  have h2 : d • 1 - E2 d = toEnd K (C2 d) := by simp only [E2, C2, map_sub, map_smul, map_one]
+  simp only [klEnd, h1, h2, ← map_mul, ← map_sub, C_w0_zero, map_zero]
+
+end Ring
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-! The cone results over an ordered commutative ring with a unit `q`. The moved module
-`MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo` states them over an ordered field
-with `q⁻¹`, under the same names, so the ring versions live in `CommRingForm`; `bond_letter_every_item` is stated inside that
-namespace (so its names resolve to the ring versions) and keeps its original full name. -/
+theorem trace_W_neg (q qi : K) (hqi : q * qi = 1) : LinearMap.trace K _ (W q qi) < 0 := by
+  rw [W_eq, trace_toEnd, trace_V_eq_neg q qi hqi]
+  linarith [sq_nonneg (q - qi)]
 
-namespace CommRingForm
+/-- An endomorphism with negative trace is not a nonnegative combination of endomorphisms with nonnegative trace. -/
+theorem W_not_in_cone (q qi : K) (hqi : q * qi = 1) {m : ℕ} (b : Fin m → Module.End K (Fin 2 → K)) (c : Fin m → K)
+    (hb : ∀ i, 0 ≤ LinearMap.trace K _ (b i)) (hc : ∀ i, 0 ≤ c i) : W q qi ≠ ∑ i, c i • b i := fun h => by
+  have h1 := trace_W_neg q qi hqi
+  rw [h, map_sum] at h1
+  exact absurd h1 (not_lt.2 (Finset.sum_nonneg fun i _ => by rw [map_smul, smul_eq_mul]; exact mul_nonneg (hc i) (hb i)))
 
+theorem tlEnd_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 5) : 0 ≤ LinearMap.trace K _ (tlEnd d i) := by
+  have h : tlEnd d = ![1, toEnd K (e1 d), toEnd K (e2 d), toEnd K (e1 d * e2 d), toEnd K (e2 d * e1 d)] := by
+    simp only [tlEnd, E1, E2, map_mul]
+  have t1 : (e1 d).trace = d := by simp [e1]
+  have t2 : (e2 d).trace = d := by simp [e2]
+  rw [h]
+  fin_cases i <;> simp [-map_mul, trace_toEnd, trace_e1e2, trace_e2e1, t1, t2, hd]
 
-section Cone
+theorem klEnd_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 6) : 0 ≤ LinearMap.trace K _ (klEnd d i) := by
+  rw [klEnd_eq]
+  fin_cases i <;> simp [-map_mul, trace_toEnd, trace_C1, trace_C2, trace_C1C2, trace_C2C1, hd]
 
-variable {ι : Type*} (s : Finset ι) (b : ι → Matrix (Fin 2) (Fin 2) K)
-
-/-- A nonnegative combination of matrices with nonnegative trace has nonnegative trace. -/
-theorem trace_nonneg_of_cone (c : ι → K) (hb : ∀ i ∈ s, 0 ≤ (b i).trace)
-    (hc : ∀ i ∈ s, 0 ≤ c i) : 0 ≤ (∑ i ∈ s, c i • b i).trace := by
-  rw [Matrix.trace_sum]
-  exact Finset.sum_nonneg fun i hi => by
-    rw [Matrix.trace_smul, smul_eq_mul]; exact mul_nonneg (hc i hi) (hb i hi)
-
-/-- One bond letter has negative `(2,1)` character over every ordered commutative ring. -/
-theorem trace_V_neg (q qi : K) (hqi : q * qi = 1) : (V q qi).trace < 0 := by
-  rw [trace_V_eq_neg q qi hqi]
-  have : 0 ≤ (q - qi) ^ 2 := sq_nonneg _
-  linarith
-
-/-- No-go: a bond letter is not a nonnegative combination of any family of `(2,1)`-block matrices
-with nonnegative trace. -/
-theorem V_not_in_cone (q qi : K) (hqi : q * qi = 1) (c : ι → K) (hb : ∀ i ∈ s, 0 ≤ (b i).trace)
-    (hc : ∀ i ∈ s, 0 ≤ c i) : V q qi ≠ ∑ i ∈ s, c i • b i := by
-  intro h
-  have h1 := trace_nonneg_of_cone s b c hb hc
-  rw [← h] at h1
-  exact absurd (trace_V_neg q qi hqi) (not_lt.mpr h1)
-
-end Cone
-
-/-- The Temperley–Lieb diagram basis of `TL_3` on the `(2,1)` block. -/
-def tlBasis (d : K) : Fin 5 → Matrix (Fin 2) (Fin 2) K :=
-  ![1, e1 d, e2 d, e1 d * e2 d, e2 d * e1 d]
-
-/-- The Kazhdan–Lusztig basis `C'_w` of `H_3` on the `(2,1)` block. -/
-def klBasis (d : K) : Fin 6 → Matrix (Fin 2) (Fin 2) K :=
-  ![1, C1 d, C2 d, C1 d * C2 d, C2 d * C1 d, C1 d * C2 d * C1 d - C1 d]
-
-theorem tlBasis_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 5) : 0 ≤ (tlBasis d i).trace := by
-  fin_cases i <;> simp [tlBasis, e1, e2, Matrix.trace_fin_two, hd]
-
-theorem klBasis_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 6) : 0 ≤ (klBasis d i).trace := by
-  fin_cases i <;>
-    simp [klBasis, trace_C1, trace_C2, trace_C1C2, trace_C2C1, C_w0_zero, hd]
-
-/-- The inverse of a positive element is positive. -/
-theorem inv_pos_of_mul {q qi : K} (hq : 0 < q) (hqi : q * qi = 1) : 0 < qi :=
-  (pos_iff_pos_of_mul_pos (hqi ▸ one_pos)).1 hq
-
-/-- No nonnegative expansion of a bond letter in the Temperley–Lieb diagram basis. -/
-theorem V_not_TL_positive (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) (c : Fin 5 → K)
-    (hc : ∀ i, 0 ≤ c i) : V q qi ≠ ∑ i, c i • tlBasis (q + qi) i :=
-  V_not_in_cone Finset.univ _ q qi hqi c
-    (fun i _ => tlBasis_trace_nonneg _ (add_pos hq (inv_pos_of_mul hq hqi)).le i) (fun i _ => hc i)
-
-/-- No nonnegative expansion of a bond letter in the Kazhdan–Lusztig basis `C'_w`. -/
-theorem V_not_KL_positive (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) (c : Fin 6 → K)
-    (hc : ∀ i, 0 ≤ c i) : V q qi ≠ ∑ i, c i • klBasis (q + qi) i :=
-  V_not_in_cone Finset.univ _ q qi hqi c
-    (fun i _ => klBasis_trace_nonneg _ (add_pos hq (inv_pos_of_mul hq hqi)).le i) (fun i _ => hc i)
-
-/-- The nucleon factor `V³` is positive on the `(2,1)` block exactly in the window
-`(1 + h²)² < 3`; one letter is negative there. -/
-theorem trace_V_cube_pos (q qi : K) (hqi : q * qi = 1) (hw : (1 + (q - qi) ^ 2) ^ 2 < 3) :
-    0 < ((V q qi) ^ 3).trace := by
-  rw [trace_V_cube q qi hqi]
-  have : 0 < 1 + (q - qi) ^ 2 := by positivity
-  exact mul_pos this (by linarith)
-
-/-- **No positive basis for a bond letter**, every item: the determinant and the trace of the letter,
+/-- **No positive basis for a bond letter**, every item: the representation, the determinant and the trace of the letter,
 no expansion with nonnegative coefficients in any family with nonnegative traces, in particular in
-the diagram basis or the Kazhdan–Lusztig basis, and the trace of the cube. The letter is
-`V = (q - e₁)(q⁻¹ - e₂)`, over an ordered commutative ring. -/
-theorem _root_.QOU.Nuclear.BondLetterPositiveBasisNoGo.bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
-    ((∀ e ∈ [e1 (q + qi), e2 (q + qi)], e * e = (q + qi) • e) ∧
-      e1 (q + qi) * e2 (q + qi) * e1 (q + qi) = e1 (q + qi) ∧
-      e2 (q + qi) * e1 (q + qi) * e2 (q + qi) = e2 (q + qi) ∧
-      V q qi = (q • 1 - e1 (q + qi)) * (qi • 1 - e2 (q + qi))) ∧
-    ((V q qi).det = 1 ∧ (V q qi).trace = 1 - q ^ 2 - qi ^ 2 ∧
-      (V q qi).trace = -(1 + (q - qi) ^ 2) ∧ (V q qi).trace < 0) ∧
-    (∀ (m : ℕ) (b : Fin m → Matrix (Fin 2) (Fin 2) K) (c : Fin m → K), (∀ i, 0 ≤ (b i).trace) →
-      (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • b i) ∧
-    (∀ c : Fin 5 → K, (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • tlBasis (q + qi) i) ∧
-    (∀ c : Fin 6 → K, (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • klBasis (q + qi) i) ∧
-    (((V q qi) ^ 3).trace = (1 + (q - qi) ^ 2) * (3 - (1 + (q - qi) ^ 2) ^ 2) ∧
-      ((1 + (q - qi) ^ 2) ^ 2 < 3 → 0 < ((V q qi) ^ 3).trace)) :=
-  ⟨⟨by simp [e1_sq, e2_sq], e1_e2_e1 _, e2_e1_e2 _, rfl⟩,
-    ⟨det_V q qi hqi, trace_V q qi, trace_V_eq_neg q qi hqi, trace_V_neg q qi hqi⟩,
-    fun _ b c hb hc => V_not_in_cone _ b q qi hqi c (fun i _ => hb i) (fun i _ => hc i),
-    V_not_TL_positive q qi hq hqi, V_not_KL_positive q qi hq hqi,
-    trace_V_cube q qi hqi, trace_V_cube_pos q qi hqi⟩
-
-end CommRingForm
-
-end Ordered
+the diagram basis or the Kazhdan–Lusztig basis, and the trace of the cube. Everything is over an ordered commutative ring. -/
+theorem bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
+    ((∀ v, E1 (q + qi) v = ![(q + qi) * v 0 + v 1, 0] ∧ E2 (q + qi) v = ![0, v 0 + (q + qi) * v 1]) ∧
+      (∀ e ∈ [E1 (q + qi), E2 (q + qi)], e * e = (q + qi) • e) ∧
+      E1 (q + qi) * E2 (q + qi) * E1 (q + qi) = E1 (q + qi) ∧
+      E2 (q + qi) * E1 (q + qi) * E2 (q + qi) = E2 (q + qi) ∧
+      W q qi = (q • 1 - E1 (q + qi)) * (qi • 1 - E2 (q + qi))) ∧
+    (LinearMap.det (W q qi) = 1 ∧ LinearMap.trace K _ (W q qi) = 1 - q ^ 2 - qi ^ 2 ∧
+      LinearMap.trace K _ (W q qi) = -(1 + (q - qi) ^ 2) ∧ LinearMap.trace K _ (W q qi) < 0) ∧
+    (∀ (m : ℕ) (b : Fin m → Module.End K (Fin 2 → K)) (c : Fin m → K), (∀ i, 0 ≤ LinearMap.trace K _ (b i)) →
+      (∀ i, 0 ≤ c i) → W q qi ≠ ∑ i, c i • b i) ∧
+    (∀ c : Fin 5 → K, (∀ i, 0 ≤ c i) → W q qi ≠ ∑ i, c i • tlEnd (q + qi) i) ∧
+    (∀ c : Fin 6 → K, (∀ i, 0 ≤ c i) → W q qi ≠ ∑ i, c i • klEnd (q + qi) i) ∧
+    (LinearMap.trace K _ (W q qi ^ 3) = (1 + (q - qi) ^ 2) * (3 - (1 + (q - qi) ^ 2) ^ 2) ∧
+      ((1 + (q - qi) ^ 2) ^ 2 < 3 → 0 < LinearMap.trace K _ (W q qi ^ 3))) := by
+  have hi : 0 < qi := (pos_iff_pos_of_mul_pos (hqi ▸ one_pos)).1 hq
+  have hd : 0 ≤ q + qi := (add_pos hq hi).le
+  have h3 : LinearMap.trace K _ (W q qi ^ 3) = (1 + (q - qi) ^ 2) * (3 - (1 + (q - qi) ^ 2) ^ 2) := by
+    rw [W_eq, ← map_pow, trace_toEnd, trace_V_cube q qi hqi]
+  refine ⟨⟨fun v => ⟨E1_apply _ v, E2_apply _ v⟩, ?_, ?_, ?_, rfl⟩,
+    ⟨by rw [W_eq, det_toEnd, det_V q qi hqi], by rw [W_eq, trace_toEnd, trace_V], by rw [W_eq, trace_toEnd, trace_V_eq_neg q qi hqi],
+      trace_W_neg q qi hqi⟩,
+    fun _ b c hb hc => W_not_in_cone q qi hqi b c hb hc, fun c hc => W_not_in_cone q qi hqi _ c (tlEnd_trace_nonneg _ hd) hc,
+    fun c hc => W_not_in_cone q qi hqi _ c (klEnd_trace_nonneg _ hd) hc, h3, fun hw => ?_⟩
+  · simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    exact ⟨by rw [E1, ← map_mul, e1_sq, map_smul], by rw [E2, ← map_mul, e2_sq, map_smul]⟩
+  · rw [E1, E2, ← map_mul, ← map_mul, e1_e2_e1]
+  · rw [E1, E2, ← map_mul, ← map_mul, e2_e1_e2]
+  · rw [h3]
+    have : 0 < 1 + (q - qi) ^ 2 := by linarith [sq_nonneg (q - qi)]
+    exact mul_pos this (by linarith)
 
 end QOU.Nuclear.BondLetterPositiveBasisNoGo
