@@ -22,13 +22,16 @@
     "papers/meqou-standard-model/blocks/prf-canonical-closure-bridge-upper-bound"
   ],
   "cites": [
-    "references/schubert1954"
+    "references/blair-kjuchukova-velazquez-villanueva2020"
   ],
   "tags": [
     "mass-theory",
     "knot-theory",
-    "bridge-number"
+    "bridge-number",
+    "lean-formalised"
   ],
+  "leanRef": "qou:QOU.MassTheory.NuclearWordWirtinger.colourable",
+  "sorryFree": true,
   "text": "canonical-closure-bridge-upper-bound.md",
   "provenance": "authored"
 }

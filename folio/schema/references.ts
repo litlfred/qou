@@ -823,6 +823,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garsia-mellit2016" },
   { id: "grushko1940" },
   { id: "hu2025-skein-pentagon" },
+  { id: "schiffmann-vasserot2011" },
+  { id: "schiffmann-vasserot2013" },
+  { id: "burban-schiffmann2012" },
+  { id: "morton-samuelson2021" },
+  { id: "bittmann-chandler-mellit-novarini2023" },
+  { id: "stallings1965" },
   { id: "przytycki1998-3-coloring" },
   { id: "wada1992" },
   { id: "zenkevich2023" },
@@ -2222,6 +2228,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bigelow 2001 — braid groups are linear (LKB faithful) ─────
   { id: "bigelow2001" },
+  { id: "bigelow2005-iwahori-hecke" },
 
   // ── Baez–Huerta 2010 — algebra of GUTs ────────────────────────
   { id: "baez-huerta2010" },
@@ -3833,6 +3840,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "boyer-galicki1999" },
   { id: "sparks2011" },
   { id: "blair2010" },
+  { id: "blair-kjuchukova-velazquez-villanueva2020" },
   { id: "geiges2008" },
   { id: "dragomir-tomassini2006" },
   { id: "boyer-galicki2008" },
@@ -4153,6 +4161,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "long1986" },
   { id: "lvovski2019" },
   { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
@@ -4534,6 +4543,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ramirez-jimenez-etal2026" },
   { id: "zhou-wang-sun2025" },
   { id: "slater1930" },
+  { id: "bach-lieb-loss-solovej1994" },
   { id: "condon-shortley1935" },
   { id: "fock1935" },
   { id: "layzer1959" },
@@ -4704,6 +4714,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "difrancesco-golinelli-guitter1997" },
   { id: "elliott1953" },
   { id: "kauffman-lins1994" },
+  { id: "maria-queffelec2025-hecke" },
   { id: "maria2019" },
   { id: "traldi2005" },
   { id: "makowsky2023" },
