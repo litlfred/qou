@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T21:03:10Z",
- "generatedBy": "preview-index.yml run 53357262631",
+ "generatedAt": "2027-01-02T21:29:02Z",
+ "generatedBy": "preview-index.yml run 53360806034",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,13 +55,67 @@
  },
  "prs": [
   {
+   "number": 23066,
+   "title": "Note: does the surface single out the step from nine to ten?",
+   "stage": "draft",
+   "labels": [],
+   "head": "3fa306eb80d0754b4aba4ef991519ff29e705370",
+   "branch": "claude/step-nine-to-ten-2027-01-02",
+   "updatedAt": "2027-01-02T21:27:44Z",
+   "createdAt": "2027-01-02T21:26:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22305,
+   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
+   "stage": "draft",
+   "labels": [],
+   "head": "0e001847a36304b7a58f5c02e1a49c9ebc16934f",
+   "branch": "claude/confinement-drop-part2-2026-12-31",
+   "updatedAt": "2027-01-02T21:25:07Z",
+   "createdAt": "2026-12-31T23:17:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22461,
+   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
+   "stage": "draft",
+   "labels": [],
+   "head": "b0f456d46750535c4c149395bbad333ea82398d5",
+   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
+   "updatedAt": "2027-01-02T21:25:03Z",
+   "createdAt": "2027-01-01T13:39:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
+  {
+   "number": 22399,
+   "title": "Restate two conjectures as propositions: obstruction reduction; Kummer class of the unit tangent bundle",
+   "stage": "draft",
+   "labels": [],
+   "head": "224153bf38c21be750cc00fe9f72f67b58b22cf3",
+   "branch": "claude/restate-two-conjectures-2027-01-01",
+   "updatedAt": "2027-01-02T21:24:59Z",
+   "createdAt": "2027-01-01T03:55:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "8e46f0c48464b941d7062e42217b9e833d4dff5a",
+   "head": "409f4368a46d5754141994fdda250e2d6da74558",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T21:02:45Z",
+   "updatedAt": "2027-01-02T21:23:35Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
@@ -70,25 +124,13 @@
    }
   },
   {
-   "number": 23047,
-   "title": "Research note: the blow-up from the sphere to the strand surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "924c2843653f817a3cb4d3ff73845871e36394c1",
-   "branch": "claude/blow-up-sphere-to-strands-2027-01-02",
-   "updatedAt": "2027-01-02T21:01:11Z",
-   "createdAt": "2027-01-02T20:42:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 23051,
    "title": "Research note: the blow-up inside the braided category is one turn of the clock",
    "stage": "draft",
    "labels": [],
-   "head": "808bc40dfe44829249eebe45607c32df54569a42",
+   "head": "ec1eef8051cb76bef1155c54ff277b945558fd9a",
    "branch": "claude/blow-up-braided-2027-01-02",
-   "updatedAt": "2027-01-02T21:00:08Z",
+   "updatedAt": "2027-01-02T21:20:01Z",
    "createdAt": "2027-01-02T20:55:22Z",
    "author": "litlfred",
    "thread": {
@@ -581,21 +623,6 @@
    }
   },
   {
-   "number": 22461,
-   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
-   "stage": "draft",
-   "labels": [],
-   "head": "116e84d6ae9cc43bd943184534a50a851a631253",
-   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
-   "updatedAt": "2027-01-01T18:36:49Z",
-   "createdAt": "2027-01-01T13:39:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
    "number": 22400,
    "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
    "stage": "draft",
@@ -619,18 +646,6 @@
    "branch": "claude/backlog-s-splits-2027-01-01",
    "updatedAt": "2027-01-01T13:21:00Z",
    "createdAt": "2027-01-01T03:58:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22399,
-   "title": "Restate two conjectures as propositions: obstruction reduction; Kummer class of the unit tangent bundle",
-   "stage": "draft",
-   "labels": [],
-   "head": "504f4c14261e072bcabc09e8b52aa7c88fc7651d",
-   "branch": "claude/restate-two-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T03:56:55Z",
-   "createdAt": "2027-01-01T03:55:38Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -671,18 +686,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22305,
-   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
-   "stage": "draft",
-   "labels": [],
-   "head": "2e55242d60fbe7633c7c7ca5b13afc62015005e6",
-   "branch": "claude/confinement-drop-part2-2026-12-31",
-   "updatedAt": "2026-12-31T23:29:08Z",
-   "createdAt": "2026-12-31T23:17:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22228,
