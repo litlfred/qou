@@ -6,7 +6,7 @@ $$
   2E(n) = 2\varepsilon Z + J' Z(Z-1) + 2(J - J')\,p .
 $$
 3. *(Hund) If moreover the repulsion is positive, then among occupations with the same $Z$ one has less energy than another exactly when it has fewer paired orbitals. In particular, an occupation that pairs one orbital while another is empty does not have the least energy.*
-4. *(Equal cross-repulsions are needed) Let three orbitals have $J_{aa} = 10$, $J_{12} = 0$ and $J_{13} = J_{23} = 7$. This repulsion is positive, but three electrons repel with energy $14$ in three different orbitals and with energy $10$ when the first orbital is paired and the third is empty.*
+4. *(Positivity alone is not enough) Let three orbitals have $J_{aa} = 10$, $J_{12} = 0$ and $J_{13} = J_{23} = 7$. This repulsion is positive, but three electrons repel with energy $14$ in three different orbitals and with energy $10$ when the first orbital is paired and the third is empty.*
 
 So when all orbitals repel alike [the pairing gap](#conj:shell-filling-pairing-gap) needs no separate assumption. Pairing costs $J - J'$ more than using another orbital, and this is positive because the repulsion is. [The equivalent-orbital criterion](#prop:shell-filling-equivalent-orbitals) counts only the repulsion inside one orbital. Here electrons in different orbitals repel too, and only the difference $J - J'$ matters. The Coulomb repulsion is positive in this sense for orbitals with different charge densities. A related theorem uses another positivity: Bach, Lieb, Loss and Solovej prove that unrestricted Hartree–Fock theory has no unfilled shells when the two-body interaction is repulsive, that is, positive as an operator on pairs [@bach-lieb-loss-solovej1994].
 

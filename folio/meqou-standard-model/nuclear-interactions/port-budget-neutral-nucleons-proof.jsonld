@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Counting strands on a circle of seven nucleons",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-strand-port-cap"
+    "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons"
   ],
   "leanRef": "qou:QOU.Nuclear.NeutralBondBudget.card_occupied_le_three",
   "text": "port-budget-neutral-nucleons-proof.md",

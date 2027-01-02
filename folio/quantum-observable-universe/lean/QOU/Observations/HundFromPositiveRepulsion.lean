@@ -117,7 +117,7 @@ orbital, `J a b` for each pair of electrons in different orbitals. -/
 def pairEnergy (J : Fin 3 → Fin 3 → ℤ) (n : Fin 3 → ℕ) : ℤ :=
   (∑ a, if n a = 2 then J a a else 0) + ∑ a, ∑ b ∈ Finset.univ.filter (a < ·), J a b * n a * n b
 
-/-- **Equal cross-repulsions are needed.** The table `unequal` is symmetric and positive with equivalent orbitals,
+/-- **Positivity alone is not enough.** The table `unequal` is symmetric and positive with equivalent orbitals,
 but three electrons cost 14 in three orbitals and 10 when orbital 0 is paired and orbital 2 is empty. -/
 theorem unequal_pairs :
     (∀ a b, unequal a b = unequal b a) ∧

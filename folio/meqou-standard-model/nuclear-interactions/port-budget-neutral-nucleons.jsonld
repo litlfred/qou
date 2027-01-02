@@ -13,9 +13,6 @@
   "label": "prop:port-budget-neutral-nucleons",
   "kind": "proposition",
   "title": "Neutral nucleons alone allow six bonds",
-  "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-strand-port-cap"
-  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-port-budget-neutral-nucleons"
   ],

@@ -12,9 +12,8 @@
   ],
   "label": "prop:hund-from-positive-repulsion",
   "kind": "proposition",
-  "title": "Hund's filling rule follows from a positive repulsion",
+  "title": "Hund's filling rule for a positive repulsion, equal between all orbitals",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-shell-filling-pairing-gap",
     "papers/meqou-standard-model/blocks/prop-shell-filling-equivalent-orbitals"
   ],
   "proofs": [
