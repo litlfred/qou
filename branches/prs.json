@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:09:49Z",
- "generatedBy": "preview-index.yml run 53288786320",
+ "generatedAt": "2027-01-02T11:15:08Z",
+ "generatedBy": "preview-index.yml run 53289438971",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,40 +60,25 @@
  },
  "prs": [
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "number": 22837,
+   "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
    "stage": "draft",
    "labels": [],
-   "head": "a032e0b693930aa48a071d25c124719a81546718",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:08:38Z",
-   "createdAt": "2027-01-02T10:17:27Z",
+   "head": "688ccd0704b791ac71d0861923b6c8d97becdefd",
+   "branch": "claude/move-braid-mass-cpt-2027-01-02",
+   "updatedAt": "2027-01-02T11:14:37Z",
+   "createdAt": "2027-01-02T11:14:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22812,
-   "title": "Open strands as initial conditions, pairs keep their partner, an observation conjugates",
-   "stage": "ready",
-   "labels": [],
-   "head": "695589bf325ca35618c682c4c0b46f1d718e3858",
-   "branch": "claude/causal-past-partners-2027-01-02",
-   "updatedAt": "2027-01-02T11:07:14Z",
-   "createdAt": "2027-01-02T10:32:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22828,
    "title": "Notes: where the number 9 in the fine-structure formula could come from",
    "stage": "draft",
    "labels": [],
-   "head": "9d161f3112ff3203db7ee27bd472b0dd5a150fb1",
+   "head": "7a84d51da21dd3c344ebcc31dc0c3bdd0f0d13d3",
    "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T11:06:29Z",
+   "updatedAt": "2027-01-02T11:13:37Z",
    "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {
@@ -106,14 +91,41 @@
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "8bfd340075cb3aad9969e46a0d6f96716a7ca0c8",
+   "head": "2c4491865cfacd2d2ca76a86fb4dd1aea4419ee3",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T11:05:05Z",
+   "updatedAt": "2027-01-02T11:12:03Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ad0c683c261826f502e084526c960d1b41cf241e",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:11:15Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22812,
+   "title": "Open strands as initial conditions, pairs keep their partner, an observation conjugates",
+   "stage": "ready",
+   "labels": [],
+   "head": "fa67100b0092c45ad03862f75900be90c01d557a",
+   "branch": "claude/causal-past-partners-2027-01-02",
+   "updatedAt": "2027-01-02T11:10:23Z",
+   "createdAt": "2027-01-02T10:32:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -1281,24 +1293,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19906,
-   "title": "qou-fxym: excess e_n has lower limits above kappa at every offset r = 4..51 (scope a)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0f2493281ebf9d012171d502d87722619179cc46",
-   "branch": "claude/rev-excess-off-triangular-2026-12-19",
-   "updatedAt": "2026-12-27T11:26:41Z",
-   "createdAt": "2026-12-26T13:05:58Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
