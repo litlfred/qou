@@ -297,6 +297,8 @@ export default chapter({
         "neutral-bonds-least-action-proof",
         "gain-for-neutral-bonds",
         "gain-for-neutral-bonds-proof",
+        "network-prefers-swaps",
+        "network-prefers-swaps-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",
