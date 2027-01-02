@@ -19,7 +19,7 @@ Page: quantum-observable-universes/categorical-action-notation-su2.
 
 ## Done when
 - [ ] One Lean theorem states the corrected items.
-- [ ] Second reading (read 2027-01-02, draft 123b09ed52c5, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2027-01-02, draft b908b88e6c51); owner card (wording changes); merged.
 
 ## Second reading, 2027-01-02 (thread "Prove cited formal-group results in Lean")
 
@@ -41,3 +41,6 @@ I searched the content pages for `R_int` and found no other page that says it is
 
 How it was checked: the file compiles here on Lean 4.24, with the case of zero added to two inductions and higher limits for the search for instances. The statement is
 unchanged and the theorem uses only `propext`, `Classical.choice`, `Quot.sound`. I did not compile on Lean 4.35.
+
+Settled in the draft with sha256 b908b88e6c51; the Lean file is the same as before. Item 2 now says "with this choice of two-forms" and names the scalar `kappa` of
+`prop:frobenius-form-variation` for another choice. This is a reading of the mathematics, not an approval to merge; the change of the page needs the owner's card.
