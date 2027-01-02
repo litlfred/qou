@@ -58,9 +58,9 @@
   },
   "scriptFile": "perknot_pn_bond_mayer_grounding_probe.py",
   "scriptHash": "ae74b0c9216c",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "2e2e464a20c47cdf48d7b7e6611ab3b1859757d7",
-  "computedAt": "2026-12-27T18:09:03.703106+00:00",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
+  "computedAt": "2027-01-02T13:33:43.902969+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
