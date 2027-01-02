@@ -2937,6 +2937,7 @@ import QOU.Algebra.BlockDetProd
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
+import QOU.Audit.HeckeLanglandsDual
 import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
