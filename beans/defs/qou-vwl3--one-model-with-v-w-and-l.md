@@ -445,3 +445,8 @@ Checked by script (phases at q = 1, seven pairs of degrees): one tick = V gear v
 Lead: prop pointed-witt-glue-sign-blindness: the aligned element must have trivial twist, and this fixes the abelian level l = 1 mod 12 at roots of unity. So lining up can fix the strength of the line. Open: whether it does for real q.
 Book sources for the owner's words: prop huygens-q-geodesic-caustic-and-belt-folding (stationary phase), audit 2026-12-04-facet-q-spiral-brocard (one forced pitch, cot omega = sqrt(q + 1 + 1/q)).
 Task with session_01EucfRm6QEdDzqJjxFoTDu5, no comparison with alpha before the rule is committed.
+
+## 2027-01-02 14:15Z, swarm manager #2
+
+Owner on the factor [2]^n: "[2]9 is large---> goes away b/c symmetric". Confirmed by exact computation (q = 2, n = 2..6) and a hand argument, NOT yet read by a second session: the closed symmetric state rho = p_n/[n+1] (category's own trace, total weight 1) has the coefficient (-1)^(n-1)/([n][n+1]) at the cap-cup chain e_0 e_1 ... e_(n-2). So the bare pair is a property of the symmetric state; the trace normalisation of the 13:50Z entry does not enter. Order matters: even places first, then odd, gives another number from n = 4 on.
+Open: nine equal strands, why the chain order, which process reads the coefficient, factor q, charges.
