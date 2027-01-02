@@ -231,3 +231,13 @@ Not closed. Note `2027-01-02-what-can-produce-nine-ten.md` (rule committed first
 - **alpha-em-categorical-trace:** its q is put in by hand.
 
 Minimised action (manager #2, exact check with rational matrices, not reviewed): eliminating the photon direction theta from tr(D^2) + lambda <psi, D psi> leaves -lambda^2 Q^2 / (4 tr r^2); h and the scale of the one-form cancel; tr Q^2 = 16 on the matter object of S2; lambda is free. tr(D^2) has no Maxwell term; tr(D^4) has h^2 tr([D, r]^2).
+
+## 2027-01-02, 10:00Z: correction on the minimised action (swarm manager #2)
+
+Owner, verbatim: "always need to keep prior entaglemet/antimatter.. i think it is a general primciple adopted. (infomrally?) throughout corpus"; "fix... i thought there was D^4 on twisted? The book's action uses only the square of the Dirac operator."
+
+- The fourth-order term IS in the book: thm:generic-qou-completeness item 5 (a_4 of the spectral action), Lean QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge. prop:qou-canonical-action has tr D^2 only. Two actions, not connected by any page.
+- Its state space is matter and antimatter (384 = 4 x 96), so tr Q^2 = 32. My 16 (and lambda^2/64) left the antimatter out.
+- With 32 the coefficient between two charges is lambda^2/64; 1/128 is a self term, not a coupling.
+- From a_4 (cited normalisation of Chamseddine and Connes): 1/alpha = 64 f_0/(3 pi) where sin^2 theta_W = 3/8; f_0 is free. Not reviewed.
+- Next: session_01EucfRpmx5vQ5s5BZrP4uTV connects the two actions, looks for a source of f_0, drafts page text, lists the uses of the keep-the-partner principle. Changing the action or wording the principle needs an owner card.
