@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T19:08:20Z",
- "generatedBy": "preview-index.yml run 53344002505",
+ "generatedAt": "2027-01-02T19:17:47Z",
+ "generatedBy": "preview-index.yml run 53345132182",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,126 @@
  },
  "prs": [
   {
-   "number": 23010,
-   "title": "Research note: coherently bound strands and the chain of curves",
-   "stage": "draft",
+   "number": 23017,
+   "title": "Joined, then bound: no halfway; at x = 0 coherent and bound; meaning and lengths (note, check, Lean)",
+   "stage": "ready",
    "labels": [],
-   "head": "494cd97b28bb9895f02990cf96573eeac86b91d3",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T19:06:24Z",
-   "createdAt": "2027-01-02T19:06:24Z",
+   "head": "4d3ded5156405573ae7d00d393b2d928e5bdf4f3",
+   "branch": "claude/joined-then-bound-2027-01-02",
+   "updatedAt": "2027-01-02T19:17:16Z",
+   "createdAt": "2027-01-02T19:10:27Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 23020,
+   "title": "The mirror image of 5\u2082 changes the signs of its Stokes constants, it does not exchange them",
+   "stage": "ready",
+   "labels": [],
+   "head": "8d70751c555bd0163710c731d5368d617ded034c",
+   "branch": "claude/fivetwo-mirror-stokes-2027-01-02",
+   "updatedAt": "2027-01-02T19:17:07Z",
+   "createdAt": "2027-01-02T19:17:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+   }
+  },
+  {
+   "number": 23019,
+   "title": "On states that exclusion allows, a braid is seen only through its signed number of crossings",
+   "stage": "ready",
+   "labels": [],
+   "head": "ef07288286637553a6365e5284090403756ad40d",
+   "branch": "claude/whole-nucleon-exclusion-2027-01-02",
+   "updatedAt": "2027-01-02T19:14:25Z",
+   "createdAt": "2027-01-02T19:14:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 23018,
+   "title": "Webs span the maps between colour strands",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a0839e3019909eb9b326db6ba1e16af2bc82d14",
+   "branch": "claude/webs-span-colour-maps-2027-01-02",
+   "updatedAt": "2027-01-02T19:13:30Z",
+   "createdAt": "2027-01-02T19:13:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23015,
+   "title": "Spin of a quark as the second label of the aether, and spin in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "f53dd242e11f4ab1359d96493b725723916b9b02",
+   "branch": "claude/spin-pages-2027-01-02",
+   "updatedAt": "2027-01-02T19:09:24Z",
+   "createdAt": "2027-01-02T19:09:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 23014,
+   "title": "The Jones polynomial of every torus link",
+   "stage": "ready",
+   "labels": [],
+   "head": "07942639659256e390fe6b060100015be989de13",
+   "branch": "claude/torus-link-rosso-jones-2027-01-02",
+   "updatedAt": "2027-01-02T19:09:17Z",
+   "createdAt": "2027-01-02T19:09:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23013,
+   "title": "N71's reason: which quark pairs get one exchange factor, and no symmetric braided version (Lean, audit, page)",
+   "stage": "ready",
+   "labels": [],
+   "head": "03673d3266f8d53e7b5b1abf20cd730c64eee958",
+   "branch": "claude/one-factor-exchange-2027-01-02",
+   "updatedAt": "2027-01-02T19:08:51Z",
+   "createdAt": "2027-01-02T19:08:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23012,
+   "title": "One clock for bound strands, the field of light, and the clock condition as a further assumption",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "b881ec4a2e625c44c0c63161e47d3223350b5688",
+   "branch": "claude/one-clock-pages-2027-01-02",
+   "updatedAt": "2027-01-02T19:08:33Z",
+   "createdAt": "2027-01-02T19:08:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23011,
+   "title": "Show every version of the quark-mixing framing, seesaw exponent and kaon-pion pair",
+   "stage": "ready",
+   "labels": [],
+   "head": "91ac3d5afcb7870dd1effa1a4839260f86c8e8a2",
+   "branch": "claude/show-every-version-2027-01-02",
+   "updatedAt": "2027-01-02T19:08:17Z",
+   "createdAt": "2027-01-02T19:08:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
   },
   {
    "number": 23009,
