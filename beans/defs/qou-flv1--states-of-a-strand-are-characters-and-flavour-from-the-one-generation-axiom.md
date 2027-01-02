@@ -29,3 +29,9 @@ parent: qou-x2v3
 **Then** page text for the owner: the proposition, a remark marked as a reading ("the definite states of a fundamental strand are its characters"), and wording for N71 and def:nuclear-isospin. No new definition. Nothing lands before the owner has read it.
 
 **Generality (owner, 2027-01-01, verbatim): "pull back all you can to QOU/inpput datum to a QOU.... so SM is just an instance".** State everything for a general datum: independent fundamental strands Y_i of degrees k_i, lines L_a, integer charges. The Standard Model is one instance file: degrees (2, 3), one line, 3x + 2y = 0. Each special result says which number it uses (2, 3 or 2 + 3 = 5). Page text: the general proposition in meqou-foundations, the SM case a corollary that links to it. Worker: session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-02: how an up and a down quark cross (entered by swarm manager #2)
+
+Owner, verbatim: "prbably first, keep open. may be average according to characters (which may be trivial in this case but not general QOU models... investigate)"; and "quarks, protons etc all need to follow generic QOU model rules that are then applied to SM". Working answer: by sigma, like two equal quarks. Not a ruling.
+
+Result of session_01EucfRnEmnZw1188mv9C5Em (note character-average-of-a-crossing in litlfred/qou#22783, with the checker): for two strands the average according to characters is sigma itself in every QOU; from three like strands on it is a number for each shape; in the nucleon that number is (q - 1/q)/2 for every pair of quarks, so proton and neutron agree and the order of the quarks does not matter. The averaged letter of proton-neutron pairs, (sigma + 1/sigma)/2 = [2]/2 times a flip, does not come out of any reading tried: it stays a named choice and is not derived.
