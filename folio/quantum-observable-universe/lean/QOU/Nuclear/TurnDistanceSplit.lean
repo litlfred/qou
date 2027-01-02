@@ -15,7 +15,7 @@ has energy zero. The gain of a piece is the energy of its nucleons, `a₁ + b₁
 * `split`: the deuteron gains `a₂ - b₂` more than two neutrons.
 * `pattern`: tritium gains more than the deuteron, and helium-4 more than two deuterons, exactly when `0 < b₂`.
 
-Then the distance of the turn from one, with `u² = q`, `u v = 1`: `a₁ = u³ - 1`, `b₁ = 1 - v³`, `a₂ = u⁸ - 1`, `b₂ = 1 - v⁸`.
+Then the distance of the turn from one, written in `u`, where `q` is the square of `u`, and `u v = 1`: `a₁ = u³ - 1`, `b₁ = 1 - v³`, `a₂ = u⁸ - 1`, `b₂ = 1 - v⁸`.
 
 * `split_square`: the deuteron gains `(u⁴ - v⁴)²` more than two neutrons.
 * `deuteron_bound`: it gains something for every `u > 1`.
@@ -74,20 +74,21 @@ theorem deuteron_bound {u v : R} (h : u * v = 1) (hu : 1 < u) :
   rw [e]; linarith
 
 /-- `u³` times the gain of two neutrons. -/
-theorem neutrons_gain {u v q : R} (h : u * v = 1) (hq : u ^ 2 = q) :
-    u ^ 3 * (2 * ((u ^ 3 - 1) + (1 - v ^ 3)) - (u ^ 8 - 1)) = 2 * (q ^ 3 - 1) - q * u * (q ^ 4 - 1) := by
+theorem neutrons_gain {u v : R} (h : u * v = 1) :
+    u ^ 3 * (2 * ((u ^ 3 - 1) + (1 - v ^ 3)) - (u ^ 8 - 1)) =
+      2 * ((u ^ 2) ^ 3 - 1) - u ^ 2 * u * ((u ^ 2) ^ 4 - 1) := by
   have e : u ^ 3 * v ^ 3 = 1 := by rw [← mul_pow, h, one_pow]
-  subst hq
   linear_combination (-2 : R) * e
 
-theorem neutrons_bound {u v q : R} (h : u * v = 1) (hq : u ^ 2 = q) (hu : 1 < u) (hs : 5 * q ≤ 6) :
+theorem neutrons_bound {u v : R} (h : u * v = 1) (hu : 1 < u) (hs : 5 * u ^ 2 ≤ 6) :
     0 < 2 * ((u ^ 3 - 1) + (1 - v ^ 3)) - (u ^ 8 - 1) := by
-  have q1 : 1 < q := by rw [← hq]; exact one_lt_pow₀ hu two_ne_zero
+  have q1 : 1 < u ^ 2 := one_lt_pow₀ hu two_ne_zero
   refine pos_of_mul_pos_right (a := u ^ 3) ?_ (by positivity)
-  rw [neutrons_gain h hq]
-  have hu2 : 2 * u ≤ 1 + q := by
+  rw [neutrons_gain h]
+  have hu2 : 2 * u ≤ 1 + u ^ 2 := by
     have : 0 ≤ (u - 1) ^ 2 := sq_nonneg _
-    rw [← hq]; linarith [show (u - 1) ^ 2 = u ^ 2 - 2 * u + 1 by ring]
+    linarith [show (u - 1) ^ 2 = u ^ 2 - 2 * u + 1 by ring]
+  generalize u ^ 2 = q at *
   have q4 : 0 ≤ q * (q ^ 4 - 1) := by
     have : 1 ≤ q ^ 4 := one_le_pow₀ q1.le
     exact mul_nonneg (by linarith) (by linarith)
@@ -107,14 +108,15 @@ theorem neutrons_bound {u v q : R} (h : u * v = 1) (hq : u ^ 2 = q) (hu : 1 < u)
   linarith [show (q - 1) * (4 * (q ^ 2 + q + 1) - q * (1 + q) ^ 2 * (q ^ 2 + 1)) =
     4 * (q ^ 3 - 1) - q * (q ^ 4 - 1) * (1 + q) by ring]
 
-theorem neutrons_unbound {u v q : R} (h : u * v = 1) (hq : u ^ 2 = q) (hu : 1 < u) (hs : q + 1 ≤ q ^ 4) :
+theorem neutrons_unbound {u v : R} (h : u * v = 1) (hu : 1 < u) (hs : u ^ 2 + 1 ≤ (u ^ 2) ^ 4) :
     2 * ((u ^ 3 - 1) + (1 - v ^ 3)) - (u ^ 8 - 1) ≤ 0 := by
-  have q1 : 1 < q := by rw [← hq]; exact one_lt_pow₀ hu two_ne_zero
+  have q1 : 1 < u ^ 2 := one_lt_pow₀ hu two_ne_zero
   refine nonpos_of_mul_nonpos_right (a := u ^ 3) ?_ (by positivity)
-  rw [neutrons_gain h hq]
-  have hu2 : 2 * q ≤ u * (1 + q) := by
+  rw [neutrons_gain h]
+  have hu2 : 2 * u ^ 2 ≤ u * (1 + u ^ 2) := by
     have : 0 ≤ u * (u - 1) ^ 2 := by positivity
-    rw [← hq]; linarith [show u * (u - 1) ^ 2 = u * (1 + u ^ 2) - 2 * u ^ 2 by ring]
+    linarith [show u * (u - 1) ^ 2 = u * (1 + u ^ 2) - 2 * u ^ 2 by ring]
+  generalize u ^ 2 = q at *
   have q4 : 0 ≤ q * (q ^ 4 - 1) := by
     have : 1 ≤ q ^ 4 := one_le_pow₀ q1.le
     exact mul_nonneg (by linarith) (by linarith)
