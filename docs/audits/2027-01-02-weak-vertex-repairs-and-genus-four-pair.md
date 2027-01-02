@@ -2,7 +2,7 @@
 
 2027-01-02. Draft texts for the owner. **No page is changed by this file.** Every BEFORE below was checked by script to occur exactly once on main `0a848dacf9d9`.
 
-**Why.** The owner decided on 2027-01-02, as relayed by swarm manager #2, that T(3,5) is called the vertex of beta decay, an assumption, and not a carrier. Draft #22956 applies this to 25 pages. Three things are left:
+**Why.** The owner decided on 2027-01-02, as relayed by swarm manager #2, that T(3,5) is called the vertex of beta decay, an assumption, and not a carrier. Draft #22956 applies this to 25 pages. Three things were left, and three more were found on the way (sections 5 to 7):
 
 1. Two result pages still say "mediator" and "mediated". An independent reader compared both with Lean and gave both "warn", for older faults.
 2. The name "force-carrier pair" for T(2,9), T(3,5) still calls T(3,5) a carrier.
@@ -304,7 +304,7 @@ so the two knots are told apart
 ```
 
 
-**Uses on 26 other pages.** The last column says what the pair is used for.
+**Uses on 25 other pages.** The last column says what the pair is used for.
 
 | Page | Before | After | Used for |
 |---|---|---|---|
@@ -320,7 +320,7 @@ so the two knots are told apart
 | `photon-ir-zero-mode-bring-mechanism` | `` The surface carries the force-carrier pair `` | `` The surface carries the genus-four pair `` | crossing numbers |
 | `archimedean-hartree-crystal-alpha-em-categorical-intro` | `` categorical traces of the force-carrier knots `` | `` categorical traces of the genus-four pair `` | crossing numbers, as decorations |
 | `em-completeness-gauge-coupling-e-hartree-categorical-intro` | `` with the force-carrier knots `` | `` with the genus-four pair `` | characters |
-| `intro-em-completeness-gauge-coupling` | `` The [force-carrier remark](#rem:force-carrier-spectral-interpretation) explains first why the carrier sector adds `` | `` The [remark on the genus-four pair](#rem:force-carrier-spectral-interpretation) explains first why the pair adds `` | crossing numbers |
+| `intro-em-completeness-gauge-coupling` | `` The [force-carrier remark](#rem:force-carrier-spectral-interpretation) explains first why the carrier sector adds no free parameters `` | `` The [remark on the genus-four pair](#rem:force-carrier-spectral-interpretation) explains first what is fixed once this pair is chosen `` | crossing numbers |
 | `intro-stable-nucleus-torus-knots` | `` The genus-four uniqueness of the force-carrier knots is proved `` | `` That the genus-four pair is the only one is proved `` | classification only |
 | `outro-predicted-spectra` | `` the genus-$4$ torus-knot force carriers `` | `` the genus-four pair of torus knots `` | a list |
 | `alpha-em-categorical-trace-ratio-interpretation` | `` traces of the two force carriers `` | `` traces of the genus-four pair `` | crossing numbers, as decorations |
@@ -340,7 +340,6 @@ so the two knots are told apart
 | `force-carrier-intertwining-correspondence` | `` On four strands a torus-knot force carrier does not select one Wedderburn channel `` | `` On four strands neither knot of the genus-four pair selects one Wedderburn channel `` | characters |
 | `force-carrier-intertwining-correspondence` | `` every block is met by both carriers `` | `` every block is met by both knots `` | characters |
 | `force-carrier-intertwining-correspondence` | `` singled out by the carrier's characters `` | `` singled out by the characters of the knot `` | characters |
-| `bound-state-frobenius-self-dual-channel` | `` The molecular $\mathrm{H}_2$ force-carrier Wedderburn channels `` | `` The molecular $\mathrm{H}_2$ Wedderburn channels assigned to the genus-four pair, `` | partitions; see the last section |
 | `torus-knot-delta-q-writhe` | `` force-carrier evaluations `` | `` evaluations `` | crossing numbers, of T(3,4) too |
 | `torus-knot-delta-q-writhe` | `` presents every force carrier with $m < p$ `` | `` presents every torus knot with $m < p$ `` | crossing numbers |
 | `torus-knot-delta-q-writhe` | `` across both presentations of each carrier `` | `` across both presentations of each knot `` | crossing numbers |
@@ -353,7 +352,6 @@ so the two knots are told apart
 
 | File | Before | After |
 |---|---|---|
-| `force-carrier-spectral-interpretation.ts` | `` Force-carrier sector has no degrees of freedom `` | `` The genus-four pair adds no degrees of freedom `` |
 | `alpha-em-categorical-trace-ratio-interpretation.ts` | `` $h^2$ over force-carrier categorical traces `` | `` $h^2$ over the categorical traces of the genus-four pair `` |
 | `em-coupling-projection-table1-data.ts` | `` and force-carrier Chern–Simons invariants `` | `` and Chern–Simons invariants of the genus-four pair `` |
 | `e-hartree-categorical-derivation-table6-data.ts` | `` with force-carrier torus knots `` | `` with the genus-four pair of torus knots `` |
@@ -397,14 +395,157 @@ no knot is assigned to this $\mathrm{U}(1)$ as its carrier; the genus-four pair 
 ```
 
 
-## 5. Seen on the way, no text proposed
+## 5. `force-carrier-spectral-interpretation`
 
-1. `force-carrier-spectral-interpretation` says "Three independent results force the denominator" `[9][10]` and calls it "a topological invariant". **This contradicts N76**, which says that the two integers are a choice, proved free. It also says "The lower crossing number dominates gauge boson exchange" without a reason. Renaming the pair does not repair this.
-2. `intro-sm-26-parameters`, row 15, marks the universality as "derived" and cites `tau-leptonic-universality`. That page says that universality is an assumption of its model.
-3. `bound-state-frobenius-self-dual-channel` and two tables assign the channel (3,1) to T(3,5) and (2,1,1) to T(2,9). `force-carrier-intertwining-correspondence` shows that both knots meet every block, so the assignment has no stated basis.
-4. The Lean theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word.
+The page says "Three independent results force the denominator" `[9][10]` and calls it "a topological invariant". The choice N76 says that the two integers are chosen, and that the choice is proved free. What each of the three does prove about 9 and 10:
 
-## 6. Literature
+| Result named on the page | What it proves | About 9 and 10 |
+|---|---|---|
+| 1. The existence axiom puts the brane into a genus-4 curve | The definition of a quantum observable universe names no surface and no genus. Its existence theorem builds one from quantum SU(2), again without a surface. The page on the Euler number −6 (`ex:chi-minus-six-derivation`, step 5) says that genus 4 rests on **two choices**, neither derived | **Nothing** |
+| 2. The classification of torus knots of genus 4 | T(2,9) and T(3,5) are the only ones. Their crossing numbers are 9 and 10 | It gives the two numbers **once genus 4 and crossing numbers are chosen**. It says nothing about a coupling |
+| 3. The q-dimensions are a fixed datum | `[n]` is, up to sign, the q-dimension of the n-dimensional simple object, for **every** n | **It does not single out 9 or 10**, nor their product |
+
+So only the second says something about 9 and 10, and that under a choice. Together they do not force the denominator, because nothing in them mentions the coupling. That is N76.
+
+The sentence "The lower crossing number dominates gauge boson exchange" has no reason on the page or in its references, and the rest does not use it. It goes.
+
+The third text below is written against main. #22956 changes two other phrases of the same paragraph. The AFTER holds in either case.
+
+
+**`meqou-empirics/predicted-spectra/force-carrier-spectral-interpretation.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+Three independent results force the denominator $[9]_q \cdot [10]_q$:
+
+1. The existence axiom for the :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} embeds the :refterm[brane]{#meqou-annexes:brane} into a genus-$4$ modular curve.
+2. The genus-$4$ Diophantine classification exhausts torus knots of that genus by the pair $\{T_{2,9}, T_{3,5}\}$.
+3. The categorical $q$-dimension assignment to torus simples is a fixed datum of $\mathrm{Rep}_q(\mathrm{SU}_q(2))$.
+```
+
+AFTER
+
+```markdown
+The denominator $[9]_q \cdot [10]_q$ rests on choices and on one classification:
+
+1. The genus $4$ is chosen. It is the least genus of a surface of a map on which $S_5$ acts freely on the darts, and asking for such a map of least genus is [two choices](#meqou-geometry-and-mass:ex:chi-minus-six-derivation).
+2. The [classification of torus knots of genus $4$](#meqou-geometry-and-mass:prop:torus-knot-generators) is proved: they are $T_{2,9}$ and $T_{3,5}$. Their crossing numbers are $9$ and $10$.
+3. That these two crossing numbers set the electromagnetic coupling, through the product of their $q$-integers, is a choice (:refterm[N76]{#meqou-foundations:named-choice-n76}). Other pairs of integers meet the other premises as well and give other couplings.
+```
+
+2. 
+
+BEFORE
+
+```markdown
+The denominator of the fine structure constant is therefore a topological invariant of the Bring fibration.
+```
+
+AFTER
+
+```markdown
+Once these choices are made, the denominator has no adjustable number apart from $q$. The choices themselves are not derived.
+```
+
+3. 
+
+BEFORE
+
+```markdown
+The lower crossing number dominates gauge boson exchange. The assignment pairs $T_{2,9}$ to the strong force and $T_{3,5}$ to the weak force. This labelling does not affect the product $[9]_q \cdot [10]_q$. It identifies which torus knot mediates which sector.
+```
+
+AFTER
+
+```markdown
+The knot $T_{2,9}$ is read as the strong binding and $T_{3,5}$ as the weak vertex; both are readings. They do not affect the product $[9]_q \cdot [10]_q$.
+```
+
+
+**In the `.ts` file.** The title "Force-carrier sector has no degrees of freedom" becomes "What is fixed once the genus-four pair is chosen". `uses` gains `meqou-geometry-and-mass:prop:torus-knot-generators`, `meqou-geometry-and-mass:ex:chi-minus-six-derivation` and `meqou-standard-model:prop:em-coupling-projection`. The last paragraph of the page, on thermal radiation, is not touched.
+
+## 6. `intro-sm-26-parameters`, row 15
+
+The row marks "Chiral V − A doublet action & universality" as derived. For universality it cites `tau-leptonic-universality`, which says: "lepton universality is an assumption of the factorised model rather than an output of it". That page is also only about the two channels of the tau. It says nothing about quarks, so `g_{2,ℓ} = g_{2,q}` has no source there. The word "derived" stays for the doublet action, which has its own source in the row; I did not check that source here.
+
+
+**`meqou-foundations/introduction/intro-sm-26-parameters.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+Chiral $V - A$ doublet action & universality :refterm[derived]{#meqou-annexes:estimate-status-derived} |
+```
+
+AFTER
+
+```markdown
+Chiral $V - A$ doublet action :refterm[derived]{#meqou-annexes:estimate-status-derived}; universality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on the factorised decay model, which assumes it |
+```
+
+2. 
+
+BEFORE
+
+```markdown
+generation-universal $T(3,5)$ weak vertex ([tau leptonic universality](#meqou-empirics:prop:tau-leptonic-universality))
+```
+
+AFTER
+
+```markdown
+the same $T(3,5)$ weak vertex for each lepton, an assumption ([tau leptonic universality](#meqou-empirics:prop:tau-leptonic-universality))
+```
+
+3. 
+
+BEFORE
+
+```markdown
+Exact $e\text{--}\mu\text{--}\tau$ charged-current universality ($g_{2,\ell} = g_{2,q}$)
+```
+
+AFTER
+
+```markdown
+No test: one coupling $g_2$ for $e$, $\mu$, $\tau$ and the quarks is put in
+```
+
+
+## 7. `bound-state-frobenius-self-dual-channel`
+
+The page writes the channels as `λ^(T(3,5)) = (3,1)` and `λ^(T(2,9)) = (2,1,1)`, as if each knot had one. **The exact table in `force-carrier-intertwining-correspondence` settles it:** at generic q every block is met by both knots, and that page says that the partition `(p, 1^(n−p))` is not singled out. What stays true is that the two partitions are transposes of each other. This text replaces the renaming for this page.
+
+
+**`meqou-standard-model/mass-habiro-plancherel/bound-state-frobenius-self-dual-channel.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+*The molecular $\mathrm{H}_2$ force-carrier Wedderburn channels $\lambda^{(T_{3,5})} = (3, 1)$ and $\lambda^{(T_{2,9})} = (2, 1, 1)$ are transpose partitions of each other:*
+```
+
+AFTER
+
+```markdown
+*The partitions $(3, 1)$ and $(2, 1, 1)$ of $4$, read here as the channels of molecular $\mathrm{H}_2$, do not belong to $T_{3,5}$ and $T_{2,9}$ one by one, because [both knots meet every block](#rem:force-carrier-channels-generic-q). They are transposes of each other:*
+```
+
+
+The same assignment stands in `e-hartree-categorical-derivation-table8-data`, in its column "Partition λ". If the owner accepts the text above, that column needs the same remark: "a label; both knots meet every block".
+
+## 8. Later, a question for Lean
+
+The theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word. No text is proposed here.
+
+## 9. Literature
 
 Nothing here is a new result. The phase-space factor `f` is the textbook factor of a decay into three bodies, two of them massless, and the page already takes it as an input. No citation is added, because no source was opened for this note. The genus formula for torus knots is the one already cited on the classification page.
 
