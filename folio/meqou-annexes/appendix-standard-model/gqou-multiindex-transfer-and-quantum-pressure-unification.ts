@@ -15,7 +15,6 @@ export default theorem({
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
-    "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
     "prop:two-port-transfer-channel-calculus",

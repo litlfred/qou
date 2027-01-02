@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-15T23:20:53.713489+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-02T15:04:57.304285+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "colored_lr_at_root_scope_a_excluded_as_valuemap_carrier",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 19,
   "computation": "keystone-colored-lr-modulus-s013",
   "scriptFile": "keystone_colored_lr_modulus_s013.py",
   "scriptHash": "889a22e68190",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptCommitSha": "4dec9bb4c856fe0682586350cfe75b80a02ee37e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

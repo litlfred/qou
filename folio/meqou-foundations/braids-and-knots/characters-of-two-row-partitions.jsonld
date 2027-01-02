@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-characters-of-two-row-partitions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:characters-of-two-row-partitions",
+  "kind": "proposition",
+  "title": "Characters of two-row partitions count invariant subsets",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-self-crossings-and-odd-cycles"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-characters-of-two-row-partitions"
+  ],
+  "cites": [
+    "references/sagan2001",
+    "references/james1978"
+  ],
+  "tags": [
+    "symmetric-group",
+    "specht-module",
+    "characters",
+    "permutations"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.TwoRowYoungRule.spechtRep_trace_eq_ak",
+  "text": "characters-of-two-row-partitions.md",
+  "provenance": "authored"
+}

@@ -8,7 +8,7 @@ $$
   - \left[\tfrac{1-x^{-1}}{1-y^{-1}}\right]
   + \left[\tfrac{1-x}{1-y}\right]
 $$
-is zero in $B(\mathbb{C})$ by definition of $\mathcal{P}(\mathbb{C})$, and
+is zero in $\mathcal{P}(\mathbb{C})$ by definition of $\mathcal{P}(\mathbb{C})$, and
 applying the homomorphism $\tau_{\text{arch}}$ shows that $f$ satisfies
 the pentagon identity. Hypothesis (C2) therefore gives a real constant
 $c$ with $f = c\,D$. The symbols $[z]$ generate $\mathcal{P}(\mathbb{C})$, so a
@@ -18,8 +18,7 @@ homomorphism induced by $c\,D$. Any two functionals satisfying (C1)
 thus differ on $\mathcal{P}(\mathbb{C})$ by the ratio of their constants, which is
 the claimed uniqueness up to a single real scalar.
 
-The constant is fixed by the displayed limit requirement once
+The constant is not fixed by (C1) and (C2). If moreover
 $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$,
-which is the content of the archimedean-limit hypothesis of the opening
-banner: the requirement then reads $c\,D = D$, and since $D$ is not
+then the displayed limit requirement reads $c\,D = D$, and since $D$ is not
 identically zero, $c = 1$. $\square$

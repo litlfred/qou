@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:05:00.380192+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T14:54:15.511913+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 23,
   "computation": "metaplectic-eta-and-higgs-ew-closure",
   "scriptFile": "metaplectic_eta_and_higgs_ew_closure_probe.py",
   "scriptHash": "ad0329008a91",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
