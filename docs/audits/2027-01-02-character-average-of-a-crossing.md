@@ -11,7 +11,7 @@ Notation: `h = q − q⁻¹`, `[2] = q + q⁻¹`, `[3] = q² + 1 + q⁻²`, `σ�
 1. **Two strands: trivial.** Averaging a crossing over its own algebra, or over any symmetry that acts on both strands together, gives `σ` back. This holds for every quantum observable universe. So for a pair of quarks the average according to characters is the first option.
 2. **Three or more like strands: not trivial.** On an irreducible piece of shape `λ` the crossing becomes the number `h/2 + r_λ [2]/2`, where `r_λ` is the normalised character of a transposition on `λ`.
 3. **In the nucleon this number is `h/2`,** because the flavour of three quarks with isospin ½ sits on the shape (2,1). It is the same for every pair: up-up, up-down and down-down. So proton and neutron get the same value, and the order in which the quarks are listed does not matter.
-4. **The mixed letter `m` is not an average of this kind.** None of the four readings below gives it, unless `h = 0`. So it is not derived for an up-down pair, and **for a proton-neutron pair it stays a named choice.**
+4. **The mixed letter `m` is not an average of this kind.** None of the four readings below gives it, unless `h = 0`. So it is not derived for an up-down pair, and **for a proton-neutron pair it stays a named choice.** [The next note](2027-01-02-one-crossing-rule.md) starts from the general rule for all bodies and finds `σ` there too.
 
 ## Four readings
 

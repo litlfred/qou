@@ -6742,6 +6742,7 @@ import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge
 import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
 import QOU.StandardModel.CharacterAverageOfCrossing
+import QOU.StandardModel.CrossingRuleForComposites
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
