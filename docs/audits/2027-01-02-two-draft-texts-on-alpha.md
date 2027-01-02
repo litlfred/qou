@@ -12,14 +12,16 @@ So text B is not a new axiom beside N64. It makes one part of N64 explicit. The 
 
 Place: the open-problems page for alpha (`rem:alpha-em-derivation-open-problems`).
 
-> **What the axioms say about the strength of the electric force.** Suppose that V and W are bound to the line L. In the exponent of a full turn of two bodies the part that belongs to their electric charges Q_A and Q_B is then 2c ln q · Q_A Q_B, with c = 3/4. This uses one reading: at long distance only the part along the electric charge is kept.
+> **What the axioms say about the strength of the electric force.** The axioms do not give the size of α. With the assumptions named here they give how the force depends on the charges and on the distance, and exactly one number is left.
 >
-> This exponent is not yet a force. It contains no distance. Suppose further that the exponent divided by a duration is an energy, that energies add, and that no mass enters. Then the energy is α Q_A Q_B / r with α = 2 f c ln q. One number f is left, the same for all charges. It says how often two charges meet in the time that light needs for their distance. Every positive value of f is compatible with these assumptions. So the axioms give the dependence on the charges and, with these assumptions, on the distance. They do not give the size of α.
+> Suppose that V and W are bound to the line L. In the exponent of a full turn of two bodies the part that belongs to their electric charges Q_A and Q_B is then 2c ln q · Q_A Q_B, with c = 3/4. This uses one reading: at long distance only the part along the electric charge is kept.
+>
+> This exponent is not yet a force. It contains no distance. Suppose further that the exponent divided by a duration is an energy, that energies add, and that no mass enters. Then the energy is α Q_A Q_B / r with α = 2 f c ln q. One number f is left, the same for all charges. It says how often two charges meet in the time that light needs for their distance. Every positive value of f is compatible with these assumptions. The formula with 9 and 10 above is a choice of this number.
 
 | Statement in text A | Status |
 |---|---|
 | Exponent 2c ln q · Q_A Q_B | algebra in Lean; c = 3/4 needs the clause on L (#22870, not merged) and the reading named in the text |
-| One f for all charges | Lean (`one_duration`), from the assumptions named in the text |
+| One f for all charges | Lean (`one_duration`, `same_duration`; needs q ≠ 1 and c ≠ 0), from the assumptions named in the text |
 | Every invertible f allowed | Lean (`every_duration_allowed`) |
 | Exponent per duration is an energy | assumption; the pages do not say it, and `prop:phase-or-force` says that a line exerts no force |
 
@@ -53,5 +55,7 @@ Place: the details of N64 (`rem:effective-action-details`), as a named part of i
 The Wilson form on faces also appears in the fourth power of the Dirac operator of a cell complex (note on the gap, #22803, not merged). That operator is not the one in the book's action, so it gives no derivation of K.
 
 ## Recommendation
+
+(After this was written, the swarm manager checked N64 and withdrew the plan to change the definition of the action. Both texts are to go on one draft request: A on the open-problems page, B as a named part of the details of N64. Text A is true only once the clause on L, #22870, is in.)
 
 **Text A now.** It states what is known and adds nothing. Text B can follow when the details of N64 are next edited, because its content is already assumed there. Neither text changes the formula q[9][10], which stays a selected value with its assumptions.
