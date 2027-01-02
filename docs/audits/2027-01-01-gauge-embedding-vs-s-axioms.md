@@ -46,6 +46,8 @@ datum.
 
 ## What a row would say (if the owner wants one)
 
+*Note (2027-01-02): the label "N76 (Higgs object)" proposed below was not used. The owner put the Higgs-object clause in N12 ("Add a clause to N12"), and N76 is now the electromagnetic-coupling choice.*
+
 > **N76** (*Higgs object*). The Higgs bidoublet `X_H` of `def:higgs-bidoublet-vacuum`, read in the category
 > of axiom S0, is the restriction of scalars of the Higgs strand `V_{y_H} = V ⊗ L^{⊗ y_H}` (complexified:
 > `V_{y_H} ⊕ V_{y_H}^*`, the pair `(H, H̃)`), and not `V_{y_H} ⊗ V_{y_H}^*`; its vacuum `η` is the image of

@@ -1,17 +1,17 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T06:43:50.463117+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T01:53:40.521543+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "durationMs": 0,
   "computation": "borromean-h3-2-1-irrep-derivation",
   "scriptFile": "borromean_h3_2_1_irrep_derivation.py",
-  "scriptHash": "7ecf308a675f",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "3146aa9ca5a4",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -46,5 +46,7 @@
     "Q-channel-zero",
     "delta-m-np-mechanism",
     "hoefsmit"
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic (2,1) irrep trace derivation at q=1 and formal h"
 }

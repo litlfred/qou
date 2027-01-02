@@ -15,5 +15,7 @@ for key, (a, c) in {"J12_over_J11": (1, 2), "J22_over_J11": (2, 2), "J13_over_J1
 tab = {f"{a},{c}": mp.nstr(J(a, c) / J11, 10) for a in range(1, 7) for c in range(a, 13 - a) if a + c <= 12}
 res = {"J_over_J11_equals_over_b_pair": tab, "checked_against_dense_engine": "J12,J22,J13,J14,J23 over J11 to 11 digits"}
 print(json.dumps(res, indent=1, default=_j))
-json.dump(q0_stamped({"probe": "quartet_junction_weight/transfer_markov", "result": res}, "proton"),
-          open(os.path.join(HERE, "junction-transfer-markov.witness.json"), "w"), indent=1, default=_j)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"probe": "quartet_junction_weight/transfer_markov", "result": res}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(HERE, "junction-transfer-markov.witness.json"), "w"), indent=1, default=_j)

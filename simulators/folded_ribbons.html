@@ -9,6 +9,7 @@
 <script src="lib/figure-provenance.js"></script>
 <script src="lib/qou-sim.js"></script>
 <script src="lib/vendor/three-r128.min.js"></script>
+<script src="lib/braid-ribbons.js"></script>
 <script src="lib/folded-ribbons-data.js"></script>
 <link rel="stylesheet" href="lib/qou-figure.css">
 <style>
@@ -47,7 +48,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;padd
 </div>
 <div data-qou-chrome>
 <h2 id="name"></h2><p id="txt"></p><dl id="nums"></dl>
-<p><b>How to read it.</b> The middle third of each triangle is solid. Follow it to go round the link. A white gap marks the part that passes behind. Dark and light are the two sides of the strip. The colours blue, red and grey only tell the rings apart. The small grey tetrahedron is the centre.</p>
+<p><b>How to read it.</b> The middle third of each triangle is solid. Follow it to go round the link. A white gap marks the part that passes behind. Dark and light are the two sides of the strip. <span id="key"></span> The small grey tetrahedron is the centre.</p>
 <p><b>What is chosen.</b> The fold angles and the cost are choices, and so is this strip. The search looked for a strip with this link whose fold edges lie near the centre. Other strips have the same link, and this one is not proved to be the shortest. A black dot marks a fold that takes the farther of its two exits, and an open dot marks a tie.</p>
 <p><b>What the strip does not show.</b> The link is put in by hand: the folding rule does not produce it. Only for the neutrino is the twist of the strip part of the definition. For the others it comes from the folding. The photon has no strip, because it is a sum of four terms and not one braid. No strip is given for the tau.</p>
 </div>
@@ -55,7 +56,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;padd
 <script>
 (function () {
   "use strict";
-  const F = window.FoldedRibbons, T = window.THREE, P = (window.QouSim && QouSim.params) || {}, $ = (i) => document.getElementById(i), V3 = T.Vector3;
+  const F = window.FoldedRibbons, { LANES, COL } = window.BraidRibbons, T = window.THREE, P = (window.QouSim && QouSim.params) || {}, $ = (i) => document.getElementById(i), V3 = T.Vector3;
   const on = (v) => v === true || v === 1 || v === "1" || v === "true";
   const st = { card: Object.hasOwn(F, P.card || "") ? P.card : "neutrino", tetra: on(P.tetra), mirror: on(P.mirror), step: 0 };
   const RING = [["#1f4e79", "#7fa3c4"], ["#a23b2a", "#d8968a"], ["#6b6b6b", "#b5b5b5"]], EDGES = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
@@ -67,7 +68,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;padd
   const ink = (c, z) => new T.ShaderMaterial({ uniforms: { c: { value: new T.Color(c) }, z: { value: z } },
     vertexShader: "uniform float z;void main(){vec4 p=modelViewMatrix*vec4(position,1.);p.xyz*=1.-z/length(p.xyz);gl_Position=projectionMatrix*p;}",
     fragmentShader: "uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}" });
-  const LINE = ink("#111", 0.05), DOT = ink("#111", 0.1), OPEN = ink("#fff", 0.16), GAP = ink("#fff", -0.3), EXIT = ink("#c2410c", 0.12), REST = ink("#6d6d6d", 0.06), ball = new T.SphereGeometry(0.06, 20, 14);
+  const LINE = ink("#111", 0.05), DOT = ink("#111", 0.1), OPEN = ink("#fff", 0.16), GAP = ink("#fff", -0.3), LIGHT = ink("#fff", 0.03), EXIT = ink("#c2410c", 0.12), REST = ink("#6d6d6d", 0.06), ball = new T.SphereGeometry(0.06, 20, 14);
   const rod = (a, b, r, m) => { const d = b.clone().sub(a), x = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 8), m); x.position.copy(lerp(a, b, 0.5)); x.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); return x; };
   const faces = (v, c, o) => { const g = new T.BufferGeometry().setFromPoints((v.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 3, 1, 0, 2, 3, 1, 3, 2]).map((i) => v[i])); return new T.Mesh(g, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: T.DoubleSide, depthWrite: false })); };
   const key = (p) => p.join(), view = () => new V3(...F[st.card].view).normalize();
@@ -77,17 +78,25 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;padd
   function build() {
     G.clear(); parts = []; hint = null; const at = point(), seen = new Map(), all = [];
     const mid = [[-1, -1, -1], [1, 1, -1], [1, -1, 1], [-1, 1, 1]].map((p) => at(p).multiplyScalar(0.42)); EDGES.forEach(([i, j]) => G.add(rod(mid[i], mid[j], 0.012, flat("#999"))));
-    F[st.card].rings.forEach((R, r) => R.tri.forEach((q, i) => {
-      const g = new T.Group(), [a, b, d, e] = q.map(at), C = RING[r], c3 = [...new Map(q.map((p) => [key(p), p])).values()], tri = c3.map(at); all.push(...tri);
+    F[st.card].rings.forEach((R, r) => { let swap = false; const kind = (F[st.card].kinds || [])[r]; R.tri.forEach((q, i) => {
+      const g = new T.Group(), [a, b, d, e] = q.map(at), C = kind ? ["#64748b"] : RING[r], c3 = [...new Map(q.map((p) => [key(p), p])).values()], tri = c3.map(at); all.push(...tri);
       g.add(faces(tri, C[0], 0.13)); [[0, 1], [1, 2], [0, 2]].forEach(([x, y]) => g.add(rod(tri[x], tri[y], 0.009, flat("#b9bec4"))));
       const m = [lerp(a, b, 1 / 3), lerp(b, a, 1 / 3), lerp(d, e, 1 / 3), lerp(e, d, 1 / 3)], band = new T.BufferGeometry().setFromPoints([0, 1, 2, 0, 2, 3].map((x) => m[x]));
-      [T.FrontSide, T.BackSide].forEach((s, j) => g.add(new T.Mesh(band, new T.MeshBasicMaterial({ color: C[st.mirror ? 1 - j : j], side: s, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))));
+      const paint = (geo, two) => [T.FrontSide, T.BackSide].forEach((s, j) => g.add(new T.Mesh(geo, new T.MeshBasicMaterial({ color: two[st.mirror ? 1 - j : j], side: s, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))));
+      if (!kind) paint(band, C);
+      else {
+        // lanes across the strip, from the same side all the way round: t = 0 is the side of W
+        const across = (t) => { const x = swap ? 1 - t : t; return [lerp(m[0], m[1], x), lerp(m[3], m[2], x)]; }; let t = 0;
+        LANES[kind].forEach(([c, share, n]) => { const [p, o] = across(t), [u, v] = across(t + share), two = [COL[c], "#" + new T.Color(COL[c]).lerp(new T.Color("#fff"), 0.35).getHexString()];
+          paint(new T.BufferGeometry().setFromPoints([p, u, v, p, v, o]), two); for (let k = 1; k <= n; k++) g.add(rod(...across(t + share * k / (n + 1)), 0.007, LIGHT)); t += share; });
+        const nx = R.tri[(i + 1) % R.tri.length]; swap = (key(q[3]) === key(nx[0])) === swap;
+      }
       g.add(rod(m[1], m[2], 0.02, LINE), rod(m[3], m[0], 0.02, LINE), rod(m[2], m[3], 0.012, LINE), rod(m[1], m[2], 0.09, GAP), rod(m[3], m[0], 0.09, GAP));
       const o = R.other[i].map(at), near = [lerp(d, e, 0.5).lengthSq(), lerp(o[0], o[1], 0.5).lengthSq()], s = Math.abs(near[0] - near[1]) < 1e-6 ? 0 : near[0] > near[1] ? 1 : -1;
       if (s >= 0) { const w = new T.Mesh(ball, s ? DOT : OPEN); w.position.copy(lerp(d, e, 0.5)); if (!s) { const rim = new T.Mesh(ball, DOT); rim.scale.setScalar(1.22); w.add(rim); } g.add(w); }
       G.add(g); const four = [...c3, R.apex[i]], k = four.map(key).sort().join("|"); if (!seen.has(k)) seen.set(k, { first: parts.length, v: four.map(at) });
       parts.push({ g, s, near, exit: [d, e], other: o });
-    }));
+    }); });
     tets = [...seen.values()]; if (st.tetra) { tets.forEach((t) => { t.g = new T.Group(); t.g.add(faces(t.v, "#64748b", 0.06)); EDGES.forEach(([i, j]) => t.g.add(rod(t.v[i], t.v[j], 0.016, flat("#94a3b8")))); G.add(t.g); all.push(...t.v); }); }
     centre = new T.Box3().setFromPoints(all).getCenter(new V3()); G.children.forEach((c) => c.position.sub(centre)); rad = Math.max(...all.map((p) => p.distanceTo(centre)));
   }
@@ -106,6 +115,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;padd
   function refresh(keep) {
     stop(); const f = F[st.card], n = keep ? st.step : Infinity; build(); if (!keep) home(); size();
     $("name").textContent = f.title + (st.mirror ? ", mirror image" : ""); $("txt").textContent = f.text + (st.mirror ? " Here every crossing and every half twist has the opposite sign." : "") + (f.rings.some((r) => r.half % 2) ? (f.rings.length > 1 ? " One ring" : " The ring") + " has an odd number of half twists, so its strip has only one side, and dark changes to light once on the way round." : ""); $("step").max = parts.length;
+    $("key").textContent = f.kinds ? "Every strip has five light lines: three on its red half, which is W, and two on its isospin half, yellow for up and green for down. Which ring carries which quark is a choice of the drawing." : "The colours blue, red and grey only tell the rings apart.";
     const h = f.rings.map((r) => sg(st.mirror ? -r.half : r.half)), c = (s) => parts.filter((p) => p.s === s).length, many = f.rings.length > 1;
     $("nums").innerHTML = [[parts.length, "triangles" + (many ? ` (${f.rings.map((r) => r.tri.length).join(" + ")})` : "")], [tets.length, "tetrahedra"], [c(1), "folds take the farther exit"], [c(0), "folds are ties"], [h.join(", "), "half twists" + (many ? ", ring by ring" : "")]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
     document.querySelectorAll("#pick button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === st.card)); $("tetra").setAttribute("aria-pressed", st.tetra); $("mirror").setAttribute("aria-pressed", st.mirror);

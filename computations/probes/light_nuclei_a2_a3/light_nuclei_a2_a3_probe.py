@@ -122,4 +122,6 @@ out = {"q0Anchor": "proton", "q0AnchorReason": "exact Fractions at the proton 50
        "mu_minus_1_at_pin": {k: mp.nstr(fx(mu[k] - 1), 30) for k in N},
        "rows": rows, "checks": checks,
        "note": "PROBE, adopts nothing. AME values are comparison fields only."}
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
 atomic_write_json(os.path.join(HERE, "light-nuclei-a2-a3.witness.json"), out, indent=1, ensure_ascii=False)

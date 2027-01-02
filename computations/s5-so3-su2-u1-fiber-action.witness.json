@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T23:24:03.856104+00:00",
-  "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
-  "durationMs": 199,
+  "computedAt": "2027-01-02T09:15:36.131028+00:00",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "durationMs": 212,
   "computation": "s5-so3-su2-u1-fiber-action",
   "scriptFile": "s5_so3_su2_u1_fiber_action.py",
-  "scriptHash": "9ad101d4926e",
-  "scriptCommitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
+  "scriptHash": "a00806026ea1",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -207,5 +207,6 @@
     "comment": "Framed Markov trace carries q^{writhe·c} Reidemeister-I anomaly = natural U(1)_framing. Writhe values RAW; no hypercharge tuning."
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"
 }
