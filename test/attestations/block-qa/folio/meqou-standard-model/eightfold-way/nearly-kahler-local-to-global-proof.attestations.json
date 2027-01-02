@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global-proof",
+    "path": "folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4dedb1063365",
+          "ts": "073f96863e0d",
+          "lean": "da5a92be43f8",
+          "lean_statement": "76218f727744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5595103df0f1c7825019b42e1854b54d80330ab",
+        "evidence": "An independent review agent compared item 1 with exists_algebra and FrameSystem.exists_lie, item 2 with IsAlgebraMap.exists_pair, item 3 with isFiniteQuotientOf_of_algebra and item 4 with isFiniteQuotientOf_of_finrank_eq, and found them the same, except that the Lean assumes a faithful representation, which the page gets from Ado's theorem; the page and the note say so. It checked every step of the written proof, and asked for an explicit bracket and two fuller steps. The curvature formula for the bracket is derived on paper. It read the statements and headers of the Lean and selected proofs, not all long proofs. Its corrections were applied and were not re-reviewed. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-total-hook-length-near-the-staircase",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:total-hook-length-near-the-staircase",
+  "kind": "proposition",
+  "title": "The total hook length near the staircase",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-binding-period-involution-statistic-hook-minimum"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-total-hook-length-near-the-staircase"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "partitions",
+    "hook-lengths",
+    "staircase"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.HookSum.two_mul_sum_hookZ_sub_hminClosed_ge",
+  "text": "total-hook-length-near-the-staircase.md",
+  "provenance": "authored"
+}

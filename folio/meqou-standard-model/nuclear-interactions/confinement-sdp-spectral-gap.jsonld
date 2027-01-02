@@ -12,7 +12,7 @@
   ],
   "label": "rem:confinement-sdp-spectral-gap",
   "kind": "remark",
-  "title": "SDP feasibility as Hecke spectral-gap condition",
+  "title": "The eigenvalue gap of a crossing is not a feasibility condition",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp"
   ],

@@ -45,8 +45,10 @@ weight, so no writhe difference produces it.  The strong hypercharge $Y_s$ colum
 The quark flavor assignments are *conditional on $N = 3$*
 (the central open problem of this chapter).  The color assignments
 follow from the octonionic $G_2$ route but only
-at the level of its discrete skeleton; the continuous $G_2$ completion is
-not constructed.
+at the level of its discrete skeleton; the continuous group $G_2$ and its
+action on $S^6$ are
+[constructed](#prop:four-homogeneous-nearly-kahler-models), but the color
+assignments do not use them.
 
 **What the $(I_3, Y_s)$ columns are.**  They are
 the standard $\mathrm{SU}(3)_{\mathrm{f}}$ flavour assignments, imported from the
