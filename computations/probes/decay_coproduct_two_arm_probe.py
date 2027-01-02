@@ -19,6 +19,13 @@ Pre-registration (bean qou-g0jn, 2026-11-15 19:35Z, written before computing):
 Exact sympy over Q(q); no floats.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import pathlib
@@ -121,7 +128,7 @@ def main():
            "arm_A_strand_coev": a, "arm_B_Hq_deconcatenation": b, "checks": checks}
     print(json.dumps(res, indent=1, ensure_ascii=False))
     pathlib.Path(__file__).with_name("decay-coproduct-two-arm.witness.json").write_text(
-        json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(res, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

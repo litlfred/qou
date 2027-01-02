@@ -214,5 +214,12 @@
   "C2": true,
   "C3": true,
   "C4": true
- }
+ },
+ "scriptHash": "6e221cafb841",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:32.353611+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

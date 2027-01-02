@@ -11,7 +11,7 @@ import Mathlib.Tactic
 /-!
 # Horizon entropy as the `q`-dimension partition-function pole
 
-Formalisation and unconditional QOU instantiation of `conj:lqg-entropy-qdim-partition-pole`.
+Formalisation and unconditional QOU instantiation of `prop:lqg-entropy-qdim-partition-pole`.
 
 The block recasts the LQG horizon-entropy state count algebraically: for non-trivial
 puncture spins `j = (n + 1) / 2 ∈ ½ℤ_{>0}` (`2j = n + 1`, `n : ℕ`), the per-puncture
@@ -42,7 +42,7 @@ What this file proves (zero `sorry`, zero `axiom`):
    on an explicit window `[qouPoleLo q, qouPoleHi q] ⊂ (0, ∞)` and admit a globally
    unique critical root `s⋆ > 0` with `Z₁(s⋆) = 1`.
 
-Ref: [leitner2026] conj:lqg-entropy-qdim-partition-pole
+Ref: [leitner2026] prop:lqg-entropy-qdim-partition-pole
 Ref: [domagala-lewandowski-2004]
 Ref: [meissner2004]
 Ref: [ashtekar-baez-corichi-krasnov-1998]
@@ -656,16 +656,16 @@ the block) is `LQGEntropyQDimPartitionPoleStatement`. It is **proved** for every
 (`lqgEntropyQDimPartitionPoleStatement_holds`, from `qou_exists_unique_positive_critical`).
 The predicate `HasUniquePositivePole` is not vacuous: it fails for the zero weight
 (`not_hasUniquePositivePole_zero`). Item 3 (matching `γ` to the Bekenstein–Hawking law) is a
-physical identification and is not a statement about these objects. The block's kind and prose
-are unchanged; whether item 1 should be promoted is the owner's call.
+physical identification and is not a statement about these objects. The page states it as the
+definition of `γ`. All items of the page are in `horizon_entropy_pole`.
 
--- Ref: [leitner2026] conj:lqg-entropy-qdim-partition-pole -/
+-- Ref: [leitner2026] prop:lqg-entropy-qdim-partition-pole -/
 
 /-- A partition function `Z₁` with these weights has exactly one positive critical value. -/
 def HasUniquePositivePole (qdim casimir : ℕ → ℝ) : Prop :=
   ∃! s : ℝ, 0 < s ∧ Z1 qdim casimir s = 1
 
-/-- **`conj:lqg-entropy-qdim-partition-pole`, item 1, on the corpus objects.** -/
+/-- **`prop:lqg-entropy-qdim-partition-pole`, item 1, on the corpus objects.** -/
 def LQGEntropyQDimPartitionPoleStatement : Prop :=
   ∀ q : ℝ, 1 < q → HasUniquePositivePole (qouPunctureQDim q) (qouCasimir q)
 
@@ -678,5 +678,31 @@ theorem not_hasUniquePositivePole_zero (casimir : ℕ → ℝ) :
     ¬ HasUniquePositivePole (fun _ => 0) casimir := by
   rintro ⟨s, ⟨_, hs⟩, _⟩
   simp [Z1] at hs
+
+/-- **The horizon entropy pole, in one statement.** For `q > 1` there is exactly one `s⋆ > 0` with
+`Z₁(s⋆) = 1`. The sum `∑ₙ Z₁(s)ⁿ` converges to `1 / (1 - Z₁(s))` for `s > s⋆` and diverges for
+`0 < s ≤ s⋆`. A diagonal circle action with weights `wᵢ` is trivial exactly when `∑ wᵢ = 0`. -/
+theorem horizon_entropy_pole (q : ℝ) (hq : 1 < q) :
+    (∃ sStar : ℝ, 0 < sStar ∧ Z1 (qouPunctureQDim q) (qouCasimir q) sStar = 1 ∧
+      (∀ s, 0 < s → Z1 (qouPunctureQDim q) (qouCasimir q) s = 1 → s = sStar) ∧
+      (∀ s, sStar < s → HasSum (fun n : ℕ => Z1 (qouPunctureQDim q) (qouCasimir q) s ^ n)
+        (1 - Z1 (qouPunctureQDim q) (qouCasimir q) s)⁻¹) ∧
+      ∀ s, 0 < s → s ≤ sStar →
+        ¬ Summable fun n : ℕ => Z1 (qouPunctureQDim q) (qouCasimir q) s ^ n) ∧
+    ∀ (m : ℕ) (w : Fin m → ℤ), (∀ z : Circle, u1HorizonAction w z = 1) ↔ ∑ i, w i = 0 := by
+  refine ⟨?_, fun _ w => u1_gauss_constraint_iff_sum_zero w⟩
+  obtain ⟨sStar, ⟨h0, h1⟩, hu⟩ := qou_exists_unique_positive_critical q hq
+  have nn : ∀ s, 0 ≤ Z1 (qouPunctureQDim q) (qouCasimir q) s := fun s =>
+    tsum_nonneg fun n => mul_nonneg (qouPunctureQDim_pos hq n).le (Real.exp_pos _).le
+  refine ⟨sStar, h0, h1, fun s hs h => hu s ⟨hs, h⟩, fun s hs => ?_, fun s hs hle hsum => ?_⟩
+  · refine hasSum_geometric_of_lt_one (nn s) ?_
+    rw [← h1]; exact Z1_qou_strictAnti_pos hq h0 hs
+  · have hge : 1 ≤ Z1 (qouPunctureQDim q) (qouCasimir q) s := by
+      rcases hle.eq_or_lt with rfl | hlt
+      · exact h1.ge
+      · rw [← h1]; exact (Z1_qou_strictAnti_pos hq hs hlt).le
+    have := summable_geometric_iff_norm_lt_one.1 hsum
+    rw [Real.norm_eq_abs, abs_of_nonneg (nn s)] at this
+    linarith
 
 end QOU.GravitySpacetime

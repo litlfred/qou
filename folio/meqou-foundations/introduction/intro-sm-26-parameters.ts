@@ -36,7 +36,7 @@ export default table({
     "prop:levi-grading-fermat-cubic",
     "meqou-standard-model:rem:weinberg-angle-categorical",
     "meqou-empirics:def:weak-axial-cabibbo-cayley",
-    "meqou-empirics:conj:heavy-quark-yukawa-boundary-locks",
+    "meqou-empirics:def:heavy-quark-yukawa-boundary-locks",
     "meqou-empirics:def:chiral-light-quark-mass-laws",
     "meqou-empirics:conj:baryon-number-superselection",
     "prop:odd-rank-exterior-chirality",

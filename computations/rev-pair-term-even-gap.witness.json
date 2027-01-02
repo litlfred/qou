@@ -25,7 +25,7 @@
   "checks_passed": 4,
   "checks_total": 4,
   "claim": "P_min(l, W) has NO closed form of the conjectured shapes: the even multiset is not the minimiser in any arrangement, and Jensen is already optimal per distance class. The loss is inter-class coupling, priced at ~1.21x, which projects to only ~10% off the bound against a ~3x gap.",
-  "computedAt": "2027-01-01T23:58:42.909930+00:00",
+  "computedAt": "2027-01-02T10:50:09.278719+00:00",
   "coupling_factor_measured": "1.2098941",
   "dps": 40,
   "pair_min_vs_jensen": [
@@ -108,8 +108,12 @@
   "probe": "rev_pair_term_even_gap_probe",
   "q0Anchor": "proton",
   "q0_anchor": "physical_proton",
-  "engine": "python",
   "scriptFile": "rev_pair_term_even_gap_probe.py",
-  "scriptHash": "59df9f0cc7ba",
-  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+  "scriptHash": "63eb9a4bc114",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "engine": "mpmath",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
         "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Hypotheses, shapes, both signs and all four factors agree with peak_iff_regions. Comparison with geometry is cited."
+      },
+      {
+        "field_hash": {
+          "md": "637d1d103da1",
+          "ts": "1a9286686604",
+          "lean": "0528a9d741d5",
+          "lean_statement": "5e509fa1bdb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "984bd7c15a63abf49f2d2cfa9e32191b9db03618",
+        "evidence": "Statement, proof and Lean are unchanged since the last review; one sentence now links to the proposition on octahedron edges. Read by the second reader."
       }
     ]
   }

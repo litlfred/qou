@@ -4,9 +4,10 @@ import QOU.BraidsAndKnots.KnotTheory
 
 
 /-!
-# QOU.BundleInitialConditions — Bundle initial conditions over the projective line
+# QOU.BundleInitialConditions — Closed bundle initial conditions over the projective line
 
-A bundle initial condition is a collection of localized knots
+A bundle initial condition is a formal sum of open strands. This file formalises the closed case:
+a finite collection of localized knots
 on CP¹ at a reference point in an affine chart.
 This is a "position-only" specification: positions are known exactly,
 momenta are undetermined.  The forward light cone S_1, S_2, ...
