@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:54:35Z
+updated_at: 2027-01-02T15:59:52Z
 parent: qou-x2v3
 ---
 
@@ -818,3 +818,5 @@ LANDED: #22929 (at most two strands, owner card) at 75e403be04, checker PASS.
 FOLD TEST, #22933 at 1a1e823285, with the checker: NEGATIVE. The bracket [n] needs n stacked crossings of one pair of strands; the folds of the book multiply transports of different pairs of corners, so no n can be read off. With crossings of one pair on every edge (a choice) each edge enters once each way on the closed surface, n = 0 for all 75 nets. After gauge 5 and 6 loops remain. Euler walks: 9 from tip to tip, 10 closed, proved for the parity; no page gives a step a cost, a product or a factor q. Cap and cup: colours are summed in the state sum, signs of 8 and 9 letters differ, no page fixes the pair; the 2-3 move leaves the value unchanged.
 TORUS KNOTS new head b7010a8a6b: [9] and [10] occur as braid minus mirror, for every n, so nothing singles them out.
 So all routes opened on 2026-12-31 to 2027-01-02 for the one number of alpha are answered with no: M, R, K, L, S, T, P, torus knots, folds. What is left is a new premise, an owner decision.
+
+_2027-01-02T15:59:52Z_ — Correction to the option T note (#22926): on Bring's curve the two loops of the line meet 6 times, so with the named premise 1/alpha at the start is 4.48 or 9.16, not one period of order 1. Both excluded under the premises of the running; no page says which loop is the unit of charge. #22905 is merged. Conjecture stays open.
