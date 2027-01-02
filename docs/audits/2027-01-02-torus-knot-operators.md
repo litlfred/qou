@@ -23,7 +23,7 @@ The rule was committed in 84eb147856 before the work below. Section 5a answers a
 
 1. **Between two different strands only full turns act:** `T(2,2)`, `T(2,4)`, `T(2,6)`, ... Each of them returns both strands to their places. For three different strands it is `T(3,3)`, `T(3,6)`, ... The torus *knots*, `T(2,9)` and `T(3,5)` among them, move every strand to another place. As operators on a state they need strands of one kind.
 2. **With links counted, genus 4 has four members, not two:** `T(2,9)`, `T(2,10)`, `T(3,5)`, `T(3,6)`, with 9, 10, 10 and 12 crossings. Of these only `T(2,10)` and `T(3,6)` act between different strands. Such a torus braid always has an even number of crossings, so 9 never occurs there.
-3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. They are also there as operators: a braid minus its mirror image is `h[9]` for `σ⁹`, and `±h[10]` for `σ¹⁰` (section 4). But this holds for every number of crossings. Nothing forces 9 and 10, the two strands, the product or the factor `q`, and counting full turns gives 10 and 6, not 9 (section 5a).
+3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. They are also there as operators: a braid minus its mirror image is `h[9]` for `σ⁹`, and `±h[10]` for `σ¹⁰` (section 4). The book has this already, for `T(2,9)` and `T(3,5)`, on the symmetric part. But this holds for every number of crossings. Nothing forces 9 and 10, the two strands, the product or the factor `q`, and counting full turns gives 10 and 6, not 9 (section 5a).
 4. **`[3][3][2][5]` at one `q` is not `[9][10]`.** They agree only at `q = 1`.
 5. **No network from Bring's surface gives it** under the rule of section 1. For (V, W, L) I found no network that the axioms name.
 
@@ -59,13 +59,18 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 
 - So `[9]` at `q` is not a coefficient of powers of the crossing. It would need eigenvalues of the same sign, while the crossing has opposite signs. At `q = 1` the crossing gives 1 and 0, not 9 and 10 (Lean `crossing_is_not_qnumber`).
 - **Braid minus mirror gives `h[n]` at `q`.** On the part with eigenvalue `q` it is `qⁿ − q⁻ⁿ`. On the part with `−1/q` it is the same for odd `n`, and the opposite for even `n`. So `σ⁹ − σ⁻⁹ = h[9]` is a pure number, and `σ¹⁰ − σ⁻¹⁰` is `h[10]` with a different sign on the two parts. Lean: `sub_mul_qIntSym` (the number), and `symmetric_telescope`, `antisymmetric_telescope` in the draft `QOU/BraidsAndKnots/FoldStokesCount.lean` by another author (not landed when this was written). It needs the *difference* of a braid and its mirror, divided by `h`, and it holds for every `n`.
+- **The book has this already, as a definition.** `torus-knot-top-channel-decoration` takes `q^w − q^(−w)` with `w` the number of crossings: braid minus mirror on the symmetric part only. `alpha-em-categorical-trace-ratio` uses it for `T(2,9)` and `T(3,5)` and gets `h[9]` and `h[10]`. So `T(3,5)` gives `[10]` too, but only on this one chosen part: on the (2,1) part its trace is −1, and braid minus mirror there is not `h[10]`. The two knots, the part, the product and the `q` stay chosen.
+- **A line does not help.** It multiplies both eigenvalues of the crossing by the same number. Their ratio stays `−q²`, while `[n]` at `q` needs the ratio `q²`.
 - **Full turns do give q-numbers, at `q²`:** 9 and 10 full turns give `[9]` and `[10]` at `q²`. Their closures `T(2,18)` and `T(2,20)` have genus 8 and 9. This is the operator that acts between unlike strands. It does not single out 9 and 10 either.
 
 ## 5. Networks
 
 *On the surface.* The symmetries of the map {5,4} move every edge to every other edge, so by T2 all edges carry one weight `w`. A spanning tree has `v − 1` edges. The weighted count is therefore `N w^(v−1)`, with `N` the number of trees.
 
-- **Tree count: no.** `N` is divisible by 4 for both graphs. At `q = 1` the target is 90, which is not. So no weight helps, with or without the factor `q` (Lean `no_symmetric_tree_count`, for any commutative ring in which `q` can be sent to 1).
+- **Tree count: no, for weights with whole or rational values at `q = 1`.** With or without the factor `q` the target is 90 there.
+  - *Whole numbers.* `N` is divisible by 4 and 90 is not (Lean `no_symmetric_tree_count`, for any commutative ring with a map to the whole numbers that sends `q` to 1).
+  - *Rational numbers* (by hand). `w` to the power `v − 1` would have to be `90/N`. The power of 2 in `90/N` is −24. The exponent `v − 1` is 29 or 23, and neither divides 24.
+  - *Real numbers.* There `w` can be the root of `q[9][10]/N`. That puts `[9][10]` in by hand, and T2 to T4 give no reason for it.
 - **Conductance: no.** It is a fixed number times `w`. If `w` is 1 at `q = 1`, it is at most 4 or 5 there, the number of edges at a vertex. Otherwise `[9][10]` would have to be put into `w` by hand.
 
 *A network that gives `[n]`.* Two points joined by `n` edges with the weights `q^(n−1), q^(n−3), ..., q^(1−n)`. Without weights this is the graph of the fibre of `T(2,n)`. The weights differ from edge to edge, so they break the symmetry of the `n` crossings and are a choice. Two such networks joined at one point multiply their counts. So a product is natural for a connected sum. But `T(2,9)#T(2,10)` has genus 8, not 4.
@@ -79,11 +84,11 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 | Part | What would do it | Status |
 |---|---|---|
 | two strands | "alternating": among torus links of genus 4 these are `T(2,9)` and `T(2,10)` | a choice |
-| the value `[n]` | the place `t = −q²` | a choice; the crossing has `t = q²` |
+| the value `[n]` | either the place `t = −q²` of the Alexander polynomial, or braid minus mirror on the symmetric part, divided by `h` | both are choices, and both work for every `n` |
 | the product | a connected sum, or two neighbouring steps of a tower (see [the note on 9 and 10](2027-01-02-what-can-produce-nine-ten.md)) | not forced; the sum has the wrong genus |
 | the factor `q` | nothing found | open |
 
-*The powers of `q`.* `[3][3][2][5]` becomes `[9][10]` if the factors are taken at different powers: 3 at `q` and `q³`, and then 2 at `q` with 5 at `q²`, or 2 at `q⁵` with 5 at `q`. Exact search over powers up to 9: no others. At one `q` the top powers are `q⁹` and `q¹⁷`.
+*The powers of `q`.* `[3][3][2][5]` becomes `[9][10]` if the factors are taken at different powers: 3 at `q` and `q³`, and then 2 at `q` with 5 at `q²`, or 2 at `q⁵` with 5 at `q`. There are no others: the top powers must add up to 17, which leaves finitely many cases, all checked. At one `q` the top powers are `q⁹` and `q¹⁷`.
 
 ## 5a. Full turns per strand
 
@@ -106,15 +111,18 @@ One turn inside another gives one q-number, `[9] · [10] at q⁹ = [90]`. Side b
 
 295 lines on about 125 pages name `T(2,9)` or `T(3,5)`. Most only list them. I read the lines that give a role; the pages quoted in the next table I read around the passage, not all in full.
 
+The table gives examples, not every page.
+
 | Role | Where |
 |---|---|
-| **`T(3,5)` is the weak force, boson or mediator** | `force-knot-identification`, `building-block-knots-table1-data`, `knot-particle-dictionary-table1-data`, `knot-particle-generation-table-data`, `torus-knot-prime-powers`, `chern-simons-as-knot-invariant`, `jet-planck-encodability-vs-scattering`, `glossary-q-bit-skein` ("the weak boson"), `force-carrier-spectral-interpretation`, `hadron-half-life-verification`, `hadron-half-life-fermi` |
-| **`T(3,5)` is the vertex inserted in beta or tau decay** | `beta-decay-skein` (the definition; says it is an assumption), `beta-decay-skein-properties`, `beta-decay-skein-separation`, `beta-decay-transfer-matrix`, `beta-decay-braid-visualizer`, `tau-leptonic-universality`, `tau-branching-ratio-witness`, `hadron-half-life`, `shell-construction-rules`, `tm-heavy-atom-examples`, `binding-knots-visual-inventory-table1-data`, `electroweak-triplet-carrier-details`, `intro-sm-26-parameters` |
+| **`T(3,5)` is the weak force, boson or mediator** | `force-knot-identification`, `building-block-knots-table1-data`, `knot-particle-dictionary-table1-data`, `knot-particle-generation-table-data`, `torus-knot-prime-powers`, `chern-simons-as-knot-invariant`, `jet-planck-encodability-vs-scattering`, `glossary-q-bit-skein` ("the weak boson"), `force-carrier-spectral-interpretation`, `hadron-half-life-verification`, `hadron-half-life-fermi`, `fivefold-crystallographic-obstruction` ("the weak force mediator") |
+| **`T(3,5)` is the vertex inserted in beta or tau decay** | `beta-decay-skein` (the definition; says it is an assumption), `beta-decay-skein-properties`, `beta-decay-skein-separation`, `beta-decay-transfer-matrix`, `beta-decay-braid-visualizer`, `tau-leptonic-universality`, `tau-branching-ratio-witness`, `hadron-half-life`, `shell-construction-rules`, `tm-heavy-atom-examples`, `binding-knots-visual-inventory-table1-data`, `electroweak-triplet-carrier-details`, `intro-sm-26-parameters`, `fivefold-symmetry-table1-data`, `weak-vertex-left-projector-scope`, `sm-params-lepton-masses` |
+| **The two are "force carriers", no force named** | `force-carrier-bring-uniqueness`, `force-carrier-intertwining-correspondence`, `bound-state-frobenius-self-dual-channel`, `master-atlas-particles` (in the row of the electromagnetic coupling) |
 | **`T(3,5)` is the vertex gg → c c̄** | `unmapped-torus-knots` |
 | **`T(3,5)` is not the weak carrier** | `torus-knot-generators-interpretation`; `unmapped-torus-knots` calls that reading disfavoured |
 | **`T(3,5)` is needed for γγ → ν ν̄** | `box-braid-irreducibility-interpretation`, `box-braid-irreducibility-probe` (both say: assumed) |
 | **`T(2,9)` is the strong force or binding** | `force-knot-identification`, `unmapped-torus-knots`, `torus-knot-prime-powers`, `q-chromaticity`, `building-block-knots-table1-data`, `knot-particle-dictionary-table1-data`, `binding-knots-visual-inventory-table1-data`, `color-confinement-observation`, `fine-structure-data`, `sm-params-theta-qcd`, `intro-sm-26-parameters` |
-| **The pair sets the electromagnetic coupling** | N76, `em-coupling-projection`, `em-coupling-chern-simons`, `alpha-em-categorical-trace-ratio`, `photon-ir-zero-mode-bring-mechanism`, and the pages that use the formula |
+| **The pair sets the electromagnetic coupling** | N76, `em-coupling-projection`, `em-coupling-chern-simons`, `alpha-em-categorical-trace-ratio`, `photon-ir-zero-mode-bring-mechanism`, and the pages that use the formula. `intro-sm-26-parameters`, row 1, goes further: the pair is the "carrier pair" of the U(1) of hypercharge |
 | **Both are unassigned** | `ew-charge-involution-vacuum-idempotent-intro` |
 
 **Statements that do not fit together**
@@ -122,9 +130,11 @@ One turn inside another gives one q-number, `[9] · [10] at q⁹ = [90]`. Side b
 1. *Weak carrier or not.* Several tables and texts call `T(3,5)` the weak force or boson. The electroweak table makes W, Z and Higgs the links `T(2,4)`, `T(2,6)`, `T(2,8)`, and `torus-knot-generators-interpretation` says that `T(3,5)` is not the weak carrier. **A carrier and a vertex can both be there,** and `electroweak-triplet-carrier-details` says exactly that. The word "carrier" or "boson" for `T(3,5)` is what contradicts.
 2. *Mass of W and Z.* `force-knot-identification` takes it from the ten crossings of `T(3,5)` (marked as underived). The electroweak pages take it from `T(2,4)` and `T(2,6)`.
 3. *Weak vertex or gg → c c̄.* `unmapped-torus-knots` prefers the second, the definition of beta decay uses the first. The box-braid page already notes the conflict.
-4. *Assigned or not.* `ew-charge-involution-vacuum-idempotent-intro` says that `unmapped-torus-knots` leaves both knots unassigned. That page gives both of them a candidate role.
-5. *Electromagnetism.* `force-knot-identification` says that electromagnetism is not a knot and that the pair carries the strong and weak forces. N76 lets the same pair set the electromagnetic coupling. Not a strict contradiction, since N76 is a named choice, but no page explains it.
-6. *Two or three strands.* `force-knot-identification` gives `T(2,9)` two strands in its table and speaks of "the three strands of `T(2,9)`" below it.
+4. *Assigned or not.* `ew-charge-involution-vacuum-idempotent-intro` says that `unmapped-torus-knots` leaves both knots unassigned. That page opens the same way ("Two remain unassigned", with a table of question marks) and further down gives both of them a candidate role. So the mismatch is inside that page.
+5. *Electromagnetism.* `force-knot-identification` says that electromagnetism is not a knot and that the pair carries the strong and weak forces. N76 lets the same pair set the electromagnetic coupling. N76 alone is no strict contradiction, since it is a named choice. But `intro-sm-26-parameters` calls the same pair the carrier pair of a U(1) in row 1 and uses each knot for another force in later rows. No page explains it.
+6. *Carrier and not carrier on one page.* `torus-knot-generators-interpretation` calls `T(3,5)` a force carrier and two sentences later says that it is not the weak carrier. It does not say which force it carries.
+7. *An unclear sentence.* `fivefold-symmetry`: "Mediated by `T(3,5)`, the strong force binds periodically, the weak force transforms ..." reads as if `T(3,5)` carried both forces.
+8. *Two or three strands.* `force-knot-identification` gives `T(2,9)` two strands in its table and speaks of "the three strands of `T(2,9)`" below it.
 
 Checked and correct: `T(2,9)` is a three-fold cover of the trefoil, in the sense that `(z, w) ↦ (z, w³)` carries `z² = w⁹` to `z² = w³`. But "self-cabling of the trefoil" (`bring-genus-adams-cabling-three-generations-scope`) holds for the polynomials only. `T(2,9)` is not a cable of the trefoil.
 
@@ -142,14 +152,21 @@ No number changes. Each removes a contradiction and adds no new role.
 | `building-block-knots-table1-data`, row `T(2,9)` | "Strong binding" | "Strong binding (a reading)" |
 | `ew-charge-involution-vacuum-idempotent-intro` | "records that the genus-four generators remain unassigned" | "lists candidate readings of the genus-four generators; none is derived" |
 | `force-knot-identification`, opening | "The saturating genus-4 generators carry the strong and weak forces." | "In this reading the genus-4 generators stand for the strong force and for the weak vertex. The carriers W, Z and Higgs are the links `T(2,4)`, `T(2,6)`, `T(2,8)`." |
+| `force-knot-identification`, part III | "The knot `T(3,5)` carries the weak interaction." | "In this reading the knot `T(3,5)` is the vertex of the weak interaction, not its carrier." |
+| the same part, mass | "`T(3,5)` gives nonzero mass to the weak bosons ... This yields the massive W and Z." and the sentence after it | Leave out. W and Z are `T(2,4)` and `T(2,6)`; their masses are treated on the electroweak pages |
+| the same page, summary table, row "Weak" | "`T(3,5)`: cross-family mediator", mass "Massive (net crossing energy ≠ 0)" | "`T(3,5)`: vertex (a reading)", mass "not from this knot" |
+| `beta-decay-braid-visualizer` | "The weak interaction is carried by the torus knot `T(3,5)`." | "The vertex of beta decay is assumed to be the torus knot `T(3,5)`." |
+| `jet-planck-encodability-vs-scattering` | "The weak mediator `T(3,5)`" | "The weak vertex `T(3,5)` (an assumption)" |
+| `fivefold-crystallographic-obstruction` | "`T(3,5)`, the weak force mediator" | "`T(3,5)`, read as the weak vertex" |
+| `unmapped-torus-knots`, opening | "Two remain unassigned", with "?" in the table | "Two have no derived assignment; candidates are given below" |
 | `force-knot-identification`, asymptotic freedom | "the three strands of `T(2,9)`" | "the three turns of `T(2,9)` over the trefoil" |
 
-Left open on purpose, because they need a ruling: whether `T(3,5)` is the vertex of beta decay or of gg → c c̄, and whether N76 should speak of links.
+Left open on purpose, because they need a ruling: whether `T(3,5)` is the vertex of beta decay or of gg → c c̄, and whether N76 should speak of links, and what `torus-knot-generators-interpretation` and `fivefold-symmetry` mean (statements 6 and 7).
 
 ## 8. Checks and limits
 
 - Lean: [`QOU/StandardModel/TorusKnotOperators.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/TorusKnotOperators.lean), commutative rings, no `sorry`. Used from the corpus: `torusAlexPoly_eval_neg_sq`, `bring_spanningTrees`, `bringDual_spanningTrees`. Related: `crossing_pow` (the same powers, for the crossing only) and `torusGenus_four_iff` (knots only).
 - `python3 computations/audits/torus_knot_operators.py`: exact integers and Laurent polynomials.
 - **In Lean only as arithmetic:** the genus formula `2g + gcd(p,n) = (p−1)(n−1) + 1` and the crossing number `(p−1)n` are cited, not proved there.
-- **By hand or cited:** centrality gives scalars; the three rows of the table in section 4 as Alexander polynomials, except `t = −q²`; that equal weights follow from the symmetry; the bound on the conductance; "alternating exactly for two strands"; that `T(2,9)` is no cable.
+- **By hand or cited:** centrality gives scalars; the three rows of the table in section 4 as Alexander polynomials, except `t = −q²`; that equal weights follow from the symmetry; the bound on the conductance; the case of rational weights; "alternating exactly for two strands"; that `T(2,9)` is no cable.
 - **Literature:** the facts on torus links are standard (Rolfsen, *Knots and Links*; Murasugi, *Knot Theory and Its Applications*), and the tree count is Kirchhoff's theorem. Cited from memory; not opened for this note. Within the corpus I read the notes of today on 9 and 10, on N76 and on zero modes. They also find no derivation.
