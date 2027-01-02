@@ -24,7 +24,8 @@ with every averaged letter resolved to the sign `a` (`letters_canonicalWord`).
 
 **Why.** Over `ℤ/11` the three strands of a nucleon block act on three coordinates by reflections
 with independent vectors (`proton`, `neutron`, `neutronInv`), and joining a block adds two
-dimensions (`MathlibExt.MeridianCount`). The proton block on the `σ⁻¹` branch is not covered.
+dimensions (`MathlibExt.MeridianCount`). The proton block on the `σ⁻¹` branch is not covered
+here; `NuclearWordMeridians.meridians` covers all cases.
 
 -- Ref: [birman1974] J. S. Birman, *Braids, links, and mapping class groups*, Ch. 2.
 -/

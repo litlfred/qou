@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stallings1965",
+  "type": "article-journal",
+  "title": "A topological proof of Grushko's theorem on free products",
+  "author": [
+    {
+      "family": "Stallings",
+      "given": "John R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "container-title": "Mathematische Zeitschrift",
+  "volume": "90",
+  "page": "1-8"
+}

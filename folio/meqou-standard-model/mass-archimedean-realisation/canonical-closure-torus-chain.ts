@@ -10,17 +10,16 @@ export default proposition({
   renamedFrom: ["conj:canonical-closure-torus-chain"],
   title: "The canonical closure has bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   proofs: ["prf:canonical-closure-torus-chain"],
-  provedIn: { cite: "grushko1940", locator: "the rank of a free product; the topological steps are argued in the text" },
+  provedIn: { cite: "blair-kjuchukova-velazquez-villanueva2020", locator: "Thm. 1.3 and the classical inequality in §1; the two counts are proved in Lean" },
   tracking: ["qou-gk72"],
   uses: [
-    "prop:nucleon-link-cover-nonabelian",
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:canonical-closure-nucleon-chain",
     "prop:canonical-closure-bridge-upper-bound",
     "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
-  cites: ["milnor1950", "grushko1940", "wada1992", "przytycki1998-3-coloring", "birman-hilden1975"],
+  cites: ["milnor1950", "blair-kjuchukova-velazquez-villanueva2020"],
   tags: [
     "mass-theory",
     "knot-theory",
@@ -30,6 +29,7 @@ export default proposition({
     "fary-milnor",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "The proof now counts meridians and colours the diagram; both counts are in Lean (QOU.MassTheory.NuclearWordMeridians.meridians, QOU.MassTheory.NuclearWordWirtinger.colourable), and one published theorem joins them to the bridge number. The statement did not change." },
     { kind: "status", date: "2027-01-02", body: "Conjecture to proposition. The lower bound comes from the double cover branched over the link: the closure is a connected sum, its cover has the free product of the groups of the nucleon covers, and each of those is not abelian (Lean: prop:nucleon-link-cover-nonabelian), so Grushko's theorem gives 2A generators. This covers both branches and every flavour sequence, and needs neither additivity of the bridge number for links nor the identification of the nucleon links in a knot table. Not in Lean: the topology of the cover, Grushko's theorem and Wada's theorem; no single source states the result, so provedIn names the group-theoretic input and the rest is argued in the proof (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "status", date: "2027-01-01", body: "Split under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu): the upper bound $b(L) \\le 2A+1$ is now prop:canonical-closure-bridge-upper-bound. What stays conjectural is the lower bound $b(L) \\ge 2A+1$, and with it the equality and the curvature. Schubert 1954 and Schultens (arXiv math/0111032) prove additivity of the bridge number for knots only; Doll (Math. Ann. 294, 1992) is the candidate source for links, not yet checked. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     { kind: "status", date: "2026-12-27", body: "The chain form is no longer conjectured (`qou-72du`): it is part 1 of prop:canonical-closure-nucleon-chain, for every $A$, both branches and every flavour sequence. The component count $\\mu = A+1$ is prop:canonical-nuclear-word-components and left the statement. Of the open points in the notes below, the shared-strand decomposition and Milnor's theorem for links are proved in Lean. Open: bridge number at least the number of meridians for smooth links; $b(L_1 \\# L_2) \\le b(L_1) + b(L_2) - 1$; smoothing the polygonal closure; protons on the $\\sigma^{-1}$ branch; the SnapPy identifications." },
