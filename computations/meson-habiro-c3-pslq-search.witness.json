@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:01:04.896222+00:00",
-  "commitSha": "3e7979d60e365b22d6b6192b31106291894ff96f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T14:11:56.804390+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "assertions": [
     {
       "name": "basis_covers_24_substrate_elements",
@@ -38,26 +38,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "meson-habiro-c3-pslq-search",
   "scriptFile": "meson_habiro_c3_pslq_search.py",
-  "scriptHash": "6c257cb92864",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "5f932d5ace0c",
+  "scriptCommitSha": "ae47d76d377cef4eb1e2cd6abcaa9d1355a1a285",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

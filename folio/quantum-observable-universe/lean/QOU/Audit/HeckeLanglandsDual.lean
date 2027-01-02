@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.Algebra.RingQuot
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Push
 
 /-!
 # Langlands duality on finite Hecke algebras with unequal parameters
@@ -85,17 +90,46 @@ theorem heckeDual_gen [DecidableEq S] (A : S → S → ℤ) (long : S → Bool) 
   congrEquiv_gen _ _ s
 
 /-- The inverse of a symmetriser symmetrises the transpose. -/
-theorem symmetriser_dual {K : Type*} [Field K] (A : S → S → K) (d : S → K) (hd : ∀ s, d s ≠ 0)
-    (hsym : ∀ s t, d s * A s t = d t * A t s) :
-    ∀ s t, (d s)⁻¹ * A t s = (d t)⁻¹ * A s t := by
+theorem symmetriser_dual {K : Type*} [CommRing K] (A : S → S → K) (d : S → K)
+    (hd : ∀ s, IsUnit (d s)) (hsym : ∀ s t, d s * A s t = d t * A t s) :
+    ∀ s t, Ring.inverse (d s) * A t s = Ring.inverse (d t) * A s t := by
   intro s t
+  have hs := Ring.mul_inverse_cancel (d s) (hd s)
+  have ht := Ring.mul_inverse_cancel (d t) (hd t)
   have h := hsym s t
-  field_simp [hd s, hd t]
-  linear_combination -h
+  linear_combination -(Ring.inverse (d s) * Ring.inverse (d t)) * h
+    - (Ring.inverse (d s) * A t s) * ht + (Ring.inverse (d t) * A s t) * hs
 
 /-- Inverting a positive symmetriser reverses the order of root lengths: long and short swap. -/
-theorem long_short_dual {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hb : 0 < b) : a < b ↔ b⁻¹ < a⁻¹ :=
-  (inv_lt_inv₀ hb ha).symm
+theorem long_short_dual {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {a b : K} (ha : IsUnit a) (hb : IsUnit b) (ha0 : 0 < a) (hb0 : 0 < b) :
+    a < b ↔ Ring.inverse b < Ring.inverse a := by
+  have hia : 0 < Ring.inverse a := by
+    by_contra h
+    push Not at h
+    have h1 : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha0.le h
+    rw [Ring.mul_inverse_cancel a ha] at h1
+    exact not_lt_of_ge h1 zero_lt_one
+  have hib : 0 < Ring.inverse b := by
+    by_contra h
+    push Not at h
+    have h1 : b * Ring.inverse b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hb0.le h
+    rw [Ring.mul_inverse_cancel b hb] at h1
+    exact not_lt_of_ge h1 zero_lt_one
+  constructor
+  · intro hab
+    have hmul := mul_lt_mul_of_pos_right hab (mul_pos hia hib)
+    have hl : a * (Ring.inverse a * Ring.inverse b) = Ring.inverse b := by
+      rw [← mul_assoc, Ring.mul_inverse_cancel a ha, one_mul]
+    have hr : b * (Ring.inverse a * Ring.inverse b) = Ring.inverse a := by
+      rw [mul_left_comm, Ring.mul_inverse_cancel b hb, mul_one]
+    rwa [hl, hr] at hmul
+  · intro hinv
+    have hmul := mul_lt_mul_of_pos_right hinv (mul_pos ha0 hb0)
+    have hl : Ring.inverse b * (a * b) = a := by
+      rw [mul_comm a b, ← mul_assoc, Ring.inverse_mul_cancel b hb, one_mul]
+    have hr : Ring.inverse a * (a * b) = b := by
+      rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+    rwa [hl, hr] at hmul
 
 end QOU.Audit.HeckeLanglandsDual

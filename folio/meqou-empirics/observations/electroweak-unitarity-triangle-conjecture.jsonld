@@ -15,7 +15,7 @@
   "title": "Nearest-neighbor $3 \\times 3$ skew-Cayley CKM generator hierarchy, correlated $(\\mathcal{F}t^\\star, \\tau_n^\\star)$ weak rates, and projective two-coupling Weinberg running",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger",
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point"
   ],
   "cites": [

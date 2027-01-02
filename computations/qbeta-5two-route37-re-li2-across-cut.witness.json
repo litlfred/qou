@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route37_re_li2_across_cut_probe.py",
   "probe": "qbeta_5two_route37_re_li2_across_cut",
   "bean": "qou-glbl",
   "dps": 70,
@@ -125,5 +124,14 @@
     "branch": "Lean's cLiTwoExt at real x > 1 is the boundary value from BELOW, Li2(x - i0), Im = -pi*log x -- because Lean's Complex.log takes arg = +pi on the negative reals where 1 - x*t sits for t > 1/x (G3).",
     "still_open": "obligation (1), he_j at the pair (k = 0), unaffected by this.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route37_re_li2_across_cut_probe.py",
+  "scriptHash": "c8683b59f345",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:06:01.979336+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact 5_2 knot dilogarithm branch-cut continuation; no q0 calibration pin enters the computation."
 }

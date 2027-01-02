@@ -83,15 +83,16 @@ theorem tau_zpow (hτ : τ q = q⁻¹) (m : ℤ) : τ (q ^ m) = q ^ (-m) := by
 
 /-- `[3]_q!` (balanced) is bar-symmetric. -/
 theorem tau_qFact (hτ : τ q = q⁻¹) : τ (qFactThreeBalanced q) = qFactThreeBalanced q := by
-  unfold qFactThreeBalanced
-  simp only [map_mul, map_add, map_pow, map_one, tau_inv hτ, hτ]
+  unfold qFactThreeBalanced qFactThreeBalancedR
+  simp only [Ring.inverse_eq_inv', map_mul, map_add, map_pow, map_one, tau_inv hτ, hτ]
   ring
 
 /-- `bar(c_sign) = q⁶·c_sign`. -/
 theorem tau_schurSign (hq : q ≠ 0) (hτ : τ q = q⁻¹) : τ (schurSign q) = q ^ 6 * schurSign q := by
-  rw [← fBor_normaliser_eq_schurSign q hq, map_div₀, tau_qFact hτ, map_pow, hτ]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+  rw [← fBor_normaliser_eq_schurSign q hq.isUnit, Ring.inverse_eq_inv', map_mul, tau_qFact hτ,
+    map_inv₀, map_pow, hτ]
+  simp only [← inv_pow, inv_inv]
+  linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Under "not a root of unity", `q ^ m = 1` only for `m = 0`. -/
 theorem zpow_eq_one_iff (hgen : NotRootOfUnity q) (m : ℤ) : q ^ m = 1 ↔ m = 0 := by
@@ -137,9 +138,9 @@ theorem quartic_ne_zero (hgen : NotRootOfUnity q) : q ^ 4 + q ^ 2 + 1 ≠ 0 := b
   linear_combination (q ^ 2 - 1) * h
 
 theorem chi_symm3_eq_qFact (hq : q ≠ 0) : chi q hq (symm3 q) = qFactThreeBalanced q := by
-  rw [chi_symm3]; unfold qFactThreeBalanced
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (2*(q + q⁻¹)) * (mul_inv_cancel₀ hq)
+  rw [chi_symm3]; unfold qFactThreeBalanced qFactThreeBalancedR
+  simp only [Ring.inverse_eq_inv']
+  linear_combination (2*(q + q⁻¹)) * (mul_inv_cancel₀ hq)
 
 theorem qFact_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : qFactThreeBalanced q ≠ 0 := by
   rw [← chi_symm3_eq_qFact hq]
@@ -154,7 +155,7 @@ theorem symm3_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : symm3 q ≠ 0 :
 theorem schurSign_not_bar_fixed (hq : q ≠ 0) {τ : K →+* K} (hτ : τ q = q⁻¹) (hgen : NotRootOfUnity q) :
     τ (schurSign q) ≠ schurSign q := by
   have hs : schurSign q ≠ 0 := by
-    rw [← fBor_normaliser_eq_schurSign q hq]
+    rw [← fBor_normaliser_eq_schurSign q hq.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
     exact div_ne_zero (qFact_ne_zero hq hgen) (pow_ne_zero _ hq)
   intro h
   rw [tau_schurSign hq hτ] at h
@@ -300,7 +301,8 @@ theorem sign_line_bar_fixed_iff (hq : q ≠ 0) (hbar : IsBar q 2 τ bar) (hgen :
 /-- The only multiple of `x'` whose square constant is `c_sign` is `q⁻³·x'`. -/
 theorem production_generator_unique (hq : q ≠ 0) (hgen : NotRootOfUnity q) (c : K) :
     c * qFactThreeBalanced q = schurSign q ↔ c = q ^ (-3 : ℤ) := by
-  rw [← fBor_normaliser_eq_schurSign q hq, zpow_neg, zpow_ofNat, div_eq_mul_inv, mul_comm _ (_⁻¹)]
+  rw [← fBor_normaliser_eq_schurSign q hq.isUnit, Ring.inverse_eq_inv', zpow_neg, zpow_ofNat,
+    mul_comm _ (_⁻¹)]
   exact mul_left_inj' (qFact_ne_zero hq hgen)
 
 /-- **The production normaliser is not the bar-invariant one.** `q⁻³·x'`, the generator with

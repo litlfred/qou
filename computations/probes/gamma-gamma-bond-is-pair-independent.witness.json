@@ -1,9 +1,9 @@
 {
  "schema": "witness/v1",
- "computedAt": "2026-12-23T00:13:12.525319+00:00",
+ "computedAt": "2027-01-02T12:20:32.014135+00:00",
  "engine": "mpmath",
  "scriptFile": "gamma_gamma_bond_is_pair_independent_probe.py",
- "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
+ "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
  "q0Anchor": "proton",
  "q0AnchorReason": "seeded from Q_50_DIGIT_STR; convention D (z = q^3/(q^2+1))",
  "description": "Measures whether the gamma-gamma-selected bond G^3 = (sigma_2 sigma_3^-1)^3 gives a PAIR-DEPENDENT bond factor, and evaluates the Lean-proved chain sign condition b3 = -((f01-1)(f12-1)) on both A=3 chains. Decides Option 1 of qou-brng at the qou-ales / qou-q8vl junction: a pair-INDEPENDENT bond word gives three equal bond factors and can never be sign-mixed. Nothing is tuned; the bond word is fixed by the owner's 2026-09-08 ruling.",
@@ -127,5 +127,9 @@
  ],
  "allPassed": true,
  "elapsed_seconds_note": "wall time is not recorded; it is not a result",
- "scriptHash": "31f4479e6ee1"
+ "scriptHash": "ec0ea6d26ca4",
+ "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

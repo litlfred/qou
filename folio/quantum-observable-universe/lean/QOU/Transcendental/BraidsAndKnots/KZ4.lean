@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidsAndKnots.KZComplex.EqOnMulOfIsUnit
 import QOU.BraidsAndKnots.KZResidues
+import QOU.BraidsAndKnots.KZ4Order
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -31,6 +32,8 @@ commutes with `P` and `Q`.  Consecutive charts agree at the corners
 
 The residues `Res`, the pure-braid relations `Res.Rel` and the corner commutations `Rel.c1` …
 `Rel.c5` hold in any ring; they live in `QOU/BraidsAndKnots/KZResidues.lean` (bean `qou-tnz5`).
+The order lemmas `combo_lt` and `w_pos` hold over any ordered commutative ring; they live in
+`QOU/BraidsAndKnots/KZ4Order.lean`.
 -/
 namespace QOU.KZ.KZ4
 open Set
@@ -89,12 +92,6 @@ theorem Res.Rel.comm_Ωx_Ωy (h : t.Rel) {p : ℝ × ℝ} (hp : p ∈ Δ) :
 theorem isOpen_Δ : IsOpen Δ :=
   (isOpen_lt continuous_const continuous_fst).inter
     ((isOpen_lt continuous_fst continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
-
-theorem combo_lt {a b u u' v v' : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
-    (hu : u < u') (hv : v < v') : a * u + b * v < a * u' + b * v' := by
-  rcases ha.lt_or_eq with ha | rfl
-  · nlinarith [mul_lt_mul_of_pos_left hu ha, mul_le_mul_of_nonneg_left hv.le hb]
-  · simp at hab; subst hab; simpa using hv
 
 theorem convex_Δ : Convex ℝ Δ := by
   intro p hp q hq a b ha hb hab
@@ -167,10 +164,6 @@ structure Chart (t : Res R) where
   db : ∀ q ∈ sq, HasDerivAt (fun b => ψ (q.1, b)) (ψb q) q.2
   pa : ∀ q ∈ sq, (ψa q).1 • t.Ωx (ψ q) + (ψa q).2 • t.Ωy (ψ q) = Ωs P Q B q.1 q.2
   pb : ∀ q ∈ sq, (ψb q).1 • t.Ωx (ψ q) + (ψb q).2 • t.Ωy (ψ q) = Ωe E A B q.1 q.2
-
-theorem w_pos {s e : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (he : e ∈ Ioo (0 : ℝ) 1) :
-    0 < 1 - e * (1 - s) := by
-  obtain ⟨hs0, hs1⟩ := hs; obtain ⟨he0, he1⟩ := he; nlinarith
 
 set_option hygiene false in
 /-- Closes a scalar chart identity after `match_scalars`, once every inverse sits on one of the

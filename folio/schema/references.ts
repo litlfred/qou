@@ -1200,6 +1200,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "bowman-enyang-goodman2018" },
   { id: "lambropoulou1994" },
   { id: "lehrer-zhang2015" },
   { id: "hu-xiao2010" },
@@ -1450,6 +1451,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // multiple authors (e.g. `kazhdan-lusztig1979`).
 
   // ── Conway 1976 (On Numbers and Games / surreal numbers) ──────
+  { id: "conway1970" },
   { id: "conway1976" },
 
   // ── Gonshor 1986 (sign-sequence construction) ────────────────

@@ -122,7 +122,7 @@ theorem no_function_of_q (hK : IsField K) (s : Kˣ) (hs : ∀ m : ℕ, 0 < m →
 /-- **One scale for the crossings of the charged strands.** With `q = s ^ 6` the trivial volumes give `V` the scale `s ^ (-3)` and `W` the scale
 `s ^ (-2)`. The charged strands `V ⊗ L^(3k)` and `W ⊗ L^(-2k)` have the scales `s ^ (-3) u ^ (9 k²)` and `s ^ (-2) u ^ (4 k²)`, and cross each other
 by `u ^ (-6 k²)`. All three are equal exactly if `s = u ^ (5 k²)`, and then `q = u ^ (30 k²)`. -/
-theorem one_scale_iff {G : Type*} [CommGroup G] (s u : G) (k : ℤ) :
+theorem free_line_one_scale_iff {G : Type*} [CommGroup G] (s u : G) (k : ℤ) :
     (s ^ (-3 : ℤ) * u ^ (9 * k ^ 2) = u ^ (-6 * k ^ 2) ∧ s ^ (-2 : ℤ) * u ^ (4 * k ^ 2) = u ^ (-6 * k ^ 2)) ↔
       s = u ^ (5 * k ^ 2) := by
   constructor
@@ -142,7 +142,7 @@ theorem one_scale_iff {G : Type*} [CommGroup G] (s u : G) (k : ℤ) :
     constructor <;> rw [← zpow_mul, ← zpow_add] <;> congr 1 <;> ring
 
 /-- **Such a model exists**, for every unit `u` of a field that is not a root of unity and every `k ≠ 0`: the line crosses itself by `u`, both
-strands have `q = u ^ (30 k²)`, and the three scales of `one_scale_iff` agree. -/
+strands have `q = u ^ (30 k²)`, and the three scales of `free_line_one_scale_iff` agree. -/
 theorem exists_standardModel_one_scale (hK : IsField K) (u : Kˣ) (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ}
     (hk : k ≠ 0) :
     ∃ (D : UniverseDatum K) (i j : Fin D.n) (g : D.G) (M : Position → D.Cat), Observability D.model ∧

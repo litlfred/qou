@@ -527,10 +527,15 @@ def main():
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
+    import pathlib as _pl_qs, sys as _sys_qs
+    _qs_py = str(_pl_qs.Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python")
+    if _qs_py not in _sys_qs.path:
+        _sys_qs.path.insert(0, _qs_py)
     from qou_substrate.witness import WitnessBuilder as _WB
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
+        witness, script_path=__file__, engine=None, q0_anchor="independent",
+        q0_anchor_reason="Exact symbolic HH1 outer-class cocenter bar-parity algebra over generic q; no q0 calibration pin enters the computation.")
     from qou_substrate.witness import atomic_write_json as _atomic_write_json
     _atomic_write_json(
         out,
