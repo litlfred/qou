@@ -271,6 +271,7 @@ def _save_silent_witness(_wb):
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
     _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = __import__("q_parameter").Q_50_DIGIT_STR
     _payload["q0AnchorReason"] = (
         "sweeps Bring color-tube + compact-q-dilog h^4 candidate across proton-pinned Family A isotope mass table"
     )
