@@ -37,4 +37,14 @@ check('loop value d + 1/d of a pair (charge, opposite) equals [2] exactly for d 
       set(sp.simplify(x) for x in sol) == {sp.simplify(q), sp.simplify(1/q)})
 check('[k](q^k + q^-k) = [2k] for k = 1..9 (pair_hopf)', all(sp.simplify(br(k)*(q**k + q**(-k)) - br(2*k)) == 0 for k in range(1, 10)))
 check('with turns equal to 1 (d = 1, no monodromy) the pair gives 2[k], not [2k]', sp.simplify(2*br(9) - br(18)) != 0)
+# only m = 2 gives a product [a][b] (n >= 2): candidates with a + b - 2 = mn - 1 and ab = m n (n+1)/2
+for m in range(1, 9):
+    for n in range(2, 9):
+        S = sp.expand(sum(br(m*k) for k in range(1, n + 1)))
+        found = False
+        for b_ in range(1, m*n + 1):
+            a_ = m*n + 1 - b_
+            if a_ >= b_ and a_*b_ == m*n*(n + 1)//2 and sp.simplify(S - br(a_)*br(b_)) == 0:
+                found = True
+        check(f'm={m}, n={n}: sum [mk] is a product [a][b] exactly when m = 2', found == (m == 2))
 print(f'{sum(ok)}/{len(ok)} PASS')
