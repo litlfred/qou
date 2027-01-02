@@ -205,6 +205,7 @@ import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
 import MathlibExt.DualTrace
+import MathlibExt.GradedModuleCat
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
@@ -2949,6 +2950,7 @@ import QOU.BraidsAndKnots.CasimirPairRest
 import QOU.BraidsAndKnots.CasimirPairShift
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ChiralTwistTransfer
+import QOU.BraidsAndKnots.Clasper.AugmentationFiltration
 import QOU.BraidsAndKnots.Clasper.CommutatorTree
 import QOU.BraidsAndKnots.Clasper.FilteredUnits
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
@@ -6109,6 +6111,7 @@ import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.BraidWordsNoDirection
 import QOU.Nuclear.BraidingTraceForcesGibbs
 import QOU.Nuclear.LocalBondRuleBudget
 import QOU.Nuclear.ReciprocalReductionSymmetric
