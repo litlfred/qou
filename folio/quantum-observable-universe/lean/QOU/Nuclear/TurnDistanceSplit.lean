@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 set_option autoImplicit false
 
 /-!
-# The distance of a turn from the vacuum tells two neutrons from the deuteron
+# A distance of a turn from the vacuum that tells two neutrons from the deuteron
 
 Isospin one half and one have the energies `a₁`, `a₂` above the vacuum, spin one half and one the energies `b₁`, `b₂`, and label zero
 has energy zero. The gain of a piece is the energy of its nucleons, `a₁ + b₁` each, minus its own.
