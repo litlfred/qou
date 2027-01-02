@@ -40,11 +40,10 @@ import mpmath as mp  # noqa: E402
 import sympy as s  # noqa: E402
 
 from qou_substrate.constants import _E_MEV, q_at  # noqa: E402
-from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-DPS = 70
-mp.mp.dps = DPS
+DPS = set_compute_dps(70)
 Q0 = q_at(DPS)  # proton pin
 ME = mp.mpf(_E_MEV.value_str)
 q = s.symbols("q", positive=True)
