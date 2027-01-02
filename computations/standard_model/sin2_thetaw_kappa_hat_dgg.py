@@ -19,7 +19,9 @@ Conversion (one-loop vector gamma-Z top vacuum polarisation, q^2 << m_t^2):
 Inputs and their status (recorded in the witness):
   * M_W, M_Z, s^2_OS, alpha(0): QOU (weinberg-two-stage-chiral-threshold witness).
   * M_t pole: QOU top row arm y_t(M_R) = g_U, N_H = 2 (heavy-quark-unification-rg witness).
-  * m_H: QOU 2-loop H3-mean pole mass (higgs-quartic-plancherel-rg witness).
+  * m_H: QOU tree (on-shell) reading of the Plancherel premise, 124.9034 GeV, key
+    m_H_plancherel_bare_GeV_85dps (higgs-quartic-plancherel-rg witness); owner tap 2027-01-01 23:46:20Z,
+    "Yes, use the tree value", the same reading as the Higgs row.
   * alpha_s(M_Z): QOU 2L-4L bracket midpoint (strong-coupling-upward-rg-audit witness); its row is
     Selected because measured charm and bottom masses enter as thresholds.
   * m_b: QOU MS-bar m_b(m_b), Pati-Salam k = 7 threshold arm (heavy-quark-unification-rg witness).
@@ -238,8 +240,9 @@ def main() -> int:
     inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_c_85dps"])  # Form C (owner tap 2026-12-27)
     mt = _get(hvy, MT_POLE_PATH)
     mb = _get(hvy, MB_MSBAR_PATH)
-    mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/single_sheet_h3_plancherel_mean_variant/"
-                   "m_H_h3_pole_2loop_at_Mt_GeV_85dps")
+    # Owner tap 2027-01-01 23:46:20Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM9VPDU7MM6vvZKL11DJRwr1, "Yes, use the
+    # tree value"): the tree reading of the Plancherel premise, as on the Higgs row.
+    mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/m_H_plancherel_bare_GeV_85dps")
     als = _get(als_w, ALPHA_S_PATH)
     # External inputs (not QOU)
     da5, da5_err = mpf(DA5_HAD_EXTERNAL), mpf(DA5_HAD_EXTERNAL_UNC)
@@ -339,7 +342,7 @@ def main() -> int:
         "inv_alpha_0": {"value": f(inv_a0_qou), "status": "QOU Form B", "source": W_TWO_STAGE},
         "mt_pole_GeV": {"value": f(mt), "status": "QOU top row arm y_t(M_R) = g_U, N_H = 2 (row is Selected)",
                         "source": W_HEAVY},
-        "mH_pole_GeV": {"value": f(mH), "status": "QOU 2-loop H3-mean pole (the only QOU pole-mass Higgs value)",
+        "mH_pole_GeV": {"value": f(mH), "status": "QOU tree (on-shell) reading of the Plancherel premise 6m = [3]_q v, as on the Higgs row (owner tap 2027-01-01 23:46:20Z, 'Yes, use the tree value')",
                         "source": W_HIGGS},
         "alpha_s_MZ": {"value": f(als), "status": "QOU 2L-4L bracket midpoint; its row is Selected (measured "
                        "charm and bottom masses enter as thresholds)", "source": W_ALPHA_S},
