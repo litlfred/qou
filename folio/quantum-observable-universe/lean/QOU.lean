@@ -11633,6 +11633,8 @@ import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolu
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterComplement
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterBraidAxis
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate
@@ -18754,6 +18756,7 @@ import QOU.StandardModel.PhotonInField
 import QOU.PreTranscription.T2HyperchargeLineFromLevi
 import QOU.MassTheory.WhiteheadFillingPhoton
 import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Core.LayeredGluing.RRLLWord
 import QOU.Transcendental.LayeredGluing.Whitehead.Complement
 import QOU.Transcendental.LayeredGluing.Whitehead.Shape
 import QOU.Transcendental.LayeredGluing.Whitehead.Critical
