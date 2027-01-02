@@ -7,7 +7,9 @@ Lead (owner, via swarm manager #2): "need D^4 was also a Li_3 or so". Question: 
 with holonomy x, does log det give Σ xⁿ/(n[n]) (one gear, Li₂ shape) or Σ xⁿ/(n[n]²) (two gears, Li₃
 shape)? The number of gears is the number of planes in which matter can turn. Derive it from the book.
 
-## 1. Rules, fixed before the derivation
+## 1. Rules
+
+*Ordering: these rules and the derivation were committed together (89e6460f6df), not in separate commits.*
 
 - **R1.** Use only the space the book gives to matter or to the vacuum, with page and label. Do not choose a
   dimension.
