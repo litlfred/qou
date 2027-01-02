@@ -9,7 +9,6 @@ export default theorem({
   title:
     "Three-nucleon $K_3$ central $\\Delta(1232)$ Pauli cancellation, Blatt--Blin-Stoyle--Schiavilla Gamow--Teller quenching, Pauling hybrid ceiling, and Rydberg-scaled water latent-heat factorization",
   uses: [
-    "prop:fujita-miyazawa-3n-bbn-qvalues",
     "prop:inner-gamma-w-radiative-box-beta-shift",
   ],
   cites: [

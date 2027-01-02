@@ -37,6 +37,25 @@ export default chapter({
       ],
     }),
     section({
+      title: "Nuclei of two, three and four nucleons",
+      label: "sec:few-body-nuclei",
+      blocks: [
+        "few-body-nuclei-intro",
+        "light-nuclei-v3-bond-deficit",
+        "light-nuclei-v3-bond-deficit-proof",
+        "kirchhoff-tellegen-ckm-light-binding",
+        "kirchhoff-tellegen-ckm-light-binding-proof",
+        "kirchhoff-tellegen-port-reduction-reading",
+        "kirchhoff-tellegen-light-binding-signs",
+        "deuteron-and-hall-post-three-body",
+        "deuteron-and-hall-post-three-body-proof",
+        "few-body-tensor-hall-post-comparison",
+        "fujita-miyazawa-3n-bbn-qvalues",
+        "fujita-miyazawa-3n-bbn-qvalues-proof",
+        "fujita-miyazawa-3n-bbn-qvalues-comparison",
+      ],
+    }),
+    section({
       title: "Atoms and colour pairs",
       label: "sec:atoms-and-colour-pairs",
       blocks: [
