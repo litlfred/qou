@@ -1755,6 +1755,7 @@ import MathlibExt.PairTerms
 import MathlibExt.StrandsSplit
 import MathlibExt.StrandsMeet
 import MathlibExt.StrandsMeetExample
+import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeOfADual
