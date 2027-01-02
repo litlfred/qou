@@ -100,32 +100,33 @@ for n in (3, 4, 5):
 src = (pathlib.Path(__file__).parent / "d4_weight_two_three_check.py").read_text()
 ns = {}
 exec(src[: src.index("two = [")], ns)
-eps = sp.Symbol("eps")
 
 
-def second_order_trD4(cells, withc):
-    """Phase exp(i eps a) kept to second order; conj is eps-wise complex conjugation (a real)."""
-    faces, edges = ns["faces_of"](cells), None
+def quadratic_part(cells, withc):
+    """tr D^4 is computed in full as a Laurent polynomial in the unit phases u_e = exp(i a_e). A monomial with the
+    exponents n_e is exp(i n.a), and its part of degree two in a is -(n.a)^2 / 2, exactly."""
+    faces = ns["faces_of"](cells)
     edges = ns["edges_of"](faces)
-    V = list(range(5))
-    trunc = lambda e: sum(sp.expand(e).coeff(eps, n) * eps ** n for n in range(3))
-    ns["conj"] = lambda e: trunc(sp.sympify(e).subs(sp.I, -sp.I))
-    ui = {e: 1 + sp.I * eps * edge(*e) - eps ** 2 * edge(*e) ** 2 / 2 for e in edges}
-    D = ns["build"](V, edges, faces, cells if withc else [], ui)
-    D = D.applyfunc(trunc)
-    n = D.rows
-    M = [sp.Matrix(n, n, lambda r, c: D[r, c].coeff(eps, j)) for j in range(3)]
-    Q = [sum((M[i] * M[j - i] for i in range(j + 1)), sp.zeros(n, n)).applyfunc(sp.expand) for j in range(3)]
-    tr = lambda X, Y: sum(X[r, c] * Y[c, r] for r in range(n) for c in range(n))
-    return sp.expand(2 * tr(Q[0], Q[2]) + tr(Q[1], Q[1]))
+    u = {e: sp.Symbol(f"u{e[0]}{e[1]}") for e in edges}
+    flip = {x: 1 / x for x in u.values()}
+    ns["conj"] = lambda e: sp.expand(sp.sympify(e).subs(flip, simultaneous=True))
+    D = ns["build"](list(range(5)), edges, faces, cells if withc else [], u)
+    D2 = (D * D).applyfunc(sp.expand)
+    n = D2.rows
+    tr = sp.expand(sum(D2[r, c] * D2[c, r] for r in range(n) for c in range(n)))
+    total = 0
+    for mono, coef in tr.as_coefficients_dict().items():
+        powers = mono.as_powers_dict()
+        total -= sp.Rational(coef, 2) * sum(powers.get(u[e], 0) * edge(*e) for e in edges) ** 2
+    return sp.expand(total)
 
 
 two = [(0, 1, 2, 3), (0, 1, 2, 4)]
 three = [(0, 1, 3, 4), (0, 2, 3, 4), (1, 2, 3, 4)]
 outer = [t for t in itertools.combinations(range(5), 3) if t != (0, 1, 2) and not {3, 4} <= set(t)]
-print("3. quadratic part of tr D^4 (coefficient of eps^2), 2-3 move, new edge by least action")
+print("3. quadratic part of tr D^4, 2-3 move, new edge by least action")
 for withc in (False, True):
-    S2, S3 = second_order_trD4(two, withc), second_order_trD4(three, withc)
+    S2, S3 = quadratic_part(two, withc), quadratic_part(three, withc)
     gens = sorted((S2 + S3).free_symbols, key=str)
     m = least(S3, [edge(3, 4)])
     d = sp.symbols("d0:6")
