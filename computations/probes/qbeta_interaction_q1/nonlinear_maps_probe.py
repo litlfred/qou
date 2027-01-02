@@ -51,5 +51,7 @@ with mp.workdps(max(70, mp.mp.dps)):  # COMPUTE_DPS (qou_substrate.precision: 70
     out = {"description": "Addendum 4: arbitrary energy maps g(eps) for the one-sided nucleon-rule lepton factor.",
            "q0Anchor": "proton", "q0": mp.nstr(q0, 20), "eps_p": mp.nstr(eP, 20), "eps_n": mp.nstr(eN, 20),
            "f": mp.nstr(f, 20), "maps": rows, "checks": [{"check": d, "pass": bool(c)} for d, c in checks]}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
     atomic_write_json(Path(__file__).parent / "qbeta-one-sided-nonlinear-maps.witness.json", out, indent=2, ensure_ascii=True)
     sys.exit(0 if ok == len(checks) else 1)

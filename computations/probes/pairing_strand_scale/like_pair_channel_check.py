@@ -18,6 +18,9 @@ res = {'Ymax': {k: str(v) for k, v in ymax.items()}, 'contains_Y2': cands,
        'I_of_highest_weight': {k: str(F(p, 2)) for k, (p, q) in irreps.items()}}
 # irreps reaching Y=2: 27 (hw I=1) and 10bar (hw I=0); the 27 holds the 3 I=1 states, 10bar the I=0 state
 assert [k for k, v in cands.items() if v] == ['10bar', '27']
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'scriptFile': Path(__file__).name, **res}, "independent", 'exact Fraction group-theory count; reads no q0')
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="independent")
 with (_HERE / 'like_pair_channel.witness.json').open('w', encoding='utf-8') as _wf:
-    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **res}, "independent", 'exact Fraction group-theory count; reads no q0'), _wf, indent=1)
+    json.dump(_payload, _wf, indent=1)
 print(res)

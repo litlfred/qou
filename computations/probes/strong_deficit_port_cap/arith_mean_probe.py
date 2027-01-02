@@ -28,5 +28,7 @@ r = {"all": S.stats(out, "B")}
 for lo, hi in [(2, 16), (17, 56), (57, 150), (151, 400)]:
     r[f"{lo}-{hi}"] = S.stats([o for o in out if lo <= o["A"] <= hi], "B")
 print(S.pformat(r))
-S.atomic_write_json(os.path.join(HERE, "arith-mean-edge-cap.witness.json"), {
-    "description": __doc__, "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": r})
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"description": __doc__, "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": r}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+S.atomic_write_json(os.path.join(HERE, "arith-mean-edge-cap.witness.json"), _payload)

@@ -19,6 +19,9 @@ for k, b in L2.items():
 F = {'F1': 1+y11**2, 'F2': 1/(1-y11**2), 'F3': 2/(1+y2)}
 for k, v in F.items():
     out[k] = {'value': f(v), 'inside_1.026_1.093': bool(mpf('1.026') <= v <= mpf('1.093'))}
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / 'map.witness.json').open('w', encoding='utf-8') as _wf:
-    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)
 print(out)

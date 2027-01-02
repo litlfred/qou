@@ -58,9 +58,10 @@ two.
 
 Other patterns keep turning up under observation. Three colours mix to make
 white, and threes recur too insistently to be coincidence: three
-colours, three generations of matter, three-fold handedness. Later
-chapters trace these threes back to five strands split as three plus
-two ([colour strand count](#prop:split-bundle-five-unique)). Many
+colours, three generations of matter, three-fold handedness. In the
+Standard Model the three colours are the three states of a strand of
+degree three, and the three generations are an axiom
+([the Standard Model](#meqou-standard-model:def:standard-model)). Many
 observers share one world rather than each lighting up a private one.
 Things take up room, so the world has *volume*. Observers experience choosing
 what to look at and when; whether that reflects something in the
