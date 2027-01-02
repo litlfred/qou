@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:18:10Z",
- "generatedBy": "preview-index.yml run 53289717211",
+ "generatedAt": "2027-01-02T11:21:58Z",
+ "generatedBy": "preview-index.yml run 53290068748",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,30 +60,60 @@
  },
  "prs": [
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c904f4928b99eb68d5875f0376a9549f0f1e2c3a",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:17:38Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "2c9417567aef344671fa01941974262c097b5e47",
+   "head": "4640bff7b0a3b6efe81d0bf7d86a9a0c1b4c79ba",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T11:17:27Z",
+   "updatedAt": "2027-01-02T11:21:37Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22839,
+   "title": "beans: close qou-cojh and note qou-5lib after PR 22794",
+   "stage": "ready",
+   "labels": [],
+   "head": "c547c57c4adbf894987f4ef9ea3ff6b0b3edc918",
+   "branch": "claude/beans-close-observation-relabels-2027-01-02",
+   "updatedAt": "2027-01-02T11:21:04Z",
+   "createdAt": "2027-01-02T11:21:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "12f7ebfc795312b3c3d9fc90dba43994d82f4fa9",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:20:40Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22838,
+   "title": "The modular transform does not act on the Hecke parameter: a conjecture becomes a proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "71623af6031518f738ae735efc1bf1b1cbd1038d",
+   "branch": "claude/modular-law-hecke-parameter-2027-01-02",
+   "updatedAt": "2027-01-02T11:20:31Z",
+   "createdAt": "2027-01-02T11:20:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -155,38 +185,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22794,
-   "title": "Settle three observation conjectures: two definitions and a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "07d75e499ac6e811148f4fb9f5609611744d82c1",
-   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
-   "updatedAt": "2027-01-02T10:57:09Z",
-   "createdAt": "2027-01-02T10:03:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22819,
-   "title": "Correct ten fluid and gravity conjectures; prove four of them in narrowed form",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "44651c8f6249bf9fc0e2c10b82e259ba30ee76f9",
-   "branch": "claude/fluid-gravity-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:51:41Z",
-   "createdAt": "2027-01-02T10:36:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFvrentGZuPL8b8us6CxE8m"
    }
   },
   {
@@ -262,18 +260,6 @@
    }
   },
   {
-   "number": 22821,
-   "title": "Quantum Langlands dual proved; exceptional-divisor statement a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "4783d7a7d250865e58088ce06e62cb0d53a76506",
-   "branch": "claude/six-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:39:54Z",
-   "createdAt": "2027-01-02T10:39:54Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22807,
    "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
    "stage": "ready",
@@ -304,30 +290,6 @@
    }
   },
   {
-   "number": 22814,
-   "title": "Two paper pages on tensor powers with strands in both directions (qou-5dio, group 4)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a20bf51b6cf11870334b54b3027c3b9ebc7d36ca",
-   "branch": "claude/braids-knots-kg-backfill-4-2027-01-02",
-   "updatedAt": "2027-01-02T10:33:01Z",
-   "createdAt": "2027-01-02T10:33:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22806,
-   "title": "Restate the vertex-algebra presentations: braid part proved, conjectures narrowed",
-   "stage": "ready",
-   "labels": [],
-   "head": "3cc43475cc269d01812e6c4d7f35f58013b5c9ec",
-   "branch": "claude/vertex-algebra-restate-2027-01-02",
-   "updatedAt": "2027-01-02T10:20:13Z",
-   "createdAt": "2027-01-02T10:20:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22776,
    "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
    "stage": "draft",
@@ -338,21 +300,6 @@
    "createdAt": "2027-01-02T09:34:51Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22800,
-   "title": "Link diagrams with strands of any degree, octahedron edges, and finite colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "d3773c5726d7be45d0910b7b6f1ba5d49fcd0c6b",
-   "branch": "claude/link-diagram-last-gaps-2027-01-02",
-   "updatedAt": "2027-01-02T10:12:20Z",
-   "createdAt": "2027-01-02T10:12:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
   },
   {
    "number": 22560,
