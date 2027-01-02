@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/droplet-skin-ratio-free",
+    "path": "folio/meqou-standard-model/nuclear-interactions/droplet-skin-ratio-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "caa25a300004",
+          "ts": "2dc8c94dda43",
+          "lean": "d18263be354f",
+          "lean_statement": "166ffaf3776a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a415922fe4d565ba3d81d7dbe5c3ce9dd6678c0",
+        "evidence": "Independent review 2027-01-02, two rounds: items 1 and 2 match skin_split_identity, skin_split_min, skin_split_attained and skin_ratio_free with denominators cleared; each step of the proof is right. Literature was not checked by the reviewer."
+      }
+    ]
+  }
+}
