@@ -20,3 +20,5 @@ Group 2 (2027-01-02, PR 22737, on top of PR 22730): jones-value-of-a-link-at-i, 
 Group 3 (2027-01-02, PR 22743, on top of PR 22737; PR 22730 merged): young-symmetrisers-over-any-ring, bruhat-order-by-ranks, hecke-families-are-rigid, hook-sum-and-squared-contents. 19 supporting files labelled internal.
 
 2027-01-02, group 4: PR #22746 (ready), 3 results: prop:hecke-basis-for-every-coxeter-group, prop:markov-trace-positive-window, prop:dominance-is-the-bruhat-order. 13 internal labels, 133 stale lines of import shims refreshed. Groups 2 and 3 (#22737, #22743) are merged. About 290 files of this topic still have no label.
+
+2027-01-02, group 5: PR #22747 (ready, on top of #22746), 3 results: prop:temperley-lieb-crossing-is-the-r-matrix, prop:tensor-powers-split-into-jones-wenzl-summands, prop:hecke-elements-modulo-h. 178 internal labels. 171 files of this topic still have no label. Candidates: HeckeLanglandsDual, LinkDiagramMarkov, LengthAdditive, HeckeSymmetricAlgebra, MonotoneWordTraceFactorizes, MarkovTraceRadical, Specht* (absolute irreducibility, multiplicities).
