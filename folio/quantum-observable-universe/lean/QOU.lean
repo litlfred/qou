@@ -6222,6 +6222,8 @@ import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
 import QOU.Nuclear.OrientedCyclePortUse
 import QOU.Nuclear.OtsukaMonopoleTensor
+import QOU.Nuclear.PackedHopBound
+import QOU.Nuclear.PackedNoFermiLadder
 import QOU.Nuclear.PairActivation
 import QOU.Nuclear.PairClassEnergyRing
 import QOU.Nuclear.PairClosure27
