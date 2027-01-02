@@ -22,7 +22,8 @@ and cups.
   has no weight of its own.
 * `arc_energy_label_symmetric`: at `q = 1` the braiding is the flip and the
   arc weight is `1`, so the states of a closure are the labellings fixed by
-  the braid's permutation. On any set of states that is kept by renaming the
+  the braid's permutation (read off the state sum by hand, and taken as a
+  definition here). On any set of states that is kept by renaming the
   labels, an energy `f` given to each arc by its label adds up, over the
   states, to `n * (mean of f) * (number of states)`. It depends on the braid
   only through the number of states, never on which arc or which word.
@@ -120,7 +121,9 @@ theorem arc_energy_label_symmetric {n d : ℕ} {S : Finset (Fin n → Fin d)}
   ring
 
 /-- The states of a closure at `q = 1`: the labellings fixed by the braid's
-permutation (each component carries one label). -/
+permutation (each component carries one label). This set is read off the
+state sum by hand (at `q = 1` the braiding is the flip); here it is taken as
+the definition, not derived from the braiding. -/
 def fixedLabellings {n : ℕ} (d : ℕ) (π : Equiv.Perm (Fin n)) : Finset (Fin n → Fin d) :=
   Finset.univ.filter fun s => s ∘ π = s
 
