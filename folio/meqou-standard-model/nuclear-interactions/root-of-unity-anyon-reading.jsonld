@@ -15,7 +15,7 @@
   "title": "Reading: the truncated category's simple objects as the aether's non-abelian anyons",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-root-of-unity-mtc-truncation",
-    "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether"
+    "papers/meqou-standard-model/blocks/rem-hecke-anyonic-aether"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-root-of-unity-mtc-truncation",
   "cites": [

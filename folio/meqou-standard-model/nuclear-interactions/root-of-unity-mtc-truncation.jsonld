@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "At a root of unity, the Hecke simples are labelled by restricted partitions and the truncated $U_q(\\mathfrak{sl}_2)$ category is a ribbon fusion category",
   "uses": [
+    "papers/meqou-standard-model/blocks/rem-hecke-anyonic-aether",
     "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
     "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-modular",
     "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-verlinde",
