@@ -3,7 +3,7 @@ import Mathlib.Data.ZMod.Basic
 /-!
 # The Kummer level of the NS obstruction, without a hypothesis that assumes it
 
-Milestone b9cj, lot `qou-f7lt`; block `conj:ns-kummer-specialisation`.
+Milestone b9cj, lot `qou-f7lt`; block `prop:ns-kummer-specialisation`.
 
 The block's cohomological input is textbook: on a closed oriented surface
 `S`, the Kummer sequence `1 → μ_n → 𝔾_m → 𝔾_m → 1` gives
