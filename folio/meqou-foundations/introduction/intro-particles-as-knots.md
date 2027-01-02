@@ -1,8 +1,10 @@
 The state space on which all of this lives is not free to take any
 shape. It is a compact Riemann surface, and its Euler characteristic
-$\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the
-foundational chapters force $g \geq 1$; the *:refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition}*
-$\chi = -6$ fixes $g = 4$. Among the universes satisfying that
+$\chi = 2 - 2g$ records its genus $g$. The axioms leave $g$ free: asking for a
+nonzero lifting obstruction excludes only $g = 1$
+([steps 4 and 5 of the chain](#meqou-geometry-and-mass:ex:chi-minus-six-derivation)).
+The *:refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition}*
+$\chi = -6$, which is a choice, fixes $g = 4$. Among the universes satisfying that
 condition whose surface carries a faithful action of the symmetric
 group $S_5$, the surface is always Bring's curve of genus four, whose
 automorphism group is $S_5$
