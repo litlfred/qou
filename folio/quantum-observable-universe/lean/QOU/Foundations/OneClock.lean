@@ -24,6 +24,7 @@ Here `t` is an automorphism of the identity functor.
 * `bound_clocks`: three strands bound by their crossing scales stay bound under `a`, `b`, `l` turns
   only if `v ^ (2 (a - l)) = 1` and `w ^ (2 (b - l)) = 1`.
 * `bound_one_clock`: so `a = b = l` when neither scale has finite order.
+* `one_clock`: all items of `prop:one-clock` in one statement.
 -/
 
 open CategoryTheory MonoidalCategory BraidedCategory MathlibExt MathlibExt.CategoricalTime
@@ -194,5 +195,35 @@ theorem bound_one_clock {v w μ s : G} {x y : ℤ} (hv : v * μ ^ (y * y) = s)
   omega
 
 end Bound
+
+/-- Every item of `prop:one-clock`, for one category `C` with an automorphism `t` of its identity
+functor, and one commutative group `G` of units. -/
+theorem one_clock {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+    [BalancedCategory C] (t : Aut (𝟭 C)) {G : Type*} [CommGroup G] :
+    (∀ (n : ℤ) (X Y : C),
+      evalAt (X ⊗ Y) t = meetingAut X Y ^ n * sideBySide X Y (evalAt X t, evalAt Y t) ↔
+        evalAt (X ⊗ Y) t * (turns n (X ⊗ Y))⁻¹ =
+          sideBySide X Y (evalAt X t * (turns n X)⁻¹, evalAt Y t * (turns n Y)⁻¹)) ∧
+    (∀ (a b k : ℤ) (V W : C),
+      evalAt (V ⊗ V) t = meetingAut V V ^ a * sideBySide V V (evalAt V t, evalAt V t) →
+      evalAt (W ⊗ W) t = meetingAut W W ^ b * sideBySide W W (evalAt W t, evalAt W t) →
+      evalAt ((V ⊗ V) ⊗ W) t =
+        meetingAut (V ⊗ V) W ^ k * sideBySide (V ⊗ V) W (evalAt (V ⊗ V) t, evalAt W t) →
+      evalAt ((W ⊗ W) ⊗ V) t =
+        meetingAut (W ⊗ W) V ^ k * sideBySide (W ⊗ W) V (evalAt (W ⊗ W) t, evalAt V t) →
+      (∀ n : ℤ, Commute (sideBySide (V ⊗ V) W (meetingAut V V ^ n, 1)) (meetingLast V V W) →
+        n = 0) →
+      (∀ n : ℤ, Commute (sideBySide (W ⊗ W) V (meetingAut W W ^ n, 1)) (meetingLast W W V) →
+        n = 0) → a = k ∧ b = k) ∧
+    (∀ (v w μ s : G) (x y a b l : ℤ), v * μ ^ (y * y) = s → w * μ ^ (x * x) = s →
+      μ ^ (2 * (x * y)) = s ^ (2 : ℤ) →
+      v ^ (2 * a) * μ ^ (2 * (y * y) * l) = μ ^ (2 * (x * y) * l) →
+      w ^ (2 * b) * μ ^ (2 * (x * x) * l) = μ ^ (2 * (x * y) * l) →
+      (v ^ (2 * (a - l)) = 1 ∧ w ^ (2 * (b - l)) = 1) ∧
+        ((∀ n : ℤ, v ^ n = 1 → n = 0) → (∀ n : ℤ, w ^ n = 1 → n = 0) → a = l ∧ b = l)) :=
+  ⟨product_rule_iff t, fun a b k V W ha hb hv hw fv fw =>
+      force_one_number t a b k V W ha hb hv hw fv fw,
+    fun _ _ _ _ _ _ _ _ _ hv hw hm ha hb =>
+      ⟨bound_clocks hv hw hm ha hb, bound_one_clock hv hw hm ha hb⟩⟩
 
 end QOU.Foundations.OneClock

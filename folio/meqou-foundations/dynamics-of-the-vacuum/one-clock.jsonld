@@ -31,7 +31,7 @@
     "line",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.Foundations.OneClock",
+  "leanRef": "qou:QOU.Foundations.OneClock.one_clock",
   "text": "one-clock.md",
   "provenance": "authored"
 }
