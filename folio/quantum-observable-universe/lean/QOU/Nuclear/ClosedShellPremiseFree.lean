@@ -74,7 +74,7 @@ theorem mean_primitive (x : R) :
   rw [shell_band]
   simp only [derivative_add, derivative_C_mul_X_pow]
   simp only [Nat.cast_ofNat, C_add, C_sub, C_mul, C_neg, C_pow, C_ofNat, Nat.add_one_sub_one,
-    Nat.reduceSub, pow_one]
+    pow_one]
   ring
 
 /-- The sum of the shell energy over the shell. In the units of `shellEnergy` and `number` (`12 · 3`)
