@@ -12,7 +12,7 @@
   ],
   "label": "prf:state-sum-degree",
   "kind": "proof",
-  "title": "Proof that the degree of isospin times spin counts crossings",
+  "title": "Proof that the degree of isospin times spin counts crossings for adequate diagrams",
   "uses": [
     "papers/meqou-foundations/blocks/prop-state-sum-degree"
   ],

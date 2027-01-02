@@ -12,10 +12,12 @@
   ],
   "label": "prop:state-sum-degree",
   "kind": "proposition",
-  "title": "The degree of isospin times spin counts crossings",
+  "title": "The degree of isospin times spin counts crossings for adequate diagrams",
   "uses": [
     "papers/meqou-foundations/blocks/def-dequantised-action",
-    "papers/meqou-foundations/blocks/prop-kauffman-crossing",
+    "papers/meqou-foundations/blocks/thm-kauffman-crossing",
+    "papers/meqou-foundations/blocks/prop-least-action-principle",
+    "papers/meqou-foundations/blocks/prop-alternating-word-degree",
     "papers/meqou-standard-model/blocks/def-quark-spin"
   ],
   "proofs": [
