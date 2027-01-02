@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:24:20Z",
- "generatedBy": "preview-index.yml run 53323894507",
+ "generatedAt": "2027-01-02T16:27:24Z",
+ "generatedBy": "preview-index.yml run 53324435380",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,116 @@
  },
  "prs": [
   {
-   "number": 22935,
-   "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
-   "stage": "ready",
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "2f8410f2d0da205d701b0bee1dbe7a0c9ada0279",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2027-01-02T16:27:07Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "fa4011fde4a70fa9b992b31ef095b4d8c9aca5bd",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2027-01-02T16:26:51Z",
+   "createdAt": "2026-12-28T18:56:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   },
+   "preview": "claude-project-thread-ll301m"
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
    "labels": [],
-   "head": "afcd3c3025794df9d32fcbb8f0ea59d6acf20cf6",
-   "branch": "claude/tannaka-krein-premises-2027-01-02",
-   "updatedAt": "2027-01-02T16:23:50Z",
-   "createdAt": "2027-01-02T15:55:39Z",
+   "head": "1852548ed0298cea24078568c729ec2a6f836835",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-02T16:26:38Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22955,
+   "title": "Vacuum loop round the charge line: the square is right, the cost is refuted (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3a1a5248ee5da2e7127118071d1864b17f33a4be",
+   "branch": "claude/vacuum-loop-on-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T16:25:51Z",
+   "createdAt": "2027-01-02T16:25:51Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22954,
+   "title": "Volume 1: a closing chapter, Information",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "b04eac1da248985768f5ed769e322be185ca9757",
+   "branch": "claude/information-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T16:25:41Z",
+   "createdAt": "2027-01-02T16:25:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22953,
+   "title": "The diagram fold does not separate matter from antimatter",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "60bb19ab4fd908fc22126e9b10dbc21fcde52bfe",
+   "branch": "claude/fold-positron-and-proton",
+   "updatedAt": "2027-01-02T16:25:32Z",
+   "createdAt": "2027-01-02T16:25:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 22951,
+   "title": "lean(base-ring): Wave 22 \u2014 generalize 16 core modules to [CommRing] (323 \u2192 339 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ceb6b05c8b0526d6f54834ab0882277bbfdd6747",
+   "branch": "claude/base-ring-wave-22-2027-01-02",
+   "updatedAt": "2027-01-02T16:24:41Z",
+   "createdAt": "2027-01-02T16:24:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 21350,
@@ -172,39 +272,6 @@
    "createdAt": "2027-01-02T16:19:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21378,
-   "title": "Define the photon as a natural operator, with chart forms in one section",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "8913a63203c59de68a560afd299cd787bf3d8009",
-   "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2027-01-02T16:19:09Z",
-   "createdAt": "2026-12-28T18:56:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
-   },
-   "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 22936,
-   "title": "The nuclear section on shell closure closes (eleventh cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ab4cf5f6a9bd0febcf1b4c25c96825a9e4176bcf",
-   "branch": "claude/close-shell-closure-section-2027-01-02",
-   "updatedAt": "2027-01-02T16:18:48Z",
-   "createdAt": "2027-01-02T15:56:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
   },
   {
    "number": 22945,
@@ -477,24 +544,6 @@
    "preview": "claude-project-thread-dhqf0z"
   },
   {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "e2441b845437c5390907ba267d62237b7bab3aac",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2027-01-02T00:58:19Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
-  },
-  {
    "number": 21508,
    "title": "Page: clock version of Huygens for the q-spiral",
    "stage": "draft",
@@ -522,21 +571,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "752555cf3895c6410aa9c9ef34fecf49680c894b",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T23:16:36Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
