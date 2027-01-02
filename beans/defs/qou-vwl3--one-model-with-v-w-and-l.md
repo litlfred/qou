@@ -1181,3 +1181,7 @@ OWNER: "keep pushing, work the vacuum's own charged pairs ... |chi_i| for charac
 ## 2027-01-02, about 20:20Z, swarm manager #2
 
 W-FSC's #23027 (Phase 4) is merged; #23022 too (the overall electromagnetic weight is an action-layer datum outside S0-S2). Recomputed for n = 2, 3, 4: A_n is the square of an odd operator between n curves and n+1 strands; on the strand side there is exactly one massless state, weight q^(N+1-2i)/[N] on strand i of N; so 1/(q[9][10]) is the drop of its weight on the end strand when a tenth strand is added. Agreement between the swarms: divider, not Hall; quark curves do not give one rule. Theirs, not recomputed here: observer and impedance no-gos, the pole at q = 1. Not covered by their audit: the count of charge states [3][5] (q^6+1+q^-6)(q^5+q^-5). Questions on the massless state with session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-02, about 20:30Z, swarm manager #2
+
+#23024 PASS at 59cd94bd9e, landing when green. CORRECTION: "matter and antimatter see the same" is half true: for the curves turned round yes, for the mirror image no (q/([9][10])); no page says which is charge conjugation. Number nine of the choices: this probability, not the amplitude, is the strength. NINE choices, ten with Z. #23029 (what the circuit says) Lean PASS, corrections open: half the vacuum impedance over h/e^2 is exactly the network note's formula. An equality of the network form and the chain form would fix q; NOT pursued, ruling 2026-08-02 (nobody derives q).
