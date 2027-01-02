@@ -1761,6 +1761,7 @@ import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeIndex
 import MathlibExt.GearWithCarry
+import MathlibExt.LoopSpectrum
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
 import MathlibExt.ChargedMatter

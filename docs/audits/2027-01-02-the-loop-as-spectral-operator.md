@@ -18,3 +18,65 @@ Reading under test (swarm manager): the operator is one strand V carried round a
 *Derived* needs all five. If S1 to S3 hold and S4 or S5 fails: *selected*.
 
 Known before this commit: the formulas in the reading above, and the identity [n+1]^2 - [n][n+2] = 1.
+
+The rules were committed in d87c905fa5.
+
+## 2. Answer
+
+**The owner is right: there is such an operator, and it is already in the book.** On the quantum sphere the operator L = X_+ X_- has the levels
+
+> L_n = q [n][n+1], n = 0, 1, 2, ...
+
+So 1/alpha = q [9][10] is exactly **the level 9 of L**. The factor q and the pair come together, from one operator, with its normalisation fixed on other pages and for other reasons.
+
+**Verdict: selected.** S1, S2 and S3 hold. S5 fails: nothing picks the level 9. S4 fails as written, but is no longer needed: one level of L already contains q.
+This is the first source for the factor q that I found. What remains is one number, 9, and the reason why the coupling is the inverse of one level.
+
+I found no page or note that connects L with the fine structure constant (text search).
+
+## 3. The operator in the book (S1 holds)
+
+- **Where.** The functions on the sphere S^2 = SU(2)/T are K[z] with z = b g. L = X_+ X_- acts on them. Its eigenfunctions are the little q-Jacobi polynomials, one for each n (**Lean** `Lp_jacobiPoly` in `CompactQuantumMetrics/OqSU2LittleQJacobiBasis.lean`, every commutative ring).
+- **The level** is defined there as [n]_(q^-2) [n+1]_(q^2). This equals q [n][n+1]: stated in `thm:frobenius-euler-polyjets-q-perturbations`, and now in **Lean** for every n and every commutative ring, `MathlibExt.LoopSpectrum.sphere_level`.
+- At q = 1 it is n(n+1), the Laplace operator of the ordinary sphere. A function of level n is a function of the direction of degree n. This is the "lens" of the earlier note, now with the factor q.
+
+**The loop is the same operator without q.** One strand V carried round a body of spin l and closed has the value q^(2l+1) + q^(-2l-1). Minus its value on nothing this is (q - 1/q)^2 [l][l+1] (**Lean** `loop_sub`). The loop is symmetric under q -> 1/q, and L is not.
+
+## 4. Where the factor q comes from, and what is a choice in it
+
+X_+ and X_- do not commute. On the sphere X_- X_+ = q^-2 X_+ X_- (from **Lean** `comm_rel` in `q_ns_spin_chain.lean`, when 1 - q^-2 is no zero divisor, since the twist is trivial there). So:
+
+| Order | Level n |
+|---|---|
+| X_+ X_- (the L of the book) | q [n][n+1] |
+| X_- X_+ | q^-1 [n][n+1] |
+| loop, symmetric | [n][n+1], up to (q - 1/q)^2 |
+
+The factor q is the trace of this order, a direction. The book fixed the order X_+ X_- before this question. It is still a choice, and the scale is the one in which X_+ and X_- send generators to generators with coefficient 1.
+
+## 5. The principle of the owner (S2 holds)
+
+The loop sees the spin of a body and not its inside: it is one number on each simple body, whatever the strands in it. So nothing here counts quarks, and a level n is not a number of strands.
+
+*Two labels.* For the loop and for L, n is a spin: 2n strands and 2n + 1 states, so 18 strands and 19 states for n = 9. In the cup and cap symbol 1/([n][n+1]), n is a number of strands: 9 and 8. These are different bodies with the same number.
+
+## 6. The sum over all levels (S3 holds, S4 fails)
+
+- 1/([1][2]) + ... + 1/([N][N+1]) = [N]/[N+1] (**Lean** `sum_inv`). It misses 1/q by q^-(N+1)/[N+1] (**Lean** `tail`). For real q > 1 this rest goes to 0, so the whole sum is 1/q. For q < 1 it is q.
+- So the sum of the inverses is finite for q not 1, and it is 1 at q = 1.
+- **Sum times level 9** is 1/(q [9][10]) for q > 1. I found no process in the book that multiplies the sum by one level. The natural quantity is the *share* of a level, which divides by the sum: q/([9][10]) for q > 1. That has the factor on the wrong side.
+- With L itself the question does not arise: 1/L_9 = 1/(q [9][10]).
+
+## 7. What is open
+
+1. **The level 9.** All n are levels. The earlier notes found no reason for 9: not the quarks, not the clock, not the free bodies. In this picture the question is: which function of the direction does a coupling measure, and why of degree 9?
+2. **One level.** A propagator sums over all levels. Why only one counts is open. By the last note, a full average would remove n.
+3. **Which sphere.** L acts on the sphere of the group of the weak strand. Why this is the electric coupling is open.
+4. **The order** X_+ X_-, see section 4.
+
+*A possible test for 1:* degree 9 is the first function that changes sign under all nine mirrors of a tetrahedron with its mirror image (first note, section 5). If the book gives a reason for that figure, sections 3 and 4 would supply the rest. At present it gives none.
+
+## 8. Limits
+
+Lean: `MathlibExt/LoopSpectrum.lean`, commutative rings, no `sorry`. Script: `scripts/loop_spectrum_check.py`, exact. By hand: the value of the loop, the two limits, and X_- X_+ from the cited relation. Read, not rebuilt: the three files of the corpus named above.
+Literature: little q-Jacobi polynomials on SU_q(2): Koornwinder; Podles for the quantum spheres. From memory and from the corpus.
