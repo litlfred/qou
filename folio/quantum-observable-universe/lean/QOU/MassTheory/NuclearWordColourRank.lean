@@ -6,7 +6,7 @@ import QOU.MassTheory.NucleonCover
 
 Let `W` be the canonical nuclear word of `A ≥ 1` nucleons with the averaged letters resolved to one
 sign. `exists_coloring_of_rank`: the closure of `W` has a core colouring in a group `Γ` such that
-every finite set of colours from which all colours of the strands follow, by the rule
+every finite family of colours from which all colours of the strands follow, by the rule
 `(x, y) ↦ x y⁻¹ x` of the crossings, has at least `2A + 1` elements.
 
 **What it gives for the bridge number.** In a position of the link with `m` bridges the colours of
@@ -173,9 +173,9 @@ lemma IsColoring.map {Δ : Type} [Group Δ] {w : List (ℕ × Bool)} {T : Γ × 
 
 /-! ### Ranks -/
 
-/-- Every finite generating set has at least `n` elements. -/
+/-- Every finite generating family has at least `n` elements. -/
 def NeedsGenerators (Γ : Type) [Group Γ] (n : ℕ) : Prop :=
-  ∀ S : Finset Γ, closure (S : Set Γ) = ⊤ → n ≤ S.card
+  ∀ S : Multiset Γ, closure {g | g ∈ S} = ⊤ → n ≤ S.card
 
 lemma NeedsGenerators.coprod {Δ : Type} [Group Δ] {m n : ℕ} (h : NeedsGenerators Γ m)
     (h' : NeedsGenerators Δ n) : NeedsGenerators (Coprod Γ Δ) (m + n) := fun S hS => by
@@ -185,11 +185,14 @@ lemma NeedsGenerators.coprod {Δ : Type} [Group Δ] {m n : ℕ} (h : NeedsGenera
 /-- A group with two elements that do not commute needs two generators. -/
 lemma needsGenerators_two {x y : Γ} (h : x * y ≠ y * x) : NeedsGenerators Γ 2 := fun S hS => by
   by_contra! hc
-  have hs := Finset.card_le_one.mp (show S.card ≤ 1 by omega)
-  have hcomm : (S : Set Γ).Pairwise Commute := fun a ha b hb hne => absurd (hs a ha b hb) hne
+  have hs : ∀ a ∈ S, ∀ b ∈ S, a = b := fun a ha b hb => by
+    have h0 : 0 < S.card := Multiset.card_pos_iff_exists_mem.mpr ⟨a, ha⟩
+    obtain ⟨g, rfl⟩ := Multiset.card_eq_one.mp (show S.card = 1 by omega)
+    rw [Multiset.mem_singleton.mp ha, Multiset.mem_singleton.mp hb]
+  have hcomm : {g | g ∈ S}.Pairwise Commute := fun a ha b hb hne => absurd (hs a ha b hb) hne
   have := Subgroup.isMulCommutative_closure hcomm
-  have hx : x ∈ closure (S : Set Γ) := hS ▸ mem_top x
-  have hy : y ∈ closure (S : Set Γ) := hS ▸ mem_top y
+  have hx : x ∈ closure {g | g ∈ S} := hS ▸ mem_top x
+  have hy : y ∈ closure {g | g ∈ S} := hS ▸ mem_top y
   exact h (congrArg Subtype.val (this.is_comm.comm ⟨x, hx⟩ ⟨y, hy⟩))
 
 /-- **The colouring of one block**, with first colour `1` and in the group that the colours
@@ -293,40 +296,35 @@ lemma Follows.mem_closure {C : Set Γ} {c x : Γ} (h : Follows C x) :
 /-- **The closure of the canonical nuclear word of `A` nucleons needs `2A + 1` colours.** -/
 theorem exists_coloring_of_rank (a : Bool) (fs : List Flavour) (hfs : fs ≠ []) :
     ∃ (Γ : Type) (_ : Group Γ) (t : ℕ → Γ), IsWordColoring (resolvedWord a fs) t ∧
-      ∀ C : Finset Γ, (∀ p < 3 * fs.length, Follows (C : Set Γ) (t p)) →
+      ∀ C : Multiset Γ, (∀ p < 3 * fs.length, Follows {g | g ∈ C} (t p)) →
         2 * fs.length + 1 ≤ C.card := by
-  classical
   obtain ⟨Γ, _, t, h0, hn, hgen, h1, h2⟩ := exists_chain_coloring a fs
   refine ⟨Γ, _, t, isWordColoring_of_blocks a t fs h1 h2, fun C hC => ?_⟩
   have hpos : 0 < fs.length := List.length_pos_iff.mpr hfs
-  have hne : C.Nonempty := by
-    by_contra hc
-    rw [Finset.not_nonempty_iff_eq_empty] at hc
-    subst hc
-    have : ∀ x : Γ, ¬ Follows ((∅ : Finset Γ) : Set Γ) x := fun x h => by
+  obtain ⟨c, hc⟩ : ∃ c, c ∈ C := by
+    have : ∀ x : Γ, Follows {g | g ∈ C} x → ∃ c, c ∈ C := fun x h => by
       induction h with
-      | mem h => simp at h
+      | mem h => exact ⟨_, h⟩
       | cross _ _ h _ => exact h
     exact this _ (hC 0 (by omega))
-  obtain ⟨c, hc⟩ := hne
-  let S : Finset Γ := (C.erase c).image fun y => c⁻¹ * y
-  have hS : closure (S : Set Γ) = ⊤ := by
-    have hle : closure ((fun y => c⁻¹ * y) '' (C : Set Γ)) ≤ closure (S : Set Γ) := by
+  obtain ⟨C, rfl⟩ := Multiset.exists_cons_of_mem hc
+  have hS : closure {g | g ∈ C.map fun y => c⁻¹ * y} = ⊤ := by
+    have hle : closure ((fun y => c⁻¹ * y) '' {g | g ∈ c ::ₘ C}) ≤
+        closure {g | g ∈ C.map fun y => c⁻¹ * y} := by
       refine (closure_le _).mpr ?_
       rintro _ ⟨y, hy, rfl⟩
-      by_cases h : y = c
-      · subst h; simp
-      · exact subset_closure (by
-          exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨y, Finset.mem_erase.mpr ⟨h, hy⟩, rfl⟩))
-    have hq : ∀ p < 3 * fs.length, c⁻¹ * t p ∈ closure (S : Set Γ) := fun p hp =>
-      hle (hC p hp).mem_closure
-    have hc' : c⁻¹ ∈ closure (S : Set Γ) := by simpa [h0] using hq 0 (by omega)
+      rcases Multiset.mem_cons.mp hy with rfl | hy
+      · simp
+      · exact subset_closure (Multiset.mem_map.mpr ⟨y, hy, rfl⟩)
+    have hq : ∀ p < 3 * fs.length, c⁻¹ * t p ∈ closure {g | g ∈ C.map fun y => c⁻¹ * y} :=
+      fun p hp => hle (hC p hp).mem_closure
+    have hc' : c⁻¹ ∈ closure {g | g ∈ C.map fun y => c⁻¹ * y} := by simpa [h0] using hq 0 (by omega)
     refine eq_top_iff.mpr (hgen ▸ (closure_le _).mpr ?_)
     rintro _ ⟨p, hp, rfl⟩
     exact (Subgroup.mul_mem_cancel_left _ hc').mp (hq p hp)
-  have h3 := hn S hS
-  have h4 : S.card ≤ (C.erase c).card := Finset.card_image_le
-  have h5 := Finset.card_erase_add_one hc
+  have h3 := hn _ hS
+  rw [Multiset.card_map] at h3
+  rw [Multiset.card_cons]
   omega
 
 end QOU.MassTheory.NuclearWordColourRank

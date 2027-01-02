@@ -59,11 +59,11 @@ theorem isCoveringMapOn_root : IsCoveringMapOn rootProj {z | Δ z ≠ 0} := by
   have hmem : e₀.1 ∈ Φ.source := hF.contDiffAt.mem_toOpenPartialHomeomorph_source hd one_ne_zero
   have hinv : ∀ z, ((0 : ℂ), z) ∈ Φ.target → F (Φ.symm (0, z)) = (0, z) := fun z hz =>
     Φ.right_inv hz
-  classical
-  let inv : ℂ → Curve := fun z =>
-    if h : ((0 : ℂ), z) ∈ Φ.target then ⟨Φ.symm (0, z), congrArg Prod.fst (hinv z h)⟩ else e₀
-  have hinv' : ∀ z, ((0 : ℂ), z) ∈ Φ.target → (inv z).1 = Φ.symm (0, z) := fun z hz => by
-    simp only [inv, dite_eq_left hz]
+  have hex : ∀ z, ∃ e : Curve, ((0 : ℂ), z) ∈ Φ.target → e.1 = Φ.symm (0, z) := fun z => by
+    by_cases h : ((0 : ℂ), z) ∈ Φ.target
+    · exact ⟨⟨Φ.symm (0, z), congrArg Prod.fst (hinv z h)⟩, fun _ => rfl⟩
+    · exact ⟨e₀, fun h' => absurd h' h⟩
+  choose inv hinv' using hex
   have hFe : ∀ e : Curve, F e.1 = (0, e.1.2) := fun e => Prod.ext e.2 rfl
   refine ⟨{ toFun := fun e => e.1.2
             invFun := inv

@@ -4,8 +4,12 @@ export default proposition({
   label: "prop:hecke-monodromy-step-two",
   renamedFrom: ["conj:hecke-monodromy-step-two"],
   title: "A flat connection on the complement of the discriminant of the colour cubic with Hecke monodromy",
-  provedIn: { cite: "kohno1987", locator: "Theorem 1.2.8 and Remark 1.3.14 for the Knizhnik-Zamolodchikov connection; the pull-back is argued in the text" },
-  tracking: ["qou-kz31"],
+  lean: {
+    ref: "qou:QOU.Mass.RootHalfTurn.hecke_monodromy",
+    sorryFree: true,
+    validation: "not_checked",
+  },
+  proofs: ["prf:hecke-monodromy-step-two"],
   computation: {
     engine: "python",
     script: "computations/probes/colour_cubic_branch_monodromy_probe.py",
@@ -23,6 +27,7 @@ export default proposition({
     "kz-connection",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Cited proposition to proved proposition: Lean QOU/Transcendental/MassTheory/RootHalfTurn/HeckeMonodromy.lean proves the whole statement, for every representation of the symmetric group on three letters in a complete normed algebra and every complex coupling; axioms propext, Classical.choice, Quot.sound. New proof block prf:hecke-monodromy-step-two (bean qou-kz31). The statement and all numbers are unchanged." },
     { kind: "status", date: "2027-01-02", body: "Conjecture to cited proposition and definition. The Knizhnik–Zamolodchikov connection on three points, pulled back along the roots of the colour cubic, has the monodromy the conjecture asked for, for three strands (Kohno 1987, Theorem 1.2.8 and Remark 1.3.14; Drinfeld 1990). That the aether connection is this one is a choice and moved to def:aether-connection-three-strands. The statement for all strand numbers is dropped: three roots give three strands. The remark that the periods of the family do not supply the deformation moved to that definition as well (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): exactly as an instance of `QOU.Mass.KZPullbackGenerators` is on the other." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (probe `colour_cubic_abelian_twist_holonomy_probe`, 8/8)" },
