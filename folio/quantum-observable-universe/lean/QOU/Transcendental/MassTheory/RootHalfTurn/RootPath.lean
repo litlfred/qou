@@ -26,7 +26,7 @@ theorem exists_root_path {z₀ : ℂ} (hz : Δ z₀ = 0) :
       ‖cfg p 1 - cfg p 0‖ ≤ C * ε ∧ ∀ (t : unitInterval) (X : ℂ),
         P X (z₀ + ε ^ 2 * exp (2 * Real.pi * I * (t : ℝ))) =
           (X - cfg (r t) 0) * (X - cfg (r t) 1) * (X - cfg (r t) 2) := by
-  obtain ⟨x₀, h₀, h₁⟩ := exists_critical hz
+  obtain ⟨x₀, h₀, h₁⟩ := exists_critical (fun p _ hp => IsAlgClosed.exists_root p hp) hz
   obtain ⟨y, R, hR, hy0, hyc, hyP⟩ := exists_local_root h₀ h₁
   have ha : -(3 * x₀ + z₀ + 1) ≠ 0 := by
     have := (morse_branch_point x₀ z₀ h₀ h₁).1

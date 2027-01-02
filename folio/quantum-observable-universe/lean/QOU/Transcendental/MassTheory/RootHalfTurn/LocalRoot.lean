@@ -21,7 +21,10 @@ open QOU.Mass.ColourCubicRoots QOU.Brings.ColourCubicMorse Filter Topology
 theorem exists_local_root {x₀ z₀ : ℂ} (h₀ : P x₀ z₀ = 0) (h₁ : PX x₀ z₀ = 0) :
     ∃ (y : ℂ → ℂ) (R : ℝ), 0 < R ∧ y 0 ≠ 0 ∧ ContinuousOn y (Metric.ball 0 R) ∧
       ∀ w ∈ Metric.ball (0 : ℂ) R, P (x₀ + w * y w) (z₀ + w ^ 2) = 0 := by
-  obtain ⟨y₀, hy₀, hF, hd⟩ := exists_blowUp_root h₀ h₁
+  have ha : 3 * x₀ + z₀ + 1 ≠ 0 := fun h =>
+    (morse_branch_point x₀ z₀ h₀ h₁).1 (by unfold PXX; linear_combination 2 * h)
+  obtain ⟨y₀, hy⟩ := IsAlgClosed.exists_pow_nat_eq (-(Pz x₀ z₀) / (3 * x₀ + z₀ + 1)) two_pos
+  obtain ⟨hy₀, hF, hd⟩ := blowUp_root (y := y₀) h₀ h₁ (by rw [hy]; field_simp)
   let f : ℂ × ℂ → ℂ := fun p => blowUp x₀ z₀ p.1 p.2
   have hf : ContDiff ℂ 1 f := by unfold f blowUp; fun_prop
   have cdf : ContDiffAt ℂ 1 f (0, y₀) := hf.contDiffAt

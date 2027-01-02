@@ -1,10 +1,4 @@
-import QOU.MassTheory.ColourCubicRootMotion
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import QOU.Transcendental.MassTheory.RootHalfTurn.IsClosedMapRoot
 
 /-!
 # The roots of the colour cubic form a covering off the discriminant
@@ -22,63 +16,6 @@ namespace QOU.Mass.RootHalfTurn
 
 open QOU.Mass.ColourCubicRoots QOU.Brings.ColourCubicMorse Topology Set
 
-/-- The roots of the colour cubic, for all values of the parameter. -/
-abbrev Curve : Type := {e : ℂ × ℂ // P e.1 e.2 = 0}
-
-/-- A bound for the roots. -/
-lemma norm_root_le {x z : ℂ} (h : P x z = 0) :
-    ‖x‖ ≤ 1 + ‖z + 1‖ + ‖z ^ 2 + z + 1‖ + ‖z ^ 3 + z ^ 2 + z + 1‖ := by
-  by_contra! hc
-  have ha := norm_nonneg (z + 1)
-  have hb := norm_nonneg (z ^ 2 + z + 1)
-  have hd := norm_nonneg (z ^ 3 + z ^ 2 + z + 1)
-  have h1 : 1 ≤ ‖x‖ := by linarith
-  have e : x ^ 3 = -((z + 1) * x ^ 2 + (z ^ 2 + z + 1) * x + (z ^ 3 + z ^ 2 + z + 1)) := by
-    unfold P at h; linear_combination h
-  have hn : ‖x‖ ^ 3 ≤ ‖z + 1‖ * ‖x‖ ^ 2 + ‖z ^ 2 + z + 1‖ * ‖x‖ + ‖z ^ 3 + z ^ 2 + z + 1‖ := by
-    rw [← norm_pow, e, norm_neg, ← norm_pow, ← norm_mul, ← norm_mul]
-    exact norm_add₃_le
-  have h2 : ‖x‖ ≤ ‖x‖ ^ 2 := by nlinarith
-  have h3 : 1 ≤ ‖x‖ ^ 2 := h1.trans h2
-  nlinarith [mul_le_mul_of_nonneg_left h2 hb, mul_le_mul_of_nonneg_left h3 hd,
-    mul_pos (show 0 < ‖x‖ ^ 2 by linarith)
-      (show 0 < ‖x‖ - (‖z + 1‖ + ‖z ^ 2 + z + 1‖ + ‖z ^ 3 + z ^ 2 + z + 1‖) by linarith)]
-
-lemma continuous_P : Continuous fun e : ℂ × ℂ => P e.1 e.2 := by unfold P; fun_prop
-
-lemma isClosedMap_root : IsClosedMap fun e : Curve => e.1.2 := by
-  refine (isProperMap_iff_isCompact_preimage.mpr
-    ⟨continuous_snd.comp continuous_subtype_val, fun K hK => ?_⟩).isClosedMap
-  let f : ℂ → ℝ := fun z => 1 + ‖z + 1‖ + ‖z ^ 2 + z + 1‖ + ‖z ^ 3 + z ^ 2 + z + 1‖
-  have hf : Continuous f := by fun_prop
-  obtain ⟨M, hM⟩ := (hK.image hf).bddAbove
-  have hc : IsClosedEmbedding (Subtype.val : Curve → ℂ × ℂ) :=
-    (isClosed_singleton.preimage continuous_P).isClosedEmbedding_subtypeVal
-  refine (hc.isCompact_preimage ((isCompact_closedBall (0 : ℂ) M).prod hK)).of_isClosed_subset
-    (hK.isClosed.preimage (continuous_snd.comp continuous_subtype_val)) fun e he => ?_
-  exact ⟨by simpa using (norm_root_le e.2).trans (hM ⟨_, he, rfl⟩), he⟩
-
-lemma finite_root (z : ℂ) : ((fun e : Curve => e.1.2) ⁻¹' {z}).Finite := by
-  have h : {x : ℂ | P x z = 0}.Finite := by
-    by_cases hs : {x : ℂ | P x z = 0}.Subsingleton
-    · exact hs.finite
-    · obtain ⟨r, hr, s, hs, hne⟩ := Set.not_subsingleton_iff.mp hs
-      refine (Set.toFinite {r, s, -(z + 1) - r - s}).subset fun x hx => ?_
-      have := (P_eq_prod hr hs hne x).symm.trans hx
-      rcases mul_eq_zero.mp this with h | h
-      · rcases mul_eq_zero.mp h with h | h
-        · exact Or.inl (sub_eq_zero.mp h)
-        · exact Or.inr (Or.inl (sub_eq_zero.mp h))
-      · exact Or.inr (Or.inr (sub_eq_zero.mp h))
-  refine Set.Finite.of_finite_image (f := fun e : Curve => e.1.1) (h.subset ?_) ?_
-  · rintro _ ⟨e, he, rfl⟩
-    have h2 : e.1.2 = z := he
-    have := e.2
-    rw [h2] at this
-    exact this
-  · intro e he e' he' h1
-    exact Subtype.ext (Prod.ext h1 ((show e.1.2 = z from he).trans (show e'.1.2 = z from he').symm))
-
 /-- The linear map `(u, w) ↦ (a u + b w, w)` for `a ≠ 0`. -/
 noncomputable def shear {a : ℂ} (b : ℂ) (ha : a ≠ 0) : (ℂ × ℂ) ≃L[ℂ] ℂ × ℂ :=
   LinearEquiv.toContinuousLinearEquiv
@@ -89,8 +26,19 @@ noncomputable def shear {a : ℂ} (b : ℂ) (ha : a ≠ 0) : (ℂ × ℂ) ≃L[�
       left_inv := fun p => by ext <;> simp [ha]
       right_inv := fun p => by ext <;> simp [ha] }
 
-theorem isCoveringMapOn_root : IsCoveringMapOn (fun e : Curve => e.1.2) {z | Δ z ≠ 0} := by
-  refine isClosedMap_root.isCoveringMapOn_of_isLocalHomeomorphOn (fun z _ => finite_root z)
+/-- **The roots are a covering** where the discriminant is not zero. -/
+theorem isCoveringMapOn_root : IsCoveringMapOn rootProj {z | Δ z ≠ 0} := by
+  have hfin : ∀ z, (rootProj ⁻¹' {z}).Finite := fun z => by
+    refine Set.Finite.of_finite_image (f := fun e : Curve => e.1.1) ((finite_roots z).subset ?_) ?_
+    · rintro _ ⟨e, he, rfl⟩
+      have h2 : e.1.2 = z := he
+      have := e.2
+      rw [h2] at this
+      exact this
+    · intro e he e' he' h1
+      exact Subtype.ext (Prod.ext h1
+        ((show e.1.2 = z from he).trans (show e'.1.2 = z from he').symm))
+  refine isClosedMap_root.isCoveringMapOn_of_isLocalHomeomorphOn (fun z _ => hfin z)
     fun e₀ he₀ => ?_
   have ha : PX e₀.1.1 e₀.1.2 ≠ 0 := fun h => he₀ (disc_of_critical _ _ e₀.2 h)
   let F : ℂ × ℂ → ℂ × ℂ := fun e => (P e.1 e.2, e.2)

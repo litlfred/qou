@@ -127,3 +127,18 @@ theorem pullback_involution (hP : ∀ j : Fin m, f (Hecke.σ K q qi m j) = P (ad
   rw [pullback_transposition hqi f β P hP h, ← map_mul, Equiv.swap_mul_self, map_one]
 
 end QOU.Mass.BraidPullback
+
+namespace QOU.Mass.RootHalfTurn
+
+variable {G A : Type*} [Group G] [Monoid A] (ρ : G →* A)
+
+/-- The image of a group element as a unit. -/
+def permU (π : G) : Aˣ := ρ.toHomUnits π
+
+@[simp] lemma permU_val (π : G) : (permU ρ π : A) = ρ π := rfl
+
+lemma permU_mul (π τ : G) : permU ρ (π * τ) = permU ρ π * permU ρ τ := map_mul _ _ _
+
+lemma permU_inv (π : G) : permU ρ π⁻¹ = (permU ρ π)⁻¹ := map_inv _ _
+
+end QOU.Mass.RootHalfTurn
