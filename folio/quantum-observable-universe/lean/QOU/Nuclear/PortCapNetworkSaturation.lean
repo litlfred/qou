@@ -17,16 +17,12 @@ amount, the placements of lowest energy are those with the most occupied bonds.
 * `two_mul_card_le_sum_min`: every placement has `2·|E(H)| ≤ Σ_v min(b, deg_G v)`.
 * `saturated_of_maximal`: if some placement gives every nucleon `min(b, deg_G v)` occupied bonds,
   then every placement with the most occupied bonds does too. This is P2 at equal bond energies.
+  It is the graph form of `PortSaturation.saturated_of_ge_full` (where every nucleon gets `b`),
+  extended to nucleons of degree below `b`. The budget three itself is `NeutralBondBudget`.
 * `isLowest_iff_maximal`: with one bond energy `ε > 0`, over an ordered commutative ring, a
   placement has the lowest energy `-|E(H)|·ε` exactly when it has the most occupied bonds.
 * `completeGraph_four_saturated`: on `K₄` (the ⁴He cluster) with `b = 3` the full graph is a
   saturated placement, so the premise of `saturated_of_maximal` is met there.
-
-P1 and the budget, from colour neutrality of an isolated bond (`3 ∣ o - i` at each end):
-
-* `two_le_ports_of_neutral`: an occupied neutral bond uses at least two ports at each end.
-* `card_le_three_of_ports`: with six ports, at most three occupied bonds, and with exactly three
-  each uses two ports, which `one_each_way_of_neutral` makes one strand each way.
 
 When no saturated placement exists, and unequal bond energies:
 
@@ -129,36 +125,6 @@ theorem completeGraph_four_saturated :
     IsPlacement (⊤ : SimpleGraph (Fin 4)) ⊤ 3 ∧ IsSaturated (⊤ : SimpleGraph (Fin 4)) ⊤ 3 := by
   have hd : ∀ v : Fin 4, (⊤ : SimpleGraph (Fin 4)).degree v = 3 := by decide
   exact ⟨⟨le_rfl, fun v => (hd v).le⟩, fun v => by rw [hd v]; rfl⟩
-
-/-! ## P1 and the budget three from colour neutrality
-
-A bond uses `o` outgoing and `i` incoming ports of the density web at one end. Read as an
-isolated bond, it is colour-neutral: `3 ∣ o - i`. -/
-
-/-- A neutral bond that uses any port uses at least two. -/
-theorem two_le_ports_of_neutral {o i : ℕ} (hn : (3 : ℤ) ∣ (o : ℤ) - i) (h : 1 ≤ o + i) :
-    2 ≤ o + i := by
-  by_contra hc
-  obtain ⟨k, hk⟩ := hn
-  omega
-
-/-- A neutral bond with exactly two ports has one strand each way. -/
-theorem one_each_way_of_neutral {o i : ℕ} (hn : (3 : ℤ) ∣ (o : ℤ) - i) (h : o + i = 2) :
-    o = 1 ∧ i = 1 := by
-  obtain ⟨k, hk⟩ := hn
-  omega
-
-/-- **The budget.** If the occupied bonds `S` of a nucleon each use at least two of its six ports,
-there are at most three of them, and with exactly three each uses exactly two. -/
-theorem card_le_three_of_ports {ι : Type*} {S : Finset ι} (p : ι → ℕ) (hp : ∀ j ∈ S, 2 ≤ p j)
-    (htot : ∑ j ∈ S, p j ≤ 6) : #S ≤ 3 ∧ (#S = 3 → ∀ j ∈ S, p j = 2) := by
-  have hlow : 2 * #S ≤ ∑ j ∈ S, p j := by
-    rw [mul_comm, ← smul_eq_mul, ← sum_const]; exact sum_le_sum hp
-  refine ⟨by omega, fun h3 j hj => ?_⟩
-  have heq : ∑ j ∈ S, p j = ∑ _j ∈ S, 2 := by
-    refine le_antisymm ?_ (sum_le_sum hp)
-    rw [sum_const, smul_eq_mul, h3]; omega
-  exact le_antisymm ((sum_eq_sum_iff_of_le hp).1 heq.symm j hj ▸ le_rfl) (hp j hj)
 
 /-! ## When no saturated placement exists -/
 
@@ -266,5 +232,31 @@ theorem saturated_of_maximal_weight {K : Type*} [CommRing K] [LinearOrder K] [Is
   have : (#H.edgeFinset : K) * M ≤ ((#H₀.edgeFinset : K) - 1) * M :=
     mul_le_mul_of_nonneg_right hcardK hM0
   linarith
+
+/-- **The port budget on a network** (`prop:port-cap-network-saturation`), in one statement:
+(1) at equal bond energies, if a saturated placement exists, every placement with the most bonds
+is saturated; (2) if `Σ_v min(b, deg_G v)` is odd, no placement is saturated; (3) the six-nucleon
+production cluster has no saturated placement with budget three; (4) with bond energies in
+`[m, M]`, `0 ≤ M`, and a saturated placement `H₀`, `(|E(H₀)| - 1)·M < |E(H₀)|·m` makes every
+placement of weight at least that of `H₀` saturated. -/
+theorem port_cap_network_package {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
+    (∀ (G H H₀ : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj] [DecidableRel H₀.Adj]
+        (b : ℕ), IsPlacement G H b → IsPlacement G H₀ b → IsSaturated G H₀ b →
+        #H₀.edgeFinset ≤ #H.edgeFinset → IsSaturated G H b) ∧
+    (∀ (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj] (b : ℕ),
+        Odd (∑ v, min b (G.degree v)) → ¬ IsSaturated G H b) ∧
+    (∀ (H : SimpleGraph (Fin 6)) [DecidableRel H.Adj],
+        IsPlacement sixCluster H 3 → ¬ IsSaturated sixCluster H 3) ∧
+    (∀ (c : Sym2 V → K) (m M : K) (G H H₀ : SimpleGraph V) [DecidableRel G.Adj]
+        [DecidableRel H.Adj] [DecidableRel H₀.Adj] (b : ℕ),
+        IsPlacement G H b → IsPlacement G H₀ b → IsSaturated G H₀ b →
+        (∀ e ∈ G.edgeFinset, m ≤ c e) → (∀ e ∈ G.edgeFinset, c e ≤ M) → 0 ≤ M →
+        ((#H₀.edgeFinset : K) - 1) * M < (#H₀.edgeFinset : K) * m →
+        weight c H₀ ≤ weight c H → IsSaturated G H b) :=
+  ⟨fun _ _ _ _ _ _ _ hp hp₀ hs₀ hmax => saturated_of_maximal hp hp₀ hs₀ hmax,
+   fun _ _ _ _ _ hodd => not_saturated_of_odd hodd,
+   fun H _ hp => sixCluster_not_saturated H hp,
+   fun _ _ _ _ _ _ _ _ _ _ hp hp₀ hs₀ hm hM hM0 hgap hmax =>
+     saturated_of_maximal_weight hp hp₀ hs₀ hm hM hM0 hgap hmax⟩
 
 end QOU.Nuclear.PortCapNetworkSaturation
