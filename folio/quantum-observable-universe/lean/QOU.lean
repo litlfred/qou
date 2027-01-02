@@ -5139,6 +5139,7 @@ import QOU.MassTheory.ColorCurveSheets
 import QOU.MassTheory.ColorSpectralCubicGeometry
 import QOU.MassTheory.ColorTubeSpectralBridge
 import QOU.MassTheory.ColourCubicDiscriminantReal
+import QOU.MassTheory.ColourCubicRootMotion
 import QOU.MassTheory.ColourWeightHullThreshold
 import QOU.MassTheory.ColouredJonesIntegralHolonomic
 import QOU.MassTheory.ColouredJonesQHolonomic
@@ -11875,6 +11876,17 @@ import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneEven
 import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneHopf
 import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneOdd
 import QOU.Transcendental.MassTheory.RingMassLinkingThreeStrand
+import QOU.Transcendental.MassTheory.RootHalfTurn.BraidImage
+import QOU.Transcendental.MassTheory.RootHalfTurn.Equivariance
+import QOU.Transcendental.MassTheory.RootHalfTurn.HeckeMonodromy
+import QOU.Transcendental.MassTheory.RootHalfTurn.Homotopy
+import QOU.Transcendental.MassTheory.RootHalfTurn.LocalRoot
+import QOU.Transcendental.MassTheory.RootHalfTurn.Monodromy
+import QOU.Transcendental.MassTheory.RootHalfTurn.Representation
+import QOU.Transcendental.MassTheory.RootHalfTurn.RootCover
+import QOU.Transcendental.MassTheory.RootHalfTurn.RootLift
+import QOU.Transcendental.MassTheory.RootHalfTurn.RootPath
+import QOU.Transcendental.MassTheory.RootHalfTurn.Segments
 import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
 import QOU.Transcendental.MassTheory.SchwingerMeasureShape
@@ -18232,6 +18244,7 @@ import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.BorelVariableLoopModes
 import QOU.MassTheory.BorromeanVolumeScale
+import QOU.MassTheory.BraidPullbackHecke
 import QOU.MassTheory.DescendedIntegrand
 import QOU.MassTheory.DilogVolumeNotBinding
 import QOU.MassTheory.IsospinCasimirTraceFive
