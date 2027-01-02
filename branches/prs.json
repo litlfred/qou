@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:17:57Z",
- "generatedBy": "preview-index.yml run 53316180342",
+ "generatedAt": "2027-01-02T15:20:55Z",
+ "generatedBy": "preview-index.yml run 53316442365",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,45 @@
  },
  "prs": [
   {
+   "number": 22917,
+   "title": "Pages: growing partitions box by box, and Taylor series in the Habiro ring (qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1bd3dcdd2cb1e055e1da0b8779a0112f0be064b1",
+   "branch": "claude/braids-knots-kg-backfill-12-2027-01-02",
+   "updatedAt": "2027-01-02T15:18:55Z",
+   "createdAt": "2027-01-02T15:18:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22915,
    "title": "Cell weights and pairing-level spin\u2013orbit strength: listed as choices, with Lean",
    "stage": "ready",
    "labels": [],
-   "head": "0da764012fe3ce5601d56602f8bb8787504a293a",
+   "head": "3f09f2938c09d826652fead17f142e2fe51dee57",
    "branch": "claude/two-unsettled-choices-2027-01-02",
-   "updatedAt": "2027-01-02T15:17:35Z",
+   "updatedAt": "2027-01-02T15:18:16Z",
    "createdAt": "2027-01-02T15:17:35Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22916,
+   "title": "Which gain makes nuclear bonds form and be neutral",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d5b8e6f9319c97bd2833c5b14a76b65bb50a436",
+   "branch": "claude/what-pays-for-a-bond-2027-01-02",
+   "updatedAt": "2027-01-02T15:17:41Z",
+   "createdAt": "2027-01-02T15:17:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
@@ -88,18 +115,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22907,
-   "title": "Pages: plane partitions in a box, two-row characters, a Hopf algebra with two traces (qou-5dio)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2cc4bff50d114fd202e395ad5ebfba7b17d1ff9",
-   "branch": "claude/braids-knots-kg-backfill-11-2027-01-02",
-   "updatedAt": "2027-01-02T15:15:26Z",
-   "createdAt": "2027-01-02T15:01:00Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22783,
@@ -144,21 +159,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22911,
-   "title": "The fewest crossings make every bond neutral",
-   "stage": "ready",
-   "labels": [],
-   "head": "59c73a56a1a9ebd7959f78331f94e82e88b60474",
-   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
-   "updatedAt": "2027-01-02T15:10:22Z",
-   "createdAt": "2027-01-02T15:04:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -211,21 +211,6 @@
    "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22910,
-   "title": "The cosimplicial crossed groupoid is proved for gerbes given on a cover",
-   "stage": "ready",
-   "labels": [],
-   "head": "d1f273bc86b41f4f475130c8e4da4493691f2d8f",
-   "branch": "claude/cosimplicial-gerbes-2027-01-02",
-   "updatedAt": "2027-01-02T15:03:42Z",
-   "createdAt": "2027-01-02T15:03:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
   },
   {
    "number": 22776,
