@@ -103,7 +103,7 @@ and shows `—` for a chapter that has not been published.
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
 | 0 | Particles | [`particles-defined/`](folio/meqou-standard-model/particles-defined/) | [particles-defined.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/particles-defined.pdf) |
-| 1 | Observation: the Pairing of a Particle with a Photon | [`photon-observation/`](folio/meqou-standard-model/photon-observation/) | [photon-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/photon-observation.pdf) |
+| 1 | Observation: a Particle and a Photon | [`photon-observation/`](folio/meqou-standard-model/photon-observation/) | [photon-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/photon-observation.pdf) |
 | 2 | Forces and Charges | [`sm-forces-and-charges/`](folio/meqou-standard-model/sm-forces-and-charges/) | [sm-forces-and-charges.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-forces-and-charges.pdf) |
 | 3 | QED | [`sm-qed/`](folio/meqou-standard-model/sm-qed/) | [sm-qed.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-qed.pdf) |
 | 4 | QCD | [`sm-qcd/`](folio/meqou-standard-model/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-qcd.pdf) |
