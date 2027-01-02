@@ -3409,11 +3409,13 @@ import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
 import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
+import QOU.BringsSurface.ArrowChains
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BaryonIntegrand
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
+import QOU.BringsSurface.ChainFreeEnd
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
@@ -3462,6 +3464,7 @@ import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.MISWAbelianisationDiscrete
+import QOU.BringsSurface.ChainResponse
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
@@ -4772,6 +4775,9 @@ import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
+import QOU.Electromagnetism.ZigzagLetters
+import QOU.Electromagnetism.ChargeOnLoops
+import QOU.Electromagnetism.ChainShare
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -18925,6 +18931,7 @@ import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
 import QOU.StandardModel.Root5KKDispersionAndFaddeevDilogAttackBridge
 import QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge
 import QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge
+import QOU.Foundations.OneClock
 import QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge
 import QOU.BraidsAndKnots.ColouredJonesConnectedSum
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.ConnectedSums
@@ -19236,3 +19243,23 @@ import QOU.StandardModel.SpinOneEmBetaNoGo
 import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
 import QOU.StandardModel.PhotonCurvatureGram
 import QOU.StandardModel.ElectronVertexCollapse
+
+-- Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic library salvage)
+import BraidKnotOctonion.HeckeStarStructure
+import MathlibExt.BringHalfPlane
+import MathlibExt.BringJacobianLattice
+import MathlibExt.BringNormalizedCoefficients
+import MathlibExt.BringRealSide
+import QOU.BringsSurface.CurveTriangulation.AroundTwice
+import QOU.BringsSurface.CurveTriangulation.ChamberAcross
+import QOU.BringsSurface.CurveTriangulation.ChamberBasis
+import QOU.BringsSurface.CurveTriangulation.ChamberCrossings
+import QOU.BringsSurface.CurveTriangulation.ChamberCurves
+import QOU.BringsSurface.CurveTriangulation.ChamberExact
+import QOU.BringsSurface.CurveTriangulation.ChamberJump
+import QOU.BringsSurface.CurveTriangulation.ChamberPeriods
+import QOU.BringsSurface.CurveTriangulation.ChamberPotential
+import QOU.Core.FigureEightHolonomy
+import QOU.Core.IdealShapeOrientation
+import QOU.Core.SurfaceCurveReverse
+import QOU.Core.SurfaceSideValues
