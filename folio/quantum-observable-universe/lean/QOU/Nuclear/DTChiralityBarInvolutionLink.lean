@@ -18,6 +18,9 @@ halves separately:
   convention noted in `HabiroCyclotomicOddLocus`, `t = q⁻¹` = mirror) and the
   amphichiral σ-fixedness used by `FigureEightSelfDuality`.
 
+For the Stokes constants of `5₂` the first hypothesis fails (see below), so nothing here applies to that knot with
+the pair `(4, 3)`.
+
 This file ties them: a class `DTBarInvolutionLink` whose fields are the two
 **transformation hypotheses** (the DT pair transforms under mirroring by the
 swap; the carrying invariant transforms by bar), and theorems **deriving** the
@@ -129,7 +132,8 @@ theorem jones_mirror_bar_inv (k : K) (q : R) (hq : q ≠ 0) :
 The `5₂` and `4₁` numbers enter only via `ChiralityGradedCount`'s `def`s. -/
 
 /-- **Conditional `5₂` chirality**: any knot datum whose DT reading is the
-literature `(4, 3)` split is chiral under the link. -/
+literature `(4, 3)` split is chiral under the link. The link fails for the Stokes constants of `5₂`, so this says nothing
+about that knot. -/
 theorem five_two_datum_forces_chiral (k : K)
     (hdt : dt (R := R) k = dtSplit52) : mirrorK (R := R) k ≠ k := by
   apply chiral_dt_forces_chiral

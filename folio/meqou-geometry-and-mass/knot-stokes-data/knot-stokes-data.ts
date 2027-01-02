@@ -8,7 +8,7 @@ export default chapter({
   label: "chap:knot-stokes-data",
   sections: [
     section({
-      title: "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum",
+      title: "Exact $5_2$ trace-field, saddle sum rule, and the bar-odd channel",
       label: "sec:fivetwo-habiro-identities",
       blocks: [
         "intro-fivetwo-habiro-identities",

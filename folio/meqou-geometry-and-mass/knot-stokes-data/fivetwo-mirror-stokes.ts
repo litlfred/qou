@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-mirror-stokes",
-  title: "The mirror image of $5_2$ changes the signs of its Stokes constants and does not exchange them",
+  title: "At $q = 0$ the mirror image of $5_2$ changes the signs of the Stokes constants and does not exchange them",
   lean: { ref: "qou:QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes" },
   proofs: ["prf:fivetwo-mirror-stokes"],
   uses: ["prop:fivetwo-stokes-unimodular", "prop:figure-eight-stokes-leading"],

@@ -56,4 +56,4 @@ S^{+} = \begin{pmatrix} d & 2d - b \\ b + d & b + 2d - a \end{pmatrix}, \qquad
 S^{-} = \begin{pmatrix} b + 2d - a & -b - d \\ b - 2d & d \end{pmatrix}, \qquad
 U = S^{+} E(-3) = \begin{pmatrix} d & -b - d \\ b + d & -a - 2b - d \end{pmatrix} .
 $$
-So $U_{21} = -U_{12}$, which is $D U D = U^{\mathsf T}$. The other formulas of (4) follow by multiplying out. With three branches there is no such relation for $U$, and by (3) no change of normalisation helps. $\blacksquare$
+So $U_{21} = -U_{12}$, which is $D U D = U^{\mathsf T}$. The other formulas of (4) follow by multiplying out. For $5_2$, (3) shows that no diagonal $D$ does this. $\blacksquare$
