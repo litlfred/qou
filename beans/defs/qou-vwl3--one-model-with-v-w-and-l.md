@@ -849,3 +849,7 @@ LANDED: #22941 (corrected start values) at eeda1acb9c, checker PASS, one note, n
 ## 2027-01-02, about 23:58Z, swarm manager #2
 
 OWNER: "2-double loop?". Responses of the vacuum to a charge n on L, exact, NOT read: one mirror loop n^2 (1/alpha at the start 80.29), one loop per side of a face 2 n^2 (40.1), one loop winding twice 4 n^2 (20.1), one loop with framing -2 n^2/2 (160.6), loop and mirror 0. Number and framing of the loops must come from the gluing of two tetrahedra; added to the test of session_01EucfRm6QEdDzqJjxFoTDu5. Nothing chosen.
+
+## 2027-01-03, about 00:05Z, swarm manager #2
+
+OWNER: "D^4 high order corrections... using full twist?". tr D^4 is the first power that sees light, with a free weight b (main, d4-weight note). Question: is b the response of the vacuum loop, a full twist U^(n^2), g^2 = 2 c ln q? Higher corrections are small: -0.10 % for U - 1/U, -0.20 % for its square, zero for the exact twist; they do not lead from 80.29 to 137. NOT read. Added to the test of session_01EucfRm6QEdDzqJjxFoTDu5, sign first.
