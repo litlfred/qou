@@ -141,7 +141,8 @@ theorem huygens_q_geodesic_caustic_and_belt_folding.{u} :
   · intro R _ c s hc n
     exact rotPow_eq_cheb c s hc n
   · intro K _ _ _
-    exact five_tet_regge_gap_ordered_field
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv, one_div] using
+      five_tet_regge_gap_ordered_field (K := K) (isUnit_iff_ne_zero.2 two_ne_zero) (isUnit_iff_ne_zero.2 three_ne_zero)
   · intro K _ _ _
     simp only [chebU]
     norm_num
