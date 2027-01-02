@@ -10,8 +10,9 @@ export default conjecture({
   title: "Three-strand port cap of the production binding",
   lean: { ref: "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement" },
   tags: ["nuclear-binding"],
-  uses: ["prop:port-cap-network-saturation"],
+  uses: ["prop:port-cap-network-saturation", "prop:port-budget-neutral-nucleons"],
   authorNotes: [
+    { kind: "note", date: "2027-01-02", body: "Sentence added: neutral nucleons alone allow six bonds (prop:port-budget-neutral-nucleons), so the budget three rests on reading each bond as neutral on its own. The statement is unchanged. Audit docs/audits/2027-01-02-eigenphase-angle-hund-port-budget.md." },
     { kind: "note", date: "2027-01-02", body: "P2 paragraph corrected (owner card 2027-01-02, \"Both pages, one PR\"): the clusters with a saturated placement are those the probe checked (4He, 8Be, 12C, 16O, 20Ne, 40Ca), not every cluster up to 40Ca; odd clusters and the six-nucleon cluster have none, and P2 holds in a window of unequal energies. Proved in prop:port-cap-network-saturation (QOU/Nuclear/PortCapNetworkSaturation.lean). Old text in fsh-guts retired-blocks/one-rule-2027-01-02-nuclear-interactions. Audit docs/audits/2027-01-02-nuclear-open-conjectures.md." },
     { kind: "note", date: "2027-01-01", body: "The count of pairs is now an upper bound, min(3, d), and is attained only under saturation (owner card 2027-01-01, option \"A Correct it (Recommended)\"). Equal bond energies alone do not give saturation: five nucleons that are all bonded to each other fit at most seven bonds under the cap, and one of them gets only two. `SaturatedBudgetPlacement` assumes saturation and is unchanged. Audit `docs/audits/2027-01-01-conjecture-lot-bond-port-networks.md` section 4.4; bean qou-bpn1." },
     { kind: "note", date: "2026-12-27", body: "The even-split sentence now cites named choice F38 (register row added on the owner card of 14:18Z, \"Add both\"). Citation only; no statement changed. Readings tested against it: docs/audits/2026-12-27-thermal-bond-split.md, docs/audits/2026-12-27-graph-weighted-split.md, docs/audits/2026-12-27-qilp-cost-order-bond-split.md; bean qou-6ldx." },

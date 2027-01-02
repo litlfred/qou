@@ -15,6 +15,8 @@
   "title": "What the weak mixing angle still needs",
   "uses": [
     "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
     "papers/meqou-annexes/blocks/prop-joint-volume-form-charges",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-foundations/blocks/prop-braid-swap-split-bundle-ratio",

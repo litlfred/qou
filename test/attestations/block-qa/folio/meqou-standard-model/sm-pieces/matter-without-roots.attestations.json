@@ -23,6 +23,21 @@
         },
         "reviewed_tree": "bd87718863d8e8ae3ff7eec710bdc15c3208778d",
         "evidence": "Read the page against the Lean file statement by statement; every item of the statement is an item of the theorem and the narrative proof gives the reason for each step. Lean compiled, standard axioms, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "edd36bff7f0f",
+          "ts": "22ece9ff8de4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "26f001497f68eed020920e85126af4c64e9b2ef1",
+        "evidence": "Read at e20c0dbefc, items 1 to 5 of the statement and the proof against matter_without_roots, scales_determine and one_scale_iff. Each item of the page is a clause of the theorem. The last paragraph is not in this theorem; over a field it follows from the proposition on the strength of the line and item 5.",
+        "notes": "An earlier version of the last paragraph lacked the words over a field and did not pass. The Lean was read, not compiled."
       }
     ]
   }

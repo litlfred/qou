@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bigelow2005-iwahori-hecke",
+  "type": "article",
+  "title": "Braid groups and Iwahori-Hecke algebras",
+  "author": [
+    {
+      "family": "Bigelow",
+      "given": "Stephen"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0505064",
+  "note": "[unreviewed] by agent (claude-opus-5-6) 2027-01-02. Section 2 read in the arXiv version."
+}
