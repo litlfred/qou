@@ -110,10 +110,10 @@ $$
 $$
 
 an element of $H_3(q)$, the Iwahori–Hecke algebra of three-strand braids: the identity together with the elementary crossings $\sigma_0$,
-$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. The [photon](#def:photon) itself is this element up to
+$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. The [photon](#meqou-standard-model:def:photon) itself is this element up to
 scale and conjugation by braids: relabelling the strands moves $\gamma$ to another element of the same
 photon, and only that class is intrinsic. The written form $\gamma$ is its standard representative
-[on a chart](#def:photon-chart).
+[on a chart](#meqou-standard-model:def:photon-chart).
 It lies on the affine $3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
 coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the family of
 standard representatives, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:

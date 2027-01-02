@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $\mathbf{C}$ an $R$-linear braided monoidal category. For a matrix $M = (M_{ij})_{i,j \in \{0,1\}}$ whose entries generate the unit ideal of $R$, the :defterm[passage]{#photon-passage} with weights $M$ is the [operator on three copies of a particle](#def:copies-operator)
+Let $R$ be a commutative ring and $\mathbf{C}$ an $R$-linear braided monoidal category. For four weights $M_{00}, M_{10}, M_{01}, M_{11} \in R$ that generate the unit ideal, the :defterm[passage]{#photon-passage} with weights $M$ is the [operator on three copies of a particle](#def:copies-operator)
 $$
   P(M) \;=\; M_{00}\,\mathbf{1} + M_{10}\,\sigma_0 + M_{01}\,\sigma_1^{-1} + M_{11}\,\sigma_0\sigma_1^{-1}.
 $$
