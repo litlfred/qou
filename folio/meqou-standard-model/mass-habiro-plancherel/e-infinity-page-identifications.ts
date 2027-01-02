@@ -1,20 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:e-infinity-page-identifications",
-  renamedFrom: ["prop:e-infinity-page-identifications"],
-  title:
-    "$E_\\infty$-page identifications with the six mass-formula terms",
-  lean: {
-    ref: "qou:QOU.BraidKnot.e_infinity_identifications",
-    validation: "leanok",
-  },
+export default remark({
+  label: "rem:e-infinity-page-identifications",
+  renamedFrom: ["conj:e-infinity-page-identifications", "prop:e-infinity-page-identifications"],
+  title: "The six mass-formula terms and the $E_\\infty$ pages (a reading)",
   uses: [
     "def:jet-prefix-block-idempotent",
     "meqou-geometry-and-mass:prop:chirality-self-pairing-values",
     "meqou-geometry-and-mass:prop:gb-spectral-sequence",
   ],
   tags: [
+    "reading",
     "spectral-sequence",
     "hochschild",
     "page-identification",
@@ -29,6 +25,7 @@ export default conjecture({
     requires: ["mpmath"],
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 10:12Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-readings-2027-01-02): conjecture to remark, marked as a reading. Already approved on 2027-01-01 (option \"A Yes, one rule (Recommended)\", PR #22393); it waited for PR #22272, which has merged. The pages and their pairing with the trace are not defined; the Lean context is inhabited with no pages and is no longer cited." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:jet-prefix-gb-filtration` (owner: propagation runs both ways). Flip back when `conj:jet-prefix-gb-filtration` is proved." },
     {
       kind: "caveat",
