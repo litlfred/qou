@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:05:43Z",
- "generatedBy": "preview-index.yml run 53294688159",
+ "generatedAt": "2027-01-02T12:08:51Z",
+ "generatedBy": "preview-index.yml run 53294929693",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,40 +60,108 @@
  },
  "prs": [
   {
+   "number": 22842,
+   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "0671011419c9f77ecdb65e34e838eed8f9def1dc",
+   "branch": "claude/droplet-eigenphase-2027-01-02",
+   "updatedAt": "2027-01-02T12:08:30Z",
+   "createdAt": "2027-01-02T11:29:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "d0a40c0b284264c5a93977d74689136bb9672cb8",
+   "head": "390fa2af66abdac409bc34cf604845f73098494d",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:04:29Z",
+   "updatedAt": "2027-01-02T12:08:22Z",
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
    "stage": "ready",
-   "labels": [],
-   "head": "1684635944e6ac181f3414a4ca3e9b610803c084",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T12:03:03Z",
-   "createdAt": "2027-01-02T10:25:30Z",
+   "labels": [
+    "preview"
+   ],
+   "head": "352be1ae241fe860a47ca90ee15c9bf4f02133b3",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T12:08:13Z",
+   "createdAt": "2027-01-02T10:41:32Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
   },
   {
-   "number": 22858,
-   "title": "Notes: the size of a unit of charge, and the two-gear sum",
+   "number": 22852,
+   "title": "Refute and restate conj:q-redei-triple-symbol with linking-corrected tangles",
+   "stage": "ready",
+   "labels": [],
+   "head": "89965f7644dcb07465a33fc0982b33821cf90d25",
+   "branch": "claude/q-redei-linking-2027-01-02",
+   "updatedAt": "2027-01-02T12:07:35Z",
+   "createdAt": "2027-01-02T11:39:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22855,
+   "title": "The electron is counted on V, and only the shift of q costs",
+   "stage": "ready",
+   "labels": [],
+   "head": "e3c569e69a3406a6a7f675759ac708bd240cfd1e",
+   "branch": "claude/electron-on-v-observation-cost-2027-01-02",
+   "updatedAt": "2027-01-02T12:07:13Z",
+   "createdAt": "2027-01-02T11:49:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22861,
+   "title": "Electron strand, muon and tau words, and the cost of observing",
    "stage": "draft",
    "labels": [],
-   "head": "f9796ca13c45843a9997e4ddaea6bce16864d5b3",
+   "head": "a9e1d563386055e5358899fb5afa4de650ea895e",
+   "branch": "claude/three-sentences-electron-words-2027-01-02",
+   "updatedAt": "2027-01-02T12:06:29Z",
+   "createdAt": "2027-01-02T12:06:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22860,
+   "title": "Sixth cut: the typed Garside element and the weighted decay energy",
+   "stage": "draft",
+   "labels": [],
+   "head": "93451ff834f70c25ba1265923ad844589b9016f2",
+   "branch": "claude/move-garside-gram-2027-01-02",
+   "updatedAt": "2027-01-02T12:06:23Z",
+   "createdAt": "2027-01-02T12:05:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22858,
+   "title": "Notes: the size of a unit of charge, the two-gear sum, and a coupling induced by matter",
+   "stage": "draft",
+   "labels": [],
+   "head": "0285318992f0b748e7451c8ac63afe8b06c3b218",
    "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T12:02:52Z",
+   "updatedAt": "2027-01-02T12:05:44Z",
    "createdAt": "2027-01-02T11:58:39Z",
    "author": "litlfred",
    "thread": {
@@ -117,21 +185,6 @@
    }
   },
   {
-   "number": 22846,
-   "title": "Define the skein-threshold class and restate conj:p-vs-np-qou",
-   "stage": "ready",
-   "labels": [],
-   "head": "63714cbe0c6ffc389e9f62ecf90ab1894a5a8550",
-   "branch": "claude/bqp-q-definition-2027-01-02",
-   "updatedAt": "2027-01-02T12:00:17Z",
-   "createdAt": "2027-01-02T11:32:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
    "number": 22853,
    "title": "Paper pages: kernel of the Hecke action on tensor powers, products of two quantum symmetric powers (bean qou-5dio)",
    "stage": "ready",
@@ -142,33 +195,6 @@
    "createdAt": "2027-01-02T11:44:53Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22855,
-   "title": "The electron is counted on V, and only the shift of q costs",
-   "stage": "ready",
-   "labels": [],
-   "head": "99b782480c6e6a2c4b19a2f352ffaf8a56a72478",
-   "branch": "claude/electron-on-v-observation-cost-2027-01-02",
-   "updatedAt": "2027-01-02T11:49:42Z",
-   "createdAt": "2027-01-02T11:49:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22842,
-   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "389f963ccadd828ae405e04ed3ba228361b94a72",
-   "branch": "claude/droplet-eigenphase-2027-01-02",
-   "updatedAt": "2027-01-02T11:47:22Z",
-   "createdAt": "2027-01-02T11:29:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
   },
   {
    "number": 21540,
@@ -183,21 +209,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 22852,
-   "title": "Refute and restate conj:q-redei-triple-symbol with linking-corrected tangles",
-   "stage": "ready",
-   "labels": [],
-   "head": "b84c79b9ab54717da793fe90471232850dd7affa",
-   "branch": "claude/q-redei-linking-2027-01-02",
-   "updatedAt": "2027-01-02T11:39:47Z",
-   "createdAt": "2027-01-02T11:39:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -226,23 +237,6 @@
    "createdAt": "2027-01-02T10:19:40Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "93354b0ce208f3d58c013c076408e6da31e39b8a",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T10:59:29Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
   },
   {
    "number": 22776,
