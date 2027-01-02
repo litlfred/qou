@@ -22,9 +22,11 @@ These rules were written after the swarm manager's small cases and after my firs
 ## 2. Answer
 
 1. **"One pair" and "one turn" are two different statements.** A single trace, of any power of D, is *one* closed line of the state. A closed line runs forward on one side and back on the other, and that is one vacuum pair. So *one pair* comes from the action being **one trace**, and not from the fourth power. Two pairs would be a product of two traces. The fourth power says something else: this one line goes round a face **once**.
-2. **The fourth power is the first that sees light, and there it is exactly one turn for each face.** For cells with any number of corners, tr D⁴ = 4 Σ (2 − H − 1/H) + a number without phases. In general k turns round a face appear first in D^(4k), with the weight 4·(−1)^k, whatever the neighbours are.
+2. **The fourth power is the first that sees light, and there it is exactly one turn for each face.** For cells with any number of corners, tr D⁴ = 4 Σ (2 − H − 1/H) + a number without phases. In general k turns round a face appear first in D^(4k), with the weight 4·(−1)^k, whatever the neighbours and the first corners are.
 3. **Why the action stops at D⁴ is not derived.** The action in the book has D² only, and light is not in it. The argument with the step of a heat kernel needs dimension four. The book takes that as a choice, and its own page on heat dimension gives zero for every fixed q > 1. What remains is a rule: *take the first power that sees light.* It picks D⁴ without a step and without a dimension, but it is a choice.
-4. **D⁴ does not give the constant 2/(3π).** In the book this constant counts harmonic directions on Bring's surface. They are flat, so H = 1 at every face, and D⁴ gives exactly zero for them. The weight of D⁴ is also free.
+4. **Higher powers are not simply small corrections.** More turns fall away with the step. But from D⁶ on the result depends on which corner of a face is called the first. D⁴ does not.
+5. **A touch of light costs ħ_q.** The proposal that ħ_q cancels needs a connection that is 1 at rest, and the page says 0.
+6. **D⁴ does not give the constant 2/(3π).** In the book this constant counts harmonic directions on Bring's surface. They are flat, so H = 1 at every face, and D⁴ gives exactly zero for them. The weight of D⁴ is also free.
 
 So D⁴ gives a clean meaning to "one turn", and no number for α.
 
@@ -139,11 +141,58 @@ To get a strength of light from it: (6) which letters go round, V and the opposi
 
 - A page that gives 𝒟_∇ faces, or that maps the operator of cells to it.
 - A reason in the book for the first power that sees light. Or a page where the state is summed out, so that all powers come with fixed weights.
+- A face map without a first corner: does D⁴ then still stand out?
 - This would refute the law: a complex that satisfies the condition, where H² appears before D⁸.
 
-## 12. Literature and limits
+## 12. Higher powers
+
+Owner, relayed: "keep trying higher D^k... i thought had result trivial, but regardless would be higher order correction terms that fally away quickly, no?" The swarm manager asked for four points. Sections 12 and 13 were added after the rules of section 1, with no new rule.
+
+**Trivial for pure gauge, yes. For flat light, not always.** If the phases come from a change of phase at the corners, no power sees them (`pure_gauge_not_seen`). If only H = 1 at every face, D⁴ sees nothing, but on Bring's surface D⁸ does (D⁶ for the cells {5,5}), because a line can go round a handle.
+
+**The number of turns falls away quickly, if the step is small.** In tr exp(−tD²), k turns begin with the weight 4·(−1)^k·t^(2k)/(2k)!. Two turns against one is −t²/12, for every cell and every neighbourhood. In the sum over lengths, −log det(1 − uD) = Σ u^n tr D^n/n, k turns begin with (−1)^k u^(4k)/k. These first terms together are −log(1 + u⁴H) − log(1 + u⁴/H).
+
+**The strength of the one turn does not fall away by itself.** D⁶ against D⁴ is −3t for one triangle, −3.5t for one pentagon, −4t for a square in a grid. It is small only if t is small, and no page fixes t.
+
+**From D⁶ on, the answer depends on a name.** The face map starts at a "first corner", and somebody must say which corner that is. On a square grid, for each face (script `first_corner_in_dirac_powers.py`):
+
+| | the same corner for all faces | four first corners meet in one point |
+|---|---|---|
+| D⁴ | −4 (H + 1/H) | −4 (H + 1/H) |
+| D⁶ | −48 (H + 1/H) | −60 (H + 1/H) and, on average for each face, +6 (HH′ + 1/(HH′)), for neighbours H, H′ |
+| weight of θ² for long waves, D⁴ | 4 | 4 |
+| weight of θ² for long waves, D⁶ | 48 | 60 − 6·4 = 36 |
+
+So **D⁴ is the only power that sees light and does not depend on the first corner** in this test. D⁶ and D⁸ do. For D⁴ this is proved: the formula contains only H. This is a better reason to stop at D⁴ than those of section 7. It says: *light may enter only through what does not depend on the naming of the corners.* It is still a rule, and with a face map that treats all corners alike it might not select D⁴.
+
+**Long waves.** The guess was that the part of D⁶ that depends on the neighbours goes like (cell/wave length)². This is **refuted as stated**, and half of it is right. With (θ + θ′)² = 2θ² + 2θ′² − (θ − θ′)², the pairs give a part with differences, and this part falls like (cell/wave length)². But they also change the weight of θ² itself, from 60 to 36, and that does not fall.
+
+**N64.** It assumes dimension four and that the gauge, fermion and Hodge actions appear at second order in the fields, with errors (a/L)². So it assumes that light has its term. It does not name D, D⁴ or a step, and so it does not join the two operators. Its couplings lie in the vacuum ring. That limits the weight and does not fix it.
+
+## 13. ħ_q for each touch of light
+
+Owner, relayed: "keep pushing on the step size, ħ_q per touch of light".
+
+The book's operator is 𝒟 = q⁻¹N + ħ_q P, with ħ_q = 1 − q⁻¹. On a module, light enters by right multiplication with ι(a), and item 4 of `module-connection-twist` gives the factor ħ_q for each touch. The manager proposed: sum the closed lines over all lengths, −log det(1 − 𝒟). Then between two touches the line waits, and if N = 1 at rest, the waiting gives 1/ħ_q. So ħ_q would cancel, and two touches would weigh exactly 1/2.
+
+**The algebra is right, the premise is not on the page.** (`touch_weight`)
+
+- For N = 1: 1 − 𝒟 = ħ_q·(1 − touch). ħ_q comes out in front.
+- For N = 0: 1 − 𝒟 = 1 − ħ_q·touch. Each touch costs the full ħ_q, and j touches weigh ħ_q^j/j.
+
+Which one is "at rest"? `module-connection-twist`, item 1, says that the connection is **zero** on the unit. Then P is zero on it too. N is a "representative" of the connection, and a representative that keeps this has N = 0 at rest. The page gives no other rule for N. N = 1 at rest would be a new choice, against the meaning of a connection. **So the cancellation fails, and a touch costs ħ_q.**
+
+**(a) The sum over lengths is not on a page for 𝒟.** I searched Volumes 1 to 3 for log det. There are determinants of closed walks on graphs (`hashimoto-trace-walk-count`) and −½ log det of a Laplacian under hypotheses (`lichnerowicz-wkb-corollary`). None is for 𝒟. It would be a new choice.
+
+**What the book's own action says.** It has tr 𝒟², and with light: tr 𝒟² + 2ħ_q t(𝒟r) + ħ_q² t(r²), where r is the touch (`trace_sq_module_twist`, on main). So in the book there are **at most two touches, with the weight ħ_q²**. This is one closed line with two touches, and there is no second term to sum. But it is a term in the potential itself and not in the turn H. It is not light's own term.
+
+**(c) For the operator of cells.** The sum over lengths exists as a power series in u. At flat light nothing becomes infinite in det(1 − uD): a direction with D = 0 gives the factor 1. It becomes infinite only when 1/u is a value of D. For log det D itself the flat directions are a problem, as section 5(a) to (c) of the base note says. u is again a free number.
+
+**(d) The logarithm.** With N = 1 − ck² for slow waves, the factor for two touches is δ²/(δ + ck²)², δ = q − 1. In four dimensions the sum over k gives (1/(16π²c²))·δ²·ln(1/δ) for small δ, by hand. So there is a logarithm of 1/ħ_q, but with ħ_q² in front. In n < 4 dimensions it is a power δ^(n/2). It also needs N = 1 at rest, which fails. So this is **not** the place where a logarithm with a pure number comes from.
+
+## 14. Literature and limits
 
 - In the repository: `2027-01-02-twisted-dirac-yang-mills-gap.md` (the 4, with conditions), `QOU.BraidsAndKnots.TwistedDiracPlaquette` (the law behind the 4, for any cyclic trace; proved again here for closed walks), `QOU.Electromagnetism.HolonomyInTraces` (one square, powers up to four), `2027-01-02-d4-weight-from-the-two-three-move.md`.
 - General knowledge, not looked up here: the first closed turn of a lattice field appears at the fourth order in the steps; the heat kernel and the spectral action; closed lines and the exponential.
-- By hand, not in Lean: the law n ≥ 4k and its weight; the weights of cells (one exact check on a triangle); the step argument; the step from the sum in `face_map` to the entries of d².
-- Script: `computations/probes/ribbon_genus_four/one_turn_in_dirac_powers.py`, whole numbers and a prime field. The full Lean library was not built. Not yet read by a second session.
+- By hand, not in Lean: the law n ≥ 4k and its weight; the weights of cells (one exact check on a triangle); the step argument; the long waves and the logarithm; the step from the sum in `face_map` to the entries of d².
+- Scripts: `one_turn_in_dirac_powers.py` and `first_corner_in_dirac_powers.py` in `computations/probes/ribbon_genus_four`, whole numbers and a prime field. The full Lean library was not built. Not yet read by a second session.

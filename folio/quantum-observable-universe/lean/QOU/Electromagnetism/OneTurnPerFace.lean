@@ -20,6 +20,8 @@ the sum over the closed walks on the cells (`walk₂`, `walk₄`). Commutative r
 * `trace_dirac_four`: `tr D⁴ = 4 ∑ (2 - H - H⁻¹)` plus a number without phases.
 * `signed_trace_zero`: with the sign of the degree every power `D^(2m)`, `m ≥ 1`, has trace zero.
 * `charge_pairs`: the exact sum over `r` letters of charge `1/r` and one of charge `-1`.
+* `pure_gauge_not_seen`: a phase that is pure gauge is not seen by any power.
+* `touch_weight`: what one touch of light costs in `q⁻¹ N + (1 - q⁻¹) P`.
 
 Note: `docs/audits/2027-01-02-why-exactly-one-vacuum-pair.md`.
 -/
@@ -198,6 +200,28 @@ theorem charge_pairs (t t' : R) (ht : t * t' = 1) (r : ℕ) :
   have g2 : (t ^ r - t' ^ r) ^ 2
       = (∑ i ∈ range r, t ^ i * t' ^ (r - 1 - i)) ^ 2 * (t - t') ^ 2 := by rw [← g]; ring
   linear_combination g2 + 2 * hr + 2 * (r : R) * ht
+
+/-- Pure gauge is not seen by any power: for a cyclic trace, `g x g'` with `g' g = 1` has the same
+traces as `x`. -/
+theorem pure_gauge_not_seen {E A : Type*} [Ring E] [AddCommGroup A] (t : E →+ A)
+    (ht : ∀ x y, t (x * y) = t (y * x)) (g g' x : E) (hg : g' * g = 1) (m : ℕ) :
+    t ((g * x * g') ^ (m + 1)) = t (x ^ (m + 1)) := by
+  have key : ∀ k : ℕ, (g * x * g') ^ (k + 1) = g * x ^ (k + 1) * g' := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      calc (g * x * g') ^ (k + 1 + 1) = g * x ^ (k + 1) * (g' * g) * x * g' := by
+            rw [pow_succ, ih]; simp only [mul_assoc]
+        _ = g * x ^ (k + 1 + 1) * g' := by rw [hg, mul_one, pow_succ x (k + 1)]; simp only [mul_assoc]
+  rw [key, ht, ← mul_assoc, hg, one_mul]
+
+/-- One step `n/q + (1 - 1/q) l`, with `qi = 1/q`: `n` is the value of the connection and `l` the touch
+of light. At rest (`n = 0`) a touch keeps the full weight `1 - 1/q`. For `n = 1` this weight comes out
+in front, and the touch is free of it. -/
+theorem touch_weight (qi l : R) :
+    1 - (qi * 0 + (1 - qi) * l) = 1 - (1 - qi) * l
+      ∧ 1 - (qi * 1 + (1 - qi) * l) = (1 - qi) * (1 - l) := ⟨by ring, by ring⟩
 
 omit [Fintype n] [DecidableEq n] in
 /-- A flat turn is not seen: `H = 1` at every face gives zero. -/
