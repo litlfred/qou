@@ -43,6 +43,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "The operator is now `def:q-beta-transfer-eigenphase`, an element of H_3(q) whose angle is chosen; `prop:three-strands-turn-by-every-angle` gives one for every angle. No number changed." },
     { kind: "status", date: "2026-12-23", body: "Owner card 2026-12-23 (\"Prove the no-go in Lean\"): the posited spectrum of the transfer matrix is now `conj:q-beta-transfer-eigenphase` (tracked by qou-pdix), and `prop:q-beta-eigenphase-hecke-obstruction` proves that no element of H_3(q) with coefficients rational in q has it (Lean `QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq`). This block states the trace identity for any operator with those eigenvalues, which is what its Lean proves; nothing in it is posited." },
     { kind: "status", date: "2026-12-22", body: "lean.ref now covers all three claims (bean qou-mybv): the contraction, half the trace equal to cos alpha derived from the posited eigenvalues e^{+-i alpha} of the characteristic polynomial, and the bar defect of alpha. The old target assumed the trace value it concluded. The spectrum stays an open input; a diagonal operator realises it (`exists_hasEigenphase`)." },
     {
