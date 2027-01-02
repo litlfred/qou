@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T20:18:05Z
+updated_at: 2027-01-02T20:35:29Z
 parent: qou-x2v3
 ---
 
@@ -1409,3 +1409,5 @@ FIT, by hand, NOT read, all coprime p, m: the last divisor of the blow-up of x^p
 ## 2027-01-02, about 22:25 UTC, swarm manager #2
 
 LANDED: #23041 at d207bb97fc, whole request PASS, tests green: charged states of matter, every pair meets once, heights as Wick time (notes, scripts, Lean) and three rulings rows of 2027-01-02. Merged today since the last list: #23033, #23035, #23038, #23040, #23041. Open: #23039 (flip; Lean PASS, note back with its author), the blow-up note of session_01EucfRoTHPt78uvVaWdj8Qg.
+
+_2027-01-02T20:35:29Z_ — #23043 (draft, head 6d9db26414d1, not yet read by the checker): by the pages the neutral letter of the Higgs strand has weight q^-1 (a convention, not a theorem); one neutral state in each joint colour, all with share 1/(q[n][n+1]); the share is a product of two wire shares (CircuitShares), but no page says this divider is the vacuum's. Four choices; 8 strands open. #23039 now at b7c3ea29edfc with the checker's corrections.
