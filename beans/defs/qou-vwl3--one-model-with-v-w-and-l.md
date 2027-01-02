@@ -401,3 +401,11 @@ Dropped: charge as the "+1": charge Q gives [k][k+Q], against Q^2 (Lean ChargedS
 
 Owner: "teisted dirac is what we use for non-anelian stokes on tetrahedra too". Geometric reading, NOT CHECKED beyond counting: letters of E = W + V are the corners of two tetrahedra glued on a triangle (W = the 3 shared corners, V = the 2 tips); edges = pairs of letters; the two tetrahedra have 9 edges, all coloured; the tenth edge, tip to tip, is V V, colourless (the charged lepton), and is the edge the 2-3 move adds. Adding a tenth strand to nine changes the weight [n-1]/[n] to [n]/[n+1] by 1/([9][10]). Open: whether the edges are Hecke strands, which process, factor q. Two sessions asked.
 Theorem (draft #22845, session_01EucfRm6QEdDzqJjxFoTDu5, checker asked): a probe around all strands of a body sees only its label; what happens inside cancels from the ratio. For charge, confinement is not needed. It fails for a probe of one part. It gives no value and does not explain why the sum for 1/alpha is finite (the rest term 2(q + 1/q - 2) > 0 does, for the vacuum loops).
+
+## 2027-01-02 13:05Z, swarm manager #2
+
+Owner: "go ahead and start to fromalize them. they are most likely true". Lean started, general degrees first.
+session_01EucfRqUgHj8WssG2gQj3in: edge count of the joined simplices (one edge missing iff d = 2), weight 1/([n][n+1]) of adding a strand, double crossing of the symmetric pair, and ONE structure holding the unproved premises, with the theorem coupling = q^-1/([n][n+1]), n = C(d+e,2) - 1. Draft text of a staged conjecture for an owner card.
+session_01EucfRpmx5vQ5s5BZrP4uTV: legs of the exterior algebra, D^2 = n, simplex = Koszul operator, Stokes around the new edge; the numerical 2-3 test continues and is reported first if it contradicts.
+Status: conjecture. The premises (edges are Hecke strands, the process, the meeting factor) are not proved; the value was known beforehand.
+#22844 merged (ceba513449): averages proposition and nucleon remark are in the book.
