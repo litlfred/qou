@@ -4778,6 +4778,7 @@ import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.Electromagnetism.ZigzagLetters
 import QOU.Electromagnetism.ChargeOnLoops
 import QOU.Electromagnetism.ChainShare
+import QOU.Electromagnetism.CircuitShares
 import QOU.Electromagnetism.CoherentCrossings
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
