@@ -4,6 +4,8 @@
 
 ## 1. Plan (written before the run)
 
+*Correction after the run:* in the model below, the program uses 12 minus the hops to **free** neighbours. "Free or full" was a slip. It also keeps one nucleon fixed at the origin, so only total momentum zero is computed.
+
 **Question.** The rotational term gives each touching pair an energy (premise R), and exclusion on separate places does not limit spin and isospin. What changes when nucleons can also move? Does a nucleus then stop growing, and how many free numbers are left?
 
 **What the paper already gives, and is reused.**
@@ -36,15 +38,15 @@ No measured binding is used, and g is not chosen by the answers.
 
 ## 2. Results in short
 
-1. **Neutrons alone never bind**, for any strength, with R or R₀.
+1. **Neutrons alone never bind** near q = 1, for any strength, with R or R₀.
 2. **Motion makes a threshold.** Two nucleons bind only for g > 5.20 if a place holds one nucleon, and g > 3.87 if two can share it.
 3. **One number is left, g, and the unit ħ_q.** The form of the answer depends on g, so motion alone does not derive the light nuclei.
-4. **For strong binding growth does not stop.** For g above about 36 large flat pieces beat every set of pieces of up to four nucleons.
-5. At g = 12 (reading G2) the computed energies have deuteron, tritium and helium-4 bound, each more than the parts, and no neutron pair. In the boxes used the fifth nucleon is not bound there. At g = 24 the fifth nucleon is undecided.
+4. **Under R growth does not stop at four.** For g above about 36 large flat pieces beat every set of pieces of up to four nucleons. By the computed energies this starts already near g = 11.
+5. **At g = 12 (reading G2) only the deuteron is established.** Helium-4 shows no binding beyond two deuterons, tritium is undecided, and a large flat piece lies lower than all of them. So G2 does not give the light nuclei.
 
-## 3. Two nucleons, exact
+## 3. Two nucleons on the infinite network
 
-With energy zero for a nucleon at rest, the deuteron (T = 0, −3/2 for touching) is a bound state of a walk on the face-centred network. With Watson's return number W = 1.34466:
+With energy zero for a nucleon at rest, the deuteron (T = 0, −3/2 for touching) is a bound state of a walk on the face-centred network. With Watson's return number W = 1.34466 the thresholds are exact, and the table is a numerical solution:
 
 - C1, places not shared: bound for g > (4/3) W/(W − 1) = 5.202.
 - C2, places shared at no cost: bound for g > (4/3)/(W − 1) = 3.869.
@@ -63,29 +65,40 @@ Lowest energies on periodic networks of L × L × L cells in the coordinates of 
 
 | R | g = 12 | 24 | 48 |
 |---|---|---|---|
-| deuteron | −0.473 (exact) | −0.911 | −1.186 |
-| tritium | −0.493 (L = 10; L = 8: −0.505) | −1.023 (L = 10) | −1.451 (L = 8) |
-| helium-4 | −1.070 (L = 5; L = 4: −1.263) | −2.134 (L = 5) | −3.029 (L = 5) |
+| deuteron | −0.473 (infinite network) | −0.911 | −1.186 |
+| tritium | −0.484 (L = 14; L = 10: −0.493) | −1.023 (L = 10) | −1.451 (L = 8) |
+| helium-4 | −0.973 (L = 7; L = 5: −1.070) | −2.134 (L = 5) | −3.029 (L = 5) |
 | one proton, three neutrons | −0.134 (L = 4) | −0.992 (L = 4) | −1.638 (L = 4) |
 | five nucleons, two protons | −0.929 (L = 4) | −2.273 (L = 4) | −3.268 (L = 4, run stopped at 90 steps, so the true value is a little lower) |
 
-- *Tritium against the deuteron.* It is lower by about 0.02 at g = 12 and 0.11 at g = 24. At g = 12 the difference still shrinks with L, so there it is not certain.
-- *Helium-4 against two deuterons.* Lower at g = 24 (−2.13 against −1.82) and at g = 48. At g = 12 it is −1.07 against −0.95, with a size effect of the same order, so this is not certain.
-- *One proton and three neutrons* are not below tritium and a free neutron at g = 12 and 24 in the box used. At g = 48 they are, by 0.19.
+- *Tritium against the deuteron.* At g = 24 it is lower by 0.11. At g = 12 the gap is 0.056, 0.032, 0.021, 0.015, 0.012 for L = 6, 8, 10, 12, 14. It falls roughly like 1/L², so at most about 0.01 is left and it may be zero. Undecided.
+- *Helium-4 against two deuterons.* Lower by 0.31 at g = 24 and by 0.66 at g = 48. At g = 12, compared in the same box, the gap is 0.111, 0.066, 0.037, 0.024 for L = 4, 5, 6, 7. It falls like 1/L³, as it does for two deuterons that are not bound. So no binding is seen there.
+- *One proton and three neutrons* are not below tritium and a free neutron at g = 12 and 24 in the one box used. At g = 48 they are, by 0.17 in the same box, which is undecided with one box size.
 - *A fifth nucleon.* At g = 12 five nucleons lie above helium-4 in the same box, by 0.60 (L = 3) and 0.33 (L = 4). At g = 24 they lie below, by 0.26 (L = 3) and 0.13 (L = 4). The difference halves from L = 3 to 4, so the limit is open. At g = 48 they lie below by 0.71 (L = 3) and at least 0.24 (L = 4), also undecided.
 
-With R₀ helium-4 is at −1.90 for g = 24 (L = 4) against −1.82 for two deuterons. Held still, helium-4 under R₀ equals two deuterons exactly.
+With R₀ and g = 24 the gap of helium-4 to two deuterons in the same box is 0.048, 0.011, 0.005 for L = 4, 5, 6. So no clear gain is seen. Held still, helium-4 under R₀ equals two deuterons exactly.
 
 ## 5. Does growth stop?
 
-Motion never lowers the energy below that of nucleons held still. So a set of pieces of up to four nucleons has at least −1 for each nucleon (two: −0.75, three: −0.67, four: −1). Nucleons held on a large square layer of the network have −1.339 each: this is the known energy of the square antiferromagnet with coupling 2. Holding a nucleon still costs 12/g. So for 12/g < 0.339, that is g > 36, a large layer lies below every set of pieces of up to four. A patch of 16 (−1.149 each, computed) already shows it for g > 81.
+This section is for R. Under R₀ a piece with isospin 0 has −¾ for each nucleon at any size, the same as a deuteron, so the argument gives nothing there and R₀ is not decided here.
 
-For smaller g this argument says nothing, and the question stays open. Exclusion does not stop growth here, because each nucleon has its own place. This agrees with `2027-01-02-whole-nucleon-exclusion.md`: the stop at four needs one shared space state.
+Motion never lowers the energy below that of nucleons held still. So a set of pieces of up to four nucleons has at least −1 for each nucleon (two: −0.75, three: −0.67, four: −1). Nucleons held on a large square layer of the network have −1.339 each: this is the known energy of the square antiferromagnet with coupling 2. Holding a nucleon still costs 12/g. So for 12/g < 0.339, that is g > 35.4, a large layer lies below every set of pieces of up to four. A patch of 16 (−1.149 each, computed) already shows it for g > 81.
+
+For smaller g, use the computed energies of the small pieces in place of −1:
+
+| g | large layer, upper bound for each nucleon | best computed piece of up to four, for each nucleon |
+|---|---|---|
+| 12 | −0.339 | −0.243 (helium-4, L = 7), −0.236 (deuteron) |
+| 16 | −0.589 | −0.362 (helium-4, L = 5) |
+| 24 | −0.839 | −0.534 (helium-4, L = 5) |
+
+The energies of the small pieces rise with the box, so the box does not change the order. The two lines cross near g = 11. So growth past four is proved for g > 35.4 and seen in the numbers from about 11 on. That a fifth nucleon is not bound to helium-4 at g = 12 does not stop it. Exclusion does not stop growth here, because each nucleon has its own place. This agrees with `2027-01-02-whole-nucleon-exclusion.md`: the stop at four needs one shared space state.
 
 ## 6. Free numbers and choices
 
 - *Numbers.* g, and the unit ħ_q. G2 would fix g = 4[3], near 12. It reads the p of the translational term as the phase per step. That p is the writhe of a braid in `def:q-energy`, so G2 is a new premise and not a result. It was written down before the run.
-- *Choices.* R or R₀. Spin is not in the energy. A place holds one nucleon.
+- *Choices.* R or R₀. Spin is not in the energy. A place holds one nucleon. The network and its spacing (N47, N48), and hops to nearest neighbours only. Leading order near q = 1. In G2, n = 3.
+- *Left out.* Electric charge, and states with total momentum other than zero.
 
 So motion brings one number in and takes none away. What it adds is a reason for a threshold, and that neutrons alone do not bind once isospin pays.
 
@@ -97,3 +110,5 @@ So motion brings one number in and takes none away. What it adds is a reason for
 - `2026-12-27-contact-between-nucleons.md` on main has the same threshold for two nucleons (7.80 = 1.5 × 5.20).
 
 Lean: `QOU/Nuclear/MovingNeutrons.lean`. Scripts and output in the project folder `nuclear-bond-gain/space-states`: `two.py`, `few_d.c`, `runall.txt`, `runall2.txt`, `fixed.py`. They are floating point, so they stay out of the repository.
+
+Reviewed once by an independent reader, who also ran the larger boxes (helium-4 at L = 6 and 7, tritium at L = 12 and 14) with the same program. Corrected, and not read again.

@@ -10,13 +10,14 @@ set_option autoImplicit false
 A nucleon has isospin and spin one half, so four states. A cell is a set of `k` of them, by exclusion. Labels are doubled:
 `t` is twice the isospin and `s` twice the spin.
 
-* `mult_table`: which labels a cell of `k` nucleons has. `closes_iff`: a cell of at most four nucleons has a state with isospin zero
+* `mult_table`: labels that occur once for `k` nucleons, and two that do not occur for `k = 2`. `closes_iff`: a cell of at most four nucleons has a state with isospin zero
   and spin zero exactly for `k = 0` and `k = 4`.
 * `gain`: the gain of a piece when isospin counts with weight `u` and spin with weight `v`, in units of half a turn.
 * `tie`: if isospin and spin have the same energy function, the deuteron and two neutrons gain the same.
 * `pattern_iff`: the deuteron binds, two neutrons do not, tritium gains more than the deuteron and helium-4 more than two
   deuterons, exactly when `0 < v` and `3 v ≤ u`.
-* `odd_cell`: a cell with an odd number of nucleons has at least the energy of one nucleon.
+* `odd_cell`: with isospin and spin at least one half and weights not negative, a cell has at least the energy of one nucleon.
+  An odd number of nucleons has such labels; this is not stated in Lean.
 -/
 
 namespace QOU.Nuclear.ClosedInEveryLabel
@@ -66,7 +67,7 @@ theorem pattern_iff (u v : ℤ) :
   · rintro ⟨_, b, c, _⟩; constructor <;> linarith
   · rintro ⟨a, b⟩; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- With an odd number of nucleons both labels are at least one half. -/
+/-- At least the energy of one nucleon, when both labels are at least one half. -/
 theorem odd_cell {u v t s : ℤ} (hu : 0 ≤ u) (hv : 0 ≤ v) (ht : 1 ≤ t) (hs : 1 ≤ s) :
     energy u v 1 1 ≤ energy u v t s := by
   have a : 3 ≤ t * (t + 2) := by nlinarith

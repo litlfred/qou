@@ -9,7 +9,7 @@ set_option autoImplicit false
 # Hopping does not bind neutrons when contacts never pay
 
 A state of `n` neutrons gives a value `ψ x` to each list `x` of their positions, and exclusion makes `ψ` antisymmetric (not needed
-here). Hopping from `x` to `y` has a rate; `t x y` is half of it, since the sum meets each hop in both directions. An arrangement has an energy `V x`. A neutron at rest has energy zero, so the energy of the state is
+here). Hopping from `x` to `y` has a rate; `t x y` is half of it, since the sum meets each hop in both directions. When a place is taken, the blocked hop adds its rate to `V x`. An arrangement has an energy `V x`. A neutron at rest has energy zero, so the energy of the state is
 `Σ t x y (ψ x - ψ y)² + Σ V x (ψ x)²`.
 
 * `contact_cost`: a piece of `n` neutrons has isospin `n / 2`, and its isospin energy is at least that of its parts. This is the premise R₀.
