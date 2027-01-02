@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/one-clock",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/one-clock"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "97ae3c8fd02a",
+          "ts": "41351f567839",
+          "lean": "a5347f108071",
+          "lean_statement": "1d5e43c80497"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-second-reader",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ef39e0f6ef4b1f98d390781f317cde89c0408a9",
+        "severity": "minor",
+        "evidence": "Page, proof and QOU.Foundations.OneClock.one_clock agree item by item: item 1 is product_rule_iff; item 2 is force_one_number, with the same four counts and the same commutation hypothesis; item 3 is bound_clocks and bound_one_clock (Lean: any commutative group; page: units of a commutative ring). Every step of the narrative proof redone by hand. Not vacuous: item 3 holds for s = mu^(xy), v = mu^(xy-y^2), w = mu^(xy-x^2), a = b = l, with mu of infinite order and x, y nonzero and different; item 2 holds for t = T^k on strands whose meetings do not commute on three strands.",
+        "notes": "Read at 98e3d6a516. OneClock.lean compiled at b881ec4a2e against a prebuilt library, standard axioms only; since then only two comments changed. By hand and not in Lean: the paragraphs after the statement (sectors, phases, face weight). First reading gave four wording faults on the pages; repaired."
+      }
+    ]
+  }
+}
