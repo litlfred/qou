@@ -1,17 +1,17 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:48.325702+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 6,
+  "computedAt": "2027-01-01T23:58:47.852504+00:00",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
+  "durationMs": 7,
   "computation": "molecular-experimental-refs",
   "scriptFile": "molecular_experimental_refs.py",
-  "scriptHash": "93f82812ea4b",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "49def4ae5424",
+  "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -42,5 +42,7 @@
     "bond_len_cc_double_ang": 1.34,
     "benzene_resonance_kcal": 36.0,
     "provenance": "All experimental (NIST Chemistry WebBook / standard organic-chemistry references); comparison targets only, not derivation inputs. Pulled from computations/substrate/experimental_constants.py."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "NIST experimental molecular reference constants only; reads no value of q0"
 }
