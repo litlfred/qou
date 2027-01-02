@@ -18,7 +18,7 @@ The rules were committed in ee23d4af51.
 
 ## 2. Answer
 
-**The principle is right, and it excludes the quark reading of 9.** F1 and F2 have exact forms. No free body in the book supplies n = 9.
+**The owner's principle excludes the quark reading of 9, as an argument from physics.** F1 and F2 are exact identities. That they describe the inside of a confined body is a reading, not a proof. (The independent checker corrected a first version on this point and on the charge in F2.) No free body in the book supplies n = 9.
 What remains is the form q[n][n+1] for a symmetric body of n weak strands, with n unexplained.
 
 ## 3. F1: the average cancels, exactly and for every n
@@ -32,19 +32,23 @@ For a = 8 and b = 9 the inner edge runs through x = 1, 3, ..., 17. The edge V is
 
 A second average gives the same. One V added to b strands leads to b + 1 or b - 1 strands, with shares [b+2]/([2][b+1]) and [b]/([2][b+1]). They add up to 1 (exact, b up to 13).
 
-So the owner's "it should all cancel out" holds in this very symbol, whatever n is. **The pair [9][10] is left only if the inner edge is fixed, that is, if the inside is seen.**
+So the owner's "it should all cancel out" has an exact form in this very symbol, whatever n is. **The pair [9][10] is left only if the inner edge is fixed.**
 
-## 4. F2: the charge line sees the total charge
+The inner edge x is the strand that passes between the two bodies. To call it "the inside of a confined body" is a reading.
 
-One turn of a charge line round a body of several strands is the product of the turns round each (hexagon axioms). For lines the exponents add (**Lean** `line_turn_adds`, in `QOU/Observations/FullTurnReadsCharge.lean`). So two bodies with the same total charge look the same to the line, whatever their colour, generations or number of strands.
-Strands inside a body of charge 0 add nothing.
+## 4. F2: the charge line sees the total line charge
+
+One turn of a charge line round a body of several strands is the product of the turns round each (hexagon axioms). For lines the exponents add (**Lean** `line_turn_adds`, in `QOU/Observations/FullTurnReadsCharge.lean`). So two bodies with the same total line charge look the same to the line, up to roots of 1 from the strands V and W, whatever their colour, generations or number of strands.
+Strands inside a body of line charge 0 add nothing, up to the same roots.
+
+This is the charge of the line L, hypercharge, and **not the electric charge** (the header of the cited file says so). For example, the line does see a left-handed neutrino. Electric charge also contains a part of the weak strand.
 
 ## 5. F3: the argument against counting quarks
 
 Hypotheses:
 
 - **H1.** The coupling in question is the one at long distance, where it is measured on free bodies.
-- **H2.** At long distance a confined body acts only through its total charge (F2), and its inside is averaged (F1).
+- **H2.** At long distance a confined body acts only through its total electric charge, and its inside is averaged. This is assumed from physics. F2 shows the like for the line charge only, and F1 is an analogue, so neither proves H2.
 - **H3.** The coupling is the same for all free bodies, also where no nucleus is present (electron alone, muonium).
 
 Then a number of confined strands cannot enter the formula. By H3 the 9 would have to be there for a free electron, which has no quarks. By H2 it would drop out even for a nucleon.

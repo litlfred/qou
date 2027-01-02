@@ -36,7 +36,7 @@ I found no page or note that connects L with the fine structure constant (text s
 
 ## 3. The operator in the book (S1 holds)
 
-- **Where.** The functions on the sphere S^2 = SU(2)/T are K[z] with z = b g. L = X_+ X_- acts on them. Its eigenfunctions are the little q-Jacobi polynomials, one for each n (**Lean** `Lp_jacobiPoly` in `CompactQuantumMetrics/OqSU2LittleQJacobiBasis.lean`, every commutative ring).
+- **Where.** K[z] with z = b g are the functions on the quantum group that do not change under the torus from either side: on the sphere S^2 = SU(2)/T, the functions of the height only. L = X_+ X_- acts on them. Its eigenfunctions are the little q-Jacobi polynomials (**Lean** `Lp_jacobiPoly` in `CompactQuantumMetrics/OqSU2LittleQJacobiBasis.lean`, every commutative ring). Over a field with q^2 not a root of 1 the levels differ and there is exactly one function for each n. On the whole sphere level n has 2n + 1 functions with the same value. (Corrected after the independent reading.)
 - **The level** is defined there as [n]_(q^-2) [n+1]_(q^2). This equals q [n][n+1]: stated in `thm:frobenius-euler-polyjets-q-perturbations`, and now in **Lean** for every n and every commutative ring, `MathlibExt.LoopSpectrum.sphere_level`.
 - At q = 1 it is n(n+1), the Laplace operator of the ordinary sphere. A function of level n is a function of the direction of degree n. This is the "lens" of the earlier note, now with the factor q.
 
@@ -74,7 +74,7 @@ The loop sees the spin of a body and not its inside: it is one number on each si
 3. **Which sphere.** L acts on the sphere of the group of the weak strand. Why this is the electric coupling is open.
 4. **The order** X_+ X_-, see section 4.
 
-*A possible test for 1:* degree 9 is the first function that changes sign under all nine mirrors of a tetrahedron with its mirror image (first note, section 5). If the book gives a reason for that figure, sections 3 and 4 would supply the rest. At present it gives none.
+*A possible test for 1:* degree 9 is the first function that changes sign under all nine mirrors of a tetrahedron with its mirror image (first note, section 5). That function is not a function of the height, so it is not in K[z] and needs the whole sphere, where the level has the same value. If the book gives a reason for that figure, sections 3 and 4 would supply the rest. At present it gives none.
 
 ## 8. Limits
 

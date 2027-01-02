@@ -40,7 +40,7 @@ It gives a good reason for the plain numbers 9 and 10 at genus 4, without knots 
 > 10 pairs = 3 x 3 + 1, with the 1 the vanishing quadric, and 9 = 3 x 3.
 
 With q the natural count is [3]_q [3]_q' + 1 and [3]_q [3]_q', one q for each line. With q' = q this is the owner's [3][3] from the earlier question, and not [9].
-It would be [9] for q' = q^3. I see no reason for that: the odd permutations of S_5 exchange the two lines, which asks for q' = q or 1/q.
+It would be [9] for q' = q^3. Then the pairs are [9] + 1, which is not [10], so the neighbour still fails. I see no reason for that: the odd permutations of S_5 exchange the two lines, which asks for q' = q or 1/q.
 For a single SL_2 with the four modes as spin 3/2 the pairs are [7] + [3]. Also not [10].
 
 *With the operator L.* The levels q[n][n+1] need only the one integer n. If n = 9 is the number of pairs that survive, [10] and the product come by themselves, and Z3 and Z4 would be settled. But a level of L is the degree of a function on the sphere, and 9 here is a dimension. I found no rule that joins them.
