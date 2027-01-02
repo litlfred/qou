@@ -11,7 +11,7 @@ tags:
     - mass-theory
     - knot-theory
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-27T16:01:18Z
+updated_at: 2027-01-02T12:25:57Z
 parent: qou-pcit
 ---
 
@@ -68,3 +68,6 @@ Verdict: no published link statement verified. canonical-closure-torus-chain sta
 2027-01-01T13:55Z (mass-tower worker): meridional-rank route, double-cover part. rank H_1(Sigma_2(L)) <= b(L) - 1 and H_1 of the double cover is additive under connected sum, so non-cyclic pieces would give b >= 2A+1. Measured (computations/probes/bridge/ on PR #22390): the Goeritz Smith forms are [1,1,1,50] for L9a21 and [1,1,1,124] for L11a252, so both are CYCLIC. This route gives only b >= A+1 (scope-(a) negative for this invariant alone). Higher covers and quandle colorings are untried.
 
 2027-01-01T15:00Z (mass-tower worker): cyclic-branched-cover route, PR #22390 commit d848f63056 (computations/probes/bridge/nucleon_links_cyclic_cover_rank.py, validated on trefoil/4_1/Hopf/T(2,4) and 30/30 resultant checks). For n<=6, p<=13, no piece reaches the 3-bridge cap 2(n-1); best dim/(n-1) = 1 for all four pieces. Proved without additivity (Birman–Hilden genus bound + Sigma_n of a connected sum): b(L) >= A+1 for any connected sum of A nucleon pieces (dim_F7 H_1(Sigma_3) = 2 each). Gap A+1 <= b <= 2A+1 remains; canonical-closure-torus-chain stays B. Caveat: Birman–Hilden 1975 not in library/references.
+
+## 2027-01-02T12:25Z
+litlfred/qou#22824 merged 2027-01-02 11:57Z (owner card tap 2027-01-02 10:11:57Z, "Yes, apply all the verdicts"; reasons in docs/audits/2027-01-02-archimedean-mass-conjectures.md). The conjecture is now prop:canonical-closure-torus-chain, for both branches, by the double branched cover and Grushko's theorem. The Lean work that is left is qou-gk72. Thread "Settle the Archimedean mass conjectures".
