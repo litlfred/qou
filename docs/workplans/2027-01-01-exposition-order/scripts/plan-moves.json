@@ -1,0 +1,458 @@
+{
+ "moves": {
+  "def:bar-involution": "quantum-observable-universes",
+  "prop:three-fold-quantum-schur-weyl-channels": "braids-and-knots",
+  "rem:energy-scale-planck": "mass-theory",
+  "rem:metallic-character-knot": "molecular-construction",
+  "cor:descartes-knot-eigenbasis": "mass-endomorphism",
+  "def:borromean-quark": "particles-defined",
+  "prop:confinement-operator-selection": "knots-particles-confinement",
+  "prop:categorical-proton-unique": "knots-particles-confinement",
+  "prop:lepton-ladder-confinement-chirality": "molecular-construction",
+  "thm:spacetime-aw3-unimodular-td-pachner": "mechanics-of-the-aether",
+  "prop:pairwise-interaction-decomposition": "particles-defined",
+  "prop:skein-generation": "particles-defined",
+  "prop:pair-activation": "particles-defined",
+  "rem:beta-decay-energy-scale": "mass-habiro-plancherel",
+  "prop:markov-loop-bar-product": "braids-and-knots",
+  "def:stable-atom": "knots-particles-confinement",
+  "def:higgs-boson": "knots-particles-confinement",
+  "def:algebraic-quantum-volume": "q-geometry",
+  "prop:benzene-threading-emergence": "organic-chemistry",
+  "prop:molecular-bond-binding-from-trefoil-insertion": "molecular-construction",
+  "rem:hadron-operations": "particles-defined",
+  "def:demand-profile": "knots-particles-confinement",
+  "lem:jones-mobius-diagonal": "mass-archimedean-realisation",
+  "prop:qbeta-counit-closed-form": "mass-theory",
+  "prop:skein-transseries-counting-barrier": "mechanics-of-the-aether",
+  "prop:drinfeld-kohno-theorem": "brings-surface",
+  "lem:mi-sw-abelianisation-cartan": "mass-endomorphism",
+  "def:charged-lepton-braids": "sm-forces-and-charges",
+  "def:localized-hadron": "particles-defined",
+  "prop:positive-full-twist-braid-minimality": "braids-and-knots",
+  "prop:hoefsmit-seminormal-form": "quantum-observable-universes",
+  "prop:hecke-standard-basis": "quantum-observable-universes",
+  "def:atom-word": "knots-particles-confinement",
+  "def:confined-particle": "particles-defined",
+  "def:binding-scale-catalan": "mass-habiro-plancherel",
+  "prop:confinement-lp": "mass-habiro-plancherel",
+  "rem:hecke-algebra-from-braiding": "quantum-observable-universes",
+  "prop:module-connection-twist": "dynamics-of-the-vacuum",
+  "prop:categorical-neutron-unique": "knots-particles-confinement",
+  "def:higgs-field": "knots-particles-confinement",
+  "def:crossing-energy": "particles-defined",
+  "thm:trace-energy-rule": "eightfold-way",
+  "def:confinement-level": "particles-defined",
+  "prop:frobenius-positivity-separation": "knots-particles-confinement",
+  "def:lp-stable": "particles-defined",
+  "def:habiro-ring": "q-geometry",
+  "prop:neutron-qvalue-symbolic": "mass-habiro-plancherel",
+  "def:hadron-braids": "mass-theory",
+  "rem:skein-generation-hadron-reading": "particles-defined",
+  "def:cluster-n-body-term": "measurement-observation",
+  "def:stable-nucleus": "nuclear-interactions",
+  "def:lepton-number-categorical": "particles-defined",
+  "def:fixed-strand-q-ilp": "particles-defined",
+  "prop:braiding-eigenvalue-extraction": "quantum-observable-universes",
+  "def:bundle-initial-conditions": "mechanics-of-the-aether",
+  "prop:hecke-semisimple-criterion": "quantum-observable-universes",
+  "prop:nuclear-spin-parity": "nuclear-interactions",
+  "prop:active-pair-crossings": "particles-defined",
+  "prop:active-pair-emission-test": "particles-defined",
+  "prop:descartes-knot-eigenbasis-general-q": "mass-endomorphism",
+  "tbl:knot-particle-dictionary-table1-data": "particles-defined",
+  "def:covalent-bond-types": "molecular-construction",
+  "def:quantum-su2": "dynamics-of-the-vacuum",
+  "prop:hecke-three-strand-wedderburn": "braids-and-knots",
+  "prop:active-pair-order": "particles-defined",
+  "def:isotope-word": "knots-particles-confinement",
+  "def:hadron-fibre-embedding": "particles-defined"
+ },
+ "further_moves": {
+  "def:electrical-network": "braids-and-knots",
+  "prop:kron-reduction": "braids-and-knots",
+  "prop:reeb-derivation-weights": "surreal-and-period-foundations",
+  "def:q-casimir": "dynamics-of-the-vacuum",
+  "thm:lattice-weight-cut": "appendix-standard-model",
+  "prop:rosso-jones-hecke-canonical-bilinear-form": "mass-endomorphism",
+  "prop:braid-jones-ratio-writhe-and-gram-invariance": "mass-endomorphism",
+  "prop:charged-shells-shape-factor": "observations",
+  "prop:pachner-pentagon-borromean": "mass-archimedean-realisation",
+  "def:w-boson": "knots-particles-confinement",
+  "def:z-boson": "knots-particles-confinement",
+  "rem:vol41-from-connector": "particles-defined",
+  "prop:proton-borromean-assembly-pre-archimedean": "mass-theory",
+  "rem:cal2-higgs-knot-coupling": "knots-particles-confinement",
+  "prop:meson-octet-decomposition": "particles-defined",
+  "rem:lepton-word-gauge-ledger": "particles-defined",
+  "prop:neutral-lepton-fixes-charges": "particles-defined",
+  "prop:nuclear-groebner-reduction": "mass-habiro-plancherel",
+  "thm:groebner-shirshov-energy": "mass-habiro-plancherel",
+  "prop:branch-mean-volume-linearity": "mass-habiro-plancherel",
+  "prop:matrix-coefficient-coproducts": "lifting-and-descent",
+  "prop:uq-sl2-bialgebra": "lifting-and-descent",
+  "prop:q-casimir-exists": "lifting-and-descent"
+ },
+ "citations_to_drop": [
+  [
+   "lem:nakayama-twist-properties",
+   "prop:sweedler-frobenius-nakayama"
+  ],
+  [
+   "prop:closed-diagram-observer-independence",
+   "rem:glossary-monoidal-functor"
+  ],
+  [
+   "def:rigid-monoidal-category",
+   "rem:glossary-no-quasi-zeros"
+  ],
+  [
+   "def:categorical-trace",
+   "rem:glossary-pivotal-category"
+  ],
+  [
+   "prop:pivotal-structures-torsor",
+   "rem:glossary-pivotal-category"
+  ],
+  [
+   "prop:vacuum-monoid",
+   "rem:glossary-vacuum-monoid"
+  ],
+  [
+   "cor:vacuum-ring",
+   "rem:glossary-vacuum-monoid"
+  ],
+  [
+   "prop:dq-square-varying-parameter",
+   "prop:categorical-dq-squared-curvature"
+  ],
+  [
+   "def:covariant-q-laplacian",
+   "def:q-casimir"
+  ],
+  [
+   "prop:q-dirac-weitzenbock",
+   "conj:categorical-lichnerowicz"
+  ],
+  [
+   "def:aether-parameter",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "def:strand-force",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "def:strand-degree",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "def:elementary-strand",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "def:strand-sector",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "def:independent-strands",
+   "rem:glossary-monoidal-category"
+  ],
+  [
+   "prop:q-codifferential-formula",
+   "ex:reeb-decomposition"
+  ],
+  [
+   "prf:q-codifferential-formula",
+   "ex:reeb-decomposition"
+  ],
+  [
+   "prop:braiding-induced-ordering",
+   "rem:hecke-algebra-from-braiding"
+  ],
+  [
+   "prop:reeb-derivation-weights",
+   "def:surreal-standard-part-functor"
+  ],
+  [
+   "def:reeb-epsilon",
+   "rem:calculus-up-to-epsilon"
+  ],
+  [
+   "prop:vacuum-restriction-braided",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "prop:demazure-fiber-principal-specialisation",
+   "prop:macdonald-hook-content-telescope"
+  ],
+  [
+   "prf:demazure-fiber-principal-specialisation",
+   "prop:macdonald-hook-content-telescope"
+  ],
+  [
+   "prop:formal-group-law-comultiplication",
+   "prop:matrix-coefficient-coproducts"
+  ],
+  [
+   "prop:colour-ladder-massive-kenyon-chain",
+   "def:electrical-network"
+  ],
+  [
+   "prop:colour-ladder-massive-kenyon-chain",
+   "prop:kron-reduction"
+  ],
+  [
+   "prop:braid-prime-tests-are-frobenius-tests",
+   "prop:stern-brocot-located-cuts"
+  ],
+  [
+   "prop:tl-loop-weight-cocycle",
+   "rem:glossary-temperley-lieb-algebra"
+  ],
+  [
+   "thm:hurwitz-dart-walk-and-chevalley-weil-a5",
+   "rem:fivefold-symmetry"
+  ],
+  [
+   "thm:hecke-folded-walk-spectral-collapse",
+   "lem:feynman-markov-identification"
+  ],
+  [
+   "prf:hecke-folded-walk-spectral-collapse",
+   "lem:feynman-markov-identification"
+  ],
+  [
+   "prop:even-braid-v21-eigenvalues",
+   "prop:borromean-markov-trace-closed-form"
+  ],
+  [
+   "thm:hecke-folded-walk-spectral-collapse",
+   "prop:feynman-categorical-trace"
+  ],
+  [
+   "thm:hecke-folded-walk-spectral-collapse",
+   "prop:h3-markov-wenzl-weights"
+  ],
+  [
+   "prf:hecke-folded-walk-spectral-collapse",
+   "prop:h3-markov-wenzl-weights"
+  ],
+  [
+   "prop:x5-z5-automorphism",
+   "rem:lagrange-resolvents"
+  ],
+  [
+   "prop:huygens-q-geodesic-caustic-and-belt-folding",
+   "prop:electrical-network-constructive-strata"
+  ],
+  [
+   "prf:huygens-q-geodesic-caustic-and-belt-folding",
+   "prop:electrical-network-constructive-strata"
+  ],
+  [
+   "prop:habiro-tail-star-identity",
+   "def:ecalle-borel-resummation"
+  ],
+  [
+   "prop:quaternion-conjugation-orientation",
+   "prop:complex-volume-sign-placement"
+  ],
+  [
+   "prop:quaternion-conjugation-orientation",
+   "prop:hypercharge-sign-is-bring-orientation"
+  ],
+  [
+   "prop:bring-cone-2i-action",
+   "prop:hypercharge-sign-is-bring-orientation"
+  ],
+  [
+   "thm:lattice-weight-cut",
+   "prop:qou-flat-d4-operator-exhaustion"
+  ],
+  [
+   "def:knot-operator-energy",
+   "def:stable-atom"
+  ],
+  [
+   "lem:jones-mobius-diagonal",
+   "rem:mobius-surreal-renormalization"
+  ],
+  [
+   "prop:hecke-crossing-stochastic-tick",
+   "rem:glossary-hecke-algebra"
+  ],
+  [
+   "def:atom-word",
+   "def:confinement-level"
+  ],
+  [
+   "def:down-quark",
+   "def:coulomb-charge"
+  ],
+  [
+   "def:categorical-meson",
+   "def:quark-antiquark-production"
+  ],
+  [
+   "def:w-boson",
+   "ident:electroweak-higgs-torus-link-triplet"
+  ],
+  [
+   "def:z-boson",
+   "ident:electroweak-higgs-torus-link-triplet"
+  ],
+  [
+   "def:higgs-boson",
+   "ident:electroweak-higgs-torus-link-triplet"
+  ],
+  [
+   "def:higgs-boson",
+   "prop:higgs-doublet-one-strand"
+  ],
+  [
+   "def:electron-knot",
+   "rem:knot-particle-dictionary"
+  ],
+  [
+   "def:higgs-field",
+   "rem:knot-particle-dictionary"
+  ],
+  [
+   "def:categorical-meson",
+   "prop:meson-octet-decomposition"
+  ],
+  [
+   "prop:lepton-connector-monodromy",
+   "rem:vol41-from-connector"
+  ],
+  [
+   "prop:muon-lepton-relation-pre-archimedean",
+   "rem:vol41-from-connector"
+  ],
+  [
+   "prop:muon-cone-bloch-mass",
+   "rem:vol41-from-connector"
+  ],
+  [
+   "def:stable-nucleus",
+   "prop:beta-stability"
+  ],
+  [
+   "def:neutrino-knot",
+   "prop:neutral-lepton-fixes-charges"
+  ],
+  [
+   "def:neutrino-knot",
+   "rem:lepton-word-gauge-ledger"
+  ],
+  [
+   "def:charged-lepton-braids",
+   "rem:lepton-word-gauge-ledger"
+  ],
+  [
+   "prf:antiparticle-crossing-reversal",
+   "def:vacuum-volume-scale"
+  ],
+  [
+   "def:knot-particle-generation",
+   "prop:skein-generation"
+  ],
+  [
+   "prop:proton-borromean-assembly-pre-archimedean",
+   "rem:calibration-inputs"
+  ],
+  [
+   "def:atomic-mass-gb-nf",
+   "prop:alpha-shift-torus-knot"
+  ],
+  [
+   "prop:branch-mean-volume-linearity",
+   "prop:per-nucleon-shift-additive-linearity"
+  ],
+  [
+   "def:confinement-category",
+   "prop:level-sufficiency"
+  ],
+  [
+   "def:crossing-energy",
+   "prop:nuclear-groebner-reduction"
+  ],
+  [
+   "thm:ew-triplet-charge-spin-from-involution",
+   "prop:vdw-pskew-isolation"
+  ],
+  [
+   "def:three-calibration-discipline",
+   "rem:cal2-higgs-knot-coupling"
+  ],
+  [
+   "prop:antiparticle-crossing-reversal",
+   "rem:lepton-word-gauge-ledger"
+  ],
+  [
+   "prop:pairwise-interaction-decomposition",
+   "rem:glossary-braided-monoidal-category"
+  ],
+  [
+   "prf:bar-apply-transfer",
+   "prop:bar-t-duality-aether"
+  ],
+  [
+   "prop:bar-apply-transfer",
+   "prop:bar-t-duality-aether"
+  ],
+  [
+   "prop:calibration-lengths",
+   "rem:energy-scale-planck"
+  ],
+  [
+   "prop:no-free-scale",
+   "rem:energy-scale-planck"
+  ],
+  [
+   "def:categorical-transfer-matrix",
+   "rem:jet-planck-steps"
+  ],
+  [
+   "def:categorical-transfer-matrix",
+   "rem:observation-braid"
+  ],
+  [
+   "prf:shell-closure-normal-form",
+   "prop:nuclear-groebner-reduction"
+  ],
+  [
+   "prop:hecke-1d-irrep-closed-form-character",
+   "prop:q-beta-cos-resummation"
+  ],
+  [
+   "prop:bar-self-dual-confinement-band",
+   "rem:deconfinement-golden-threshold"
+  ],
+  [
+   "prf:shell-closure-normal-form",
+   "thm:groebner-shirshov-energy"
+  ],
+  [
+   "prop:knot-operator-transition",
+   "def:per-nucleon-channel-decomposition"
+  ],
+  [
+   "thm:hecke-level-one-klr",
+   "rem:glossary-hecke-algebra"
+  ],
+  [
+   "def:observable-subcategory",
+   "rem:bundle-category"
+  ],
+  [
+   "prf:hecke-groebner-shirshov-basis",
+   "prop:shell-closure-normal-form"
+  ],
+  [
+   "prf:garoufalidis-wheeler-pochhammer-monodromy",
+   "thm:mtower-jacobi-triple-product-rothe"
+  ]
+ ]
+}
