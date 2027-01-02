@@ -965,3 +965,8 @@ _2027-01-02T16:53:48Z_ — Draft #22972, waits for a second reader: least action
 ## 2027-01-02, about 19:35Z, swarm manager #2
 
 OWNER CARD on #22956 (T(3,5) as vertex of beta decay, 25 pages): "Yes, land with all four (Recommended)": three turns for T(2,9), "(a reading)" at strong binding, the scattering sentence, the electroweak-mixing sentence removed. Second reader PASS at 35589bbc22, preflight green, landed. Left: #22960 (repairs, neutral name of the pair, 9 and 10 not forced, tables), one point open, then cards.
+
+## 2027-01-02, about 19:50Z, swarm manager #2
+
+OWNER CARDS on #22960: tau and beta-decay pages "Yes, repair both (Recommended)"; name "Yes, genus-four pair (Recommended)"; 9 and 10 rest on choices "Yes, correct it (Recommended)"; row 15 and H2 channels "Yes, correct both (Recommended)". Author session_01EucfRoDDZKZe7AcLxLm1US applies them. #22956 merged as 5bef344876.
+OWNER: "try this... see what comes from QOU axioms, or are we missing things like "coherent" V and W are "bound"?   some condition to add to SM axioms that is natural in this context?" Exact, NOT read: for any neutral direction on N letters sum_{i<j} c_i c_j / sum c_i^2 = -1/2, so each of the N-1 neutral directions has the share 1/(N-1) of the equal pairs, 1/4 for N = 5, whichever direction light is. Fixed without a choice, but it gives neither [9] nor [10]. S0 to S2, coherent and bound speak about strands; what is missing for alpha is about the field. Candidates, to be tested, none chosen: (A) one turn of L per face and tick; (B) light has no term of its own; (C) one scale for the carriers' fields. With session_01EucfRm6QEdDzqJjxFoTDu5.
