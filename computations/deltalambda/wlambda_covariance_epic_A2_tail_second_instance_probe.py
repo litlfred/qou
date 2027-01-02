@@ -20,7 +20,11 @@ SIGN ONSET (the honest refinement of (TAIL)):
   observed). Nothing here contradicts recorded data; it sharpens the
   statement a proof must target.
 """
-import math
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 import sys
 import time
 from fractions import Fraction
@@ -64,7 +68,7 @@ def main():
     rows = []
     all_ok = True
     for n in range(4, N_MAX + 1):
-        fact = math.factorial(n)
+        fact = _fact(n)
         C2 = n * (n - 1) // 2
         nu_full = Fraction(0)
         carriers_ok = True
@@ -93,7 +97,7 @@ def main():
         for a in range(2, n - 1):
             c = n - 2 - a
             f = fact // ((n - 1) * a * (c + 2)
-                         * math.factorial(a - 2) * math.factorial(c))
+                         * _fact(a - 2) * _fact(c))
             nu_red += Fraction(f * f, fact) * (Q(a - 1) + Q(c + 1) - C2)
         nu_red += Fraction(2, fact) * (Q(n - 1) - C2)
         ok = carriers_ok and (nu_full == nu_red)

@@ -1,0 +1,51 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/information-theory/jones-prime-power-level",
+    "path": "folio/meqou-standard-model/information-theory/jones-prime-power-level"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "48bb8adbb86e",
+          "ts": "df6519f11688",
+          "lean": "c71997c4e117",
+          "lean_statement": "a6c47daa3cd1"
+        },
+        "result": "pass",
+        "evidence": "Verified prop:jones-prime-power-level and prf:jones-prime-power-level against HeckeTemperleyLieb.JonesPrimePowerLevel (QOU.LinkCarrier.jones_prime_power_level, Lean v4.35 EXIT 0, 14/14 decls bad=0, axioms propext/Classical.choice/Quot.sound, pure [CommRing K] [IsDomain K] [CharZero K]): item 1 = jones_ne_zero_of_odd_prime_pow (odd prime power l^(k+1), any closed braid); item 2 = jones_knot_ne_zero_of_prime_pow (c=1, l=2 included); item 3 = jones_hopf (zero at order 4) and jones_figureEight (c=1, zero at order 10).",
+        "notes": "Train 12 salvage of #21448 (owner card 2026-12-28T22:32:30Z).",
+        "reviewed_at": "2027-01-02T00:48:00.000Z",
+        "reviewed_sha": "40f6511bbf9e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "48bb8adbb86e",
+          "ts": "df6519f11688",
+          "lean": "c71997c4e117",
+          "lean_statement": "a6c47daa3cd1"
+        },
+        "result": "pass",
+        "evidence": "Verified prop:jones-prime-power-level and prf:jones-prime-power-level against HeckeTemperleyLieb.JonesPrimePowerLevel (QOU.LinkCarrier.jones_prime_power_level, Lean v4.35 EXIT 0, 14/14 decls bad=0, axioms propext/Classical.choice/Quot.sound, pure [CommRing K] [IsDomain K] [CharZero K]): item 1 = jones_ne_zero_of_odd_prime_pow (odd prime power l^(k+1), any closed braid); item 2 = jones_knot_ne_zero_of_prime_pow (c=1, l=2 included); item 3 = jones_hopf (zero at order 4) and jones_figureEight (c=1, zero at order 10).",
+        "notes": "Train 12 salvage of #21448 (owner card 2026-12-28T22:32:30Z).",
+        "reviewed_at": "2027-01-02T00:48:00.000Z",
+        "reviewed_sha": "40f6511bbf9e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        }
+      }
+    ]
+  }
+}
