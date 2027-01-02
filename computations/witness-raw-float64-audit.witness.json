@@ -3,15 +3,15 @@
   "name": "witness-raw-float64-audit",
   "description": "Witnesses carrying raw float64 JSON numbers. Enforces the stated NO-FLOAT64 rule, which the padding audit does not: that gate catches only FAKE precision (float64 padded past ~17 digits), so honest float64 passes it. Ratchet only \u2014 draining is PR #4677.",
   "data": {
-    "dirty_witnesses": 314,
-    "total_fields": 6857,
+    "dirty_witnesses": 309,
+    "total_fields": 6696,
     "lp_dual_carved_out_fields": 0,
     "lp_dual_carved_out_by_file": {},
     "lp_dual_carved_out_field_names": [],
     "lp_dual_name_collisions": {},
-    "ephemeral_duration_carved_out_fields": 167,
+    "ephemeral_duration_carved_out_fields": 163,
     "ephemeral_duration_carved_out_by_file": {
-      "computations/probes/cable_cut_rank/cable-cut-rank.witness.json": 17,
+      "computations/probes/cable_cut_rank/cable-cut-rank.witness.json": 13,
       "computations/probes/large-a-trace-network-extension.witness.json": 13,
       "computations/deltalambda/rev-excess-scaling-exponent.witness.json": 11,
       "computations/atom-mass-derived.witness.json": 10,
@@ -106,14 +106,14 @@
     "baseline_fields": 14145,
     "new_not_baselined": 7,
     "regressed": 0,
-    "drained_files": 450
+    "drained_files": 458
   },
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "27cd9764a027",
-  "scriptCommitSha": "f3e4033e7585bb020380bce36203320a2d629f56",
-  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
+  "scriptCommitSha": "1f7a0ac670c3b114d5ffd1bb1034e9f07b7b7fc5",
+  "commitSha": "85e2c6b861c15e6236157472ab6d2775d07ff62b",
   "engine": "python",
-  "computedAt": "2026-12-27T23:52:59.676754+00:00",
+  "computedAt": "2027-01-02T10:28:11.605237+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -3,19 +3,32 @@
   "name": "witness-float64-padding-audit",
   "description": "Values serialized at high precision that are really float64 expansions — fake precision. Honest zero-padding of exact short values is not flagged.",
   "data": {
-    "occurrences": 0,
-    "distinct_values": 0,
-    "files": 0,
-    "live_files": 0,
-    "new_not_baselined": 0,
-    "rows": []
+    "occurrences": 2,
+    "distinct_values": 2,
+    "files": 1,
+    "live_files": 1,
+    "new_not_baselined": 2,
+    "rows": [
+      {
+        "file": "computations/standard_model/general-tower-period-calibrations-theta-schottky.witness.json",
+        "field": "thetaCharacteristicSpinStructures[6].even_fraction_85dps",
+        "value": "0.5000000000000008881784197001252323389053344726562500000000000000000000000000000000000",
+        "real_value": "0.5000000000000009"
+      },
+      {
+        "file": "computations/standard_model/general-tower-period-calibrations-theta-schottky.witness.json",
+        "field": "thetaCharacteristicSpinStructures[6].odd_fraction_85dps",
+        "value": "0.4999999999999991118215802998747676610946655273437500000000000000000000000000000000000",
+        "real_value": "0.4999999999999991"
+      }
+    ]
   },
   "scriptFile": "witness_float64_padding_audit.py",
   "scriptHash": "71af3eb331dc",
   "scriptCommitSha": "aa22fca932d8a63a35bd7a4146a0f39008139c22",
-  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
+  "commitSha": "2ebfae4c14ed022391b503db5d563f4046ce86d5",
   "engine": "python",
-  "computedAt": "2026-12-27T23:51:37.653264+00:00",
+  "computedAt": "2027-01-02T10:26:47.704398+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

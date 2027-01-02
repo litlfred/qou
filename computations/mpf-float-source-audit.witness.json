@@ -4,9 +4,9 @@
   "description": "Source-level mpf(<float>) detection. DEFECT = the literal is not exactly a binary64, so precision is lost before mpmath sees it. Complements the witness-level float64-padding audit by catching the defect at authoring time.",
   "data": {
     "counts": {
-      "advisory-cast": 21,
+      "advisory-cast": 22,
       "marked-cast": 1,
-      "benign": 17
+      "benign": 18
     },
     "defects": [],
     "rows": [
@@ -132,7 +132,7 @@
       },
       {
         "file": "computations/hyperbolic_volume_literal_audit.py",
-        "line": 368,
+        "line": 375,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "and mp.mpf(lit) == mp.mpf(float(lit)))",
@@ -147,20 +147,36 @@
         "fix": null
       },
       {
-        "file": "computations/probes/can_the_substrate_carry_a_fractional_twist_probe.py",
-        "line": 323,
-        "class": "advisory-cast",
-        "arg": "float(...)",
-        "source": "need_virt = B_DEUT / mp.mpf(float(r_close))",
-        "fix": null
-      },
-      {
         "file": "computations/probes/cluster_point_group_coulomb/cluster_point_group_coulomb_probe.py",
         "line": 278,
         "class": "benign",
         "arg": "1.5",
         "source": "BALL = (mp.mpf(3) / 5) ** mp.mpf(1.5)",
         "fix": "mpf(\"1.5\")"
+      },
+      {
+        "file": "computations/probes/fine_structure_bound/error_formula_highprec.py",
+        "line": 10,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "k=round(float(y),9); u=g.setdefault(k,[mp.mpf(0),mp.mpf(0)]); u[0]+=mp.mpf(float(x)); u[1]+=mp.mpf(float(x))*m",
+        "fix": null
+      },
+      {
+        "file": "computations/probes/fine_structure_bound/error_formula_highprec.py",
+        "line": 10,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "k=round(float(y),9); u=g.setdefault(k,[mp.mpf(0),mp.mpf(0)]); u[0]+=mp.mpf(float(x)); u[1]+=mp.mpf(float(x))*m",
+        "fix": null
+      },
+      {
+        "file": "computations/probes/fine_structure_bound/error_formula_highprec.py",
+        "line": 10,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "k=round(float(y),9); u=g.setdefault(k,[mp.mpf(0),mp.mpf(0)]); u[0]+=mp.mpf(float(x)); u[1]+=mp.mpf(float(x))*m",
+        "fix": null
       },
       {
         "file": "computations/probes/five_two_kappa/fitk.py",
@@ -187,8 +203,16 @@
         "fix": "mpf(\"1.5\")"
       },
       {
+        "file": "computations/probes/lamb_selfenergy_a50_realstate/stage3_realstate_cut.py",
+        "line": 275,
+        "class": "benign",
+        "arg": "2.5",
+        "source": "K = tint(lambda t, tail=False: dg(t, tail) / t**mp.mpf(2.5)) + 2 * a2 * mp.sqrt(T_LO)",
+        "fix": "mpf(\"2.5\")"
+      },
+      {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
-        "line": 94,
+        "line": 101,
         "class": "benign",
         "arg": "1.5",
         "source": "P = {2: -mp.mpf(1) / mp.mpf(2) ** mp.mpf(1.5), 3: mp.mpf(0), 4: mp.mpf(1) / 8}",
@@ -196,7 +220,7 @@
       },
       {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
-        "line": 121,
+        "line": 128,
         "class": "benign",
         "arg": "1.5",
         "source": "e2 = d / mp.mpf(2) ** mp.mpf(1.5)",
@@ -204,7 +228,7 @@
       },
       {
         "file": "computations/probes/pairing_parity_b3_sign_probe.py",
-        "line": 86,
+        "line": 100,
         "class": "benign",
         "arg": "1.5",
         "source": "P = {2: -mp.mpf(1) / mp.mpf(2) ** mp.mpf(1.5), 3: mp.mpf(0), 4: mp.mpf(1) / 8}",
@@ -224,14 +248,6 @@
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "rho_is_unique_max = abs(mods[0] - 1 / mp.mpf(float(x_star))) < 1e-12 and second < mods[0] - 0.5",
-        "fix": null
-      },
-      {
-        "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-        "line": 435,
-        "class": "advisory-cast",
-        "arg": "float(...)",
-        "source": "wf64 = max(wf64, float(abs(mp.mpf(str(v)) - mp.mpf(float(f64[g][i, j])))))",
         "fix": null
       },
       {
@@ -326,10 +342,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "a095bb87977e",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
+  "scriptCommitSha": "1f7a0ac670c3b114d5ffd1bb1034e9f07b7b7fc5",
+  "commitSha": "2ebfae4c14ed022391b503db5d563f4046ce86d5",
   "engine": "python",
-  "computedAt": "2026-12-27T23:47:47.329063+00:00",
+  "computedAt": "2027-01-02T10:25:37.564809+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
