@@ -53,8 +53,10 @@ def main():
     checks = {"J1_A_within_15pct": rA is not None and abs(mp.mpf(rA) - 1) <= mp.mpf("0.15"),
               "J2_sigma_A_independent": False}
     print(json.dumps(checks, default=_mpf_strict_json_default))
-    (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(
-        q0_stamped({"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":
