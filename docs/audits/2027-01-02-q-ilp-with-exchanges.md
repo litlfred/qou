@@ -12,21 +12,25 @@ named, so not a proof for every q; **by hand** = a short argument here.
 1. **One clause is enough.** Today the strands of each particle must close on themselves, so no strand can change its
    nucleon. Allow some crossings between strands of different particles to be removed before this is checked.
 2. **The cheapest states stay exactly those of today** (Lean). So no result in the paper that uses the definition changes,
-   and two nucleons still do not bind in this problem.
+   except one caveat that says exchanges are excluded. Two nucleons still do not bind in this problem.
 3. **Near q = 1, positivity lets through one kind of exchange between two nucleons: two swaps** (Lean for the count at q = 1).
-   Every bond is then neutral. This uses neither least action nor a count of moved strands.
-4. **With inverse crossings, fewest crossings is not least action.** One inverse crossing between two nucleons lowers the
-   action from 8 to 5 while it raises the crossings from 12 to 13. So the order of the cost, crossings before action,
-   is a real choice as soon as exchanges are allowed.
+   This limits the exchange. It does not explain neutrality: between two nucleons every exchange is neutral, because as many
+   strands come back as leave (Lean). From three nucleons on neutrality is a real condition, and positivity does not give it.
+4. **With inverse crossings, fewest crossings is not least action.** Two swaps made with one crossing of each sign pass
+   positivity. They have 14 crossings and action 4; two separate nucleons have 12 and 8. So the order of the cost, crossings
+   before action, is a real choice as soon as exchanges are allowed.
+
+"Action" in this note is the degree in q of the rank-two Markov trace, as in `prop:least-action-principle`. It is not the
+full-trace action that the q-ILP compares third.
 
 ## 1. The clause
 
 | | Third constraint |
 |---|---|
 | Today | When the pairs are removed, the strands of each particle still close to a confined link, as the definition of a confined particle asks. |
-| Proposed | When the pairs are removed, and then, if needed, some crossings between strands of different particles, the strands of each particle close to a confined link, as the definition of a confined particle asks. The word that is left must satisfy the other constraints too. |
+| Proposed | Some crossings between strands of different particles may first be removed from the word. The word that is left, with the same active pairs, must satisfy the other constraints, and when the pairs are removed from it, the strands of each particle close to a confined link, as the definition of a confined particle asks. |
 
-To remove a crossing is to delete its letter from the word. Which particle a strand belongs to is fixed at the start of the
+The state itself must satisfy the other constraints as well, as today. To remove a crossing is to delete its letter from the word. Which particle a strand belongs to is fixed at the start of the
 word and carried along it. A strand of a pair belongs to no particle, so its crossings cannot be removed in this way.
 
 - *It excludes the empty braid*, which is what the constraint was put in for: each nucleon still needs its six crossings.
@@ -44,10 +48,11 @@ same active pairs. The theorem holds for any set of kept constraints.
 |---|---|
 | `prop:active-pair-crossings`, `prop:active-pair-emission-test`, `prop:active-pair-order`, `rem:` on their order, `prop:pair-activation` | none: one nucleon |
 | `def:gluon`, `def:beta-decay-skein`, its separation page, the electron-linking page | none: they use the count of strands and the inactive pairs |
-| Remark on super-time (crossings first, action second) | the statement stays; section 4 gives a case its price does not cover |
-| `prop:neutral-bonds-least-action` | its third caveat, that the problem excludes all exchanges, would have to be rewritten |
-| Lean `FixedStrandQILP`, `WickStepPressure` | none: the constraints are not encoded there |
-| Audit of 27 December: two nucleons cost 12 apart | unchanged. New states that pass positivity start at 14 crossings |
+| Remark on super-time (crossings first, action second) | "a further meeting never lowers the action" at the price q would have to say "a further meeting of the same two strands", as the proposition it cites does (section 4) |
+| `prop:neutral-bonds-least-action` | its caveat that the problem excludes all exchanges would have to be rewritten |
+| The intro on active pairs, the note on the neutrino knot; Lean `FixedStrandQILP`, `WickStepPressure`, `Particles.Words` | none: no constraint is used there |
+| Audit of 27 December: two nucleons cost 12 apart | unchanged. Its 16 for a joined state is for zero linking. New states that pass positivity start at 14 crossings, checked at q = 1.01 and 1.11 |
+| Audit of 27 December on the order of the cost | "crossings first" is unaffected; its "action first" part was computed on placements of bonds, which the clause does not touch |
 
 No accuracy row uses the definition.
 
@@ -62,9 +67,10 @@ rule). The colour row is the row (3,3) times the sign.
 
 - **Two nucleons** (Lean, `two_nucleons`): of the 720 exchanges only "none" and the ones made of exactly two swaps pass. One swap
   fails on colour. Three swaps fail on isospin. Every loop of three or more fails.
-- So every bond between two nucleons is neutral (Lean, `two_nucleons_neutral`).
+- Between two nucleons as many strands come back as leave, for every exchange (Lean, `two_homes_balanced`). So the rows are
+  not needed for neutrality there.
 - **Any number of strands** (Lean, `some_strand_stays`): the row (n − 1, 1) asks that at least one strand does not move. So an
-  exchange in which all strands move is never allowed at q = 1.
+  exchange in which all strands move is never allowed at q = 1, for any number of nucleons.
 
 The rows that fail at q = 1 are negative integers there. So each word whose exchange fails at q = 1 also fails for q close
 enough to 1. How close depends on the word.
@@ -72,7 +78,7 @@ enough to 1. How close depends on the word.
 **At q = 1.01 and 1.11**, two Borromean cores (σ₀σ₁⁻¹)³ side by side, with one or two crossings of strands of
 different nucleons inserted in every possible way (exact; the degree is read off at q = 10⁹):
 
-| Inserted | Exchange | Passes | Action, as a degree | Trace at q = 1.11 |
+| Inserted | Exchange | Passes | Degree of the rank-two Markov trace | Its value at q = 1.11 |
 |---|---|---|---|---|
 | 0 | none | yes | 8 | 0.997 |
 | 1, positive | one swap | **no** | 9 | 0.611 |
@@ -83,37 +89,41 @@ different nucleons inserted in every possible way (exact; the degree is read off
 | 2, both inverse | two swaps | yes | 6 | 0.162 |
 | 2 | loop of three | **no** | 4 to 10 | 0.159 to 0.379 |
 
-So the first exchange that passes has 14 crossings, the same as a linked loop, and it has the smaller trace. The rows for the
-degree come from the words with both crossings at the facing places 3 and 4.
+At these two values of q the first exchange that passes has 14 crossings, the same as a linked loop, and it has the smaller trace. The rows for the
+degree come from the words with both crossings at the facing places 3 and 4. The start at 14 depends on q: at q = 1.3 one
+positive swap, with 13 crossings, passes too (exact, found in the review).
 
-**With more crossings the rule at q = 1 loosens at a fixed q.** In a random sample at q = 1.11 a few words with 15 crossings
-and one swap pass, and a few with 16 crossings and two swaps fail. No loop of three or more passed in the sample of 8,000
-words. So at the paper's value of q "only two swaps" is checked for cores of this form with up to two
+**With more crossings the rule at q = 1 loosens at a fixed q.** In a random sample at
+q = 1.11, with all inserted crossings at places 3 and 4, a few words with 15 crossings
+and one swap pass, and a few with 16 crossings and two swaps fail. No loop of three or more passed in the sample of
+8,000 words. So at the paper's value of q "only two swaps" is checked for cores of this form with up to two
 inserted crossings, not proved in general.
 
 **Three and more nucleons** (exact, q = 1). Positivity no longer leaves only swaps. On three nucleons a single loop of three
-still fails, but two loops of three, or a loop of three with a swap elsewhere, pass. One swap passes too. So positivity alone
-makes bonds neutral for two nucleons only.
+still fails, but two loops of three, or a loop of three with a swap elsewhere, pass. One swap passes too. Neutrality is a
+real condition only from three nucleons on, and there positivity does not give it: two loops of three pass.
 
 ## 4. Is fewest crossings still least action?
 
-- **For positive crossings yes**, by `prop:least-action-principle`. In the table a single positive crossing between the cores
-  adds exactly one to the action, in spite of the inverse crossings inside the cores.
+- **For positive words yes**, by `prop:least-action-principle`. The cores have inverse letters, so it does not apply to them.
+  In the table one positive crossing between the cores still adds exactly one to the action.
 - **For an inverse crossing no.** If a crossing joins a strand that is not yet joined, a Markov trace is multiplied by
   z = q³/(q² + 1). An inverse crossing gives z − (q − q⁻¹) = 1/(q(q² + 1)) (Lean, `inverse_join`), so the degree *falls* by three.
-  In the table 8 becomes 5. The cores themselves are not the reason: this happens with two bare strands too.
-- **The trace itself also falls**, for either sign, because each join closes two loops into one. At q = 1 the trace is
-  one half for each join. Without exchanges this could not happen.
+  In the table 8 becomes 5, though that word itself fails positivity. With one crossing of each sign 8 becomes 4, and that
+  word passes. The cores themselves are not the reason: this happens with two bare strands too.
+- **For q near 1 the value of the trace also falls**, for either sign, because each join closes two loops into one. At q = 1
+  each join halves it, and a word without an exchange has trace exactly 1, so there only exchanges lower it.
 - **The price of a crossing does not repair it.** `prop:priced-least-action` singles out the price q for two further crossings
   *of the same two strands*. At that price two positive swaps have priced action q² · 0.374 = 0.46, below 0.997 for two
-  separate nucleons. Near q = 1 a price of 2 for each crossing would be needed to keep crossings first.
+  separate nucleons. At q = 1 a price above 2 for each crossing is needed to keep
+  crossings first, and for inverse crossings at q = 1.11 about 2.5.
 
 So if exchanges are allowed there are two different problems:
 
 | Order of the cost | Two nucleons |
 |---|---|
 | Crossings first (today) | apart, 12 crossings |
-| Action first, with positivity | near q = 1 and for words of bounded length, two swaps: trace 1/4 against 1. This binds, by neutral bonds only |
+| Value of the Markov trace first, with positivity | near q = 1 and for words of bounded length, two swaps: trace 1/4 against 1. This binds |
 
 The second row is by hand: at q = 1 the trace of a word is 2^(loops) / 2^6, and the only exchanges that pass have 6 loops or 4.
 It is not proposed here. It does not tell a proton and a neutron from two neutrons, which the audit of 27 December already
@@ -121,27 +131,29 @@ found for linked loops, and a trace that falls is not by itself an energy.
 
 ## 5. Fit with what pays for a bond
 
-The thread on [what pays for a nuclear bond](2027-01-02-what-pays-for-a-bond.md) (on its own branch) counts a gain in three
-ways. Two of its conclusions change for two nucleons once positivity is asked for.
+The thread on what pays for a nuclear bond (branch `claude/what-pays-for-a-bond-2027-01-02`, audit
+`2027-01-02-what-pays-for-a-bond.md`) counts a gain on each bond, on each crossing, or on each strand that changes its nucleon.
+It also studies the bond operator `e` with a cost for each bond. The rows at q = 1 change the first three conclusions.
 
-- **A gain for each strand that changes its nucleon** is best when every strand moves. At q = 1 positivity forbids that
-  (`some_strand_stays`). For two nucleons the best allowed exchange is then two swaps between them, so at most two bonds of
-  strands, not three.
-- **A gain for each crossing**, which is what the logarithm of the trace gives, favours the longest loops. For two nucleons
-  positivity removes all loops of three or more, so this gain gives neutral bonds as well. For three nucleons it does not:
-  loops of four pass.
-- **The bond operator with a cost for each bond** binds pairs of strands and is not an exchange, so positivity of the
-  exchange says nothing about it.
+- **Each strand that changes its nucleon.** The best exchange there has every strand swap. Positivity forbids that for any number
+  of nucleons (`some_strand_stays`). For two nucleons the best allowed exchange is two swaps between them, not three.
+- **Each crossing**, which is what the logarithm of the trace gives. This favours the longest loops. For two nucleons positivity
+  removes them, so the best exchange is two swaps. For three nucleons it does not: one loop of four with two swaps passes, and
+  it has the most crossings of all that pass.
+- **Each bond.** On three nucleons its winner was a single loop of three strands. That loop fails positivity. Which exchange wins
+  instead is not worked out.
+- **The operator `e`** binds pairs of strands and is not an exchange, so the rows say nothing about it.
 
-The clause of section 1 is needed for the first two: without it no state of the problem carries such a gain.
+The clause of section 1 is needed for the gain on strands: without it no state has a strand that changes its nucleon.
 
 ## What is not claimed
 
 - That nuclei bind. With crossings first they do not.
 - Anything about the even split of a strand over more than three neighbours.
-- Positivity for every q, or for words with more than two inserted crossings, except near q = 1 as stated.
-- That the colour row (2,2,2) must be asked for. It is the row of the audit of 27 December. Without it one swap passes as well,
-  and bonds are still neutral.
+- Positivity for every q, for words with more than two inserted crossings, or for cores of another form, except near q = 1 as
+  stated.
+- That the colour row (2,2,2) must be asked for. It is the row of the audit of 27 December. Without it one swap, and a loop
+  of three with a swap, pass as well.
 
 ## Literature
 

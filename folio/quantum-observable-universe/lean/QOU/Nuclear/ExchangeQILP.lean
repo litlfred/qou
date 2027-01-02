@@ -13,7 +13,8 @@ allowed when it becomes allowed today after some crossings between strands of di
 * `removes_one_particle`: with one particle nothing can be removed, so the problem is the one of today.
 * `least_iff`: the cheapest states are exactly those of today, whatever the action is.
 * `two_nucleons`: at `q = 1`, of all exchanges on six strands only "none" and "two swaps" pass the positivity rows.
-* `two_nucleons_neutral`: so every bond between two nucleons is neutral.
+* `two_homes_balanced`: between two nucleons every exchange is balanced anyway, so neutrality is a condition only from three
+  nucleons on.
 * `some_strand_stays`: for any number of strands, the row `(n - 1, 1)` asks that some strand does not move.
 * `inverse_join`: an inverse crossing that joins a fresh strand multiplies a Markov trace by `1 / (q (q² + 1))`.
 -/
@@ -21,7 +22,6 @@ allowed when it becomes allowed today after some crossings between strands of di
 namespace QOU.Nuclear.ExchangeQILP
 
 open Equiv QOU.BraidKnot QOU.StandardModel.FixedStrandQILP QOU.Nuclear.NeutralBondsLeastAction
-  QOU.Nuclear.BondPortNeutrality
 
 section Words
 
@@ -134,10 +134,30 @@ set_option maxRecDepth 100000 in
 theorem two_nucleons : ∀ σ : Perm (Fin 6), Passes σ ↔ σ = 1 ∨ (σ * σ = 1 ∧ σ.support.card = 4) := by
   decide +kernel
 
-/-- **So every bond between two nucleons is neutral**, however the six strands are shared out. -/
-theorem two_nucleons_neutral [DecidableEq N] (home : Fin 6 → N) {σ : Perm (Fin 6)} (h : Passes σ) (x y : N) :
-    Neutral (flux home σ x y) (flux home σ y x) :=
-  neutral_of_swaps home (by rcases (two_nucleons σ).mp h with rfl | h <;> simp_all) x y
+omit [DecidableEq S] in
+/-- **Between two nucleons every exchange is balanced**, whatever the rows say: as many strands come back as leave. So for
+two nucleons `two_nucleons` limits the exchange, and does not explain why the bond is neutral. -/
+theorem two_homes_balanced {N : Type*} [DecidableEq N] (home : S → N) (σ : Perm S) {x y : N} (hxy : x ≠ y)
+    (h2 : ∀ s, home s = x ∨ home s = y) : flux home σ x y = flux home σ y x := by
+  have hc : (Finset.univ.filter fun s => home (σ s) = x).card = (Finset.univ.filter fun s => home s = x).card :=
+    Finset.card_bij (fun s _ => σ s) (by simp) (fun a _ b _ h => σ.injective h)
+      fun s hs => ⟨σ.symm s, by simpa using hs, by simp⟩
+  have h1 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter fun s => home s = x)
+    (fun s => home (σ s) = x)
+  have h3 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter fun s => home (σ s) = x)
+    (fun s => home s = x)
+  rw [Finset.filter_filter, Finset.filter_filter] at h1 h3
+  have e1 : (Finset.univ.filter fun s => home s = x ∧ ¬ home (σ s) = x) =
+      Finset.univ.filter fun s => home s = x ∧ home (σ s) = y := by
+    ext s; have := h2 (σ s); simp only [Finset.mem_filter, Finset.mem_univ, true_and]; grind
+  have e2 : (Finset.univ.filter fun s => home (σ s) = x ∧ ¬ home s = x) =
+      Finset.univ.filter fun s => home s = y ∧ home (σ s) = x := by
+    ext s; have := h2 s; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; grind
+  have e3 : (Finset.univ.filter fun s => home (σ s) = x ∧ home s = x) =
+      Finset.univ.filter fun s => home s = x ∧ home (σ s) = x := by
+    ext s; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; tauto
+  rw [e1] at h1; rw [e2, e3] at h3
+  unfold flux; omega
 
 end Positivity
 
