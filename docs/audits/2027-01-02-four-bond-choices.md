@@ -1,6 +1,7 @@
 # Projector trace, both ends, Markov power, half-twist: what follows from the closed tetrahedron (2027-01-02)
 
 Lean: [`QOU/Nuclear/BondChoicesClosedReading.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/BondChoicesClosedReading.lean)
+and [`BraidKnotOctonion/CupCapTrace.lean`](../../folio/quantum-observable-universe/lean/BraidKnotOctonion/CupCapTrace.lean)
 (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`). It continues
 [the note on four bond choices](2027-01-01-bond-choices-cut.md). No page, table label or number changes. No measured
 value enters a proof, and no rule is preferred by its miss.

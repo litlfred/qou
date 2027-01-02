@@ -2,7 +2,6 @@ import BraidKnotOctonion.CupCapTrace
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -16,7 +15,8 @@ closed to the vacuum has a share `s` with `2(2m + 1) s = m + 2`, whatever `q` is
 the four strands of a tetrahedron. Here four other rules are compared with it.
 
 * Projector trace, `(q² + 1)² s = q²`: `projector_ne_closed`, never the closed share, for any group
-  and any `q`. `channel_probability_free`: symmetry of two open strands does not fix the number.
+  and any `q`. `CupCapTrace.channel_probability_free`: symmetry of two open strands does not fix the
+  number.
 * Both ends, `u = s_a + s_b`: `both_ends_sum_iff`, the same as counting energy once per occupied
   port. `closed_ge_both_ends`, `both_ends_of_saturated`: on a bulk bond with closed share `1/2` the
   rule holds exactly when the port budget is full, and then it follows.
@@ -41,17 +41,6 @@ open Finset
 section Free
 
 variable {R : Type*} [CommRing R]
-
-/-- **The channel probability is free.** The symmetric endomorphisms of two open strands are spanned
-by the identity `(1, 0)` and the projector `(0, 1)`. For every `s` there is exactly one linear
-functional that is `1` on the identity and `s` on the projector. -/
-theorem channel_probability_free (s : R) :
-    ∃! φ : R × R →ₗ[R] R, φ (1, 0) = 1 ∧ φ (0, 1) = s := by
-  refine ⟨LinearMap.fst R R R + s • LinearMap.snd R R R, by simp, ?_⟩
-  rintro ψ ⟨h1, h2⟩
-  ext
-  · simp [h1]
-  · simp [h2]
 
 /-- With the Markov step `d · τ(e) = 1` and `e = d · P`, the projector has `d² · τ(P) = 1`: the trace
 of a strand closed on its own fixes the number. -/
