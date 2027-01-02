@@ -2939,7 +2939,9 @@ import QOU.Audit.ConjectureAuditChunkC
 import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
+import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
+import QOU.Audit.VertexDivisor
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
