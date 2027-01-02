@@ -43,3 +43,9 @@ _2027-01-01T21:54:16Z_ — Step 1 done: 35 claims and five themes for the owner,
 Owner, relayed by swarm manager #2: "yes to all recommnded". Observations accepted (430 to 56); binding model A (the accuracy table's baseline, on one page); def:inter-nucleon-channel-color-tube to speculations with a note; #22664: kaon ratio "selected, which is also a fit", no page says the algebra forbids a fourth generation. Both are in #22664; four result pages wait for a fresh reading by session_01EucfRo1d3Tbd3Qt1AzUh2p.
 First moving draft: branch claude/move-confinement-phases-2027-01-02, five pages on the values of q at which a particle is bound; waits for the owner.
 Conjectures leaving without an open bean (script, beans named on the page): nuclear 3, habiro 1, archimedean 8, observations 1. Each gets one when it moves.
+
+### 2027-01-02, state after four cuts
+Merged: cut 1 (#22744, values of q at which a particle is bound), cut 2 (#22772), cut 3 (#22789, last section of the nuclear chapter), cut 4 (#22815, composite atomic braid). Corrections on the way: #22801 (Bring's surface), #22822 (speed of sound in dense matter). Before/after pages: `docs/audits/2027-01-02-*-move-*.md`.
+Next: cut 5, "Atomic Braid Mass: Discrete Symmetries and CPT Closure", branch claude/move-braid-mass-cpt-2027-01-02.
+Open from cut 4: the Lean theorem `h2_wedderburn_bare_unstable_and_dressed_stable` and the header of `atomic_lp_stability.lean` claim too much in name and comment (ratio +q^-10; the dressed eigenvalues give -q^-10).
+Method: a moved Lean file counts as new in the matrix ratchet; leave it in its folder. Rows for owner-rulings.md go into the request text, not into the file.
