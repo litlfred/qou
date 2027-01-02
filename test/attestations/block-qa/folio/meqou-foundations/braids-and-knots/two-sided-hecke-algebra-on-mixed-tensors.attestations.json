@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-on-mixed-tensors",
+    "path": "folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-on-mixed-tensors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ce10516dac95",
+          "ts": "61805c0dcd7b",
+          "lean": "f3831b4ce195",
+          "lean_statement": "93c5d6802bdf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4245702ef3c8efb578d49cbcd261f6863443dcf6",
+        "evidence": "An independent review agent compared parts 1 to 3 with act_surjective, hw_ne_bot, onHw_simple, onHw_disjoint and onHw_joint_surjective and found them the same, checked both steps of the written proof by hand, and checked the relations, the weights and the dimensions of the operator algebra exactly over a finite field for d at most 4. It found no false statement. It asked for the field in the cited duality to be made general, for the bending map, for the existence of the highest-weight vectors and for wording and credits; all were corrected. These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

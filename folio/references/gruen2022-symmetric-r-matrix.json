@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gruen2022-symmetric-r-matrix",
+  "type": "article",
+  "title": "The sl_N symmetrically large coloured R matrix",
+  "author": [
+    {
+      "family": "Gruen",
+      "given": "Angus"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2212.05222",
+  "note": "arXiv:2212.05222. Section 2.4.1 and equation (3.2): the multiplicative formula for the R-matrix of U_q(sl_N), and its entries on the symmetric Verma modules. Read in the arXiv version; journal data not checked."
+}
