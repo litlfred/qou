@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:20:55Z",
- "generatedBy": "preview-index.yml run 53316442365",
+ "generatedAt": "2027-01-02T15:26:02Z",
+ "generatedBy": "preview-index.yml run 53317173075",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,63 @@
  },
  "prs": [
   {
+   "number": 22919,
+   "title": "Averages of a crossing: three checked notes with Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "e3e1c739db5c28ed97b824fda4babd7574303983",
+   "branch": "claude/averages-of-a-crossing-2027-01-02",
+   "updatedAt": "2027-01-02T15:24:36Z",
+   "createdAt": "2027-01-02T15:24:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22903,
+   "title": "Older comparison rows count the deformation energy as the proved cost",
+   "stage": "ready",
+   "labels": [],
+   "head": "0c94211e205b8e4f531d053ea702615f16def6e5",
+   "branch": "claude/older-rows-proved-cost-2027-01-02",
+   "updatedAt": "2027-01-02T15:24:23Z",
+   "createdAt": "2027-01-02T14:53:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22896,
+   "title": "Notes and Lean on alpha: duration, length, Bohr, conductance of the vacuum, gears",
+   "stage": "draft",
+   "labels": [],
+   "head": "4a02d422f8fa3bcab2ec9128a55565e84a4b8c12",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T15:23:54Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22918,
+   "title": "Yukawa locks and neutron weak amplitude proved free: cite the Lean (owner tap)",
+   "stage": "ready",
+   "labels": [],
+   "head": "34c1b1df41edba70bafdc58a93a4e6769bd44cf5",
+   "branch": "claude/rows-51-52-cite-2027-01-02",
+   "updatedAt": "2027-01-02T15:20:59Z",
+   "createdAt": "2027-01-02T15:20:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
    "number": 22917,
    "title": "Pages: growing partitions box by box, and Taylor series in the Habiro ring (qou-5dio)",
    "stage": "ready",
@@ -99,21 +156,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22906,
-   "title": "Few-body nuclei move to the speculations (eighth cut)",
-   "stage": "ready",
-   "labels": [],
-   "head": "060aa7b5292efefdba9b6583d8ba9bf1f3e1e0cc",
-   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
-   "updatedAt": "2027-01-02T15:17:15Z",
-   "createdAt": "2027-01-02T15:00:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
@@ -174,21 +216,6 @@
    "thread": {}
   },
   {
-   "number": 22896,
-   "title": "Notes and Lean: duration of a meeting, strength at a length, Bohr's atom",
-   "stage": "draft",
-   "labels": [],
-   "head": "38bbd2eabf2869a3405d2a170d181b39e60254cf",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:08:14Z",
-   "createdAt": "2027-01-02T14:41:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
    "number": 22904,
    "title": "Note: can a condition from matter fix the light term's coefficient? (option M)",
    "stage": "draft",
@@ -223,21 +250,6 @@
    "createdAt": "2027-01-02T09:34:51Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22903,
-   "title": "Older comparison rows count the deformation energy as the proved cost",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b13c5189a01bc87a45c482eba295d6513aeaf01",
-   "branch": "claude/older-rows-proved-cost-2027-01-02",
-   "updatedAt": "2027-01-02T14:53:21Z",
-   "createdAt": "2027-01-02T14:53:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
   },
   {
    "number": 22805,
