@@ -2,10 +2,10 @@
 # qou-v52b
 $schema: bean/1.0.0
 title: 'Coloured Jones polynomials of the braid closure of 5_2, so that 5_2 is a summand in the connected-sum theorem'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-28T20:57:56Z
-updated_at: 2026-12-28T21:41:15Z
+updated_at: 2027-01-02T16:37:05Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ Then add a constructor `fiveTwo` to `VolumeSum`. Session: https://claude.ai/code
 2026-12-28: done in Lean on branch claude/five-two-closed-braid (666d3c2cd6, on top of PR 21415). rCheck_mul_rotL_pow (slide relation), normValue_word52, colouredJones_fiveTwo (every commutative ring, every unit), volume_conjecture_fiveTwoBraid, constructor fiveTwo of VolumeSum. New block thm:coloured-jones-five-two-braid. Waits for checks and the owner's card. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-28 21:40Z: owner chose to add it to PR 21415; pushed there (head 666d3c2cd6). Complete this bean when 21415 merges.
+
+2027-01-02: merged to main with PR 21415 (merge commit c235b33f29): thm:coloured-jones-five-two-braid, colouredJones_fiveTwo, constructor fiveTwo of VolumeSum.

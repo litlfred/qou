@@ -2,13 +2,13 @@
 # qou-vlow
 $schema: bean/1.0.0
 title: 'GAP (A): Ohtsuki saddle-point asymptotic -- decomposed, and NOT out of reach'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-28T21:14:16Z
+updated_at: 2027-01-02T16:37:05Z
 parent: qou-r9ih
 ---
 
@@ -165,3 +165,5 @@ Step B: 1/(p)_s = (q)_{N-1-s}/N turns phi into sum_{j<J0 N} (q)_j -> 1, so D - p
 Branch claude/volume-conjecture-connected-sums-five-two at c3a65adeb8: all repository checks pass (16 ratchets, paper preflight, KG). Waits for the owner's card and then for the Lean port.
 
 PR 21415 (issue 21413) is open and approved by the owner's card of 2026-12-28 20:59Z; it waits for the Lean port, then a new compile.
+
+2027-01-02: PR 21415 merged (merge commit c235b33f29). The limit for 5_2 has a complete Lean proof on main.

@@ -5,7 +5,7 @@ title: 'The general volume conjecture in Lean: a statement with content, and its
 status: in-progress
 type: task
 created_at: 2026-12-28T21:43:42Z
-updated_at: 2026-12-28T23:30:52Z
+updated_at: 2027-01-02T16:37:05Z
 parent: qou-rtxm
 ---
 
@@ -28,3 +28,5 @@ Better plan for (4), started 2026-12-28 22:40Z. Work with Word.drawnLink. (a) Ex
 2026-12-28: (4) DONE in Lean (not yet in a PR): volumeConjectureFor_figureEight and volumeConjectureFor_fiveTwo, axioms propext/Classical.choice/Quot.sound. On the way: Word.exists_link_polygon (the drawn link of EVERY 2-bridge word is an explicit polygon in S^3), smul_mem_carrier_closureEdges (closed braid of every braid word as an integer polygon), exists_homeomorph_of_agree (certificate by moves and an affine map), figureEight_polygon, fiveTwo_polygon, hasHyperbolicVolume_of_placed. Backup branch claude/volume-conjecture-five-two-2026-12-28.
 
 2026-12-28: branch claude/volume-conjecture-figure-eight-five-two (fc6a3bc8, on top of #21442) has the block thm:volume-conjecture-four-one-five-two with 4_1, 5_2 (both mirror images), every 2-bridge word as a polygon, and colouredJonesR3_mirror / volumeConjectureFor_mirror for every link. Ratchets clean. Waits for a decision card.
+
+2027-01-02: parts 1 to 3 are on main (PR 21442, merge commit 977ee22ed3). Part 4 waits for the owner's card of 2026-12-28; its 26 files outside VolumeConjecture/ compile under Lean 4.35, the other 6 are being compiled.

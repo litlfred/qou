@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T21:28:46Z
-updated_at: 2026-12-15T12:44:53Z
+updated_at: 2027-01-02T16:37:05Z
 parent: qou-dxbw
 ---
 
@@ -45,3 +45,5 @@ Parent set to `qou-dxbw`: old parent `qou-dx7g` is not an epic/milestone/feature
 Not closed. Still present: HyperbolicVolumeBridge (Transcendental/BraidKnotOctonion/ManifoldVolumeBridge.lean:180, M a bare type), VolumeConjecture (two copies: mass-theory/kashaev-volume-conjecture.lean:66 and Transcendental/BraidKnotOctonion/Kashaev.lean:73), TopologicalMassDecomposition (LiftingDescent/TopologicalMass.lean:94), TrefoilElectronMassConj (Confinement/TrefoilCanonicalMassUnit.lean:196).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+2027-01-02: item 2 is done on main (PR 21442, merge commit 977ee22ed3): QOU.VolumeConjecture has both sides defined; the old class is in the bin. Proved instances beyond the Borromean rings: qou-vcdf.
