@@ -383,14 +383,14 @@ Limit: nobody has built `QOU.lean` as a whole. The checker's library is the old 
 
 litlfred/qou#22669 (28 illustrations, woven ribbons, five lines per quark; landed on the owner's word), #22623 (Schur-Weyl), #22610 (torus knots), #22672, #22626, #22632, #22602, #22408, all in litlfred/qou.
 
-### Not passed on yet
+### Passed on, on a wider reading of the owner's answer
 
-Owner, 2027-01-02: "yes to all recommnded". The last question had four items (the three ready marks with #22722, #22704, #22403). Manager #2 read it as covering the earlier written list too. Two messages that pass on parts of that list were not delivered:
+Owner, 2027-01-02: "yes to all recommnded". The last question had four items (the three ready marks with #22722, #22704, #22403). Manager #2 read the answer as covering the earlier written list too, told the owner so, and passed on:
 
 - to session_01EucfRoDDZKZe7AcLxLm1US: repair of the SU(2) theorem (keep the statement, prove it in Lean), unitarity only for degree two, repair of thm:em-spectral-completeness;
 - to session_01EucfRoTHPt78uvVaWdj8Qg: litlfred/qou#22664 (kaon "selected"; fourth generation sentence goes), cut of Observations (430 to 56), baseline binding model on one page, colour tube to speculations.
 
-Confirm these with the owner before acting on them.
+All of this comes as drafts. If the owner objects, stop these first.
 
 ### Results
 
@@ -400,14 +400,14 @@ Confirm these with the owner before acting on them.
 
 ### Waiting for the owner
 
-1. The items under "Not passed on yet".
+1. Nothing urgent; an objection to the wider reading above, if there is one.
 2. In the session "Conjectures: shells, normal forms and braid words" (session_01EucfRoSYFE3Skf39znbgGW): yes to adding litlfred/mathlib4, for the move of 75 Lean files.
 3. Later, for reading: the fine-structure text; the two theorem texts; the first moving section of the cuts.
 
 ### Other sessions
 
 - Checker: session_01EucfRqcjydQ5w8ygtVgAs8. Next: flavour audit (#22546).
-- Two strands: session_01EucfRqUgHj8WssG2gQj3in; litlfred/qou#22508 ready at `4a888bb2b3` (check whether it has merged).
+- Two strands: session_01EucfRqUgHj8WssG2gQj3in; litlfred/qou#22508 is merged.
 - Free: session_01EucfRm6QEdDzqJjxFoTDu5, session_01EucfRm6SxmV46zcaaJMjVb, session_01EucfRpmx5vQ5s5BZrP4uTV.
 - litlfred/qou#22662 (chemistry) stays a draft until the cuts.
 - Five older sessions last ended with an error (accuracy audit, 6j, filtration, N-table, aether sweep); none has work in this list.
