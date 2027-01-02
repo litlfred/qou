@@ -437,3 +437,11 @@ Checker on #22828 6c460e49d1: ten edges PASS; ten legs: 10 is a count without a 
 2027-01-02 part 9 (#22803, dfca13673c1): share of one pair. The book's symmetrising trace tau(sigma_w)=delta_{w,1}, tau-preserving conditional expectation H_{N+1}->H_{N-1}: E(e_{N+1}) = q^-(2N-1)/([N][N+1]) e_{N-1} (c_{N-1}/c_{N+1}, trivial Schur elements; exact N=2,3,4, general by hand). Symmetric state does not respond to the photon probe (zero at every order). Position average gives 1/N. No charge enters. Also: the book has no *-structure on U_q(su2), so a self-adjoint D fixes no factor q.
 
 _2027-01-02T11:43:44Z_ — 2027-01-02: #22845 now carries the confined-body theorem to the electric charge, read by the charge symmetry (Lean electric_from_outside, vacuum_insertion). Named assumption for a charged particle as probe: at long distance only the charge-symmetry part of the turn is left. Photon as an operator: between whole bodies it sees each as one strand; conjugation inside a body is not seen from outside. Correction in #22840: that the photon is neutral does not follow.
+
+## 2027-01-02 14:05Z, swarm manager #2
+
+Owner: "use hugygen q-sprail for two charge lines.... the gears of each particples need to line up".
+Checked by script (phases at q = 1, seven pairs of degrees): one tick = V gear v/d, W gear w/e, line turned back by Y = v/d - w/e; compensated for every set of letters; common period lcm(d,e), 6 in the SM (known Z_6). Electric charge mod 1 depends only on the W teeth: a body without W teeth has integer charge.
+Lead: prop pointed-witt-glue-sign-blindness: the aligned element must have trivial twist, and this fixes the abelian level l = 1 mod 12 at roots of unity. So lining up can fix the strength of the line. Open: whether it does for real q.
+Book sources for the owner's words: prop huygens-q-geodesic-caustic-and-belt-folding (stationary phase), audit 2026-12-04-facet-q-spiral-brocard (one forced pitch, cot omega = sqrt(q + 1 + 1/q)).
+Task with session_01EucfRm6QEdDzqJjxFoTDu5, no comparison with alpha before the rule is committed.
