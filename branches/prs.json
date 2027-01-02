@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:59:35Z",
- "generatedBy": "preview-index.yml run 53294083749",
+ "generatedAt": "2027-01-02T12:02:44Z",
+ "generatedBy": "preview-index.yml run 53294250128",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,63 @@
  },
  "prs": [
   {
-   "number": 22845,
-   "title": "A confined body seen from outside: the inside cancels",
-   "stage": "ready",
+   "number": 22859,
+   "title": "Witness Provenance Stale-SHA Refresh Wave P1: 12 bit-exact stale-SHA witness refreshes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3fd43e7b9c1cbfb82c71bfc026e7b9d813b13d19",
+   "branch": "claude/witness-provenance-refresh-p1-2027-01-02",
+   "updatedAt": "2027-01-02T12:02:33Z",
+   "createdAt": "2027-01-02T12:02:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
    "labels": [],
-   "head": "1727ea0dbc706b1595d7de73d45a72a768dca5f9",
-   "branch": "claude/confined-body-from-outside-2027-01-02",
-   "updatedAt": "2027-01-02T11:59:23Z",
-   "createdAt": "2027-01-02T11:32:20Z",
+   "head": "1214855ad5a344a03aa2340ed25564be59bea878",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T12:01:59Z",
+   "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22857,
+   "title": "Two charged bodies, and gears that line up",
+   "stage": "draft",
+   "labels": [],
+   "head": "cefe71aeb4294468580ecaf145ed4f1b9c810b48",
+   "branch": "claude/two-bodies-and-gears-2027-01-02",
+   "updatedAt": "2027-01-02T12:00:22Z",
+   "createdAt": "2027-01-02T11:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22846,
+   "title": "Define the skein-threshold class and restate conj:p-vs-np-qou",
+   "stage": "ready",
+   "labels": [],
+   "head": "63714cbe0c6ffc389e9f62ecf90ab1894a5a8550",
+   "branch": "claude/bqp-q-definition-2027-01-02",
+   "updatedAt": "2027-01-02T12:00:17Z",
+   "createdAt": "2027-01-02T11:32:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
   },
   {
    "number": 22858,
@@ -82,33 +129,6 @@
    "createdAt": "2027-01-02T11:58:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "11b5c2b4d5c110df6d1efd4b38261e231b185daf",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:58:06Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22857,
-   "title": "Two charged bodies, and gears that line up",
-   "stage": "draft",
-   "labels": [],
-   "head": "e3db6a6bf1c5eee97f632712918455c929d5b553",
-   "branch": "claude/two-bodies-and-gears-2027-01-02",
-   "updatedAt": "2027-01-02T11:55:47Z",
-   "createdAt": "2027-01-02T11:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22853,
@@ -173,21 +193,6 @@
    "branch": "claude/q-redei-linking-2027-01-02",
    "updatedAt": "2027-01-02T11:39:47Z",
    "createdAt": "2027-01-02T11:39:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 22846,
-   "title": "Define the skein-threshold class and restate conj:p-vs-np-qou",
-   "stage": "ready",
-   "labels": [],
-   "head": "dca00aa610d5c6abb0c02f0d7c17679d4ac7ce8d",
-   "branch": "claude/bqp-q-definition-2027-01-02",
-   "updatedAt": "2027-01-02T11:32:52Z",
-   "createdAt": "2027-01-02T11:32:50Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
