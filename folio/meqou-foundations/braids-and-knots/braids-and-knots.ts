@@ -547,6 +547,8 @@ export default chapter({
         "convention-d-is-hecke-twist",
         "stationary-measure-is-pivotal-trace",
         "knot-exhaustiveness",
+        "five-one-and-ten-one-thirty-two-share-every-skein-value",
+        "five-one-and-ten-one-thirty-two-share-every-skein-value-proof",
         "feynman-eigenbasis",
         "first-order-taylor",
         "so3-generators-rotations",
