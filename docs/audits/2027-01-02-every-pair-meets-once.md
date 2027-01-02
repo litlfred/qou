@@ -22,7 +22,7 @@ Owner, 2027-01-02, relayed by the swarm manager: *"and need to use torus knots c
 1. **There is a true map, and not only a count.** The thread of the closed braid `(σ₁…σ_(t-1))^(2t-1)`, named `T(t, 2t-1)`, falls by itself into `N = 2t-1` pieces, and every two pieces cross exactly once. This holds for all `t` (Lean).
 2. **It is the edge of a general rule.** `T(p, m)` has `m` such pieces. All pairs meet exactly when `m ≤ 2p-1`, and no pair meets twice exactly when `m ≥ 2p-1` (Lean). So for `m` pieces, `T(t, 2t-1)` has the fewest strands with which everything meets, and nothing is done twice.
 3. **The pieces are not the letters of `V` and `W`.** They are pieces of one thread, all alike. That they number `t + (t-1)` is a count.
-4. **Is this braid forced?** That the object is a closed braid is the owner's rule. Two conditions are still put in: the closure is one thread, and all crossings are of one kind. For five pieces `T(3,5)` is then the only result whose closure cannot be drawn with fewer crossings. Without the owner's rule there would be others with the same exchange and the same cost.
+4. **Is this braid forced?** That the thread is drawn as a closed braid is in the spirit of the owner's rule. Two conditions are still put in: the closure is one thread, and all crossings are of one kind. For five pieces `T(3,5)` is then the only result whose closure cannot be drawn with fewer crossings. If the drawing need not be a closed braid, there are others with the same exchange and the same cost. They too are closures of some braid, as every knot is (Alexander), but not with these ten crossings.
 5. **9 and 10 come together only for `t = 3`, and no bracket follows.** This does not derive `[9][10]`.
 
 ## 3. The map (P2)
@@ -73,12 +73,14 @@ So the product is still put in. I also have no map from the steps between letter
 | none | many; for `N` open strands the half twist, which is the known least word |
 | one thread, closed braid, all crossings of one kind, `N = 5`, ten letters | on 3 strands: 42 words of 682, all of them `T(3,5)`. On 5 strands: 1760 words of 260880, and in each one letter occurs only once, so a crossing can be untwisted |
 | the same, and the closure has no diagram with fewer crossings | `T(3,5)` only |
-| one thread, all crossings of one kind, not a closed braid (against the owner's rule) | others (found by the independent reader). One has genus 3 and not 4. Its drawing is alternating with nothing to untwist, so it needs ten crossings |
+| one thread, all crossings of one kind, and the drawing is not a closed braid | others (found by the independent reader). One has genus 3 and not 4. Its drawing is alternating with nothing to untwist, so it needs ten crossings |
 | closed braid, one thread, signs free | others: the diagram of `T(3,5)` with alternating signs has the same pieces and is the knot 10_123 |
 
 *Other numbers of strands.* A word with ten letters cannot close to one thread on an even number of strands, by parity. On 7 or more strands there are at least six kinds of letters. Ten letters are too few to use each twice, so again a crossing can be untwisted. So for closed braids and `N = 5` the list is complete. For `N = 7` and more I made no search of words, and there the uniqueness is open.
 
-*Why the owner's rule is needed.* If any closed thread is admitted, and not only a closed braid, the result is not unique. The reader searched all drawings on the sphere with five pieces and positive crossings. Fifty labelled ones are alternating with nothing to untwist, and none of them is `T(3,5)`. I checked one of them, which is in the script. The condition "a closed braid" was not in the rules of section 1. I had searched braids only and overlooked it, until the reader found these drawings. It agrees with the owner's rule, which was not made for this result.
+*Why the condition is needed.* If the drawing need not be a closed braid, the result is not unique. The reader searched all drawings on the sphere with five pieces and positive crossings. Fifty labelled ones are alternating with nothing to untwist, and none of them is `T(3,5)`. I checked one of them, which is in the script. The condition "a closed braid" was not in the rules of section 1. I had searched braids only and overlooked it, until the reader found these drawings. It agrees with the owner's rule that braids are the objects, which was not made for this result. But the rule does not exclude the other knots as such, only these drawings of them.
+
+*Largest genus instead* (proof by the independent reader). Among the drawings that need ten crossings, `T(3,5)` is the only one of genus 4, without any condition on braids. Genus 4 with ten positive crossings means three loops after smoothing, in a row A, B, C. If A and C lie on different sides of B, the drawing is a closed braid on 3 strands, so the list above applies. If they lie on the same side, it is `T(2,a)` joined to `T(2,b)` with `a + b = 10`, both odd. For `a, b ≥ 3` it is alternating, and the reader's search found no such drawing with three loops. For `a` or `b = 1` a crossing can be untwisted.
 
 **By count alone it is not forced.** Closed braids `T(p, m)` of one thread with `N(N-1)/2` crossings:
 
@@ -89,7 +91,7 @@ So the product is still put in. I also have no map from the steps between letter
 
 For even `N` no `T(p, m)` has the property of section 3, since `2p-1` is odd. `T(4,5)` has 15 crossings but 5 pieces, and some pairs meet twice.
 
-**"Least" does not choose the conditions.** That it is a closed braid is the owner's rule. That all pairs must meet, that the thread is one, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
+**"Least" does not choose the conditions.** That the drawing is a closed braid fits the owner's rule. That all pairs must meet, that the thread is one, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
 
 ## 5. Neighbouring degrees (P4)
 
