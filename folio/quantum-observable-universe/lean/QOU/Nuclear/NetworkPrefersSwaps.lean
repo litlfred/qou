@@ -17,6 +17,8 @@ network, `b`, is arbitrary.
 * `exists_swaps_ge_loop`: so for some choice of that edge the swaps do at least as well.
 * `tree_swaps_ge_loop`: the case of spanning trees, which is Kirchhoff's cofactor by the matrix-tree theorem. Forests
   rooted at a ground are the same case, with the ground as one more vertex.
+* `average_rerouted`, `average_rerouted_le`: the energies of the currents `i` of the loop, when the current of one edge is
+  sent back round the loop and the other edges have half the resistance. Their average is at most `∑ i²`.
 
 The conductances are nonnegative and nothing else is used about them. No measured value is used.
 -/
@@ -101,6 +103,25 @@ theorem exists_swaps_ge_loop (F : Finset (Finset E)) {b : E → R} (hb : ∀ e, 
   refine exists_le_of_sum_le hZ ?_
   rw [sum_const, nsmul_eq_mul]
   exact swaps_ge_loop F hb hc hF
+
+section Currents
+
+omit [DecidableEq E] [LinearOrder R] [IsStrictOrderedRing R] in
+/-- Twice the energies after rerouting, summed over the edge that is left out. -/
+theorem average_rerouted (Z : Finset E) (i : E → R) :
+    ∑ e ∈ Z, ∑ f ∈ Z, (i f - i e) ^ 2 = 2 * (Z.card * ∑ f ∈ Z, i f ^ 2 - (∑ f ∈ Z, i f) ^ 2) := by
+  have h : ∀ e f, (i f - i e) ^ 2 = i f ^ 2 + i e ^ 2 - 2 * (i e * i f) := fun e f => by ring
+  simp only [h, sum_add_distrib, sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum, ← sum_mul]
+  ring
+
+omit [DecidableEq E] in
+/-- **On the average, rerouting the current of one edge through the others at half the resistance costs no energy.** -/
+theorem average_rerouted_le (Z : Finset E) (i : E → R) :
+    ∑ e ∈ Z, ∑ f ∈ Z, (i f - i e) ^ 2 ≤ 2 * (Z.card * ∑ f ∈ Z, i f ^ 2) := by
+  rw [average_rerouted]
+  linarith [sq_nonneg (∑ f ∈ Z, i f)]
+
+end Currents
 
 section Trees
 

@@ -4,15 +4,19 @@ Bean qou-6ldx. Owner, 2027-01-02 15:11:51Z, on "nothing in the paper pays for a 
 Continues [what pays for a nuclear bond](2027-01-02-what-pays-for-a-bond.md). Research only: no page changes, no measured
 value is used, and no alternative is chosen by its number.
 
-**Answer.** Yes for the shape of the bonds, no for their size and for two neutrons.
+**Answer.** Partly for the shape of the bonds; not yet for their size, nor for two neutrons.
 
-- **It is a gain.** Read each strand between two nucleons as a conductor. Joining nucleons then always gains.
-- **It prefers neutral bonds.** At the same number of crossings, swaps do at least as well as a one-way loop, in every
-  network and for every `q` with positive conductances (Lean, for tree and forest sums). This holds while the nucleons have
-  a free strand for the swaps. When all strands are in use, loops can win if the gain is large.
-- **It does not fix the strength.** The paper gives no number of crossings for one unit of network energy, so "more than
-  half a crossing for each strand" becomes a condition on that unit.
-- **Two neutrons bind exactly as strongly as a deuteron.** The network does not see what kind of nucleon a vertex is.
+- **It is a gain.** Read each strand between two nucleons as a conductor. Before the cost of the crossings, joining nucleons
+  then always gains.
+- **It prefers swaps to one-way loops.** At the same number of crossings, some choice of swaps does at least as well as the
+  loop, in every network and for every `q` with positive conductances (Lean for tree and forest sums). Swaps make neutral
+  bonds. This needs a free strand in the nucleons between. When all strands are in use and the gain is large, bonds that
+  are not neutral can win.
+- **It does not fix the strength.** In this reading a unit of network energy has no price in crossings. So "more than half a
+  crossing for each strand" becomes a condition on that unit.
+- **Two neutrons bind exactly as strongly as a deuteron,** because every strand is given the same conductance.
+- **The paper has one network that does separate them,** the Kirchhoff–Tellegen port matrices. It rests on a reading that is
+  not yet defined (section 5).
 
 ## 1. What the paper has
 
@@ -21,14 +25,19 @@ value is used, and no alternative is chosen by its number.
 | `prop:kron-reduction` item 6 | Rayleigh: more conductance, less resistance |
 | `prop:vacuum-network-principles` | Tellegen, Thomson, Rayleigh's variation formula |
 | `prop:electrical-collision-rewrite-bridge` item 3 | a contact of strength `y` lowers the resistance by `αy/(1 + βy)`; this times `−κ` is used as an inward energy, with `κ` free |
-| `prop:tetrahedral-simplicial-network-saturation` item 4 | on nuclear contact graphs, the sum of `αμ/(1 + βμ)` over the eigenvalues `μ` of the Laplacian is less than `α/β` for each nucleon |
-| Lean `MTower/ContactSpectralFunctional`, `LogDetSubmodular` | the energy `log det(1 + zL)`, with `log(1 + 2z)` for a pair, and each further contact adding less |
+| `prop:tetrahedral-simplicial-network-saturation` item 4 | the sum of `αμ/(1 + βμ)` over the eigenvalues `μ` is less than `α/β` for each nucleon; the page reads it on nuclear contact graphs |
+| `kirchhoff-tellegen-ckm-light-binding`, its signs and its port-reduction reading | port matrices `1 + L(δχ) + G` for two to four nucleons, binding from the logarithm of the determinant. The conductance differs for nn and np, and np has a gyrator `G` as well |
+| `mtower-network-reading` | conductances on a nucleus graph do not supply the binding of helium-4 |
+| Lean `MTower/ContactSpectralFunctionalReal`, `LogDetSubmodularReal` | the energy `log det(1 + zL)`, with `log(1 + 2z)` for a pair, and each further contact adding less |
 | matrix-tree theorem, *Electrical Networks* chapter 9 | the Kirchhoff cofactor is the sum over spanning trees |
 | Lean `FluidDynamics/AetherNetworkShunt` | a conductance to ground `[2] − 2`, derived for the fusion graph of the two-state strand, not for nucleons |
 
-None of these gives the energy unit. Earlier nuclear tests (`2026-12-05-edge-share-from-network-impedance.md`,
-`2026-12-05-repulsive-strength-network-conductance.md`) gave every contact conductance one, whatever it carries, and were
-negative. The earlier list of gains did not contain the network.
+Only the port matrices come with an energy scale, under their reading. Earlier nuclear tests were negative:
+`2026-07-18-deltalambda-saturation-det-ceiling.md` (log det on complete graphs), `2026-12-05-edge-share-from-network-impedance.md`
+and `2026-12-05-repulsive-strength-network-conductance.md` (conductance one for every contact),
+`2026-12-05-edge-share-weighted-face-response-networks.md` (weighted by bond strength) and `2026-12-06-contact-graph-determinant.md`
+(spanning trees). They compared sizes with data. None asked what an exchange of strands costs. The earlier list of gains
+did not contain the network.
 
 Outside literature: Klein and Randić (1993) for resistance distance; the closed forms for paths and cycles in section 2
 are standard. I did not search for the comparison of section 2, so no claim of novelty.
@@ -54,19 +63,25 @@ bond left out, the swaps give at least as much as the loop (`swaps_ge_loop`), so
 each time counts `2^k`. And `(ℓ − k) 2^k ≥ ℓ`.
 
 This covers **T** by the matrix-tree theorem, and **G** with the ground as one more vertex, by expansion over rooted
-forests. The step from the determinant to the sum is quoted, not joined in this Lean file. For **C** there is no proof. In
-20,000 random networks with up to six nucleons no counterexample was found (numeric).
+forests. The step from the determinant to the sum is quoted, not joined in this Lean file.
 
-**Plain resistance does not decide.** Add the effective resistances over all pairs of nucleons. The loop with one conductor
-and the path with two give the same sum, `(ℓ³ − ℓ)/12` (by hand: at distance `d` the loop contributes `ℓ` pairs of resistance
-`d(ℓ − d)/ℓ` counted twice over `d` and `ℓ − d`, the path `ℓ − d` pairs of resistance `d/2`).
+**The same for C, and for the logarithms** (by hand, with one step in Lean). Ground every nucleon, and let `i` be the currents
+of the loop network for given sources. Leave out one bond and send its current back round the loop, through the other
+bonds, which now have half the resistance. Averaged over the bond left out, the energy on the loop is
+`Σ i² − (Σ i)²/ℓ`, which is at most `Σ i²` (Lean `average_rerouted`, `average_rerouted_le`). By Thomson's principle the true
+currents have no more energy. So the average of the inverse of the grounded Laplacian is no larger for the swaps, and its
+trace gives **C**. Integrating over the ground conductance gives **G** for the average of the logarithm, and **T** in the limit
+of no ground. A search over random networks found no counterexample.
+
+**An isolated loop ties in plain resistance.** Add the effective resistances over all pairs of nucleons. The loop with one
+conductor and the path with two give the same sum, `(ℓ³ − ℓ)/12` (by hand).
 
 **The price of a swap is a strand.** A nucleon inside the path uses two strands, and in the loop one. With three strands each
 this matters when all strands are used (section 3).
 
 **The direction is not seen.** Two equal one-way loops on three nucleons and three swaps give the same network. The loops
-cost four crossings and the swaps three. In general, among exchanges that give the same network and leave no strand moving
-inside a nucleon, swaps cost least, by the earlier theorem, because they move equally many strands.
+cost four crossings and the swaps three. In general, if all conductances of a network
+are even, swaps can give it. Among the exchanges that give it and leave no strand moving inside a nucleon, they cost least, by the earlier theorem, because they move equally many strands.
 
 ## 3. How large must the gain be?
 
@@ -76,28 +91,29 @@ Take `c = 1`; only `c/m` enters **G**.
   `κ log(1 + 4/m) > 1`. In **T** the gain is unlimited, since separate nucleons have no spanning tree at all.
 - **More strands.** A second swap on the same bond gains `κ log((m + 8)/(m + 4))`, which is less than `κ log 2`. So the gain grows
   with the number of strands, but each pair adds less.
-- **Consequence.** If `κ log 2 ≤ 1`, a second pair on the same bond does not pay, in any network in **T** or **G**. (Adding
-  conductance 2 beside an existing 2 multiplies the sum by at most 2.) So one strand pair for each bond follows from one
-  inequality. By hand.
+- **Consequence.** If `κ log 2 ≤ 1`, a second swap on the same bond does not pay, in any network in **T** or **G**. (Adding
+  conductance 2 beside an existing 2 multiplies the sum by at most 2.) So among exchanges by swaps, one strand pair for
+  each bond is enough. By hand. For all exchanges this was checked only up to five nucleons (numeric).
 
 All exchanges of two, three and four nucleons with three strands each, for **G** with `m = 1` (numeric,
-`computations/probes/strands_as_conductors/windows.py`; the values are the ends of a grid, to about 1%):
+`computations/probes/strands_as_conductors/windows.py` for the cases, then exact thresholds):
 
 | Nucleons | Cheapest exchange as `κ` grows |
 |---|---|
-| 2 | none; one pair from 0.62; two pairs from 1.71; three from 2.73 |
-| 3 | none; one bond from 0.62; two from 0.70; triangle of neutral bonds from 1.19; a second pair on one bond from 2.22; **bonds that are not neutral from 3.9** |
-| 4 | none; two separate pairs from 0.62; three bonds from 0.82; four from 1.04; the full tetrahedron, six neutral bonds, from 1.71 |
+| 2 | none; one pair from 0.62; two pairs from 1.70; three from 2.72 |
+| 3 | none; one bond from 0.62; two from 0.70; triangle of neutral bonds from 1.18; a second pair on one bond from 2.21; **bonds that are not neutral from 3.83** |
+| 4 | none; two separate pairs from 0.62; three bonds from 0.82; four from 1.03; the full tetrahedron, six neutral bonds, from 1.70 |
 
-- **T** and **C** give the same order with other thresholds. In all of them the cheapest exchange is neutral until `κ` is large,
+- **C** gives the same order with other thresholds. **T** does so from the first connected exchange on. In all of them the cheapest exchange is neutral until `κ` is large,
   and for four nucleons it is neutral in the whole range tried.
 - The last step for three nucleons is the limit on strands. Nine strands are odd in number, so swaps leave one unused, and
   loops use it.
-- **Seven nucleons, T.** The circle has `7⁵ = 16807` trees and costs 18. The best ten swaps found have 7488 and cost 10
-  (random search). Against these the circle wins only for `κ` above about 9.9.
+- **Seven nucleons, T.** One conductor on each of the 21 pairs has `7⁵ = 16807` trees. Seven triangles give this network for 14
+  crossings; the circle of the earlier note, with its own directions, needs 15. The best ten swaps found have 7488 trees and
+  cost 10 (random search). Against these the triangles win for `κ` above about 4.9 and the circle above about 6.2.
 - **The tetrahedron and the deuteron fill up together.** In **G**, going from four bonds to six in the tetrahedron, and from one
-  pair to two in the deuteron, pays from the same `κ = 1/log((m + 8)/(m + 4))` (by hand). So the network does not give one pair in
-  the deuteron and six bonds in helium-4 at once.
+  pair to two in the deuteron, pays from the same `κ = 1/log((m + 8)/(m + 4))` (by hand). So, except at that one value, the network
+  does not give one pair in the deuteron and six bonds in helium-4 at once.
 
 ## 4. Which `q`
 
@@ -112,12 +128,18 @@ on the same pair cancel. Then the theorem does not apply.
 
 | Question | Bond operator `e` (earlier note) | Electrical network |
 |---|---|---|
-| Neutral bonds | assumed, by pairing strands | preferred over loops at equal crossings |
-| One pair for each bond | not given | given if `κ log 2 ≤ 1` |
+| Neutral bonds | by pairing strands | preferred over loops at equal crossings, if strands are free |
+| One pair for each bond | not given | given among swaps if `κ log 2 ≤ 1` |
 | Tetrahedron with six bonds | yes | only when the deuteron also has two pairs |
 | Two neutrons | bound, 2 against 3 | bound as strongly as the deuteron |
 | Unit of energy | `g`, open | `κ`, open |
 
 **Smallest missing premises:** the unit `κ` in crossings; the conductance to ground `m`, or the choice of **T**; and something that
-tells a proton from a neutron. The last cannot come from conductances that count strands. It could come from a conductance
-that depends on isospin, for example the value of `e` on the bond. The paper has no such statement.
+tells a proton from a neutron.
+
+**The lead for the last one.** In the port matrices of the paper, np carries a skew gyrator and nn a negative conductance. For
+two nucleons the gyrator multiplies the determinant by more than one and the negative conductance by less than one. So
+np gains and nn loses, which is the difference that counting strands cannot give. This is conditional: the operator on the
+strands that should reduce to these matrices is not defined, and it cannot be symmetric
+(`rem:kirchhoff-tellegen-port-reduction-reading`). The theorem of section 2 is for positive symmetric conductances and does not
+cover it. The next question is whether an exchange of strands gives such a gyrator, for a proton and a neutron only.
