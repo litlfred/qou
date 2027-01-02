@@ -77,6 +77,17 @@ The powers are taken in A^(1/3) at fixed depth and fixed Z : N. The choice of va
 
 Script: `computations/probes/shell_smoothing_box/three_powers.py`. Production is unchanged. Using this version would be the owner's decision.
 
+## 5. Order and width varied explicitly (2027-01-02, proved)
+
+Lean: `QOU/Nuclear/SmoothingOrderWidthFree.lean`; paper block `prop:shell-average-order-width-free`. Section 2 varies an arbitrary shell energy. Here the shell energy is a
+function of the nucleon number minus a finite signed average of it, with an order d and a width w.
+- For every order, width and function the premises of `ShellTerm` hold (`shellTerm_avg`).
+- The average of order d returns polynomials of degree below d unchanged, for every width (`avg_of_natDegree_lt`).
+- Two widths of one order, or two orders, give different bindings of every nucleus for some function (`binding_ne_of_width_ne`, `binding_ne_of_order_lt`).
+
+The production average is another one: it smooths in energy, with a Gaussian times a polynomial of degree 4. It is free of the premises for the reason in section 2.
+Verdict for both numbers: free of the formalised premises.
+
 ## Literature
 
 Expansions of this kind are the leptodermous expansion of the liquid-drop literature (W. D. Myers and W. J. Swiatecki, Ann. Phys. 55 (1969) 395).

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/shell-average-order-width-free",
+    "path": "folio/meqou-empirics/observations/shell-average-order-width-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8aadc85f8409",
+          "ts": "5c8d4caeaca8",
+          "lean": "c024fc330996",
+          "lean_statement": "bdc9c0c7b94f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3fb39bd25471c87b3612153e34e159f6d877f999",
+        "evidence": "Independent review of statement and proof against QOU.Nuclear.SmoothingOrderWidthFree.order_width_free (2027-01-02), two rounds: first round asked to separate the finite average from the production one and to say why (a) holds; second round found the page and proof correct with three wording fixes, applied and not reviewed again."
+      }
+    ]
+  }
+}
