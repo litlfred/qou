@@ -502,3 +502,7 @@ _2027-01-02T11:55:53Z_ — 2027-01-02: #22857 (draft), two charged bodies and ge
 - Weak angle: the one-scale premise of #22857 is the SAME premise as on the page weak-mixing-angle-what-is-missing (kappa = 2r, r = 3/5, 3/8); no second confirmation. What is open there (a rule for kappa) is the open point of that page.
 - Correction: -q^-2 for the photon between the two poles is fixed only up to a constant; it is not yet "the exchange". The checker has a proof of the value.
 - Route left: induced coefficient (c4 = 0, the quadratic term from matter circling the line; Li_3 if the matter turns in two planes) and the self-consistent strength. All choices to be committed before any number.
+
+## 2027-01-02 16:35Z, swarm manager #2
+
+Owner: "strength of the line L.....   by duality needs to match matter". Reading: the line cancels the rest of the full meeting of two equal matter strands in their exterior state (two-sided duality, prop quantum-skew-howe-duality). Hand computation, NOT CHECKED: for a strand made of V and W both parts turn by q^(-2/d-2/e), so kappa = (1/d + 1/e)/Y^2. For the connecting pair V W* (Y = 1/d + 1/e): kappa = de/(d+e), SM 6/5 = the one-scale value, sin^2 theta_W = 3/8. For the quark doublet (Y = 1/6): kappa = 30. Single letters: d(d+1), e(e+1). Not all at once. Question to session_01EucfRm6QEdDzqJjxFoTDu5: does one braided exterior algebra of V + W (the axiom of one generation) force the value, so that the one-scale premise becomes a theorem?
