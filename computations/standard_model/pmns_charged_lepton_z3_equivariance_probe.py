@@ -18,7 +18,7 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import order3, reduced_word  # noqa: E402
 from pmns_trimaximal_gt_basis_probe import table, DPS  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB  # mpf-safe json default (qou-rlqb)
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 PTS = (1, 2, 3, 4)
@@ -63,7 +63,7 @@ def run():
            "unique_mixing_invariant_subgroup": len(surv) == 1, "readout": readout,
            "generator_independent": len({r["reactor_q0"] for r in readout}) == 1 if readout else None}
     with open(_HERE / "pmns-charged-lepton-z3-equivariance.witness.json", "w") as f:
-        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     print(json.dumps({k: out[k] for k in ("subgroups", "unique_mixing_invariant_subgroup", "readout", "generator_independent")}, indent=1, default=_mpf_strict_json_default))
 

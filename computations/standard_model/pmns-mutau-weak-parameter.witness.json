@@ -1,5 +1,4 @@
 {
- "scriptFile": "pmns_mutau_weak_parameter_probe.py",
  "arms": {
   "C": {
    "checks": {
@@ -953,8 +952,16 @@
    }
   }
  },
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "computedAt": "2027-01-02T10:23:16.876171+00:00",
+ "durationMs": 0,
+ "engine": "mpmath",
+ "engineVersion": "mpmath 1.4.1",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P9",
  "q0": "1.10997858275138080759166909561",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptFile": "pmns_mutau_weak_parameter_probe.py",
+ "scriptHash": "7324be10c0f8"
 }
