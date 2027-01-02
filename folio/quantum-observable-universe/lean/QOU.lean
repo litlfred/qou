@@ -5870,6 +5870,7 @@ import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondPairsStrands
+import QOU.Nuclear.BondsCountPairs
 import QOU.Nuclear.BondShareClosedStrands
 import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
@@ -5980,6 +5981,7 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.ExchangeGyrator
 import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
