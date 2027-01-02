@@ -659,6 +659,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Vershik-Kerov 1977 (Plancherel asymptotics / limit shape) ──
   { id: "vershik-kerov1977" },
 
+  { id: "kerov1992-q-hook-walk" },
+  { id: "bryson-ono-pitman-rhoades2012" },
+  { id: "hikami-lovejoy2014" },
   { id: "kerov1993" },
 
   { id: "wedderburn1908" },
