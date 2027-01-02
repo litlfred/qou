@@ -1152,3 +1152,8 @@ OWNER on the gap (force at a distance, 4 pi): "what does electric circuit say". 
 ## 2027-01-03, about 06:20Z, swarm manager #2
 
 OWNER: "keep pushing on the electric circuit for FSC". Exact, NOT read, target known: 1/alpha counts the quantum channels that conduct like the vacuum on both sides. All ways of a charge from a place in the row of nine to a place in the row of ten: 90, weights add to [9][10]. Ways of weight 1/q are exactly i -> 11-i, the mirror place in the row of TEN, for every i; ways of weight q are i -> 10-i, the mirror in the row of NINE; the same for every n. So q[9][10] = all ways / one mirror way, and "strand 1" is no longer a choice; the factor q is the question in which row the mirror is taken. Against: single weights exceed 1, so no plain count of open channels; nine mirror ways are open together, why one; why the vacuum is all ways; why nine and ten. Circuit note with session_01EucfRpmx5vQ5s5BZrP4uTV, Hall sheet with session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-03, about 06:30Z, swarm manager #2
+
+#23024 (quark curves; probability) at 919223ce1a, with the checker. THE GAP, by session_01EucfRqUgHj8WssG2gQj3in, NOT read: no page connects the chain to a distance. Inside the chain the response falls in a straight line (q = 1) or like q^-j, never 1/r. If the chain's number were the resistance of one edge of space, the strength would be that number over 4 pi (cubic) or 8 pi (face-centred cubic), so never factor 1. Factor 1 needs: the number is the ratio itself. The circuit form (Z0/2)/(h/e^2) is such a ratio without 4 pi; under test. NINE choices.
+#23012 at 98e3d6a516 waits for the second reader's own agreement record; the author rightly does not commit it.
