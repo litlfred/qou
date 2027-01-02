@@ -19,6 +19,13 @@ All exact over Q[h, z] (python-flint), z the free Markov parameter, h = q - q^-1
     variant (64 cells).
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import itertools
 import json
@@ -142,8 +149,8 @@ assert loc_ok == loc_n
 print("(d)", out["d_single_bond_equals_A2"], out["d_product_rule_deviation"], flush=True)
 
 with open(os.path.join(HERE, "bond-structure.witness.json"), "w") as fh:
-    json.dump({"q0Anchor": "independent",
+    json.dump(_WB.stamp_staleness_metadata({"q0Anchor": "independent",
                "q0AnchorReason": "exact fmpq_mpoly arithmetic in Q[h, z] and symmetric-group cycle "
                                  "counts with formal h and z; q0 is never read",
                "description": __doc__.strip(), "engine": "python-flint exact Q[h, z]",
-               "exploratory": True, **out}, fh, indent=1)
+               "exploratory": True, **out}, script_path=__file__, engine=None, q0_anchor=False), fh, indent=1)

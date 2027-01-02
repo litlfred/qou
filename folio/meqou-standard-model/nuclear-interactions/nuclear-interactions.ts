@@ -471,22 +471,6 @@ export default chapter({
       ],
     }),
 
-    // ── §5. Composite atomic braid and Wedderburn binding ────────
-    section({
-      title: "Composite Atomic Braid and Wedderburn Binding Foundations",
-      label: "sec:atomic-braid-mass-foundations",
-      blocks: [
-        "atomic-braid-mass-intro",
-        "atomic-lp-stability",
-        "atomic-lp-stability-proof",
-        "atomic-lp-stability-dressing",
-        "gram-matrix-h3-symbolic",
-        "gram-matrix-h3-symbolic-proof",
-        "color-pairing-binding",
-        "atomic-nf-witness",
-      ],
-    }),
-
     section({
       title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
       label: "sec:atomic-braid-mass-crossing-locality-cpt",

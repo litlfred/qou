@@ -15,10 +15,11 @@
   "title": "Other diagrams, independent strands, and what is not proved",
   "uses": [
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
-    "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles",
     "papers/meqou-foundations/blocks/thm-links-from-braid-words",
     "papers/meqou-foundations/blocks/prop-strands-split",
-    "papers/meqou-foundations/blocks/prop-bloch-class-under-the-moves"
+    "papers/meqou-foundations/blocks/prop-bloch-class-under-the-moves",
+    "papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k",
+    "papers/meqou-foundations/blocks/prop-regions-are-octahedron-edges"
   ],
   "cites": [
     "references/cho-murakami2015",

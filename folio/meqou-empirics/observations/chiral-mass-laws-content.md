@@ -1,6 +1,6 @@
 *Let $R$ be a commutative ring in which $2$ is a unit. Write $p_0, p_+, k_+, k_0$ for the squared masses of $\pi^0,
 \pi^+, K^+, K^0$, write $\Delta$ for the electromagnetic shift and $\varepsilon$ for the kaon's share of it, and add the strange
-ratio $2m_s = \rho\,(m_u + m_d)$ to the four laws of [the conjecture](#conj:chiral-light-quark-mass-laws).*
+ratio $2m_s = \rho\,(m_u + m_d)$ to the four laws of [the definition](#def:chiral-light-quark-mass-laws).*
 
 1. *(Content.) The five laws hold for some $B, m_u, m_d, m_s, \Delta$ exactly when*
    $$k_0 + k_+ = (\rho + 1)\,p_0 + \varepsilon\,(p_+ - p_0).$$

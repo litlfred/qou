@@ -15,7 +15,8 @@
   "title": "Conjectural anti-parallel vortex-collision singularity in the $q \\to 1^+$ limit",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/conj-universality",
-    "papers/meqou-geometry-and-mass/blocks/rem-acoustic-horizon-conditions"
+    "papers/meqou-geometry-and-mass/blocks/rem-acoustic-horizon-conditions",
+    "papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair"
   ],
   "tags": [
     "counter-example",

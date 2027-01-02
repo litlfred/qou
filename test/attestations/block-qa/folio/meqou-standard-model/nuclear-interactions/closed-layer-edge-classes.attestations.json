@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "9a94a482da7d3e32fe75eeda2cf771909896281e",
         "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Table checked by brute force for n = 1 to 10. The author then moved the definitions of cells into the statement and corrected one sentence of the proof (for odd n the two tetrahedron families are exchanged); not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "d432b4f74d8c",
+          "ts": "3863b70a2a49",
+          "lean": "93eaca67794e",
+          "lean_statement": "ca8694bfe44b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "aabbb5c9167fad1d4cd770cf817e0795097a890c",
+        "evidence": "Fresh independent review agent, 2027-01-02, at e642e960395 (owner card tap 10:12Z, 'Yes, after a fresh review'): PASS. Statement and written proof are correct and agree with the Lean theorem; table recomputed from the page's own definitions for n = 1 to 7. The review found one false remark outside the Lean: the six (1,0) bonds are the short hull edges for n >= 3, not n >= 2 (at n = 2 all 18 hull edges are equal). The author then made exactly that correction, as the reviewer prescribed; the corrected text was not re-reviewed. No Lean build was run in the review. The point count, the bond total and the hull remark are commentary that the Lean does not prove."
       }
     ]
   }
