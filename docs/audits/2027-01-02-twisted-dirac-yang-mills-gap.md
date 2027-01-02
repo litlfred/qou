@@ -195,3 +195,23 @@ The level-1 range differs slightly from §10's (−0.0861 … −0.0916) because
 **Verdict for lead D.** The response of the state to the connection on a finite complex is fixed by the complex, with no free number on these spheres. It is not local, and its size depends on the subdivision at the levels computed. Whether it tends to a limit is suggested, not shown. So **it does not yet give a constant of the model**. It would if (i) the limit were shown to exist and (ii) a local part could be separated from the non-local kernel, or if a rule in the book fixed the complex.
 
 **Kept separate.** The per-state response of the exterior object (§11, Σ Q_i² x_i/(1 + x_i)² and its even part) contains no complex and is unaffected by this section. No comparison with a measured number.
+
+## 13. Lead D: smooth flux and the F Δ⁻¹ F form. Rule (committed before any number)
+
+Coordinator's step 2. Fixed directions in the edge phases are not the same smooth field at each level, so this compares like with like.
+
+**Set-up.**
+- Place the subdivided tetrahedron on the unit sphere: each new vertex is the normalised midpoint of its edge.
+- Fix a smooth flux density p on the sphere: **p₁ = z** (a dipole, l = 1) and **p₂ = xy** (l = 2).
+- Give each face the flux θ_f = p(normalised centroid) × (flat area of the face), minus the mean, so that Σ_f θ_f = 0. This quadrature is a stated choice.
+- Use the minimal-norm edge phases α = Bᵀ L_F⁺ θ, with L_F = BBᵀ the face Laplacian.
+
+**What is compared.** The response ΔW = W(tα) − W(0) is compared with two candidates:
+- (i) Σ_f θ_f², the local (Wilson-type) form;
+- (ii) θᵀ L_F⁺ θ = |α|², the form F Δ⁻¹ F expected for a massless response in two dimensions.
+
+For each pattern and each level 0, 1, 2 the ratios ΔW/(t²Σθ²) and ΔW/(t²·θᵀL_F⁺θ) are reported.
+
+**Decision rule, fixed now.** If the second ratio is the same for both patterns at a given level, and steadier across levels than the first, then the non-locality is of the F Δ⁻¹ F form and that ratio is the clean number. If neither ratio is pattern-independent, neither form explains the response.
+
+**Limits.** Level 3 (256 faces, an operator of dimension 770) is not computed: an mpmath eigendecomposition at that size takes hours, not minutes. No comparison with a measured value.
