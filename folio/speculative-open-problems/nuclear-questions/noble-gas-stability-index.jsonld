@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-noble-gas-stability-index",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:noble-gas-stability-index",
+  "kind": "remark",
+  "title": "A stability index that does not single out the noble gases",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+    "papers/meqou-standard-model/blocks/def-dressed-particle"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+  "tags": [
+    "stability",
+    "shell-closure",
+    "noble-gas",
+    "negative-result"
+  ],
+  "text": "noble-gas-stability-index.md",
+  "provenance": "authored"
+}

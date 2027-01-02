@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:36.126256+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:12:25.900566+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "kummer_reflection_holds",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 7,
   "computation": "kummer-reflection-zeta5",
   "scriptFile": "kummer_reflection_zeta5.py",
   "scriptHash": "0b89f06447d3",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,7 +51,7 @@
     "reproduce": "python3 -u computations/kummer_reflection_zeta5.py"
   },
   "description": "Verification at 50 decimal digits of the Kummer reflection formula Li_3(z) - Li_3(1/z) = -log³(-z)/6 - π²log(-z)/6 evaluated at z = ζ_5 = exp(2πi/5). Yields the closed form Im Li_3(ζ_5) = 4π³/125 — a Tate-rational depth-3 number, projecting to zero under the Beilinson regulator quotient. Sharpening of conj:bring-trilog-depth-3-witness: only the real part Cl_3(2π/5) is the genuinely new depth-3 element.",
-  "timestamp": "2026-12-30T20:04:36.059809+00:00",
+  "timestamp": "2027-01-02T16:12:25.416615+00:00",
   "precision_decimal_digits": 70,
   "input": {
     "z": "ζ_5 = exp(2πi/5)",

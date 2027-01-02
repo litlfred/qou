@@ -110,7 +110,7 @@ theorem permFixingOutside_colLabels_le_colStab (μ : YoungDiagram) (c : ℕ) :
       _ = l := Equiv.symm_apply_apply π l
     rw [hinv]
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [CharZero k] [IsDomain k]
 
 /-- **The off-column (Garnir) collapse — the `+j` half**, conditional on the per-column
 annihilation: the off-column sum is `col(s) · e_{T₀}`.

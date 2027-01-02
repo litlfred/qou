@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:32:23.085385+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T16:29:01.765073+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "control_zeta_delta1_zero_equals_minus_b1",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 11,
   "computation": "alpha-em-flat-torus-maxwell-perloop",
   "scriptFile": "alpha_em_flat_torus_maxwell_perloop_probe.py",
   "scriptHash": "77ebde3a5802",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

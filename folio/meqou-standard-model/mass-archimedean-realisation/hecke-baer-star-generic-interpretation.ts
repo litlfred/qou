@@ -16,7 +16,7 @@ export default remark({
     "meqou-geometry-and-mass:prop:hecke-baer-star-generic",
     "conj:kashaev-volume-conjecture",
     "rem:vc-as-depth-2-instance",
-    "conj:gb-depth-period-correspondence",
+    "def:depth-dictionary",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture))" },

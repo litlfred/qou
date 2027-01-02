@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T13:15:54.669747+00:00",
-  "commitSha": "9c4454d8654862b406ec432471d175b5e63edb2a",
+  "computedAt": "2027-01-02T16:12:35.229782+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "symbolic_stage_t2_quantum_pressure_to_gap_identities_exact",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 17,
   "computation": "two-strand-quantum-pressure-mass-gap",
   "scriptFile": "two_strand_quantum_pressure_mass_gap_probe.py",
   "scriptHash": "7a8f1d86d69a",
-  "scriptCommitSha": "9c4454d8654862b406ec432471d175b5e63edb2a",
+  "scriptCommitSha": "8fde1e799bb885683b095d8d779a67fa52e6e332",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

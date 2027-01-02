@@ -218,7 +218,7 @@ theorem seminormalRep_reebLaplacianB (q : K) (hq0 : q ≠ 0)
       = (∑ c ∈ μ.cells, cellCasimirVal q c)
           • (1 : Matrix (_root_.QOU.Mathlib.StandardYoungTableau μ)
             (_root_.QOU.Mathlib.StandardYoungTableau μ) K) := by
-  simp only [QOU.SchurWeyl.cellCasimirVal_eq_Of q hq0]
+  simp only [QOU.SchurWeyl.cellCasimirVal_eq_Of q hq0.isUnit, Ring.inverse_eq_inv']
   exact seminormalRepOf_reebLaplacianB q q⁻¹ _ _ m hN
 
 /-- **Eigenvalue on every Wedderburn factor.**  Under `H_{m+1}(q) ≃ ∏_{λ ⊢ m+1} M_{d_λ}(K)`, the

@@ -57,6 +57,8 @@ export default chapter({
         "dq-module-support",
         "dq-module-support-proof",
         "dq-module-consequences",
+        "q-gl-torus-case",
+        "q-gl-torus-case-proof",
       ],
     }),
 
