@@ -88,12 +88,13 @@
       ]
     }
   ],
-  "durationMs": 31082,
+  "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.3b nonadiabatic mass-correction intervals in atomic units",
   "engine": "python",
-  "computedAt": "2026-12-23T15:02:16.203808+00:00",
+  "computedAt": "2027-01-02T13:07:46.900338+00:00",
   "scriptFile": "certify_c5_nonad.py",
-  "scriptHash": "fc979e69655f",
-  "commitSha": "7f620cb092abbb1777d76a0cc7705e140d475c24"
+  "scriptHash": "f48cf5949efd",
+  "commitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+  "scriptCommitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b"
 }

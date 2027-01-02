@@ -2,7 +2,7 @@
   "computation": "qbeta-hopf-cubic-shadow-bridge",
   "engine": "python-decimal",
   "scriptFile": "qbeta_hopf_cubic_shadow_bridge.py",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "description": "Reconcile KC20 (Hopf cubic C_Hopf) with KC19 (affine crossing weight, c_3=open scalar). SHADOW: C_Hopf(2)=-2=c_3 q=1 shadow (Lean cubicC_Hopf_classical_shadow). SUBSTRATE: C_Hopf(y0) anchor-rigid ~-2.0873 while c_3 swings 2.375% -> cubic does NOT determine c_3; swing lives in w(q). Near-coincidence, not identity.",
   "data": {
     "shadow_C_Hopf_at_2": "-2",
@@ -80,8 +80,8 @@
   "audit_only": "docs/audits/2026-07-07-hopf-cubic-vs-crossing-weight-shadow-bridge.md",
   "allPassed": false,
   "scriptHash": "998f7dc11e1a",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "computedAt": "2026-12-06T14:43:48.572548+00:00",
+  "scriptCommitSha": "dfa446934587bff769c11ee1f49d6b8424a1fe08",
+  "computedAt": "2027-01-02T14:03:10.476906+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

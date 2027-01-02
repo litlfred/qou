@@ -4,7 +4,7 @@
   "computation": "aomega-m3-pairing-matrix-from-companion",
   "engine": "python+sympy",
   "scriptFile": "aomega_m3_pairing_matrix_from_companion_probe.py",
-  "computedAt": "2026-12-30T11:52:08.391808+00:00",
+  "computedAt": "2027-01-02T13:43:16.273045+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "q0Anchor": "independent",
@@ -140,6 +140,6 @@
     }
   ],
   "scriptHash": "8eee8997f02a",
-  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
-  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
+  "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd"
 }

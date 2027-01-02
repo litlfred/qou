@@ -37,5 +37,12 @@
  ],
  "checks": {
   "expectation_magnitudes_differ_all_words": true
- }
+ },
+ "scriptHash": "06b1ba5a48d0",
+ "scriptCommitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T12:40:20.136607+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

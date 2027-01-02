@@ -312,19 +312,6 @@ export default chapter({
     }),
 
     // ── §4. Transfer matrices and beta-decay transitions ─────────
-    section({
-      title: "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value",
-      label: "sec:garside-gram",
-      blocks: [
-        "garside-gram-intro",
-        "typed-garside-element",
-        "typed-garside-element-adjacent-comparison",
-        "gram-weighted-qvalue",
-        "gram-weight-eigenstructure",
-        "tau-decay-q-value",
-      ],
-    }),
-
     // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1):
     // these blocks use nuclear words, so they stay with the nuclei.
     section({
@@ -401,6 +388,7 @@ export default chapter({
         "transfer-beta-decay-q-beta-spectral-intro",
         "q-beta-form-a-n1-symbolic-table-data",
         "q-value-transition",
+        "tau-decay-q-value",
         "beta-decay-interpretation",
         "nucleon-nf-observability",
         "beta-decay-energy-scale",
@@ -670,6 +658,8 @@ export default chapter({
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
         "droplet-isobaric-and-davies-nix-slope-laws-proof",
+        "droplet-skin-ratio-free",
+        "droplet-skin-ratio-free-proof",
         "droplet-isobaric-and-davies-nix-slope",
         "binding-per-nucleon-single-maximum",
         "binding-per-nucleon-single-maximum-proof",

@@ -3,8 +3,8 @@
   "description": "c4qz I-A gate: q=1 shadow of the 4_1 order-2 qZeilberger operator slotted into the c_k depth-2 kernel constraints (alpha_2 <-> c_2 = -1 identity; alpha_1 <-> -c_3 = 2 locus; slot bar-parities). Exact symbolic; kill criteria pre-stated in ledger SS4-bis (commit c9b873b6) before the run.",
   "audit_only": true,
   "tier": "structural-exact (symbolic q=1 shadow + bar-parity; no fit, no anchors)",
-  "computedAt": "2026-12-30T13:30:08.108177+00:00",
-  "commitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
+  "computedAt": "2027-01-02T14:03:35.389076+00:00",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_c4qz_fourone_operator_q1_shadow_probe.py",
@@ -59,7 +59,7 @@
     "pc15": "docs/audits/2026-07-03-qbeta-pc15-casoratian-bar-parity.md",
     "ea56_exclusion": "QOU/QBeta/ZBarParity.lean + qbeta-z-bar-parity-fmap-class.witness.json"
   },
-  "scriptCommitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
+  "scriptCommitSha": "69b168c611fc85c3a51b89337ab8574177b3f169",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
