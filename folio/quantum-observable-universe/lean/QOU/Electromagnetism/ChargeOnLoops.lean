@@ -22,7 +22,10 @@ here. Eight of them, `base`, form a chain of arrows between `{0, 1}` and `{2, 3,
   from the loops to the letters.
 * `field_charge`: hence for any five charges `w` of the letters there is a linear function on the loops with
   the value `±(w_a - w_b)` on `a → b`.
-* `field_unique`: up to one common sign there is no other choice of signs.
+* `field_unique`: up to one common sign there is no other choice of signs for the difference.
+* `sum_field_linear`: with the same signs the *sum* `e_a + e_b - (2/5)(e₀ + … + e₄)` is linear on the loops
+  too (cleared by `5`). So the difference is a choice, and for it arrows between letters of equal charge
+  are not seen; for the sum they are.
 * `ninth_field`: the loop `c₁ + c₃ + c₅ + c₇` has the value `e₀ + e₁ - e₂ - e₄`.
 -/
 
@@ -136,6 +139,13 @@ theorem field_charge (w : Fin 5 → ℤ) (x : Fin 20) :
   simp only [← root_charge w]
   simp only [sum5, sum8] at h ⊢
   linear_combination w 0 * h 0 + w 1 * h 1 + w 2 * h 2 + w 3 * h 3 + w 4 * h 4
+
+/-- **A second field:** the sum of the two letters, less its mean, with the same signs; times `5`. -/
+theorem sum_field_linear : ∀ (x : Fin 20) (i : Fin 5),
+    sgn (arrow x) * (5 * ((if i = (arrow x).1 then 1 else 0) + (if i = (arrow x).2 then 1 else 0)) - 2) =
+      sum8 fun a => coef x a * (sgn (arrow (base a)) *
+        (5 * ((if i = (arrow (base a)).1 then 1 else 0) + (if i = (arrow (base a)).2 then 1 else 0)) - 2)) := by
+  decide +kernel
 
 def sg (b : Bool) : ℤ := if b then 1 else -1
 

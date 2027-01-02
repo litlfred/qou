@@ -19,11 +19,11 @@ Known before the checks, by hand: A is q times the matrix with [2] on the diagon
 
 ## 2. Answer
 
-1. **Charge is a flat field on Bring's surface.** For any five charges of the letters there is a linear function on the loops that gives the curve a → b the charge of a minus the charge of b. It is unique up to one common sign. So "light sees only charged curves" follows from a field. (**Lean**, given the computed intersection numbers; section 11.)
+1. **Charge is a flat field on Bring's surface.** For any five charges of the letters there is a linear function on the loops that gives the curve a → b the charge of a minus the charge of b. Among fields that take the difference it is unique up to one common sign. Then "light sees only charged curves" follows. **But a second field is just as natural: it takes the sum of the two charges, and it sees neutral curves too.** So the difference is a choice. (**Lean**, given the computed intersection numbers, which the checker confirmed on a geometric model; section 11.)
 2. **The change from eight to nine curves does not depend on the scale of the action**, if one reads the *share* A⁻¹V at the end and not the response A⁻¹. It is 1/(q[9][10]) for t = q² in every scale, also the balanced one. (**Lean**, for every length; section 12.)
 3. **One choice of two is left for the factor q: the direction.** The other value is q/([9][10]). It comes with t = q^-2, and also with t = q² at the *other end* of the chain, or if the end curve comes after its neighbour and not before. Nothing found fixes the direction (section 14).
 4. The charge field is not constant under one return, and the only constant field on nine curves does not change the determinant. So the strength of light does **not** come out as a second derivative of this action in a field.
-5. Not a derivation of the coupling. Seven choices are left (section 14).
+5. Not a derivation of the coupling. Eight choices are left (section 14).
 
 Sections 3 to 10 were written first and are kept in their order. Section 12 corrects section 3: the scale is not a choice for the share. Section 4 speaks of the response A⁻¹, which is the same at both ends; the share is not.
 
@@ -35,7 +35,7 @@ Sections 3 to 10 were written first and are kept in their order. Section 12 corr
 | H4, a page says "difference" | **fails**; but the difference is also a product |
 | H5, the same for E8 | formulas below; E8 is excluded by the letters only with "the curves are crossings" |
 | K1 to K4, counting returns | K1 holds, the others fail |
-| L1 to L4, charged curves | L1 holds, L2 half, L3 half and better than expected, L4 answered |
+| L1 to L4, charged curves | L1 holds, L2 half, L3 half (the field must take the difference), L4 answered |
 | N1, N2, field switched on | the natural field gives **zero** |
 | N3, N4, no scale | scale gone, direction left |
 | P1 to P3, the direction | the two ends give the two directions; no candidate fixes it |
@@ -63,7 +63,7 @@ At place i the change is [i]²/(q[9][10]). For q > 0 every [i] with 1 < i ≤ 8 
 
 ## 5. The ninth curve
 
-In homology it is c_9 = ±c_1 ± c_3 ± c_5 ± c_7, the sum of the four curves from V to W. Its class is the class of one of the 30 curves of the **next** length, trace 3 + 5φ. It is not an arrow: the even quadratic form has the value 0 on it, and 1 on the 20 arrows. So closing the hole leaves the family of arrows. It takes the shortest curve that is left, as far as homology sees it. I did not check that this curve itself closes the chain.
+In homology it is c_9 = ±c_1 ± c_3 ± c_5 ± c_7, the sum of the four curves from V to W. Its class is the class of one of the 30 curves of the **next** length, trace 3 + 5φ. It is not an arrow: the even quadratic form has the value 0 on it, and 1 on the 20 arrows. So closing the hole leaves the family of arrows. It takes the shortest curve that is left, as far as homology sees it. The checker found more on a geometric model (decimal numbers): one curve of this length crosses the eighth curve once and none of the first seven, and it has this class. So the curve itself closes the chain.
 
 *Why eight and then nine.* Eight curves reach every loop. The ninth adds no new loop on the closed surface. So the step from 8 to 9 is singled out by full exchange, and not by the number.
 
@@ -161,7 +161,9 @@ Rules, fixed before my count:
 
 *L2, half.* Observation (`def:observation`) is made in the Hecke algebra of braids on strands. A chain of n curves gives such an algebra, if each curve is a crossing between neighbouring strands. The tree E8 gives another group. **But** the surface of the E8 tree is the fibre surface of T(3,5), and that knot is the closure of a word on *three* strands. There the curves lie between two crossings and are not crossings. And `def:photon` lives on exactly three strands. So "only strands can be observed" alone does not exclude E8. It does so only together with "the curves are the crossings". No page says that.
 
-*L3, half, and better than expected.* Exact: `charge_on_loops.py`. **There is a linear map from the loops of the surface to the five letters that sends every arrow a → b to ±(e_a − e_b), and it is unique up to one sign for all.** Its values are roots of SU(5). So for *any* five charges of the letters there is a flat field on the surface that gives the loop a → b the charge of a minus the charge of b. Then "a neutral curve gets phase 1, and only charged curves are seen" is a consequence of the field. The curves inside W are not seen, for the hypercharge and for the electric charge.
+*L3, half, and better than expected.* Exact: `charge_on_loops.py`. **There is a linear map from the loops of the surface to the five letters that sends every arrow a → b to ±(e_a − e_b), and it is unique up to one sign for all.** Its values are roots of SU(5). So for *any* five charges of the letters there is a flat field on the surface that gives the loop a → b the charge of a minus the charge of b. Then "a neutral curve gets phase 1, and only charged curves are seen" is a consequence of this field. The curves inside W are not seen, for the hypercharge and for the electric charge.
+
+**A second field** (found by the checker, **Lean** `sum_field_linear`): with the same signs, a → b goes to ±(e_a + e_b − (2/5) · sum of all letters). For charges with sum 0 it gives the *sum* of the charges of a and b. It is as symmetric under S_5 as the first one, and so is every mixture of the two, for example the charge of the letter where the arrow starts. With the hypercharges 3, 3, −2, −2, −2 it gives 6 on VV, 1 on VW and −4 on WW, so no curve is neutral. The two differ under the exchange of a → b and b → a (the mirror image, up to signs): the first field stays and the second changes its sign. **So "only charged curves are seen" needs the choice that the field takes the difference.** The reason to take it is that an arrow is a root of SU(5), which takes the charge b to the charge a. This is a reading.
 
 - The sign cannot be removed: an exchange of two of the other three letters keeps the arrow and turns its curve round.
 - Transport along a path, with a phase for each edge, is on a page (`double-slit-aharonov-bohm`). That the strand L gives this field on Bring's surface is on no page.
@@ -187,10 +189,10 @@ Rules, fixed before the checks:
 
 *N1. Which fields are the same after one return.*
 
-- **Eight curves: none but zero.** The reason is det(V − V^T) = 1. **Lean** `no_constant_field`, for every even number of curves. So the charge field of section 11 changes when one goes round once. A second derivative in it is not natural for this action.
+- **Eight curves: none but zero.** The reason is det(V − V^T) = 1. **Lean** `no_constant_field`, for every even number of curves. The translation: put p = χV^-1. Then χM = χ says pV^T = pV. Column j gives p_(j+1) = p_(j−1), with p = 0 outside the chain. So the charge field of section 11 changes when one goes round once. A second derivative in it is not natural for this action.
 - **Nine curves: exactly one** up to a factor, alternating along the chain (**Lean** `hole_field` for its existence). It is the flux between the two holes, that is, between the two components of T(2,10).
 
-*N2. The natural field gives zero.* The determinant with this flux is the two-variable Alexander polynomial of T(2,10), ((xy)^5 − 1)/(xy − 1) (by hand from the group of the link). The flux u enters as x = tu and y = t/u, so it drops out. Every derivative in u is zero. So the nine curves do not resist the only field that is natural for them.
+*N2. The natural field gives zero.* The determinant with this flux is the two-variable Alexander polynomial of T(2,10), ((xy)^5 − 1)/(xy − 1) (by hand from the group of the link). The flux u enters as x = tu and y = t/u, so it drops out. (This is the symmetric way to split. Another split only gives t another name.) Every derivative in u is zero. So the nine curves do not resist the only field that is natural for them.
 
 *The formula that was asked for.* If one lets each curve have its own phase u^c at a return anyway, with G = A^-1 tV^T, then
 
@@ -198,7 +200,7 @@ Rules, fixed before the checks:
 
 With hypercharge or electric charge on eight curves it is a polynomial over ([9])², up to a power of q. It has no simple form and no factor [10], and it depends on the numbering of V. The script prints the three polynomials. For the flux on nine curves it is 1/[2]², and not zero as the natural version. So this formula is not a good candidate.
 
-*N3. The share.* At the end of the chain there are two quantities of degree 0 with one factor V or V^T, for A = aV + bV^T with b/a = t = q²:
+*N3. The share.* At the first curve of the chain there are two quantities of degree 0 with A^-1 on the left and one factor V or V^T, for A = aV + bV^T with b/a = t = q². (With A^-1 on the right, V A^-1, the two ends change their roles; section 13.)
 
 | | n curves | change from 8 to 9 |
 |---|---|---|
@@ -246,11 +248,12 @@ Rules, fixed before the checks:
 ## 14. Choices
 
 1. The surface is Bring's with its tiling.
-2. Light follows the curves that the charge field sees, and the curves are crossings of strands.
-3. The direction: t = q² with an end curve that comes before its neighbour. This is one choice of two.
-4. What counts is the share of the action at a curve.
-5. It is read at a free end (the least place for the response). Which end belongs to number 3.
-6. It is the change from eight to nine curves.
-7. This number is the coupling.
+2. The charge field takes the difference of the two letters, and not the sum or a mixture.
+3. Light follows the curves that this field sees, and the curves are crossings of strands.
+4. The direction, the end and the order of V and A^-1: together one yes or no. It decides between q and 1/q.
+5. What counts is the share of the action at a curve.
+6. It is read at an end and not inside the chain.
+7. It is the change from eight to nine curves.
+8. This number is the coupling.
 
-**Seven**, against ten in `2027-01-02-photon-in-a-chart-and-on-the-surface.md`. Number 2 contains two statements. Who counts them apart gets eight. Gone since section 3: the scale of the action.
+**Eight**, against ten in `2027-01-02-photon-in-a-chart-and-on-the-surface.md`. Who counts the two statements in number 3 apart gets nine. Gone since section 3: the scale of the action.
