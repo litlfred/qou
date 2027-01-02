@@ -1,11 +1,11 @@
-The depth filtration of the [depth dictionary](#meqou-standard-model:def:depth-dictionary) on the :refterm[aether]{#aether} convolution algebra $\mathcal{H}_q$ has a K-theoretic side. The depth axis matches the Beilinson–Borel regulator on the algebraic K-theory of the algebraic-number field of definition. At depths 1 and 2 the regulator is known to be given by $\log$ and $\mathrm{Li}_2$. At depth $n \geq 3$ the general statement is Zagier's conjecture. It is recorded to provide the standard period-theoretic language for the framework.
+The depth filtration of the [depth dictionary](#meqou-standard-model:def:depth-dictionary) on the :refterm[aether]{#aether} convolution algebra $\mathcal{H}_q$ has a K-theoretic side. The depth axis matches the Beilinson–Borel regulator on the algebraic K-theory of the algebraic-number field of definition. At depth 1 the regulator is known to be given by $\log|\cdot|$, and at depth 2 by the Bloch–Wigner function $D$, the single-valued version of $\mathrm{Li}_2$. At depth $n \geq 3$ the general statement, with the single-valued version of $\mathrm{Li}_n$, is Zagier's conjecture. Its form for the value of the zeta function of $F$ at $n$ is known for $n = 3$ \cite{goncharov1995} and $n = 4$ \cite{goncharov-rudenko2018}. The comparison is recorded to provide the standard period-theoretic language for the framework.
 
 | Depth $n$ | Status | Reason |
 |---|---|---|
 | 1 | **theorem** | $K_1(F) = F^\times$; Dirichlet regulator + Baker–Wüstholz on $\log$-linear independence |
 | 2 | **theorem** | [$D$ is the regulator on $K_3^{\mathrm{ind}}$ up to a nonzero factor](#meqou-geometry-and-mass:thm:borel-regulator-equals-bloch-wigner); injective after rationalisation, and an isomorphism onto $\mathbb{R}^{r_2}$ after tensoring with $\mathbb{R}$ |
 | 3 | **mostly conjectural** | $K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has known Borel-rank; how its regulator images sit in $\mathcal{P}_3 / \mathcal{P}_2$ is open |
-| $\geq 4$ | **fully conjectural** | Beilinson's conjectures on motivic cohomology |
+| $\geq 4$ | **conjectural in general** | Zagier's conjecture; its zeta-value form is known at $4$ |
 
 This Rosetta stone is an analogy that becomes a theorem at low depth and a conjecture at high depth, not a fully-established equivalence at all depths.
 
@@ -40,6 +40,6 @@ The two languages describe the same classes where both apply. The Hopf-algebra l
 
 What the correspondence requires, in K-theoretic language:
 1. **Inclusion.** The values of step $n$ lie in $\mathcal{P}_n$ [by construction](#meqou-standard-model:prop:polylog-weight-filtration). What is open is to compare the combinations in $G^{(n)}_{\mathrm{Bl}}$ with $K_{2n-1}^{\mathrm{ind}}(\mathbb{Q}(z_K)) \otimes \mathbb{Q}$ so that taking values is the Beilinson regulator.
-2. **Growth and generation.** That $\mathcal{P}_n \neq \mathcal{P}_{n-1}$ is known for $n \leq 2$ and conjectured for $n \geq 3$. The regulator images are not expected to generate $\mathcal{P}_n / \mathcal{P}_{n-1}$, which also holds products and single values. Borel's theorem (1977) gives the rank of $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ for $n \geq 2$. That its regulator is given by values of $\mathrm{Li}_n$ at elements of $F$ is Zagier's conjecture.
+2. **Growth and generation.** That $\mathcal{P}_n \neq \mathcal{P}_{n-1}$ is known for $n \leq 2$ and conjectured for $n \geq 3$. The regulator images are not expected to generate $\mathcal{P}_n / \mathcal{P}_{n-1}$, which also holds products and single values. Borel's theorem (1977) gives the rank of $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ for $n \geq 2$. That its regulator is given by the single-valued version of $\mathrm{Li}_n$ at elements of $F$ is Zagier's conjecture.
 
-In K-theoretic language the comparison is partly settled: Borel fixes the dimensions, and the expression of the regulator through $\mathrm{Li}_n$ is the open piece in general.
+In K-theoretic language the comparison is partly settled: Borel fixes the dimensions, and the expression of the regulator through the single-valued version of $\mathrm{Li}_n$ is the open piece in general.
