@@ -5834,6 +5834,7 @@ import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
 import QOU.Nuclear.ExchangeQILP
+import QOU.Nuclear.ExchangeOrderPrice
 import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
