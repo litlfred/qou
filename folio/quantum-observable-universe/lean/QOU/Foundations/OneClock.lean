@@ -20,7 +20,7 @@ Here `t` is an automorphism of the identity functor.
   of `X'` and `Y`.
 * `force_one_clock`: so `j = k` when no other number of meetings commutes with it.
 * `force_one_number`: the same for two strands `V` and `W` that act on each other by a force.
-* `OnClock`: the weight of a face is `f` turns backwards; `OnClock.pair`: it is conserved in meetings.
+* `OnClock`: the weight of a face is `f` turns backwards; `OnClock.pair`: it counts `-f` meetings on every pair.
 * `bound_clocks`: three strands bound by their crossing scales stay bound under `a`, `b`, `l` turns
   only if `v ^ (2 (a - l)) = 1` and `w ^ (2 (b - l)) = 1`.
 * `bound_one_clock`: so `a = b = l` when neither scale has finite order.
@@ -153,7 +153,7 @@ theorem force_one_number (t : Aut (𝟭 C)) (a b k : ℤ) (V W : C)
 every object. -/
 def OnClock (w : Aut (𝟭 C)) (f : ℤ) : Prop := ∀ X : C, evalAt X w = turns (-f) X
 
-/-- A weight on the clock is conserved when two objects meet. -/
+/-- A weight on the clock counts `-f` meetings on every pair. -/
 theorem OnClock.pair {w : Aut (𝟭 C)} {f : ℤ} (h : OnClock w f) (X Y : C) :
     evalAt (X ⊗ Y) w = meetingAut X Y ^ (-f) * sideBySide X Y (evalAt X w, evalAt Y w) := by
   rw [h, h, h, turns_pair]

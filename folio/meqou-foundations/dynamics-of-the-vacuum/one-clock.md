@@ -16,4 +16,4 @@ $$
 
 **Strands that do not see each other.** For them no number is forced. Let $\mathbf{C}$ be a product of sectors, so that every morphism respects the sectors. Then $T^{a}$ on the first sector, $T^{b}$ on the second and so on is an automorphism of the identity functor for all integers $a, b, \dots$. Strands that meet only by a [phase](#def:strand-force) leave the same freedom, since a phase commutes with everything. What makes the numbers equal is a force between the strands, in the sense of item 2, or a line to which they stay bound.
 
-**What it means for a face weight.** By item 1, a [face weight](#def:face-weight) that is conserved when two objects meet is on the clock, up to a symmetry $\chi$ of charges. To take $\chi = 1$ is a choice.
+**What it means for a face weight.** Let $w$ be a [face weight](#def:face-weight) that counts one and the same number $n$ of meetings on every pair, $w_{X \otimes Y} = M_{X,Y}^{n} \circ (w_X \otimes w_Y)$. By item 1 it is on the clock with $f = -n$, up to a symmetry $\chi$ of charges. To take $\chi = 1$ is a choice.

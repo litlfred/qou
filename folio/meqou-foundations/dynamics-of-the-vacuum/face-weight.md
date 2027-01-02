@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a balanced :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} with [clock](#def:categorical-time) $T^{n}$. A **:defterm[face weight]{#face-weight}** is an automorphism $w$ of the identity functor of $\mathbf{C}$: one invertible map $w_X \colon X \to X$ for every object $X$, with $f \circ w_X = w_Y \circ f$ for every $f \colon X \to Y$. It is **:defterm[on the clock]{#on-the-clock}** if there is an integer $f$ with
+Let $\mathbf{C}$ be a balanced :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} with [clock](#def:categorical-time) $T^{n}$. A **:defterm[face weight]{#face-weight}** is an automorphism $w$ of the identity functor of $\mathbf{C}$: one invertible map $w_X \colon X \to X$ for every object $X$, with $g \circ w_X = w_Y \circ g$ for every $g \colon X \to Y$. It is **:defterm[on the clock]{#on-the-clock}** if there is an integer $f$ with
 $$
   w_X \;=\; T_X^{-f} \qquad \text{for every object } X .
 $$
