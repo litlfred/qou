@@ -1,15 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-// Demoted from `proposition` to `conjecture` per AGENTS.md §3b
-// (conjectural propagation): the leading-order closed form
-// `N_v = |S_5| · q_0^{90}` depends on two open assumptions, the
-// prefactor 120 and `def:n-v-tower-depth-ninety`,
-// hence the conditional result is itself conjectural.  The prose
-// already acknowledges "Conditional theorem"; the block kind now
-// matches.  See `docs/audits/conjecture-cones.md` (`conj:mass-
-// endomorphism` cone) for the audit that flagged this.
-export default conjecture({
-  label: "conj:n-v-leading-order-derivation",
+// A selected closed form: both integers, 120 and 90, are choices. The Lean carries the arithmetic.
+export default remark({
+  label: "rem:n-v-leading-order-derivation",
+  renamedFrom: ["conj:n-v-leading-order-derivation"],
   title: "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
   cites: ["codata2022"],
   uses: [
@@ -19,6 +13,7 @@ export default conjecture({
   ],
   defines: [],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Kind conjecture -> remark, offered on the owner card of 2027-01-02 \"Open one math PR that settles three observation conjectures?\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMN3T6FeLVHaTkdRXtFGg1Ey). The closed form reads the number N_v with two selected integers, and every prefactor has a depth that fits. No number changed. Verdicts: `docs/audits/2027-01-02-three-observation-conjectures.md`. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/observation-conjectures-2027-01-02/`." },
     {
       kind: "status",
       date: "2026-12-28",

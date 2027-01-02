@@ -29,7 +29,7 @@ export default example({
   lean: { ref: "qou:QOU.Archimedean.HalfLifeVerification.sensitivity_large",
     validation: "not_checked",
   },
-  uses: ["rem:hadron-half-life-regimes", "conj:n-v-leading-order-derivation", "conj:deuteron-counit-skein-binding", "rem:qvalue-observation"],
+  uses: ["rem:hadron-half-life-regimes", "rem:n-v-leading-order-derivation", "conj:deuteron-counit-skein-binding", "rem:qvalue-observation"],
   computation: {
     engine: "python",
     script: "computations/t35-weak-vertex.py",
