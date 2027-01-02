@@ -53,8 +53,8 @@ M_{X,Y} = T_{X⊗Y}T_X⁻¹T_Y⁻¹ is k(x + y)² − kx² − ky² = **2kxy**, 
   with ħ_q·ι(a) = cX. That needs a grading in which R_{ι(a)} anticommutes with 𝒟_∇, which is not on a page.
   It would link c = ħ_q·|ι(a)|, but only as a choice.
 - **Verdict: different operators.** The vertex weight ħ_q of 𝒟_∇ has no place in the meeting time as the
-  book defines it. The meeting time carries the product 2kxy, with k free. The coupling note's exchange,
-  −2J_AJ_B/B, carries no ħ_q either. So, on the pages, neither route puts ħ_q into the coupling.
+  book defines it. The meeting time carries the product 2kxy, with k free. The coupling note's stationary value is
+  not an exchange (coupling note §4), so it does not bear on this.
 
 **T4, from meeting time to coupling.**
 - The book turns a real power of q into a step of imaginary time: the thermal step σ_q = φ_{q⁻²} is the
@@ -72,5 +72,18 @@ The charge enters the clock generator through one more Clifford letter, a forced
 two charges carries exactly 2kxy. But the line strength k is free, and the book's other Dirac operator
 𝒟_∇ is a different operator: its twist weight ħ_q does not enter the meeting time, and the earlier
 exchange is free of ħ_q too. So the strength of the coupling is set neither by ħ_q nor by the clock: on the
-clock route by the free k, on the 𝒟_∇ route by a trace ratio over the matter modules. No number is
+clock route it is the free k. On the 𝒟_∇ route there is no long-range exchange at all (coupling note §4,
+corrected: the quadratic term is a contact term, and the currents still carry q and ħ_q). No number is
 computed (T5).
+
+## 4. Rules for the follow-up questions (fixed before §5)
+
+- **F1. Trace ratios.** Check the swarm manager's B = 2^(N−2)(Σc² + (Σc)²) for a diagonal charge on Λ(E),
+  and the ratio B_V : B_W : B_L. Name what is premise and what is arithmetic.
+- **F2. Force from a meeting.** Report what the pages say about turning a meeting time into a force at a
+  distance.
+- **F3. A connection on L tied to the meeting scalar.** On a cell complex (the tetrahedra of the 2-3
+  note), the holonomy of a connection on L round a face is a free phase. Ask whether any page or any
+  compatibility ties it to the meeting scalar q^(2cQQ′), and what such a tie would fix: a curvature
+  coefficient, or only a quantisation (a Chern–Simons-type level). No value of q is computed (owner ruling
+  2026-08-02) and no measured number is used.
