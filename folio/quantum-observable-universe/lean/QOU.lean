@@ -7093,6 +7093,7 @@ import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
 import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
+import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

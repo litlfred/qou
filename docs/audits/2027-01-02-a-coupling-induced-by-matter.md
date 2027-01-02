@@ -47,6 +47,7 @@ The value is reported whatever it is. It is not compared with a measured number.
 
 - **T1 passes.** The sum is finite for q > 1.
 - **T2: no.** For q → 1 the sum s(q) grows without bound, because its first N terms tend to 1 + 1/2 + ... + 1/N. But q[a][b] tends to ab. So no constant factor makes the two equal, for any a and b.
+  For the rule as committed no limit is needed: each term with n ≥ 2 falls when q grows, and q[a][b] rises. So they cannot agree for any positive factor, even after adding a constant (Lean, `MatterTermNotIntegerFormula.lean`: `sum_anti` for the first N turns, `not_integer_formula`). For the variant C6 the limit q → 1 is the argument.
 - **T3: the value depends strongly on one choice.**
 
 | Changed choice | Value at the book's q |
@@ -58,7 +59,11 @@ The value is reported whatever it is. It is not compared with a measured number.
 
 All three variants also grow without bound for q → 1, so T2 fails for them too.
 
-**On the last row.** Dropping C8 changes the result by the factor 1/(q − 1/q)², about 23. It gives a large number. That is no reason to prefer it: the coefficient of an action is per unit of volume, and C8 was fixed for this reason before the evaluation.
+**On the last row.** Dropping C8 changes the result by the factor 1/(q − 1/q)², about 23. It gives a large number. That is no reason to prefer it: the coefficient of an action is per unit of volume, and C8 was fixed for this reason before the evaluation. The unit of volume is itself a convention: 1/(4 ln² q) has the same limit as Z(1) and gives 5.338 in place of 5.358.
+
+**What C9 does not fix.** It fixes the factor of the logarithm only.
+- At the book's q the logarithm gives 3.84 of the 5.36. The other 1.52 depends on which length stands inside the logarithm. That is the free constant of the two-gears note again. So C1 and C9 are not independent, and 5.358 is to that extent a convention. T2 is not touched.
+- C3 and C9 do not describe the same particle. Functions on one plane use two letters. A field in four real dimensions also depends on the conjugate letters. So the match is a match of growth only.
 
 ## 3. The book's repository has a second version of the same idea
 
@@ -66,7 +71,7 @@ All three variants also grow without bound for q → 1, so T2 fails for them too
 
 - There too the response falls strictly as q grows. This is proved in Lean for a strand without spin (`response_strictAnti`, `response_not_constant`).
 - Its value for a strand of spin 1/2 and charge 1 at the book's q is 0.4102, numerical. The squared charges of the Dirac fermions of three generations add up to 8, so the lattice version gives 3.28.
-- So two rules with different state spaces, both normalised per volume, give 5.4 and 3.3. They agree in kind and not in value. The value is a property of the chosen state space.
+- So two rules with different state spaces, both normalised per volume, give 5.4 and 3.3. The values differ, so the value is a property of the chosen state space. That both grow with the same logarithm is no support, because C9 sets it here.
 - That note also says why no choice of matter should be made to reach a wanted number: it would be a fit.
 
 ## 4. Verdict
@@ -79,10 +84,10 @@ All three variants also grow without bound for q → 1, so T2 fails for them too
 
 **So the induced route does not explain q[9][10].** If matter does give such a term, it is an addition to the book's formula and not its source. The earlier note says the same: the formula contains no such term, and this is a tension in the formula.
 
-**What remains open.** Two other sessions look at the state space (one plane or two) and at a self-consistent strength. T2 applies to any rule whose sum contains the logarithm of a massless charged particle for q → 1, whatever its state space. A self-consistent rule is not covered.
+**What remains open.** Two other sessions look at the state space (one plane or two) and at a self-consistent strength. T2 applies to any rule whose sum contains the logarithm of a massless charged particle for q → 1, whatever its state space, if the logarithms do not cancel. Charged particles of spin 1 have a logarithm of the other sign. A self-consistent rule is not covered.
 
 ## 5. Checks
 
-- `docs/audits/scripts/induced_coupling_check.py`, 30 digits, tail below 1e-20. T2 is by hand as above; the script also checks that s falls and q[a][b] rises for 99 values of q and a, b up to 12.
+- `docs/audits/scripts/induced_coupling_check.py`, 30 digits, tail below 1e-20. T2 is in Lean for the first N turns, and by hand for the limit N → ∞ and for q → 1; the script also checks that s falls and q[a][b] rises for 99 values of q and a, b up to 12.
 - The matching in C9 is textbook material (one fermion loop), not read again for this note. It is a matching in kind: the number n of turns plays the part of the length scale.
 - The 0.4102 is taken from the earlier note and was not computed again.

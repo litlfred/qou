@@ -43,14 +43,14 @@ Nothing is compared with 1/alpha. The numbers 9 and 10 play no role.
 - The part of degree k has k + 1 states, and the covariant Laplacian is q^(k+1) + q^-(k+1) there (`prop:q-laplacian-diagonal-by-degree`).
 - Its square is q²Λ + q⁻²Λ⁻¹ + 2, with Λ the dilatation (`q-casimir-from-dilatation`).
 - The half q⁻²Λ⁻¹ is the clock q^(−2(k+1)). Its trace over the plane is exactly 1/(q^n − q^-n)². These are the two gears with the step asked for.
-- **Here a square does enter.** For the Laplacian itself the step is half as large, and the trace is 1/(q^(n/2) − q^(−n/2))². So going from the second to the fourth order doubles the step and keeps two gears. This reads the Laplacian as the square of a Dirac operator, which I did not find stated in the book.
+- **Here a square does enter.** For the decaying half q^-(k+1) of the Laplacian itself the step is half as large, and the trace is 1/(q^(n/2) − q^(−n/2))². The Laplacian is the sum of two halves, and its own powers do not have this trace. Taking only the decaying half as the clock is a further choice. So going from the second to the fourth order doubles the step and keeps two gears. This reads the Laplacian as the square of a Dirac operator, which I did not find stated in the book.
 
 ## 4. The photon's term
 
 With Z(n) = 1/(q^n − q^-n)², let W(x) be the sum over the states of one generation of the sum of x^(Qn) Z(n)/n.
 
 - The second derivative in ln x at x = 1 is the sum of Q² times S(q), with S(q) the sum of n/(q^n − q^-n)² over n ≥ 1.
-- For q > 1 it is finite. For q → 1 it grows like ln(1/ln q)/(4 ln² q), which is the usual logarithm of a running coupling.
+- For q > 1 it is finite. For q → 1 it grows like ln(1/ln q)/(4 ln² q), which is the usual logarithm of a running coupling. The next term is a constant: 4 ln² q · S(q) − ln(1/ln q) tends to 0.8840685 (numerical; it agrees with 1 + γ − ln 2, not proved). So the logarithm alone is not the value.
 - The sum of Q² over one generation is 2^(d+e−3)(1/(d−1) + 1/e), and 16/3 in the Standard Model (note before this one).
 
 **With [n] in place of q^n − q^-n** the sum is multiplied by (q − 1/q)². The trace of a clock gives the form without this factor. The form with [n] is that trace divided by its value for one turn, so it is the trace per unit of volume of the plane.
@@ -71,11 +71,11 @@ So by rule R5 no number is computed.
 
 ## 6. Is this about 1/alpha, or only about how it runs?
 
-**Only about the part that comes from matter and its dependence on the holonomy.** A term c (ln x)²/2 can always be added to W. It adds the constant c to 1/alpha and changes nothing else.
+**Only about the part that comes from matter and its dependence on the holonomy.** A term c (x + 1/x − 2)/2 can always be added to W. It is a function of the holonomy x, and it adds the constant c to 1/alpha. Away from x = 1 it also changes how W depends on x. (For a small field it is the usual c (ln x)²/2, which is not a function of x on a circle.)
 
 - *In the literature* the same term is there: Nekrasov's five-dimensional prepotential has Li_3 (his formula 2.1) and allows "a quadratic piece, corresponding to the finite bare coupling".
-- *In the book* there is one opening. The canonical action has no photon term at all. If one also assumes that none is added, then c = 0, and the whole photon term comes from matter. This is the idea of an induced coupling.
-- That premise would turn the missing term of the action, which was the obstacle in the note before this one, into a reason. It is **not** derived: the book has no rule that sums over matter to obtain an action.
+- *In the book* there is one opening. The canonical action has no photon term at all. If one assumes that none is added, and that the sum over matter is the action, then c = 0, and the whole photon term comes from matter. This is the idea of an induced coupling.
+- These two premises would turn the missing term of the action, which was the obstacle in the note before this one, into a reason. They are **not** derived: the book has no rule that sums over matter to obtain an action.
 
 ## 7. What was settled before
 
@@ -94,7 +94,7 @@ I found no earlier test of the second derivative of a two-gear sum as the photon
 |---|---|
 | Does D or D⁴ give two gears? | No |
 | Does something in the book give two gears? | Yes, one quantum plane. That matter lives on it is a premise |
-| Is 1/alpha the second derivative of a Li_3 function? | Possible, and only with the premise that there is no photon term without matter |
+| Is 1/alpha the second derivative of a Li_3 function? | Possible, and only with two premises: there is no photon term without matter, and the sum over matter is the action |
 | Does this give a value? | Not without the choices of section 5 |
 
 **The next step that would help** is not a number. It is one rule for the closed charged line in the book: which states it runs over and with which clock. That would fix the first four items of section 5 together.
