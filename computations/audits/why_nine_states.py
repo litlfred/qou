@@ -330,6 +330,11 @@ before = None
 for n in range(1, 11):
     norm, share = q_shares(n, Q)
     assert norm[1 if n else 0] == br(n) and sum(share.values()) == 1
+    left = {w: c * Q ** (4 * sum(w) - 2 * n) for w, c in share.items()}       # closed from the left
+    if n > 1:
+        end = [(1,) + (0,) * (n - 1), (0,) + (1,) * (n - 1), (0,) * (n - 1) + (1,)]
+        assert [left[w] * br(n) * br(n + 1) for w in end] == [Q, 1 / Q, Q ** (3 - 2 * n)]
+    assert all(Q ** (k + 1) * br(n - k) + Q ** (k - n) * br(k + 1) == br(n + 1) for k in range(n))
     if before:
         assert all(share[w + (0,)] + share[w + (1,)] == c for w, c in before.items())
     ud, du = (0,) * (n - 1) + (1,), (1,) * (n - 1) + (0,)

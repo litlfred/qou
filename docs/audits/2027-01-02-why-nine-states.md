@@ -79,38 +79,46 @@ So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (scri
 
 **Other degrees, without judging.** The formula is `[2g+1][2g+2]`. If the surface is the fibre of `T(t, 2t-1)`, `g = (t-1)²`: `[3][4]`, `[9][10]`, `[19][20]` for `t = 2, 3, 4`. If it is spanned by the arrows of `N = 2t-1` letters, `g = N-1`: `[5][6]`, `[9][10]`, `[13][14]`. The two rules for the genus agree only at `t = 3` (and `t = 1`).
 
-## 3c. Both numbers from one row (added last; the question is the manager's)
+## 3c. Both numbers from one row (added last)
 
-*Question:* `[9]` is the norm of one of the ten states of `Sym⁹ V`. Do both factors then come from one row of nine strands? *Yes, as a share.*
+Asked by the manager. The formula was proposed by W-FSC too, and the manager checked it with full projectors for `n ≤ 5`. Much of it was on main before: `2027-01-02-one-charge-on-a-row-of-strands.md` has the probabilities of one charge on `n` symmetric strands, and the same product when a strand is *added*. New here: **no strand is added. `[n+1]` is the trace of the same `n` strands.**
 
-Take `n` strands `V`, sorted (least cost), and close them with the trace. Give `u` the weight `q` and `d` the weight `q⁻¹`. Divided by the whole `[n+1]`, every word of letters has a share, and the shares add to 1.
+Take `n` strands `V`, sorted (least cost), and close them with the trace, the last strand first. Then one letter has the weight `q`, call it `u`, and `d` has `q⁻¹`. Divided by the whole `[n+1]`, every word of letters has a share, and the shares add to 1.
 
 > **The word `u…ud`, the other letter last, has the share `1/(q[n][n+1])`.**
 
-*Proof.* Closing the last strand of `n` sorted strands leaves `n-1` sorted strands (up to the factor). So the first `n-1` letters are all `u` with the share `q^(n-1)/[n]`. All `n` letters are `u` with the share `q^n/[n+1]`. The difference is the word `u…ud`:
-`q^(n-1)/[n] - q^n/[n+1] = (q^(n-1)[n+1] - q^n[n])/([n][n+1]) = q⁻¹/([n][n+1])`, since `[n+1] - q[n] = q^(-n)`. ∎ (Script: all words, `n ≤ 10`, at one value of `q`.)
+*Proof.* Closing the last strand of `n` sorted strands leaves `n-1` sorted strands, so the shares of a word with `u` and with `d` added give the share of the word. (For a word with `k` letters `d` this is `q^(k+1)[n-k] + q^(k-n)[k+1] = [n+1]`.) So the first `n-1` letters are all `u` with the share `q^(n-1)/[n]`, and all `n` are `u` with the share `q^n/[n+1]`. The word is the difference, `q^(n-1)/[n] - q^n/[n+1] = 1/(q[n][n+1])`. ∎
+- The identity is on main in Lean: `share_difference` and `share_difference_eq_product` (`CircuitShares.lean`), there for `n` and `n+1` wires. The meaning as one word is by hand, with a script over all words for `n ≤ 10` at one `q`.
+- In two factors: the state with one different letter, `q^(n-2)/[n+1]`, times the share of its last place, `q^(-(n-1))/[n]`.
+- *It is the chain again.* `1 -` (share of equal letters) is the response at the free end (`chain_response_is_share`, on main). So this is the quantity of the chain route in another dress, not a second confirmation. The flip picture (#23039) is another object: there `[n]` counts states of a second loop, here places.
 
-So the two rows are still there, as "the first `n-1` strands" and "all `n`", but inside *one* row. It is also the product of the state with one letter different, `q^(n-2)/[n+1]`, and the share of the last place in it, `q^(-(n-1))/[n]`.
+**What is free in it.**
+- *Not free:* the norm. The share is a diagonal entry of the projector and does not change if the letters are rescaled.
+- *Free: the side of the closing together with the letter* (corrected by the checker). Closed from the left, the same projector has the weights inverted. The rule is:
 
-- **No free norm.** The share is a diagonal entry of the projector on the sorted strands. It does not change if the letters are rescaled.
-- **No free direction.** If the last strand is the one that is closed first, the order of the entries and the weights of the closing belong together.
-- **The factor `q` is the choice of the word.** `u…ud` gives `q⁻¹`, `d…du` gives `q`, `du…u` gives `q^(2n-3)`. So "`q` or `1/q`" becomes "which letter is the different one": `q⁻¹` if it is the letter of weight `q⁻¹`. The word is not singled out by its share: for each `n > 2` one more word has the same one (script, `n = 3, 9`).
-- **Only for `V`.** For three letters the whole is `[n+1][n+2]/[2]`.
+> if the different letter stands at the end that is closed first, the share is (its weight)/([n][n+1]).
 
-**One closed diagram with the value `[n][n+1]`?** Any map on the sorted strand that respects `V` is a number. So its closure is this number times `[n+1]`, and the question is only where the number `[n]` comes from.
+  The same word `u…ud` closed from the left has `q^(3-2n)/([n][n+1])`. So `q` or `1/q` stays a yes/no, as in the flip note.
+- *Free: the word.* It is one of `2ⁿ`, found with the target known, and for `n > 2` the word `d…dud` has the same share. If only the end letter is read and the rest is left open, `[n][n+1]` does not appear (the manager). The whole row has to be read.
+- *Only for `V`.* For three letters the whole is `[n+1][n+2]/[2]`.
+
+**One closed diagram with the value `[n][n+1]`?** Any map on the sorted strand that respects `V` is a number (`q` generic). So its closure is this number times `[n+1]`, and the question is only where the number `[n]` comes from.
 
 | Candidate | Value |
 |---|---|
 | sorted strands, closed | `[n+1]` |
 | take one strand out, put it back at each place with a factor `q` for each crossing, sort, close | `q^(n-1)[n][n+1]` |
-| the same, divided by the number of ways | `[n+1]` |
+| the same, divided by the weighted number of places `q^(n-1)[n]` | `[n+1]` |
 | one letter changed and changed back, `EF`, closed | `q[2]²` for `n = 2`, so not `[n][n+1]` |
 | norm of the state with `k` letters different | `[n choose k]` |
-| loops of `n` and `n+1` linked once | `[n(n+1)]` up to sign |
+| two loops with `n` and `n+1` *states*, linked once | `[n(n+1)]` up to sign |
 
-The second line is a sum of `n` diagrams and has the right value, up to a power of `q`. But its factor `[n]` comes from counting the places without dividing by them. The share needs no such choice, so I prefer it.
-
-**What it changes.** The comparison of two rows is gone, and so are the free end and the ninth loop: eight loops, nine strands. **What it puts in:** the nine strands are strands `V`, sorted and closed by the trace, and light belongs to this one word. The page `stationary-measure-is-pivotal-trace` has the trace as a probability, but for strands that are *not* sorted. In the reading of draft #23043 `d` is the neutral letter. Then the word has eight charged letters and one neutral, and not one charged letter. I know no page that picks it. It was found with the target known, among `2ⁿ` words.
+**Against it.**
+- *Can an observer read a word?* The pages say that what does not depend on the observer is a closed diagram (`observation-closure-reading`). A single word is not one: it needs the letters, and so the choice of the vacuum. The page `stationary-measure-is-pivotal-trace` gives shares to words, but of strands that are *not* sorted.
+- *The far end is the least likely place.* For `q > 1` the share of the last place is the smallest of the `n`. I know no reason why light should sit there.
+- *Sorted strands are not the vacuum.* The note on main says it: nine odd strands with two letters are not the empty strand, and the symmetric state needs its own reason.
+- *Which letter?* If `d` is the neutral letter (draft #23043), the word has eight charged letters and one neutral, not one charged letter.
+- *Strength.* A share is not yet the coefficient of `ħc/r`. Section 6 of the note on main has the reasons. Nothing here changes them.
 
 ## 3b. Two pictures of the manager, tested (parts eight and nine)
 
@@ -209,7 +217,7 @@ For the loops in a row, in the order of the steps:
 6. The factor in front, `q` or `1/q`.
 7. This number is the strength of light.
 
-**With section 3c** it is six: 1; 2 with one disc; 3; the nine strands are `V`, sorted and closed by the trace; the word `u…ud`; and 7, the number is the strength of light. Items 4 to 6 are replaced by the two about the strands and the word. This is a trade and not a proof: the new premises are on no page either.
+**With section 3c** the comparison of two rows and the free end fall away. New are: the nine strands are `V`; they are sorted; they are closed by the trace; the whole word is read; the different letter stands at the end that is closed first; which letter it is, together with the side (this was `q` or `1/q`). Genus 4, the row, the disc and the strength stay. Cut this finely, these are **not fewer** choices. What is gained is one object instead of two.
 
 Seven. The page `coupling-as-chain-response` also lists seven. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops, nine places and the second length follow from 1 to 3, and no longer from "a longest chain of shortest loops" and "add one loop". What is not touched: 4 to 7.
 
