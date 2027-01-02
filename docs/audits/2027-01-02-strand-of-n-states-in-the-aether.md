@@ -24,7 +24,7 @@ The rules were committed in d2f4615a5d before the script was run. One correction
 3. **With one unit of charge the same sphere gives `[n][n+1]`.** With one unit of the opposite charge it gives `[n][n−1]`. Nothing found here chooses the sign.
 4. **The aether alone never gives the product.** Its pieces all have an odd number of states, and the pieces of `[n][n+1]` all have an even number. One strand `V` must be added from outside. Then both neighbours appear together: `V` beside the block gives `[n][n+1] + [n][n−1]`.
 5. **It is not the observer's sphere of the book.** That sphere has self-intersection −1, and its quantum version has no matrix quotient at real `q ≠ 1`.
-6. So "9 and 10 are nested" in #23047 is not the last word: one order, 9, and one `V` give the product. But the sign, the single `V`, and the reading of the order stay chosen. Seven choices are counted in section 8, and section 10 removes one.
+6. So "9 and 10 are nested" in #23047 is not the last word: one order, 9, and one `V` give the product. But the sign, the single `V`, and the reading of the order stay chosen. Seven choices are counted in section 8. Section 10 removes the sign, but then both orders are read again, so the two gains do not add.
 
 ## 3. The two sums
 
@@ -104,7 +104,7 @@ The second is the first divided by `±1`: squaring along the fibres, and the sam
 6. The count with the clock's `q` (the quantum trace).
 7. Any step from this number to a strength.
 
-Against #23047 this is better in one place: the product needs one order and one `V`, not two orders. No choice has gone away because a page decides it. Choice 5 is taken up in section 10.
+Against #23047 this is better in one place: the product needs one order and one `V`, not two orders, **if the sign is chosen**. Section 10 removes the sign, but by reading both orders again. So one can have one order with a chosen sign, or both orders without that choice, and not both gains. No choice has gone away because a page decides it. Choice 5 is taken up in section 10.
 
 ## 9. Checks
 
@@ -119,7 +119,7 @@ Asked by the swarm manager: does a page fix `[n][n+1]` against `[n][n−1]`?
 1. **Only a name, as long as `n` is free.** `Hom(X_n, X_{n−1})` is the dual of `Hom(X_{n−1}, X_n)`, the upper statement for `n − 1`. So is the share `q^{n−1}/[n] − q^n/[n+1] = q^{−1}/([n][n+1])`. What is chosen is a pair of neighbours.
 2. **The curve gives a pair.** On a divisor next to the last one, the two terms `x^p` and `y^m` have orders that differ by 1 (#23047), for every `T(p,m)`. The curve itself has the smaller order, `n`, and the other term has `n + 1`. The order `n − 1` belongs to neither. For `T(3,5)` on (3,2): 9 and 10. The checker's form of the same: order 9 with one unit of either sign allows `[9][10]` and `[9][8]`, order 10 allows `[10][11]` and `[10][9]`, and only `[9][10]` is in both lists. So "both terms give the same number" fixes the sign, for every curve. No page states this premise, and it was found with the target known.
 3. **The row gives a pair.** Loops in a row closed by discs: `2g` or `2g + 1` loops (`2027-01-02-why-nine-states.md`). One loop less leaves more than discs. So the lower neighbour is excluded there too, by a condition already counted in that note.
-4. **The page's sphere has an upward side.** `def:exceptional-divisor` defines it from `Sym(V^∨)`. So it comes with `O(1)`, whose sections are the letters of `V`. `O(−1)` has no sections: on the sphere without thickening, `n = 1`, the two values are `[1][2]` and `[1][0] = 0`. Hence "the one strand `V` is there already on the bare sphere" selects the upper value for every `n`. This is a reason, but the page does not ask for it.
+4. **The page's sphere has an upward side.** `def:exceptional-divisor` defines it from `Sym(V^∨)`. So it comes with `O(1)`, whose sections are `V^∨`, which is `V` by the area form. `O(−1)` has no sections: on the sphere without thickening, `n = 1`, the two values are `[1][2]` and `[1][0] = 0`. Hence "the one strand `V` is there already on the bare sphere" selects the upper value for every `n`. This is a reason, but the page does not ask for it.
 5. **The area form cannot decide, the line `L` can tell them apart.** `V` is its own opposite, so `V` alone sees no sign. Bind `V` to a line `L` with charge `y` (`def:bound-to-a-line`). Then `V ⊗ X_n = X_{n+1} ⊕ (X_{n−1} ⊗ L^{2y})`. The lower part exists only when the added `V` closes with a `V` of the block, and the closed pair leaves two units of charge behind. So adding is not only another name for removing. But charge is conserved in both parts, so `L` separates them and forbids neither.
 
 **The count.** In section 8, choice 5 goes. Choice 2 takes its place and now reads: *both* orders of the curve are the sizes of the two ends. Six choices instead of seven. The reading of an order as a size has no map behind it, as before.
