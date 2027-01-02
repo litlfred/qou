@@ -31,7 +31,7 @@ So this does not derive [9][10]. N76 stays a choice.
 | (ab)^5 is conjugate to a b a² b a⁴ b; without the second b it is conjugate to a⁸b | holds | Lean, in every group with aba = bab: `torus_three_five_conj`, `one_letter_less` |
 | One more a gives a⁹b, which closes to T(2,9) | holds | immediate; the last b only joins the third strand |
 | No surface of genus zero | holds | Υ(1) = −3 for T(3,5) and −4 for T(2,9), by hand from the semigroups ⟨3,5⟩ and ⟨2,9⟩; Υ(1) is a lower bound for the genus (Ozsváth, Stipsicz and Szabó) |
-| A8 has index 3 in E8 | holds | Lean: the chain is the form E8 on the vectors whose last coordinate is divisible by 3 (`gram_restricts`, `mem_image_iff`) |
+| A8 has index 3 in E8 | holds | Lean: the chain is the form E8 on the vectors whose last coordinate is divisible by 3 (`form_restricts`, `mem_image_iff`), and E8 has determinant ±1 (`tree_unimodular`) |
 | Covers SU(2)/Z_9 and SU(2)/2I; orders 1, 2, 3, 4, 5, 6, 10 | holds | the covers are cited (`2026-12-05-non-hyperbolic-knots-su2-bring.md`); the orders are counted in SL(2, F_5) |
 | Nine states on Z_9: each character once. Ten states on Z_10: each odd character twice | holds | Lean: `nine_on_cyclic_nine`, `ten_on_cyclic_ten` |
 

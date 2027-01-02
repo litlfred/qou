@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -17,7 +16,7 @@ Finite and algebraic parts only; no topology and no measured value.
 
 * `torus_three_five_conj`, `one_letter_less`: in every group with `a b a = b a b`, the word `(a b)^5` is
   conjugate to `a b a² b a⁴ b`, and without its second `b` this is conjugate to `a⁸ b`.
-* `gram_restricts`, `mem_image_iff`: the form `A8` is the form `E8` on the vectors whose last coordinate
+* `form_restricts`, `mem_image_iff`, `tree_unimodular`: the form `A8` is the unimodular form `E8` on the vectors whose last coordinate
   is divisible by three.
 * `char_zero_iff`: the character of the `n`-dimensional representation of `SU(2)`, as a sum of powers,
   vanishes at `z` with `z² ≠ 1` exactly when `z^(2n) = 1`.
@@ -68,45 +67,65 @@ end Braid
 
 section Forms
 
-/-- The form of the chain with eight nodes. -/
-def A8 : Matrix (Fin 8) (Fin 8) ℤ := !![
-  2, -1, 0, 0, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0, 0, 0; 0, -1, 2, -1, 0, 0, 0, 0;
-  0, 0, -1, 2, -1, 0, 0, 0; 0, 0, 0, -1, 2, -1, 0, 0; 0, 0, 0, 0, -1, 2, -1, 0;
-  0, 0, 0, 0, 0, -1, 2, -1; 0, 0, 0, 0, 0, 0, -1, 2]
+/-- The form of the chain `0 - 1 - … - 7`: two on the diagonal, `-1` for neighbours. -/
+def chainForm (x y : Fin 8 → ℤ) : ℤ :=
+  2 * (x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 + x 4 * y 4 + x 5 * y 5 + x 6 * y 6 + x 7 * y 7)
+    - (x 0 * y 1 + x 1 * y 0) - (x 1 * y 2 + x 2 * y 1) - (x 2 * y 3 + x 3 * y 2)
+    - (x 3 * y 4 + x 4 * y 3) - (x 4 * y 5 + x 5 * y 4) - (x 5 * y 6 + x 6 * y 5)
+    - (x 6 * y 7 + x 7 * y 6)
 
-/-- The form of the tree with arms 1, 2 and 4. -/
-def E8 : Matrix (Fin 8) (Fin 8) ℤ := !![
-  2, -1, 0, 0, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0, 0, 0; 0, -1, 2, -1, 0, 0, 0, 0;
-  0, 0, -1, 2, -1, 0, 0, 0; 0, 0, 0, -1, 2, -1, 0, -1; 0, 0, 0, 0, -1, 2, -1, 0;
-  0, 0, 0, 0, 0, -1, 2, 0; 0, 0, 0, 0, -1, 0, 0, 2]
+/-- The form of the tree with arms 1, 2 and 4: the chain `0 - … - 6`, and the node `7` at `4`. -/
+def treeForm (x y : Fin 8 → ℤ) : ℤ :=
+  2 * (x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 + x 4 * y 4 + x 5 * y 5 + x 6 * y 6 + x 7 * y 7)
+    - (x 0 * y 1 + x 1 * y 0) - (x 1 * y 2 + x 2 * y 1) - (x 2 * y 3 + x 3 * y 2)
+    - (x 3 * y 4 + x 4 * y 3) - (x 4 * y 5 + x 5 * y 4) - (x 5 * y 6 + x 6 * y 5)
+    - (x 4 * y 7 + x 7 * y 4)
 
-/-- The inverse of `E8`, with whole numbers. -/
-def E8inv : Matrix (Fin 8) (Fin 8) ℤ := !![
-  2, 3, 4, 5, 6, 4, 2, 3; 3, 6, 8, 10, 12, 8, 4, 6; 4, 8, 12, 15, 18, 12, 6, 9;
-  5, 10, 15, 20, 24, 16, 8, 12; 6, 12, 18, 24, 30, 20, 10, 15; 4, 8, 12, 16, 20, 14, 7, 10;
-  2, 4, 6, 8, 10, 7, 4, 5; 3, 6, 9, 12, 15, 10, 5, 8]
+/-- The chain inside the tree: the first node goes to minus the highest root, the others to the nodes
+`0, …, 6`. -/
+def embed (y : Fin 8 → ℤ) : Fin 8 → ℤ :=
+  ![y 1 - 2 * y 0, y 2 - 3 * y 0, y 3 - 4 * y 0, y 4 - 5 * y 0, y 5 - 6 * y 0, y 6 - 4 * y 0,
+    y 7 - 2 * y 0, -(3 * y 0)]
 
-/-- Eight roots of `E8` that form a chain: minus the highest root, then seven simple roots. -/
-def B : Matrix (Fin 8) (Fin 8) ℤ := !![
-  -2, 1, 0, 0, 0, 0, 0, 0; -3, 0, 1, 0, 0, 0, 0, 0; -4, 0, 0, 1, 0, 0, 0, 0;
-  -5, 0, 0, 0, 1, 0, 0, 0; -6, 0, 0, 0, 0, 1, 0, 0; -4, 0, 0, 0, 0, 0, 1, 0;
-  -2, 0, 0, 0, 0, 0, 0, 1; -3, 0, 0, 0, 0, 0, 0, 0]
+theorem form_restricts (x y : Fin 8 → ℤ) : treeForm (embed x) (embed y) = chainForm x y := by
+  have e0 (z : Fin 8 → ℤ) : embed z 0 = z 1 - 2 * z 0 := rfl
+  have e1 (z : Fin 8 → ℤ) : embed z 1 = z 2 - 3 * z 0 := rfl
+  have e2 (z : Fin 8 → ℤ) : embed z 2 = z 3 - 4 * z 0 := rfl
+  have e3 (z : Fin 8 → ℤ) : embed z 3 = z 4 - 5 * z 0 := rfl
+  have e4 (z : Fin 8 → ℤ) : embed z 4 = z 5 - 6 * z 0 := rfl
+  have e5 (z : Fin 8 → ℤ) : embed z 5 = z 6 - 4 * z 0 := rfl
+  have e6 (z : Fin 8 → ℤ) : embed z 6 = z 7 - 2 * z 0 := rfl
+  have e7 (z : Fin 8 → ℤ) : embed z 7 = -(3 * z 0) := rfl
+  simp only [treeForm, chainForm, e0, e1, e2, e3, e4, e5, e6, e7]
+  ring
 
-theorem e8_unimodular : E8 * E8inv = 1 := by decide +kernel
-
-theorem gram_restricts : B.transpose * E8 * B = A8 := by decide +kernel
-
-/-- The chain spans exactly the vectors whose last coordinate is divisible by three: index three. -/
-theorem mem_image_iff (x : Fin 8 → ℤ) : (∃ y, B.mulVec y = x) ↔ 3 ∣ x 7 := by
+/-- The chain fills exactly the vectors whose last coordinate is divisible by three: index three. -/
+theorem mem_image_iff (x : Fin 8 → ℤ) : (∃ y, embed y = x) ↔ 3 ∣ x 7 := by
   constructor
   · rintro ⟨y, rfl⟩
-    exact ⟨-y 0, by simp [B, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]⟩
+    exact ⟨-y 0, by simp [embed]⟩
   · rintro ⟨k, hk⟩
     refine ⟨![-k, x 0 - 2 * k, x 1 - 3 * k, x 2 - 4 * k, x 3 - 5 * k, x 4 - 6 * k, x 5 - 4 * k,
       x 6 - 2 * k], ?_⟩
     funext i
-    fin_cases i <;> simp [B, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    fin_cases i <;> simp [embed]
     omega
+
+/-- The form of the tree is unimodular: every linear function with whole coefficients is the product
+with a vector. -/
+theorem tree_unimodular (c : Fin 8 → ℤ) : ∃ x, ∀ y, treeForm x y =
+    c 0 * y 0 + c 1 * y 1 + c 2 * y 2 + c 3 * y 3 + c 4 * y 4 + c 5 * y 5 + c 6 * y 6 + c 7 * y 7 := by
+  refine ⟨![
+    2*c 0 + 3*c 1 + 4*c 2 + 5*c 3 + 6*c 4 + 4*c 5 + 2*c 6 + 3*c 7,
+    3*c 0 + 6*c 1 + 8*c 2 + 10*c 3 + 12*c 4 + 8*c 5 + 4*c 6 + 6*c 7,
+    4*c 0 + 8*c 1 + 12*c 2 + 15*c 3 + 18*c 4 + 12*c 5 + 6*c 6 + 9*c 7,
+    5*c 0 + 10*c 1 + 15*c 2 + 20*c 3 + 24*c 4 + 16*c 5 + 8*c 6 + 12*c 7,
+    6*c 0 + 12*c 1 + 18*c 2 + 24*c 3 + 30*c 4 + 20*c 5 + 10*c 6 + 15*c 7,
+    4*c 0 + 8*c 1 + 12*c 2 + 16*c 3 + 20*c 4 + 14*c 5 + 7*c 6 + 10*c 7,
+    2*c 0 + 4*c 1 + 6*c 2 + 8*c 3 + 10*c 4 + 7*c 5 + 4*c 6 + 5*c 7,
+    3*c 0 + 6*c 1 + 9*c 2 + 12*c 3 + 15*c 4 + 10*c 5 + 5*c 6 + 8*c 7], fun y => ?_⟩
+  simp [treeForm]
+  ring
 
 end Forms
 
