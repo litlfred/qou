@@ -26,11 +26,9 @@
   "meta": {
     "file": "figures/ribbon-crossing.pdf",
     "altFile": "figures/ribbon-crossing.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-crossing.provenance.json",
-    "lean": [
-      "qou:QOU.BraidsAndKnots.QTetFoldRibbon.ruleQ_letter"
-    ]
+    "lean": []
   },
   "provenance": "authored"
 }

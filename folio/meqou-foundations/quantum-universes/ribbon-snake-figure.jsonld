@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-snake.pdf",
     "altFile": "figures/ribbon-snake.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-snake.provenance.json",
     "lean": []
   },

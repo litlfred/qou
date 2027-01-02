@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-higgs.pdf",
     "altFile": "figures/ribbon-higgs.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-higgs.provenance.json",
     "lean": []
   },

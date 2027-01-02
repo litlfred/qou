@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-pairing.pdf",
     "altFile": "figures/ribbon-pairing.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-pairing.provenance.json",
     "lean": []
   },

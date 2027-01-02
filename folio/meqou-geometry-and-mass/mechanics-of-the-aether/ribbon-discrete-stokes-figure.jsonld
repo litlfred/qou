@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-discrete-stokes.pdf",
     "altFile": "figures/ribbon-discrete-stokes.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-discrete-stokes.provenance.json",
     "lean": []
   },

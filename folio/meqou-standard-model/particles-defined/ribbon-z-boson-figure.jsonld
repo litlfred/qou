@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-z-boson.pdf",
     "altFile": "figures/ribbon-z-boson.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-z-boson.provenance.json",
     "lean": []
   },

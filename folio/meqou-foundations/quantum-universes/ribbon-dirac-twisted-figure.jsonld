@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-dirac-twisted.pdf",
     "altFile": "figures/ribbon-dirac-twisted.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-dirac-twisted.provenance.json",
     "lean": []
   },

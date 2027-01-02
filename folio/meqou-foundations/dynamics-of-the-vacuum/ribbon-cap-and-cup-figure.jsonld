@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-cap-and-cup.pdf",
     "altFile": "figures/ribbon-cap-and-cup.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-cap-and-cup.provenance.json",
     "lean": []
   },

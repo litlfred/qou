@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-dirac-connection.pdf",
     "altFile": "figures/ribbon-dirac-connection.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-dirac-connection.provenance.json",
     "lean": []
   },

@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-strands.pdf",
     "altFile": "figures/ribbon-strands.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-strands.provenance.json",
     "lean": []
   },

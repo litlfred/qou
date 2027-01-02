@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-positron.pdf",
     "altFile": "figures/ribbon-positron.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-positron.provenance.json",
     "lean": []
   },

@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-hecke-relation.pdf",
     "altFile": "figures/ribbon-hecke-relation.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-hecke-relation.provenance.json",
     "lean": []
   },

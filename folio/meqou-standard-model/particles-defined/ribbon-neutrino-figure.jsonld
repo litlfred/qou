@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-neutrino.pdf",
     "altFile": "figures/ribbon-neutrino.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-neutrino.provenance.json",
     "lean": []
   },

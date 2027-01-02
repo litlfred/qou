@@ -27,7 +27,7 @@
   "meta": {
     "file": "figures/ribbon-beta-vertex.pdf",
     "altFile": "figures/ribbon-beta-vertex.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-beta-vertex.provenance.json",
     "lean": []
   },

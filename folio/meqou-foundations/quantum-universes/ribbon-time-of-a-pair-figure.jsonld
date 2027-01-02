@@ -26,7 +26,7 @@
   "meta": {
     "file": "figures/ribbon-time-of-a-pair.pdf",
     "altFile": "figures/ribbon-time-of-a-pair.svg",
-    "generator": "simulators/tetra_ribbons.html",
+    "generator": "simulators/braid_ribbons.html",
     "provenance": "figures/ribbon-time-of-a-pair.provenance.json",
     "lean": []
   },
