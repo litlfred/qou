@@ -8,7 +8,7 @@ The section "Composite Atomic Braid and Wedderburn Binding Foundations" of *Nucl
 
 | Page | Where it goes | Why |
 |---|---|---|
-| `prop:gram-matrix-h3-symbolic` with its proof | Recycle Bin; its Lean and its computation move to `rem:frobenius-gram-matrix-spectra` in *The Mass Endomorphism* | it repeats `prop:frobenius-gram-matrix` there: same matrix, same determinant, same radical |
+| `prop:gram-matrix-h3-symbolic` with its proof | Recycle Bin; `rem:frobenius-gram-matrix-spectra` in *The Mass Endomorphism* now cites its Lean and its computation | it repeats `prop:frobenius-gram-matrix` there: same matrix, same determinant, same radical |
 | `prop:atomic-lp-stability` with its proof, and `rem:atomic-lp-stability-dressing` | speculations, as one short page that says the opposite | the test does not test stability (below) |
 | `rem:color-pairing-binding` | speculations, shortened | a reading without a derivation; now says so |
 | `rem:atomic-nf-witness` | Recycle Bin | `def:atomic-braid` already states the rule; its Lean proves nothing about atoms, and I found no computation for the claim "verified for $Z = 1$ to $20$" |
@@ -44,4 +44,4 @@ The linear algebra is standard. For the Gram determinant the sources are those a
 
 - The owner's yes to this cut.
 - A fresh reading of the two pages in the speculations.
-- The Lean file of the Gram matrix was moved and its comments changed. Its statements and proofs are the same. No Lean build was run.
+- The Lean file of the Gram matrix stays in its folder: the matrix ratchet reads a moved file as a new one. Only its comments changed. No Lean build was run.

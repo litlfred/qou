@@ -4,9 +4,9 @@ import QOU.Confinement.GramQuotientDetD
 /-!
 # Co-Located Complete Proof Bundle for `rem:frobenius-gram-matrix-spectra`
 
-Strengthens the formalization of [`prop:frobenius-gram-matrix`](frobenius-gram-matrix.md):
+Strengthens the formalization of [`prop:frobenius-gram-matrix`](../../meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix.md):
 the exact rank, the radical and the roots of the determinant, as read in
-[`rem:frobenius-gram-matrix-spectra`](frobenius-gram-matrix-spectra.md), are machine-checked
+[`rem:frobenius-gram-matrix-spectra`](../../meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.md), are machine-checked
 inside the theorem `gram_matrix_h3_symbolic_complete`:
 
 1. **Trace realization, symmetry, and normalization (all `z, h` over `[CommRing R]`):**
