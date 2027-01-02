@@ -131,7 +131,7 @@ The pages below stay under the accepted chapter list (#22647; the acceptance rea
 >
 > **After:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(s_{12}; \sigma_0) \cdot C(s_{13}; \sigma_0) \cdot C(s_{23}; \sigma_1)$, where $C(s; \sigma_k)$ is the typed crossing operator, with $s_{ij} = +$ if $f_i = f_j$ and $s_{ij} = 0$ if $f_i \ne f_j$. So two quarks of equal flavour cross by $\sigma_k$, and an up and a down quark carry the average of $\sigma_k$ and $\sigma_k^{-1}$. The average is a choice.
 
-Consequence, to be added as one sentence: "Exchanging up and down everywhere does not change the element."
+Consequence, to be added as one sentence: "Exchanging up and down at every position does not change the element: $[\mathfrak u, \mathfrak u, \mathfrak d]$ and $[\mathfrak d, \mathfrak d, \mathfrak u]$ give the same one. The neutron is written in the other order, $[\mathfrak u, \mathfrak d, \mathfrak d]$, and its element differs from the proton's."
 
 **`ex:nucleon-hecke-element-examples`.** The proton is unchanged. In the neutron the last factor changes.
 
