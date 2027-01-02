@@ -9,7 +9,7 @@ The table is in three parts by how each value was made, so an agreement that res
 | Methane bond angle $\theta(\mathrm{CH_4})$ ($T_d$ vector sum, deg) | $109.4712$ | $109.4712$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Carbon dioxide bond angle $\theta(\mathrm{CO_2})$ ($D_{\infty h}$ vector sum, deg) | $180.00$ | $180.00$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 
-**Part 2. Conditional on a named conjecture or identification** ($14$ rows)
+**Part 2. Conditional on a named conjecture or identification** ($13$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
@@ -26,9 +26,8 @@ The table is in three parts by how each value was made, so an agreement that res
 | Hydrogen sulfide angle $\theta(\mathrm{H_2S})$ (Row-3 Schur $\ell=1$ Koszul, deg) | $92.41$ | $92.11 \pm 0.05$ \cite{codata2022} | $+0.33\%$ ($+0.30^\circ$) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [core-valence-koszul-hybridization-and-bond-angles-comparison](#meqou-empirics:rem:core-valence-koszul-hybridization-and-bond-angles-comparison) | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
 | Neutrino seesaw mass $m_3$ (Wave-5 $N_H=2$ 2-loop 3-threshold RG, meV) | $52.82$ ($\Sigma m_\nu = 61.87$) | $50.13$ (NuFIT 6.0) \cite{pdg2024} | $+5.36\%$ (clears DESI $<72$ meV) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [bring-a4-seesaw-pmns-weinberg-lock](#meqou-annexes:ident:bring-a4-seesaw-pmns-weinberg-lock) and an unstated hypothesis | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
 | Exhausted $\Lambda^{\mathrm{even}} K^5$ operator catalog vs $27$-term massive-$\nu$ Standard Model | $27$ flat $d\le 4$ ($35$ active) | $27$ ($16$ Weyl/gen, $\Gamma_p = 0$) \cite{pdg2024} | $0$ flat $d\le 4$ diff.; $+8$ UV/curved + open $\ker\rho_{G_{\mathrm{SM}}}$ | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [physics-sm-completeness-against-qou](#meqou-annexes:conj:physics-sm-completeness-against-qou) | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
-| Deuteron binding, counit skein through $\sigma^3$ (MeV) | $2.22376$ | $2.22457$ \cite{ame2020} | $-0.036\%$ | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [deuteron-counit-skein-binding](#meqou-empirics:conj:deuteron-counit-skein-binding), [bridge-a-factorizable-action](#meqou-standard-model:conj:bridge-a-factorizable-action) | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
 
-**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($12$ rows)
+**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($13$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
@@ -43,6 +42,7 @@ The table is in three parts by how each value was made, so an agreement that res
 | Organic $\mathrm{C\text{-}C}/\mathrm{C{=}C}/\mathrm{C{\equiv}C}$ bond energies & homologous $\mathrm{CH_2}$ increment ($\mathrm{kJ/mol}$) | $378.07 / 718.67 / 968.45$ ($\mathrm{CH_2}: -20.49$) | $377 / 728 / 965$ ($-20.6 \pm 0.3$) \cite{pauling1931} | $+0.28\% / -1.28\% / +0.36\%$ ($142.41$ benzene stabilization, $753.57$ $\mathrm{C{=}O}$) | :refterm[selected]{#meqou-annexes:estimate-status-selected} (a model choice: [organic bond scales](#meqou-standard-model:def:organic-gb-confinement-toolbox-hypothesis)) | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Pion-Compton $NN$ scattering lengths $(a_t, a_s)$ & proton polarizabilities $(\alpha_E^{(p)}, \beta_M^{(p)})$ | $+5.4171 / -23.698\;\mathrm{fm}$; $10.79 / 2.41$ | $+5.419 / -23.740\;\mathrm{fm}$ \cite{ericson-weise1988,dumbrajs1983}; $11.2 / 2.5$ \cite{pdg2024} | $a_t\;-0.04\%$, $a_s\;+0.18\%$; $\alpha_E\;-1.02\sigma$, $\beta_M\;-0.22\sigma$ | :refterm[selected]{#meqou-annexes:estimate-status-selected}: [pion-length-scale-maps](#meqou-empirics:def:pion-length-scale-maps) | :refterm[within 3σ]{#meqou-annexes:estimate-status-within-3-sigma} |
 | Hadron deconfinement crossover $T_c$ at $(q_D, q_N)$ (MeV) | $150.96 / 151.81$ | $156.5 \pm 1.5$ \cite{borsanyi-et-al-2015} | $-3.54\% / -3.00\%$ ($3.1\sigma$) | :refterm[selected]{#meqou-annexes:estimate-status-selected}: [pion-length-scale-maps](#meqou-empirics:def:pion-length-scale-maps) | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
+| Deuteron binding, counit skein through $\sigma^3$ (MeV) | $2.22376$ | $2.22457$ \cite{ame2020} | $-0.036\%$ | :refterm[selected]{#meqou-annexes:estimate-status-selected} | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
 | Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV) | $0.7578$ | $0.7638 \pm 1.0\times 10^{-6}$ \cite{ame2020} | $-0.8\%$ | :refterm[selected]{#meqou-annexes:estimate-status-selected} | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
 
 **Part 4. Comparisons using an imported Strutinsky smoothing (order $4$, width $6/5\,\hbar\omega_0$; $2$ selected parameters), not derived and not counted above** ($4$ rows)

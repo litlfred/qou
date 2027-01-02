@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "turaev1990-operator-invariants",
+  "type": "article-journal",
+  "title": "Operator invariants of tangles, and R-matrices",
+  "author": [
+    {
+      "family": "Turaev",
+      "given": "Vladimir G."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "container-title": "Mathematics of the USSR-Izvestiya",
+  "volume": "35",
+  "page": "411-444",
+  "note": "Bibliographic data and the description of the Hecke category (section 5.2) taken from Brundan, arXiv:1712.08953; the article itself was not read."
+}
