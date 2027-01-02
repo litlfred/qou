@@ -42,9 +42,15 @@ jobs:
   axiom-guard:
     runs-on: ubuntu-latest
     steps:
+      # Shallow checkout, then main's own history only. `fetch-depth: 0` fetched
+      # every branch (thousands): 24 min of checkout on 2026-12-31 15:46Z, and the
+      # job died in the next step. The freshness gate still needs each file's
+      # commit time (scripts/lean_freshness.py), which main's history gives.
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Fetch main's history (commit times for the freshness gate)
+        run: git fetch --unshallow --no-tags origin "+refs/heads/${{ github.ref_name }}:refs/remotes/origin/${{ github.ref_name }}"
 
       - name: Install elan
         run: |

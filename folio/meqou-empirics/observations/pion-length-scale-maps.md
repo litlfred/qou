@@ -1,6 +1,6 @@
 The model gives its dimensionless network numbers a length or an energy through the pion, $\bar\lambda_\pi = \hbar c/m_{\pi^\pm}$. Let $D_\infty$ and $\alpha_{\mathrm{SM}}$ be the numbers $D_\infty = (2q^2+1)^2/\Delta(q)$ and $\alpha_{\mathrm{SM}} = \bigl((2q^2+1)/(q(q^2+1))\bigr)^2$ of the grounded [Borromean](#meqou-standard-model:def:borromean-baryon) network with $\Delta(q) = q(q^2+1)(3q^2+1)$, and $\gamma = (1 + q^{-1})/2$, all at the [deformation parameter](#meqou-foundations:def:aether-parameter) $q = q_0$. Where two values are listed, both are computed and neither is selected.
 
-1. *Two nucleons, spin one.* With [the deuteron binding energy](#conj:deuteron-counit-skein-binding) $B_d$ and $\gamma_d = \sqrt{m_p B_d}/\hbar c$, the scattering length is
+1. *Two nucleons, spin one.* With [the deuteron binding energy](#def:deuteron-counit-skein-binding) $B_d$ and $\gamma_d = \sqrt{m_p B_d}/\hbar c$, the scattering length is
 $$a_t = \frac{1}{\gamma_d\,(1 - \tfrac12\gamma_d r)}, \qquad r \in \bigl\{\tfrac65\bar\lambda_\pi,\; \tfrac65 D_\infty\bar\lambda_\pi\bigr\}.$$
 2. *Two nucleons, spin zero.* The scattering length is $a_s = -\bar\lambda_\pi/\bigl(2(D_\infty - 1)\bigr)$, or the same divided by $\gamma$. The energy at which the phase shift changes sign is $E_{\mathrm{lab}} = \alpha_{\mathrm{SM}}\,m_{\pi^\pm}$, or the same times $\gamma^2$.
 3. *Polarizabilities of the proton.* The electric one is
