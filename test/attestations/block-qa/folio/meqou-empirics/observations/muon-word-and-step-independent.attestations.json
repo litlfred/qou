@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/muon-word-and-step-independent",
+    "path": "folio/meqou-empirics/observations/muon-word-and-step-independent"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e4f046cc7523",
+          "ts": "768131154a53",
+          "lean": "22428e331fd2",
+          "lean_statement": "d4f1b9f83e6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-assumptions-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "a7650a99fc0fae640e0cbb340cf0076d7d02991a",
+        "evidence": "Items 1-2 of the .md match the two conjuncts of classes_independent: fig8Class is 2[omega], nahmClass (muSolution hs) is 2[a]+[b]+2[s] with muA, muB as in the .md, and m is a real combination of the regulators at two embeddings fixed before x and y. The prf text uses the same embeddings, the same real root in (87/20, 5) and the same coefficients. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

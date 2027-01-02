@@ -18,6 +18,12 @@ knot. Audit-only; no wiring.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -87,7 +93,7 @@ def find_convention(engine_vals, masbaum_fn, exps, label):
             if err > mp.mpf("1e-20"):
                 ok = False
         tag = "  <== EXACT MATCH" if ok else ""
-        print(f"    a=q^{s}: max|Δ|={float(max(errs)):.1e}{tag}")
+        print(f"    a=q^{s}: max|Δ|={_df(max(errs)):.1e}{tag}")
         if ok:
             return s
     return None

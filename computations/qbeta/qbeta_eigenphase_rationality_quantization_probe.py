@@ -146,7 +146,6 @@ from __future__ import annotations
 
 import itertools
 import sys
-from math import gcd
 from pathlib import Path
 
 import mpmath as mp

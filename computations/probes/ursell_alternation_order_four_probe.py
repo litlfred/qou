@@ -69,7 +69,10 @@ import random
 import time
 from fractions import Fraction
 
+from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 
 def edges(n):
@@ -181,10 +184,11 @@ def main() -> int:
             "worst_(-1)^(n-1)*phiT_exact": str(worst_sign_value),
         }
         assertions.append((n, ident_ok, sign_ok))
+        from decimal import Decimal
         print(f"n={n}  edges={len(E):>2}  "
               f"phiT==kappa {ident_ok}/{N_SAMPLES}  "
               f"(-1)^(n-1)*phiT>=0 {sign_ok}/{N_SAMPLES}  "
-              f"worst={float(worst_sign_value):+.6g}")
+              f"worst={Decimal(worst_sign_value.numerator) / Decimal(worst_sign_value.denominator):+.6g}")
 
     # uniform-bond closed forms, for the record
     print()
@@ -201,8 +205,10 @@ def main() -> int:
             "minus_phiT_exact": str(-pt),
             "alternation_sign_expected": (-1) ** (n - 1),
         }
-        print(f"  uniform f={float(fv):.10f}  n={n}:  phiT={float(pt):+.10f}   "
-              f"corpus b_n = -phiT = {float(-pt):+.10f}")
+        from decimal import Decimal
+        _fd = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
+        print(f"  uniform f={_fd(fv):.10f}  n={n}:  phiT={_fd(pt):+.10f}   "
+              f"corpus b_n = -phiT = {_fd(-pt):+.10f}")
 
     w = WitnessBuilder("ursell-alternation-order-four", start_time=t0)
     w.set_description(

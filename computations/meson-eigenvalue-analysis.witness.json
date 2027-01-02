@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T01:44:50.804367+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T22:17:31.351320+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "trace_ratio_computed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 4,
   "computation": "meson-eigenvalue-analysis",
   "scriptFile": "meson_eigenvalue_analysis.py",
-  "scriptHash": "ddfca2483fad",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "f9e686217a46",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -65,5 +68,8 @@
       "meson_SDP": "OPEN — all-positive crossings → symmetric channel dominance",
       "gamma_gamma_chain": "gamma gamma → e-e+ → qq-bar → M (Hopf link operators)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates H_3(q) meson trace ratios and eigenvalue b*hbar_q^2 at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

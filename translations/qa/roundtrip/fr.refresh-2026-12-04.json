@@ -4,7 +4,7 @@
  "note": "Refresh 2026-12-04: the 7 Key results segments rewritten in plain voice (qou#11245). Machine translations by an agent, back-translated blind by a second agent that saw only the target text, adjudicated against the English. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 1,
    "segment": "K01",
    "locale": "fr",
@@ -26,7 +26,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 3,
    "segment": "K03",
    "locale": "fr",
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 5,
    "segment": "K05",
    "locale": "fr",
@@ -72,7 +72,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 7,
    "segment": "K07",
    "locale": "fr",
@@ -96,7 +96,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 9,
    "segment": "K09",
    "locale": "fr",
@@ -120,7 +120,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 11,
    "segment": "K11",
    "locale": "fr",
@@ -144,7 +144,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 13,
    "segment": "K13",
    "locale": "fr",

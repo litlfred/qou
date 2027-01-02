@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-time-difference-rate",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:time-difference-rate",
+  "kind": "proof",
+  "title": "Proof that the rate is a derivation to first order",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-time-difference-rate"
+  ],
+  "text": "time-difference-rate-proof.md",
+  "provenance": "authored"
+}

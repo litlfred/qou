@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", 
 sys.path[:0] = [os.path.join(R, "tools", "qou-substrate", "python")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
-from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped, WitnessBuilder as _WB  # noqa: E402,F401
 set_compute_dps()
 ame = json.load(open(os.path.join(HERE, "..", "..", "data", "ame2020.json")), parse_float=str)["entries"]
 B = {(int(e["Z"]), int(e["N"])): Q(str(e["binding_energy_total_keV"])) / 1000 for e in ame
@@ -68,4 +68,4 @@ for name, f in (("V0_step", omega_step), ("V1_real_k", omega_real), ("V2_piecewi
     allm = [mpv(x) for x in allc]; mean = mp.fsum(allm) / len(allm)
     out[name] = {"bins": r, "M1_spread_pct": rnd(100 * (max(allm) - min(allm)) / mean, 1),
                  "M2_mean_level": rnd(mean, 2), "M3_residual_slope_ln_c_vs_ln_A": rnd(slope, 3)}
-print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shellsmooth.witness.json"), q0_stamped(out, "independent", 'exact rational arithmetic on AME2020 binding energies; no q pin is read'), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shellsmooth.witness.json"), _WB.stamp_staleness_metadata(q0_stamped(out, "independent", 'exact rational arithmetic on AME2020 binding energies; no q pin is read'), script_path=__file__, engine="mpmath", q0_anchor=False), indent=1)

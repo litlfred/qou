@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-trace-fixing-symmetric-group-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:trace-fixing-symmetric-group-action",
+  "kind": "proof",
+  "title": "Proof: symmetric groups act on $H_n(q)$ and fix the Markov trace",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-trace-fixing-symmetric-group-action",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "leanRef": "qou:QOU.Observations.TraceFixingAction.exists_traceFixing_action",
+  "text": "trace-fixing-symmetric-group-action-proof.md",
+  "provenance": "authored"
+}

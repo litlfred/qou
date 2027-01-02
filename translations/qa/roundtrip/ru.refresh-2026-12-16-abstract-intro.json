@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-16 (Slice A): paper title, rewritten two-paragraph abstract, Volume 0 Introduction (intro-opening, all 9 rewritten Key results segments, worked miniature, observation as cut, pre-transcription functor boundary spine), and Chapter 21 Gödel–Turing spine section title. Machine translations by agents, back-translated blind by Sibling W7 (TOOLS_USED: send_message only, 0 repo files read) seeing only target-language text, and adjudicated against the English source (4 terminology/quantifier drifts fixed before final blind re-check: ar T01 acyclicity, ru B01 faithful vs exact functor, fr/ru K04 non-trivial qualifier, fr C01 strictness qualifier). Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universe.ts",
+   "block": "folio/meqou-foundations/meqou-foundations.ts",
    "line": 15,
    "segment": "A01",
    "locale": "ru",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universe.ts",
+   "block": "folio/meqou-foundations/meqou-foundations.ts",
    "line": 20,
    "segment": "A02",
    "locale": "ru",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-opening.md",
+   "block": "folio/meqou-foundations/introduction/intro-opening.md",
    "line": 5,
    "segment": "O01",
    "locale": "ru",
@@ -71,7 +71,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 1,
    "segment": "K01",
    "locale": "ru",
@@ -93,7 +93,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 3,
    "segment": "K02",
    "locale": "ru",
@@ -115,7 +115,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 5,
    "segment": "K03",
    "locale": "ru",
@@ -137,7 +137,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 7,
    "segment": "K04",
    "locale": "ru",
@@ -159,7 +159,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 9,
    "segment": "K05",
    "locale": "ru",
@@ -181,7 +181,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 11,
    "segment": "K06",
    "locale": "ru",
@@ -203,7 +203,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 13,
    "segment": "K07",
    "locale": "ru",
@@ -225,7 +225,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 15,
    "segment": "K08",
    "locale": "ru",
@@ -249,7 +249,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "block": "folio/meqou-foundations/introduction/intro-key-results.md",
    "line": 17,
    "segment": "K09",
    "locale": "ru",
@@ -271,7 +271,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 1,
    "segment": "M01",
    "locale": "ru",
@@ -293,7 +293,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-observation-as-cut.md",
+   "block": "folio/meqou-foundations/introduction/intro-observation-as-cut.md",
    "line": 1,
    "segment": "C01",
    "locale": "ru",
@@ -315,7 +315,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.md",
+   "block": "folio/meqou-foundations/introduction/pre-transcription-functor-boundary-spine.md",
    "line": 1,
    "segment": "B01",
    "locale": "ru",
@@ -337,7 +337,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/information-theory.ts",
+   "block": "folio/meqou-standard-model/information-theory/information-theory.ts",
    "line": 1,
    "segment": "T01",
    "locale": "ru",

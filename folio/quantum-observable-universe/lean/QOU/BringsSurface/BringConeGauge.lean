@@ -209,7 +209,7 @@ theorem reebM_j_flips_eigen_eq_U {p : BringCone R} (hp : chiralGamma p = -p) :
 
 section Ordered
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 private theorem sq3_eq_zero {a b c : F} (h : a * a + b * b + c * c = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 := by
@@ -218,11 +218,15 @@ private theorem sq3_eq_zero {a b c : F} (h : a * a + b * b + c * c = 0) :
   have hc : c * c = 0 := by nlinarith [mul_self_nonneg a, mul_self_nonneg b, mul_self_nonneg c]
   exact ⟨mul_self_eq_zero.mp ha, mul_self_eq_zero.mp hb, mul_self_eq_zero.mp hc⟩
 
-/-- **Over a linearly ordered field (e.g. `ℝ`), any two pure units give
-gauge-equivalent gradings.** No hypothesis beyond `u`, `v` being points of `S²`. -/
+/-- **Over a strictly linearly ordered commutative ring, any two pure units give
+gauge-equivalent gradings** once the nonvanishing intertwiner norms (`2(1 + u·v)` when `u ≠ -v`,
+or `u_j² + u_k²` in the antipodal case) are units. -/
 theorem exists_triad_equiv_conj_chiralGammaU_ordered {u v : BringCone F}
     (hu0 : u.re = 0) (hv0 : v.re = 0)
-    (hu1 : Quaternion.normSq u = 1) (hv1 : Quaternion.normSq v = 1) :
+    (hu1 : Quaternion.normSq u = 1) (hv1 : Quaternion.normSq v = 1)
+    (hunit_sum : 1 + imDot u v ≠ 0 → IsUnit (2 * (1 + imDot u v)))
+    (hunit_jk : u.imJ * u.imJ + u.imK * u.imK ≠ 0 →
+      IsUnit (u.imJ * u.imJ + u.imK * u.imK)) :
     Nonempty (TriadGauge u v) := by
   have hu1' := hu1
   have hv1' := hv1
@@ -253,11 +257,11 @@ theorem exists_triad_equiv_conj_chiralGammaU_ordered {u v : BringCone F}
       · refine ⟨⟨0, 0, u.imK, -u.imJ⟩, rfl, ?_, ?_⟩
         · simp [imDot]; ring
         · rw [Quaternion.normSq_def']
-          refine (isUnit_iff_ne_zero).mpr ?_
           simp only
-          intro h; apply hjk; linear_combination h
+          convert hunit_jk hjk using 1
+          ring
   · left
-    exact (isUnit_iff_ne_zero).mpr (mul_ne_zero two_ne_zero hd)
+    exact hunit_sum hd
 
 end Ordered
 

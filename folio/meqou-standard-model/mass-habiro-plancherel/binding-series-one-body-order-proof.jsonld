@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-binding-series-one-body-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:binding-series-one-body-order",
+  "kind": "proof",
+  "title": "Proof that finite-rank periods with a polynomial kernel have at most one non-zero term",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-binding-series-one-body-order"
+  ],
+  "text": "binding-series-one-body-order-proof.md",
+  "provenance": "authored"
+}

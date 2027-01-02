@@ -15,7 +15,7 @@ that turn `j` times around the annulus, `j` a non-zero integer. The proof of Mor
 theorem gives the same statement for the closed powers of the turn (`annulus_mem_zero`). By
 `closed_turn_mem` these are polynomials in the closed rows `h_n` and `h*_n` (`adjoin_rows`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.OS

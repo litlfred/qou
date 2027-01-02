@@ -130,7 +130,7 @@ def main() -> int:
               "(so the identity is not an artifact of the branch chosen)")
 
     ok &= chk("the_pin_lies_below_the_silver_ratio",
-              float(CONST.Q_50_DIGIT_STR[:20]) < 1 + 2 ** 0.5,
+              sp.Rational(CONST.Q_50_DIGIT_STR[:20]) < 1 + sp.sqrt(2),
               f"q0 = {CONST.Q_50_DIGIT_STR[:12]}... < 1+sqrt(2) = 2.41421..., "
               "so the first branch is the physical one")
 

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "kind": "proof",
+  "title": "Pion-weight linear elimination, cleared rational-propagator square factorization, recoil threshold cancellation, and cyclic-generator homomorphism uniqueness",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package",
+  "leanVerified": true,
+  "text": "su3-goldstone-cloud-and-unit-tetrahedron-weight-proof.md",
+  "provenance": "authored"
+}

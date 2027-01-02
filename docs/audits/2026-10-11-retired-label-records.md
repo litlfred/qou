@@ -217,3 +217,26 @@ that some of these producers still write into their witnesses are not
 docstrings; the gate does not count them, and changing them would change the
 witnesses, so they are left for the owning threads. Rewording a docstring changes
 the producer's whole-file `scriptHash`; the computed values do not change.
+
+## F — retired between 2026-12-27 and 2026-12-29 (11 labels, 19 docstrings; added 2026-12-29)
+
+Found by the full `scripts/precision-gates.sh` run on `main` `fad554921d`: the
+docstring-label gate read 12 dead labels against its bound of 0 (two of the 12
+were the same label wrapped across a line). Each block was removed or moved to the
+Recycle Bin by its owner's thread on an owner card, and the producers that cited it
+were not reworded. As in groups B, D and E, each citation now names the stem
+without its prefix and points here. Only docstrings changed; no computed value
+moves (bean `qou-rlqb`).
+
+| label | removed in | recover |
+|---|---|---|
+| `conj:depth-stratified-frobenius-reciprocity` (also cited as `prop:`) | `f5f112037c` (PR 21284); owner card 2026-12-28 12:56Z, row in `docs/coordination/owner-rulings.md` | `git show f5f112037c^:<path>` |
+| `prop:cpt-orbit-closure-density` | `3938e612ba` (PR 21226); owner card 2026-12-28 06:09Z, row in `owner-rulings.md` | `git show 3938e612ba^:<path>` |
+| `conj:three-knot-jet-order-independence` | `3d91620b77` (PR 21068), moved to the Recycle Bin | `git show 3d91620b77^:<path>`, or fsh-guts |
+| `conj:bring-hyperbolic-knot-bloch-decomposition` | `df68368da4` (PR 21139) | `git show df68368da4^:<path>` |
+| `conj:tau-all-orders-bridge` | `149d662580` (PR 21190); replaced by the proved theorem, owner card 2026-12-28 04:51Z | `git show 149d662580^:<path>` |
+| `conj:type-b-folding-cpt` | `ecce384e60` (PR 21489); owner card 2026-12-29 "Replace it, merge when checks pass" | fsh-guts `retired-blocks/type-b-folding-cpt` |
+| `conj:z-eq-n-rho-correction` | `3a065b9921` (PR 21315), the old Z = N pages | `git show 3a065b9921^:<path>`, or fsh-guts |
+| `prop:quantum-dilogarithm-stratified` | `059ce92612` (PR 21061), the truncation conjecture | `git show 059ce92612^:<path>`, or fsh-guts |
+| `prop:sigma-shell-from-beta-chain-derivation` | `4a900fa8c2` (PR 21035), the staircase shell conjecture | `git show 4a900fa8c2^:<path>` |
+| `conj:shared-denominator-cusp-holonomy` | `8a2f5fa318` (PR 21037), with the q-product zeros conjecture | `git show 8a2f5fa318^:<path>`, or fsh-guts |

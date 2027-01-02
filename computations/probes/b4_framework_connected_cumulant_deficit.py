@@ -40,8 +40,18 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 import mpmath as mp
 
@@ -81,8 +91,8 @@ def main() -> int:
     BD, B3He, B3H, B4 = Bmult(1, 1), Bmult(2, 1), Bmult(1, 2), Bmult(2, 2)
     b2 = BD
     B3 = (B3He + B3H) / 2
-    b3 = B3 - comb(3, 2) * b2
-    b4 = B4 - comb(4, 2) * b2 - comb(4, 3) * b3
+    b3 = B3 - _comb(3, 2) * b2
+    b4 = B4 - _comb(4, 2) * b2 - _comb(4, 3) * b3
 
     ame = {"b2": mp.mpf("2.2245"), "b3": mp.mpf("1.4264"), "b4": mp.mpf("9.2431")}
     frac_b4 = b4 / ame["b4"]
@@ -106,12 +116,12 @@ def main() -> int:
         "deficit_fraction_the_slater_term_must_supply": mp.nstr(deficit_frac, 6),
         "verdict": (
             f"Framework multiplicative complete-graph model supplies connected "
-            f"b4 = {mp.nstr(b4, 4)} MeV = {float(frac_b4) * 100:.1f}% of the "
+            f"b4 = {mp.nstr(b4, 4)} MeV = {Decimal(mp.nstr(frac_b4 * 100, 20)):.1f}% of the "
             f"{mp.nstr(ame['b4'], 5)} target"
             + (", itself WRONG-SIGNED" if b4_wrong_sign else "")
             + f", and a {'WRONG-SIGNED' if b3_wrong_sign else 'correctly-signed'} "
             f"b3 ({mp.nstr(b3, 4)} vs {mp.nstr(ame['b3'], 4)}). So the [1^4] "
-            f"Slater term must supply ~{float(deficit_frac) * 100:.0f}% of the "
+            f"Slater term must supply ~{Decimal(mp.nstr(deficit_frac * 100, 20)):.0f}% of the "
             f"4-body AND repair the 3-body sign"
             + (" and the 4-body sign" if b4_wrong_sign else "")
             + ". This measures the DEFICIT, not the [1^4] value (that needs the "
@@ -123,7 +133,7 @@ def main() -> int:
         "description": (
             f"Framework multiplicative complete-graph connected cumulants (Ursell "
             f"inversion of committed pair factors): b4={mp.nstr(b4, 4)} MeV = "
-            f"{float(frac_b4) * 100:.1f}% of the {mp.nstr(ame['b4'], 5)} target"
+            f"{Decimal(mp.nstr(frac_b4 * 100, 20)):.1f}% of the {mp.nstr(ame['b4'], 5)} target"
             + (" and wrong-signed" if b4_wrong_sign else "")
             + ", b3 wrong-signed. Quantifies the deficit the [1^4] Slater term "
             "must close. audit-only, no fit."),
@@ -162,11 +172,11 @@ def main() -> int:
     })
 
     print("=== Framework connected-cumulant deficit (multiplicative complete-graph) ===")
-    print(f"  binding MeV:  D={float(BD):.3f}  3He={float(B3He):.3f}  3H={float(B3H):.3f}  4He={float(B4):.3f}")
-    print(f"  framework cumulants:  b2={float(b2):.3f}  b3={float(b3):.3f}  b4={float(b4):.3f} MeV")
-    print(f"  AME target:           b2={float(ame['b2']):.3f}  b3={float(ame['b3']):.3f}  b4={float(ame['b4']):.3f} MeV")
-    print(f"  connected b4 fraction supplied: {float(frac_b4)*100:.1f}%   b3 wrong-signed: {b3_wrong_sign}")
-    print(f"  ⇒ [1^4] Slater term must supply ~{float(deficit_frac) * 100:.0f}% of b4"
+    print(f"  binding MeV:  D={Decimal(mp.nstr(BD, 20)):.3f}  3He={Decimal(mp.nstr(B3He, 20)):.3f}  3H={Decimal(mp.nstr(B3H, 20)):.3f}  4He={Decimal(mp.nstr(B4, 20)):.3f}")
+    print(f"  framework cumulants:  b2={Decimal(mp.nstr(b2, 20)):.3f}  b3={Decimal(mp.nstr(b3, 20)):.3f}  b4={Decimal(mp.nstr(b4, 20)):.3f} MeV")
+    print(f"  AME target:           b2={Decimal(mp.nstr(ame['b2'], 20)):.3f}  b3={Decimal(mp.nstr(ame['b3'], 20)):.3f}  b4={Decimal(mp.nstr(ame['b4'], 20)):.3f} MeV")
+    print(f"  connected b4 fraction supplied: {Decimal(mp.nstr(frac_b4 * 100, 20)):.1f}%   b3 wrong-signed: {b3_wrong_sign}")
+    print(f"  ⇒ [1^4] Slater term must supply ~{Decimal(mp.nstr(deficit_frac * 100, 20)):.0f}% of b4"
           + (" (b4 is WRONG-SIGNED, so it must reverse it too)" if b4_wrong_sign else "")
           + " AND fix the b3 sign. Deficit measured; value TBD.")
     print("witness ->", out)

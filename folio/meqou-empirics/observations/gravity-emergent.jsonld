@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-gravity-emergent",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gravity-emergent",
+  "kind": "remark",
+  "title": "Gravity as emergent aether geometry",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-gr-aether-geometry"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
+  "tags": [
+    "gravity",
+    "emergent",
+    "observation"
+  ],
+  "text": "gravity-emergent.md",
+  "provenance": "authored"
+}

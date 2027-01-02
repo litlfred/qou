@@ -19,7 +19,7 @@ Proposal 1 (workplan 2026-05-09-rho-k): empirical Δ_λ tabulation.
 consumes CODATA `M_P_MEV` and `m_n_derived_3input` (lines 100, 102 and lines
 ~395-397) to build the right-hand side of equation (★) below.
 Per the three-calibration discipline
-(`folio/quantum-observable-universe/braids-and-knots/three-calibration-inputs.md`),
+(`folio/meqou-foundations/braids-and-knots/three-calibration-inputs.md`),
 that is a fourth/fifth dimensional input over the allowed
 {CAL-1 m_e, CAL-2 m_μ/m_e → q_0, CAL-3 P_avg^π}.  This script is an
 **empirical-fit probe** for the binding-fraction ansatz space —
@@ -49,7 +49,7 @@ ansätze:
     (a) **single-block** — Δ_λ ≠ 0 only for one λ*; sweep all
         partitions of 3A and report which yields the smallest |Δ|.
     (b) **shell-supported** — Δ_λ ≠ 0 only for the staircase
-        λ_shell ⊢ 3A (per `prop:sigma-shell-from-beta-chain-derivation`).
+        λ_shell ⊢ 3A (per `sigma-shell-from-beta-chain-derivation` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)).
     (c) **Δ-monotonic via c(λ)** — Δ_λ = α · c(λ) (content sum,
         per the full-twist scalar action data from #548).
     (d) **Δ-isotypic via dim_q** — Δ_λ = α · dim_q(λ) / [n]_q!
@@ -174,7 +174,7 @@ def padded_staircase_partition(n: int) -> tuple[int, ...]:
 
     For triangular n = k(k+1)/2 this is the canonical staircase
     ρ_k = (k, k-1, ..., 1) per
-    `folio/quantum-observable-universe/braids-and-knots/staircase-partition.md`.
+    `folio/meqou-foundations/braids-and-knots/staircase-partition.md`.
 
     For non-triangular n (e.g. n = 9, 12) we PAD the largest part
     with the surplus.  Examples:

@@ -19,8 +19,18 @@ reproducing the 2026-05-29 retraction. This is NOT a closure candidate
 Output: option-e-deuteron-param-free-residual.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -55,7 +65,7 @@ Q_0 = mpf("1.1097090249")
 def dim_sn(lam):
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -116,7 +126,7 @@ def main() -> int:
     y = load_y(repo_root)
 
     target_signed = -B_D_AME_MEV / M_E_MEV  # -4.353367 m_e
-    print(f"Deuteron target (Δ_λ residual): -B_D/m_e = {float(target_signed):.6f} m_e")
+    print(f"Deuteron target (Δ_λ residual): -B_D/m_e = {_df(target_signed):.6f} m_e")
 
     # Parameter-free crystal-weight sum (no C_knot, no scale menu)
     S = mpf(0)
@@ -138,21 +148,21 @@ def main() -> int:
     B_pred = M_E_MEV * abs(S)
     rel_err_pct_mp = (B_pred - B_D_AME_MEV) / B_D_AME_MEV * 100
     captured_mp = B_pred / B_D_AME_MEV * 100
-    rel_err_pct = float(rel_err_pct_mp)
-    captured = float(captured_mp)
+    rel_err_pct = _df(rel_err_pct_mp)
+    captured = _df(captured_mp)
     residual_pred = S  # signed Δ_λ residual prediction in m_e
     unaccounted = target_signed - (-abs(S))  # m_e still missing
     c_knot = B_D_AME_MEV / (M_E_MEV * abs(S))  # the fitted back-solve factor
 
-    print(f"Σ (signed, param-free)        = {float(S):.6f} m_e")
-    print(f"B_pred = m_e·|Σ|              = {float(B_pred):.6f} MeV")
-    print(f"B_D^AME                       = {float(B_D_AME_MEV):.6f} MeV")
+    print(f"Σ (signed, param-free)        = {_df(S):.6f} m_e")
+    print(f"B_pred = m_e·|Σ|              = {_df(B_pred):.6f} MeV")
+    print(f"B_D^AME                       = {_df(B_D_AME_MEV):.6f} MeV")
     print(f"rel err                       = {rel_err_pct:+.2f}%")
     print(f"captured fraction             = {captured:.1f}%")
-    print(f"Δ_λ residual predicted        = {float(-abs(S)):.6f} m_e")
-    print(f"Δ_λ residual target           = {float(target_signed):.6f} m_e")
-    print(f"unaccounted (param-free)      = {float(unaccounted):.6f} m_e")
-    print(f"C_knot (back-solve = tgt/pred)= {float(c_knot):.6f}  (== retraction 5.852)")
+    print(f"Δ_λ residual predicted        = {_df(-abs(S)):.6f} m_e")
+    print(f"Δ_λ residual target           = {_df(target_signed):.6f} m_e")
+    print(f"unaccounted (param-free)      = {_df(unaccounted):.6f} m_e")
+    print(f"C_knot (back-solve = tgt/pred)= {_df(c_knot):.6f}  (== retraction 5.852)")
 
     witness = {
         "engine": "python",

@@ -90,6 +90,13 @@ PRECISION.  Entirely symbolic (sympy exact rational functions).  No float
 enters, so there is nothing for the float64 gates to act on.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import os
@@ -208,7 +215,7 @@ def main() -> int:
         "assertions": assertions,
         "allPassed": ok,
     }
-    out.write_text(json.dumps(w, indent=2) + "\n")
+    out.write_text(json.dumps(_WB.stamp_staleness_metadata(w, script_path=__file__, engine="sympy", q0_anchor=False), indent=2) + "\n")
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

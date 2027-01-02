@@ -35,10 +35,16 @@ scope-(a); no fit; nothing wired; no `c_k`; L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -75,11 +81,11 @@ def dim(l):
     for i, row in enumerate(l2):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def Mk_exact(n, k):
-    fact = math.factorial(n)
+    fact = _factorial(n)
     Ehk = Fr(0)
     Ehh = Fr(0)
     Es2 = Fr(0)

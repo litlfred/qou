@@ -14,5 +14,5 @@ second derivative (`Linking.SphereFormulas`).
 
 **`H³`.** The integrand differs from Gauss's integrand by explicit derivatives along the two curves (`Linking.HalfSpaceForm`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
 -/

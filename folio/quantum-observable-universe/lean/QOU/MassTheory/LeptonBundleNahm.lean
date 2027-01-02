@@ -1,4 +1,5 @@
 import QOU.MassTheory.NahmBlochBridge
+import Mathlib.Algebra.CharP.Invertible
 
 /-!
 # Nahm data of the lepton bundles: the state sum beyond `4₁`
@@ -80,10 +81,25 @@ set_option linter.unusedSimpArgs false
 
 noncomputable section
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 /-- A unit given with an explicit inverse. -/
 def mkU (z zi : F) (h : z * zi = 1) : Fˣ := ⟨z, zi, h, by rw [mul_comm]; exact h⟩
+
+@[simp] theorem mkU_val (z zi : F) (h : z * zi = 1) : ((mkU z zi h : Fˣ) : F) = z := rfl
+
+@[simp] theorem mkU_inv_val (z zi : F) (h : z * zi = 1) :
+    (((mkU z zi h)⁻¹ : Fˣ) : F) = zi := rfl
+
+/-- Negative integer power of `mkU z zi h` has value `zi ^ n`. -/
+theorem mkU_zpow_neg (z zi : F) (h : z * zi = 1) (n : ℕ) :
+    (((mkU z zi h) ^ (-(n : ℤ)) : Fˣ) : F) = zi ^ n := by
+  rw [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val, mkU_inv_val]
+
+/-- `(z ^ n)⁻¹ = zi ^ n` once `z⁻¹ = zi` (kept for downstream callers over fields/groups). -/
+theorem pow_inv_of {G : Type*} [DivisionMonoid G] {z zi : G} (h : z⁻¹ = zi) (n : ℕ) :
+    (z ^ n)⁻¹ = zi ^ n := by
+  rw [← inv_pow, h]
 
 /-! ## `4₁ = RL`: the neutral control -/
 
@@ -124,31 +140,82 @@ theorem r2l_rect_identity : r2lRectA + r2lRectB * r2lNahm = 0 := by decide
 
 theorem r2lNahm_isSymm : r2lNahm.IsSymm := by decide
 
-variable [CharZero F]
+variable [Invertible (2 : F)]
 
-/-- The `R²L` solution `(y + 1/2, y, y)`, `2y² − 3y + 2 = 0`. -/
+private theorem two_mul_invOf2 : (2 : F) * ⅟(2 : F) = 1 := mul_invOf_self 2
+private theorem four_mul_invOf2_sq : (4 : F) * (⅟(2 : F)) ^ 2 = 1 := by
+  rw [show (4 : F) * (⅟(2 : F)) ^ 2 = ((2 : F) * ⅟(2 : F)) ^ 2 by ring, two_mul_invOf2, one_pow]
+
+/-- The `R²L` solution `(y + 1/2, y, y)`, `2y² − 3y + 2 = 0`, over any commutative ring with `2`
+invertible. -/
 def r2lSolution {y : F} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) : NahmSolution F (Fin 3) r2lNahm where
-  w := ![mkU (1 / 2 + y) (1 - 1 / 2 * y) (by linear_combination (-1 / 4 : F) * hy),
-         mkU y (3 / 2 - y) (by linear_combination (-1 / 2 : F) * hy),
-         mkU y (3 / 2 - y) (by linear_combination (-1 / 2 : F) * hy)]
+  w := ![mkU (⅟(2 : F) + y) (1 - ⅟(2 : F) * y) (by
+           apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+           have e2 := two_mul_invOf2 (F := F)
+           have h1 : (2 : F) * (⅟(2 : F) + y) = 1 + 2 * y := by linear_combination e2
+           have h2 : (2 : F) * (1 - ⅟(2 : F) * y) = 2 - y := by linear_combination -y * e2
+           calc (2 : F) ^ 2 * ((⅟(2 : F) + y) * (1 - ⅟(2 : F) * y))
+               = ((2 : F) * (⅟(2 : F) + y)) * ((2 : F) * (1 - ⅟(2 : F) * y)) := by ring
+             _ = (1 + 2 * y) * (2 - y) := by rw [h1, h2]
+             _ = 4 := by linear_combination -hy
+             _ = (2 : F) ^ 2 * 1 := by ring),
+         mkU y (3 * ⅟(2 : F) - y) (by
+           apply (isUnit_of_invertible (2 : F)).mul_left_cancel
+           have e2 := two_mul_invOf2 (F := F)
+           have h2 : (2 : F) * (3 * ⅟(2 : F) - y) = 3 - 2 * y := by linear_combination 3 * e2
+           calc (2 : F) * (y * (3 * ⅟(2 : F) - y)) = y * ((2 : F) * (3 * ⅟(2 : F) - y)) := by ring
+             _ = y * (3 - 2 * y) := by rw [h2]
+             _ = 2 := by linear_combination -hy
+             _ = (2 : F) * 1 := by ring),
+         mkU y (3 * ⅟(2 : F) - y) (by
+           apply (isUnit_of_invertible (2 : F)).mul_left_cancel
+           have e2 := two_mul_invOf2 (F := F)
+           have h2 : (2 : F) * (3 * ⅟(2 : F) - y) = 3 - 2 * y := by linear_combination 3 * e2
+           calc (2 : F) * (y * (3 * ⅟(2 : F) - y)) = y * ((2 : F) * (3 * ⅟(2 : F) - y)) := by ring
+             _ = y * (3 - 2 * y) := by rw [h2]
+             _ = 2 := by linear_combination -hy
+             _ = (2 : F) * 1 := by ring)]
   nahm i := by
+    have e2 := two_mul_invOf2 (F := F)
+    have h1 : (2 : F) * (1 - ⅟(2 : F) * y) = 2 - y := by linear_combination -y * e2
+    have h2 : (2 : F) * (3 * ⅟(2 : F) - y) = 3 - 2 * y := by linear_combination 3 * e2
+    have h3 : (2 : F) * (1 - (⅟(2 : F) + y)) = 1 - 2 * y := by linear_combination -e2
     fin_cases i
-    · simp [Fin.prod_univ_three, r2lNahm, mkU]
-      linear_combination (-7 / 8 + 1 / 4 * y : F) * hy
-    · simp [Fin.prod_univ_three, r2lNahm, mkU]
-      linear_combination (-1 / 4 : F) * hy
-    · simp [Fin.prod_univ_three, r2lNahm, mkU]
-      linear_combination (-1 / 4 : F) * hy
+    · simp [Fin.prod_univ_three, r2lNahm, mkU_val, mkU_inv_val]
+      apply ((isUnit_of_invertible (2 : F)).pow 3).mul_left_cancel
+      calc (2 : F) ^ 3 * (1 - (⅟(2 : F) + y)) = 4 * ((2 : F) * (1 - (⅟(2 : F) + y))) := by ring
+        _ = 4 * (1 - 2 * y) := by rw [h3]
+        _ = (2 - y) * (3 - 2 * y) * (3 - 2 * y) := by linear_combination (-7 + 2 * y) * hy
+        _ = ((2 : F) * (1 - ⅟(2 : F) * y)) * ((2 : F) * (3 * ⅟(2 : F) - y)) *
+              ((2 : F) * (3 * ⅟(2 : F) - y)) := by rw [h1, h2]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_three, r2lNahm, mkU_val, mkU_inv_val]
+      apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+      calc (2 : F) ^ 2 * (1 - y) = (2 - y) * (3 - 2 * y) := by linear_combination -hy
+        _ = ((2 : F) * (1 - ⅟(2 : F) * y)) * ((2 : F) * (3 * ⅟(2 : F) - y)) := by rw [h1, h2]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_three, r2lNahm, mkU_val, mkU_inv_val]
+      apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+      calc (2 : F) ^ 2 * (1 - y) = (2 - y) * (3 - 2 * y) := by linear_combination -hy
+        _ = ((2 : F) * (1 - ⅟(2 : F) * y)) * ((2 : F) * (3 * ⅟(2 : F) - y)) := by rw [h1, h2]
+        _ = _ := by ring
 
 /-- **The `R²L` class is a Bloch class.** -/
 theorem r2lClass_mem_blochGroup {y : F} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) :
     nahmClass (r2lSolution hy) ∈ BlochGroup F :=
   nahmClass_mem_blochGroup r2lNahm_isSymm _
 
-/-- The generator is `(3 + r)/4` with `r² = −7`. -/
+/-- The generator is `(3 + r) · ⅟4` with `r² = −7`. -/
 theorem r2l_generator_of_sqrt {r : F} (hr : r ^ 2 = -7) :
-    2 * ((3 + r) / 4) ^ 2 - 3 * ((3 + r) / 4) + 2 = 0 := by
-  linear_combination (1 / 8 : F) * hr
+    2 * ((3 + r) * (⅟(2 : F)) ^ 2) ^ 2 - 3 * ((3 + r) * (⅟(2 : F)) ^ 2) + 2 = 0 := by
+  apply ((isUnit_of_invertible (2 : F)).pow 3).mul_left_cancel
+  have e4 := four_mul_invOf2_sq (F := F)
+  have h1 : (4 : F) * ((3 + r) * (⅟(2 : F)) ^ 2) = 3 + r := by linear_combination (3 + r) * e4
+  calc (2 : F) ^ 3 * (2 * ((3 + r) * (⅟(2 : F)) ^ 2) ^ 2 - 3 * ((3 + r) * (⅟(2 : F)) ^ 2) + 2)
+      = (4 * ((3 + r) * (⅟(2 : F)) ^ 2)) ^ 2 - 6 * (4 * ((3 + r) * (⅟(2 : F)) ^ 2)) + 16 := by ring
+    _ = (3 + r) ^ 2 - 6 * (3 + r) + 16 := by rw [h1]
+    _ = 0 := by linear_combination hr
+    _ = (2 : F) ^ 3 * 0 := by ring
 
 /-! ## `μ = σ₀⁴σ₁⁻¹ ↦ R⁴L` -/
 
@@ -179,70 +246,126 @@ theorem mu_rect_identity : muRectA + muRectB * muNahm = 0 := by decide
 theorem muNahm_isSymm : muNahm.IsSymm := by decide
 
 /-- The two shapes of `R⁴L` that are not `s` itself. -/
-def muA (s : F) : F := 1 / 2 + s - 1 / 4 * s ^ 2
+def muA (s : F) : F := ⅟(2 : F) + s - (⅟(2 : F)) ^ 2 * s ^ 2
 def muB (s : F) : F := 2 * s - s ^ 2
 
-/-- `(z ^ n)⁻¹ = zi ^ n` once `z⁻¹ = zi`. -/
-theorem pow_inv_of {z zi : F} (h : z⁻¹ = zi) (n : ℕ) : (z ^ n)⁻¹ = zi ^ n := by
-  rw [← inv_pow, h]
+theorem muA_mul_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
+    muA s * (2 - 2 * s + s ^ 2) = 1 := by
+  apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+  have e2 := two_mul_invOf2 (F := F)
+  have e4 := four_mul_invOf2_sq (F := F)
+  have hA : (4 : F) * muA s = 2 + 4 * s - s ^ 2 := by
+    unfold muA; linear_combination 2 * e2 - s ^ 2 * e4
+  calc (2 : F) ^ 2 * (muA s * (2 - 2 * s + s ^ 2)) = (4 * muA s) * (2 - 2 * s + s ^ 2) := by ring
+    _ = (2 + 4 * s - s ^ 2) * (2 - 2 * s + s ^ 2) := by rw [hA]
+    _ = 4 := by linear_combination -s * hs
+    _ = (2 : F) ^ 2 * 1 := by ring
 
-theorem muA_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
-    (muA s)⁻¹ = 2 - 2 * s + s ^ 2 :=
-  inv_eq_of_mul_eq_one_right (by unfold muA; linear_combination (-1 / 4 * s : F) * hs)
+theorem muB_mul_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
+    muB s * (1 - (⅟(2 : F)) ^ 2 * s) = 1 := by
+  apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+  have e4 := four_mul_invOf2_sq (F := F)
+  have hBi : (4 : F) * (1 - (⅟(2 : F)) ^ 2 * s) = 4 - s := by linear_combination -s * e4
+  calc (2 : F) ^ 2 * (muB s * (1 - (⅟(2 : F)) ^ 2 * s))
+      = muB s * (4 * (1 - (⅟(2 : F)) ^ 2 * s)) := by ring
+    _ = (2 * s - s ^ 2) * (4 - s) := by rw [hBi]; rfl
+    _ = 4 := by linear_combination hs
+    _ = (2 : F) ^ 2 * 1 := by ring
 
-theorem muB_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
-    (muB s)⁻¹ = 1 - 1 / 4 * s :=
-  inv_eq_of_mul_eq_one_right (by unfold muB; linear_combination (1 / 4 : F) * hs)
+theorem muS_mul_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
+    s * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) = 1 := by
+  apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+  have e2 := two_mul_invOf2 (F := F)
+  have e4 := four_mul_invOf2_sq (F := F)
+  have hSi : (4 : F) * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) = 8 - 6 * s + s ^ 2 := by
+    linear_combination -6 * s * e2 + s ^ 2 * e4
+  calc (2 : F) ^ 2 * (s * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2))
+      = s * (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) := by ring
+    _ = s * (8 - 6 * s + s ^ 2) := by rw [hSi]
+    _ = 4 := by linear_combination hs
+    _ = (2 : F) ^ 2 * 1 := by ring
 
-theorem muS_inv {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
-    s⁻¹ = 2 - 3 / 2 * s + 1 / 4 * s ^ 2 :=
-  inv_eq_of_mul_eq_one_right (by linear_combination (1 / 4 : F) * hs)
-
-/-- The `R⁴L` solution in the cubic field `s³ − 6s² + 8s − 4 = 0`. -/
+/-- The `R⁴L` solution over any commutative ring with `2` invertible containing a root of
+`s³ − 6s² + 8s − 4 = 0`. -/
 def muSolution {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
     NahmSolution F (Fin 5) muNahm where
-  w := ![mkU (muA s) (2 - 2 * s + s ^ 2) (by unfold muA; linear_combination (-1 / 4 * s : F) * hs),
-         mkU (muB s) (1 - 1 / 4 * s) (by unfold muB; linear_combination (1 / 4 : F) * hs),
-         mkU (muA s) (2 - 2 * s + s ^ 2) (by unfold muA; linear_combination (-1 / 4 * s : F) * hs),
-         mkU s (2 - 3 / 2 * s + 1 / 4 * s ^ 2) (by linear_combination (1 / 4 : F) * hs),
-         mkU s (2 - 3 / 2 * s + 1 / 4 * s ^ 2) (by linear_combination (1 / 4 : F) * hs)]
+  w := ![mkU (muA s) (2 - 2 * s + s ^ 2) (muA_mul_inv hs),
+         mkU (muB s) (1 - (⅟(2 : F)) ^ 2 * s) (muB_mul_inv hs),
+         mkU (muA s) (2 - 2 * s + s ^ 2) (muA_mul_inv hs),
+         mkU s (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) (muS_mul_inv hs),
+         mkU s (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) (muS_mul_inv hs)]
   nahm i := by
+    have e2 := two_mul_invOf2 (F := F)
+    have e4 := four_mul_invOf2_sq (F := F)
+    have hA : (4 : F) * muA s = 2 + 4 * s - s ^ 2 := by
+      unfold muA; linear_combination 2 * e2 - s ^ 2 * e4
+    have hBi : (4 : F) * (1 - (⅟(2 : F)) ^ 2 * s) = 4 - s := by linear_combination -s * e4
+    have hSi : (4 : F) * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) = 8 - 6 * s + s ^ 2 := by
+      linear_combination -6 * s * e2 + s ^ 2 * e4
+    have hAi_neg : ∀ n : ℕ, (((mkU (muA s) (2 - 2 * s + s ^ 2) (muA_mul_inv hs)) ^ (-(n : ℤ)) : Fˣ) : F) =
+        (2 - 2 * s + s ^ 2) ^ n := fun n => mkU_zpow_neg _ _ _ n
+    have hBi_neg : ∀ n : ℕ, (((mkU (muB s) (1 - (⅟(2 : F)) ^ 2 * s) (muB_mul_inv hs)) ^ (-(n : ℤ)) : Fˣ) : F) =
+        (1 - (⅟(2 : F)) ^ 2 * s) ^ n := fun n => mkU_zpow_neg _ _ _ n
+    have hSi_neg : ∀ n : ℕ, (((mkU s (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) (muS_mul_inv hs)) ^ (-(n : ℤ)) : Fˣ) : F) =
+        (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2) ^ n := fun n => mkU_zpow_neg _ _ _ n
     fin_cases i
-    · simp [Fin.prod_univ_five, muNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (muA_inv hs), pow_inv_of (muB_inv hs), pow_inv_of (muS_inv hs)]
-      try unfold muA
-      try unfold muB
-      linear_combination (63 / 8 - 24 * s + 297 / 8 * s ^ 2 - 1161 / 32 * s ^ 3 + 769 / 32 * s ^ 4
-        - 703 / 64 * s ^ 5 + 109 / 32 * s ^ 6 - 87 / 128 * s ^ 7 + 5 / 64 * s ^ 8
-        - 1 / 256 * s ^ 9 : F) * hs
-    · simp [Fin.prod_univ_five, muNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (muA_inv hs), pow_inv_of (muB_inv hs), pow_inv_of (muS_inv hs)]
-      try unfold muA
-      try unfold muB
-      linear_combination (63 / 4 - 64 * s + 1041 / 8 * s ^ 2 - 2733 / 16 * s ^ 3 + 631 / 4 * s ^ 4
-        - 1701 / 16 * s ^ 5 + 845 / 16 * s ^ 6 - 613 / 32 * s ^ 7 + 315 / 64 * s ^ 8
-        - 27 / 32 * s ^ 9 + 11 / 128 * s ^ 10 - 1 / 256 * s ^ 11 : F) * hs
-    · simp [Fin.prod_univ_five, muNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (muA_inv hs), pow_inv_of (muB_inv hs), pow_inv_of (muS_inv hs)]
-      try unfold muA
-      try unfold muB
-      linear_combination (63 / 8 - 24 * s + 297 / 8 * s ^ 2 - 1161 / 32 * s ^ 3 + 769 / 32 * s ^ 4
-        - 703 / 64 * s ^ 5 + 109 / 32 * s ^ 6 - 87 / 128 * s ^ 7 + 5 / 64 * s ^ 8
-        - 1 / 256 * s ^ 9 : F) * hs
-    · simp [Fin.prod_univ_five, muNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (muA_inv hs), pow_inv_of (muB_inv hs), pow_inv_of (muS_inv hs)]
-      try unfold muA
-      try unfold muB
-      linear_combination (-1 / 4 - 1 / 4 * s + 63 / 8 * s ^ 2 - 319 / 16 * s ^ 3 + 101 / 4 * s ^ 4
-        - 157 / 8 * s ^ 5 + 635 / 64 * s ^ 6 - 209 / 64 * s ^ 7 + 43 / 64 * s ^ 8
-        - 5 / 64 * s ^ 9 + 1 / 256 * s ^ 10 : F) * hs
-    · simp [Fin.prod_univ_five, muNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (muA_inv hs), pow_inv_of (muB_inv hs), pow_inv_of (muS_inv hs)]
-      try unfold muA
-      try unfold muB
-      linear_combination (-1 / 4 - 1 / 4 * s + 63 / 8 * s ^ 2 - 319 / 16 * s ^ 3 + 101 / 4 * s ^ 4
-        - 157 / 8 * s ^ 5 + 635 / 64 * s ^ 6 - 209 / 64 * s ^ 7 + 43 / 64 * s ^ 8
-        - 5 / 64 * s ^ 9 + 1 / 256 * s ^ 10 : F) * hs
+    · simp [Fin.prod_univ_five, muNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, hAi_neg, hBi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 8).mul_left_cancel
+      calc (2 : F) ^ 8 * (1 - muA s) = 64 * (4 - 4 * muA s) := by ring
+        _ = 64 * (4 - (2 + 4 * s - s ^ 2)) := by rw [hA]
+        _ = (2 - 2 * s + s ^ 2) * (4 - s) ^ 2 * (2 - 2 * s + s ^ 2) ^ 2 * (8 - 6 * s + s ^ 2) ^ 2 := by
+            linear_combination ((-1 : F) * s ^ 9 + 20 * s ^ 8 - 174 * s ^ 7 + 872 * s ^ 6
+              - 2812 * s ^ 5 + 6152 * s ^ 4 - 9288 * s ^ 3 + 9504 * s ^ 2 - 6144 * s + 2016) * hs
+        _ = (2 - 2 * s + s ^ 2) * (4 * (1 - (⅟(2 : F)) ^ 2 * s)) ^ 2 * (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) ^ 2 := by rw [hBi, hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_five, muNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, hAi_neg, hBi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 8).mul_left_cancel
+      calc (2 : F) ^ 8 * (1 - muB s) = 256 * (1 - (2 * s - s ^ 2)) := by unfold muB; ring
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (4 - s) ^ 2 * (2 - 2 * s + s ^ 2) ^ 2 *
+              (8 - 6 * s + s ^ 2) * (8 - 6 * s + s ^ 2) := by
+            linear_combination ((-1 : F) * s ^ 11 + 22 * s ^ 10 - 216 * s ^ 9 + 1260 * s ^ 8
+              - 4904 * s ^ 7 + 13520 * s ^ 6 - 27216 * s ^ 5 + 40384 * s ^ 4 - 43728 * s ^ 3
+              + 33312 * s ^ 2 - 16384 * s + 4032) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (4 * (1 - (⅟(2 : F)) ^ 2 * s)) ^ 2 * (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) := by rw [hBi, hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_five, muNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, hAi_neg, hBi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 8).mul_left_cancel
+      calc (2 : F) ^ 8 * (1 - muA s) = 64 * (4 - 4 * muA s) := by ring
+        _ = 64 * (4 - (2 + 4 * s - s ^ 2)) := by rw [hA]
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (4 - s) ^ 2 * (2 - 2 * s + s ^ 2) * (8 - 6 * s + s ^ 2) ^ 2 := by
+            linear_combination ((-1 : F) * s ^ 9 + 20 * s ^ 8 - 174 * s ^ 7 + 872 * s ^ 6
+              - 2812 * s ^ 5 + 6152 * s ^ 4 - 9288 * s ^ 3 + 9504 * s ^ 2 - 6144 * s + 2016) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (4 * (1 - (⅟(2 : F)) ^ 2 * s)) ^ 2 * (2 - 2 * s + s ^ 2) *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) ^ 2 := by rw [hBi, hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_five, muNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, show (-3 : ℤ) = -(3 : ℕ) from rfl,
+        hAi_neg, hBi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 8).mul_left_cancel
+      calc (2 : F) ^ 8 * (1 - s) = (2 - 2 * s + s ^ 2) ^ 2 * (4 - s) * s ^ 2 * (8 - 6 * s + s ^ 2) ^ 3 := by
+            linear_combination ((1 : F) * s ^ 10 - 20 * s ^ 9 + 172 * s ^ 8 - 836 * s ^ 7
+              + 2540 * s ^ 6 - 5024 * s ^ 5 + 6464 * s ^ 4 - 5104 * s ^ 3 + 2016 * s ^ 2
+              - 64 * s - 64) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (4 * (1 - (⅟(2 : F)) ^ 2 * s)) * s ^ 2 *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) ^ 3 := by rw [hBi, hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_five, muNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, show (-3 : ℤ) = -(3 : ℕ) from rfl,
+        hAi_neg, hBi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 8).mul_left_cancel
+      calc (2 : F) ^ 8 * (1 - s) = (4 - s) * (2 - 2 * s + s ^ 2) ^ 2 * (8 - 6 * s + s ^ 2) ^ 3 * s ^ 2 := by
+            linear_combination ((1 : F) * s ^ 10 - 20 * s ^ 9 + 172 * s ^ 8 - 836 * s ^ 7
+              + 2540 * s ^ 6 - 5024 * s ^ 5 + 6464 * s ^ 4 - 5104 * s ^ 3 + 2016 * s ^ 2
+              - 64 * s - 64) * hs
+        _ = (4 * (1 - (⅟(2 : F)) ^ 2 * s)) * (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (2 - 3 * ⅟(2 : F) * s + (⅟(2 : F)) ^ 2 * s ^ 2)) ^ 3 * s ^ 2 := by rw [hBi, hSi]
+        _ = _ := by ring
 
 /-- **The `μ` class is a Bloch class.** -/
 theorem muClass_mem_blochGroup {s : F} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :

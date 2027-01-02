@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:15:45.069349+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T15:15:10.475645+00:00",
   "computation": "qbeta-deformed-one-loop-parity",
   "scriptFile": "qbeta_deformed_one_loop_parity_probe.py",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "description": "Deformed Dimofte-Garoufalidis 1-loop invariant tau(u) of 4_1 along the Dehn-surgery branch, and its parity in u. VERDICT: tau(u) = e^u * tau_even(u) - the 1-loop channel carries a convention-irreducible odd factor e^u = M^2, so its odd part is exactly sinh(u) * tau_even(u): the first concrete geometric carrier with the bar-odd sinh structure. Even core: tau(u)/tau(0) = e^u(1 - u^2/3 - u^4/4 - 121u^6/1080 + O(u^8)). Validated: tau(0) = +-sqrt(-3)/2, A-polynomial residuals <= 3e-61 on the branch, Vol even, datum-independence. Geometric-exact data; no c_k proposed; nothing wired.",
   "precisionMetadata": {
     "compute_dps": 60
@@ -532,8 +532,8 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "c50e6959c5d7",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "scriptHash": "45aad0854812",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

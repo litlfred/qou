@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T23:28:12.117312+00:00",
-  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
-  "durationMs": 20,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T23:00:45.712885+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
+  "durationMs": 7,
   "computation": "lambda-scale-proof-step4-h4-remainder",
   "scriptFile": "lambda_scale_proof_step4_h4_remainder.py",
-  "scriptHash": "d06be487cbc3",
-  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+  "scriptHash": "b3d60035eacd",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

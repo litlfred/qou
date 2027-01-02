@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/volume-form-of-a-sum",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/volume-form-of-a-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "22d5e32e94db",
+          "ts": "1e8309c69f60",
+          "lean": "fd4bb126f43b",
+          "lean_statement": "916860cecfe3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8fe6070ed1b42c237eb10af51ebdf65845935be7",
+        "evidence": "Independent review agent, 2027-01-01, compared the statement and proof with volume_form_of_a_sum, Interleaving.lean and Laws.lean. Items 1 to 5 and each step of the proof agree, and it found no error in the mathematics. Item 6 claimed every pair of forms while the Lean conjunct covered one pair. The conjunct now quantifies over all pairs and was recompiled. Also changed after the review: a degree one form has no laws, the hypotheses of the two-strand paragraph (not in Lean) are stated, the swapped ends for the second form are said in the proof, and the cited skew polynomial form is called related, not an instance."
+      }
+    ]
+  }
+}

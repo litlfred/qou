@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/ihara-bass-formula",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/ihara-bass-formula"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "938a18d73561",
+          "ts": "2b4f28973361",
+          "lean": "361b70091435",
+          "lean_statement": "83f31c0286f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d98a51d67eb1e8eb02604c78af09f9ac991e109",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_bass_statement (MathlibExt/IharaBass/Basic.lean, sorry-free): conventions for A, D, J, B, hypotheses and both parts match; proof follows the Lean step for step. It found one imprecise sentence (Z defined as a walk generating function); fixed to the primitive-walk Euler product, marked as cited theorem; added R[u] base change and R[[u]] remark."
+      },
+      {
+        "field_hash": {
+          "md": "e47400c68dbb",
+          "ts": "2b4f28973361",
+          "lean": "c1e50fada852",
+          "lean_statement": "83f31c0286f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "99e7d439050b5de9c1e24b4e714fdb25cfaa4bd6",
+        "evidence": "The statement is unchanged and is ihara_bass_statement: item 1 for u with 1 - u^2 regular, item 2 for a reversal without fixed points, over every commutative ring. Only the commentary changed: that det(1 - uB)^-1 is the Ihara zeta function is no longer called unformalised, because it is ihara_euler_product."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "938a18d73561",
+          "ts": "2b4f28973361",
+          "lean": "361b70091435",
+          "lean_statement": "83f31c0286f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d98a51d67eb1e8eb02604c78af09f9ac991e109",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_bass_statement (MathlibExt/IharaBass/Basic.lean, sorry-free): conventions for A, D, J, B, hypotheses and both parts match; proof follows the Lean step for step. It found one imprecise sentence (Z defined as a walk generating function); fixed to the primitive-walk Euler product, marked as cited theorem; added R[u] base change and R[[u]] remark."
+      }
+    ]
+  }
+}

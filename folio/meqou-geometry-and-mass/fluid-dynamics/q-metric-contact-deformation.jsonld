@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-q-metric-contact-deformation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-metric-contact-deformation",
+  "kind": "remark",
+  "title": "$q$-deformation as a contact metric change (Miranda picture)",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-reeb-contact-universal-computer"
+  ],
+  "foreshadows": [
+    "papers/meqou-geometry-and-mass/blocks/def-ns-obstruction",
+    "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form",
+    "papers/meqou-geometry-and-mass/blocks/rem-hyperbolic-overlap-saturation",
+    "papers/meqou-geometry-and-mass/blocks/rem-townsend-biot-savart-strain",
+    "papers/meqou-geometry-and-mass/blocks/rem-q-ns-research-programme",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-ns-wellposedness"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-q-navier-stokes",
+  "cites": [
+    "references/cardona2021",
+    "references/etnyre-ghrist2000"
+  ],
+  "tags": [
+    "q-deformation",
+    "contact-geometry",
+    "metric-change",
+    "reeb",
+    "miranda",
+    "fluid-dynamics"
+  ],
+  "text": "q-metric-contact-deformation.md",
+  "provenance": "authored"
+}

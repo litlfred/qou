@@ -62,7 +62,11 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(30)
 HERE = _Path(__file__).resolve().parent
 q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+q0f = float(Q0)  # float64-ok: pyhecke_native FFI float64 argument
 H = q0 - 1 / q0
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))       # SAME E₀ as ρ_F / #4364
 
@@ -111,7 +115,7 @@ _S_Y = sum(_Y9.values())                             # Σ y_λ (= 0.0318, NOT 1)
 
 
 def _characters(word):
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke_native FFI word tuple
     cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
     return {tuple(s): mp.mpf(repr(chi)) for s, chi in cp}
 
@@ -137,7 +141,7 @@ def borromean_inter_word():
     word = []
     for _ in range(3):
         word += [(1.0, 0.0, g) for g in dA]
-        word += [(1.0, float(-H), g) for g in dB_inv]
+        word += [(1.0, float(-H), g) for g in dB_inv]  # float64-ok: pyhecke_native FFI word tuple
     return word
 
 
@@ -157,7 +161,7 @@ def _cluster(weight):
 def main() -> int:
     print("=" * 90)
     print("GENUINE geometric W_λ = d_q²/D² (Beasley–Witten / WRT(S³/2I)) re-weight — A=3 H₉")
-    print(f"  q₀={float(q0):.8f}  h={float(H):.6f}  E₀={float(E0):.6f} MeV")
+    print(f"  q₀={_df(q0):.8f}  h={_df(H):.6f}  E₀={_df(E0):.6f} MeV")
     print(f"  Σ y_λ = {mp.nstr(_S_Y,8)} (NOT 1)   Σ d_q²/[n]_q! = {mp.nstr(_S_RAW,10)} (sibling, NOT 1)"
           f"   Σ d_q²/D² = {mp.nstr(_S_GEOM,10)} (genuine → 1)")
     print(f"  D² = Σd_q² = {mp.nstr(_D2,8)}   [9]_q! = {mp.nstr(_QFACT9,8)}   "

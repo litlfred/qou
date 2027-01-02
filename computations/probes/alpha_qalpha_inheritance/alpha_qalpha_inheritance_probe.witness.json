@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:43:55.929397+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T02:36:40.675885+00:00",
+  "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
   "assertions": [
     {
       "name": "n_emitters_matches_scorecard",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 48,
   "computation": "alpha_qalpha_inheritance_probe",
   "scriptFile": "alpha_qalpha_inheritance_probe.py",
-  "scriptHash": "c27f17899026",
-  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
+  "scriptHash": "44243a5ba17d",
+  "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -74,12 +74,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

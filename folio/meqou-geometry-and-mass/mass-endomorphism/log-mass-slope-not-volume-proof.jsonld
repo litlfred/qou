@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-log-mass-slope-not-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:log-mass-slope-not-volume",
+  "kind": "proof",
+  "title": "Proof that the slope of the log-mass is not a volume over the squared Planck constant",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-log-mass-slope-not-volume",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero"
+  ],
+  "text": "log-mass-slope-not-volume-proof.md",
+  "provenance": "authored"
+}

@@ -212,7 +212,7 @@ def _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, 
     # 1e-6 tolerance (AGENTS.md §PROBES ARE NOT EXEMPT; bean qou-p77d).
     ab = fmt(mp.fabs(mp.fabs(qp0_ratio) - 1))
     wb.add_assertion("local_qpRatio_anchor_blind",
-                     computed=ab, expected=0.0, tolerance=1e-6,
+                     computed=ab, expected=0.0, tolerance="1e-06",
                      source="|qpRatio_p/qpRatio_m| - 1: the local scale-invariant "
                             "Φ_b quasi-period readout is anchor-independent (proved "
                             "in MonodromyDatumRigidity.qpRatio_solution_independent); "
@@ -239,7 +239,11 @@ def _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, 
         "does NOT compute A_ω (sibling-owned assembly); it excludes the one datum "
         "computable fit-free with in-repo Φ_b infra. No fit; no c_k."
         if ok else "INCONCLUSIVE — an assertion failed; inspect the readout."))
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Two-route cross-pin comparison across both proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(q_at(50), 50), "muon": mp.nstr(q_muon_at(50), 50)},
+    })
     print("\nwitness -> computations/qbeta/qbeta-c3-two-route-cross-pin.witness.json")
     return 0 if ok else 1
 

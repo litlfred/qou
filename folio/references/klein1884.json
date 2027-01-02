@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "klein1884",
+  "type": "book",
+  "title": "Vorlesungen über das Ikosaeder",
+  "author": [
+    {
+      "family": "Klein",
+      "given": "Felix"
+    }
+  ],
+  "publisher": "Birkhäuser Basel",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-0348-8594-2",
+  "note": "Checked against Crossref (doi:10.1007/978-3-0348-8594-2) on 2026-12-27: title, authors, publisher and year. Not ingested into library/. Crossref lists only the 1993 Birkhäuser reissue (ed. Slodowy); the 1884 year of the first edition is from the Lean comment."
+}

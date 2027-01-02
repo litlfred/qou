@@ -250,6 +250,20 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] False rigidity step (fibres do not determine a local system). At generic q, Rep(Ǧ_q) is braided rather than symmetric, so \"Aut^⊗(τ) recovers Ǧ_q\" and \"a point of LocSys_{Ǧ_q}\" need a stated quantum-group Tannaka theorem."
+      },
+      {
+        "field_hash": {
+          "md": "b102cffa736a",
+          "ts": "fb2ca912e821"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold verification (qou-au2d): prior da-non-sequitur objection (overclaiming global local-system rigidity and braided Tannaka reconstruction from a single fibre) was resolved in 7326b4092d5. The proof now strictly establishes single-fibre scalar matrix uniqueness c_V(x) in R from End_{Rep_q(G)}(M) = R on each basis vector v_j, with an explicit scope paragraph noting g >= 1 global variation across Bun_G(X) is outside this proposition."
       }
     ],
     "da-lean-narrative-divergence": [

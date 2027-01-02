@@ -86,6 +86,14 @@ class _NamedInputs:
         import mpmath
         return mpmath.mpf(self._value(name))
 
+    def str(self, name: str) -> "str":
+        """The digit string as published, for `mpf(...)` / `arb(...)` or a witness field."""
+        return self._value(name)
+
+    def uncertainty(self, name: str) -> str | None:
+        """The published standard uncertainty as a digit string, where the entry records one."""
+        return self._inputs[name].get("uncertainty")
+
     def names(self) -> list[str]:
         return sorted(self._inputs)
 

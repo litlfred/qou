@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-active-set-trace-concentration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:active-set-trace-concentration",
+  "kind": "proposition",
+  "title": "The trace of a braid on 3A strands is carried by the blocks with at most A rows",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-he4-two-row-dominance",
+    "papers/meqou-standard-model/blocks/def-two-row-stratum",
+    "papers/meqou-standard-model/blocks/def-atomic-braid"
+  ],
+  "tags": [
+    "active-set",
+    "trace-concentration",
+    "littlewood-richardson",
+    "kostka",
+    "wedderburn",
+    "he4"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ActiveSetTwoRows.trace_eq_sum_rows_le",
+  "text": "active-set-trace-concentration.md",
+  "provenance": "authored"
+}

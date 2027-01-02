@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-chiral-relations-leave-pion-decay-constant-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-relations-leave-pion-decay-constant-free",
+  "kind": "proposition",
+  "title": "The chiral relations leave the pion decay constant free",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-chiral-sum-rules-leave-rho-mass-free"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-chiral-relations-leave-pion-decay-constant-free"
+  ],
+  "cites": [
+    "references/goldberger-treiman1958",
+    "references/ericson-weise1988",
+    "references/gellmannoakesrenner1968",
+    "references/witten1979-u1",
+    "references/veneziano1979",
+    "references/gasser-leutwyler-1985",
+    "references/weinberg1967-sum-rules",
+    "references/kawarabayashi-suzuki1966",
+    "references/riazuddin-fayyazuddin1966"
+  ],
+  "tags": [
+    "eightfold-way",
+    "pion",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution",
+  "text": "chiral-relations-leave-pion-decay-constant-free.md",
+  "provenance": "authored"
+}

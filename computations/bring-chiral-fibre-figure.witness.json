@@ -1,20 +1,37 @@
 {
   "engine": "python",
-  "engineVersion": "numpy-2.4.6 matplotlib-3.10.9",
-  "computedAt": "2026-05-24T16:24:36.145184+00:00",
-  "commitSha": "7803866482cc12ccb8c2362a5411146b0f50f8de",
+  "engineVersion": "numpy-2.6.0 matplotlib-3.11.2",
+  "computedAt": "2027-01-01T15:47:43.809490+00:00",
+  "commitSha": "4b166673a9faecd30568b1af61c7e5fc7204640b",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 1979,
+  "durationMs": 1464,
   "computation": "bring-chiral-fibre-figure",
   "scriptFile": "bring_chiral_fibre_figure.py",
-  "scriptHash": "d69f21db359a",
-  "scriptCommitSha": "7803866482cc12ccb8c2362a5411146b0f50f8de",
+  "scriptHash": "f365adb12a22",
+  "scriptCommitSha": "eb401430a0a02eb5d73c443dd3670e95f7fc8507",
   "precisionMetadata": {
-    "compute_dps": 50,
-    "output_dps": 40,
-    "guard_digits": 10,
-    "truncation_bound": "1e-40"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.6.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native": "0.9.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
+  },
+  "invocation": {
+    "argv": [
+      "computations/bring_chiral_fibre_figure.py"
+    ],
+    "reproduce": "python3 -u computations/bring_chiral_fibre_figure.py"
   },
   "description": "Bring chiral fibre figures F3 (q→0, branch-point neighbourhood) and F4 (q=½, real-segment) per PR #1075 workplan Phase 1. Cubic X³+(z+1)X²+(z²+z+1)X+(z³+z²+z+1)=0 from Bring's invariant ring; sheets via numpy.roots; branch points via Newton-Raphson on the discriminant Δ(z) using the analytical derivative.",
   "parameters": {
@@ -22,7 +39,7 @@
     "bp_search_radius": 3.0,
     "bp_grid_size": 200,
     "bp_newton_iters": 50,
-    "f3_circle_radius": 0.15,
+    "f3_circle_radius": 0.1,
     "f3_n_samples": 200,
     "f4_z_min": -0.5,
     "f4_z_max": 1.5,
@@ -66,13 +83,13 @@
         0.10582958618826814,
         -0.9371389378389036
       ],
-      "circle_radius": 0.15,
+      "circle_radius": 0.1,
       "merging_pair": [
         0,
-        2
+        1
       ],
-      "isolated_sheet": 1,
-      "min_separation": 0.4888006416939999,
+      "isolated_sheet": 2,
+      "min_separation": 0.7889395790728224,
       "n_samples": 200,
       "svg_path": "figures/bring-fibre-q0.svg",
       "pdf_path": "figures/bring-fibre-q0.pdf"

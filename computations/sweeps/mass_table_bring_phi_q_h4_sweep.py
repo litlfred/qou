@@ -109,13 +109,15 @@ def main() -> int:
     print(f"linking_weight Family A      = {mp.nstr(lam_A, 15)}")
     print(f"linking_weight Bring + Fad h⁴ = {mp.nstr(lam_BF, 15)}")
     print()
-    print(f"m_p Family A                  = {float(m_p_A):.6f} MeV")
-    print(f"m_p Bring + Fad h⁴            = {float(m_p_BF):.6f} MeV")
-    print(f"m_p shift per proton          = {float(m_p_BF - m_p_A):+.6f} MeV")
+    from decimal import Decimal as _Dec
+    _df = lambda x: _Dec(mp.nstr(mp.mpf(x), 18))
+    print(f"m_p Family A                  = {_df(m_p_A):.6f} MeV")
+    print(f"m_p Bring + Fad h⁴            = {_df(m_p_BF):.6f} MeV")
+    print(f"m_p shift per proton          = {_df(m_p_BF - m_p_A):+.6f} MeV")
     print()
-    print(f"m_n Family A                  = {float(m_n_A):.6f} MeV")
-    print(f"m_n Bring + Fad h⁴            = {float(m_n_BF):.6f} MeV")
-    print(f"m_n shift per neutron         = {float(m_n_BF - m_n_A):+.6f} MeV")
+    print(f"m_n Family A                  = {_df(m_n_A):.6f} MeV")
+    print(f"m_n Bring + Fad h⁴            = {_df(m_n_BF):.6f} MeV")
+    print(f"m_n shift per neutron         = {_df(m_n_BF - m_n_A):+.6f} MeV")
     print()
 
     # ── Load production mass-table-comprehensive witness ────────
@@ -168,13 +170,14 @@ def main() -> int:
         if abs(err_BF) > 1e-15:
             improve_factor = abs(err_A) / abs(err_BF)
         else:
-            improve_factor = float('inf')
+            improve_factor = mp.inf
 
+        _imp_str = f"{_df(improve_factor):>7.1f}" if improve_factor != mp.inf else f"{_Dec('999999.9'):>7.1f}"
         print(f"{atom:<6} {Z:>3} {N:>3} {A:>4} "
-              f"{float(m_pred_A_mp):>14.6f} {float(m_pred_BF_mp):>14.6f} "
-              f"{float(m_codata_mp):>14.6f} "
-              f"{float(err_A) * 100:>9.4f}% {float(err_BF) * 100:>9.4f}% "
-              f"{float(improve_factor) if improve_factor != float('inf') else 1e6 - 0.1:>7.1f}×")
+              f"{_df(m_pred_A_mp):>14.6f} {_df(m_pred_BF_mp):>14.6f} "
+              f"{_df(m_codata_mp):>14.6f} "
+              f"{_df(err_A) * 100:>9.4f}% {_df(err_BF) * 100:>9.4f}% "
+              f"{_imp_str}×")
         out_rows.append({
             "atom": atom, "Z": Z, "N": N, "A": A,
             "m_FamilyA_MeV": mp.nstr(m_pred_A_mp, 18),
@@ -188,26 +191,26 @@ def main() -> int:
     # Summary
     if out_rows:
         avg_improve = sum(
-            float(r["improvement_factor"]) for r in out_rows
+            mp.mpf(r["improvement_factor"]) for r in out_rows
             if r["improvement_factor"] not in ("inf", "nan")
         ) / len(out_rows)
         max_improve = max(
-            float(r["improvement_factor"]) for r in out_rows
+            mp.mpf(r["improvement_factor"]) for r in out_rows
             if r["improvement_factor"] not in ("inf", "nan")
         )
         max_err_BF = max(
-            abs(float(r["err_Bring_compact q-dilog_h4_pct"])) for r in out_rows
+            abs(mp.mpf(r["err_Bring_compact q-dilog_h4_pct"])) for r in out_rows
         )
         max_err_A = max(
-            abs(float(r["err_FamilyA_pct"])) for r in out_rows
+            abs(mp.mpf(r["err_FamilyA_pct"])) for r in out_rows
         )
         print()
         print("=" * 80)
         print(f"SUMMARY across {len(out_rows)} isotopes:")
-        print(f"  max |err_FamilyA|       = {max_err_A:.4f} %  ({max_err_A * 1e4:.1f} ppm)")
-        print(f"  max |err_Bring+Fad h⁴|  = {max_err_BF:.4f} %  ({max_err_BF * 1e4:.1f} ppm)")
-        print(f"  avg improvement factor  = {avg_improve:.1f}×")
-        print(f"  max improvement factor  = {max_improve:.1f}×")
+        print(f"  max |err_FamilyA|       = {_df(max_err_A):.4f} %  ({_df(max_err_A * 10000):.1f} ppm)")
+        print(f"  max |err_Bring+Fad h⁴|  = {_df(max_err_BF):.4f} %  ({_df(max_err_BF * 10000):.1f} ppm)")
+        print(f"  avg improvement factor  = {_df(avg_improve):.1f}×")
+        print(f"  max improvement factor  = {_df(max_improve):.1f}×")
         print("=" * 80)
 
     # ── Witness ──────────────────────────────────────────────────
@@ -237,10 +240,10 @@ def main() -> int:
     if out_rows:
         w.add_data("summary", {
             "n_isotopes": len(out_rows),
-            "max_err_FamilyA_pct": f"{max_err_A:.10f}",
-            "max_err_Bring_compact q-dilog_h4_pct": f"{max_err_BF:.10f}",
-            "avg_improvement_factor": f"{avg_improve:.4f}",
-            "max_improvement_factor": f"{max_improve:.4f}",
+            "max_err_FamilyA_pct": f"{_df(max_err_A):.10f}",
+            "max_err_Bring_compact q-dilog_h4_pct": f"{_df(max_err_BF):.10f}",
+            "avg_improvement_factor": f"{_df(avg_improve):.4f}",
+            "max_improvement_factor": f"{_df(max_improve):.4f}",
         })
 
         w.add_assertion(
@@ -267,6 +270,11 @@ def _save_silent_witness(_wb):
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = __import__("q_parameter").Q_50_DIGIT_STR
+    _payload["q0AnchorReason"] = (
+        "sweeps Bring color-tube + compact-q-dilog h^4 candidate across proton-pinned Family A isotope mass table"
+    )
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

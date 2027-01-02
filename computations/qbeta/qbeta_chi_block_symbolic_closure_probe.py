@@ -282,7 +282,10 @@ def main() -> int:
         wb.add_data("difference", {str(k): str(sp.factor(v[2])) for k, v in diffs.items()})
         for name, passed, det in RESULTS:
             wb.add_assertion(name, "1" if passed else "0", "1", "0", source=det or None)
-        wb.save()
+        wb.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "Evaluates Q_beta chi-block symbolic closure at proton-pinned Q_50_DIGIT_STR.",
+        })
         print("witness written")
     except Exception as exc:  # pragma: no cover
         print(f"witness NOT written ({exc.__class__.__name__}: {exc})")

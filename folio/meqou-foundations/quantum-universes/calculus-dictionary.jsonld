@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-calculus-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:calculus-dictionary",
+  "kind": "remark",
+  "title": "Ordinary calculus as a transcription",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model",
+    "papers/meqou-foundations/blocks/prop-haar-integral-facts",
+    "papers/meqou-foundations/blocks/def-time-difference",
+    "papers/meqou-foundations/blocks/prop-time-difference-by-parts"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
+  "tags": [
+    "calculus",
+    "haar-integral",
+    "time-operator",
+    "pedagogy"
+  ],
+  "text": "calculus-dictionary.md",
+  "provenance": "authored"
+}

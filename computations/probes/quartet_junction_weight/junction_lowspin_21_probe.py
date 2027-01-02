@@ -22,4 +22,7 @@ res = {"J_over_b": tab, "J34_over_J24": mp.nstr(x1, 12), "J24_over_J22": mp.nstr
        "bracket_meets_0.25_0.45": bool(not (upper < mp.mpf("0.25") or lower > mp.mpf("0.45")))}
 print(json.dumps(res, indent=1, default=_j))
 out = {"probe": "quartet_junction_weight/lowspin_21", "prereg": "PREREGISTRATION-21.md @99bdabd69", "result": res}
-json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "junction-lowspin-21.witness.json"), "w"), indent=1, default=_j)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(HERE, "junction-lowspin-21.witness.json"), "w"), indent=1, default=_j)

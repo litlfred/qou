@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-observable-subcategory-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observable-subcategory-remark",
+  "kind": "remark",
+  "title": "Observability, complement and components of the observable subcategory",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-observable-subcategory"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-observable-subcategory",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "observable-subcategory-remark.md",
+  "provenance": "authored"
+}

@@ -196,7 +196,13 @@ def main() -> None:
         source=("Lengths 1..7 are enumerated in full; beyond that 4^L makes "
                 "enumeration infeasible and the result is a search, not a "
                 "proof."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "combinatorial braid-word crossing-cap enumeration for meson words; "
+            "never evaluates q0"
+        ),
+    })
 
     print(f"meson crossing cap: {MESON_CAP} (t-bar t = 7+7)\n")
     print(f"{'len':>4} {'tested':>8} {'max floor':>10}  mode")

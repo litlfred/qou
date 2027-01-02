@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-chain-ring-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chain-ring-comparison",
+  "kind": "remark",
+  "title": "Reading: the $\\mathrm{C}_6$ ring-closure barrier against observation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-chain-ring-linking-weights",
+    "papers/meqou-standard-model/blocks/rem-chain-ring-energy"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-chain-ring-linking-weights",
+  "tags": [
+    "comparison",
+    "experimental",
+    "theoretical",
+    "activation-energy",
+    "benzene",
+    "carbyne",
+    "ring-closure",
+    "substrate-parameter"
+  ],
+  "leanRef": "qou:QOU.Organic.benzene_weights",
+  "text": "chain-ring-comparison.md",
+  "leanSource": "chain-ring-comparison.lean",
+  "provenance": "authored"
+}

@@ -1,6 +1,21 @@
 {
  "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns, or an owner card admits an exploratory probe that runs outside production (the reason row says so).",
  "python": {
+  "computations/probes/shell_smoothing_box/large_nucleus_expansion.py": {
+   "*": "Diagnostic script: smooth part of the shell term as a large-nucleus expansion, with numerical levels, quadrature and a fit of two coefficients; feeds no predicted value or proof, only the table of a negative result. Owner card tap 2027-01-01 19:58:35Z \"Yes, admit it\", PR #22588."
+  },
+  "computations/probes/shell_smoothing_box/three_powers.py": {
+   "*": "Diagnostic script: shell term with the three growing powers removed and no smoothing number, with numerical levels, quadrature and a fitted curvature coefficient; feeds no predicted value or proof. Owner card tap 2027-01-01 20:28:33Z \"Yes, add it and admit the script\", PR #22588."
+  },
+  "computations/probes/shell_smoothing_box/hbar_expansion.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
+  "computations/probes/shell_smoothing_box/hbar_oscillator_check.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
+  "computations/probes/shell_smoothing_box/sensitivity.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
   "computations/probes/shell_term_from_levels/levels.py": {
    "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
   },
@@ -18,6 +33,9 @@
   },
   "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
    "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
+  },
+  "computations/deltalambda/rev_excess_off_triangular_limit_points_probe.py": {
+   "precision": "Exploratory probe (qou-fxym): eps(x) = -log(1 - q0^{-2x}) is a logarithm, so no exact form exists; values are lower bounds with smallest margin 0.019 above kappa against 60-dps arithmetic and bulk-independence 7e-37. Not used in the paper or Lean. Owner card tap 2026-12-26 16:06:19Z \"Admit it\", PR #19906."
   },
   "computations/mpf_context_dps_audit.py": {
    "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
@@ -940,6 +958,15 @@
   },
   "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
    "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+  },
+  "computations/probes/fine_structure_bound/error_formula_highprec.py": {
+   "*": "Checks an exact formula already proved in Lean (MathlibContrib SeriesRatio.ratio_error, ExpSum.order_n_error_exact): compares both sides with 50 digits on two solved lattices; feeds no value, paper text or proof."
+  },
+  "computations/probes/fine_structure_bound/observed_gap.py": {
+   "*": "Exploratory probe (qou-afb0): evaluates the two-sided observed-gap bound for a spinless strand in double precision, with a grid and a fit; feeds no predicted value, paper text or proof. Owner card tap 2026-12-29 22:23:22Z \"Admit both as exploratory\", PR #21618."
+  },
+  "computations/probes/fine_structure_bound/q0_numbers.py": {
+   "*": "Exploratory probe (qou-afb0): evaluates the error bounds at q0 for a spinless strand from sampled loops, so it cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-29 22:23:22Z \"Admit both as exploratory\", PR #21618."
   },
   "computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py": {
    "*": "Diagnostic probe (qou-g0n2): A(n) = Cov_Planch(ln H, sum c^2) for n up to 512 from the Borodin-Okounkov-Olshanski discrete Bessel kernel and the radius-n contour integral (math/9905032 eq. 1.10); the kernel entries are Bessel values, so they cannot be exact; ball arithmetic (python-flint acb) throughout, window and quadrature truncation checked by preregistered H0; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 14:18:35Z \"Allow it as a diagnostic\"."

@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The step scale of the bare beta shift: what additivity forces
 
-Bean qou-78fk, `conj:beta-transfer-matrix-per-quark-scale`: the bare shift is
+Bean qou-78fk, `def:beta-transfer-matrix-per-quark-scale`: the bare shift is
 `Q = c · |log_q (P_dau / P_par)|` with `3c = ħ_q m_e`, `ħ_q = 1 - q⁻¹`. No measured value appears here.
 
 An energy that adds along composition is a homomorphism `E` from braids to an additive group.

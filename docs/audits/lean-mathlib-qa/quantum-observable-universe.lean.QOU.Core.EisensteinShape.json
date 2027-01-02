@@ -1,0 +1,32 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/EisensteinShape.lean",
+  "verdicts": {
+    "inverse_one_sub": {
+      "hash": "caa8e8569395",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `NormedRing.inverse_one_sub` (Mathlib/Analysis/Normed/Ring/Units.lean:93); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    },
+    "mul_one_sub": {
+      "hash": "3f1745644401",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `mul_one_sub` (Mathlib/Algebra/Ring/Defs.lean:341); the statements differ: local `theorem mul_one_sub (h : w ^ 2 - w + 1 = 0) : w * (1 - w) = 1`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

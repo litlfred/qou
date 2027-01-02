@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 
 Stage C of the `N_⊙`-construction workplan
 (`docs/workplans/2026-06-12-n-odot-construction-scoping.md`) for
-[`conj:casimir-epsilon-vacuum`](../../../quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md).
+[`prop:casimir-epsilon-vacuum`](../../../quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md).
 
 Following `CasimirZetaPrefactor` (`qou-dk7p`), the geometric period `π` enters as a scalar
 symbol `p : ℝ`. The real-calculus force-per-area corollary (`force_per_area_of_functor`) lives in

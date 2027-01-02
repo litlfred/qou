@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-li6-derived-nf",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:li6-derived-nf",
+  "kind": "example",
+  "title": "Li-6: post-magic operator transition",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes",
+  "tags": [
+    "lithium",
+    "normal-form",
+    "derived",
+    "operator-transition",
+    "post-magic",
+    "open-shell"
+  ],
+  "text": "li6-derived-nf.md",
+  "provenance": "authored"
+}

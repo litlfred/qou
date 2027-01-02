@@ -6,6 +6,13 @@
     i.e. the transfer matrices T(1, d) of appendix-mass-binding-algorithms applied per crossing.
 Preregistration: PREREGISTRATION.md, addendum E7-E10. Exact sympy; no float, nothing fitted.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 from pathlib import Path
 
@@ -112,4 +119,4 @@ n_pass = sum(c["pass"] for c in out["checks"].values())
 print(f"\n{n_pass}/{len(out['checks'])} checks pass")
 out["q0Anchor"] = "independent"
 out["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
-Path(__file__).with_name("two-flavour-models.witness.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_name("two-flavour-models.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1))

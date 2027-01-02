@@ -1,18 +1,20 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T06:43:54.016071+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T10:21:12.274436+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "durationMs": 0,
   "computation": "bowtie-q-channel-projection-probe",
   "scriptFile": "bowtie_q_channel_projection_probe.py",
-  "scriptHash": "e6474e1c10b8",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "e4194327c44c",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.12",
@@ -59,5 +61,7 @@
     "bar-vs-isospin-involution",
     "delta-m-np-redirect",
     "item-1-closure"
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic SymPy H_n(q) bowtie channel projection over indeterminate q; never reads q0"
 }

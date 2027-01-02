@@ -193,7 +193,13 @@ def main() -> int:
     wb.add_assertion("normalised_readout_stabilisation_invariant", str(bool(n1)), "True")
     wb.add_assertion("canonical_family_parity_survives_normalisation", str(bool(n2)), "True")
     wb.add_assertion("no_normalisation_at_h_eq_one", str(bool(n3)), "True")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic sympy verification of writhe-normalised braid "
+            "readout invariance; no substrate q0 read"
+        ),
+    })
     print("\nwitness → gb-writhe-normalised-readout.witness.json")
     ok = n1 and n2 and n3
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

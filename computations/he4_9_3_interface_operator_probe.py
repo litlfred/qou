@@ -14,6 +14,10 @@ def _save_silent_witness(_wb, extra=None):
     )
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    from q_parameter import Q_50_DIGIT_STR as _Q50
+    _payload["q0Anchor"] = "proton"
+    _payload["q0AnchorReason"] = "evaluates 4He 9+3 interface operator at proton-pinned q0_mp"
+    _payload["q0Value"] = _Q50
     if extra:
         _payload.update(extra)
     if _out_path.exists():

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:09.903107+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 155,
+  "computedAt": "2027-01-01T23:23:53.157263+00:00",
+  "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
+  "durationMs": 183,
   "computation": "lambda-scale-rd-c4-pslq-search",
   "scriptFile": "lambda_scale_rd_c4_pslq_search.py",
-  "scriptHash": "699eca7be1ee",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "378f9be88f57",
+  "scriptCommitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 60,

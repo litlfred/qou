@@ -1,0 +1,122 @@
+# Accuracy scorecard sync: keep ACCURACY.md, the paper's introduction accuracy
+# dashboard (`folio/meqou-foundations/introduction/accuracy-dashboard.{md,ts}`),
+# and `computations/accuracy/accuracy-headlines.witness.json` automatically in
+# sync with upstream computation witnesses and scorecard templates.
+#
+# Runs hourly at :03 (if changed) — right before :13 `site-publish.yml` and
+# :43 `paper-pdf.yml` — so any newly merged witness updates the committed
+# scorecard and dashboard before the site and PDFs rebuild, while respecting
+# the repository's hourly-if-changed Actions billing policy.
+name: Accuracy scorecard sync
+
+on:
+  schedule:
+    - cron: "3 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read  # the `changed` job reads this workflow's earlier runs
+
+concurrency:
+  group: accuracy-scorecard-sync
+  cancel-in-progress: false
+
+jobs:
+  # Hourly, only when main moved and touched a watched path. A dispatch always runs.
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: accuracy-scorecard-sync.yml
+          PATHS: "^(computations/|scripts/generate-accuracy-scorecard\\.py$|scripts/templates/accuracy-scorecard\\.md\\.tmpl$|scripts/templates/accuracy-dashboard\\.md\\.tmpl$|ACCURACY\\.md$|folio/.*/introduction/accuracy-dashboard\\.|\\.github/workflows/accuracy-scorecard-sync\\.yml$)"
+        run: |
+          set -euo pipefail
+          say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?branch=main&status=completed&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].head_sha // \"\"")
+          [ -n "$last" ] || { say true "no earlier run: syncing"; exit 0; }
+          [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to sync"; exit 0; }
+          compare_json=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" 2>/dev/null) \
+            || { say true "cannot compare ${last:0:12}...${GITHUB_SHA:0:12}: syncing"; exit 0; }
+          non_sync=$(printf '%s' "$compare_json" | jq '[.commits[] | select((.commit.message | contains("[skip-accuracy-sync]")) | not)] | length')
+          if [ "$non_sync" -eq 0 ]; then
+            say false "main moved only via [skip-accuracy-sync] auto-sync commit(s): nothing to sync"
+            exit 0
+          fi
+          files=$(printf '%s' "$compare_json" | jq -r '.files[].filename')
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          if [ "$n" -ge 300 ] || printf '%s\n' "$files" | grep -Eq "$PATHS"; then
+            say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12} and touched watched scorecard paths"
+          else
+            say false "main moved, but none of $n changed file(s) is a watched scorecard path"
+          fi
+
+  sync:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install exact arithmetic stack
+        run: |
+          python3 -m pip install --upgrade --quiet pip
+          python3 -m pip install --no-cache-dir --quiet mpmath python-flint scipy
+          python3 -m pip install --no-deps --quiet -e tools/qou-substrate
+
+      - name: Regenerate & verify accuracy scorecard and dashboard
+        run: |
+          set -euo pipefail
+          python3 scripts/generate-accuracy-scorecard.py --write
+          python3 scripts/generate-accuracy-scorecard.py --check --qa-report
+          python3 scripts/generate-accuracy-scorecard.py --self-test
+
+      - name: Commit & push updated scorecard outputs if changed
+        run: |
+          set -euo pipefail
+          TARGETS=(
+            ACCURACY.md
+            folio/meqou-foundations/introduction/accuracy-dashboard.md
+            folio/meqou-foundations/introduction/accuracy-dashboard.ts
+            computations/accuracy/accuracy-headlines.witness.json
+          )
+          if git diff --quiet -- "${TARGETS[@]}"; then
+            echo "Scorecard outputs are already up to date with main."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "${TARGETS[@]}"
+          git commit -m "chore(accuracy): auto-sync ACCURACY.md and paper accuracy dashboard [skip-accuracy-sync]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed updated scorecard to main."
+              exit 0
+            fi
+            echo "::warning::push to main raced (attempt $attempt/3); rebasing and retrying"
+            git fetch origin main
+            git pull --rebase origin main
+            python3 scripts/generate-accuracy-scorecard.py --write
+            python3 scripts/generate-accuracy-scorecard.py --check --qa-report
+            if ! git diff --quiet -- "${TARGETS[@]}"; then
+              git add -- "${TARGETS[@]}"
+              git commit --amend --no-edit
+            fi
+          done
+          echo "::error::failed to push synced scorecard to main after 3 attempts"
+          exit 1

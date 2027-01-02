@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-primitive-eighth-root-hecke-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:primitive-eighth-root-hecke-order",
+  "kind": "proof",
+  "title": "Proof of prop:primitive-eighth-root-hecke-order",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-primitive-eighth-root-hecke-order"
+  ],
+  "tags": [
+    "habiro-ring",
+    "hecke-algebra",
+    "cyclotomic",
+    "roots-of-unity"
+  ],
+  "text": "primitive-eighth-root-hecke-order-proof.md",
+  "provenance": "authored"
+}

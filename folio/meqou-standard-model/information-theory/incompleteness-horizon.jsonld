@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-incompleteness-horizon",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:incompleteness-horizon",
+  "kind": "remark",
+  "title": "Incompleteness as degree-$0$ opacity: the Turing--Gödel--horizon triangle",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
+    "papers/meqou-geometry-and-mass/blocks/prop-flw-jones-wenzl-density",
+    "papers/meqou-standard-model/blocks/def-computational-horizon",
+    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
+  "cites": [
+    "references/goedel1931",
+    "references/turing1936",
+    "references/toffoli1980",
+    "references/bennett1973",
+    "references/hawking1975"
+  ],
+  "tags": [
+    "incompleteness",
+    "goedel",
+    "turing-completeness",
+    "computational-horizon",
+    "jet-horizon",
+    "black-hole",
+    "information-paradox",
+    "degree-0-opacity"
+  ],
+  "text": "incompleteness-horizon.md",
+  "provenance": "authored"
+}

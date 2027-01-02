@@ -1,6 +1,12 @@
 """Final edge-share derivation attempt: C1 parity, C2 classical-limit exponent. mpf/sympy only.
 Run: python3 -I final_attempt_probe.py"""
-import json, itertools
+import json, itertools, sys
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+if str(_HERE.parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+if str(_HERE.parents[1] / "substrate") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[1] / "substrate"))
 from qou_substrate.witness import _mpf_strict_json_default, q0_stamped
 import sympy as sp
 from mpmath import mpf, log, sqrt, eps
@@ -27,4 +33,6 @@ out = {"C1_exact_identities": C1, "q0": str(q0), "zD": str(z), "x_for_half": str
 out = q0_stamped(out, "proton")
 from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
 _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
-json.dump(out, open("final-attempt.witness.json", "w"), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+with (_HERE / "final-attempt.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(out, _wf, indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

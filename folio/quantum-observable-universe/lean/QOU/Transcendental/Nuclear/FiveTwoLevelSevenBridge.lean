@@ -1,5 +1,6 @@
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Core.FiveTwoLevelSevenBridge
+import QOU.Core.FiveTwoLevelSevenOrbit
 
 /-!
 # The level-7 bridge: the correction is `−π²`, and it is one `arg`
@@ -88,7 +89,7 @@ noncomputable def corr (y : ℝ) : ℝ :=
 the *same* configuration: `y ↦ −y` carries one cubic to the other, so the six
 arguments `extended_sum` uses are the level-7 roots and their negatives.
 `levelSeven_orbit_data` proves it over an ordered commutative ring, with inverse witnesses,
-in `QOU.Core.FiveTwoLevelSevenBridge`.
+in `QOU.Core.FiveTwoLevelSevenOrbit`.
 
 ### 4. Non-vacuity
 

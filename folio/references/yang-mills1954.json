@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yang-mills1954",
+  "type": "article-journal",
+  "title": "Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+  "author": [
+    {
+      "family": "Yang",
+      "given": "C. N."
+    },
+    {
+      "family": "Mills",
+      "given": "R. L."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "96",
+  "issue": "1",
+  "page": "191-195",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.96.191",
+  "URL": "https://doi.org/10.1103/PhysRev.96.191",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

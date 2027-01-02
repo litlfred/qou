@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:14:01.447623+00:00",
-  "commitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:15:08.065691+00:00",
+  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "assertions": [
     {
       "name": "EM trace-ratio identity h^2/(q dq9 dq10) = 1/(q[9]_q[10]_q)",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 49,
+  "durationMs": 5,
   "computation": "alpha-k-per-force-assembly",
   "scriptFile": "alpha_k_per_force_assembly.py",
-  "scriptHash": "32ac997b2fee",
-  "scriptCommitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
+  "scriptHash": "661469171dd1",
+  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,12 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

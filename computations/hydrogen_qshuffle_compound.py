@@ -114,7 +114,7 @@ def main() -> int:
         # q and z_mark already loaded above (gemini #687: no re-init).
         electron_vols = [q * z_mark]
         print(f"  WARNING: electron not in per-gen witness; using single-generator "
-              f"V̂_e = q·z ≈ {float(electron_vols[0]):.6f}")
+              f"V̂_e = q·z ≈ {mp.nstr(electron_vols[0], 8)}")
     else:
         electron_vols = [mpf(v["full"]) for v in by_atom["electron"]["wedderburn_vols"]]
 

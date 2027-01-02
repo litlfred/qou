@@ -6,8 +6,8 @@
     "script": "computations/qbeta/qbeta_imq_anchor_carrier_probe.py"
   },
   "witness": {
-    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-    "scriptHash": "6977928c185dbcb9"
+    "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+    "scriptHash": "192c7b01d0b020f2"
   },
   "inputs": {
     "S_proton": "-0.0395",
@@ -51,13 +51,13 @@
     "QOU.QBeta.fig8Trace_im_odd (#3600): sign S = sign Im(q)",
     "docs/audits/2026-07-25-c3-categorical-exclusion-capstone.md"
   ],
-  "generated": "2026-12-22T19:01:29.172529+00:00",
+  "generated": "2027-01-01T23:07:50.479266+00:00",
   "scriptFile": "qbeta_imq_anchor_carrier_probe.py",
-  "scriptHash": "6977928c185d",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "scriptHash": "192c7b01d0b0",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "engine": "python",
-  "computedAt": "2026-12-22T19:01:29.447243+00:00",
+  "computedAt": "2027-01-01T23:07:50.507508+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

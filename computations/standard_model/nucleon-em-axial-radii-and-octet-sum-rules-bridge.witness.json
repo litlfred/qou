@@ -1,0 +1,358 @@
+{
+  "engine": "mpmath+flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T14:22:16.252386+00:00",
+  "commitSha": "3d294e62956a3b0c4909f8143bc140b1a30a72c3",
+  "assertions": [
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "3.07235010777e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "100-dps mpmath vs 384-bit flint.arb across all 4 VMD arms, 4-Compton r_p, and all 8 octet charge radii"
+    },
+    {
+      "name": "weinberg_vmd_proton_radius_within_0_5pct_of_codata22",
+      "computed": "0.837818",
+      "expected": "0.84075",
+      "passed": true,
+      "tolerance": "0.004",
+      "source": "Bag-free Weinberg chiral VMD r_p = sqrt(9/m_rho^2 + 3 kappa_p/(2 m_p^2)) = 0.83782 fm (-0.35% vs CODATA-22 0.84075(64) fm)"
+    },
+    {
+      "name": "qou_4compton_proton_radius_within_1sigma_of_codata22",
+      "computed": "0.758812",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Pure QOU 4-Compton scale 4 hbarc / m_p = 0.841236 fm (+0.76 sigma vs CODATA-22 0.84075(64) fm)"
+    },
+    {
+      "name": "weinberg_vmd_proton_magnetic_radius_within_0_5sigma_of_pdg24",
+      "computed": "-0.374057",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Bag-free Weinberg chiral VMD r_M^p = 0.84127 fm (-0.37 sigma vs PDG 0.851(26) fm)"
+    },
+    {
+      "name": "two_pole_a1_nucleon_axial_radius_within_0_5sigma_of_pdg24",
+      "computed": "0.400965",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Bag-free two-pole (a_1(Weinberg) x m_p) axial radius r_A = 0.67802 fm (+0.40 sigma vs PDG 0.67(2) fm)"
+    },
+    {
+      "name": "octet_sigma_minus_charge_radius_within_1sigma_of_selex",
+      "computed": "-0.592176",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Zero-fit bag-free VMD+Foldy r_{Sigma-} = 0.7208 fm (-0.59 sigma vs SELEX/WA89 0.78(10) fm)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 543,
+  "computation": "nucleon-em-axial-radii-and-octet-sum-rules-bridge",
+  "scriptFile": "nucleon_em_axial_radii_and_octet_sum_rules_probe.py",
+  "scriptHash": "a371e4cd293b",
+  "scriptCommitSha": "3d294e62956a3b0c4909f8143bc140b1a30a72c3",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/nucleon_em_axial_radii_and_octet_sum_rules_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/nucleon_em_axial_radii_and_octet_sum_rules_probe.py"
+  },
+  "description": "85-dps dual-engine (mpmath + 384-bit flint.arb) certification of bag-free nucleon electromagnetic & axial radii (r_p, <r_n^2>, r_M^p, r_M^n, r_A) from QOU #21804 vector mesons + exact relativistic Foldy + Weinberg 2:3:4 hierarchy, plus exact SU(6) x SU(3) baryon octet charge-radius sum rules (selected = none, fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384
+  },
+  "data": {
+    "policy": {
+      "q0Anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384
+    },
+    "tier_classification": {
+      "tier1_exact_qou_algebra": [
+        "Model-independent Sachs-Dirac-Pauli-Foldy identities: 2 M^2 (r_E^2 - r_1^2) = 3 kappa hbarc^2 and unconditional neutron Foldy negativity (kappa_n < 0 => Foldy_n < 0)",
+        "Weinberg chiral VMD exact 2:3:4 cleared ratios (r_A^2 : r_1^2 : r_2^2 = 2 : 3 : 4) and unconditional 4-radius strict hierarchy r_A < r_1 < r_E^p < r_M^p < r_M^n whenever (1 + kappa_p) m_rho^2 < 2 m_p^2",
+        "Exact 216-dim SU(6) x SU(3) charged (pi, K) Goldstone cloud charge-radius weights (split into B' in 8 vs B' in 10) for all 8 octet baryons",
+        "Exact octet charge-radius sum rules: isospin Sigma+ + Sigma- = 2 Sigma0, SU(3) trace 3 sum = 8 (r_l - r_s), Coleman-Glashow (p-n)-(Sigma+-Sigma-)+(Xi0-Xi-) = 0 (with exact recoil defect 8((d_pi8-d_pi10)-(d_K8-d_K10))), neutral-baryon GMO 3 Lambda + Sigma0 = 2(n + Xi0), cloud-free strange isolation, and strict valence ordering |Xi-| < |Sigma-| < p < Sigma+"
+      ],
+      "tier2_effective_vmd_and_chiral_inputs": [
+        "Two-pole chiral VMD form factors (F_1 = rho x M_core, F_2 = rho^2, G_A = a_1 x M_core) fed by QOU #21804 vector masses (m_rho = 775.311 MeV, m_phi = 1024.49 MeV), Weinberg m_a1 = sqrt(2) m_rho = 1096.46 MeV, and exact relativistic Foldy (isolated in zero-instance NucleonChiralVMDFormFactorPremise)",
+        "Cutoff-free 1-loop BKM ChPT isovector Pauli & Dirac diagnostic comparing Borromean g_A = 1.26562 vs #21796 pure U_q(sl_2) g_A = 1.2591"
+      ]
+    },
+    "qou_upstream_scales_MeV": {
+      "m_p_85dps": "938.27208942732424736394",
+      "m_n_85dps": "939.5481788631634971547335",
+      "f_pi_hbar_q0_Mp_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "Lambda_chi_4pi_fpi_85dps": "1168.240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+      "m_rho_21804_85dps": "775.3109263744018565866497440164841966736033191246081180960827135573546539372839000647",
+      "m_rho_sigma_pdg24": "0.221419",
+      "m_phi_21804_85dps": "1024.49073000190897144646848158894793216695934375565867169285556142923811751895599161",
+      "m_a1_Weinberg_85dps": "1096.455227134727263134959050217358887122469621332712599060262849483102314599497601164",
+      "weinberg_hierarchy_margin_2Mp2_minus_mup_mrho2_MeV2": "81908.8478855"
+    },
+    "exact_foldy_and_4compton_benchmarks": {
+      "Foldy_p_fm2_85dps": "0.1189460203970193263273237307918007089378804264053591978133250218761245886003513690273",
+      "Foldy_n_fm2_85dps": "-0.1265758229671205842940514411816941959837817725557975466527395681173606910062709490265",
+      "Foldy_n_using_21747_ratio_fm2_85dps": "-0.1265776737851748666144740926738108078930287504595342418756318312385709277936930866641",
+      "intrinsic_Dirac_r1_n_sq_pdg_minus_Foldy_fm2": "0.0110758229671",
+      "QOU_4Compton_r_p_fm_85dps": "0.8412356399536037070597587414108462078291810194276453078729883838840215504585026222471",
+      "QOU_4Compton_r_p_sigma_codata22": "0.758812",
+      "axial_dipole_m_phi_fm_85dps": "0.6672200064832429852819672425533452831464744865459566929260955312901656226621040967372",
+      "axial_dipole_m_phi_sigma_pdg24": "-0.139"
+    },
+    "bag_free_chiral_vmd_arms": [
+      {
+        "arm_id": "weinberg_chiral_vmd_a1_core",
+        "tier": "Tier-2 bag-free Weinberg chiral VMD (2:3:4 exact ratios, zero bag radius)",
+        "core_scale_desc": "M_core = m_a1(Weinberg) = sqrt(2) m_rho (gives <r_1^2> = 9/m_rho^2, <r_2^2> = 12/m_rho^2, <r_A^2> = 6/m_rho^2)",
+        "M_core_MeV_85dps": "1096.455227134727263134959050217358887122469621332712599060262849483102314599497601164",
+        "r_E_p_fm_85dps": "0.8378182522729051357021923182295581861553046302980914683849758483841341008128413954578",
+        "r_E_p_rel_err_codata22_pct": "-0.348706",
+        "r_E_p_sigma_codata22": "-4.58086",
+        "r2_E_n_foldy_fm2_85dps": "-0.1265758229671205842940514411816941959837817725557975466527395681173606910062709490265",
+        "r2_E_n_rel_diff_pdg24_pct": "9.58946",
+        "r_M_p_fm_85dps": "0.8412745172857669695645549314373422456748933783616699395128413237046758743241654977984",
+        "r_M_p_sigma_pdg24": "-0.374057",
+        "r_M_n_fm_85dps": "0.8816601033993436371470651263417617627820714094883352489728606608379844899349639850417",
+        "r_M_n_sigma_pdg24": "1.96223",
+        "r_A_fm_85dps": "0.6234278378153085464280332655602260354036840701211167562650056968054787528996103009524",
+        "r_A_sigma_pdg24": "-2.32861",
+        "r_A_sigma_bernard": "-2.50424",
+        "four_radius_hierarchy_holds": true,
+        "flint_vs_mpmath_max_diff": "7.14367119551e-101"
+      },
+      {
+        "arm_id": "vmd_chiral_scale_Lambda_chi",
+        "tier": "Tier-2 bag-free VMD + chiral scale core (zero bag radius)",
+        "core_scale_desc": "M_core = Lambda_chi = 4 pi f_pi = 1168.24 MeV",
+        "M_core_MeV_85dps": "1168.240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+        "r_E_p_fm_85dps": "0.8238877180341170743806269115497979247768513569632193025710339496490833364522920175987",
+        "r_E_p_rel_err_codata22_pct": "-2.00562",
+        "r_E_p_sigma_codata22": "-26.3473",
+        "r2_E_n_foldy_fm2_85dps": "-0.1265758229671205842940514411816941959837817725557975466527395681173606910062709490265",
+        "r2_E_n_rel_diff_pdg24_pct": "9.58946",
+        "r_M_p_fm_85dps": "0.8363338664074818882542593404543439742043121610870579439445791827696463388316529658163",
+        "r_M_p_sigma_pdg24": "-0.564082",
+        "r_M_n_fm_85dps": "0.8816601033993436371470651263417617627820714094883352489728606608379844899349639850417",
+        "r_M_n_sigma_pdg24": "1.96223",
+        "r_A_fm_85dps": "0.604577387146517535351804290265054574004190020470246899062942541347156251299917919728",
+        "r_A_sigma_pdg24": "-3.27113",
+        "r_A_sigma_bernard": "-3.61309",
+        "four_radius_hierarchy_holds": true,
+        "flint_vs_mpmath_max_diff": "7.14367119551e-101"
+      },
+      {
+        "arm_id": "vmd_phi_core",
+        "tier": "Tier-2 bag-free VMD + strange-vector core (zero bag radius)",
+        "core_scale_desc": "M_core = m_phi (#21804 GMO) = 1024.49 MeV",
+        "M_core_MeV_85dps": "1024.49073000190897144646848158894793216695934375565867169285556142923811751895599161",
+        "r_E_p_fm_85dps": "0.8545171489711832511285042965005183620938274685062340267617027442746253238714326532175",
+        "r_E_p_rel_err_codata22_pct": "1.63748",
+        "r_E_p_sigma_codata22": "21.5112",
+        "r2_E_n_foldy_fm2_85dps": "-0.1265758229671205842940514411816941959837817725557975466527395681173606910062709490265",
+        "r2_E_n_rel_diff_pdg24_pct": "9.58946",
+        "r_M_p_fm_85dps": "0.8472671166794381797379687720354180757819003997795717160256601598660500762162305670376",
+        "r_M_p_sigma_pdg24": "-0.143572",
+        "r_M_n_fm_85dps": "0.8816601033993436371470651263417617627820714094883352489728606608379844899349639850417",
+        "r_M_n_sigma_pdg24": "1.96223",
+        "r_A_fm_85dps": "0.6456952864992005918302922407026840299637014062612935955474557317979569293161933488439",
+        "r_A_sigma_pdg24": "-1.21524",
+        "r_A_sigma_bernard": "-1.19439",
+        "four_radius_hierarchy_holds": false,
+        "flint_vs_mpmath_max_diff": "7.14367119551e-101"
+      },
+      {
+        "arm_id": "vmd_nucleon_core",
+        "tier": "Tier-2 bag-free VMD + nucleon-mass core (zero bag radius)",
+        "core_scale_desc": "M_core = m_p (proton mass) = 938.27 MeV",
+        "M_core_MeV_85dps": "938.27208942732424736394",
+        "r_E_p_fm_85dps": "0.8791969717208686574619605766877891657287551983031026737948760989939874735509464045314",
+        "r_E_p_rel_err_codata22_pct": "4.57294",
+        "r_E_p_sigma_codata22": "60.0734",
+        "r2_E_n_foldy_fm2_85dps": "-0.1265758229671205842940514411816941959837817725557975466527395681173606910062709490265",
+        "r2_E_n_rel_diff_pdg24_pct": "9.58946",
+        "r_M_p_fm_85dps": "0.8562605008566628406413240515226289086360343944879761757931858857371738869485083621024",
+        "r_M_p_sigma_pdg24": "0.202327",
+        "r_M_n_fm_85dps": "0.8816601033993436371470651263417617627820714094883352489728606608379844899349639850417",
+        "r_M_n_sigma_pdg24": "1.96223",
+        "r_A_fm_85dps": "0.6780192919118092962933921915145317129600628428844931647760766262284603706056982488926",
+        "r_A_sigma_pdg24": "0.400965",
+        "r_A_sigma_bernard": "0.707017",
+        "four_radius_hierarchy_holds": false,
+        "flint_vs_mpmath_max_diff": "7.14367119551e-101"
+      }
+    ],
+    "bkm_chpt_diagnostic": {
+      "g_A_Bor": {
+        "g_A": "1.26562077928",
+        "BKM_1over_mpi_sqrt_r2V_fm": "0.721966290475",
+        "BKM_1loop_VMD_r_E_p_fm": "0.879841849528"
+      },
+      "g_A_Uq_21796": {
+        "g_A": "1.2591",
+        "BKM_1over_mpi_sqrt_r2V_fm": "0.718246548431",
+        "BKM_1loop_VMD_r_E_p_fm": "0.878486575878"
+      }
+    },
+    "su6_su3_octet_charge_radius_weights": {
+      "p": {
+        "pi_8": "25/3",
+        "pi_10": "-16/3",
+        "pi_tot": "3",
+        "K_8": "14/3",
+        "K_10": "4/3",
+        "K_tot": "6"
+      },
+      "n": {
+        "pi_8": "-25/3",
+        "pi_10": "16/3",
+        "pi_tot": "-3",
+        "K_8": "1/3",
+        "K_10": "8/3",
+        "K_tot": "3"
+      },
+      "Lambda": {
+        "pi_8": "0",
+        "pi_10": "0",
+        "pi_tot": "0",
+        "K_8": "-4",
+        "K_10": "4",
+        "K_tot": "0"
+      },
+      "Sigma+": {
+        "pi_8": "14/3",
+        "pi_10": "4/3",
+        "pi_tot": "6",
+        "K_8": "25/3",
+        "K_10": "-16/3",
+        "K_tot": "3"
+      },
+      "Sigma0": {
+        "pi_8": "0",
+        "pi_10": "0",
+        "pi_tot": "0",
+        "K_8": "4",
+        "K_10": "-4",
+        "K_tot": "0"
+      },
+      "Sigma-": {
+        "pi_8": "-14/3",
+        "pi_10": "-4/3",
+        "pi_tot": "-6",
+        "K_8": "-1/3",
+        "K_10": "-8/3",
+        "K_tot": "-3"
+      },
+      "Xi0": {
+        "pi_8": "1/3",
+        "pi_10": "8/3",
+        "pi_tot": "3",
+        "K_8": "-25/3",
+        "K_10": "16/3",
+        "K_tot": "-3"
+      },
+      "Xi-": {
+        "pi_8": "-1/3",
+        "pi_10": "-8/3",
+        "pi_tot": "-3",
+        "K_8": "-14/3",
+        "K_10": "-4/3",
+        "K_tot": "-6"
+      }
+    },
+    "zero_fit_octet_charge_radii_Weinberg_VMD_plus_Foldy": {
+      "r_l_sq_9_over_mrho2_fm2_85dps": "0.5829934034446059852588206035546636438738505527090854640959886131998133096668054188278",
+      "r_s_sq_VMD_scaled_fm2_85dps": "0.3338869027886241084840809800205404494667691476379717888254740961489317136590223817715",
+      "baryons": {
+        "p": {
+          "r1_sq_fm2_85dps": "0.5829934034446059852588206035546636438738505527090854640959886131998133096668054188278",
+          "foldy_fm2_85dps": "0.1189460203970193263273237307918007089378804264053591978133250218761245886003513690273",
+          "rE_sq_fm2_85dps": "0.7019394238416253115861443343464643528117309791144446619093136350759378982671567878551",
+          "abs_rE_fm": "0.837818252273"
+        },
+        "n": {
+          "r1_sq_fm2_85dps": "0.0",
+          "foldy_fm2_85dps": "-0.126747971400758407728330506632532677592371106415342169020193771038450124182368028172",
+          "rE_sq_fm2_85dps": "-0.126747971400758407728330506632532677592371106415342169020193771038450124182368028172",
+          "abs_rE_fm": "0.356016813368"
+        },
+        "Lambda": {
+          "r1_sq_fm2_85dps": "0.08303550021866062559157987451137439813569380169037122509017150568362719866926101235208",
+          "foldy_fm2_85dps": "-0.03420228019554731614077527223998676756765708037999471637588327741449926673918176176348",
+          "rE_sq_fm2_85dps": "0.0488332200231133094508046022713876305680367213103765087142882282691279319300792505886",
+          "abs_rE_fm": "0.220982397541"
+        },
+        "Sigma+": {
+          "r1_sq_fm2_85dps": "0.6660289036632666108504004780660380420095443543994566891861601188834405083360664311798",
+          "foldy_fm2_85dps": "0.08735858093912151460801792155024547271858498394674606098417150802324495146673638844781",
+          "rE_sq_fm2_85dps": "0.7533874846023881254584183996162835147281293383462027501703316269066854598028028196277",
+          "abs_rE_fm": "0.86797896553"
+        },
+        "Sigma0": {
+          "r1_sq_fm2_85dps": "0.08303550021866062559157987451137439813569380169037122509017150568362719866926101235208",
+          "foldy_fm2_85dps": "0.0338742742348559334860379567785295985661938927681319569882156188081656275430827608301",
+          "rE_sq_fm2_85dps": "0.1169097744535165590776178312899039967018876944585031820783871244917928262123437731822",
+          "abs_rE_fm": "0.341920713695"
+        },
+        "Sigma-": {
+          "r1_sq_fm2_85dps": "-0.4999579032259453596672407290432892457381567510187142390058171075161861109975444064757",
+          "foldy_fm2_85dps": "-0.01956929370803597135988371313447076738097566463775168350786220734113476854852191696204",
+          "rE_sq_fm2_85dps": "-0.5195271969339813310271244421777600131191324156564659225136793148573208795460663234377",
+          "abs_rE_fm": "0.720782350598"
+        },
+        "Xi0": {
+          "r1_sq_fm2_85dps": "0.1660710004373212511831597490227487962713876033807424501803430113672543973385220247042",
+          "foldy_fm2_85dps": "-0.05917876545681653451187829222138195249864640873196017002932054476668737416453886652625",
+          "rE_sq_fm2_85dps": "0.1068922349805047166712814568013668437727411946487822801510224666005670231739831581779",
+          "abs_rE_fm": "0.326943779541"
+        },
+        "Xi-": {
+          "r1_sq_fm2_85dps": "-0.4169224030072847340756608545319148476024629493283430139156456018325589123282833941236",
+          "foldy_fm2_85dps": "0.002773700885240035442781559763017801465685311989144463336262709503121466107290449228403",
+          "rE_sq_fm2_85dps": "-0.4141487021220446986328792947688970461367776373391985505793828923294374462209929448952",
+          "abs_rE_fm": "0.643543861848"
+        }
+      },
+      "Sigma_minus_sigma_selex": "-0.592176",
+      "magnitude_ordering_XiM_lt_SigmaM_lt_p_lt_SigmaP": true
+    },
+    "global_flint_vs_mpmath_max_diff": "3.07235010777e-97",
+    "runtime_seconds": "4.09228"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

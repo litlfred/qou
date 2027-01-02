@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-generic-qou-discrete-symmetry-cpt-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-qou-discrete-symmetry-cpt-exhaustion",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion"
+  ],
+  "tags": [
+    "discrete-symmetry",
+    "cpt",
+    "central-inversion",
+    "proof"
+  ],
+  "text": "generic-qou-discrete-symmetry-cpt-exhaustion-proof.md",
+  "provenance": "authored"
+}

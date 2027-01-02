@@ -12,7 +12,7 @@ import QOU.MathlibExt.RiemannHurwitz.KleinCurve
 The coordinates are given by a circulant matrix with entries `a = 1 + w + w³ + w⁴`, `b = w² + w³`
 and `1`. The equation is then an identity modulo `1 + w + ⋯ + w⁶`, and the matrix is invertible.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2 (Klein's curve is not listed apart there,
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2 (Klein's curve is not listed apart there,
    because it is a member of the family).
 -/
 

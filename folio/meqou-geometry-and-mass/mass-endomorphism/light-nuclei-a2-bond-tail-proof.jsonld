@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-light-nuclei-a2-bond-tail",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:light-nuclei-a2-bond-tail",
+  "kind": "proof",
+  "title": "Proof of the $A = 2$ bond-tail traces",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-light-nuclei-a2-bond-tail",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-recursive-reducer",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "text": "light-nuclei-a2-bond-tail-proof.md",
+  "provenance": "authored"
+}

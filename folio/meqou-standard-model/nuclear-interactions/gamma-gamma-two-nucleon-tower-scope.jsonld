@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-gamma-gamma-two-nucleon-tower-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gamma-gamma-two-nucleon-tower-scope",
+  "kind": "remark",
+  "title": "Structural consequences and open boundaries across the $H_{12} \\to H_6 \\to H_3$ pair-creation ladder",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-gamma-gamma-two-nucleon-tower-vertex",
+    "papers/meqou-foundations/blocks/def-braid-group",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/prop-borromean-two-photon-factorisation",
+    "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-gamma-gamma-two-nucleon-tower-vertex",
+  "cites": [
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "pair-production",
+    "two-photon",
+    "hecke-tower",
+    "two-nucleon",
+    "open-problem"
+  ],
+  "text": "gamma-gamma-two-nucleon-tower-scope.md",
+  "provenance": "authored"
+}

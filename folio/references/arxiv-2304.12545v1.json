@@ -15,7 +15,7 @@
     ]
   },
   "type": "article",
-  "title": "HYPERBOLIC 3-MANIFOLDS, THE BLOCH GROUP, AND THE WORK OF WALTER NEUMANN",
+  "title": "Hyperbolic 3-manifolds, the Bloch group, and the work of Walter Neumann",
   "author": [
     {
       "family": "Garoufalidis",
@@ -34,5 +34,7 @@
     ]
   },
   "URL": "https://arxiv.org/abs/2304.12545",
-  "note": "PDF library/arxiv-2304.12545v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "PDF library/arxiv-2304.12545v1/ — published in Celebratio Mathematica (Walter D. Neumann volume, 2023); arXiv:2304.12545, DataCite DOI 10.48550/arXiv.2304.12545.",
+  "container-title": "Celebratio Mathematica",
+  "DOI": "10.48550/arXiv.2304.12545"
 }

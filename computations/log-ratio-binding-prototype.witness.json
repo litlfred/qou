@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:12:42.857057+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T10:21:09.597340+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "assertions": [
     {
       "name": "logratio_form_within_3x_everywhere",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 49,
+  "durationMs": 33,
   "computation": "log-ratio-binding-prototype",
   "scriptFile": "log_ratio_binding_prototype.py",
-  "scriptHash": "e73c2f898a15",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "4189edf1d619",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -233,12 +233,14 @@
     "upstream_witness_hashes": [
       {
         "path": "binding-canonical.witness.json",
-        "sha256": "dfdb8ba9f64dbd8edf4350177f14b2604c9f1cae0ee0026a125165d0ff1e3425",
-        "size_bytes": 8532,
-        "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
-        "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-        "computedAt": "2026-12-22T22:11:12.588910+00:00"
+        "sha256": "e31b83da29a141667826a8b4cf942018f32fc364b2dda2c0a27333c53c36b75d",
+        "size_bytes": 8533,
+        "commitSha": "1f19ad09f4e6aa1da2c3b892e3be88c2dcf38521",
+        "scriptCommitSha": "a3db1b01f2fa03eaad2d90e40099a94e8f50ed5e",
+        "computedAt": "2026-12-22T22:55:16.566497+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

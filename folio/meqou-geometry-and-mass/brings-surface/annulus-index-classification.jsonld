@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-annulus-index-classification",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:annulus-index-classification",
+  "kind": "proposition",
+  "title": "Classification of two-component links with an unknotted component by the orientation-annulus index",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-orientation-annulus-index"
+  ],
+  "tags": [
+    "generation",
+    "two-component-link",
+    "annulus",
+    "torus-link",
+    "three-braid"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.annulusIndex_classification",
+  "text": "annulus-index-classification.md",
+  "provenance": "authored"
+}

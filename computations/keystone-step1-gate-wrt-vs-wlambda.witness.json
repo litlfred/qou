@@ -260,5 +260,15 @@
         1
       ]
     }
-  ]
+  ],
+  "scriptFile": "docs/audits/scripts/keystone_step1_gate_wrt_vs_wlambda.py",
+  "scriptHash": "7eb8120369c0",
+  "scriptCommitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "commitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "engine": "mpmath",
+  "computedAt": "2026-12-31T15:29:33.643811+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.3.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

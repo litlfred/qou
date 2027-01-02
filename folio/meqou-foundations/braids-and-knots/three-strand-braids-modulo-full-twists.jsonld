@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-three-strand-braids-modulo-full-twists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-strand-braids-modulo-full-twists",
+  "kind": "proposition",
+  "title": "Three-strand braids modulo the square of the full twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-three-strand-braids-modulo-full-twists"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "braid-group",
+    "modular-group",
+    "conjugacy"
+  ],
+  "leanRef": "qou:QOU.Mass.BorromeanWordForcing.kernelIsDeltaFour",
+  "text": "three-strand-braids-modulo-full-twists.md",
+  "provenance": "authored"
+}

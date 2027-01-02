@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lamb-literature-cut-moment",
+  "kind": "proposition",
+  "title": "The moment of the literature cut of the electron factor",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-lamb-literature-cut-moment"
+  ],
+  "cites": [
+    "references/eides-grotch-shelyuto2001-light-hydrogenlike"
+  ],
+  "tags": [
+    "lamb-shift",
+    "hydrogen",
+    "radiative-shifts",
+    "real-states",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LambSelfEnergyRealState.literatureCutMoment_assembly",
+  "text": "lamb-literature-cut-moment.md",
+  "provenance": "authored"
+}

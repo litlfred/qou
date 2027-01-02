@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-type-b-fold-not-parity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:type-b-fold-not-parity",
+  "kind": "proposition",
+  "title": "The diagram fold of the Hecke algebra cannot take the place of parity in CPT",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup",
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
+    "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
+    "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
+    "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-type-b-fold-not-parity"
+  ],
+  "cites": [
+    "references/lusztig2003"
+  ],
+  "tags": [
+    "type-b-folding",
+    "cpt",
+    "parity",
+    "hecke-algebra",
+    "chirality",
+    "negative-result"
+  ],
+  "leanRef": "qou:QOU.QuarkState.TypeBFoldNotParity.fold_composite_ne_cpt",
+  "text": "type-b-fold-not-parity.md",
+  "leanSource": "type-b-fold-not-parity.lean",
+  "provenance": "authored"
+}

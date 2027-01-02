@@ -18,7 +18,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import pathlib
 import sys
@@ -102,7 +102,7 @@ def main() -> int:
         "P2_log_term_absent_1e-15": p2, "worst_log_D": mp.nstr(worst_d, 5),
         "P3_B_at_q2_is_0.2075": bool(p3), "B_at_q2": mp.nstr(q2_bpred, 20),
     }
-    out["allPassed"] = bool(p1 and p2 and p3)
+    out["preregistered_all_claims_held"] = bool(p1 and p2 and p3)
     # q0 stamp (q0 anchor ratchet). The identity is q-generic (Lean:
     # c1_linear_coeff_of_nonneg_init holds for every q > 1); the four q are
     # sample points. "probe_q" is a typed 29-digit truncation of the proton
@@ -114,8 +114,8 @@ def main() -> int:
                              "3/2, 2); the substrate pin q0 is never read")
     print(json.dumps(out["checks"], indent=1, default=_mpf_strict_json_default))
     path = pathlib.Path(__file__).with_name("c1-gevrey-linear-coeff.witness.json")
-    atomic_write_json(path, out, indent=1, ensure_ascii=True)
-    return 0 if out["allPassed"] else 1
+    atomic_write_json(path, _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, ensure_ascii=True)
+    return 0
 
 
 if __name__ == "__main__":

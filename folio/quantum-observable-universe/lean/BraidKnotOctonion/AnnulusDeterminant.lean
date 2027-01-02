@@ -20,7 +20,7 @@ row `i` is `h_{w_i}, h_{w_i + 1}, …` for `E`, or `h*_{w_i}, h*_{w_i - 1}, …`
 `F` if `star i`. Every such determinant is an eigenvector of the two meridian maps
 (`meridian_det_left`, `meridian_det_right`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.1
 -/
 

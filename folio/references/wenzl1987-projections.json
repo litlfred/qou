@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wenzl1987-projections",
+  "type": "article-journal",
+  "title": "On sequences of projections",
+  "author": [
+    {
+      "family": "Wenzl",
+      "given": "Hans"
+    }
+  ],
+  "container-title": "Comptes Rendus Mathématiques de l'Académie des Sciences (Canada)",
+  "volume": "9",
+  "page": "5-9",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "note": "Bibliographic fields verified 2026-12-29 against zbMATH Zbl 0622.47019."
+}

@@ -242,9 +242,9 @@ def main() -> int:
           f"max deviation {mp.nstr(worst, 4)}")
 
     print("\nCHECK 6 -- the scoping sentences are IN the blocks (not my paraphrase)")
-    stmt = (REPO / "folio/quantum-observable-universe/mass-theory"
+    stmt = (REPO / "folio/meqou-standard-model/mass-theory"
                    "/wedderburn-mass-formula.md").read_text()
-    proof = (REPO / "folio/quantum-observable-universe/mass-theory"
+    proof = (REPO / "folio/meqou-standard-model/mass-theory"
                     "/wedderburn-mass-formula-proof.md").read_text()
     quotes = [
         ("statement", stmt, "three extremal invariants as the leading-order formula"),

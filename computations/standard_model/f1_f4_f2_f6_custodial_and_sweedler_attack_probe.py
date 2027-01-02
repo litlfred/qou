@@ -15,11 +15,18 @@ F-Table Deep Frontier Attack #10 (`F1`, `F4`, `F2`, `F6`):
      `0.6344 dex`/rung, `s^{-4} = 344.9 > 256`), exact `2:1` geometric-mean lock `M(7)^2 = M_Z M(14)`,
      simultaneous E871 (`K_L -> mu e`) + Higgs-stability/custodial-LR double-window uniqueness of
      `(k_4C, k_R) = (7, 14)`, and 3-scale `(M_Z, M_4C, M_R, M_U)` `N_g`-invariant custodial LR
-     unification certifying `|log10(M_R^(1110) / Lambda_inst^3L)| = 0.0065 dex`.
+     unification. The coincidence `|log10(M_R^(1110) / Lambda_inst^3L)| < 0.01 dex` held
+     (0.00717 dex) only at the superseded `sin^2 theta_W = 0.23122`; at PDG 2024 (0.23129,
+     `M_Z = 91.1880`) it is 0.0195 dex, so the double-window uniqueness of `(7, 14)` is not
+     certified by this route. Recorded as a scope-(a) negative (owner ruling 2026-12-29); the
+     0.01-dex threshold is not retuned.
 
 Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `q0Anchor = "proton"`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import os
@@ -70,9 +77,9 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "pdg2024_G_F_unc_GeV_m2": "6e-12",
     "pdg2024_m_H_GeV": "125.20",
     "pdg2024_m_H_unc_GeV": "0.11",
-    "pdg2024_M_Z_GeV": "91.1876",
+    "pdg2024_M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "pdg2024_alpha_em_inv_MZ": "127.951",
-    "pdg2024_sin2_theta_W_MZ": "0.23122",
+    "pdg2024_sin2_theta_W_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_alpha_s_MZ": "0.1180",
     "bnl_e871_KL_mue_M4C_conservative_GeV": "1.5e6",
     "valencia_willenbrock_e871_M4C_GeV": "2.35e6",
@@ -360,15 +367,19 @@ def main() -> None:
         gap_k15_mr = log10_M15 - log10_MR_1110
         gap_k14_lam = log10_M14 - log10_Lam_3L
 
-        double_window_unique_ok = bool(
+        double_window_structural_ok = bool(
             flint.arb(4) * q0 * q0 < flint.arb(5)
             and M_map[6] < M_E871_cons
             and M_E871_vw < M_map[7]
             and M_map[13] < flint.arb(10) ** log10_MR_1110
             and abs(gap_k14_mr) < abs(gap_k13_mr)
             and abs(gap_k14_mr) < abs(gap_k15_mr)
-            and coincidence_dex < flint.arb("0.01")
         )
+        # Scope-(a) negative (owner ruling 2026-12-29, "Record them as negatives"):
+        # the 0.01-dex coincidence clause held only at the superseded
+        # sin^2 theta_W = 0.23122 (0.00717 dex). Threshold NOT retuned.
+        coincidence_within_0p01 = bool(coincidence_dex < flint.arb("0.01"))
+        double_window_unique_ok = bool(double_window_structural_ok and coincidence_within_0p01)
 
     # Strip private arb keys before serializing
     for cell_d in (cell_1100, cell_1110, cell_1101):
@@ -441,11 +452,23 @@ def main() -> None:
                 "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_sweedler_geometric_mean_and_e871_quartic_jump",
             },
             {
-                "name": "f2_f6_double_window_unique_pair_7_14_and_coincidence",
-                "computed": "1" if double_window_unique_ok else "0",
+                "name": "f2_f6_double_window_structural_clauses_7_14",
+                "computed": "1" if double_window_structural_ok else "0",
                 "expected": "1",
                 "tolerance": "0",
-                "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_f6_unique_integer_rung_pair_7_14",
+                "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_f6_unique_integer_rung_pair_7_14 (window clauses without the 0.01-dex coincidence)",
+            },
+            {
+                "name": "f2_f6_coincidence_0p01_dex_fails_at_pdg2024_scope_a_negative",
+                "computed": "1" if not coincidence_within_0p01 else "0",
+                "expected": "1",
+                "tolerance": "0",
+                "source": (
+                    "Scope-(a) negative: |log10 M_R(1110) - log10 Lambda_inst^3L| < 0.01 dex held only at the "
+                    "superseded sin^2 theta_W = 0.23122 (0.00717 dex); at PDG 2024 it is "
+                    f"{_arb_str(coincidence_dex, 6)} dex, so the (7, 14) pair is not certified by this route "
+                    "(threshold not retuned)"
+                ),
             },
             {
                 "name": "f6_three_scale_custodial_tuv_formula_residual_85dps",
@@ -524,7 +547,20 @@ def main() -> None:
                 "k15_minus_MR_1110_dex": _arb_str(gap_k15_mr, 12),
                 "k14_minus_Lambda_inst_3L_dex": _arb_str(gap_k14_lam, 12),
                 "unique_integer_pair_7_14_certified": double_window_unique_ok,
+                "double_window_structural_clauses_hold": double_window_structural_ok,
+                "coincidence_within_0p01_dex": coincidence_within_0p01,
             },
+            "scope_a_negatives_pdg2024": [
+                {
+                    "check": "f2_f6_double_window_unique_pair_7_14_and_coincidence",
+                    "measured_dex": _arb_str(coincidence_dex, 12),
+                    "threshold": "< 0.01 dex",
+                    "held_at_superseded_input": "sin2_theta_W = 0.23122: 0.00717 dex, unique_integer_pair_7_14_certified = True",
+                    "holds_at_pdg2024": double_window_unique_ok,
+                    "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+                    "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned",
+                },
+            ],
         },
         "comparison_boundary_experimental": COMPARISON_BOUNDARY_EXPERIMENTAL,
     }

@@ -1,8 +1,8 @@
 {
   "engine": "python-int+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:39:00.450149+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:53:13.592645+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "theorem9_det_and_qdifference_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "qbeta-g3-ggm-stokes-41",
   "scriptFile": "qbeta_g3_ggm_stokes_41.py",
-  "scriptHash": "f87ba89d73ed",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "2490274aed78",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -129,5 +130,8 @@
     },
     "dictionary_eq21": "S+_sigma1sigma1(q) = Sum_e I_41(0,e)(q) — proven for 4_1; new exact anchor for the step-1 assembly search",
     "verdict": "GGM 4₁ Stokes data implemented exactly and certified internally: det W_m = 2 exact (True); q-difference (49) exact (True); the (59a) sandwich DERIVED OCR-free by matching the q→0 limit (60) + all four printed towers (61)-(64) — 8 sign-pattern(s), 1 distinct S⁺ (True). The Borel singularity carrying the odd-ray physics sits at ι = Vol(4₁)/π — the SAME object as the corpus's measured A (#3692/#3819) — with integer Stokes constant 3 and descendant tower S⁺_(σ1σ1)(q) = 1 − 8q − 9q² + …; substrate value 0.427644201317 [13d]. Via the PROVEN (for 4₁) dictionary eq (21) this tower equals Σ_e I(0,e) — a new exact anchor for the step-1 assembly. NOT claimed: the identification of this Stokes constant with the corpus A_ω normalization (step 3's residual test decides). Scope-(a); no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates GGM figure-eight Stokes matrix S+_11(e^-t) stability at canonical proton pin t = log(q_at(50))",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

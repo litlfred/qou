@@ -1,0 +1,3 @@
+Let $\mathcal{S}_{n+1} \to \mathcal{S}_n$ be the bundle of orthonormal frames of the first jets of $\mathcal{S}_n$, and let $b_k(\mathcal{S}_n) = \dim H^k(\mathcal{S}_n, \mathbb{R})$ denote the $k$-th Betti number of $\mathcal{S}_n$. The Leray--Serre spectral sequence of the fibration $\mathcal{S}_{n+1} \to \mathcal{S}_n$ determines the Betti numbers of $\mathcal{S}_{n+1}$. The [quantum characteristic classes](#def:quantum-characteristic-classes) obstruct the collapse of this spectral sequence, controlling the growth of $b_k(\mathcal{S}_{n+1})$ relative to $b_k(\mathcal{S}_n)$.
+
+Reading a Betti number as the size of a group, as here, goes back to Emmy Noether, who proposed it in 1926 \cite{noether1926}.

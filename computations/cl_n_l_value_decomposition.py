@@ -193,7 +193,10 @@ def main() -> None:
         computed=str(residual_beta3), expected="0", tolerance="1e-40",
         source="prop:jonquiere-cyclotomic-tate-rationality (Theorem A) at (n,K)=(3,4)",
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Clausen Cl_n(2*pi*k/N) Galois-orbit Dirichlet L-value decomposition; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

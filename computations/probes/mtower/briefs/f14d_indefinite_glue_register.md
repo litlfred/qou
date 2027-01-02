@@ -7,7 +7,7 @@ Owner rules apply:
 
 ## Is an indefinite coupler DERIVED in the corpus? Yes: the knot-pair transfer matrices
 
-Source: `folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs*.md`.
+Source: `folio/meqou-annexes/appendix-mass-binding-algorithms/tm-knot-pairs*.md`.
 - The general form is T(c, d) = [[c·h + d, c], [c, d]], with h = q − q⁻¹. It is the Hecke letter c s + d as a 2×2 crossing block.
 - Its determinant is d² + c d h − c².
 - The three classes:

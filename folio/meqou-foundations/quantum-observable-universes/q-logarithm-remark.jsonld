@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-q-logarithm-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-logarithm-remark",
+  "kind": "remark",
+  "title": "The $q$-logarithm as an adjoint",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-logarithm",
+    "papers/meqou-foundations/blocks/def-q-exponential"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-logarithm",
+  "tags": [
+    "hopf-algebra",
+    "primitive",
+    "q-logarithm",
+    "adjoint"
+  ],
+  "text": "q-logarithm-remark.md",
+  "provenance": "authored"
+}

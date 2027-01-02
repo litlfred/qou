@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kasselturaev2008",
+  "type": "book",
+  "title": "Braid Groups",
+  "author": [
+    {
+      "family": "Kassel",
+      "given": "Christian"
+    },
+    {
+      "family": "Turaev",
+      "given": "Vladimir"
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-0-387-68548-9",
+  "note": "Checked against Crossref (doi:10.1007/978-0-387-68548-9) on 2026-12-27: title, authors, publisher and year. Not ingested into library/. Same book as kassel-turaev2008."
+}

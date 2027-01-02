@@ -159,9 +159,13 @@ def scan() -> list[dict]:
     for path in glob.glob(os.path.join(REPO, "folio", "**", "*.lean"), recursive=True):
         t = open(path, encoding="utf-8", errors="replace").read()
         for m in re.finditer(r"--\s*Ref:\s*\[([^\]]+)\]([^\n]*)", t):
-            sites.append({"key": m.group(1).strip(), "kind": "lean-ref", "path": path,
+            # `[key, Prop. 3.2]` is the LaTeX `\cite[loc]{key}` habit: the key is the
+            # text before the first comma, and the locator joins the tail.
+            key, _, loc = m.group(1).partition(",")
+            tail = ", ".join(x for x in (loc.strip(), m.group(2).strip()) if x)
+            sites.append({"key": key.strip(), "kind": "lean-ref", "path": path,
                           "line": t[:m.start()].count("\n") + 1,
-                          "tail": m.group(2).strip()})
+                          "tail": tail})
     return sites
 
 

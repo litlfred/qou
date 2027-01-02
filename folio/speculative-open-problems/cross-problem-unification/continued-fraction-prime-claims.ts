@@ -4,7 +4,7 @@ export default remark({
   label: "rem:continued-fraction-prime-claims",
   title: "What two-bridge volume and Hecke transfer matrices do not detect about primes",
   interprets: "conj:two-bridge-shell-volume",
-  uses: ["conj:two-bridge-shell-volume", "quantum-observable-universe:prop:stern-brocot-lawvere-cuts"],
+  uses: ["conj:two-bridge-shell-volume", "meqou-geometry-and-mass:prop:stern-brocot-located-cuts"],
   cites: ["bailliewagstaff1980"],
   tags: ["tier:speculative", "continued-fractions", "primality", "negative-result"],
   authorNotes: [

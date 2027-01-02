@@ -235,7 +235,13 @@ def main():
     w.add_caveat(
         "a = 3..5, b in {a+1, a+2}. The diagonal is excluded, as in the tail "
         "measurements.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov list-model schedule "
+            "check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  steps  max  dup  dead@  T_pre entries (live+dead)  "
           "tail shape  clashes")

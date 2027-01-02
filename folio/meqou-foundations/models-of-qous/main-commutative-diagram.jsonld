@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-main-commutative-diagram",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:main-commutative-diagram",
+  "kind": "proposition",
+  "title": "Main Commutative Diagram",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-yang-mills-levi"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-main-commutative-diagram"
+  ],
+  "tags": [
+    "commutative-diagram",
+    "main-result"
+  ],
+  "leanRef": "qou:QOU.main_commutative_diagram_square",
+  "text": "main-commutative-diagram.md",
+  "leanSource": "main-commutative-diagram.lean",
+  "provenance": "authored"
+}

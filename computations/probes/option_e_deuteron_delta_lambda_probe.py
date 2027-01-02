@@ -84,7 +84,11 @@ def main() -> int:
 
     def _hook_length_dim(part):
         """dim of the irrep S^λ of S_n via the hook-length formula."""
-        import math
+        def _factorial(n: int) -> int:
+            r = 1
+            for i in range(2, n + 1):
+                r *= i
+            return r
         n = sum(part)
         # cell (i, j) hook = arm + leg + 1
         cols = part
@@ -96,7 +100,7 @@ def main() -> int:
                 arm = row_len - j - 1
                 leg = conj[j] - i - 1
                 prod *= (arm + leg + 1)
-        return math.factorial(n) // prod
+        return _factorial(n) // prod
 
     # Parse χ^λ; join y_λ from cache; derive dim and contribution.
     rows = []

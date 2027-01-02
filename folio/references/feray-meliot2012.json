@@ -24,6 +24,7 @@
   ],
   "container-title": "Probability Theory and Related Fields",
   "volume": "152",
+  "issue": "3-4",
   "page": "589-624",
   "issued": {
     "date-parts": [
@@ -33,5 +34,6 @@
     ]
   },
   "DOI": "10.1007/s00440-010-0331-6",
-  "note": "Central limit theorem for the q-Plancherel measure on Young PDF library/arxiv-1001.2180v2/ — the entry writes the title with TeX math delimiters ($q$-Plancherel) and the copy's title page does not, so a title match does not join them.diagrams, with convergence rate $O(1/\\sqrt{k})$. Provides the asymptotic theory for iterative q-hook walk accumulation."
+  "URL": "https://arxiv.org/abs/1001.2180",
+  "note": "Central limit theorem for the q-Plancherel measure on Young diagrams, with convergence rate $O(1/\\sqrt{k})$. Provides the asymptotic theory for iterative q-hook walk accumulation. PDF library/arxiv-1001.2180v2/ — the entry writes the title with TeX math delimiters ($q$-Plancherel) and the copy's title page does not, so a title match does not join them."
 }

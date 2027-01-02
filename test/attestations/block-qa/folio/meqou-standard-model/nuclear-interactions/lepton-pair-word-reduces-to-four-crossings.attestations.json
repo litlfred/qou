@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/lepton-pair-word-reduces-to-four-crossings",
+    "path": "folio/meqou-standard-model/nuclear-interactions/lepton-pair-word-reduces-to-four-crossings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8551856aafe0",
+          "ts": "648977c13d12",
+          "lean": "5fa3f15134f7",
+          "lean_statement": "ba068ba8044d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d517aa346316d1e51c999702f41e41c8586cfe5",
+        "evidence": "Independent review agent, 2027-01-01, from the Lean statements (no Lean build). Statement and proof correct; Lean names match. Two sentences of commentary were wrong (a link that did not support the reading, and the electron named without its writhe); corrected, not re-reviewed. The author session also checked both equalities with the action on the free group."
+      }
+    ]
+  }
+}

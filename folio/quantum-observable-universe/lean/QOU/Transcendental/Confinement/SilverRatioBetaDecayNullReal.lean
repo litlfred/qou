@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.TendstoVolTermAtTop
 import QOU.Confinement.silver_ratio_beta_decay_null
+import QOU.Confinement.SilverRatioCrossingEnergy
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -28,7 +29,7 @@ set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.ParticleInteractions.SilverRatioBetaDecayNull
 
-/-! `crossing_energy_one_not_on_unit_circle` is in `QOU.Confinement.silver_ratio_beta_decay_null`
+/-! `crossing_energy_one_not_on_unit_circle` is in `QOU.Confinement.SilverRatioCrossingEnergy`
 (strangler ratchet `transcendental-per-theorem`). -/
 
 end QOU.ParticleInteractions.SilverRatioBetaDecayNull

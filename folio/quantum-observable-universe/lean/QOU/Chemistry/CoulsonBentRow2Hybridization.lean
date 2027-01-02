@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Nuclear.RibbonTwistSpinOrbitShapeAndWindow
 
 /-!
@@ -298,6 +299,31 @@ theorem coulson_bent_and_bcs_kramers_package
   exact ⟨⟨hk.1, fun m => (hk.2.2 m).1⟩, hcb.2.2.2.2.2.1,
     skein_cube_eq_step_cube_mul_bar_factor q q_inv hq,
     ⟨hbcs.2.1, hbcs.2.2.1, hbcs.2.2.2.1⟩, hact.2.2.1⟩
+
+/-- Pullback welding `CoulsonBentRow2Hybridization` directly onto
+`QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge` across Rows 2–5:
+connects the `3 : 4` heteroleptic `K_4` simplex ratio to `heteroleptic_simplex_ratio_exact`
+and extends Row-2 Bent closing to the strict Pauling–Coulson barrier monotonicity
+`s_2 < s_1 ∧ c_1 < c_2` across Rows 3–5. -/
+theorem coulson_bent_koszul_bridge_pullback
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (fNH3 fH2O u1 u2 s1 s2 c1 c2 : R)
+    (hNH3 : 6 * fNH3 = heterotypicSimplexEdges (3 : R) 1)
+    (hH2O : 6 * fH2O = heterotypicSimplexEdges (2 : R) 2)
+    (hu1 : 0 < u1) (hu12 : u1 < u2)
+    (hs1_pos : 0 < s1) (hs2_pos : 0 < s2)
+    (hs1_half : 2 * s1 < 1) (hs2_half : 2 * s2 < 1)
+    (hStat1 : 4 * ((u1 + 1) ^ 2 + 3) * s1 * (1 - s1) = 3)
+    (hStat2 : 4 * ((u2 + 1) ^ 2 + 3) * s2 * (1 - s2) = 3)
+    (hC1 : (1 - s1) * c1 = -s1) (hC2 : (1 - s2) * c2 = -s2) :
+    4 * fNH3 = 3 * fH2O ∧ s2 < s1 ∧ c1 < c2 := by
+  have hN : 6 * fNH3 = 3 := by unfold heterotypicSimplexEdges at hNH3; linear_combination hNH3
+  have hH : 6 * fH2O = 4 := by unfold heterotypicSimplexEdges at hH2O; linear_combination hH2O
+  have hm :=
+    QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.pauling_coulson_barrier_monotonicity
+      u1 u2 s1 s2 c1 c2 hu1 hu12 hs1_pos hs2_pos hs1_half hs2_half hStat1 hStat2 hC1 hC2
+  exact ⟨QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.heteroleptic_simplex_ratio_exact
+    fNH3 fH2O hN hH, hm.1, hm.2⟩
 
 end ActinideDoubletSplitting
 

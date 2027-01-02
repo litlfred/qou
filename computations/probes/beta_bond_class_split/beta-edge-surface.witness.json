@@ -49,9 +49,12 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-24T16:03:34.201915+00:00",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:39:40.625144+00:00",
   "scriptFile": "beta_edge_surface_probe.py",
-  "scriptHash": "8ccafd0db1f6",
-  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+  "scriptHash": "f108f891d4ab",
+  "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

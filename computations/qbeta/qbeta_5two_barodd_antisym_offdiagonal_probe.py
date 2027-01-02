@@ -70,9 +70,14 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 from pathlib import Path
+
+_SUBSTRATE_PY = Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
 # This producer hand-builds its assertion payload and `json.dump`s it, so
 # `Assertion.to_dict` -- where the declared-tolerance guard runs -- is never
 # reached, and a re-run would re-emit the float literals and undo PR #5910's
@@ -136,7 +141,7 @@ def _main() -> int:
             "computed": str(flip_resid),
             "expected": "0",
             "passed": flip_resid < Decimal("1e-30"),
-            "tolerance": _tol(1e-30),
+            "tolerance": _tol("1e-30"),
             "source": "ω(β⁻¹,q,p) = −ω(β,p,q) on committed block products "
             "(probe↔Lean BarOddAntisymOffDiagonal.omega_iota_odd tie)",
         }
@@ -167,7 +172,7 @@ def _main() -> int:
             "computed": str(max_dev),
             "expected": "0",
             "passed": max_dev < Decimal("1e-12"),
-            "tolerance": _tol(1e-12),
+            "tolerance": _tol("1e-12"),
             "source": "N_odd = ½(N − Nᵀ): the committed antisymmetric assembly "
             "IS the block home of the ι-odd off-diagonal contraction",
         }
@@ -193,7 +198,7 @@ def _main() -> int:
             "computed": str(barodd_swing),
             "expected": "0",
             "passed": barodd_swing < Decimal("1e-4"),  # << c₃'s 3.47e-2
-            "tolerance": _tol(1e-4),
+            "tolerance": _tol("0.0001"),
             "source": "|Im Ẑ_odd(proton) − Im Ẑ_odd(muon)| / |Im Ẑ_odd(muon)| "
             "from committed A1 two-anchor data — the bar-odd HOME swing",
         }
@@ -284,9 +289,9 @@ def _main() -> int:
 
     print(f"[C1] ι-odd flip residual      : {flip_resid}")
     print(f"[C1] N_odd antisym max dev    : {max_dev}")
-    print(f"[C1] bar-odd home swing (ppm) : {float(barodd_swing*Decimal('1e6')):.4f}")
-    print(f"[C1] bar-even home swing (ppm): {float(bareven_swing*Decimal('1e6')):.4f}")
-    print(f"[C1] c₃ swing / bar-odd swing : {float(ratio):.1f}×")
+    print(f"[C1] bar-odd home swing (ppm) : {barodd_swing*Decimal('1e6'):.4f}")
+    print(f"[C1] bar-even home swing (ppm): {bareven_swing*Decimal('1e6'):.4f}")
+    print(f"[C1] c₃ swing / bar-odd swing : {ratio:.1f}×")
     print(f"[C1] allPassed                : {all_passed}")
     print(f"[C1] witness -> {_OUT.relative_to(_ROOT)}")
     return 0 if all_passed else 1

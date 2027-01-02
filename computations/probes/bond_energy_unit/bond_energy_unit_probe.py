@@ -27,4 +27,7 @@ chk = {"E1_D_m_pi_is_3p47": bool(abs(mp.mpf(rows["U-a m_pi"]["D_MeV"]) - mp.mpf(
        "E2_span_gt_30": bool(max(Ds) / min(Ds) > 30),
        "E3_ab_within_3x_deuteron": all(mp.mpf(1) / 3 < mp.mpf(rows[k]["D_over_2.22"]) < 3 for k in ("U-a m_pi", "U-b hbar c/d"))}
 print(json.dumps(chk, indent=1), "span", n(max(Ds) / min(Ds)))
-(_HERE / "bond-energy-unit.witness.json").write_text(json.dumps(q0_stamped({"rows": rows, "checks": chk}, "proton"), indent=1) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"rows": rows, "checks": chk}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(_HERE / "bond-energy-unit.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")

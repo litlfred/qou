@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-facet-stellar-area-split-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:facet-stellar-area-split-reading",
+  "kind": "remark",
+  "title": "Reading: recursive facet subdivision with energy shared by area",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-facet-stellar-area-split",
+    "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+    "papers/meqou-foundations/blocks/prop-kron-tower-resistance"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-facet-stellar-area-split",
+  "tags": [
+    "electrical-network",
+    "refinement",
+    "reading"
+  ],
+  "text": "facet-stellar-area-split-reading.md",
+  "provenance": "authored"
+}

@@ -129,8 +129,8 @@ def main():
     trM_closed_at_h0 = (
         (4 + h_0 ** 2 - 3 * h_0 ** 4 - h_0 ** 6) / (h_0 ** 2 + 4)
     )
-    print(f"  At substrate (q_0 = {q_0}, h_0 = {float(h_0):.6f}):")
-    print(f"    tr_M(β_Bor) (closed form) = {float(trM_closed_at_h0):.40f}")
+    print(f"  At substrate (q_0 = {q_0}, h_0 = {mp.nstr(h_0, 7)}):")
+    print(f"    tr_M(β_Bor) (closed form) = {mp.nstr(trM_closed_at_h0, 41)}")
     print()
     # Now compute via Wedderburn sum using EXPLICIT Hoefsmit matrices for H_3(q)
     # at q = q_0. The Borromean braid β_Bor in B_3 is (σ_0 σ_1⁻¹)^3 (one of the
@@ -192,7 +192,7 @@ def main():
     print()
     # Evaluate at substrate (85-dps mpmath)
     chi_std_at_h0 = -h_0 ** 6 - 3 * h_0 ** 4 + 2
-    print(f"  χ^{{(2,1)}}(β_Bor) at q_0 = {float(chi_std_at_h0):.10f}")
+    print(f"  χ^{{(2,1)}}(β_Bor) at q_0 = {mp.nstr(chi_std_at_h0, 11)}")
     print()
     print(f"  VERDICT (B): chi_std evaluation gives the (2,1)-channel contribution.")
     print(f"  Closed form encodes Σ_λ y_λ · χ^λ; the algebraic Wedderburn sum")
@@ -266,7 +266,7 @@ def main():
     #
     # Route R1 evaluation:
     val_R1 = (4 + h_0 ** 2 - 3 * h_0 ** 4 - h_0 ** 6) / (h_0 ** 2 + 4)
-    print(f"  Route R1 (closed form):   tr_M(β_Bor) at q_0 = {float(val_R1):.40f}")
+    print(f"  Route R1 (closed form):   tr_M(β_Bor) at q_0 = {mp.nstr(val_R1, 41)}")
     print()
     # Route R3 (Jones polynomial): per the audit,
     #   J(𝓑_3, q) = -q^{-3} + 3q^{-2} - 2q^{-1} + 4 - 2q + 3q² - q³  (Jones poly of Bor)
@@ -277,14 +277,12 @@ def main():
     val_R3_mp = (
         -q_0 ** (-3) + 3 * q_0 ** (-2) - 2 / q_0 + 4 - 2 * q_0 + 3 * q_0 ** 2 - q_0 ** 3
     ) / ((q_0 + 1 / q_0) ** 2)
-    val_R3 = float(val_R3_mp)
-    print(f"  Route R3 (Jones / [2]²):  tr_M(β_Bor) at q_0 = {val_R3:.40f}")
+    print(f"  Route R3 (Jones / [2]²):  tr_M(β_Bor) at q_0 = {mp.nstr(val_R3_mp, 41)}")
     print()
     # Check consistency
     diff_R1_R3_mp = abs(val_R1 - val_R3_mp)
-    diff_R1_R3 = float(diff_R1_R3_mp)
-    print(f"  |R1 - R3| = {diff_R1_R3:.2e}")
-    if diff_R1_R3 < 1e-15:
+    print(f"  |R1 - R3| = {mp.nstr(diff_R1_R3_mp, 3)}")
+    if diff_R1_R3_mp < mpf("1e-15"):
         print(f"  ✓ R1 and R3 agree to machine precision.")
     else:
         print(f"  ✗ R1 ≠ R3. The Jones polynomial 'V(B_3, q) / [2]_q²' formula")
@@ -451,6 +449,12 @@ def main():
     )
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = Q_50_DIGIT_STR
+    _payload["q0AnchorReason"] = (
+        "evaluates Probes B and D Borromean Markov trace at canonical proton pin "
+        "q_parameter.Q_MP"
+    )
     _payload.pop("allPassed", None)
     _payload.pop("assertions", None)
     _check_raw_float64(_payload, _out_path.name)

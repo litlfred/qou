@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coxeter-diagram-involution-fixed-subgroup",
+  "kind": "proposition",
+  "title": "The subgroup fixed by a Coxeter diagram involution is a weighted Coxeter group, of type $\\mathrm{B}$ for $S_n$",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-coxeter-diagram-involution-fixed-subgroup"
+  ],
+  "cites": [
+    "references/lusztig2003"
+  ],
+  "tags": [
+    "type-b-folding",
+    "coxeter-group",
+    "weight-function"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution",
+  "text": "coxeter-diagram-involution-fixed-subgroup.md",
+  "provenance": "authored"
+}

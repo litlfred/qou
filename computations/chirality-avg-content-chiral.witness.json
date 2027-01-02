@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:47:06.240345+00:00",
-  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:42:14.942172+00:00",
+  "commitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "assertions": [
     {
       "name": "sigma1_cubed_B3_avg_c_nonzero_and_mirror_antisymmetric",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 115,
+  "durationMs": 9,
   "computation": "chirality-avg-content-chiral",
   "scriptFile": "chirality_avg_content_chiral.py",
-  "scriptHash": "e65941c25fa0",
-  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
+  "scriptHash": "a90a5c4e27b6",
+  "scriptCommitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -57,7 +59,7 @@
     "reproduce": "python3 -u computations/chirality_avg_content_chiral.py"
   },
   "description": "Chiral residual of GAP-A-2 in derivation-audit-report.md. Computes ⟨c⟩_β = (Σ w_λ χ^λ(β) c(λ)) / (Σ w_λ χ^λ(β)) for chiral 3-braids at q_0 to expose the structural-but-non-zero values that the chiral case takes.  Companion to chirality-avg-content.witness.json (amphichiral case, plus the minimal-level trefoil at H_2).  The writhe is computed from each braid word, and each row records the verified topology of its closure (component count, determinant, braid index) — three rows carried wrong knot names and one a wrong hardcoded writhe until 2026-08-10 (qou-okxx).",
-  "auditOnly": "folio/quantum-observable-universe/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
+  "auditOnly": "folio/meqou-foundations/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187360000000000",
     "q0_anchor": "proton",

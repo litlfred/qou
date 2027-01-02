@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-entropic-gravity",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:entropic-gravity",
+  "kind": "remark",
+  "title": "Entropic forces and the aether deformation parameter",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-gr-aether-geometry"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
+  "cites": [
+    "references/carney2025"
+  ],
+  "tags": [
+    "gravity",
+    "entropic",
+    "observation"
+  ],
+  "text": "entropic-gravity.md",
+  "provenance": "authored"
+}

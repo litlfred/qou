@@ -13,7 +13,7 @@ An object `X` that crosses `E` and `F` crosses every word, one letter at a time 
 natural for the four generators `S, T, C, D`, it is natural for every tangle (`natAt_of_gen`), and
 `X` has a half braiding (`halfBraiding`).
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators
 -/
 
 namespace QOU.OrientedSkein.OS

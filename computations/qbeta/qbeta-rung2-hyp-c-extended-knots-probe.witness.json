@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:47:16.758974+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T20:04:49.365356+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "trefoil_cubic_taylor_equals_9",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 802,
+  "durationMs": 376,
   "computation": "qbeta-rung2-hyp-c-extended-knots-probe",
   "scriptFile": "qbeta_rung2_hypC_extended_knots_probe.py",
-  "scriptHash": "5360d2e94e16",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "2565078124a7",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -104,5 +104,7 @@
     ],
     "matching_knots": [],
     "verdict": "REFUTED for 9-knot extended set"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic q=1+h cubic Taylor coefficients of extended knot Jones polynomials; never reads q0"
 }

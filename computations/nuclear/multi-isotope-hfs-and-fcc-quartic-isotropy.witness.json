@@ -1,0 +1,367 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:14:54.298709+00:00",
+  "commitSha": "d7af18bb45fa6c493ef65ede9a668f3f0608c7f7",
+  "assertions": [
+    {
+      "name": "sympy_all_7_multi_isotope_and_fcc_quartic_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact symbolic verification"
+    },
+    {
+      "name": "dual_engine_130_vs_120dps_strict_diff_below_1e110",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "130-dps flint.arb vs 120-dps mpmath strict midpoint+radius check"
+    },
+    {
+      "name": "f28_muonic_to_electronic_zemach_amplification_near_185p94x",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact m_r(mu p) / m_r(e p) Zemach amplification from #21830 E_eta muon mass"
+    },
+    {
+      "name": "f28_bagfree_weinberg_a1_and_phi_arms_within_1sigma_of_CREMA_2S_HFS",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bag-free #21815 Zemach radii vs CREMA muonic-H 2S HFS 22.8089 +/- 0.0051 meV"
+    },
+    {
+      "name": "f28_isoscalar_pion_cloud_invariance_N3_eq_N1_and_deuteron_BW_anomaly_138ppm",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact isoscalar mu_p+mu_n invariance and +138 ppm deuteron Bohr-Weisskopf anomaly"
+    },
+    {
+      "name": "f37_fcc_anisotropy_strictly_monotone_and_below_0p35pct_at_long_range",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Monotonic O(d^2/a^2) collapse of FCC anisotropy from 3.87% -> 1.33% -> 0.37% -> 0.17%"
+    },
+    {
+      "name": "f37_fcc_suppresses_cubic_anisotropy_by_approx_4x_vs_simple_cubic",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact 4x FCC vs Simple-Cubic cubic-anisotropy suppression at equal bond length d"
+    },
+    {
+      "name": "f37_exact_integer_walk_3D_FCC_shell_greens_strictly_decreasing_shells_0_to_4",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact 24-step integer-walk 3D FCC Green's function strictly decreasing across shells 0..4"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1144,
+  "computation": "multi-isotope-hfs-and-fcc-quartic-isotropy",
+  "scriptFile": "multi_isotope_hfs_and_fcc_quartic_isotropy_probe.py",
+  "scriptHash": "104b7125c812",
+  "scriptCommitSha": "d7af18bb45fa6c493ef65ede9a668f3f0608c7f7",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/multi_isotope_hfs_and_fcc_quartic_isotropy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/multi_isotope_hfs_and_fcc_quartic_isotropy_probe.py"
+  },
+  "description": "130-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps output, 0 quadratures, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) closing F28 across H 21-cm, muonic-H CREMA 2S HFS (185.94x Zemach amplification, +0.69 sigma bag-free), and Deuterium 327 MHz (+138 ppm Bohr-Weisskopf anomaly & exact isoscalar mu_p+mu_n invariance), plus F37 3D FCC 12-neighbor O(k^4) quartic isotropy (4x suppression vs SC; 1/144 (d/a)^2 law; <0.17% anisotropy at d/a=1/2).",
+  "parameters": {
+    "flint_work_dps": 130,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "F28_R_Bor_dependency": "ZERO_bag_free_multi_isotope"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.MultiIsotopeHFSAndFccQuarticIsotropyBridge",
+      "premise_structure": "QOU.Nuclear.MultiIsotopeHFSAndFccQuarticIsotropyBridge.MultiIsotopeHFSAndFccQuarticPremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Strict Tier-1 vs Tier-2 separation (selected='none', fitted_parameters=0, fake_retirements=0). Tier-1 proves exact [CommRing R] muonic/electronic Zemach amplification, H-D spin-weight & Bohr-Weisskopf anomaly identities, isoscalar pion-cloud invariance, and the explicit 12-neighbor FCC vs 6-neighbor Simple-Cubic O(k^4) quartic tensor decomposition (exact 4x suppression & 1/144 law). Tier-2 quarantines CREMA 2S QED/VP, Deuterium Low/Bohr-Weisskopf dynamics, and continuum asymptotics.",
+      "tier1_exact_lean_and_symbolic": [
+        "Stage-T2 Lean 4 (MultiIsotopeHFSAndFccQuarticIsotropyBridge.lean): exact muonic Zemach amplification, H-D 3/4 spin-weight & anomaly sign theorem, isoscalar pion-cloud invariance + D-state quenching, explicit 12-neighbor FCC vs 6-neighbor SC O(k^4) tensor decomposition, 4x cubic-anisotropy suppression (1/144 vs 1/36), and exact (110) bond-axis quadratic dispersion",
+        "Exact SymPy verification of all 7 algebraic identities = 0"
+      ],
+      "tier2_quarantined_boundaries": [
+        "Zero-global-instance Lean structure MultiIsotopeHFSAndFccQuarticPremise quarantining Antognini 2013 CREMA 2S QED/VP, Deuterium +138 ppm Bohr-Weisskopf nuclear structure, and continuum FCC shell asymptotics"
+      ]
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "f28_muonic_to_electronic_zemach_amp_defect": 0,
+        "f37_fcc_2nd_rank_isotropy_defect": 0,
+        "f37_sc_2nd_rank_isotropy_defect": 0,
+        "f37_fcc_4th_rank_decomposition_defect": 0,
+        "f37_fcc_vs_sc_cubic_harmonic_4x_ratio_defect": 0,
+        "f37_fcc_144_vs_sc_36_spread_defect": 0,
+        "f37_fcc_110_bond_axis_quadratic_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_strict_diff": "5.8601367150133749787e-118",
+      "per_observable_strict_diffs": {
+        "F28_zemach_amplification_muH_over_eH": "1.05776611910307e-119",
+        "F28_CREMA_2S_HFS_bagfree_rZ_meV": "7.46969683818282e-121",
+        "F28_CREMA_2S_HFS_bagfree_N3_meV": "4.03903508560649e-120",
+        "F28_H_21cm_bagfree_N3_MHz": "5.86013671501337e-118",
+        "F37_N47_fcc_kappa_110_over_m": "1.09996597890666e-122",
+        "F37_1pi_fcc_xi_aniso_pct": "2.62893355561728e-120",
+        "F37_long_range_fcc_xi_aniso_pct": "3.26780482797649e-119"
+      }
+    },
+    "f28_multi_isotope_hyperfine_closure": {
+      "exact_muonic_to_electronic_zemach_amplification_85dps": "185.9420465309202398489050648323201032658909108680584560373692872023703282297108486130",
+      "bag_free_radii_arms_vs_CREMA_muH_2S": {
+        "weinberg_chiral_vmd_a1_core": {
+          "r_Z_bagfree_fm_85dps": "1.060310021643925372107830944749694338395506566407834864688343411499908460146814704751",
+          "delta_Z_eH_ppm": "-40.0520979357591",
+          "delta_Z_muH_ppm": "-7447.36905803190",
+          "muH_2S_HFS_Antognini_QED_plus_bagfree_rZ_meV_85dps": "22.81242374549151969718132060385607454774608838558528996843401953299586483861020133636",
+          "muH_2S_HFS_pull_vs_CREMA_sigma": "0.6909304885"
+        },
+        "vmd_chiral_scale_Lambda_chi": {
+          "r_Z_bagfree_fm_85dps": "1.048415075773160325581784370722637347113662278254852888669475740218193038288637404805",
+          "delta_Z_eH_ppm": "-39.6027788430113",
+          "delta_Z_muH_ppm": "-7363.82174638096",
+          "muH_2S_HFS_Antognini_QED_plus_bagfree_rZ_meV_85dps": "22.81435191621717071122319275350586048603287534469488834674667798251063090849341187668",
+          "muH_2S_HFS_pull_vs_CREMA_sigma": "1.069003180"
+        },
+        "vmd_phi_core": {
+          "r_Z_bagfree_fm_85dps": "1.074645180993303176015145841676031414310403453690241524819884513877389656333178105593",
+          "delta_Z_eH_ppm": "-40.5935935308831",
+          "delta_Z_muH_ppm": "-7548.05585717673",
+          "muH_2S_HFS_Antognini_QED_plus_bagfree_rZ_meV_85dps": "22.81010001616098555516794485906431530774028360015681184882669672030047513670839182908",
+          "muH_2S_HFS_pull_vs_CREMA_sigma": "0.2352972865"
+        },
+        "vmd_nucleon_core": {
+          "r_Z_bagfree_fm_85dps": "1.095977798804059455116608024508862343893208073216689602264634796315868806132903258434",
+          "delta_Z_eH_ppm": "-41.3994107733325",
+          "delta_Z_muH_ppm": "-7697.89116436767",
+          "muH_2S_HFS_Antognini_QED_plus_bagfree_rZ_meV_85dps": "22.80664199881386196232559783922711341405491097133157461547290269951719766652585638181",
+          "muH_2S_HFS_pull_vs_CREMA_sigma": "-0.4427453306"
+        }
+      },
+      "multi_channel_bag_free_mu_p_comparison": {
+        "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+          "source": "lamb-rydberg witness (bag-free U_q(sl_2) K1 + Z2ND at R4, zero R_Bor)",
+          "mu_p_nm_85dps": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+          "mu_n_nm_85dps": "-1.912373863955202740422869779871626394136484801414831367455594213178864127059702836223",
+          "isoscalar_mu_p_plus_mu_n_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018500",
+          "H_21cm_MHz_85dps": "1425.496793201067420900075738013089839421414957377051972714867828276769381332723039447",
+          "H_21cm_rel_err_pct": "0.3584216289",
+          "muH_CREMA_2S_meV_85dps": "22.89419447730785247455315014331225204889802440661721063733491268587825972950101033625",
+          "muH_CREMA_2S_rel_err_pct": "0.3739526120",
+          "D_327MHz_Swave_bare_MHz_85dps": "339.9574356291858547318391626414394171839889665579431775989983625693927916634843913061",
+          "D_327MHz_Swave_rel_err_pct": "3.840465499",
+          "implied_deuteron_D_state_P_D_pct": "5.641908645"
+        },
+        "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+          "source": "lamb-rydberg witness (bag-free U_q(sl_2) K2 + Z2ND at R4, zero R_Bor)",
+          "mu_p_nm_85dps": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+          "mu_n_nm_85dps": "-1.913560774127408341233407427930331804785506627403310832219110927604427061562009648504",
+          "isoscalar_mu_p_plus_mu_n_85dps": "0.8910778479624950726395475584420722507441650353497633176460139031477003857025105079900",
+          "H_21cm_MHz_85dps": "1426.402263522393663301936827829928596004540958327169767790559272603447044734525766130",
+          "H_21cm_rel_err_pct": "0.4221689293",
+          "muH_CREMA_2S_meV_85dps": "22.90873678545526157293178984250005777148297171285501409563930833368815939986600183920",
+          "muH_CREMA_2S_rel_err_pct": "0.4377097776",
+          "D_327MHz_Swave_bare_MHz_85dps": "340.1839971173450418950860260476211036419151295335660037343905279225355612027997001065",
+          "D_327MHz_Swave_rel_err_pct": "3.909669016",
+          "implied_deuteron_D_state_P_D_pct": "5.734512849"
+        },
+        "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+          "source": "lamb-rydberg witness (bag-free U_q(sl_2) 1-body only, zero pion cloud)",
+          "mu_p_nm_85dps": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+          "mu_n_nm_85dps": "-1.780968785752784544468557468825439090839308244711047170528511091869837836902714203700",
+          "isoscalar_mu_p_plus_mu_n_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018500",
+          "H_21cm_MHz_85dps": "1358.665901153165592636310938408948812633566839781293229911938260008672726870282239699",
+          "H_21cm_rel_err_pct": "-4.346634793",
+          "muH_CREMA_2S_meV_85dps": "21.82085678413717547125008993421580081195052537660907037337350676511204095026111312997",
+          "muH_CREMA_2S_rel_err_pct": "-4.331831942",
+          "D_327MHz_Swave_bare_MHz_85dps": "339.9574356291858547318391626414394171839889665579431775989983625693927916634843913061",
+          "D_327MHz_Swave_rel_err_pct": "3.840465499",
+          "implied_deuteron_D_state_P_D_pct": "5.641908645"
+        },
+        "B21837_arm4a_chiral_octet_anchor": {
+          "source": "#21837 baryon-magnetic-moments arm4a chiral-dressed octet anchor",
+          "mu_p_nm_85dps": "2.811493870000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_n_nm_85dps": "-1.927988090000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "isoscalar_mu_p_plus_mu_n_85dps": "0.8835057800000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "H_21cm_MHz_85dps": "1429.888752319543045859179588753724775009933385947182165458996550224677049404217536981",
+          "H_21cm_rel_err_pct": "0.6676261723",
+          "muH_CREMA_2S_meV_85dps": "22.96473154668208277523378556985990675909975857037691037118399905019377862833846311393",
+          "muH_CREMA_2S_rel_err_pct": "0.6832050063",
+          "D_327MHz_Swave_bare_MHz_85dps": "337.2932324643849085466207357317222041246234677548840889195522695234514029762419815078",
+          "D_327MHz_Swave_rel_err_pct": "3.026680984",
+          "implied_deuteron_D_state_P_D_pct": "4.531447775"
+        },
+        "B21837_arm2_static_SU6_bare": {
+          "source": "#21837 baryon-magnetic-moments arm2 static SU(6) bare baseline",
+          "mu_p_nm_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_n_nm_85dps": "-2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "isoscalar_mu_p_plus_mu_n_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "H_21cm_MHz_85dps": "1525.760487238277043647809470863678007958736953547597987961108252629421933689883026828",
+          "H_21cm_rel_err_pct": "7.417228164",
+          "muH_CREMA_2S_meV_85dps": "24.50447976258480987749809915451806419101289938474264968379674864828402982967036998797",
+          "muH_CREMA_2S_rel_err_pct": "7.433851534",
+          "D_327MHz_Swave_bare_MHz_85dps": "381.7668657067358501566574196398830623661833516866002720656250483425828894704480388434",
+          "D_327MHz_Swave_rel_err_pct": "16.61121332",
+          "implied_deuteron_D_state_P_D_pct": "19.00823549"
+        }
+      },
+      "isoscalar_N3_vs_N1_pion_cloud_invariance_diff": "5.82027328449655e-131",
+      "hydrogen_deuterium_bohr_weisskopf_anomaly": {
+        "nu_F_H_CODATA_MHz_85dps": "1418.840090799980205970775429906711491663596355266665440039045341250734493796230549938",
+        "nu_F_D_CODATA_MHz_85dps": "326.9676810299164555826745604631491178064491087320166035767697572783363265111404757783",
+        "E_F_muH_2S_CODATA_meV_85dps": "22.80541601546320801572574629766681404249894248239364107753552158200934378030531409940",
+        "Delta_HD_exp_anomaly_ppm": "170.682841675",
+        "delta_nuc_H_bagfree_Zemach_plus_recoil_ppm": "-32.8520979358",
+        "delta_nuc_D_isolated_Bohr_Weisskopf_ppm": "137.830743740"
+      },
+      "experimental_comparison_boundary": {
+        "H_21cm_MHz": "1420.405751768",
+        "muH_CREMA_2S_HFS_meV": "22.8089 +/- 0.0051",
+        "D_92cm_MHz": "327.384352522",
+        "mu_d_CODATA_nm": "0.8574382338"
+      }
+    },
+    "f37_fcc_quartic_isotropy_and_shell_greens": {
+      "exact_4th_rank_tensor_summary": {
+        "fcc_sum_vx4": 8,
+        "fcc_sum_vx2_vy2": 4,
+        "fcc_aniso_over_iso_quartic_ratio": "-1/3",
+        "fcc_vs_sc_cubic_harmonic_suppression_at_equal_d": 4,
+        "fcc_leading_anisotropy_law": "1/144 * (d/a)^2",
+        "sc_leading_anisotropy_law": "1/36 * (d/a)^2"
+      },
+      "directional_dispersion_regimes": {
+        "N47_2pi_d_over_a_eq_3": {
+          "description": "N47 2-pion range a = d/3 (mu_FCC^2 = 18)",
+          "d_over_a": "3",
+          "fcc_kappa_100_over_m_85dps": "0.8708001558190407649111516379255245195374942861679366537826596643065200478043735462034",
+          "fcc_kappa_110_over_m_85dps": "0.8444811290141992950576759621065412573086548967514833660409904084943500226283159722838",
+          "fcc_kappa_111_over_m_85dps": "0.8423946558563769246526317077272256342121458688826865431235065068240811716416008794507",
+          "fcc_exact_xi_anisotropy_pct": "3.87229411854",
+          "fcc_leading_1over144_d2_over_a2_pct": "6.25000000000",
+          "sc_exact_xi_anisotropy_pct": "15.0008090755",
+          "sc_over_fcc_anisotropy_suppression_factor": "3.87388163612"
+        },
+        "OPEP_1pi_d_over_a_eq_3over2": {
+          "description": "1-pion OPEP range a = (2/3) d (mu_FCC^2 = 9/2)",
+          "d_over_a": "1.5",
+          "fcc_kappa_100_over_m_85dps": "0.9582221749431201712386854471349392959228147397971203824247330853091630412853508513695",
+          "fcc_kappa_110_over_m_85dps": "0.9484430682471737165501985128371800771666336133840440209758585294684107545089367121717",
+          "fcc_kappa_111_over_m_85dps": "0.9461646972346774397310712306106269760117076484336291689000549225587899523807527721036",
+          "fcc_exact_xi_anisotropy_pct": "1.32991385603",
+          "fcc_leading_1over144_d2_over_a2_pct": "1.56250000000",
+          "sc_exact_xi_anisotropy_pct": "5.22882161359",
+          "sc_over_fcc_anisotropy_suppression_factor": "3.93169947805"
+        },
+        "mid_range_d_over_a_eq_3over4": {
+          "description": "Intermediate range a = (4/3) d (r >= 2a onset)",
+          "d_over_a": "0.75",
+          "fcc_kappa_100_over_m_85dps": "0.9886372262004161471213914970006678192502804024971467707656455258747550686211039328447",
+          "fcc_kappa_110_over_m_85dps": "0.9858469152285014627128145199993209741709013520309787626142390414395442094172933174292",
+          "fcc_kappa_111_over_m_85dps": "0.9849995909776329025484950288519527516292434081009345208009253187403049123431987653977",
+          "fcc_exact_xi_anisotropy_pct": "0.373547760361",
+          "fcc_leading_1over144_d2_over_a2_pct": "0.390625000000",
+          "sc_exact_xi_anisotropy_pct": "1.48545270919",
+          "sc_over_fcc_anisotropy_suppression_factor": "3.97660718876"
+        },
+        "long_range_d_over_a_eq_1over2": {
+          "description": "Long range a = 2 d (r >= 2a continuum regime)",
+          "d_over_a": "0.5",
+          "fcc_kappa_100_over_m_85dps": "0.9948635747857887146306781098799714751180322674627879822147675598939543431779112173181",
+          "fcc_kappa_110_over_m_85dps": "0.9935898143516813659013953927497459927621337033221137073619021140547692043965317840195",
+          "fcc_kappa_111_over_m_85dps": "0.9931826233674210723584211634989139978224810699486293444380804958158244144329088439136",
+          "fcc_exact_xi_anisotropy_pct": "0.170122798884",
+          "fcc_leading_1over144_d2_over_a2_pct": "0.173611111111",
+          "sc_exact_xi_anisotropy_pct": "0.678596323520",
+          "sc_over_fcc_anisotropy_suppression_factor": "3.98886173972"
+        }
+      },
+      "exact_integer_walk_3D_FCC_shell_greens_N47": {
+        "walk_steps": 24,
+        "mu_FCC_sq": "18",
+        "shells": {
+          "shell0_r_0": {
+            "site": "[0, 0, 0]",
+            "r_over_d": "0",
+            "G_FCC_N47_24step_exact_Neumann": "0.03386804251384409455598674",
+            "ratio_to_G0": "1.00000000000000"
+          },
+          "shell1_r_d": {
+            "site": "[1, 1, 0]",
+            "r_over_d": "1",
+            "G_FCC_N47_24step_exact_Neumann": "0.001336772951293894109737831",
+            "ratio_to_G0": "0.0394700387761550"
+          },
+          "shell2_r_sqrt2_d": {
+            "site": "[2, 0, 0]",
+            "r_over_d": "1.4142135624",
+            "G_FCC_N47_24step_exact_Neumann": "0.0001951510918410834527519725",
+            "ratio_to_G0": "0.00576210130128756"
+          },
+          "shell3_r_sqrt3_d": {
+            "site": "[2, 1, 1]",
+            "r_over_d": "1.7320508076",
+            "G_FCC_N47_24step_exact_Neumann": "0.0001090895367139529834480339",
+            "ratio_to_G0": "0.00322101688248918"
+          },
+          "shell4_r_2d": {
+            "site": "[2, 2, 0]",
+            "r_over_d": "2",
+            "G_FCC_N47_24step_exact_Neumann": "6.139388945164068252238390e-5",
+            "ratio_to_G0": "0.00181273805318229"
+          }
+        }
+      }
+    },
+    "runtime_ms": 10808
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
