@@ -30,14 +30,14 @@ So this does not derive [9][10]. N76 stays a choice.
 |---|---|---|
 | (ab)^5 is conjugate to a b a² b a⁴ b; without the second b it is conjugate to a⁸b | holds | Lean, in every group with aba = bab: `torus_three_five_conj`, `one_letter_less` |
 | One more a gives a⁹b, which closes to T(2,9) | holds | immediate; the last b only joins the third strand |
-| No surface of genus zero | holds | Υ(1) = −3 for T(3,5) and −4 for T(2,9), by hand from the semigroups ⟨3,5⟩ and ⟨2,9⟩; Υ(1) is a lower bound for the genus (Ozsváth, Stipsicz and Szabó) |
+| No surface of genus zero | holds | Υ(1) = −3 for T(3,5) and −4 for T(2,9), by hand from the semigroups ⟨3,5⟩ and ⟨2,9⟩; Υ(1) is additive and bounds the genus (Ozsváth, Stipsicz and Szabó), so the difference, 1, bounds the genus of a surface between the two knots |
 | A8 has index 3 in E8 | holds | Lean: the chain is the form E8 on the vectors whose last coordinate is divisible by 3 (`form_restricts`, `mem_image_iff`), and E8 has determinant ±1 (`tree_unimodular`) |
 | Covers SU(2)/Z_9 and SU(2)/2I; orders 1, 2, 3, 4, 5, 6, 10 | holds | the covers are cited (`2026-12-05-non-hyperbolic-knots-su2-bring.md`); the orders are counted in SL(2, F_5) |
 | Nine states on Z_9: each character once. Ten states on Z_10: each odd character twice | holds | Lean: `nine_on_cyclic_nine`, `ten_on_cyclic_ten` |
 
 *Literature.* A paper "Genus one cobordisms between torus knots" (arXiv 1910.01672) is reported by a search excerpt to list this pair, and arXiv 1602.02637 to give the distance of torus knots of small braid index by τ and Υ(1). Both could not be opened from here and are **not used**.
 
-*Open.* One **twisted** band, which gives a surface without orientation, is not excluded here. It would need a knot in SU(2)/2I with a surgery that gives SU(2)/Z_9. I did not decide this.
+*Open.* One **twisted** band, which gives a surface without orientation, is not excluded here. It would need a knot in SU(2)/2I with a surgery that gives SU(2)/Z_9. It is not decided, but narrowed to one case by the second reader and, separately, by me (by hand, from cited theorems not opened here): the slope is +9, the knot has genus 5, and its Alexander polynomial is t⁵ − t⁴ + 1 − t⁻⁴ + t⁻⁵. For T(2,9) and the mirror image of T(3,5) the second reader excludes it.
 
 *On three strands the two knots look alike.* (ab)^5 and a⁹b both have ten letters. The ribbon therefore compares 10 with 10. The 9 appears only when T(2,9) is put on two strands.
 
@@ -61,7 +61,7 @@ From `computations/probes/ribbon_genus_four/rules_table.py`, whole numbers only.
 | Coxeter number | 9 | 30 |
 | sum of the exponents of the singularity | 13 | 10 |
 
-Three of thirteen rules give (9, 10). Crossing number and letters are the same count for these knots, so there are two different ones. Ten rules give other pairs.
+Three of thirteen rules give (9, 10). Crossing number and letters are the same count for these knots, so there are two different ones. Ten rules give other pairs. The rule "largest order" gives 10 only because 2I contains −1 and Z_9 does not: for the images in SO(3) it gives (9, 5), and with −1 added to Z_9 it gives (18, 10).
 
 **The regular representation.** The n-dimensional representation has character zero at an element z with z² ≠ 1 exactly when the order of z² divides n (Lean, `char_zero_iff_dvd`).
 - For Z_9 this needs 9 to divide n. The smallest case is n = 9, and it is the regular representation.
