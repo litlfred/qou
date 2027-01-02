@@ -24,3 +24,39 @@ the exchange between A and B is Q_A Q_B times the inverse of E*E. The exchange m
 - **G5.** Report convergence for q > 1, a closed form if it telescopes, and which levels dominate.
   Only after that, compare with the swarm manager's numbers for plain values. No comparison with α is
   made.
+
+## 2. Results
+
+Script `scripts/photon_green_function_check.py`: exact rationals, the book's definitions, q = 3/2 and
+q = 11/10.
+
+- **Support of the Haar state (G4).** The book's moments are reproduced by the points
+  ζ_n = −q⁻¹q^(−2n), n = 0, 1, 2, …, with weights (1 − q⁻²)q^(−2n); checked for m ≤ 5. They
+  accumulate at ζ = 0, the classical point (the one character). The largest point is ζ₀ = −1/q. The
+  script also checks that each p_k is an eigenvector of L with level lam(k) = q[k][k+1].
+- **Same classical point, G(0, 0): diverges.** The level-k term tends to a constant, 1 − q⁻² (0.5556…
+  at q = 3/2). So the sum grows linearly in the number of levels. This is the coincident-point
+  divergence of a Green function, here linear. No level is picked; it needs a cut-off.
+- **One charge at each place, G(0, ζ₀) = −q⁻² (numerically exact).** The partial sums converge
+  superexponentially, with alternating signs. At q = 3/2 the sum differs from −q⁻² by 8e−17 after 8
+  levels and by 5e−33 after 12. At q = 11/10 it differs by 4e−5 after 8 and by 6e−9 after 12. Proof not
+  written; candidate for Lean. The level-1 term alone is −0.505 of the total −0.444 (q = 3/2), and the
+  level-9 term is −8e−17.
+- **Same other point, G(ζ₀, ζ₀):** converges to 0.230329147048646… (q = 3/2) and 1.2513233… (q = 11/10).
+  No closed form found.
+
+## 3. Reading
+
+- **Low levels dominate.** Every convergent exchange is carried by levels 1 to 3. Level 9 contributes
+  below 1e−16 at q = 3/2. **So level 9 has no reason here.** The one divergent case is carried by the
+  top levels and picks none.
+- **Comparison with the swarm manager's plain numbers, made only now.** With plain values (no place
+  weight) the sum is Σ 1/(q[k][k+1]) = q⁻². The true zonal values give, for one charge at each place,
+  exactly −q⁻²: the same size with the opposite sign. For the same place the true values confirm the
+  linear divergence, with term 1 − q⁻². The alternating guess with [2k+1] does not occur: the true
+  mixed sum converges.
+- **What this leaves.** The photon-operator reading supplies the charges in front, as Q_A Q_B, and the
+  factor q in the levels. But the exchange is of order 1 (−q⁻² between the two distinguished places).
+  If 1/α is to appear, its size must come from the normalisation of the charge or of the vertex, not
+  from the spectrum. So the only open question is: **what fixes the normalisation of a charge at a
+  vertex?** This note does not answer it.
