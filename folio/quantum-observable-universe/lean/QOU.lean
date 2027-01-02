@@ -806,6 +806,7 @@ import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2HopfObject
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2ObservableUniverse
+import CompactQuantumMetrics.OqSU2ParticleCalculus
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import CompactQuantumMetrics.OqSU2QuantumUniverse
 import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
@@ -4205,6 +4206,8 @@ import QOU.Core.IdealTetSideForms
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.IdealizerNoetherLadder
 import QOU.Core.QCAIndexDimension
+import QOU.Core.QKostantRelation
+import QOU.Core.QKostantSquare
 import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.ImQAnchorCarrier
 import QOU.Core.Infra

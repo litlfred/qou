@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-oq-su2-particle-calculus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-particle-calculus",
+  "kind": "proof",
+  "title": "Proof that every comodule of $\\mathcal{O}_q(\\mathrm{SU}(2))$ satisfies the third relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-oq-su2-particle-calculus"
+  ],
+  "text": "oq-su2-particle-calculus-proof.md",
+  "provenance": "authored"
+}

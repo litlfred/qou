@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/q-kostant-relation-quantum-group",
+    "path": "folio/meqou-foundations/quantum-observable-universes/q-kostant-relation-quantum-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5cf98f758f87",
+          "ts": "417e014b26fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21fbb5045a74cc57222363aa24c27207bcbfeeba",
+        "evidence": "Item 1 is weight_eq, raise_law and lower_law, from inv_mul_E and F_mul_inv. Item 2 is thirdLaw_iff, from third_diff. The prose uses the same steps: weight laws for the inverse, multiplication by q - q^-1 and cancellation, left side equal to four commutators times the weight, cancellation of 4 for the converse. Same hypotheses on both sides."
+      }
+    ]
+  }
+}
