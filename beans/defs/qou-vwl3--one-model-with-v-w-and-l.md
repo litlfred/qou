@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:17:50Z
+updated_at: 2027-01-02T10:20:33Z
 parent: qou-x2v3
 ---
 
@@ -278,3 +278,5 @@ Owner, verbatim: "keep working the D^4 and twisted dirac gap."; "the 8 is the ca
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 5 (owner: 'keep working the D^4 and twisted dirac gap'): draft PR #22803. Lead A refuted (the book's step in D is the exponential heat kernel, so no D^4 in log U^n). Lead B refuted at scope (a) (needs new terms). Lead C proved: the Wilson plaquette action sits in tr D^4 of the curved Hodge-Dirac operator, nothing in tr D^2. Lead D (induced from the state coupling, via the Schur determinant) is the open lead and needs an owner ruling. Reopened qou-nt09.
+
+_2027-01-02T10:20:33Z_ — 2027-01-02, all strands, third part (same branch and note): (1) no rule built from morphisms separates states of one object; a chosen direction does (Lean same_reading, one_number, direction_separates). (2) The common factor ab/(a+b) has two free data, the scale of the action and the ratio a:b carried by the line; one action with one trace (a premise) leaves only the scale, 1/e = f sum Q^2. (3) The premise of one scale for the charged strands is consistent: a Standard Model with q = u^(30 k^2) exists (Lean exists_standardModel_one_scale); it is not implied. Not read by a second session.
