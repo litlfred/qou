@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "90f16f8f6fbc8c27ff4023825bb6c9a69255d9d8",
         "evidence": "Independent read-only review agent compared statement and proof with the Lean and recomputed the examples with its own script: no false statement; small gaps and wording points. Added: action of a generator on the form. The paragraph on the four-strand knot (Lean corollary_24_counterexample) was added after the review and checked by the author with two scripts. The corrections were not reviewed again."
+      },
+      {
+        "field_hash": {
+          "md": "709587fbcb67",
+          "ts": "afd01c7cec7a",
+          "lean": "d47a08ee7419",
+          "lean_statement": "33d281ae1ae4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "55c8bf31e83eb24190abc11c8c01036c6f3cad5a",
+        "evidence": "Independent read-only review agent compared statement and proof with the Lean: no false statement; small gaps, corrected. A second agent recomputed the four-strand example exactly by Fox calculus and by a Seifert matrix, and found the bound in Stoimenow (math/0606435v2, Theorem 7.4), now credited. The author read that theorem in the preprint. The last wording changes were not reviewed again."
       }
     ]
   }
