@@ -348,6 +348,8 @@ export default chapter({
         "binding-period-involution-statistic-degree",
         "binding-period-involution-statistic-small-n",
         "binding-period-involution-statistic-hook-minimum",
+        "total-hook-length-near-the-staircase",
+        "total-hook-length-near-the-staircase-proof",
         "content-genfun-palindromic",
         "content-genfun-palindromic-proof",
         "content-genfun-palindromic-remarks",

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:44:41.063469+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T16:11:33.680944+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "support_dimension_is_temperley_lieb",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "zero-weight-sector-is-temperley-lieb",
   "scriptFile": "zero_weight_sector_is_temperley_lieb_probe.py",
   "scriptHash": "9085095a8298",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

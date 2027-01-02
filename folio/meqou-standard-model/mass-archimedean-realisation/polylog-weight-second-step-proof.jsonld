@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-polylog-weight-second-step",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:polylog-weight-second-step",
+  "kind": "proof",
+  "title": "A matrix of rank one made from powers of one logarithm",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-polylog-weight-second-step",
+    "papers/meqou-standard-model/blocks/prop-polylog-weight-filtration"
+  ],
+  "cites": [
+    "references/roy1992"
+  ],
+  "text": "polylog-weight-second-step-proof.md",
+  "provenance": "authored"
+}

@@ -102,7 +102,7 @@ variable {r : ℕ} {L k : Type} [Field L] [Field k] {q : Lˣ}
 lemma exists_nat_weight (hq : GenericParameter.NotRootOfUnity (q : L)) {lam : Fin r → ℤ} {v : V}
     (hv : ρ.IsHighest lam v) (hv0 : v ≠ 0) : ∃ lam' : Fin r → ℕ, lam = fun i => (lam' i : ℤ) := by
   have hdom := dominant_of_generic htA_pos cartanA_diag
-    (fun i n hn => by rw [pow_one]; exact qIntZ_ne_zero_of_notRoot hq hn) hv.P_v hv.E_v hv0
+    (fun i n hn => by rw [pow_one]; exact (qIntZ_ne_zero_of_notRoot hq hn).isUnit) hv.P_v hv.E_v hv0
   exact ⟨fun i => (lam i).toNat, funext fun i => (Int.toNat_of_nonneg (hdom i)).symm⟩
 
 /-- A simple highest-weight module embeds in a tensor power of the vector module. -/
@@ -145,7 +145,7 @@ lemma exists_char_classical [CharZero L] [CharZero k]
     (hx0 : x ≠ 0) (_ : τ.IsSimple) (μ : Fin r → ℤ) :
     Module.finrank k (LinearMap.range (τ.P μ)) = f κ μ := by
   have hdom := dominant_of_generic htA_pos cartanA_diag
-    (fun i n hn => by rw [pow_one, qIntZ_one]; exact_mod_cast hn) hx.P_v hx.E_v hx0
+    (fun i n hn => by rw [pow_one, qIntZ_one]; exact (Int.cast_ne_zero.mpr hn).isUnit) hx.P_v hx.E_v hx0
   obtain ⟨κ, rfl⟩ : ∃ κ' : Fin r → ℕ, κ = fun i => (κ' i : ℤ) :=
     ⟨fun i => (κ i).toNat, funext fun i => (Int.toNat_of_nonneg (hdom i)).symm⟩
   obtain ⟨M, _, _, _, τ', y, hy0, hy, hs⟩ := (classification_notRoot hq).1 κ

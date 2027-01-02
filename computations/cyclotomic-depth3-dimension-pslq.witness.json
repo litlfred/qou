@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:34.857664+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:27:41.573002+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "orbit_sum_K7_matches_closed_form",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 49,
   "computation": "cyclotomic-depth3-dimension-pslq",
   "scriptFile": "cyclotomic_depth3_dimension_pslq.py",
   "scriptHash": "68f4f0dcddee",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,7 +51,7 @@
     "reproduce": "python3 -u computations/cyclotomic_depth3_dimension_pslq.py"
   },
   "description": "PSLQ certification at 50 dps that the genuinely-new depth-3 content over Q(zeta_K) for prime K has Borel-rank-saturated dimension (K-3)/2. Verified at K = 5 (dim 1, reproduces PR #634 round 12) and K = 7 (dim 2 — two antisymmetric generators Y_1, Y_2 certified mutually independent and independent of {zeta(3), pi^3} up to coefficient norm 1e8).",
-  "timestamp": "2026-12-30T20:04:34.782652+00:00",
+  "timestamp": "2027-01-02T16:27:40.838722+00:00",
   "precision_decimal_digits": 70,
   "K_5": {
     "borel_rank": 2,

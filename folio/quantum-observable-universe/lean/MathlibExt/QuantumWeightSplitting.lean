@@ -491,7 +491,7 @@ theorem exists_split_vector_reducible {E : Type u} [AddCommGroup E] [Module K E]
   have hinv : (ρ.quot hC').Invt (C'.mkQ (e - r - ρ.P 0 s)) := by
     have hP : ρ.P 0 (e - r - ρ.P 0 s) = e - r - ρ.P 0 s := by
       rw [map_sub, he', ← Module.End.mul_apply, ρ.P_mul, if_pos rfl]
-    refine invt_of_prim hht hd hgen (by rw [← hmk.P, hP]) fun i => ?_
+    refine invt_of_prim hht hd (fun i m hm => (hgen i m hm).isUnit) (by rw [← hmk.P, hP]) fun i => ?_
     have h1 : e - r - ρ.P 0 s = ρ.P 0 (e - r - s) := by rw [map_sub, he']
     have h2 := LinearMap.congr_fun ((ρ.quot hC').E_P i 0) (C'.mkQ (e - r - s))
     rw [Module.End.mul_apply, Module.End.mul_apply] at h2

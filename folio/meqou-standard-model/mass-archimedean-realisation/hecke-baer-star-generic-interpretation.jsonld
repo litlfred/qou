@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic",
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
     "papers/meqou-standard-model/blocks/rem-vc-as-depth-2-instance",
-    "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence"
+    "papers/meqou-standard-model/blocks/def-depth-dictionary"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic",
   "tags": [
