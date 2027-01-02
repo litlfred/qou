@@ -9,4 +9,4 @@
 | Unknot closure | $L_+,\ L_-$ | $L_+ = \sigma_0\sigma_1,\ L_- = \sigma_1\sigma_0 \in H_3(q)$ | :defterm[Coxeter step]{#coxeter-step} | $0$ | $2$ | Unconfined cyclic permutation basis ($\chi_{(2,1)}(L_\pm) = -1 < 0$); clockwise/counter-clockwise intra-baryon Gröbner--Shirshov colour circulation |
 | $T_{2,9}$  | $T_{2,9}$ ($9_1$)      | $\sigma_0^9 \in B_2$ | Strong-binding knot        |  $4$  |    $9$    | Strong binding; saturating genus |
 | $T_{3,4}$  | $T_{3,4}$ ($8_{19}$)   | $(\sigma_0\sigma_1)^4 \in B_3$ | Hopf${}^2$ color binding   |  $3$  |    $8$    | Force carrier sector $H^{0,1}$    |
-| $T_{3,5}$  | $T_{3,5}$ ($10_{124}$) | $(\sigma_0\sigma_1)^5 \in B_3$ | Weak force ($\beta$-decay) |  $4$  |    $10$   | Mediates $\beta$-decay vertex     |
+| $T_{3,5}$  | $T_{3,5}$ ($10_{124}$) | $(\sigma_0\sigma_1)^5 \in B_3$ | Vertex inserted in $\beta$-decay (an assumption); not a carrier |  $4$  |    $10$   | Inserted at the $\beta$-decay vertex |
