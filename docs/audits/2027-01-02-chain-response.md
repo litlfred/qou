@@ -4,6 +4,14 @@ Owner, verbatim, relayed by swarm manager #2 (2027-01-02): *"keep pushing on lea
 
 **Not a prediction.** The manager found this form knowing the book's number. What follows proves the algebra; it does not claim that the number was derived.
 
+**Choices that carry the result** (the checker's list):
+- the form V + t·Vᵀ, including the sign +. With −t it is the usual Alexander form;
+- t = q²;
+- the scale: giving V the weight 1 and Vᵀ the weight t (§3);
+- reading the response at the free end of the chain (§3);
+- a change by one curve;
+- reading that change as a coupling.
+
 ## 1. Rules
 
 - Lean over a commutative ring, without division. The quotient forms are stated cleared; over a field with the brackets nonzero they are the quotients.
@@ -36,13 +44,19 @@ Here [n] = q^{n−1} + q^{n−3} + … + q^{−(n−1)} (`qnum`). The quotient f
 - one more curve at the far end changes it by R_{n+1} − R_n = tⁿ/(D_n·D_{n+1}) = 1/(q[n+1][n+2]) at t = q². The exact power is tⁿ;
 - at t = q⁻² the change is q/([n+1][n+2]).
 
-**Item 4, genus.** With n = 2g curves, closing the hole of a surface of genus g adds one curve. It changes the response by 1/(q[2g+1][2g+2]): 1/(q[3][4]) for g = 1 and 1/(q[9][10]) for g = 4. That the chain of 2g curves with one more curve is "closing the hole" is the manager's reading and is not proved here.
+**The factor q comes from giving V the weight 1 and Vᵀ the weight t.** The same action written symmetrically, q⁻¹V + qVᵀ, is q⁻¹ times this one at t = q². Its response is q times this one, so its step is 1/([n+1][n+2]) with no factor q. Written as q⁻²V + Vᵀ, the step is q/([n+1][n+2]). So the product [n+1][n+2] does not depend on the scale, but the factor in front does.
+
+**The response is read at the free end of the chain.** That is a choice too: at the second curve, the same step from 8 to 9 curves is (q + q⁻¹)²/(q[9][10]) (the checker's computation).
+
+**Item 4, genus.** Going from n = 2g curves to 2g + 1 changes the response by 1/(q[2g+1][2g+2]): 1/(q[3][4]) for g = 1, and 1/(q[9][10]) for g = 4 (the step from 8 to 9 curves).
+- *The reading is the manager's, and it is not proved here.* A chain of nine curves has a neighbourhood of genus 4 with two holes, not none: the ninth curve runs through the disc that closes the first piece. So the reading can only be "the ninth curve becomes possible when the hole is closed".
+- *What 9 and 10 are here:* n + 1 for chains of eight and nine curves. They are not the crossing numbers of the torus knots T(2,9) and T(3,5), and E8 plays no part in the step. So this supports the product [9][10], but not an explanation of the 10 by the second knot.
 
 ## 4. Trees with eight curves (item 7)
 
 Take a tree of curves, with V upper triangular: 1 on the diagonal and −1 on each edge. Its symmetric form is V + Vᵀ = 2I − (adjacency), and V − Vᵀ is antisymmetric.
 
-**Script** (exact, over all trees, with networkx). The script keeps a tree when V + Vᵀ is positive definite (all leading minors positive) and det(V − Vᵀ) = 1.
+**Script** (exact, over all trees, with networkx; the checker confirmed the counts independently without networkx: 1, 2, 6, 23 and 106 trees for 2, 4, 6, 8 and 10 curves, with the same kept lists). The script keeps a tree when V + Vᵀ is positive definite (all leading minors positive) and det(V − Vᵀ) = 1.
 - There are 23 trees with 8 curves, and exactly two are kept: A8 (the chain) and E8.
 - By the number of curves 2g: A2 (g = 1); A4 (g = 2); A6 and E6 (g = 3); A8 and E8 (g = 4); A10 (g = 5).
 - These lists agree with the manager's enumeration.
