@@ -10,6 +10,8 @@ export default conjecture({
   title: "Symmetric braid labellings of Bring's surface",
   uses: ["meqou-foundations:def:brings-surface", "meqou-foundations:def:braid-group", "prop:bring-braid-labellings-tubes"],
   cites: [
+    "garside1969",
+    "dehornoy2015",
     "ivanov1992",
     "birman-lubotzky-mccarthy1983",
     "paris-rolfsen2000",

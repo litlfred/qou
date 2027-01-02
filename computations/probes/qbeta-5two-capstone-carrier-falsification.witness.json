@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:08:24.805386+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T15:02:36.490847+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "gate_vol_5_2_validates",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 15,
   "computation": "qbeta-5two-capstone-carrier-falsification",
   "scriptFile": "qbeta_5two_capstone_carrier_falsification_probe.py",
   "scriptHash": "2c9535094013",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

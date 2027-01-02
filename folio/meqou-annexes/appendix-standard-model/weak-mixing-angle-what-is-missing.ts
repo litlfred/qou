@@ -6,6 +6,8 @@ export default remark({
   interprets: "prop:weak-mixing-bidoublet",
   uses: [
     "prop:weak-mixing-bidoublet",
+    "meqou-standard-model:prop:strength-of-the-line",
+    "meqou-foundations:def:bound-to-a-line",
     "prop:joint-volume-form-charges",
     "meqou-geometry-and-mass:prop:bring-hodge-splitting-s5",
     "meqou-foundations:prop:braid-swap-split-bundle-ratio",

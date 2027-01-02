@@ -109,6 +109,7 @@ export default chapter({
         "coherent-strands-pullback",
         "coherent-strands-pullback-proof",
         "coherent-roots-and-turns",
+        "bound-to-a-line",
         "two-eigenvalue-strand",
         "two-eigenvalue-strand-proof",
         "averages-inside-a-body",
