@@ -5,7 +5,7 @@ export default definition({
   title: "The Standard Model",
   defines: ["standard-model", "sm-matter-object", "sm-generation", "weak-force", "strong-force", "hypercharge-force"],
   tags: ["sector", "force", "weak", "strong", "hypercharge", "axioms"],
-  lean: { ref: "qou:QOU.StandardModel.Axioms", validation: "leanok" },
+  lean: { ref: "qou:QOU.StandardModel.BoundAxioms", validation: "leanok" },
   uses: [
     "meqou-foundations:def:quantum-universe",
     "meqou-foundations:def:quantum-universe-model",
@@ -16,6 +16,7 @@ export default definition({
     "meqou-foundations:def:strand-degree",
     "meqou-foundations:def:hecke-strand",
     "meqou-foundations:def:coherent-strands",
+    "meqou-foundations:def:bound-to-a-line",
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:def:strand-sector",
     "meqou-foundations:def:independent-strands",
@@ -23,6 +24,7 @@ export default definition({
     "meqou-foundations:def:exterior-states-of-a-sum",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "DRAFT, waits for the owner's card on the exact wording. S1 gains the sentence that V and W are bound to L with the charges y and x. Owner 2027-01-02, as relayed by the swarm manager: \"change SM axioms so V and W bound to L. where does that get us?\". Lean: BoundAxioms in QOU/StandardModel/BoundToLine.lean extends Axioms by this clause; theorems stated for Axioms hold without it." },
     { kind: "status", date: "2027-01-01", body: "The one-q sentence of S0 now reads \"V and W are coherent: one q, the aether deformation parameter, serves for both crossings\" by the owner tap \"Yes, call them coherent\" (21:28:27 UTC, card cmsg_01CLiYvjTLE97k3bqmy2GDQM4m34bF9gsMDS55xUrqL4U3). Same content: prop:coherent-strands, item 4. Lean: Axioms.coherent_one_q in QOU/StandardModel/CoherentStrands.lean." },
     { kind: "status", date: "2027-01-01", body: "S0 gained the sentence that V and W have the same q by the owner tap \"Yes, one q in S0\" (20:56 UTC, card cmsg_01CLiYvjTLE97k3bqmy2GDQMREyd8B5aCB7pahR21YUxVW). Lean: the field one_q of QOU.StandardModel.Axioms (HasTwoEigenvaluesAt with one q for V and W) replaces the two separate fields, which are now the theorems Axioms.twoEigenvalues_two and Axioms.twoEigenvalues_three. Model: oneQDatum (q = s^6 for both strands) in QOU/StandardModel/StandardModelOfDatum.lean. That the rest of S0 does not give one q: split_with_two_q. Audit docs/audits/2027-01-01-one-q-for-v-and-w.md." },
     { kind: "status", date: "2026-12-31", body: "Restated cleanly with def:hecke-strand factored out to Vol 0 and bare QOU (W0+W1) decoupled from the degree-2 strand so S0 introduces (V, W, L) uniformly without redundancy. Separated S0–S2 axioms from Immediate consequences and Physical identification; formally anchored sm-matter-object (M) and sm-generation (G)." },

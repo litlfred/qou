@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-strength-of-the-line",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strength-of-the-line",
+  "kind": "proof",
+  "title": "Proof that binding the strands to the line fixes the strength of the line",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-standard-model/blocks/prop-matter-without-roots",
+    "papers/meqou-standard-model/blocks/prop-standard-model-strands-suffice",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line"
+  ],
+  "leanVerified": true,
+  "text": "strength-of-the-line-proof.md",
+  "provenance": "authored"
+}

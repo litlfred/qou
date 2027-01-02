@@ -1,0 +1,255 @@
+import QOU.StandardModel.FreeLineCrossing
+import QOU.StandardModel.MatterWithoutRoots
+
+/-!
+# Strands bound to a line
+
+`BoundToLine q Y L L' y`: the charged strands `Y i ⊗ L^(y i)` cross with one scale `s`. Each crosses itself with the factors `s q` and
+`-s q⁻¹`, and a full turn of two different ones is `s ^ 2`.
+
+* `bound_scales`: two strands of degrees `d`, `e` with trivial volumes and the charges `e m`, `-d m`. If they are bound to a line that crosses itself
+  by `u`, then `(s ^ (d + e) * q) ^ 2 = 1` and `u ^ (2 d e (d + e) m²) = q ^ 2`. For `d + e` odd the squares can be left out.
+* `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` and `q` have infinite order.
+* `bound_of_one_scale`: in the Standard Model, one scale for the two self-crossings is enough.
+* `BoundAxioms`: the axioms of the Standard Model with the clause that `V` and `W` are bound to `L`.
+* `exists_bound_model`: the clause can be met, for every unit `u` of a field that is not a root of unity, with `q = u ^ (30 k²)`. The other
+  axioms do not give it.
+-/
+
+set_option backward.isDefEq.respectTransparency false
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory MathlibExt.ForceOfAStrand MathlibExt.MugerCentre MathlibExt.StrandsSplit
+open QOU.QuantumUniverse QOU.AlgebraicSubstrate.OqMat QOU.Core.FunctorialModels MathlibExt.Noether
+
+namespace QOU.StandardModel
+
+open StrandGrid
+
+section Units
+
+variable {G : Type*} [CommGroup G]
+
+/-- **What binding gives**, in units. `r`, `r'` are the scales of the bare strands. -/
+theorem bound_scales {r r' q u s : G} {d e : ℕ} {m : ℤ} (hr : r ^ d * q = 1) (hr' : r' ^ e * q = 1)
+    (h : r * u ^ ((e * m : ℤ) ^ 2) = s) (h' : r' * u ^ ((-(d * m) : ℤ) ^ 2) = s) (ht : (u ^ ((e * m : ℤ) * -(d * m))) ^ 2 = s ^ 2) :
+    (s ^ (d + e) * q) ^ 2 = 1 ∧ u ^ (2 * (d * e * (d + e)) * m ^ 2 : ℤ) = q ^ 2 ∧
+      (Odd (d + e) → s ^ (d + e) * q = 1 ∧ u ^ ((d * e * (d + e)) * m ^ 2 : ℤ) = q) := by
+  obtain ⟨M, hM⟩ : ∃ M, M = u ^ (m ^ 2) := ⟨_, rfl⟩
+  have p : ∀ n : ℤ, u ^ (n * m ^ 2) = M ^ n := fun n => by rw [hM, ← zpow_mul, mul_comm]
+  have e₁ : u ^ ((e * m : ℤ) ^ 2) = M ^ (e ^ 2) := by
+    rw [← zpow_natCast, ← p]; congr 1; push_cast; ring
+  have e₂ : u ^ ((-(d * m) : ℤ) ^ 2) = M ^ (d ^ 2) := by
+    rw [← zpow_natCast, ← p]; congr 1; push_cast; ring
+  have e₃ : u ^ ((e * m : ℤ) * -(d * m)) = (M ^ (d * e))⁻¹ := by
+    rw [← zpow_natCast, ← zpow_neg, ← p]; congr 1; push_cast; ring
+  have e₄ : u ^ (2 * (d * e * (d + e)) * m ^ 2 : ℤ) = (M ^ (d * e * (d + e))) ^ 2 := by
+    rw [p, ← pow_mul, ← zpow_natCast]; congr 1; push_cast; ring
+  have e₅ : u ^ ((d * e * (d + e)) * m ^ 2 : ℤ) = M ^ (d * e * (d + e)) := by
+    rw [p, ← zpow_natCast]; congr 1
+  rw [e₁] at h; rw [e₂] at h'; rw [e₃] at ht; rw [e₄, e₅]
+  -- `z = s M ^ (d e)` has the square one
+  obtain ⟨z, hz⟩ : ∃ z, z = s * M ^ (d * e) := ⟨_, rfl⟩
+  have z2 : z ^ 2 = 1 := by rw [hz, mul_pow, ← ht, inv_pow, inv_mul_cancel]
+  have sz : s = z * (M ^ (d * e))⁻¹ := by rw [hz, mul_inv_cancel_right]
+  have zd : z ^ d * q = M ^ (d * e * (d + e)) := by
+    calc z ^ d * q = (r ^ d * q) * ((M ^ (e ^ 2)) ^ d * (M ^ (d * e)) ^ d) := by
+          rw [hz, ← h, mul_pow, mul_pow]; simp only [mul_assoc, mul_comm, mul_left_comm]
+      _ = M ^ (d * e * (d + e)) := by rw [hr, one_mul, ← pow_mul, ← pow_mul, ← pow_add]; congr 1; ring
+  have ze : z ^ e * q = M ^ (d * e * (d + e)) := by
+    calc z ^ e * q = (r' ^ e * q) * ((M ^ (d ^ 2)) ^ e * (M ^ (d * e)) ^ e) := by
+          rw [hz, ← h', mul_pow, mul_pow]; simp only [mul_assoc, mul_comm, mul_left_comm]
+      _ = M ^ (d * e * (d + e)) := by rw [hr', one_mul, ← pow_mul, ← pow_mul, ← pow_add]; congr 1; ring
+  have sq' : ∀ n : ℕ, (z ^ n) ^ 2 = 1 := fun n => by rw [← pow_mul, mul_comm, pow_mul, z2, one_pow]
+  have key : s ^ (d + e) * q = z ^ e := by
+    calc s ^ (d + e) * q = z ^ e * (z ^ d * q) * ((M ^ (d * e)) ^ (d + e))⁻¹ := by
+          rw [sz, mul_pow, pow_add z, inv_pow]; simp only [mul_assoc, mul_comm, mul_left_comm]
+      _ = z ^ e := by rw [zd, ← pow_mul, mul_inv_cancel_right]
+  have main : (M ^ (d * e * (d + e))) ^ 2 = q ^ 2 := by rw [← zd, mul_pow, sq', one_mul]
+  refine ⟨by rw [key, sq'], main, fun hodd => ?_⟩
+  have zz : z ^ (d + e) = 1 := by
+    have : z ^ d = z ^ e := mul_right_cancel (zd.trans ze.symm)
+    rw [pow_add, this, ← pow_two, sq']
+  have z1 : z = 1 := by
+    obtain ⟨n, hn⟩ := hodd
+    rwa [hn, pow_succ, pow_mul, z2, one_pow, one_mul] at zz
+  exact ⟨by rw [key, z1, one_pow], by rw [← zd, z1, one_pow, one_mul]⟩
+
+/-- **Three strands are never bound** to a line, if their volumes are trivial and their whole charge is zero. Here `d i`, `r i`, `y i` are the
+degrees, the scales and the charges, `u` has infinite order, and `q ^ 2 ≠ 1`. -/
+theorem three_bound {u s q : G} (r : Fin 3 → G) (d : Fin 3 → ℕ) (y : Fin 3 → ℤ) (hu : ∀ n : ℤ, u ^ n = 1 → n = 0) (hq : q ^ 2 ≠ 1)
+    (hd : ∀ i, 0 < d i) (neutral : d 0 * y 0 + d 1 * y 1 + d 2 * y 2 = 0) (volume : ∀ i, r i ^ d i * q = 1)
+    (like : ∀ i, r i * u ^ (y i ^ 2) = s) (unlike : ∀ i j, i ≠ j → (u ^ (y i * y j)) ^ 2 = s ^ 2) : False := by
+  have inj : ∀ a b : ℤ, (u ^ a) ^ 2 = (u ^ b) ^ 2 → a = b := fun a b h => by
+    have : u ^ (2 * (a - b)) = 1 := by
+      rw [mul_comm, zpow_mul, zpow_sub, zpow_ofNat, mul_pow, inv_pow, h, mul_inv_cancel]
+    have := hu _ this
+    omega
+  have t01 := unlike 0 1 (by decide)
+  have a := inj _ _ (t01.trans (unlike 1 2 (by decide)).symm)
+  have b := inj _ _ ((unlike 1 2 (by decide)).trans (unlike 0 2 (by decide)).symm)
+  have p0 : y 0 * y 1 = 0 := by
+    by_contra hne
+    have n1 : y 1 ≠ 0 := right_ne_zero_of_mul hne
+    have n2 : y 2 ≠ 0 := right_ne_zero_of_mul (a ▸ hne)
+    have c : y 0 = y 2 := mul_left_cancel₀ n1 (by linear_combination a)
+    have c' : y 1 = y 0 := mul_right_cancel₀ n2 b
+    rw [← c, c'] at neutral
+    have h0 : ((d 0 + d 1 + d 2 : ℕ) : ℤ) * y 0 = 0 := by push_cast; linear_combination neutral
+    rcases mul_eq_zero.1 h0 with h | h
+    · have := hd 0
+      omega
+    · exact left_ne_zero_of_mul hne h
+  rw [p0, zpow_zero, one_pow] at t01
+  obtain ⟨i, hi⟩ : ∃ i, y i = 0 := (mul_eq_zero.1 p0).elim (fun h => ⟨0, h⟩) fun h => ⟨1, h⟩
+  have rs : r i = s := by simpa [hi] using like i
+  apply hq
+  calc q ^ 2 = (r i ^ d i * q) ^ 2 * ((s ^ 2) ^ d i)⁻¹ := by
+        rw [rs, mul_pow, ← pow_mul, ← pow_mul, mul_comm (d i) 2, mul_comm, inv_mul_cancel_left]
+    _ = 1 := by rw [volume, ← t01, one_pow, one_pow, inv_one, mul_one]
+
+end Units
+
+universe v u w
+
+section Category
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+variable [Preadditive C] [MonoidalPreadditive C]
+variable {R : Type w} [CommRing R] [Linear R C]
+
+/-- **Strands bound to a line** (`def:bound-to-a-line`): like or unlike, the charged strands `Y i ⊗ L^(y i)` cross with one scale `s`. -/
+def BoundToLine {I : Type*} (q : Rˣ) (Y : I → C) (L L' : C) (y : I → ℤ) : Prop :=
+  ∃ s : Rˣ, (∀ i, TwoEigenvalues ((s * q : Rˣ) : R) ((s * q⁻¹ : Rˣ) : R) (Y i ⊗ linePower L L' (y i))) ∧
+    ∀ i j, i ≠ j → doubleBraiding (Y i ⊗ linePower L L' (y i)) (Y j ⊗ linePower L L' (y j)) = ((s ^ 2 : Rˣ) : R) • 𝟙 _
+
+/-- **The axioms of the Standard Model with the clause on the line** (`def:standard-model`). -/
+structure BoundAxioms (a b : R) (L L' V V' W W' : C) [ExactPairing L L'] [ExactPairing V V']
+    [ExactPairing W W'] (x y : ℤ) (nGen : ℕ) (generations : Fin nGen → Position → C) : Prop
+    extends Axioms a b L L' V V' W W' x y nGen generations where
+  /-- **S1**: `V` and `W` are bound to `L` with the charges `y` and `x`. -/
+  bound : ∃ q : Rˣ, HasTwoEigenvaluesAt q a V 2 ∧ HasTwoEigenvaluesAt q b W 3 ∧ BoundToLine q ![V, W] L L' ![y, x]
+
+variable [MonoidalLinear R C]
+
+/-- **In the Standard Model one scale for the two self-crossings is enough.** Then the unlike strands have it too. -/
+theorem bound_of_one_scale {V W L L' : C} {v w q μ : Rˣ} {m : ℤ} (hv : v ^ 2 * q = 1) (hw : w ^ 3 * q = 1)
+    (hV : TwoEigenvalues ((v : R) * q) ((v : R) * ((q⁻¹ : Rˣ) : R)) V)
+    (hW : TwoEigenvalues ((w : R) * q) ((w : R) * ((q⁻¹ : Rˣ) : R)) W)
+    (hA : (β_ (linePower L L' (-2 * m)) (linePower L L' (-2 * m))).hom = ((μ ^ ((-2 * m) ^ 2) : Rˣ) : R) • 𝟙 _)
+    (hB : (β_ (linePower L L' (3 * m)) (linePower L L' (3 * m))).hom = ((μ ^ ((3 * m) ^ 2) : Rˣ) : R) • 𝟙 _)
+    (hAB : doubleBraiding (linePower L L' (-2 * m)) (linePower L L' (3 * m)) = (((μ ^ ((-2 * m) * (3 * m))) ^ 2 : Rˣ) : R) • 𝟙 _)
+    (hWV : Transparent W V) (hWA : Transparent W (linePower L L' (-2 * m))) (hWB : Transparent W (linePower L L' (3 * m)))
+    (hVB : Transparent V (linePower L L' (3 * m))) (hAV : Transparent (linePower L L' (-2 * m)) V)
+    (h : w * μ ^ ((-2 * m) ^ 2) = v * μ ^ ((3 * m) ^ 2)) :
+    BoundToLine q ![V, W] L L' ![3 * m, -2 * m] := by
+  obtain ⟨t₁, t₂, t₃, -, t₅, -⟩ := matter_without_roots hv hw hV hW hA hB hAB hWV hWA hWB hVB hAV
+  have hκ := t₅.1 h
+  generalize matterUnit v w μ m = κ at t₁ t₂ t₃ hκ
+  subst hκ
+  have g₁ : κ ^ 4 = κ⁻¹ * κ ^ 5 := by rw [pow_succ' κ 4, inv_mul_cancel_left]
+  have g₂ : κ ^ 4 * ((κ ^ 5) ^ 2)⁻¹ = κ⁻¹ * (κ ^ 5)⁻¹ := by rw [g₁, pow_two, mul_inv, mul_assoc, mul_inv_cancel_left]
+  have g₃ : κ ^ 9 * (κ ^ 5)⁻¹ = κ⁻¹ * κ ^ 5 := by rw [← g₁, show 9 = 4 + 5 from rfl, pow_add, mul_inv_cancel_right]
+  have g₄ : κ ^ 9 * ((κ ^ 5) ^ 3)⁻¹ = κ⁻¹ * (κ ^ 5)⁻¹ := by
+    rw [← g₂, show 9 = 4 + 5 from rfl, pow_add, pow_succ' (κ ^ 5) 2, mul_inv, mul_assoc, mul_inv_cancel_left]
+  have g₅ : κ ^ 5 * (κ ^ 6)⁻¹ = κ⁻¹ := by rw [pow_succ κ 5, mul_inv, mul_inv_cancel_left]
+  rw [g₂, g₁] at t₁
+  rw [g₃, g₄] at t₂
+  rw [g₅] at t₃
+  refine ⟨κ⁻¹, Fin.forall_fin_two.2 ⟨t₂, t₁⟩, Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨fun h => absurd rfl h, fun _ => ?_⟩,
+    Fin.forall_fin_two.2 ⟨fun _ => t₃, fun h => absurd rfl h⟩⟩⟩
+  exact turn_symm t₃
+
+end Category
+
+universe u₀
+
+variable {K : Type u₀} [CommRing K]
+
+/-- **The clause can be met, and the other axioms do not give it.** Let `s` and `u` be units of a field that are not roots of unity, and `k ≠ 0`.
+There is a quantum observable universe with the axioms of the Standard Model, in which every object with a dual is built from the strands and
+the odd exterior object is a dual of the even one. In it `V`, `W` have `q = s ^ 6` and the scales `s ^ (-3)`, `s ^ (-2)`, and the
+line crosses itself by `u`. If `s = u ^ (5 k²)`, then `V` and `W` are bound to the line, and the axioms hold with the clause. If not, the scales of the two charged strands are different. -/
+theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1)
+    (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
+    ∃ (D : UniverseDatum K) (i j : Fin D.n) (g : D.G) (M : Position → D.Cat), Observability D.model ∧
+      (∀ j, ∃ S : FundamentalStrand D.model.transcribe D.model.fibre (show D.model.base.C from D.Y j),
+        S.degree = (D.strand j).k ∧ S.crossing = (D.strand j).antiScalar) ∧
+      (∀ X Y : D.Cat, ExactPairing X Y → MathlibExt.ForceOfAStrand.Generated
+        (fun A => A = D.Y i ∨ A = D.Y j ∨ A = D.line g ∨ A = D.line g⁻¹) X) ∧
+      (∀ (E : States D i j g (-2 * k) (3 * k) Even) (E' : States D i j g (-2 * k) (3 * k) (¬ Even ·)), Nonempty (ExactPairing E.obj E'.obj)) ∧
+      (D.strand i).q = s ^ 6 ∧ (D.strand j).q = s ^ 6 ∧ (β_ (D.line g) (D.line g)).hom = (u : K) • 𝟙 _ ∧
+      Axioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
+        (-2 * k) (3 * k) 3 (fun _ => M) ∧
+      (s = u ^ (5 * k ^ 2) →
+        BoundAxioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
+          (-2 * k) (3 * k) 3 (fun _ => M)) ∧
+      (s ≠ u ^ (5 * k ^ 2) → (D.strand i).r * u ^ ((3 * k) ^ 2) ≠ (D.strand j).r * u ^ ((-2 * k) ^ 2)) := by
+  have hs' : ∀ m : ℕ, 0 < m → IsUnit ((s : K) ^ m - 1) := fun m hm =>
+    let ⟨b, hb⟩ := hK.mul_inv_cancel (sub_ne_zero.2 (hs m hm))
+    .of_mul_eq_one b hb
+  have : Nontrivial K := hK.nontrivial
+  let _ := hK.toField
+  let D := freeLineDatum s u
+  let c : D.G := ⟨.ofAdd 1⟩
+  have g : ∀ j, (D.strand j).Generic := oneQDatum_generic s hs'
+  have q2 : (D.strand (0 : Fin 2)).q = s ^ 6 := (pow_mul s 3 2).symm
+  have q3 : (D.strand (1 : Fin 2)).q = s ^ 6 := (pow_mul s 2 3).symm
+  have r2 : (D.strand (0 : Fin 2)).r = (s ^ 3)⁻¹ := rfl
+  have r3 : (D.strand (1 : Fin 2)).r = (s ^ 2)⁻¹ := rfl
+  have hc : D.χ c c = u := by
+    change u ^ ((1 : ℤ) * 1) = u
+    simp
+  have hg : ∀ m : ℕ, 0 < m → ((D.χ c c : K) ^ 2) ^ m ≠ 1 := fun m hm => by
+    rw [hc, ← pow_mul]
+    exact hu _ (Nat.mul_pos two_pos hm)
+  have hg' : ∀ m : ℤ, m ≠ 0 → IsUnit ((((D.χ c c ^ 2) ^ m : Kˣ) : K) - 1) := fun m hm => by
+    refine IsUnit.mk0 _ (sub_ne_zero.2 fun h => ?_)
+    have h1 : (D.χ c c ^ 2) ^ m.natAbs = 1 := by
+      have h2 : (D.χ c c ^ 2) ^ m = 1 := Units.ext (by rw [h, Units.val_one])
+      rcases Int.natAbs_eq m with e | e
+      · rw [e, zpow_natCast] at h2; exact h2
+      · rw [e, zpow_neg, zpow_natCast, inv_eq_one] at h2; exact h2
+    exact hg _ (Int.natAbs_pos.2 hm) (by rw [← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, h1, Units.val_one])
+  have e2 : (D.strand (0 : Fin 2)).k = 2 := rfl
+  have e3 : (D.strand (1 : Fin 2)).k = 3 := rfl
+  have hf := D.flat_of_isField hK
+  have ax := axioms_of_datum D hf (i := (0 : Fin 2)) (j := (1 : Fin 2)) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) (q2.trans q3.symm) c hg hk
+  refine ⟨D, (0 : Fin 2), (1 : Fin 2), c, generation D (g (0 : Fin 2)) (g (1 : Fin 2)) c (-2 * k) (3 * k),
+    D.observability_of_isField hK (oneQDatum_qIntNeZero s hs), fun j => D.exists_fundamentalStrand_model j (g j).regular,
+    fun X Y _ => MathlibExt.StrandsSplit.Generated.mono (fun A hA => by
+        obtain ⟨l, rfl⟩ | h := hA
+        · obtain rfl | rfl : l = (0 : Fin 2) ∨ l = (1 : Fin 2) := by
+            change Fin 2 at l; fin_cases l; exacts [.inl rfl, .inr rfl]
+          exacts [.inl rfl, .inr (.inl rfl)]
+        · exact .inr (.inr h))
+      (D.generated_of_dual_line hK (oneQDatum_qIntNeZero s hs) (c := c) (fun a => ⟨a.down.toAdd, ULift.ext (by
+        change Multiplicative.ofAdd (1 : ℤ) ^ a.down.toAdd = a.down
+        rw [← ofAdd_zsmul, smul_eq_mul, _root_.mul_one, ofAdd_toAdd])⟩) X Y),
+    fun E E' => (exterior_dual_iff D _ _ (g _).two (g _).two c _ _ e3 e2 (by decide) hg' E E').2 (by push_cast; ring), q2, q3, by rw [D.line_braiding, hc], ax, fun h => ⟨ax, ?_⟩, fun h e => h ?_⟩
+  · refine ⟨(D.strand (0 : Fin 2)).q, twoEigenvaluesAt_of_datum D (0 : Fin 2) (g _),
+      (q2.trans q3.symm) ▸ twoEigenvaluesAt_of_datum D (1 : Fin 2) (g _), ?_⟩
+    have hL : doubleBraiding (D.line c) (D.line c) = ((D.χ c c ^ 2 : Kˣ) : K) • 𝟙 _ := line_turn D c
+    have pz : ∀ (a : Kˣ) (n : ℤ), (a ^ 2) ^ n = (a ^ n) ^ 2 := fun a n => by rw [sq, sq, mul_zpow]
+    refine bound_of_one_scale (v := (D.strand (0 : Fin 2)).r) (w := (D.strand (1 : Fin 2)).r) (μ := D.χ c c) (m := k) ?_ ?_
+      (D.strand_twoEigenvalues (0 : Fin 2)) (by rw [q2, ← q3]; exact D.strand_twoEigenvalues (1 : Fin 2))
+      (by rw [← chi_zpow]; exact power_braiding D c (-2 * k)) (by rw [← chi_zpow]; exact power_braiding D c (3 * k))
+      (by rw [← pz]; exact turn_linePowers hL _ _) (transparent_symm (split_transparent ax.strands))
+      (power_transparent D (1 : Fin 2) c _) (power_transparent D (1 : Fin 2) c _) (power_transparent D (0 : Fin 2) c _)
+      (transparent_symm (power_transparent D (0 : Fin 2) c _)) ?_
+    · rw [r2, q2, inv_pow, ← pow_mul, inv_mul_cancel]
+    · rw [r3, q2, inv_pow, ← pow_mul, inv_mul_cancel]
+    · rw [r2, r3, hc, h, ← zpow_natCast _ 2, ← zpow_natCast _ 3, ← zpow_mul, ← zpow_mul, ← zpow_neg, ← zpow_neg, ← zpow_add, ← zpow_add]
+      congr 1
+      push_cast
+      ring
+  · rw [r2, r3] at e
+    have e' : s * (u ^ (5 * k ^ 2))⁻¹ = ((s ^ 2)⁻¹ * u ^ ((-2 * k) ^ 2)) * ((s ^ 3)⁻¹ * u ^ ((3 * k) ^ 2))⁻¹ := by
+      have a₁ : u ^ ((3 * k) ^ 2) = u ^ (5 * k ^ 2) * u ^ ((-2 * k) ^ 2) := by rw [← zpow_add]; congr 1; ring
+      rw [a₁, pow_succ s 2, mul_inv, mul_inv, mul_inv, inv_inv]
+      simp only [mul_assoc, mul_comm, mul_left_comm, inv_mul_cancel_left, mul_inv_cancel_left]
+      simp
+    rw [e, mul_inv_cancel, mul_inv_eq_one] at e'
+    exact e'
+
+end QOU.StandardModel
