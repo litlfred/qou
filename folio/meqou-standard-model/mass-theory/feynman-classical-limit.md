@@ -1,22 +1,17 @@
-**Conditional on reading the classical limit as a standard part at $q = 1 + \varepsilon$ ([the reading and what it lacks](#meqou-annexes:rem:classical-limit-functor-question)); the case of rational structure constants is [proved](#meqou-annexes:prop:classical-limit-stpart).**
-*In the $q \to 1$ limit of the categorical trace, the following degenerations occur:*
+*Let $K$ be a commutative ring and $z \in K$. At $q = 1$:*
+
+1. *(Hecke algebra.) The generators of $H_n(1)$ satisfy $\sigma_i^2 = 1$, and $\sigma_i \mapsto (i, i+1)$ defines an algebra homomorphism $H_n(1) \to K[S_n]$.*
+2. *(Markov trace.) Every Markov trace with parameter $z$ on the tower $H_n(1)$ takes on a word $w$ in the generators the value*
 
 $$
-  H_n(R, q) \xrightarrow{\,q \to 1\,} k[S_n], \qquad
-  \mathrm{tr}_M(w) \xrightarrow{\,q \to 1\,} 2^{-(n - c(w))}.
+  \mathrm{tr}_M(w) \;=\; z^{\,n - c(w)},
 $$
 
-1. **(Hecke $\to$ symmetric group.)**
-   *The Hecke relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ becomes $\sigma_i^2 = 1$. The Iwahori--Hecke algebra $H_n(R, q)$ degenerates to the group algebra $k[S_n]$.*
+   *where $n$ is the number of strands and $c(w)$ the number of cycles of the permutation of $w$, fixed points included.*
+3. *(Parameter of the Jones trace.) At $q = 1$ the parameter $z = q^3/(q^2+1)$ satisfies $2z = 1$, so $2^{\,n-c(w)}\,\mathrm{tr}_M(w) = 1$.*
 
-2. **(Markov trace $\to$ flat character trace.)**
-   *The Jones--Markov trace parameter $z = q^3/(q^2+1)$ tends to $z(1) = 1/2$. The Markov trace degenerates to $\mathrm{tr}_M(w) = 2^{-(n - c(w))}$ on $w \in S_n$, where $c(w)$ is the number of cycles of $w$. This is the normalised character of $w$ permuting the tensor factors of $(k^2)^{\otimes n}$. It is not the augmentation $\varepsilon$, which is the trace at $z = 1$; the limit $z \to 0$ would instead give the regular trace $w \mapsto \delta_{w,1}$.*
+*Proof.* The quadratic relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ becomes $\sigma_i^2 = 1$. On $K[S_n]$ the functional $\pi \mapsto z^{n - c(\pi)}$ is $1$ at the identity, constant on conjugacy classes, unchanged when a fixed point is added, and multiplied by $z$ when $\pi$ is multiplied by the transposition of the new point, because this joins the new point to a cycle. So it is a Markov trace with parameter $z$, and the Markov trace with a given parameter is unique. $\square$
 
-3. **(:refterm[Categorical action]{#meqou-foundations:categorical-action} $\to$ classical action.)**
-   *The categorical action $\mathfrak{S}_q(K) = \mathrm{tr}_M(\rho(\beta)) \to \mathfrak{S}_1(\beta)$, the normalised character of the permutation $\pi(\beta) \in S_n$ on $(k^2)^{\otimes n}$. The $q$-energy reduces to the classical action because the rotational and translational terms vanish with $\hbar_q = 1 - q^{-1} \to 0$.*
+So at $q = 1$ the trace of a braid depends only on the number of components of its closure. With the normalisation $z^{-(n-1)}\,\mathrm{tr}_M$ a knot has the value $1$ and a $c$-component link the value $2^{c-1}$. The trace is the normalised character of $S_n$ on $(K^2)^{\otimes n}$. It is not the augmentation, which is the trace at $z = 1$, and not $w \mapsto \delta_{w,1}$, which is the trace at $z = 0$.
 
-4. **(Eigenbasis collapse.)**
-   *The Jones polynomial evaluates to $J_K(1) = 1$ for every knot $K$. The Markov trace ceases to distinguish knot types. The eigenspace decomposition $V^{\otimes n} \cong \bigoplus_\lambda V_\lambda \otimes S_\lambda$ persists, but the $S_\lambda$ become Specht modules of $S_n$, forming the standard angular momentum eigenbasis. The quantum dimensions $[2j+1]_q$ become ordinary dimensions $2j+1$.*
-
-5. **(Braiding $\to$ symmetric.)**
-   *The braiding $c_{V,V}$ satisfies $c_{V,V}^2 = \mathrm{id}$, making the :refterm[monoidal category]{#meqou-annexes:monoidal-category} symmetric. The non-trivial knot structure collapses: the trace of a braid closure depends only on its number of components $c = c(\pi(\beta))$. With the normalisation $J = z^{-(n-1)}\,\mathrm{tr}_M$, every knot gives $1$ and a $c$-component link gives $2^{c-1}$.*
+What the limit says about the categorical action and the eigenbasis is [a reading](#rem:feynman-classical-limit-reading).

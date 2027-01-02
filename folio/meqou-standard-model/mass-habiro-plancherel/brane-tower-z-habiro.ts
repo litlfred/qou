@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:brane-tower-z-habiro",
-  lean: { ref: "qou:QOU.BraidKnot.BraneTowerZHabiro" },
-  title: "Brane-tower partial sums are Cauchy in the $z$-Habiro topology",
+export default proposition({
+  label: "prop:quantum-dilogarithm-not-z-habiro",
+  renamedFrom: ["conj:brane-tower-z-habiro"],
+  lean: { ref: "qou:QOU.MassTheory.ZHabiroNoDilogarithm.no_quantum_dilogarithm", validation: "validated" },
+  title: "The quantum dilogarithm is not an element of the $z$-Habiro ring",
   uses: [
     "def:z-habiro-ring",
     "meqou-geometry-and-mass:def:habiro-ring",
@@ -16,12 +17,9 @@ export default conjecture({
     "cyclotomic-completion",
     "regularization",
     "quantum-dilogarithm",
-    "open-problem",
-    "closure-2026-05-11",
-    "phase-3-leverage-15-users",
-    "algebraic-cauchy-limit-half-open",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the conjecture is refuted and the block states the refutation. Lean: evalAt (item 1), evalAt_factor and not_isUnit_factor (item 2), no_quantum_dilogarithm (item 3)." },
     {
       kind: "status",
       date: "2027-01-01",

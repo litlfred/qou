@@ -1,37 +1,24 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:gs-residue-at-root-existence",
-  title:
-    "Existence of the cyclotomic residue at each filtration level",
-  lean: {
-    ref: "qou:QOU.BraidKnot.ResidueAtRoot",
-    validation: "leanok",
-  },
+export default proposition({
+  label: "prop:no-nonzero-habiro-dilogarithm",
+  renamedFrom: ["conj:gs-residue-at-root-existence"],
+  title: "No argument of the quantum dilogarithm puts the graded trace in the Habiro ring",
+  lean: { ref: "qou:QOU.MassTheory.HabiroDilogarithmNoSpecialisation.no_specialisation", validation: "validated" },
   cites: ["habiro2004cyclotomic"],
   uses: [
     "meqou-foundations:prop:block-energy-graded-markov-trace",
     "meqou-geometry-and-mass:def:habiro-ring",
   ],
-  computation: {
-    engine: "sympy",
-    script: "computations/term6_full_pole_sum.py",
-    witness: [
-      "computations/term6-full-pole-sum.witness.json",
-      "computations/q-pinning-50-digit.witness.json",
-    ],
-    status: "verified",
-  },
   tags: [
     "gs-filtration",
     "spectral-sequence",
     "residue",
     "cyclotomic",
     "quantum-dilogarithm",
-    "noncomputable-opaque",
-    "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the conjecture is refuted and the block states the refutation. Lean: idem_eq_zero_or_one (item 1), prod_limit and inv_prod_limit (item 2), weight_two_one (item 3), no_specialisation (item 4)." },
     { kind: "status", date: "2027-01-01", body: "Restated (conjecture backlog, epic qou-cj90; audit docs/audits/2027-01-01-conjecture-backlog-filtration-lot.md): the specialisation of $u$ is now quantified (there is one) and $\\Phi_q(u) \\ne 0$ is part of the statement, since for $u = q$ the product is $0$ in the Habiro ring and the two parts hold trivially. Not in Lean." },
     { kind: "status", date: "2026-12-15", body: "Residue at a root of unity defined as Habiro evaluation, with membership in the Habiro ring as the stated hypothesis; reality claimed only for bar-invariant elements. Owner card tap 17:28:04Z 2026-12-15, option \"Habiro evaluation\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-11-24", body: "Relocated from the block prose by the reading-order drain (qou-d4kh): and [Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition](#prop:residue-at-root) proves the residue is its image for any element of the Habiro ring." },

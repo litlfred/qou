@@ -1,19 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:c1-ggm-bar-parity-faces",
-  lean: {
-    ref: "qou:QOU.Mass.DoorVParityNoIdentity.doorV_parity_no_identity",
-    validation: "validated",
-  },
-  title:
-    "The binding q-lift module and the resurgent Stokes carrier are bar-parity " +
-    "conjugate faces",
+export default proposition({
+  label: "prop:no-stokes-morphism-to-binding-square",
+  renamedFrom: ["conj:c1-ggm-bar-parity-faces"],
+  lean: { ref: "qou:QOU.MassTheory.BindingStokesNoMorphism.binding_tensor_square", validation: "validated" },
+  title: "The Stokes module has no morphism to a twist of the tensor square of the binding module",
   uses: [
     "prop:binding-genfun-qdifference",
   ],
   cites: ["mcspirit-rolen2025"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the conjecture is refuted and the block states the refutation. Lean: riccati (item 2), binding_tensor_square (item 3, with item 1 in its proof). The sign obstruction keeps its Lean, QOU.Mass.DoorVParityNoIdentity.doorV_parity_no_identity and QOU.Mass.GGMAlternationOnset.ggm_solution_no_double_flip. Morphisms in the other direction are on paper only." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): measured in\n[`door_v_residual_scope_probe.py`](../../../computations/probes/door_v_residual_scope_probe.py))." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (`QOU.Mass.GGMAlternationOnset.ggm_solution_no_double_flip`, over an\nordered field)." },
     {
@@ -107,6 +104,5 @@ export default conjecture({
     "binding",
     "stokes",
     "colored-jones",
-    "open-problem",
   ],
 });
