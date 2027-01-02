@@ -31,7 +31,9 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 
 - The book has one unit of length, taken from a measured mass. Every other length is that unit times a pure number, or a number in a geometry whose size was set by hand.
 - No page searched gives the charge line `L` a length. The axioms S0 to S2 contain no metric.
-- Four places come near. Each fails at least one rule (section 4).
+- Five places come near. Each fails at least one rule (section 4).
+- **Hydrogen shows `α`, but does not fix it** (section 5). Its length over its time is `αc/2` on every level, and the electron's mass drops out. That number is the strength that was put in.
+- No page gives a charged pair a length per tick of the clock in units of the electron's Compton length.
 - In four dimensions, and in contact dimension 3, the photon's own term has a coefficient without length. So what is missing is a pure number in front of that term, relative to the charges. A length would only be needed in other dimensions.
 
 ## 3. The table
@@ -63,9 +65,27 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | [Fefferman metric](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/cr-structure-lorentzian-lift.md) | the circle over the contact space | its length is **zero** | derived |
 | [Gravitational coupling](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-coupling-scale.md) | `κ/c`, unchanged when the contact form is rescaled | ratio | **not determined**, the page says so |
 
+**The clock next to each length.** The owner asked for length over time. So here is, for each length, the time the book puts beside it.
+
+| Length | Clock or tick beside it | Length over time |
+|---|---|---|
+| Compton lengths, width length | `ħ` over the same energy | `c`, by construction |
+| Nuclear spacing and radius, bag radius | none | – |
+| Lattice spacing of N64 | none given on that page | – |
+| Lengths and area of Bring's surface | none | – |
+| Circuit of the fibre (an angle, 1) | `q/(q−1)` steps | `ħ_q` per step, an angle and not a speed |
+| Length of one circuit, in steps across the fibre | the circuit | `c_q = 1/(q−1)` |
+| Planck length `√q` | `√q (q−1)` in the same units | `c_q` |
+| Spacing `a` of the Maxwell lattice | a free step `γ` | `a/γ`, called the speed of light there |
+| Radius in hydrogen | powers of `q` in the twist | `2a₀` per power of `q` (a reading, section 5) |
+| Radius in hydrogen | `ħ` over the binding energy | `αc/2` (section 5) |
+| Circle of the Fefferman metric | it is the clock | length zero |
+
+The [survey of units](2026-12-12-units-and-scale-factors-survey.md) found before that the angle clock and the Planck clock differ by a factor that only gravity would fix, and that no page derives an energy per step. I found nothing that changes this.
+
 **What was searched.** All pages of the five volumes for the words for lengths, radii, areas, volumes, distances, spacings, fibre sizes, geodesics and metrics, and all block titles and labels with such words. I read the pages in the table, and not every hit. Pages that only compare a length with a measurement are left out.
 
-## 4. The four that come near
+## 4. The five that come near
 
 | Candidate | C1 derived | C2 same geometry | C3 line and light | C4 enters the force |
 |---|---|---|---|---|
@@ -73,6 +93,7 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | Weights across and along the fibre, `c_q` | yes | yes | light yes, line no | no |
 | Spacings `a` and `a/q` of the Maxwell lattice | no: the spacing is a hypothesis | yes | no | it is there, and drops out |
 | Compton length over Bohr radius | no | yes | no | it is `α` itself |
+| Length per tick in hydrogen, over the Compton length | no | yes | no | `2/α`, the same number again |
 
 None passes C1 to C3. By O2 none is evaluated.
 
@@ -92,7 +113,29 @@ So it is `1/(4πε · distance)` with the true distance. **`q` drops out**, and 
 
 **The Bohr radius.** This ratio is `α` by the hypothesis that puts `α` into the attraction. Using it would be a circle.
 
-## 5. Why a length may not be the missing piece
+## 5. Hydrogen: can we see it there?
+
+The owner asked to look at length over time in the Bohr model. All of it below follows from [the Bohr model page](../../folio/meqou-empirics/predicted-spectra/bohr-model-from-scale-balance.md), and is proved in [`HydrogenLengthAndClock.lean`](../../folio/quantum-observable-universe/lean/QOU/Observations/HydrogenLengthAndClock.lean).
+
+**Length in ticks.** The twist of the label `n − 1` is `q^((n²−1)/2)`, by [the square of the time operator](../../folio/meqou-foundations/quantum-observable-universes/super-time-square.md). If it is `q^k`, then
+
+r_n = a₀ (1 + 2k).
+
+So the radius grows by `2a₀` for each power of `q`, starting from `a₀`. This checks the swarm manager's formula. Two limits:
+- It says the same as `r_n = n² a₀`. Everything that grows like `n²` is linear in these ticks, with its own step.
+- That the label of the clock is the level of hydrogen is [an open premise of the book](../../folio/meqou-empirics/predicted-spectra/bohr-model-closure.md).
+
+**Time in ticks.** The time `ħ/|E_n|` also grows like `n²`. So it too is linear in the same ticks.
+
+**Length over time.** The ticks cancel, and so does the mass. On every level
+
+2 r_n |E_n| = κ, so r_n ÷ (ħ/|E_n|) = κ/(2ħ) = αc/2 when κ = αħc.
+
+So yes, we can see it there: half of `α` is the length over the time of hydrogen, in units of the speed of light. It is the same for an electron, a muon or any other mass. But it is the number `κ` that was put into the attraction. The balance holds for every `κ`.
+
+**What this does to the question.** The length per tick, in units of the Compton length, is `2/α`. It contains the mass only through the unit. So to fix it, a page would have to give the speed `κ/ħ` itself. A length of the electron does not help. What is missing is one pure speed, in units of `c`, for a pair of charges.
+
+## 6. Why a length may not be the missing piece
 
 A term quadratic in the field needs a coefficient. Count how it changes when all lengths are multiplied by `μ`:
 
@@ -106,14 +149,14 @@ So in the two settings the book uses, the coefficient is a pure number. A ratio 
 - it has only the part of the field across the fibre. The part along the clock, which carries the force between charges at rest, is absent;
 - it has no source, so the 1 is not relative to anything.
 
-## 6. Which page would have to change
+## 7. Which page would have to change
 
 One of these, and each is a choice or an open theorem, not a repair:
 
-1. **The action.** A term for the connection of `L`, with both parts of the field and with a source. Then one pure number is left, the coefficient. This is the same missing number as in the note on the size of a unit of charge.
+1. **The photon's own term.** The book already assumes one: it is row 1 of [the list of Standard Model terms](../../folio/meqou-foundations/introduction/intro-sm-26-parameters.md), marked conditional, and N64 assumes actions of this kind. It is not derived, and its strength is an input there. A page would have to derive the term, or its coefficient. This is the same missing number as in the note on the size of a unit of charge.
 2. **The gravitational page.** `κ/c` is the one ratio in the book that does not depend on the unit and belongs to an action. It is not determined. A rule for it would be needed first, and it compares gravity with a correction to the field term. It does not contain `L`.
 3. **The axioms.** A length for `L` in S0 would be a new number. It would move the question and not answer it.
 
-## 7. What this note does not show
+## 8. What this note does not show
 
-It does not show that no such ratio can exist. It shows that the pages searched contain none that passes the rules, and that the strand axioms alone cannot give one, because they contain no length. No Lean was written: the two scaling counts and the Maxwell check are short and by hand.
+It does not show that no such ratio can exist. It shows that the pages searched contain none that passes the rules, and that the strand axioms alone cannot give one, because they contain no length. The hydrogen statements are proved in Lean. The two scaling counts and the Maxwell check are by hand.
