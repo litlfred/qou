@@ -1091,3 +1091,7 @@ LANDED, checker PASS and green: #22996 (clock and light, drafts and Lean) merge 
 ## 2027-01-03, about 02:40Z, swarm manager #2
 
 OWNER: "only a chain gives strands that can be braided.... that what is means to have V_i coherently bound...". Reading, NOT read. FOR: def:coherent-strands, braids on m copies act through H_m(t), one t, a chain by definition; would give chain not E8, t = q^2 as crossing ratio, the same t at the tenth point. AGAINST: the curves go between V and W, and for bound strands an unlike full turn is a number, so the ratio is 1 and q drops out (1/90); letters of unlike strands are not exchanged; the unique chain 13 32 24 52 15 31 14 42 is not a walk of letters. Test with session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-03, about 02:55Z, swarm manager #2
+
+OWNER: "keep pushing, try V and W bound together as one strand". Exact on five letters, NOT read. BOUND: V with W crosses with +s and -s, ratio 1, V+W is not a Hecke strand; the step is 1/90, q drops out. JOINED (strand Z of joined-strands-su5): quadratic rule on all pairs with ratio q^2; the step is 1/(q[9][10]) or q/([9][10]). So the formula with q needs the extra term (q - 1/q) between V and W, which S0 excludes by assumption; price: 12 carriers X, Y, proton decay. The 20 shortest curves are the 20 charged carriers of Z: 12 X and Y, 2 W bosons, 6 gluons; the longest chain lies in the 12. Test with session_01EucfRqUgHj8WssG2gQj3in.
