@@ -2,12 +2,13 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:cosimplicial-crossed-groupoid",
-  title: "Proof: the iterates of a monad carry every gerbe",
+  title: "Proof: the iterates of a monad carry every descent datum",
   uses: [
     "prop:cosimplicial-crossed-groupoid",
     "def:ccg-cosimplicial-identities",
     "lem:ccg-crossed-module-structure",
     "prop:tangent-cosimplicial-group",
+    "def:yekutieli-triple",
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-22", body: "Centrality of the scalars at higher levels is argued in prose only; the lift itself is prop:twisted-cocycle-lift." },

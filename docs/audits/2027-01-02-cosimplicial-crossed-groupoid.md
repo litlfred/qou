@@ -11,10 +11,15 @@ non-commutative algebra, the crossed structure of item 3, and the 2-morphisms th
 
 ## The argument
 
-S ↦ S[ε] is a monad on algebras, commutative or not. Its iterates satisfy the cosimplicial identities. A gerbe on a cover is a descent
-datum for a functor from algebras to crossed groupoids (Yekutieli, Definitions 1.2, 1.4 and 1.5), and functors carry the identities and the
-descent data along. So all three points follow at once, and the 2-morphisms that compare levels are identities. Setting ε = 0
-shows that the strictly compatible lift is unique.
+S ↦ S[ε] is a monad on algebras, commutative or not. Its iterates satisfy the cosimplicial identities. A gerbe that is trivial on a cover is
+given by a descent datum for a functor from algebras to crossed groupoids (Yekutieli, Definition 1.5 and Remark 3.1), and functors carry the
+identities and the descent data along. Setting ε = 0 shows that the strictly compatible lift is unique.
+
+- *Crossed structure.* The structure maps are morphisms of crossed groupoids, so they respect it, also when the twisting is not trivial.
+- *2-morphisms between levels.* They are identities in the lift. A prescribed a⁽⁰⁾ is absorbed by a gauge transformation at level 0.
+- *Transition maps in Aut(Aₙ), as in the lifting triples, with a fixed band.* T is a functor and its structure maps are natural, so g ↦ Tⁿ(g) does it.
+- *Quantum groups.* Over commutative overlaps the points lie on the torus, where the lift exists. Over non-commutative overlaps the points do not form
+  a group, no notion of gerbe is fixed, and the recursive brane tower is not defined. This is outside the statement, old and new.
 
 ## Lean
 
@@ -24,16 +29,19 @@ shows that the strictly compatible lift is unique.
 | The levels of a gerbe are cosimplicial, for any monad | `MathlibExt.CrossedGroupoid.levels_cosimplicial` |
 | Descent data lift; the strict lift is unique | `exists_cosimplicial_lift`, `existsUnique_lift` |
 | Dual numbers, all algebras and commutative algebras | `MathlibExt.DualNumberMonad.cosimplicial_crossed_groupoid` |
+| A prescribed a⁽⁰⁾ | `exists_cosimplicial_lift_of_gauge` |
+| Automorphisms of the levels, same twist | `CategoryTheory.Comonad.iterAut_twisted` |
 | Units of A ⊗ S with central scalars, A any algebra | `MathlibExt.DualNumberMonad.unitsFunctor` |
 
-By hand: the comparison with the iterated tangent groups of Spec A (the order of the directions is reversed).
+By hand: the comparison with the iterated tangent groups of Spec A (the order of the directions is reversed), and that T
+commutes with restriction to smaller overlaps.
 
 ## What this does not say
 
 - The strict lift is constant, so the tower adds no new gerbe that is strictly compatible. Families compatible only up to 2-morphisms
   are not classified.
-- The recursive brane tower is defined for commutative A. For other A the levels 𝒢(S[ε₁, …, εₙ]) are used in its place; no tower of
-  algebras is built for them.
+- It says nothing about gerbes for a quantum group over overlaps with non-commutative functions.
+- It is about descent data on one cover. Passing to refinements is not discussed.
 - It gives no five-term relation. So `archimedean-functor-uniqueness` keeps its hypothesis (C1), and its page no longer says that the
   hypothesis rests on this conjecture.
 
@@ -41,3 +49,9 @@ By hand: the comparison with the iterated tangent groups of Spec A (the order of
 
 A. Yekutieli, *Combinatorial descent data for gerbes*, arXiv:1109.1919, Section 1, gives the definitions. That the iterates of a monad
 are cosimplicial is the standard (bar) construction, a classical fact.
+
+## Independent check
+
+A second agent read the pages, this note and the Lean statements without running Lean. It found the theorem and its proof right, and the first text too broad:
+it had skipped transition maps in Aut(Aₙ) with a fixed band, it had dropped a prescribed a⁽⁰⁾, and its example with O_q(SU(2)) had nothing in it, because the units
+of that algebra are not the points of the quantum group. The first two are now proved and the example is replaced. The corrections were not reviewed again.

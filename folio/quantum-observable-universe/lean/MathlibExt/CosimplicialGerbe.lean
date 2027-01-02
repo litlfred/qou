@@ -22,6 +22,10 @@ descent datum `(x, g, a)` in the cosimplicial crossed groupoid `K ⋙ 𝒢`, in 
 * `CrossedGroupoid.existsUnique_lift`: if `M` has an augmentation `ρ : M ⟶ 𝟭` with `ρ η = 1`, such as
   `ε ↦ 0`, descent data that all cofaces carry strictly to one another come from exactly one at level `0`.
 
+* `CrossedGroupoid.exists_cosimplicial_lift_of_gauge`: the same up to a prescribed gauge transformation at level `0`.
+* `Comonad.iterAut`: for a comonad, an automorphism `g` of `X` acts on the iterates `Gⁿ X`, compatibly with products
+  and with every face and degeneracy. This is the version in which the transition maps are automorphisms of the levels.
+
 -- Ref: [yekutieli2014-descent] A. Yekutieli, *Combinatorial descent data for gerbes*, Section 1
 -/
 
@@ -200,6 +204,71 @@ theorem existsUnique_const (ρ : M.toFunctor ⟶ 𝟭 𝒮) (hρ : ∀ S, M.η.a
 
 end CategoryTheory.Monad
 
+namespace CategoryTheory.Comonad
+
+variable {𝒞 : Type u} [Category.{v} 𝒞] (G : Comonad 𝒞) {X Y Z : 𝒞}
+
+/-- The map `Gⁿ(f) : Gⁿ X ⟶ Gⁿ Y`. -/
+def iterMap (f : X ⟶ Y) : ∀ n, G.iter X n ⟶ G.iter Y n
+  | 0 => f
+  | n + 1 => G.map (iterMap f n)
+
+theorem iterMap_id (n : ℕ) : G.iterMap (𝟙 X) n = 𝟙 _ := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact (congrArg G.map ih).trans (G.map_id _)
+
+theorem iterMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (n : ℕ) : G.iterMap (f ≫ g) n = G.iterMap f n ≫ G.iterMap g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact (congrArg G.map ih).trans (G.map_comp _ _)
+
+/-- Every face commutes with the maps `Gⁿ(f)`. -/
+theorem iterMap_face (f : X ⟶ Y) (n i : ℕ) (hi : i ≤ n) :
+    G.iterMap f (n + 1) ≫ G.face Y n i = G.face X n i ≫ G.iterMap f n := by
+  induction n generalizing i with
+  | zero =>
+    obtain rfl : i = 0 := by omega
+    exact G.ε.naturality f
+  | succ n ih =>
+    rcases i with _ | i
+    · exact G.ε.naturality (G.iterMap f (n + 1))
+    exact (G.map_comp _ _).symm.trans ((congrArg G.map (ih i (by omega))).trans (G.map_comp _ _))
+
+/-- Every degeneracy commutes with the maps `Gⁿ(f)`. -/
+theorem iterMap_degen (f : X ⟶ Y) (n j : ℕ) (hj : j ≤ n) :
+    G.iterMap f (n + 1) ≫ G.degen Y n j = G.degen X n j ≫ G.iterMap f (n + 2) := by
+  induction n generalizing j with
+  | zero =>
+    obtain rfl : j = 0 := by omega
+    exact G.δ.naturality f
+  | succ n ih =>
+    rcases j with _ | j
+    · exact G.δ.naturality (G.iterMap f (n + 1))
+    exact (G.map_comp _ _).symm.trans ((congrArg G.map (ih j (by omega))).trans (G.map_comp _ _))
+
+/-- **Automorphisms of `X` act on all iterates**: `g ↦ Gⁿ(g)` is a homomorphism of groups. -/
+def iterAut (X : 𝒞) (n : ℕ) : Aut X →* Aut (G.iter X n) where
+  toFun g := .of ⟨G.iterMap g.asIso.hom n, G.iterMap g.asIso.inv n, by rw [← iterMap_comp, g.asIso.hom_inv_id, iterMap_id],
+    by rw [← iterMap_comp, g.asIso.inv_hom_id, iterMap_id]⟩
+  map_one' := Aut.ext (Iso.ext (G.iterMap_id n))
+  map_mul' g h := Aut.ext (Iso.ext (G.iterMap_comp h.asIso.hom g.asIso.hom n))
+
+/-- **Twisted cocycles of automorphisms lift with the same twist.** Let `g₁₂ g₂₃ = ∂(e) g₁₃` in `Aut X`, with `e` in a
+group `B`. Then the same relation holds for `Gⁿ(g)` in `Aut (Gⁿ X)`, with the same `e`, at every level; and every
+face and degeneracy commutes with the automorphisms `Gⁿ(g)`. -/
+theorem iterAut_twisted {B : Type u₁} [Group B] (bd : B →* Aut X) (g₁₂ g₂₃ g₁₃ : Aut X) (e : B)
+    (h : g₁₂ * g₂₃ = bd e * g₁₃) :
+    (∀ n, G.iterAut X n g₁₂ * G.iterAut X n g₂₃ = (G.iterAut X n).comp bd e * G.iterAut X n g₁₃) ∧
+    (∀ (g : Aut X) (n i : ℕ), i ≤ n →
+      (G.iterAut X (n + 1) g).asIso.hom ≫ G.face X n i = G.face X n i ≫ (G.iterAut X n g).asIso.hom) ∧
+    ∀ (g : Aut X) (n j : ℕ), j ≤ n →
+      (G.iterAut X (n + 1) g).asIso.hom ≫ G.degen X n j = G.degen X n j ≫ (G.iterAut X (n + 2) g).asIso.hom :=
+  ⟨fun n => by rw [← map_mul, h, map_mul]; rfl, fun g n i hi => G.iterMap_face g.asIso.hom n i hi,
+    fun g n j hj => G.iterMap_degen g.asIso.hom n j hj⟩
+
+end CategoryTheory.Comonad
+
 namespace MathlibExt.CrossedGroupoid
 
 section Functorial
@@ -245,6 +314,20 @@ theorem exists_cosimplicial_lift {F : Faces J} (d : Descent F ((levels 𝒢 K).o
   refine ⟨fun n => descMap ((levels 𝒢 K).map (M.const n)) d, rfl, fun n i hi => ?_, fun n j hj => ?_⟩
   · rw [← descMap_comp, ← Functor.map_comp, Monad.const_coface n i hi]
   · rw [← descMap_comp, ← Functor.map_comp, Monad.const_codegen n j hj]
+
+/-- **The lift with a prescribed comparison at level `0`.** Let `d'` be gauge equivalent to `d`, for example through
+`2`-morphisms `a` that compare the transition maps of the two lowest levels. Then there are strictly compatible `dₙ`
+such that `d₀` is gauge equivalent to the image of `d`, through the image of the given gauge transformation. -/
+theorem exists_cosimplicial_lift_of_gauge {F : Faces J} (d : Descent F ((levels 𝒢 K).obj (M.iter 0))) {y}
+    (f : d.x ⟶ y) (c : (((levels 𝒢 K).obj (M.iter 0)).obj F.o₁).two (pt ((levels 𝒢 K).obj (M.iter 0)) F.v₀ d.x)) :
+    ∃ dn : ∀ n, Descent F ((levels 𝒢 K).obj (M.iter (n + 1))),
+      (∃ f' c', IsGauge (descMap ((levels 𝒢 K).map (M.coface 0 0)) d) (dn 0) f' c' ∧
+        c' = nc ((levels 𝒢 K).map (M.coface 0 0)) c) ∧
+      (∀ n i, i ≤ n + 1 → descMap ((levels 𝒢 K).map (M.coface (n + 1) i)) (dn n) = dn (n + 1)) ∧
+      ∀ n j, j ≤ n → descMap ((levels 𝒢 K).map (M.codegen n j)) (dn (n + 1)) = dn n := by
+  obtain ⟨dn, h₀, h⟩ := exists_cosimplicial_lift M 𝒢 K (transport d f c)
+  have hg : IsGauge d (transport d f c) f c := ⟨rfl, rfl⟩
+  exact ⟨dn, h₀ ▸ ⟨_, _, hg.map _, rfl⟩, h⟩
 
 /-- **The strict lift is unique.** Let `ρ : M ⟶ 𝟭` satisfy `ρ η = 1`. Descent data `dₙ` that every coface
 carries to the next one are the constant images of exactly one descent datum at level `0`. -/

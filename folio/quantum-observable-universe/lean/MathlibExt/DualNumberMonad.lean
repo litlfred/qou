@@ -21,7 +21,8 @@ adds two tangent vectors. Setting `ε = 0` is an augmentation.
   `𝒢(S[ε₁, …, εₙ₊₁])` form a cosimplicial object in crossed groupoids, every gerbe at level `0` lifts to all levels
   strictly compatibly, and the strictly compatible lifts are exactly these.
 * `unitsFunctor`: an example. For an algebra `A`, commutative or not, the structure group over `S` is the group of
-  units of `A ⊗ S`, with the units of `S` as central band.
+  units of `A ⊗ S`, with the units of `S` as central band. For the `k × k` arrays this is `GL_k`. These units are not
+  the points of a quantum group.
 -/
 
 set_option autoImplicit false
@@ -154,11 +155,13 @@ def dualAugComm : (dualMonadComm.{u, v} R).toFunctor ⟶ 𝟭 _ where
 open CrossedGroupoid
 
 /-- The statement of the cosimplicial crossed groupoid for a monad, a functor to crossed groupoids and a cover:
-the levels satisfy the cosimplicial identities, every descent datum lifts, and strict lifts are unique. -/
+the levels satisfy the cosimplicial identities and have a coaugmentation, every descent datum lifts, and strict lifts are unique. -/
 def HasCosimplicialGerbes {𝒮 : Type u₁} [Category.{v₁} 𝒮] (M : Monad 𝒮) (𝒢 : 𝒮 ⥤ CrossedGroupoid.{u₂, v₂, w₂})
     (K : SimplexCategory ⥤ 𝒮) : Prop :=
   CosimplicialIdentities (fun n => (levels 𝒢 K).obj (M.iter (n + 1)))
       (fun n i => (levels 𝒢 K).map (M.coface (n + 1) i)) (fun n j => (levels 𝒢 K).map (M.codegen n j)) ∧
+  (levels 𝒢 K).map (M.coface 0 0) ≫ (levels 𝒢 K).map (M.coface 1 0) =
+      (levels 𝒢 K).map (M.coface 0 0) ≫ (levels 𝒢 K).map (M.coface 1 1) ∧
   (∀ d : Descent simplexFaces ((levels 𝒢 K).obj (M.iter 0)),
     ∃ dn : ∀ n, Descent simplexFaces ((levels 𝒢 K).obj (M.iter (n + 1))),
       dn 0 = descMap ((levels 𝒢 K).map (M.coface 0 0)) d ∧
@@ -169,6 +172,13 @@ def HasCosimplicialGerbes {𝒮 : Type u₁} [Category.{v₁} 𝒮] (M : Monad �
     ∃! d : Descent simplexFaces ((levels 𝒢 K).obj (M.iter 0)),
       ∀ n, dn n = descMap ((levels 𝒢 K).map (M.const n)) d
 
+/-- The constant map from level `0` equalises the two cofaces. -/
+theorem coaugmentation {𝒮 : Type u₁} [Category.{v₁} 𝒮] (M : Monad 𝒮) (𝒢 : 𝒮 ⥤ CrossedGroupoid.{u₂, v₂, w₂})
+    (K : SimplexCategory ⥤ 𝒮) :
+    (levels 𝒢 K).map (M.coface 0 0) ≫ (levels 𝒢 K).map (M.coface 1 0) =
+      (levels 𝒢 K).map (M.coface 0 0) ≫ (levels 𝒢 K).map (M.coface 1 1) := by
+  rw [← Functor.map_comp, ← Functor.map_comp, Monad.coface_coface 0 0 0 le_rfl le_rfl]
+
 /-- **The cosimplicial crossed groupoid of a gerbe.** Over every commutative ring `R`, for every functor `𝒢` from
 `R`-algebras to crossed groupoids and every cover `K`, and likewise for commutative `R`-algebras: the levels
 `𝒢(S[ε₁, …, εₙ₊₁])` are a cosimplicial object in crossed groupoids, and the strictly compatible families of descent
@@ -178,9 +188,9 @@ theorem cosimplicial_crossed_groupoid :
       HasCosimplicialGerbes (dualMonad R) 𝒢 K) ∧
     ∀ (𝒢 : CommAlgCat.{v} R ⥤ CrossedGroupoid.{u₂, v₂, w₂}) (K : SimplexCategory ⥤ CommAlgCat.{v} R),
       HasCosimplicialGerbes (dualMonadComm R) 𝒢 K :=
-  ⟨fun 𝒢 K => ⟨levels_cosimplicial _ 𝒢 K, exists_cosimplicial_lift _ 𝒢 K,
+  ⟨fun 𝒢 K => ⟨levels_cosimplicial _ 𝒢 K, coaugmentation _ 𝒢 K, exists_cosimplicial_lift _ 𝒢 K,
       existsUnique_lift 𝒢 K (dualAug R) fun _ => rfl⟩,
-    fun 𝒢 K => ⟨levels_cosimplicial _ 𝒢 K, exists_cosimplicial_lift _ 𝒢 K,
+    fun 𝒢 K => ⟨levels_cosimplicial _ 𝒢 K, coaugmentation _ 𝒢 K, exists_cosimplicial_lift _ 𝒢 K,
       existsUnique_lift 𝒢 K (dualAugComm R) fun _ => rfl⟩⟩
 
 section Units
