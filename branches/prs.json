@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:51:40Z",
- "generatedBy": "preview-index.yml run 53320082262",
+ "generatedAt": "2027-01-02T15:55:55Z",
+ "generatedBy": "preview-index.yml run 53320678025",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,114 @@
  },
  "prs": [
   {
+   "number": 22935,
+   "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ab9a9955d419a9ca64a51022ec5a5a769d9fcc64",
+   "branch": "claude/tannaka-krein-premises-2027-01-02",
+   "updatedAt": "2027-01-02T15:55:39Z",
+   "createdAt": "2027-01-02T15:55:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22934,
+   "title": "q-Langlands for a torus: property 1 holds, the normalisation does not fix the equivalence (prop:q-gl-torus-case, Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f419dd996d0aefefeb1a115aea099c6b40098c08",
+   "branch": "claude/q-langlands-torus-2027-01-02",
+   "updatedAt": "2027-01-02T15:55:38Z",
+   "createdAt": "2027-01-02T15:55:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b7010a8a6b5d572dbe6d8e86d6b2e855b7402915",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T15:54:37Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22933,
+   "title": "Counting a fold: ordered Stokes on two joined tetrahedra (note, check, Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1a1e82328515a5c3bdc7edb5c829082b21e10ee3",
+   "branch": "claude/fold-stokes-count-2027-01-02",
+   "updatedAt": "2027-01-02T15:54:06Z",
+   "createdAt": "2027-01-02T15:54:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22932,
+   "title": "Allow exchanges between nucleons in the q-ILP, in a bound piece",
+   "stage": "ready",
+   "labels": [],
+   "head": "53debfd4efc7986af5883de2575804c04eeeeda6",
+   "branch": "claude/q-ilp-exchange-proposal-2027-01-02",
+   "updatedAt": "2027-01-02T15:53:36Z",
+   "createdAt": "2027-01-02T15:53:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22922,
+   "title": "A reflection-positive field on the Reeb thermal circle, proved on any set of sites",
+   "stage": "ready",
+   "labels": [],
+   "head": "36cd9cf572c6d2090c9fba02d790b7da5afb314d",
+   "branch": "claude/thermal-field-2027-01-02",
+   "updatedAt": "2027-01-02T15:53:12Z",
+   "createdAt": "2027-01-02T15:33:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22931,
+   "title": "Explicit formula: the finite form admits no defect of norm > 1 (Lean); Weil form cited; infinite form open",
+   "stage": "ready",
+   "labels": [],
+   "head": "d025e19c587a4dafe0abdb1424bbdab666caa397",
+   "branch": "claude/explicit-formula-no-geometry-2027-01-02",
+   "updatedAt": "2027-01-02T15:52:44Z",
+   "createdAt": "2027-01-02T15:52:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22930,
+   "title": "Shell energy between closures from the levels, without smoothing (Lean and results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a8df3ff03591a32b72bceba6126cfbd23c56f486",
+   "branch": "claude/shell-profile-from-levels-2027-01-02",
+   "updatedAt": "2027-01-02T15:51:25Z",
+   "createdAt": "2027-01-02T15:51:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
    "number": 22925,
    "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
    "stage": "draft",
@@ -75,33 +183,6 @@
    }
   },
   {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a319d7f38b803a14720edc48929feff639ad5719",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T15:50:26Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22929,
-   "title": "At most two strands can be bound to one line, whatever their charges are",
-   "stage": "ready",
-   "labels": [],
-   "head": "75e403be0496a7289b1544470d9cd71511793c49",
-   "branch": "claude/at-most-two-bound-2027-01-02",
-   "updatedAt": "2027-01-02T15:49:49Z",
-   "createdAt": "2027-01-02T15:49:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22928,
    "title": "An electrical network of strands prefers swaps to a one-way loop",
    "stage": "ready",
@@ -114,21 +195,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22905,
-   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
-   "stage": "draft",
-   "labels": [],
-   "head": "3b47c4227230aac91c1127cb758fdcf60f60abf5",
-   "branch": "claude/where-a-length-enters-2027-01-02",
-   "updatedAt": "2027-01-02T15:42:26Z",
-   "createdAt": "2027-01-02T14:59:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
@@ -166,21 +232,6 @@
    "createdAt": "2027-01-02T15:38:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22922,
-   "title": "A reflection-positive field on the Reeb thermal circle, proved on any set of sites",
-   "stage": "ready",
-   "labels": [],
-   "head": "d29dfb8466de43ee640b6fd231a6e6752ec7dd9a",
-   "branch": "claude/thermal-field-2027-01-02",
-   "updatedAt": "2027-01-02T15:33:04Z",
-   "createdAt": "2027-01-02T15:33:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
   },
   {
    "number": 22915,
