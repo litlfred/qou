@@ -96,7 +96,7 @@ def main():
     #   min Σ_λ |contrib_λ| x_λ   s.t. Σ contrib_λ x_λ = tr_M, Gx ≥ 0
     # Gram G = diag(|contrib|) → SDP M(x)=diag(Gx)≽0 ≡ LP.
     # ---------------------------------------------------------------
-    t_vec = np.array([abs(c) for c in contribs], dtype=float)
+    t_vec = np.array([abs(c) for c in contribs], dtype=object)  # mpf, not float64 (qou-lpf6)
     G = np.diag([abs(c) for c in contribs])
     n_target = tr_M
 

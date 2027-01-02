@@ -280,8 +280,8 @@ def solve_lp_with_eq_both(t, frob_diag, A_eq, b_eq, n_target, support_idx,
     n_q = sum(t_q[1:], t_q[0]) if t_q is not None else n_target
     full = solve_lp_with_eq(t, _np.diag(frob_diag), A_eq, b_eq, n_q,
                             t_q=t_q, g_q=g_q)
-    t_sup = _np.asarray(t, float)[support_idx]
-    g_sup = _np.diag(_np.asarray(frob_diag, float)[support_idx])
+    t_sup = _np.asarray(t, object)[support_idx]
+    g_sup = _np.diag(_np.asarray(frob_diag, object)[support_idx])
     rows_sup, rhs_sup, report = project_rows_to_support(
         A_eq, b_eq, support_idx, len(t))
     proj = solve_lp_with_eq(
@@ -321,6 +321,12 @@ def sanitize_nan(val):
     if isinstance(val, float) and not math.isfinite(val):
         return None
     return val
+
+
+def _fmt_lpf6(v) -> str:
+    """Full-precision decimal for a cost/Gram value carried as mpf (bean qou-lpf6)."""
+    from _precision import fmt as _f
+    return _f(v)
 
 
 def main() -> int:
@@ -430,7 +436,7 @@ def main() -> int:
     # program unbounded (C's indefiniteness did that); it makes the full-space
     # optimum vacuous and the full-space dual uninformative. Both are repaired
     # by solving where the weights live.
-    _t_sup = np.array([t[i] for i in support_idx], dtype=float)
+    _t_sup = np.array([t[i] for i in support_idx], dtype=object)
     _g_sup = np.diag([frob_diag[i] for i in support_idx])
     _r_sup = solve_real_sdp_arrays(_t_sup, _g_sup, n_target)
     lp_sup = _r_sup["lp"]
@@ -495,7 +501,7 @@ def main() -> int:
     pos_keys = [keys[i] for i in pos]
     t_pos = t[pos]
     G_pos = np.diag(frob_diag[pos])
-    n_target_pos = float(t_pos.sum())
+    n_target_pos = t_pos.sum()
     # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
     # whether the Rust binary happens to be built, so the same script
     # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
@@ -635,7 +641,8 @@ def main() -> int:
         "ansatz_flag": False,
         "canonical": True,
         "production_default": True,
-        "tr_M_neutron": tr_M_neutron,
+        "tr_M_neutron": float(tr_M_neutron),
+        "tr_M_neutron_str": _fmt_lpf6(tr_M_neutron),
         **solve_lp_with_eq_both(t, frob_diag, lr_rows, lr_rhs, n_target, support_idx,
                                  t_q=t_q, g_q=g_q),
     }
@@ -679,13 +686,17 @@ def main() -> int:
             "nucleus": "deuteron (²H, Z=1, N=1, A=2)",
             "partitions": keys,
             "irrep_dims": dims,
-            "cost_t_lambda": t.tolist(),
-            "frobenius_gram_diag": frob_diag.tolist(),
+            "cost_t_lambda": [float(v) for v in t],
+            "cost_t_lambda_str": [_fmt_lpf6(v) for v in t],
+            "frobenius_gram_diag": [float(v) for v in frob_diag],
+            "frobenius_gram_diag_str": [_fmt_lpf6(v) for v in frob_diag],
             "frobenius_gram_indefinite": bool((frob_diag < 0).any()),
             "forbidden_blocks_negative_norm": forbidden_blocks,
-            "n_target": n_target,
-            "tr_M_beta_D": tr_M_beta_D,
-            "tr_M_rel_err_vs_witness": tr_M_rel_err,
+            "n_target": float(n_target),
+            "n_target_str": _fmt_lpf6(n_target),
+            "tr_M_beta_D": float(tr_M_beta_D),
+            "tr_M_beta_D_str": _fmt_lpf6(tr_M_beta_D),
+            "tr_M_rel_err_vs_witness": float(tr_M_rel_err),
             # ---- primal + dual (AGENTS.md §LP/SDP duals — required fields) ----
             "lp": lp_d,
             "sdp": sdp_d,
@@ -765,7 +776,8 @@ def main() -> int:
             # ---- Phase B interim (bounded positive-norm subspace) ----
             "phase_B_interim": {
                 "positive_norm_blocks": pos_keys,
-                "n_target": n_target_pos,
+                "n_target": float(n_target_pos),
+                "n_target_str": _fmt_lpf6(n_target_pos),
                 "bounded": interim_bounded,
                 "strong_duality_holds": interim_bounded,
                 "active_blocks": interim_active,

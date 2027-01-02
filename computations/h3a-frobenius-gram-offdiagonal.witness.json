@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-09-03T04:47:26.865902+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "numpy 2.5.3",
+  "computedAt": "2026-12-29T09:52:25.369081+00:00",
+  "commitSha": "a6d8f4f46743f567b8b08f77e36a5992a30b0e90",
   "assertions": [
     {
       "name": "markov_trace_multiplicative_on_disjoint_blocks",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "max |u.k| = 1.249e-15"
+      "source": "max |u.k| = 1.515e-14"
     },
     {
       "name": "no_demand_moves_the_dual",
@@ -54,26 +54,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 10,
   "computation": "h3a-frobenius-gram-offdiagonal",
   "scriptFile": "h3a_frobenius_gram_offdiagonal_probe.py",
   "scriptHash": "39df73c6b43a",
-  "scriptCommitSha": "71a3f7194a0718c6ea7fab6916162cc90405e75f",
+  "scriptCommitSha": "de7bdedfde59fcffd04e6a9af6f60e08b01d5481",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -126,7 +129,7 @@
       }
     ],
     "cost_is_first_gram_row": true,
-    "realisable_demand_kernel_projection": "1.249e-15",
+    "realisable_demand_kernel_projection": "1.515e-14",
     "T_vs_He3": {
       "same_active_set": true,
       "same_duals": true,

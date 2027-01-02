@@ -103,7 +103,7 @@ TOOLS = HERE.parent.parent / "tools" / "pyhecke" / "python"
 sys.path.insert(0, str(TOOLS))
 
 from pyhecke.gram import (  # noqa: E402
-    NF_BASIS, NF_NAMES, TR_M, gram_matrix,
+    NF_BASIS, NF_NAMES, TR_M, gram_matrix, gram_matrix_mp, tr_m_mp,
 )
 
 
@@ -170,8 +170,9 @@ def solve_atom_lp(atom: str) -> dict:
     N = 0 if atom == "proton" else 1
     n = 3
     tr_M_atom = load_tr_M(atom, n)
-    t = np.asarray(TR_M, dtype=float)
-    G = gram_matrix()
+    # 50-digit mpf inputs, not the float64 TR_M / gram_matrix() (qou-lpf6).
+    t = tr_m_mp()
+    G = gram_matrix_mp()
     n_target = tr_M_atom
 
     # Pin clarabel-MPFR (50 dps). This was `backend="scipy"`, pinned for

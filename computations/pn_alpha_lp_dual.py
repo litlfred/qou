@@ -403,7 +403,18 @@ def lp_dual_at_alpha(alpha: float, G: np.ndarray) -> dict:
         # the Rust binary happened to be built; pinning `clarabel` answers it, and
         # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
         # changed answer. Bean `qou/ftuv`.
-        canon = solve_operator_selection_lp(c, G, target_net, backend="clarabel").to_dict()
+        # 50-digit inputs, not this script's float64 Gram (qou-lpf6). The
+        # same LP: gram_matrix_mp / tr_m_mp are the H_3 trace form at q_0,
+        # and net(1, -alpha*h) = 1 - alpha*h, with alpha read as its decimal.
+        import mpmath as _mp
+        from pyhecke.gram import gram_matrix_mp, h_mp, tr_m_mp
+        with _mp.workdps(60):
+            _net_mp = 1 - _mp.mpf(repr(float(alpha))) * h_mp(60)
+        _G_mp = gram_matrix_mp()
+        assert max(abs(float(_G_mp[i][j]) - float(G[i][j]))
+                   for i in range(6) for j in range(6)) < 1e-12, "Gram mismatch"
+        canon = solve_operator_selection_lp(tr_m_mp(), _G_mp, _net_mp,
+                                            backend="clarabel").to_dict()
         out["lp_dual"] = canon
         out["y0_star"] = canon["y0_star"]
         out["y_star"] = canon["y_star"]

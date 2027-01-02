@@ -19,7 +19,7 @@ PYHECKE = ROOT.parent / "tools" / "pyhecke" / "python"
 for p in (str(ROOT), str(ROOT / "substrate"), str(PYHECKE)):
     sys.path.insert(0, p)
 import numpy as np
-from pyhecke.gram import NF_NAMES, TR_M
+from pyhecke.gram import NF_NAMES, TR_M, gram_matrix_mp, tr_m_mp
 from lp_dual_solver import solve_operator_selection_lp
 
 G = np.array(json.loads((ROOT/'gram-matrix-dual.witness.json').read_text())['gram_matrix'], float)
@@ -50,7 +50,7 @@ def score(name, x):
     print(f"  {name:<34}{cos(x,B3):>10.3f}{sc:>10.3f}")
 
 # 1. min-action LP
-lp = solve_operator_selection_lp(t, G, 1.0)
+lp = solve_operator_selection_lp(tr_m_mp(), gram_matrix_mp(), 1)  # 50-digit inputs (qou-lpf6)
 score("LP (min Σt·x, Gx≥0)", np.asarray(lp.x_star, float))
 # 2. stationary x^T G x s.t. Σx=1  (Gx = μ1 → x ∝ G^{-1}1)
 x = np.linalg.solve(G, np.ones(6))

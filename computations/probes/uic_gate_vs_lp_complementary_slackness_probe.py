@@ -216,14 +216,16 @@ def _lp_on_the_same_blocks(Z, N, k_exact=4):
     tvals = [v / mx for v in tvals]                 # scale-free; the LP is homogeneous
     total = sum(tvals, mp.mpf(0))
 
-    # float64 ONLY at the canonical solver's own signature boundary.
-    t_np = np.array([float(v) for v in tvals], dtype=float)
-    G_np = np.diag(t_np)
+    # mpf all the way into the solver, which now reads each entry by its
+    # type (qou-lpf6); this was the float64 boundary.
+    t_np = list(tvals)
+    G_np = [[tvals[i] if i == j else mp.mpf(0) for j in range(len(tvals))]
+            for i in range(len(tvals))]
 
     solves = []
     for frac in (mp.mpf("0.05"), mp.mpf("0.25"), mp.mpf("0.50"),
                  mp.mpf("0.75"), mp.mpf("0.95")):
-        n_target = float(frac * total)
+        n_target = frac * total
         r = solve_operator_selection_lp(t_np, G_np, n_target)
         d = _prefer_str_fields(r.to_dict())
         d["n_target_fraction_of_sum_t"] = mp.nstr(frac, 4)
