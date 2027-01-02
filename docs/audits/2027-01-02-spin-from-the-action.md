@@ -73,7 +73,7 @@ Its parts:
 3. the exchange rule;
 4. each strand of a word carries its own F and F′. The coend relation is used for the direction of the crossing and not imposed on the states, because A itself does not record the number of strands.
 
-Still to be said: an antiquark should have the duals of both labels, and its crossing with a quark is open. Leptons are not covered: their strand is V, whose second label would be spin, but a right-handed lepton has V empty or full and would have none. The q-ILP has lepton pairs, so this matters there.
+An antiquark has the duals of both labels. Its crossing with a quark is then not a further choice: in a braided category with duals the crossing of X^∨ with Y is fixed by the crossing of X with Y (by hand, standard). Leptons are not covered: their strand is V, whose second label would be spin, but a right-handed lepton has V empty or full and would have none. The q-ILP has lepton pairs, so this matters there.
 
 What is not chosen: the rank of spin, its q, and, given part 3, its direction.
 
@@ -129,3 +129,19 @@ The framing corrections of isospin and spin cancel, because their crossings are 
 - A proposition with the Lean of section 2: given the exchange rule, the second label crosses by the inverse crossing.
 - On `def:fixed-strand-q-ilp`: the constraints include the rows of the second label, and a remark says that the q-ILP is not derived from the categorical action, with points 1 to 4 of section 3.
 - No number changes: two nucleons apart pass the new rows and stay the cheapest state.
+
+## 6. Draft text (for the owner; on no page yet)
+
+**Named choice.** *Spin of a quark.* A quark strand is W ⊠ F ⊠ F′, where F′ is the second label of F in the aether, and its weight is the spin of the quark. Two quarks with antisymmetric colours are exchanged as coefficients of the aether: the exchange leaves their isospin and spin
+together unchanged. Only the second label of F counts, and not that of W. Leptons are not covered.
+
+**Proposition.** *Let π(φ, x) be the coefficients of a strand object X, so that π(φ∘f, x) = π(φ, f x) for every map f. Let c be an invertible crossing of X.* (1) *π(φ∘c, c⁻¹x) = π(φ, x).* (2) *If functionals separate states, no other operator on the second label has this property.*
+(3) *For a word, the second label passes the same crossings in the same order, each inverted.*
+Proof in words: a map may be moved from the functional to the state. So c on the functional is the same as c on the state, and only c⁻¹ undoes it. For a word, undo one crossing after the other.
+
+**In the definition of the q-ILP,** after the constraint on block characters: "The same is asked of the [spin labels](#the-named-choice) of the quarks. They cross by the mirror word."
+
+**Remark after it.** "This problem is not derived from the categorical action. That action is a trace over the aether of a Lagrangian. Here the trace is taken over strands and of a braid word, and no connection and state are known whose Lagrangian is that word. By the full-trace action we mean the product of the traces
+over colour, isospin and spin, with the colour scale of the labelled mass. That the crossings are compared before it is a choice."
+
+What the remark fixes: it gives "the full-trace action" a meaning, which it does not have today. What stays the same: every cheapest state, and every number.
