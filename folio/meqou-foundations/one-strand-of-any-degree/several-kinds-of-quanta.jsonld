@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-several-kinds-of-quanta",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:several-kinds-of-quanta",
+  "kind": "theorem",
+  "title": "Several kinds of quanta split into one factor for each kind",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-several-kinds-of-quanta"
+  ],
+  "cites": [
+    "references/angiono-yamane2014",
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990"
+  ],
+  "tags": [
+    "nahm-equation",
+    "link-diagram",
+    "braiding",
+    "quantum-group"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Kinds.Hexagon.several_kinds",
+  "text": "several-kinds-of-quanta.md",
+  "provenance": "authored"
+}
