@@ -828,3 +828,7 @@ LANDED: #22925 at 2400461d55, checker PASS for the whole request. On the pages n
 ## 2027-01-02, about 22:55Z, swarm manager #2
 
 LANDED: #22927 (pressure with two braids) at 4e3ad46c8c, checker PASS. #22933 (fold) and the torus-knot files of #22783 (b7010a8a6b): Lean PASS, results right, notes need text corrections. Corrections that matter: the product over the closed surface is 1 for curved edge transports too; Euler walks are proved to exist only for e = 3; the full turn of V with W is a single number, so it gives no [n]; sigma^9 minus its mirror = h[9] only for the crossing without its scale r. Draft for conj:confinement-phase-boundaries: remove item 4, all three parts fail (third one not yet confirmed); card after the second reader.
+
+## 2027-01-02, about 23:10Z, swarm manager #2
+
+LANDED: #22933 (fold, Stokes in brackets, FoldStokesCount.lean) at 92585652b4, checker PASS. Torus-knot files final at d6c93ec986 in #22783, last look by the second reader; session_01EucfRoDDZKZe7AcLxLm1US brings them in a request of their own. Still with the second reader: #22926 at a781d28f4e, #22936 (cut 11) at d358c83514.
