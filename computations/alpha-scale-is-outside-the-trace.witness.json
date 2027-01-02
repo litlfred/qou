@@ -99,9 +99,12 @@
   "checks_passed": 6,
   "checks_total": 6,
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-22T18:26:56.141495+00:00",
   "scriptFile": "alpha_scale_is_outside_the_trace_probe.py",
-  "scriptHash": "76da267909e8",
-  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
+  "scriptHash": "5ef186bb5d53",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:33:59.740555+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

@@ -1,4 +1,4 @@
-The per-isotope binding energy of the canonical braid $\mathcal{B}_K$ is the
+*This is a reading, not a theorem.* One reads the per-isotope binding energy of the canonical braid $\mathcal{B}_K$ as the
 **body-order series**
 
 $$
@@ -16,8 +16,8 @@ Seiberg--Witten differential
 $m_e$ times the $n$-th prolonged SW period, and that period is the algebraic
 residue sum of [The Seiberg–Witten period is an algebraic residue sum](#meqou-geometry-and-mass:prop:sw-period-residue-sum) taken
 over the **hyperbolic** components only (non-hyperbolic components contribute
-$\mathrm{Vol}=0$). Equivalently: the many-body binding series **coincides
-with the jet-order filtration** of $\mathcal{B}_K$, term by term.
+$\mathrm{Vol}=0$). In other words, the many-body binding series is read
+as **the jet-order filtration** of $\mathcal{B}_K$, term by term.
 
 The terms cannot in addition satisfy a $q$-difference equation $G(qx;q) = R(q,x)\,G(x;q)$ with a
 polynomial kernel $R$, where $G(x;q) = \sum_n B_n x^n$. The period space has finite rank, and
@@ -29,8 +29,8 @@ is not the output of such an equation.
 (single inter-nucleon bond) and the $n=4$ magic-shell term
 [`magic-A-binding-formula`](#rem:magic-A-binding-formula),
 $B(^{4}\mathrm{He}) = \rho_F\,m_e\,A\,\mathrm{Vol}(\mathrm{L6a4})$ with
-$\rho_F = 2$, which lands $^{4}\mathrm{He}$ within $+5.87\%$. The conjecture
-asserts that these are the $n=2$ and $n=4$ members of one filtration, with the
+$\rho_F = 2$, which lands $^{4}\mathrm{He}$ within $+5.87\%$. The reading
+takes these to be the $n=2$ and $n=4$ members of one filtration, with the
 $n=3$ term the genuine three-body contribution (not reducible to pairwise sums).
 
 **Reach of the two anchors.** Read with the weight $w_n$ of the
@@ -57,10 +57,8 @@ $\alpha L_{pn} \approx 2.833\ \mathrm{MeV}$, $+27.3\%$ above the measured
 $2.2246\ \mathrm{MeV}$, hence $w_2 \approx 5.544$ instead. A polynomial
 kernel $R(q,x)$ cannot supply rigidity for $w_3$, by the proposition above. Direct evaluation at $n = 3$ confirms that the anchors leave $w_3$ unconstrained.
 
-This is an open conjecture: the residue-sum form of each term is established
-and the two anchors are stated, but the anchors are conditional in the sense
-just described, they leave the $n=3$ term free, and the equality of the full
-binding to the complete jet-order filtration is not proved.
+So the equality can be met by a choice of weights and has no content until the
+weights are derived. What is established is the residue-sum form of each term.
 
 **Scope note on the weight $w_n(K)$.** A direct test of the
 weight kernel shows what does *not* close.

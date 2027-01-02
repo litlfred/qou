@@ -524,6 +524,7 @@ export default chapter({
         "binding-knots-visual-inventory-table1-data",
         "typed-crossing-operator-motivation",
         "colour-factor-nucleon-blind-remark",
+        "averages-of-a-nucleon-remark",
         "nucleon-block-spectral-coordinates-remark",
         "shell-transition-knot-interpretation",
         "confinement-level-properties",

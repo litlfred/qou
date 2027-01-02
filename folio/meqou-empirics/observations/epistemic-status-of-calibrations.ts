@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:def:three-calibration-discipline",
   uses: [
     "meqou-annexes:rem:glossary-estimate-status",
-    "meqou-standard-model:conj:three-calibration-inputs",
+    "meqou-standard-model:rem:three-calibration-inputs",
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-standard-model:prop:self-dual-higgs-real-volume",
     "meqou-foundations:prop:hecke-three-strand-wedderburn",

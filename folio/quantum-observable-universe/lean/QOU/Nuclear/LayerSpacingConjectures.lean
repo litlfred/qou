@@ -4,13 +4,13 @@ import QOU.Nuclear.FoldLevelLadder
 /-!
 # QOU.Nuclear.LayerSpacingConjectures — what the layer spacing `ω` does to the asymmetry coefficient
 
-Conjecture carriers for the family `conj:layer-spacing-law` (bean `qou-8d6i`). No measured value
+Statements of the family `def:layer-spacing-law` (bean `qou-8d6i`). No measured value
 appears; every statement is over a generic commutative domain of characteristic zero (no division). `QOU.Nuclear.FoldLevelLadder` proves the closure
 law: at the closure `n` of the tetrahedral fold, `3 · A · d = 2 (n+2) ω`, where `A = foldClosure n`
 and `d = levelSpacing ω n`. The Pauli ladder costs `d (N − Z)² / 8`, so the asymmetry coefficient
 (the coefficient of `(N − Z)² / A`) is `a = A d / 8`, and `12 a = (n+2) ω`.
 
-What the layer spacing law `ω(n)` is stays open. This file states four readings as classes and proves
+The layer spacing law `ω(n)` is a choice. This file states four readings as classes and proves
 what each one does to `a` and nothing more:
 
 * `FermiGasSpacing ω c` (in `FoldLevelLadder`): `ω (n+2) = c`, so `12 a = c`: flat (the corpus radius law).
@@ -49,22 +49,22 @@ theorem twelve_asymCoeff {ω d a : ℕ → R} {n : ℕ} (h : IsAsymCoeff ω d a 
 theorem layerSize_mul (n : ℕ) : layerSize n * (n + 2) = 3 * foldClosure n := by
   rw [three_mul_foldClosure]; unfold layerSize; ring
 
-/-- Conjecture (Reading, no instance): the radius law, `ω (n+2)` constant (the saturating Fermi gas). -/
+/-- Choice (no instance): the radius law, `ω (n+2)` constant (the saturating Fermi gas). -/
 class RadiusSpacingLaw (ω : ℕ → R) (c : R) : Prop where
   flat : ∀ n : ℕ, ω n * ((n : R) + 2) = c
 
-/-- Conjecture (Reading, no instance): the layer spacing is the same `ω₀` at every layer
+/-- Choice (no instance): the layer spacing is the same `ω₀` at every layer
 (an oscillator ladder with a layer-independent spacing). -/
 class FixedSpacingLaw (ω : ℕ → R) (ω₀ : R) : Prop where
   law : ∀ n : ℕ, 1 ≤ n → ω n = ω₀
 
-/-- Conjecture (Reading, no instance): radius-law bulk plus a fixed isospin spacing `ω_s`:
+/-- Choice (no instance): radius-law bulk plus a fixed isospin spacing `ω_s`:
 `ω n = ωb n + ω_s` with `ωb n (n+2) = c`. -/
 class MixedSpacingLaw (ω ωb : ℕ → R) (c ωs : R) : Prop where
   bulk : ∀ n : ℕ, ωb n * ((n : R) + 2) = c
   law : ∀ n : ℕ, 1 ≤ n → ω n = ωb n + ωs
 
-/-- Conjecture (Reading, no instance): the outer layer is degenerate and carries no ladder, the
+/-- Choice (no instance): the outer layer is degenerate and carries no ladder, the
 remaining sites carry the bulk coefficient `c` per site: `a · foldClosure n = c (foldClosure n − layerSize n)`. -/
 class SurfaceDegenerateLaw (a : ℕ → R) (c : R) : Prop where
   law : ∀ n : ℕ, 1 ≤ n →
@@ -118,7 +118,7 @@ theorem surface_coeff {c : R} [h : SurfaceDegenerateLaw a c] (hn : 1 ≤ n) :
   apply mul_left_cancel₀ hC
   linear_combination ((n : R) + 2) * h1 - c * hl
 
-/-- **Conjecture (Reading, no instance): the layer spacing law, one family.** The layer spacing is a
+/-- **Choice (no instance): the layer spacing law, one family.** The layer spacing is a
 radius-law part `c₀ / (n+2)` plus a fixed part `w`: `ω n = c₀/(n+2) + w`. The radius law is the instance
 `w = 0`, the fixed spacing `c₀ = 0`, the mixed law both nonzero. Which `(c₀, w)` governs is open. -/
 class LayerSpacingLaw (ω : ℕ → R) (c₀ w : R) : Prop where
@@ -129,6 +129,47 @@ theorem family_coeff {c₀ w : R} [h : LayerSpacingLaw ω c₀ w] (hA : IsAsymCo
     12 * a n = c₀ + ((n : R) + 2) * w := by
   rw [twelve_asymCoeff hA]
   linear_combination h.law n hn
+
+omit [IsDomain R] [CharZero R] in
+/-- **What the family says.** Some constants `c₀, w` satisfy the law exactly when `(n + 2) ω n` grows
+by the same amount from each layer to the next. -/
+theorem exists_layerSpacingLaw_iff (ω : ℕ → R) :
+    (∃ c₀ w : R, LayerSpacingLaw ω c₀ w) ↔
+      ∀ n : ℕ, 1 ≤ n → ω (n + 2) * ((n : R) + 4) - ω (n + 1) * ((n : R) + 3)
+        = ω (n + 1) * ((n : R) + 3) - ω n * ((n : R) + 2) := by
+  constructor
+  · rintro ⟨c₀, w, h⟩ n hn
+    have h0 := h.law n hn
+    have h1 := h.law (n + 1) (by omega)
+    have h2 := h.law (n + 2) (by omega)
+    push_cast at h1 h2
+    linear_combination h2 - 2 * h1 + h0
+  · intro h
+    set w := ω 2 * 4 - ω 1 * 3 with hw
+    have step : ∀ n : ℕ, ω (n + 2) * ((n : R) + 4) - ω (n + 1) * ((n : R) + 3) = w := by
+      intro n
+      induction n with
+      | zero => rw [hw]; norm_num
+      | succ n ih =>
+        have := h (n + 1) (by omega)
+        push_cast at this ⊢
+        linear_combination this + ih
+    refine ⟨ω 1 * 3 - 3 * w, w, ⟨fun n hn => ?_⟩⟩
+    obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+    clear hn
+    induction k with
+    | zero => push_cast; ring
+    | succ k ih =>
+      have := step k
+      push_cast at ih ⊢
+      linear_combination this + ih
+
+omit [IsDomain R] [CharZero R] in
+/-- **The two constants are free.** If every `n + 2` has an inverse, each pair `c₀, w` has a ladder
+that obeys the law. -/
+theorem layerSpacing_exists (c₀ w : R) (r : ℕ → R) (hr : ∀ n : ℕ, r n * ((n : R) + 2) = 1) :
+    LayerSpacingLaw (fun n => c₀ * r n + w) c₀ w :=
+  ⟨fun n _ => by linear_combination c₀ * hr n⟩
 
 /-- The radius law is the instance `w = 0`. -/
 instance radius_instance {c : R} [h : RadiusSpacingLaw ω c] : LayerSpacingLaw ω c 0 where
