@@ -22,7 +22,7 @@
     "papers/meqou-geometry-and-mass/blocks/rem-madelung-acoustic-metric",
     "papers/meqou-geometry-and-mass/blocks/rem-q-metric-contact-deformation",
     "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
-    "papers/meqou-standard-model/blocks/rem-lqg-adm-ashtekar-comparison"
+    "papers/meqou-geometry-and-mass/blocks/rem-lqg-adm-ashtekar-comparison"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition",
   "cites": [

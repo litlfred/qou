@@ -6,8 +6,8 @@ The electron avoids beta decay through topological necessity. The electron braid
 
 | Particle | Structure | Internal d.o.f. | Beta decay? |
 |----------|-----------|----------------|-------------|
-| Neutron | $[u,d,d]_p \oplus \mathcal{L}_H$ | Quark flavour partition | Yes: $\mathfrak{n} \to \mathfrak{p} + e^- + \nu^{\sigma}$ |
-| Proton | $[u,u,d]_p \oplus \mathcal{L}_H$ | Quark flavour partition | Yes (in nuclei): $\mathfrak{p} \to \mathfrak{n} + e^+ + \nu$ |
+| Neutron | $[u,d,d]_p$ | Quark flavour partition | Yes: $\mathfrak{n} \to \mathfrak{p} + e^- + \nu^{\sigma}$ |
+| Proton | $[u,u,d]_p$ | Quark flavour partition | Yes (in nuclei): $\mathfrak{p} \to \mathfrak{n} + e^+ + \nu$ |
 | Electron | $\sigma_0\sigma_1\sigma_0 \to T(2,2)$ (alt. $T_{2,3}$) | None | **No** |
 | Neutrino | $\unknot$ (unknot) | None | **No** |
 

@@ -1,13 +1,13 @@
 {
   "engine": "python+snappy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T08:02:03.899580+00:00",
-  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "computedAt": "2027-01-02T01:54:06.760175+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "durationMs": 4,
   "computation": "mass-table-ppb",
   "scriptFile": "mass_table_ppb.py",
-  "scriptHash": "db713bf771bf",
-  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "scriptHash": "1c1f14953a0e",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

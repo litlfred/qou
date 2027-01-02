@@ -24,7 +24,7 @@ $$
 3. **Order parameter.** The order parameter is the **$j$-invariant** of the elliptic fiber. $j(q) = 1728 \cdot 4p^3/(4p^3 + 27r^2)$ is finite and continuous for every $q > 0$, since $p > 0$. It reaches its maximum $1728$ exactly at $q_{\mathrm{gold}}$, where $r = 0$, and is smaller on both sides. The Polyakov loop jumps from zero (confined) to nonzero (deconfined) at the transition.
 
 **Effective $q$ at finite temperature.**
-The physical :refterm[aether]{#meqou-annexes:aether} has $q = q_0$. Temperature changes the **effective :refterm[crossing energy]{#crossing-energy}** available to disrupt the Borromean structure. At temperature $T$, thermal fluctuations supply energy $\sim k_B T$ per degree of freedom. Deconfinement occurs when thermal energy matches the Hopf binding energy per baryon:
+The physical :refterm[aether]{#meqou-annexes:aether} has $q = q_0$. Temperature changes the **effective :refterm[crossing energy]{#crossing-energy}** available to disrupt the Borromean structure. At temperature $T$, thermal fluctuations supply energy $\sim k_B T$ per degree of freedom. Deconfinement occurs when thermal energy matches the binding energy of the Borromean word per baryon:
 
 $$
   k_B T_c
@@ -32,7 +32,7 @@ $$
   \tfrac{1}{2}(q + q^{-1}) \cdot n_{\mathrm{link}},
 $$
 
-where $n_{\mathrm{link}}$ is the number of Hopf-link crossings in the Borromean triple. The effective $q$ at which the **chiral structure of the fiber is thermally disrupted** is $q_{\mathrm{gold}}$.
+where $n_{\mathrm{link}}$ is the number of crossings of the Borromean word. The effective $q$ at which the **chiral structure of the fiber is thermally disrupted** is $q_{\mathrm{gold}}$.
 
 This identifies the QGP transition temperature with the stability margin:
 

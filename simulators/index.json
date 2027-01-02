@@ -674,6 +674,7 @@
         "def:electron-knot",
         "def:muon",
         "def:categorical-proton",
+        "def:categorical-neutron",
         "def:higgs-field"
       ],
       "views": [
@@ -707,9 +708,16 @@
         },
         {
           "name": "proton",
-          "title": "The proton and the neutron",
+          "title": "The proton",
           "params": {
             "card": "proton"
+          }
+        },
+        {
+          "name": "neutron",
+          "title": "The neutron",
+          "params": {
+            "card": "neutron"
           }
         },
         {

@@ -53,10 +53,10 @@ state-independent contextuality, and topological braiding (directly grounding Is
      (`4 * (a00*a11 - a01*a10)^2 = 1` cleared as `16 * det^2 = 4`) for `R_check |00>` and
      exact Coffman-Kundu-Wootters 3-tangle `tau3 = 1` (cleared Cayley hyperdeterminant) for the
      2-braid 3-qubit state `R_check_23 R_check_12 |000>`!
-4. **Zero-Global-Typeclass Tier-2 Quarantine Premises (`fake_retirements = 0`, `F26 = OPEN`)**
-   - Explicit record premises for `Pan et al. (2000)` 3-photon GHZ, `Kirchmair et al. (2009)`
-     trapped-ion Peres-Mermin (`5.46 ± 0.04 > 4`), and `Kauffman-Lomonaco (2004)` universal
-     braid gates, with constructive integer non-vacuity and master capstone.
+
+The records of the two experiments (`Pan et al. (2000)`, `Kirchmair et al. (2009)`) and the two
+small theorems about them are not used here. They are in the Lean file of
+`rem:ghz-peres-mermin-and-su2-braid-comparison`.
 -/
 
 namespace QOU.StandardModel.GHZMerminPeresContextualityAndEntanglementBraidBridge
@@ -659,58 +659,7 @@ theorem two_braid_three_qubit_ghz_maximal_three_tangle {R : Type*} [CommRing R] 
     normSq = 4 ∧ hyperdet = -4 ∧ 4 * (-hyperdet) = normSq ^ 2 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
-/-! ## §4. Zero-Global-Typeclass Tier-2 Empirical Quarantine & Master Capstone -/
-
-/-- Tier-2 empirical record for `Pan et al. (2000)` (Nature 403, 515) 3-photon GHZ test
-(correlation visibility `V ≈ 71%`, Mermin `M_3 ≈ 2.84 > 2`). -/
-structure Pan2000ThreePhotonGHZPremise (R : Type*) [CommRing R] where
-  visibilityPercent : R
-  merminObserved : R
-  merminClassicalCeiling : R
-  merminQuantumMax : R
-
-/-- Tier-2 empirical record for `Kirchmair et al. (2009)` (Nature 460, 494, `arXiv:0904.1655`)
-state-independent trapped-ion Peres-Mermin contextuality test (`chi_KS = 5.46 ± 0.04 > 4`,
-`+36.5` sigma across `6,600` preparations). -/
-structure Kirchmair2009PeresMerminPremise (R : Type*) [CommRing R] where
-  chiObserved : R
-  chiSigma : R
-  chiNoncontextualCeiling : R
-  chiQuantumValue : R
-
-/-- Tier-2 theoretical & honesty quarantine record for `Kauffman-Lomonaco (2004)` braiding
-universality and QOU Issue `#21933` (`F26` explicitly OPEN, `fakeRetirements = 0`). -/
-structure KauffmanLomonacoBraidQuarantinePremise (R : Type*) [CommRing R] where
-  braidOrder : Nat
-  concurrenceSquared : R
-  threeTangle : R
-  f26GravityOpenFlag : Bool
-  fakeRetirements : Nat
-
-/-- Strict cleared hierarchy separating Mermin LHV (`2`) from quantum GHZ (`4`) and
-Peres-Mermin noncontextual (`4`) from quantum state-independent (`6`). -/
-theorem ghz_and_peres_mermin_strict_ceilings {R : Type*} [CommRing R]
-    [LinearOrder R] [IsStrictOrderedRing R]
-    (pG : Pan2000ThreePhotonGHZPremise R)
-    (pK : Kirchmair2009PeresMerminPremise R)
-    (hGc : pG.merminClassicalCeiling = 2) (hGq : pG.merminQuantumMax = 4)
-    (hKc : pK.chiNoncontextualCeiling = 4) (hKq : pK.chiQuantumValue = 6) :
-    pG.merminClassicalCeiling < pG.merminQuantumMax ∧
-      pK.chiNoncontextualCeiling < pK.chiQuantumValue := by
-  rw [hGc, hGq, hKc, hKq]
-  constructor <;> linarith [zero_lt_one (α := R)]
-
-/-- Constructive integer non-vacuity witness for all three Tier-2 quarantine structures
-(scaled by `100` for integer representation, `F26 = true` open, `fakeRetirements = 0`). -/
-theorem ghz_peres_mermin_braid_premises_nonvacuity_int :
-    ∃ (pG : Pan2000ThreePhotonGHZPremise Int)
-      (pK : Kirchmair2009PeresMerminPremise Int)
-      (pB : KauffmanLomonacoBraidQuarantinePremise Int),
-      pG.merminObserved > pG.merminClassicalCeiling ∧
-      pK.chiObserved > pK.chiNoncontextualCeiling ∧
-      pB.braidOrder = 8 ∧ pB.f26GravityOpenFlag = true ∧ pB.fakeRetirements = 0 := by
-  refine ⟨⟨71, 284, 200, 400⟩, ⟨546, 4, 400, 600⟩, ⟨8, 1, 1, true, 0⟩, ?_⟩
-  decide
+/-! ## §4. Master Capstone -/
 
 /-- Master Stage-T2 capstone packaging all four pillars:
 (1) GHZ LHV `+1` lock and Mermin `M_3^2 = 4`,

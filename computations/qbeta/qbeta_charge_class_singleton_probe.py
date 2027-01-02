@@ -272,6 +272,8 @@ def _main() -> int:
                        "producer": "computations/qbeta/qbeta_charge_class_singleton_probe.py",
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath", q0_anchor="proton")
     out = HERE / "qbeta-charge-class-singleton.witness.json"
     atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")

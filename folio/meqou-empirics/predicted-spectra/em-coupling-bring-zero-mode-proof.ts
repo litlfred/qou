@@ -10,7 +10,6 @@ export default proof({
   uses: [
     "conj:em-coupling-bring-zero-mode",
     "meqou-standard-model:prop:em-coupling-projection",
-    "meqou-standard-model:prop:force-carrier-bring-uniqueness",
     "meqou-foundations:def:brings-surface",
   ],
   cites: ["riera-rodriguez-1992", "beardon1983", "ratcliffe"],

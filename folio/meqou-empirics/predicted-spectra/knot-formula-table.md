@@ -17,12 +17,12 @@ $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$, $\mathfrak{c} \leftarrow T_{2,5}$,
 $\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$, and the $\mathrm{Hopf}^2$ colour carrier $\leftarrow T_{3,4}$.
 
 **Nucleon shorthand.** 
-The :refterm[proton]{#meqou-standard-model:categorical-proton} and :refterm[neutron]{#meqou-standard-model:categorical-neutron} are color-tube-linked triples bound by Hopf links:
+The :refterm[proton]{#meqou-standard-model:categorical-proton} and :refterm[neutron]{#meqou-standard-model:categorical-neutron} are triples of quark strands joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$ ([Borromean baryon](#meqou-standard-model:def:borromean-baryon)):
 
 $$
-  \mathfrak{p} =  [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H,
+  \mathfrak{p} =  [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p,
   \qquad
-  \mathfrak{n} =  [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H.
+  \mathfrak{n} =  [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p.
 $$
 
 **Nuclear composites.**
