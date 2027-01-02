@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:dune-hyperk-octant-binary-pair",
-  title: "Anti-correlated octant and CP-phase binary pair for DUNE and Hyper-Kamiokande",
+  title: "Octant and CP phase for DUNE and Hyper-Kamiokande: twelve mixing versions",
   authorNotes: [
     {
       kind: "note",
@@ -18,6 +18,11 @@ export default prose({
       kind: "status",
       date: "2027-01-02",
       body: "Owner card tap by Carl 2027-01-02 16:20:40Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMBdByyRgJugfkiWMmNmpxPr), verbatim option \"Name it free, show both\" on \"The neutrino octant sign is proved free; how should the pages read?\" (consequence: \"Both octant branches stay; pages say the sign is proved free and not a convention. No number moves.\"). The page now says the octant sign epsilon_23 is free (Lean QOU.StandardModel.NeutrinoOctantSign.octant_free) and not a sign convention (stepInv23_trimaximal); the framing k_e was still chosen by the reactor angle. Audit docs/audits/2027-01-02-neutrino-octant-sign.md. No number changed.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "Owner card tap by Carl 2027-01-02 16:52:48Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSF6em6eRMW7FkMma5dnnDX), verbatim option \"PR: Lean, note, and show all 12\": the charged-lepton framing and the multiple of the second step are free (Lean QOU.StandardModel.NeutrinoFramingFree), so the page shows all twelve versions with |k| <= 1 and no longer two picked by the reactor angle. Table from computations/standard_model/neutrino-framing-versions.witness.json. Audit docs/audits/2027-01-02-neutrino-framing-choice.md.",
     },
   ],
 });

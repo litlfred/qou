@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-kz-monodromy-orthogonal-symplectic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kz-monodromy-orthogonal-symplectic",
+  "kind": "proof",
+  "title": "Proof: The Knizhnik–Zamolodchikov monodromy of the orthogonal and symplectic vector representations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-kz-monodromy-orthogonal-symplectic",
+    "papers/meqou-foundations/blocks/prop-orthogonal-symplectic-bmw-kernel",
+    "papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand"
+  ],
+  "leanRef": "qou:QOU.Mass.KohnoThm128.kohnoSo",
+  "text": "kz-monodromy-orthogonal-symplectic-proof.md",
+  "provenance": "authored"
+}

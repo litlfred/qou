@@ -1,6 +1,6 @@
 {
   "schema": "https://litlfred.github.io/qou/schemas/witness/v1",
-  "computedAt": "2026-12-27T17:22:58.902019+00:00",
+  "computedAt": "2027-01-02T16:54:06.323963+00:00",
   "computation": {
     "script": "computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py"
   },
@@ -739,8 +739,8 @@
   ],
   "scriptFile": "rev_e_infinity_xbot_lnatural_probe.py",
   "scriptHash": "3d362ceb5844",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "449fb5fd6496158b1f04e7fd77e58f90e057cea9",
-  "engine": "mpmath 1.3.0",
+  "scriptCommitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39",
+  "commitSha": "928f4969760d46fc2ff5f18855328babd5a6ab03",
+  "engine": "mpmath 1.4.1",
   "durationMs": 0
 }

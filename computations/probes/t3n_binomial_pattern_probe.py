@@ -314,7 +314,16 @@ def main():
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="sympy",
+        q0_anchor=False,
+        q0_anchor_reason=(
+            "Pure symbolic sympy character polynomial in indeterminate q "
+            "(and q=1 classical check); no q_0 value is read"
+        ),
+    )
     witness["scriptFile"] = _os.path.basename(__file__)
     out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
     print(f"  Witness: {out_path.relative_to(Path.cwd())}")
