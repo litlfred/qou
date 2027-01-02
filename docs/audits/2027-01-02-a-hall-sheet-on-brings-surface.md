@@ -48,6 +48,8 @@ This is a known state. The form with 2 on the diagonal and 1 elsewhere, with cha
 
 *Limits of the picture.* For q ≠ 1 the form 1 + q² with −q beside it has no whole numbers, and it is not the form of such a state. So the picture has 9 and 10 as numbers and not [9] and [10]. The factor q has no place in it. And it is a picture of the chain as a *state of matter*. The book has no such state on the surface.
 
+*Against #23027.* That note (section 5) says that the step is a divider of ordinary resistances and not a Hall effect. There is no conflict. It uses the form itself as a resistance, and its part that is odd under exchange is 0 at q = 1. In the Hall picture the symmetric form K is not a resistance. It couples fields, and its inverse is a Hall conductance. The same numbers n/(n+1) fit both pictures, and this is one more sign that the numbers alone do not say what they are.
+
 *So what is 1/90?* The difference of the conductance of two sheets, in quanta. As ν it multiplies α. To read it as α means to say that the vacuum has the admittance, in quanta, that this step has. That is the missing statement once more.
 
 ## 5. The closed surface (H3)
