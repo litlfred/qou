@@ -768,3 +768,7 @@ OWNER: "9 from the tertrahedera symmetries that we need to rotate through?" and 
 
 OPTION T (surface), #22926 at 6a86f2ca01, NOT yet read: the datum (V_i, L_i) does not require the Bring curve. p_1 = 0 follows from S1; the vanishing of p_2 and p_3, the wish for a curve and the symmetry S_N are chosen. Strands 3 and 2 allow a family with two free parameters; Bring is the member with the most symmetry. A closed surface gives no overall strength (determinant 1). A bridge to 3+1 dimensions needs a self-dual two-form as a new axiom; then 1/alpha = Im tau = 1.339 or 0.933, excluded. [9][10] is not in the conductance of the closed surface. Second reader asked.
 Texts A and B: page request #22925 at febf888403; owner already said yes to both; checker reads the page version.
+
+## 2027-01-02, about 20:45Z, swarm manager #2
+
+OWNER: "or the 9 is the wick/reeb loop count for empty knot to traverse tetrahedra and do nothing". Exact by enumeration, reading NOT checked: a walk over every edge once is impossible on one tetrahedron, goes only from tip to tip on two joined ones (9 steps, 132 walks), and is closed after the 2-3 move (10 steps). Two simplices joined along e corners: tip degree e, rim degree e + 1, so it works exactly for e odd. This gives an order and a reason for the pair 9, 10 as plain numbers. Missing: cost q^2 per step (then the sum over the place of one event is [9], [10]), independence of the walk, the product, the factor q. Test with session_01EucfRpmx5vQ5s5BZrP4uTV.
