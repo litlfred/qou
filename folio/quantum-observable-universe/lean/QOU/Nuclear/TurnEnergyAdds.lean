@@ -20,6 +20,11 @@ Assumed, not proved: the energy of separate pieces is a function `f` of the prod
 * `forward_favours`, `backward_favours`: the sizes of the two differences order a turn and its inverse in opposite ways.
 * `gains`: with an energy for each label, `3 a₂ = 8 a₁` and `3 b₂ = 8 b₁`, three times the gains. The two labels may have different
   functions, of any sign. `neutrons_iff`: two neutrons gain nothing exactly when `3 b₁ ≤ a₁`.
+* `swap_tie`: an energy that is assumed to return when the labels are exchanged and `q` is inverted, and not to change under
+  inversion alone, ties the two pairs. `unit_ratio`: an assumed relation between the two units, and what it gives.
+* `twoSlope`: a function of the exponent with a separate slope for each direction. `twoSlope_deuteron`, `twoSlope_neutrons`:
+  the gains for arbitrary slopes, when it is applied to isospin and to spin separately and the two are summed.
+* `singlet_share`: `(q - z)(q + q⁻¹) = 1`. Where `q + q⁻¹` is invertible, the singlet scalar of the paper is one over its square.
 -/
 
 namespace QOU.Nuclear.TurnEnergyAdds
@@ -119,5 +124,65 @@ theorem neutrons_iff [LinearOrder R] [IsStrictOrderedRing R] {a₁ a₂ b₁ : R
   constructor <;> intro h <;> linarith
 
 end Gains
+
+section Swap
+
+variable {Q L R : Type*} [CommGroup Q]
+
+/-- `E t s q` is the energy of the labels `t`, `s` at the parameter `q`. -/
+theorem swap_tie {E : L → L → Q → R} (swap : ∀ t s q, E t s q = E s t q⁻¹) (bar : ∀ t s q, E t s q⁻¹ = E t s q)
+    (t s : L) (q : Q) : E t s q = E s t q := by rw [swap, bar]
+
+/-- Assume the units satisfy `u q = k * v q⁻¹` and `v q = k * u q⁻¹` with a common factor `k`. Then
+`v q * v q⁻¹ = u q * u q⁻¹`. Where the units are invertible, this says that the ratios at `q` and `q⁻¹` multiply to one. -/
+theorem unit_ratio [CommRing R] {u v : Q → R} {q : Q} {k : R} (hu : u q = k * v q⁻¹) (hv : v q = k * u q⁻¹) :
+    v q * v q⁻¹ = u q * u q⁻¹ := by
+  rw [hu, hv]; ring
+
+end Swap
+
+section TwoSlope
+
+variable {R : Type*} [CommRing R]
+
+/-- Energy `a` per step in the positive direction and `b` per step in the negative one. -/
+def twoSlope (a b : R) (n : ℤ) : R := if 0 ≤ n then a * n else b * (-n : ℤ)
+
+/-- It adds over turns of the positive direction. -/
+theorem twoSlope_add (a b : R) {m n : ℤ} (hm : 0 ≤ m) (hn : 0 ≤ n) :
+    twoSlope a b (m + n) = twoSlope a b m + twoSlope a b n := by
+  simp only [twoSlope, hm, hn, add_nonneg hm hn, ite_true]; push_cast; ring
+
+/-- It adds over turns of the negative direction. -/
+theorem twoSlope_add_neg (a b : R) {m n : ℤ} (hm : m < 0) (hn : n < 0) :
+    twoSlope a b (m + n) = twoSlope a b m + twoSlope a b n := by
+  simp only [twoSlope, not_le.2 hm, not_le.2 hn, not_le.2 (add_neg hm hn), ite_false]; push_cast; ring
+
+/-- It is never below the vacuum. -/
+theorem twoSlope_nonneg [LinearOrder R] [IsStrictOrderedRing R] {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℤ) :
+    0 ≤ twoSlope a b n := by
+  unfold twoSlope
+  split_ifs with h
+  · exact mul_nonneg ha (by exact_mod_cast h)
+  · exact mul_nonneg hb (by exact_mod_cast (by omega : (0 : ℤ) ≤ -n))
+
+/-- Gain of isospin zero and spin one, with the energies of the two labels summed. Turns are counted in half steps: a nucleon has `3` and `-3`, the pair `0` and `-8`. -/
+theorem twoSlope_deuteron (a b : R) :
+    2 * (twoSlope a b 3 + twoSlope a b (-3)) - (twoSlope a b 0 + twoSlope a b (-8)) = 2 * (3 * a - b) := by
+  norm_num [twoSlope]; ring
+
+/-- Gain of isospin one and spin zero, with the energies of the two labels summed, where the pair has `8` and `0`. -/
+theorem twoSlope_neutrons (a b : R) :
+    2 * (twoSlope a b 3 + twoSlope a b (-3)) - (twoSlope a b 8 + twoSlope a b 0) = 2 * (3 * b - a) := by
+  norm_num [twoSlope]; ring
+
+end TwoSlope
+
+/-- With `z (q² + 1) = q³` and `p` the inverse of `q`: `(q - z)(q + p) = 1`. So the scalar `(q - z)/(q + p)` is one over the
+square of the loop value, which does not change when `q` is inverted. -/
+theorem singlet_share {R : Type*} [CommRing R] {q p z : R} (hp : p * q = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    (q - z) * (q + p) = 1 := by
+  linear_combination (1 - q ^ 2 + z * q) * hp - p * hz
+
 
 end QOU.Nuclear.TurnEnergyAdds
