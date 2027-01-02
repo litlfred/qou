@@ -19,16 +19,16 @@ Foundations volume, chapter *Quantum observable universes*, section *Observation
 
 **Title:** A probe around a whole body does not see its inside
 
-> Let $R$ be a commutative ring and $\mathbf{C}$ an $R$-linear braided monoidal category. Let $Y$, $X$, $B$ be objects, and let $M_{Y,X}$ be the double braiding, in which $Y$ passes once around $X$. Let $T_1, \dots, T_n \colon X \to X$ be any morphisms, and put $S = T_n \circ \dots \circ T_1$.
+> Let $R$ be a commutative ring and $\mathbf{C}$ an $R$-linear braided monoidal category with $R$-bilinear tensor product. Let $Y$, $X$, $B$ be objects, and let $M_{Y,X}$ be the double braiding, in which $Y$ passes once around $X$. Let $T_1, \dots, T_n \colon X \to X$ be any morphisms, and put $S = T_n \circ \dots \circ T_1$.
 >
 > 1. *The inside slides out.* Each turn commutes with each $\mathrm{id}_Y \otimes T_j$. So the processes $T_j$ with a turn after each of them are all processes first, then all turns:
 > $$
 >   M_{Y,X} (\mathrm{id}_Y \otimes T_n) \cdots M_{Y,X} (\mathrm{id}_Y \otimes T_1) = M_{Y,X}^{\,n}\, (\mathrm{id}_Y \otimes S) .
 > $$
 > 2. *A body whose inside comes to a number.* Let $i \colon B \to X$ and $p \colon X \to B$ satisfy $p \circ S \circ i = c \cdot \mathrm{id}_B$ with $c \in R$. Then the left side of item 1, entered by $\mathrm{id}_Y \otimes i$ and left by $\mathrm{id}_Y \otimes p$, is $c\, M_{Y,B}^{\,n}$. Without the turns it is $c \cdot \mathrm{id}_{Y \otimes B}$, with the same $c$. For a finite sum of such insides with weights $w_k \in R$, numbers $c_k$ and the same $n$, both hold with $\sum_k w_k c_k$ in place of $c$.
-> 3. *A probe that reads a number.* Let $g \colon X \to X$ commute with every $T_j$, and let $g \circ i = a \cdot i$ with $a \in R$. Then $n$ readings of $g$, one after each $T_j$, give $a^n\, (S \circ i)$. Nothing is assumed about $S$.
+> 3. *A probe that reads a number.* Let $g \colon X \to X$ commute with every $T_j$, and let $g \circ i = a \cdot i$ with $a \in R$. Then $n$ readings of $g$, one after each $T_j$, give $a^n\, (S \circ i)$. Nothing is assumed about $S$. This item holds in every $R$-linear category.
 >
-> **Where it applies.** Read $X$ as the strands of a nucleon after the vacuum has chosen a direction in $V$, and $g$ as the symmetry that multiplies a state of electric charge $Q$ by $s^Q$. By item 3 the charge of the nucleon is read without knowing its inside. *That a charged particle going around the nucleon reads only this charge is a further assumption:* at long distance only the part of the turn that belongs to this symmetry is left, with one strength for all bodies, and the nucleon is neutral in colour.
+> **Where it applies.** Read $X$ as the strands of a nucleon after the vacuum has chosen a direction in $V$, and $g$ as the symmetry that multiplies a state of electric charge $Q$ by $s^Q$. This symmetry exists only after the choice. So item 3 is used in the category of states after the choice, and not in $\mathbf{C}$. Suppose that the processes inside the nucleon conserve electric charge, that is, they commute with $g$. Then by item 3 the charge of the nucleon is read without knowing its inside. *That a charged particle going around the nucleon reads only this charge is a further assumption:* at long distance only the part of the turn that belongs to this symmetry is left, with one strength for all bodies, and the nucleon is neutral in colour.
 >
 > The statement is about a probe around all of $X$. A probe around a part of $X$ can see the inside.
 
@@ -49,7 +49,7 @@ Foundations volume, chapter *Quantum observable universes*, section *Observation
 | item 1 | `turn_passes_inside`, `history_eq` | none |
 | item 2, one inside | `body_from_outside` | Lean also allows anything before and after |
 | item 2, sum | `sum_over_insides` | the same |
-| item 3 | `electric_from_outside` | Lean also allows any way out |
+| item 3 | `electric_from_outside` | Lean also allows any way out, and uses a category of its own |
 | "a probe around a part can see the inside" | `part_twice` | an example, two places |
 
 ## What the text leaves out on purpose
