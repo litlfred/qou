@@ -82,6 +82,7 @@ export default chapter({
         "confinement-ilp-intro",
         "confinement-ilp",
         "fixed-strand-q-ilp",
+        "q-ilp-and-the-action",
         "confinement-ilp-cone",
         "confinement-ilp-cone-proof",
         "q-ilp-crystal-limit",

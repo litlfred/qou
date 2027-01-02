@@ -22,15 +22,16 @@ namespace QOU.Nuclear.AetherSecondLabel
 
 variable {C : Type*} [Category C] {I J X : C} {A : Type*}
 
-/-- The defining relation of the coend: a map moves from one label to the other. -/
-def Moves (π : (X ⟶ J) → (I ⟶ X) → A) : Prop :=
-  ∀ (φ : X ⟶ J) (f : X ⟶ X) (x : I ⟶ X), π (f ≫ φ) x = π φ (x ≫ f)
+/-- The defining relation of the coend: a map of strands moves from one label to the other. `S` says which maps
+of `X` are maps of strands. States and functionals may be only linear, and then not every map of `X` is in `S`. -/
+def Moves (S : (X ⟶ X) → Prop) (π : (X ⟶ J) → (I ⟶ X) → A) : Prop :=
+  ∀ (φ : X ⟶ J) (f : X ⟶ X) (x : I ⟶ X), S f → π (f ≫ φ) x = π φ (x ≫ f)
 
-variable {π : (X ⟶ J) → (I ⟶ X) → A}
+variable {S : (X ⟶ X) → Prop} {π : (X ⟶ J) → (I ⟶ X) → A}
 
 /-- **Crossing the second label by the inverse obeys the exchange rule.** -/
-theorem opposite (h : Moves π) (c : X ≅ X) (φ : X ⟶ J) (x : I ⟶ X) : π (c.hom ≫ φ) (x ≫ c.inv) = π φ x := by
-  rw [h]; simp
+theorem opposite (h : Moves S π) (c : X ≅ X) (hc : S c.hom) (φ : X ⟶ J) (x : I ⟶ X) : π (c.hom ≫ φ) (x ≫ c.inv) = π φ x := by
+  rw [h _ _ _ hc]; simp
 
 /-- **Nothing else does.** `ε` is the counit, and functionals separate the states of the strands. -/
 theorem only_opposite (ε : A → (I ⟶ J)) (hε : ∀ φ x, ε (π φ x) = x ≫ φ)
@@ -42,11 +43,13 @@ theorem only_opposite (ε : A → (I ⟶ J)) (hε : ∀ φ x, ε (π φ x) = x �
   exact (Iso.eq_comp_inv c).mpr this
 
 /-- **A word**: the second label goes through the same crossings in the same order, each inverted. -/
-theorem word (h : Moves π) (w : List (X ≅ X)) (φ : X ⟶ J) (x : I ⟶ X) :
+theorem word (h : Moves S π) (w : List (X ≅ X)) (hw : ∀ c ∈ w, S c.hom) (φ : X ⟶ J) (x : I ⟶ X) :
     π (w.foldl (fun ψ c => c.hom ≫ ψ) φ) (w.foldl (fun y c => y ≫ c.inv) x) = π φ x := by
   induction w generalizing φ x with
   | nil => rfl
-  | cons c w ih => rw [List.foldl_cons, List.foldl_cons, ih, opposite h]
+  | cons c w ih =>
+    rw [List.foldl_cons, List.foldl_cons, ih fun d hd => hw d (List.mem_cons_of_mem _ hd),
+      opposite h c (hw c List.mem_cons_self)]
 
 /-- **The same crossing on both labels does not**, unless the step `s` of the relation `c² = s c + 1` kills every state. -/
 theorem not_same [Preadditive C] (ε : A → (I ⟶ J)) (hε : ∀ φ x, ε (π φ x) = x ≫ φ)
@@ -61,6 +64,6 @@ theorem not_same [Preadditive C] (ε : A → (I ⟶ J)) (hε : ∀ φ x, ε (π 
     _ = 0 := by rw [e3, Limits.zero_comp]
 
 /-- The relation is not empty: composing a state with a functional satisfies it. This is the counit. -/
-theorem counit_moves : Moves (fun (φ : X ⟶ J) (x : I ⟶ X) => x ≫ φ) := fun _ _ _ => (Category.assoc _ _ _).symm
+theorem counit_moves : Moves S (fun (φ : X ⟶ J) (x : I ⟶ X) => x ≫ φ) := fun _ _ _ _ => (Category.assoc _ _ _).symm
 
 end QOU.Nuclear.AetherSecondLabel

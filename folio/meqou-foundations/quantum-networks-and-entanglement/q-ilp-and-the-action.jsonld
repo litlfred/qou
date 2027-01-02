@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-q-ilp-and-the-action",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-ilp-and-the-action",
+  "kind": "remark",
+  "title": "How far the q-ILP is a least-action problem",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp",
+    "papers/meqou-foundations/blocks/def-categorical-action",
+    "papers/meqou-foundations/blocks/prop-state-sum-degree",
+    "papers/meqou-foundations/blocks/prop-aether-second-label",
+    "papers/meqou-foundations/blocks/prop-priced-least-action",
+    "papers/meqou-foundations/blocks/rem-super-time-open",
+    "papers/meqou-standard-model/blocks/def-quark-spin"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp",
+  "tags": [
+    "ilp",
+    "least-action",
+    "nucleon",
+    "bond",
+    "crossing-number",
+    "selection-rule"
+  ],
+  "text": "q-ilp-and-the-action.md",
+  "provenance": "authored"
+}

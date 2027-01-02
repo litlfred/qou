@@ -1,4 +1,4 @@
-The relation lets a map pass from the functional to the state. So a crossing of the functional is the same as a crossing of the state, and it is undone there by its inverse.
+The relation lets a map of strands pass from the functional to the state. So a crossing of the functional is the same as a crossing of the state, and it is undone there by its inverse.
 
 *Item 1.* Move $c$ from the functional to the state: $\pi(\varphi \circ c,\; c^{-1} \circ x) = \pi(\varphi,\; c \circ c^{-1} \circ x) = \pi(\varphi, x)$.
 

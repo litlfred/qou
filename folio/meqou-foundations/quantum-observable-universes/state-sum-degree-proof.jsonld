@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-state-sum-degree",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:state-sum-degree",
+  "kind": "proof",
+  "title": "Proof that the degree of isospin times spin counts crossings for adequate diagrams",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-state-sum-degree"
+  ],
+  "text": "state-sum-degree-proof.md",
+  "provenance": "authored"
+}

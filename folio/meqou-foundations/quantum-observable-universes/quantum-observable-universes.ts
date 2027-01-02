@@ -1012,6 +1012,8 @@ export default chapter({
         "positive-word-degree-proof",
         "alternating-word-degree",
         "alternating-word-degree-proof",
+        "state-sum-degree",
+        "state-sum-degree-proof",
         "least-action-families",
         "priced-least-action",
         "priced-least-action-proof",
