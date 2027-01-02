@@ -1,4 +1,4 @@
-import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2LieClebschGordan
 import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
