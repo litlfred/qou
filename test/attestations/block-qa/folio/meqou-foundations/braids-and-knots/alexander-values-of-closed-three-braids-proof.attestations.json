@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "efd8735f630e",
+          "ts": "b2fe51e19bc3",
+          "lean": "afa71a78e0b3",
+          "lean_statement": "b9cc5d286a3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "90f16f8f6fbc8c27ff4023825bb6c9a69255d9d8",
+        "evidence": "Independent read-only review agent compared statement and proof with the Lean and recomputed the examples with its own script: no false statement; small gaps and wording points. Added: conjugation invariance and the four traces. The corrections were not reviewed again."
+      }
+    ]
+  }
+}

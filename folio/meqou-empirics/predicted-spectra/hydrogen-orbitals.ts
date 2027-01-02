@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "ex:hydrogen-knot-structure",
     "prop:hydrogen-shell-writhe",
-    "prop:circle-modes-miss-atomic-shells",
+    "meqou-standard-model:prop:circle-modes-miss-atomic-shells",
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-28", body: "`mode_cutoff_iff`, cited in the note of 2026-11-20, is now in `MathlibExt/CircleModeCount.lean`." },

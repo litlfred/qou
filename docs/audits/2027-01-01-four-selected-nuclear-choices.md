@@ -24,3 +24,5 @@ alpha-plus-deuteron shape. None of these derives the distance bound or the latti
 
 Four alpha-decay rows that named the polar placement as a conjecture read Selected: uranium-238 with the prolate
 barrier, and the three rows with the 30-subshell spectrum (polonium-210, the heavy cohort, the 24-decade cohort).
+
+**Afterwards (2027-01-01 23:36Z).** Carl chose to show both lithium-6 shapes in the twelve-reaction fusion row. Glued tetrahedra: 11 of 12 signs, median error 25.8 %, mean 42.1 %. Alpha plus deuteron: 12 of 12, 17.9 %, 21.3 %. Neither is preferred, and the row stays Selected. All numbers were already in `computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json`.

@@ -244,6 +244,8 @@ def main() -> int:
         "assertions": [{"name": n, "passed": bool(p)} for n, p in a],
         "allPassed": bool(ok),
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton")
     out = Path(__file__).with_name("rho-pp-kind-weight-does-not-close-b3.witness.json")
     atomic_write_json(out, w, indent=1, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(Path(__file__).resolve().parents[2])}")

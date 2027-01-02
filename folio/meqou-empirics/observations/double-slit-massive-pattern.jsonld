@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Massive-particle interference pattern",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-double-slit-q-phase",
+    "papers/meqou-foundations/blocks/def-double-slit-q-phase",
     "papers/meqou-foundations/blocks/rem-q-laplacian-expansion",
     "papers/meqou-foundations/blocks/def-q-hodge-star"
   ],

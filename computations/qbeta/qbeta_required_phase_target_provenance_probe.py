@@ -218,6 +218,8 @@ def _main() -> int:
         ],
         "allPassed": all_passed,
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
     dest = _HERE.parent / "qbeta-required-phase-target-provenance.witness.json"
     atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {dest.relative_to(_COMP.parent)}")

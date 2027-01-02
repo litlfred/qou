@@ -43,8 +43,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T03:00:11.000413+00:00",
  "scriptFile": "junction_transfer_table_probe.py",
- "scriptHash": "559884d0a1e3",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "c27b0afae57d",
+ "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -62,6 +62,8 @@ export default chapter({
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
         "tl-relations-from-self-dual-strand",
+        "birman-murakami-wenzl-relations-on-a-self-dual-strand",
+        "birman-murakami-wenzl-relations-on-a-self-dual-strand-proof",
         "ribbon-cap-and-cup-figure",
       ],
     }),

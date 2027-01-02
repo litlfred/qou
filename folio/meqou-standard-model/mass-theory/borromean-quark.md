@@ -1,12 +1,11 @@
 Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. It links Borromean-style with two other unknots in the three-sphere of the :refterm[Reeb bundle]{#meqou-foundations:reeb-bundle} over the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
 
-The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:
+The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)):
 
 $$
   \mathfrak{p}
   = 
-  \mathcal{B}_3(\nu_r, \nu_g, \nu_b)
-   \oplus  \mathcal{L}_H,
+  \mathcal{B}_3(\nu_r, \nu_g, \nu_b),
 $$
 
 where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $I_3 = \pm\tfrac12$, the [nuclear isospin](#def:nuclear-isospin), within the Borromean structure.
@@ -42,7 +41,7 @@ The torus knot/link family $T(2,n)$ on the Bring's surface splits into two paral
 - **Odd $n$:** Knots (1 component) yield fermions (matter).
 - **Even $n$:** Links (2 components) yield bosons (force carriers).
 
-The first even case is $T(2,2)$, the Hopf link. It links two of the three Borromean unknots, and there are $\binom{3}{2} = 3$ such pairs. The [gluon](#def:gluon) is not a member of this family: it is not a braid word.
+The first even case is $T(2,2)$, the Hopf link. No two of the three Borromean unknots form one: their pairwise linking numbers are zero. The [gluon](#def:gluon) is not a member of this family: it is not a braid word.
 
 **Consistency with the Skein mass relation.**
 

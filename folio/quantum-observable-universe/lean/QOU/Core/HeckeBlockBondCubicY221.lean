@@ -27,36 +27,39 @@ namespace QOU.Mass.BondCubicY221
 open QOU.Mass.HeckeTransport QOU.Mass.BondRecurrence QOU.KernelOperator
 open QOU.Mass.HoefsmitOrth42 (
   hA hA' hB hA_m3 hA'_m3 hA_m2 hA'_m2 hA_m1 hA_p1 hB_m3_sq hB_m3_pos hB_m2_sq hB_m2_pos cyclo_pos
-  kop_diag_inv kop_diag_intertwine inv_smul_scale inv_smul_sub_scale)
+  kop_diag_inv kop_diag_intertwine inv_smul_scale inv_smul_sub_scale isUnit_qsq_add_one
+  isUnit_cyclo3_neg isUnit_cyclo3_pos isUnit_hB_m3 isUnit_hB_m2 ring_inverse_mul_eq_of_eq_mul
+  ring_inverse_mul_eq_mul_ring_inverse)
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K]
 
-/-! ### Over an ordered Euclidean field `K`, `q > 1` -/
+/-! ### Over an ordered Euclidean commutative ring `K`, `q > 1` -/
 
-omit [QOU.Core.EuclideanSqrt K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
 /-- Hoefsmit's seminormal `σ_{k+1}` on `(2,2,1)`, Young's normalisation. -/
 noncomputable def young (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) :=
-  (dY q)⁻¹ • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q] k
+  Ring.inverse (dY q) • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q] k
 
-omit [QOU.Core.EuclideanSqrt K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
 /-- `σ_{k+1}⁻¹ = σ_{k+1} − (q − q⁻¹)`. -/
-noncomputable def youngInv (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) := young k q - (q - q⁻¹) • 1
+noncomputable def youngInv (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) :=
+  young k q - (q - Ring.inverse q) • 1
 
-omit [QOU.Core.EuclideanSqrt K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
 /-- The bond `σ₃σ₄⁻¹σ₂σ₃⁻¹` on `(2,2,1)`. -/
 noncomputable def youngBond (q : K) : Module.End K (Fin 5 → K) := young 2 q * youngInv 3 q * young 1 q * youngInv 2 q
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_0 (q : K) : young 0 q = (dY q)⁻¹ • youngP_1 q := rfl
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_0 (q : K) : young 0 q = Ring.inverse (dY q) • youngP_1 q := rfl
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_1 (q : K) : young 1 q = (dY q)⁻¹ • youngP_2 q := rfl
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_1 (q : K) : young 1 q = Ring.inverse (dY q) • youngP_2 q := rfl
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_2 (q : K) : young 2 q = (dY q)⁻¹ • youngP_3 q := rfl
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_2 (q : K) : young 2 q = Ring.inverse (dY q) • youngP_3 q := rfl
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_3 (q : K) : young 3 q = (dY q)⁻¹ • youngP_4 q := rfl
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_3 (q : K) : young 3 q = Ring.inverse (dY q) • youngP_4 q := rfl
 
 omit [QOU.Core.EuclideanSqrt K] in
 theorem dY_ne_zero (q : K) (hq : 1 < q) : dY q ≠ 0 := by
@@ -68,80 +71,93 @@ theorem dB_ne_zero (q : K) (hq : 1 < q) : dB q ≠ 0 := by
   obtain ⟨_, _⟩ := cyclo_pos hq
   rw [dB]; positivity
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_eq_2 (q : K) (hq : 1 < q) : young 1 q = (q * dY q)⁻¹ • QP_2 q := by
-  rw [young_1, QP_2]; exact inv_smul_scale (one_pos.trans hq).ne' _ (youngP_2 q)
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem isUnit_dY (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) : IsUnit (dY q) := by
+  rw [dY]
+  exact ((hqU.mul ((isUnit_qsq_add_one hpowU).pow 2)).mul
+    ((isUnit_cyclo3_neg hpowU).pow 2)).mul ((isUnit_cyclo3_pos hpowU).pow 2)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem youngInv_eq_2 (q : K) (hq : 1 < q) :
-    youngInv 1 q = (q * dY q)⁻¹ • QI_2 q := by
-  rw [youngInv, young_eq_2 q hq]
-  exact inv_smul_sub_scale (by positivity) (dY_ne_zero q hq) _
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem isUnit_dB (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) : IsUnit (dB q) := by
+  rw [dB]
+  exact (((hqU.pow 3).mul ((isUnit_qsq_add_one hpowU).pow 4)).mul
+    ((isUnit_cyclo3_neg hpowU).pow 2)).mul ((isUnit_cyclo3_pos hpowU).pow 2)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_eq_3 (q : K) (hq : 1 < q) : young 2 q = (q * dY q)⁻¹ • QP_3 q := by
-  rw [young_2, QP_3]; exact inv_smul_scale (one_pos.trans hq).ne' _ (youngP_3 q)
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_eq_2 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    young 1 q = Ring.inverse (q * dY q) • QP_2 q := by
+  rw [young_1, QP_2]; exact inv_smul_scale hqU (isUnit_dY q hqU hpowU) (youngP_2 q)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem youngInv_eq_3 (q : K) (hq : 1 < q) :
-    youngInv 2 q = (q * dY q)⁻¹ • QI_3 q := by
-  rw [youngInv, young_eq_3 q hq]
-  exact inv_smul_sub_scale (by positivity) (dY_ne_zero q hq) _
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem youngInv_eq_2 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    youngInv 1 q = Ring.inverse (q * dY q) • QI_2 q := by
+  rw [youngInv, young_eq_2 q hqU hpowU]
+  exact inv_smul_sub_scale hqU (isUnit_dY q hqU hpowU) _
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem young_eq_4 (q : K) (hq : 1 < q) : young 3 q = (q * dY q)⁻¹ • QP_4 q := by
-  rw [young_3, QP_4]; exact inv_smul_scale (one_pos.trans hq).ne' _ (youngP_4 q)
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_eq_3 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    young 2 q = Ring.inverse (q * dY q) • QP_3 q := by
+  rw [young_2, QP_3]; exact inv_smul_scale hqU (isUnit_dY q hqU hpowU) (youngP_3 q)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem youngInv_eq_4 (q : K) (hq : 1 < q) :
-    youngInv 3 q = (q * dY q)⁻¹ • QI_4 q := by
-  rw [youngInv, young_eq_4 q hq]
-  exact inv_smul_sub_scale (by positivity) (dY_ne_zero q hq) _
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem youngInv_eq_3 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    youngInv 2 q = Ring.inverse (q * dY q) • QI_3 q := by
+  rw [youngInv, young_eq_3 q hqU hpowU]
+  exact inv_smul_sub_scale hqU (isUnit_dY q hqU hpowU) _
 
-omit [QOU.Core.EuclideanSqrt K] in
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem youngBond_eq (q : K) (hq : 1 < q) : youngBond q = (dB q)⁻¹ • bondP q := by
-  have hq0 : q ≠ 0 := by positivity
-  have hY := dY_ne_zero q hq
-  have hdB := dB_ne_zero q hq
-  rw [youngBond, young_eq_3 q hq, youngInv_eq_4 q hq, young_eq_2 q hq, youngInv_eq_3 q hq]
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem young_eq_4 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    young 3 q = Ring.inverse (q * dY q) • QP_4 q := by
+  rw [young_3, QP_4]; exact inv_smul_scale hqU (isUnit_dY q hqU hpowU) (youngP_4 q)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem youngInv_eq_4 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    youngInv 3 q = Ring.inverse (q * dY q) • QI_4 q := by
+  rw [youngInv, young_eq_4 q hqU hpowU]
+  exact inv_smul_sub_scale hqU (isUnit_dY q hqU hpowU) _
+
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem youngBond_eq (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    youngBond q = Ring.inverse (dB q) • bondP q := by
+  have hu : IsUnit (q * dY q) := hqU.mul (isUnit_dY q hqU hpowU)
+  have hdB : IsUnit (dB q) := isUnit_dB q hqU hpowU
+  rw [youngBond, young_eq_3 q hqU hpowU, youngInv_eq_4 q hqU hpowU,
+    young_eq_2 q hqU hpowU, youngInv_eq_3 q hqU hpowU]
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
   rw [bondProdP, smul_smul]
   congr 1
-  rw [show gB q = (q * dY q) ^ 4 * (dB q)⁻¹ by rw [← gB_mul_dB q, mul_inv_cancel_right₀ hdB]]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((dB q)⁻¹*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq0)
-      + (q^4*q⁻¹^4*(dB q)⁻¹*((dY q)*(dY q)⁻¹ + 1)*((dY q)^2*(dY q)⁻¹^2 + 1)) * (mul_inv_cancel₀ hY)
-  all_goals ring
+  have h1 : Ring.inverse (q * dY q) ^ 4 * (gB q * dB q) = 1 := by
+    rw [gB_mul_dB q, ← mul_pow, Ring.inverse_mul_cancel _ hu, one_pow]
+  have h2 := congrArg (· * Ring.inverse (dB q)) h1
+  simp only [mul_assoc, Ring.mul_inverse_cancel _ hdB, mul_one, one_mul] at h2
+  linear_combination h2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-
-omit [QOU.Core.EuclideanSqrt K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
 /-- **The bond cubic on `(2,2,1)`**, in Young's form. -/
-theorem young_bondCubic (q : K) (hq : 1 < q) : BondCubic ((q - q⁻¹) ^ 2) (youngBond q) := by
-  have hq0 : q ≠ 0 := by positivity
-  have hdB := dB_ne_zero q hq
-  have hs : (dB q)⁻¹ * dB q = 1 := inv_mul_cancel₀ hdB
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+theorem young_bondCubic (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    BondCubic ((q - Ring.inverse q) ^ 2) (youngBond q) := by
+  have hdB : IsUnit (dB q) := isUnit_dB q hqU hpowU
+  have hs : Ring.inverse (dB q) * dB q = 1 := Ring.inverse_mul_cancel _ hdB
+  have hqq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hqU
   have hP := bondP_cubic q
   unfold BondCubic
-  rw [youngBond_eq q hq]
+  rw [youngBond_eq q hqU hpowU]
   simp only [smul_pow]
   refine ext_ent fun i j => ?_
   have h := congrArg (fun T => ent T i j) hP
   simp only [ent_add, ent_sub, ent_smul, ent_zero] at h ⊢
-  linear_combination ((dB q)⁻¹ ^ 3 * q⁻¹ ^ 2) * h + (q⁻¹ ^ 2*(ent (bondP q) i j*dB q*(dB q)⁻¹ ^ 2*q ^ 4 - ent (bondP q) i j*dB q*(dB q)⁻¹ ^ 2*q ^ 2 + ent (bondP q) i j*dB q*(dB q)⁻¹ ^ 2 + ent (bondP q) i j*(dB q)⁻¹*q ^ 4 - ent (bondP q) i j*(dB q)⁻¹*q ^ 2 + ent (bondP q) i j*(dB q)⁻¹ - ent (bondP q ^ 2) i j*(dB q)⁻¹ ^ 2*q ^ 4 + ent (bondP q ^ 2) i j*(dB q)⁻¹ ^ 2*q ^ 2 - ent (bondP q ^ 2) i j*(dB q)⁻¹ ^ 2 + dB q ^ 2*ent (1 : Module.End K (Fin 5 → K)) i j*(dB q)⁻¹ ^ 2*q ^ 2 + dB q*ent (1 : Module.End K (Fin 5 → K)) i j*(dB q)⁻¹*q ^ 2 + ent (1 : Module.End K (Fin 5 → K)) i j*q ^ 2)) * hs +
-    (ent (bondP q) i j*q⁻¹*(dB q)⁻¹*q ^ 3 - ent (bondP q) i j*q⁻¹*(dB q)⁻¹*q + ent (bondP q) i j*(dB q)⁻¹*q ^ 2 + ent (bondP q) i j*(dB q)⁻¹ - ent (bondP q ^ 2) i j*q⁻¹*(dB q)⁻¹ ^ 2*q ^ 3 + ent (bondP q ^ 2) i j*q⁻¹*(dB q)⁻¹ ^ 2*q - ent (bondP q ^ 2) i j*(dB q)⁻¹ ^ 2*q ^ 2 - ent (bondP q ^ 2) i j*(dB q)⁻¹ ^ 2 - ent (bondP q ^ 3) i j*q⁻¹*(dB q)⁻¹ ^ 3*q - ent (bondP q ^ 3) i j*(dB q)⁻¹ ^ 3 + ent (1 : Module.End K (Fin 5 → K)) i j*q⁻¹*q + ent (1 : Module.End K (Fin 5 → K)) i j) * hqq
+  linear_combination (Ring.inverse (dB q) ^ 3 * Ring.inverse q ^ 2) * h + (Ring.inverse q ^ 2*(ent (bondP q) i j*dB q*Ring.inverse (dB q) ^ 2*q ^ 4 - ent (bondP q) i j*dB q*Ring.inverse (dB q) ^ 2*q ^ 2 + ent (bondP q) i j*dB q*Ring.inverse (dB q) ^ 2 + ent (bondP q) i j*Ring.inverse (dB q)*q ^ 4 - ent (bondP q) i j*Ring.inverse (dB q)*q ^ 2 + ent (bondP q) i j*Ring.inverse (dB q) - ent (bondP q ^ 2) i j*Ring.inverse (dB q) ^ 2*q ^ 4 + ent (bondP q ^ 2) i j*Ring.inverse (dB q) ^ 2*q ^ 2 - ent (bondP q ^ 2) i j*Ring.inverse (dB q) ^ 2 + dB q ^ 2*ent (1 : Module.End K (Fin 5 → K)) i j*Ring.inverse (dB q) ^ 2*q ^ 2 + dB q*ent (1 : Module.End K (Fin 5 → K)) i j*Ring.inverse (dB q)*q ^ 2 + ent (1 : Module.End K (Fin 5 → K)) i j*q ^ 2)) * hs +
+    (ent (bondP q) i j*Ring.inverse q*Ring.inverse (dB q)*q ^ 3 - ent (bondP q) i j*Ring.inverse q*Ring.inverse (dB q)*q + ent (bondP q) i j*Ring.inverse (dB q)*q ^ 2 + ent (bondP q) i j*Ring.inverse (dB q) - ent (bondP q ^ 2) i j*Ring.inverse q*Ring.inverse (dB q) ^ 2*q ^ 3 + ent (bondP q ^ 2) i j*Ring.inverse q*Ring.inverse (dB q) ^ 2*q - ent (bondP q ^ 2) i j*Ring.inverse (dB q) ^ 2*q ^ 2 - ent (bondP q ^ 2) i j*Ring.inverse (dB q) ^ 2 - ent (bondP q ^ 3) i j*Ring.inverse q*Ring.inverse (dB q) ^ 3*q - ent (bondP q ^ 3) i j*Ring.inverse (dB q) ^ 3 + ent (1 : Module.End K (Fin 5 → K)) i j*Ring.inverse q*q + ent (1 : Module.End K (Fin 5 → K)) i j) * hqq
 
 /-- The diagonal rescaling from Young's normalisation to Hoefsmit's orthogonal one. -/
 noncomputable def hoefsmitD (q : K) : Module.End K (Fin 5 → K) :=
@@ -149,20 +165,30 @@ noncomputable def hoefsmitD (q : K) : Module.End K (Fin 5 → K) :=
 
 /-- Its inverse. -/
 noncomputable def hoefsmitDInv (q : K) : Module.End K (Fin 5 → K) :=
-  kop fun i j => if i = j then ![(hB (-3) q * hB (-2) q ^ 2)⁻¹, (hB (-3) q * hB (-2) q)⁻¹, (hB (-3) q * hB (-2) q)⁻¹, (hB (-3) q)⁻¹, (1)⁻¹] i else 0
+  kop fun i j => if i = j then ![Ring.inverse (hB (-3) q * hB (-2) q ^ 2), Ring.inverse (hB (-3) q * hB (-2) q), Ring.inverse (hB (-3) q * hB (-2) q), Ring.inverse (hB (-3) q), Ring.inverse (1)] i else 0
 
-theorem hoefsmitD_isInv (q : K) (hq : 1 < q) :
+theorem hoefsmitD_isInv (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
     hoefsmitD q * hoefsmitDInv q = 1 ∧ hoefsmitDInv q * hoefsmitD q = 1 := by
-  have := hB_m3_pos q hq
-  have := hB_m2_pos q hq
+  have h3 := isUnit_hB_m3 q hq hqU hpowU
+  have h2 := isUnit_hB_m2 q hq hqU hpowU
   refine kop_diag_inv fun i => ?_
-  fin_cases i <;> exact mul_inv_cancel₀ (ne_of_gt (by simp; try positivity))
+  fin_cases i
+  · exact Ring.mul_inverse_cancel _ (h3.mul (h2.pow 2))
+  · exact Ring.mul_inverse_cancel _ (h3.mul h2)
+  · exact Ring.mul_inverse_cancel _ (h3.mul h2)
+  · exact Ring.mul_inverse_cancel _ h3
+  · exact Ring.mul_inverse_cancel _ isUnit_one
 
-theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 1 :=
-  (hoefsmitD_isInv q hq).1
+theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    hoefsmitD q * hoefsmitDInv q = 1 :=
+  (hoefsmitD_isInv q hq hqU hpowU).1
 
-theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 :=
-  (hoefsmitD_isInv q hq).2
+theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    hoefsmitDInv q * hoefsmitD q = 1 :=
+  (hoefsmitD_isInv q hq hqU hpowU).2
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(2,2,1)`, exactly as in `hoefsmit_mpmath.py`. -/
 noncomputable def orth (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) :=
@@ -171,139 +197,158 @@ noncomputable def orth (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) :=
     kop ![![hA 1 q, 0, 0, 0, 0], ![0, hA (-1) q, 0, 0, 0], ![0, 0, hA (-1) q, 0, 0], ![0, 0, 0, hA (-3) q, hB (-3) q], ![0, 0, 0, hB (-3) q, hA' (-3) q]],
     kop ![![hA (-2) q, hB (-2) q, 0, 0, 0], ![hB (-2) q, hA' (-2) q, 0, 0, 0], ![0, 0, hA (-2) q, hB (-2) q, 0], ![0, 0, hB (-2) q, hA' (-2) q, 0], ![0, 0, 0, 0, hA (-1) q]]] k
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val0 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q ^ 2*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA 1 q := by
-  rw [hA_p1 q hq, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val0 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q ^ 2*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA 1 q := by
+  rw [hA_p1 q hqU hpowU]
+  exact ring_inverse_mul_eq_of_eq_mul (isUnit_dY q hqU hpowU) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val1 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (-(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-1) q := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hA_m1 q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val1 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (-(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-1) q := by
+  rw [hA_m1 q hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU) hqU (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val2 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (-(q ^ 2 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-2) q := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hA_m2 q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val2 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (-(q ^ 2 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-2) q := by
+  rw [hA_m2 q hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    (hqU.mul (isUnit_qsq_add_one hpowU)) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val3 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q ^ 4*(q ^ 2 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA' (-2) q := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hA'_m2 q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val3 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q ^ 4*(q ^ 2 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA' (-2) q := by
+  rw [hA'_m2 q hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    (isUnit_qsq_add_one hpowU) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val4 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 := by
-  rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val4 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 :=
+  ring_inverse_mul_eq_of_eq_mul (isUnit_dY q hqU hpowU) (by rw [dY]; ring)
 
-theorem val5 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q*(q ^ 2 - q + 1) ^ 3*(q ^ 2 + q + 1) ^ 3) = hB (-2) q ^ 2 := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hB_m2_sq q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+theorem val5 (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q*(q ^ 2 - q + 1) ^ 3*(q ^ 2 + q + 1) ^ 3) = hB (-2) q ^ 2 := by
+  rw [hB_m2_sq q hq hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    ((isUnit_qsq_add_one hpowU).pow 2) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val6 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (-(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA (-3) q := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hA_m3 q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val6 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (-(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA (-3) q := by
+  rw [hA_m3 q hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    ((hqU.mul (isUnit_cyclo3_neg hpowU)).mul (isUnit_cyclo3_pos hpowU)) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val7 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q ^ 6*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA' (-3) q := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hA'_m3 q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val7 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q ^ 6*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA' (-3) q := by
+  rw [hA'_m3 q hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    ((isUnit_cyclo3_neg hpowU).mul (isUnit_cyclo3_pos hpowU)) (by rw [dY]; ring)
 
-omit [QOU.Core.EuclideanSqrt K] in
-theorem val8 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 := by
-  rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), dY]; ring
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K] in
+theorem val8 (q : K) (hqU : IsUnit q) (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 :=
+  ring_inverse_mul_eq_of_eq_mul (isUnit_dY q hqU hpowU) (by rw [dY]; ring)
 
-theorem val9 (q : K) (hq : 1 < q) :
-    (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 4*(q ^ 4 + 1)) = hB (-3) q ^ 2 := by
-  obtain ⟨_, _⟩ := cyclo_pos hq
-  rw [hB_m3_sq q hq, inv_mul_eq_div, div_eq_div_iff (dY_ne_zero q hq) (by positivity), dY]; ring
+theorem val9 (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    Ring.inverse (dY q) * (q*(q ^ 2 + 1) ^ 4*(q ^ 4 + 1)) = hB (-3) q ^ 2 := by
+  rw [hB_m3_sq q hq hqU hpowU]
+  exact ring_inverse_mul_eq_mul_ring_inverse (isUnit_dY q hqU hpowU)
+    (((isUnit_cyclo3_neg hpowU).pow 2).mul ((isUnit_cyclo3_pos hpowU).pow 2)) (by rw [dY]; ring)
 
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_1^{Young} = σ_1^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_1 (q : K) (hq : 1 < q) :
+theorem orth_intertwine_1 (q : K) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
     hoefsmitD q * young 0 q = orth 0 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
   fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val0 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hq
-  · linear_combination (hB (-3) q) * val1 q hq
-  · linear_combination (1) * val1 q hq
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val0 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hqU hpowU
+  · linear_combination (hB (-3) q) * val1 q hqU hpowU
+  · linear_combination (1) * val1 q hqU hpowU
 
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_2^{Young} = σ_2^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_2 (q : K) (hq : 1 < q) :
+theorem orth_intertwine_2 (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
     hoefsmitD q * young 1 q = orth 1 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
   fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val2 q hq
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val4 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val2 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val4 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val5 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val3 q hq
-  · linear_combination (hB (-3) q) * val5 q hq
-  · linear_combination (hB (-3) q) * val3 q hq
-  · linear_combination (1) * val1 q hq
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val2 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val4 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val2 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val4 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val5 q hq hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val3 q hqU hpowU
+  · linear_combination (hB (-3) q) * val5 q hq hqU hpowU
+  · linear_combination (hB (-3) q) * val3 q hqU hpowU
+  · linear_combination (1) * val1 q hqU hpowU
 
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_3^{Young} = σ_3^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_3 (q : K) (hq : 1 < q) :
+theorem orth_intertwine_3 (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
     hoefsmitD q * young 2 q = orth 2 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
   fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hq
-  · linear_combination (hB (-3) q) * val6 q hq
-  · linear_combination (hB (-3) q) * val8 q hq
-  · linear_combination (1) * val9 q hq
-  · linear_combination (1) * val7 q hq
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val1 q hqU hpowU
+  · linear_combination (hB (-3) q) * val6 q hqU hpowU
+  · linear_combination (hB (-3) q) * val8 q hqU hpowU
+  · linear_combination (1) * val9 q hq hqU hpowU
+  · linear_combination (1) * val7 q hqU hpowU
 
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_4^{Young} = σ_4^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_4 (q : K) (hq : 1 < q) :
+theorem orth_intertwine_4 (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
     hoefsmitD q * young 3 q = orth 3 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
   fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val2 q hq
-  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val4 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val5 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val3 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val2 q hq
-  · linear_combination (hB (-3) q * hB (-2) q) * val4 q hq
-  · linear_combination (hB (-3) q) * val5 q hq
-  · linear_combination (hB (-3) q) * val3 q hq
-  · linear_combination (1) * val1 q hq
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val2 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val4 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val5 q hq hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val3 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val2 q hqU hpowU
+  · linear_combination (hB (-3) q * hB (-2) q) * val4 q hqU hpowU
+  · linear_combination (hB (-3) q) * val5 q hq hqU hpowU
+  · linear_combination (hB (-3) q) * val3 q hqU hpowU
+  · linear_combination (1) * val1 q hqU hpowU
 
 /-- `σ_{k+1}⁻¹` in the orthogonal form. -/
-noncomputable def orthInv (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) := orth k q - (q - q⁻¹) • 1
+noncomputable def orthInv (k : Fin 4) (q : K) : Module.End K (Fin 5 → K) :=
+  orth k q - (q - Ring.inverse q) • 1
 
-theorem orth_sigma (q : K) (hq : 1 < q) (k : Fin 4) :
+theorem orth_sigma (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) (k : Fin 4) :
     hoefsmitD q * young k q = orth k q * hoefsmitD q := by
   fin_cases k
-  · exact orth_intertwine_1 q hq
-  · exact orth_intertwine_2 q hq
-  · exact orth_intertwine_3 q hq
-  · exact orth_intertwine_4 q hq
+  · exact orth_intertwine_1 q hqU hpowU
+  · exact orth_intertwine_2 q hq hqU hpowU
+  · exact orth_intertwine_3 q hq hqU hpowU
+  · exact orth_intertwine_4 q hq hqU hpowU
 
-theorem orth_sigmaInv (q : K) (hq : 1 < q) (k : Fin 4) :
+theorem orth_sigmaInv (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) (k : Fin 4) :
     hoefsmitD q * youngInv k q = orthInv k q * hoefsmitD q := by
-  rw [youngInv, orthInv, mul_sub, orth_sigma q hq k, sub_mul, mul_smul_comm, smul_mul_assoc,
-    mul_one, one_mul]
+  rw [youngInv, orthInv, mul_sub, orth_sigma q hq hqU hpowU k, sub_mul, mul_smul_comm,
+    smul_mul_assoc, mul_one, one_mul]
 
 /-- **The bond cubic on `(2,2,1)`, in the corpus's orthogonal form.** -/
-theorem orth_bondCubic (q : K) (hq : 1 < q) :
-    BondCubic ((q - q⁻¹) ^ 2) (orth 2 q * orthInv 3 q * orth 1 q * orthInv 2 q) := by
+theorem orth_bondCubic (q : K) (hq : 1 < q) (hqU : IsUnit q)
+    (hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1)) :
+    BondCubic ((q - Ring.inverse q) ^ 2) (orth 2 q * orthInv 3 q * orth 1 q * orthInv 2 q) := by
   have h : hoefsmitD q * youngBond q =
       (orth 2 q * orthInv 3 q * orth 1 q * orthInv 2 q) * hoefsmitD q :=
-    intertwine_mul (intertwine_mul (intertwine_mul (orth_sigma q hq 2) (orth_sigmaInv q hq 3))
-      (orth_sigma q hq 1)) (orth_sigmaInv q hq 2)
-  exact bondCubic_of_intertwine_end one_ne_zero (by rw [one_smul]; exact hoefsmitD_mul_inv q hq) h
-    (young_bondCubic q hq)
+    intertwine_mul (intertwine_mul (intertwine_mul (orth_sigma q hq hqU hpowU 2)
+      (orth_sigmaInv q hq hqU hpowU 3)) (orth_sigma q hq hqU hpowU 1))
+      (orth_sigmaInv q hq hqU hpowU 2)
+  exact bondCubic_of_intertwine_end one_ne_zero
+    (by rw [one_smul]; exact hoefsmitD_mul_inv q hq hqU hpowU) h
+    (young_bondCubic q hqU hpowU)
 
 end QOU.Mass.BondCubicY221

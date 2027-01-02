@@ -2671,7 +2671,7 @@
         "witness": "computations/probes/c5-decomposition-probe.witness.json",
         "label": "prop:c5-involution-leibniz-decomposition",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.md",
+        "md": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"

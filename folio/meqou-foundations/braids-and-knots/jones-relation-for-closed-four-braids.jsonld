@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-jones-relation-for-closed-four-braids",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-relation-for-closed-four-braids",
+  "kind": "proposition",
+  "title": "A relation between $V(t)$, $V(1/t)$ and the Alexander polynomial for closed four-strand braids",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-jones-polynomial-of-a-knot-near-one",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus",
+    "papers/meqou-foundations/blocks/prop-alexander-values-of-closed-three-braids"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-jones-relation-for-closed-four-braids"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "alexander-polynomial",
+    "braid-index"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_four_braid",
+  "text": "jones-relation-for-closed-four-braids.md",
+  "provenance": "authored"
+}

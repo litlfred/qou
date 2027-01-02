@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "def:hq-bi-filtration",
+    "meqou-geometry-and-mass:def:hq-bi-filtration",
     "meqou-foundations:thm:jones-markov-trace",
   ],
   proofs: ["prf:knot-indexed-convolution-grid"],

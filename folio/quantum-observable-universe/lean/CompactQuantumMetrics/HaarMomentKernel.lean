@@ -98,27 +98,15 @@ end RingSpecialization
 
 end QOU.AlgebraicSubstrate.OqSU2
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-namespace QOU.AlgebraicSubstrate.OqSU2
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem qz_eq_zpow (q : Kˣ) (z : ℤ) : qz q z = (q : K) ^ z := by
-  simp [qz, Units.val_zpow_eq_zpow_val]
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Over a field `Ring.inverse` is `⁻¹`, so `haarMoment q k = (-q)^k / [k+1]_{q²}`. -/
-theorem haarMoment_eq_div (q : Kˣ) (k : ℕ) : haarMoment q k = (-(q : K)) ^ k / qSqNum q k := by
-  rw [haarMoment, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-end QOU.AlgebraicSubstrate.OqSU2
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace QOU.AlgebraicSubstrate.HaarKernel
 
 open Finset QOU.AlgebraicSubstrate.PickSOS
 
-/-- Haar moments `λ_k = (1 - q²) (-q)^k / (1 - q^(2(k+1)))`. -/
-def lamQ (q : K) (k : ℕ) : K := (1 - q ^ 2) * (-q) ^ k / (1 - q ^ (2 * (k + 1)))
+/-- Haar moments `λ_k = (1 - q²) (-q)^k · (1 - q^(2(k+1)))⁻¹` (`Ring.inverse`). -/
+noncomputable def lamQ (q : K) (k : ℕ) : K :=
+  (1 - q ^ 2) * (-q) ^ k * Ring.inverse (1 - q ^ (2 * (k + 1)))
 
 /-- `∏_{s < d} (1 - q^(2(s+1)))`. -/
 def pochQ (q : K) (d : ℕ) : K := ∏ s ∈ range d, (1 - q ^ (2 * (s + 1)))
@@ -127,14 +115,14 @@ def pochQ (q : K) (d : ℕ) : K := ∏ s ∈ range d, (1 - q ^ (2 * (s + 1)))
 def denQ (q : K) (A k : ℕ) : K := ∏ m ∈ range A, (1 - q ^ (2 * (k + 1 + m)))
 
 /-- Moments twisted by `α^d δ^d`: `GV (d+1) k = GV d k + q^(2d+1) GV d (k+1)`. -/
-def GV (q : K) : ℕ → ℕ → K
+noncomputable def GV (q : K) : ℕ → ℕ → K
   | 0, k => lamQ q k
   | d + 1, k => GV q d k + q ^ (2 * d + 1) * GV q d (k + 1)
 
 /-- Moments twisted by `δ^a α^a`: `GW (a+1) k = GW a k + q^(-(2a+1)) GW a (k+1)`. -/
-def GW (q : K) : ℕ → ℕ → K
+noncomputable def GW (q : K) : ℕ → ℕ → K
   | 0, k => lamQ q k
-  | a + 1, k => GW q a k + (q ^ (2 * a + 1))⁻¹ * GW q a (k + 1)
+  | a + 1, k => GW q a k + Ring.inverse (q ^ (2 * a + 1)) * GW q a (k + 1)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem denQ_succ {q : K} (A k : ℕ) :
@@ -152,6 +140,12 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem pochQ_succ {q : K} (d : ℕ) :
     pochQ q (d + 1) = pochQ q d * (1 - q ^ (2 * (d + 1))) := prod_range_succ _ _
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem denQ_isUnit {q : K} (hu : ∀ e : ℕ, e ≠ 0 → IsUnit (1 - q ^ e)) (A k : ℕ) :
+    IsUnit (denQ q A k) :=
+  Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one fun m _ =>
+    hu (2 * (k + 1 + m)) (by omega)
+
 section Pos
 
 variable {q : K} (hq0 : 0 < q) (hq1 : q < 1)
@@ -168,76 +162,171 @@ theorem denQ_pos (A k : ℕ) : 0 < denQ q A k :=
 theorem pochQ_pos (d : ℕ) : 0 < pochQ q d :=
   prod_pos fun s _ => one_sub_pow_pos hq0 hq1 (by omega)
 
-theorem GV_closed (d k : ℕ) :
-    GV q d k = (1 - q ^ 2) * pochQ q d * (-q) ^ k / denQ q (d + 1) k := by
+omit hq0 hq1 [LinearOrder K] [IsStrictOrderedRing K] in
+theorem GV_closed (hu : ∀ e : ℕ, e ≠ 0 → IsUnit (1 - q ^ e)) (d k : ℕ) :
+    GV q d k = (1 - q ^ 2) * pochQ q d * (-q) ^ k * Ring.inverse (denQ q (d + 1) k) := by
   induction d generalizing k with
   | zero => simp [GV, lamQ, pochQ, denQ]
   | succ d ih =>
     rw [GV, ih, ih, pochQ_succ]
-    have h1 := denQ_pos hq0 hq1 (d + 1) k
-    have h3 := one_sub_pow_pos hq0 hq1 (e := 2 * (k + 1 + (d + 1))) (by omega)
-    have h4 := one_sub_pow_pos hq0 hq1 (e := 2 * (k + 1)) (by omega)
+    have hd1 : IsUnit (denQ q (d + 1) k) := denQ_isUnit hu (d + 1) k
+    have hd2 : IsUnit (denQ q (d + 1) (k + 1)) := denQ_isUnit hu (d + 1) (k + 1)
+    have hd3 : IsUnit (denQ q (d + 2) k) := denQ_isUnit hu (d + 2) k
+    apply hd3.mul_left_cancel
+    have e1 := denQ_succ (q := q) (d + 1) k
     have e2 := denQ_succ' (q := q) (d + 1) k
-    rw [denQ_succ] at e2
-    have : denQ q (d + 1) (k + 1) = denQ q (d + 1) k * (1 - q ^ (2 * (k + 1 + (d + 1)))) /
-        (1 - q ^ (2 * (k + 1))) := by rw [e2, mul_div_assoc, div_self h4.ne', mul_one]
-    rw [this, denQ_succ (d + 1) k]
-    generalize denQ q (d + 1) k = D at *
-    have eA : (1 - q ^ (2 * (k + 1 + (d + 1)))) * (1 - q ^ (2 * (k + 1 + (d + 1))))⁻¹ = 1 :=
-      mul_inv_cancel₀ h3.ne'
-    simp only [div_eq_mul_inv, mul_inv, inv_inv]
-    linear_combination (-((1 - q ^ 2) * pochQ q d * (-q) ^ k * D⁻¹)) * eA
+    have hL1 : denQ q (d + 2) k * Ring.inverse (denQ q (d + 1) k) =
+        1 - q ^ (2 * (k + 1 + (d + 1))) := by
+      rw [e1, mul_comm (denQ q (d + 1) k), mul_assoc, Ring.mul_inverse_cancel _ hd1, mul_one]
+    have hL2 : denQ q (d + 2) k * Ring.inverse (denQ q (d + 1) (k + 1)) =
+        1 - q ^ (2 * (k + 1)) := by
+      rw [e2, mul_comm (denQ q (d + 1) (k + 1)), mul_assoc, Ring.mul_inverse_cancel _ hd2, mul_one]
+    have hR : denQ q (d + 2) k * Ring.inverse (denQ q (d + 2) k) = 1 :=
+      Ring.mul_inverse_cancel _ hd3
+    have t1 : denQ q (d + 2) k *
+        ((1 - q ^ 2) * pochQ q d * (-q) ^ k * Ring.inverse (denQ q (d + 1) k)) =
+        (1 - q ^ 2) * pochQ q d * (-q) ^ k * (1 - q ^ (2 * (k + 1 + (d + 1)))) := by
+      rw [← mul_assoc, mul_comm (denQ q (d + 2) k), mul_assoc, hL1]
+    have t2 : denQ q (d + 2) k *
+        (q ^ (2 * d + 1) * ((1 - q ^ 2) * pochQ q d * (-q) ^ (k + 1) *
+          Ring.inverse (denQ q (d + 1) (k + 1)))) =
+        q ^ (2 * d + 1) * ((1 - q ^ 2) * pochQ q d * (-q) ^ (k + 1)) *
+          (1 - q ^ (2 * (k + 1))) := by
+      calc denQ q (d + 2) k *
+            (q ^ (2 * d + 1) * ((1 - q ^ 2) * pochQ q d * (-q) ^ (k + 1) *
+              Ring.inverse (denQ q (d + 1) (k + 1))))
+          = q ^ (2 * d + 1) * ((1 - q ^ 2) * pochQ q d * (-q) ^ (k + 1)) *
+              (denQ q (d + 2) k * Ring.inverse (denQ q (d + 1) (k + 1))) := by ring
+        _ = _ := by rw [hL2]
+    have t3 : denQ q (d + 2) k *
+        ((1 - q ^ 2) * (pochQ q d * (1 - q ^ (2 * (d + 1)))) * (-q) ^ k *
+          Ring.inverse (denQ q (d + 2) k)) =
+        (1 - q ^ 2) * (pochQ q d * (1 - q ^ (2 * (d + 1)))) * (-q) ^ k := by
+      rw [← mul_assoc, mul_comm (denQ q (d + 2) k), mul_assoc, hR, mul_one]
+    rw [mul_add, t1, t2, t3]
+    have hpow : q ^ (2 * (k + 1 + (d + 1))) = q ^ (2 * (k + 1)) * q ^ (2 * (d + 1)) := by
+      rw [← pow_add]; congr 1; omega
+    have hpow2 : q ^ (2 * d + 1) * (-q) ^ (k + 1) = -((-q) ^ k * q ^ (2 * (d + 1))) := by
+      rw [pow_succ]; ring
+    rw [hpow]
+    linear_combination (1 - q ^ 2) * pochQ q d * (1 - q ^ (2 * (k + 1))) * hpow2
 
-theorem GW_closed (a k : ℕ) :
-    GW q a k = (1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) /
-      denQ q (a + 1) k := by
+omit hq0 hq1 [LinearOrder K] [IsStrictOrderedRing K] in
+theorem GW_closed (hqU : IsUnit q) (hu : ∀ e : ℕ, e ≠ 0 → IsUnit (1 - q ^ e)) (a k : ℕ) :
+    GW q a k = (1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) *
+      Ring.inverse (denQ q (a + 1) k) := by
   induction a generalizing k with
   | zero => simp [GW, lamQ, pochQ, denQ]
   | succ a ih =>
     rw [GW, ih, ih, pochQ_succ]
-    have h1 := denQ_pos hq0 hq1 (a + 1) k
-    have h3 := one_sub_pow_pos hq0 hq1 (e := 2 * (k + 1 + (a + 1))) (by omega)
-    have h4 := one_sub_pow_pos hq0 hq1 (e := 2 * (k + 1)) (by omega)
-    have hq := hq0.ne'
+    have hd1 : IsUnit (denQ q (a + 1) k) := denQ_isUnit hu (a + 1) k
+    have hd2 : IsUnit (denQ q (a + 1) (k + 1)) := denQ_isUnit hu (a + 1) (k + 1)
+    have hd3 : IsUnit (denQ q (a + 2) k) := denQ_isUnit hu (a + 2) k
+    have hqp : IsUnit (q ^ (2 * a + 1)) := hqU.pow (2 * a + 1)
+    apply (hd3.mul hqp).mul_left_cancel
+    have e1 := denQ_succ (q := q) (a + 1) k
     have e2 := denQ_succ' (q := q) (a + 1) k
-    rw [denQ_succ] at e2
-    have : denQ q (a + 1) (k + 1) = denQ q (a + 1) k * (1 - q ^ (2 * (k + 1 + (a + 1)))) /
-        (1 - q ^ (2 * (k + 1))) := by rw [e2, mul_div_assoc, div_self h4.ne', mul_one]
-    rw [this, denQ_succ (a + 1) k]
-    generalize denQ q (a + 1) k = D at *
-    have eA : (1 - q ^ (2 * (k + 1 + (a + 1)))) * (1 - q ^ (2 * (k + 1 + (a + 1))))⁻¹ = 1 :=
-      mul_inv_cancel₀ h3.ne'
-    have eQ : q ^ (2 * a + 1) * (q ^ (2 * a + 1))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
-    simp only [div_eq_mul_inv, mul_inv, inv_inv]
-    linear_combination
-      (-((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) * D⁻¹)) * eA
-      + (-((1 - q ^ 2) * pochQ q a * (-q) ^ k * (1 - q ^ (2 * (k + 1))) * D⁻¹
-          * (1 - q ^ (2 * (k + 1 + (a + 1))))⁻¹ * q ^ (2 * a) * q ^ (2 * a * k))) * eQ
+    have hL1 : denQ q (a + 2) k * Ring.inverse (denQ q (a + 1) k) =
+        1 - q ^ (2 * (k + 1 + (a + 1))) := by
+      rw [e1, mul_comm (denQ q (a + 1) k), mul_assoc, Ring.mul_inverse_cancel _ hd1, mul_one]
+    have hL2 : denQ q (a + 2) k * Ring.inverse (denQ q (a + 1) (k + 1)) =
+        1 - q ^ (2 * (k + 1)) := by
+      rw [e2, mul_comm (denQ q (a + 1) (k + 1)), mul_assoc, Ring.mul_inverse_cancel _ hd2, mul_one]
+    have hR : denQ q (a + 2) k * Ring.inverse (denQ q (a + 2) k) = 1 :=
+      Ring.mul_inverse_cancel _ hd3
+    have hQ : q ^ (2 * a + 1) * Ring.inverse (q ^ (2 * a + 1)) = 1 :=
+      Ring.mul_inverse_cancel _ hqp
+    have t1 : (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+        ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) *
+          Ring.inverse (denQ q (a + 1) k)) =
+        q ^ (2 * a + 1) * ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k)) *
+          (1 - q ^ (2 * (k + 1 + (a + 1)))) := by
+      calc (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+            ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) *
+              Ring.inverse (denQ q (a + 1) k))
+          = q ^ (2 * a + 1) * ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k *
+              q ^ (2 * a * k)) * (denQ q (a + 2) k * Ring.inverse (denQ q (a + 1) k)) := by ring
+        _ = _ := by rw [hL1]
+    have t2 : (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+        (Ring.inverse (q ^ (2 * a + 1)) *
+          ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ (k + 1) * q ^ (2 * a * (k + 1)) *
+            Ring.inverse (denQ q (a + 1) (k + 1)))) =
+        ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ (k + 1) * q ^ (2 * a * (k + 1))) *
+          (1 - q ^ (2 * (k + 1))) := by
+      calc (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+            (Ring.inverse (q ^ (2 * a + 1)) *
+              ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ (k + 1) * q ^ (2 * a * (k + 1)) *
+                Ring.inverse (denQ q (a + 1) (k + 1))))
+          = ((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ (k + 1) * q ^ (2 * a * (k + 1))) *
+              (q ^ (2 * a + 1) * Ring.inverse (q ^ (2 * a + 1))) *
+              (denQ q (a + 2) k * Ring.inverse (denQ q (a + 1) (k + 1))) := by ring
+        _ = _ := by rw [hQ, mul_one, hL2]
+    have t3 : (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+        ((1 - q ^ 2) * q ^ (2 * (a + 1)) * (pochQ q a * (1 - q ^ (2 * (a + 1)))) * (-q) ^ k *
+          q ^ (2 * (a + 1) * k) * Ring.inverse (denQ q (a + 2) k)) =
+        q ^ (2 * a + 1) * ((1 - q ^ 2) * q ^ (2 * (a + 1)) *
+          (pochQ q a * (1 - q ^ (2 * (a + 1)))) * (-q) ^ k * q ^ (2 * (a + 1) * k)) := by
+      calc (denQ q (a + 2) k * q ^ (2 * a + 1)) *
+            ((1 - q ^ 2) * q ^ (2 * (a + 1)) * (pochQ q a * (1 - q ^ (2 * (a + 1)))) * (-q) ^ k *
+              q ^ (2 * (a + 1) * k) * Ring.inverse (denQ q (a + 2) k))
+          = q ^ (2 * a + 1) * ((1 - q ^ 2) * q ^ (2 * (a + 1)) *
+              (pochQ q a * (1 - q ^ (2 * (a + 1)))) * (-q) ^ k * q ^ (2 * (a + 1) * k)) *
+              (denQ q (a + 2) k * Ring.inverse (denQ q (a + 2) k)) := by ring
+        _ = _ := by rw [hR, mul_one]
+    rw [mul_add, t1, t2, t3]
+    have hpow1 : q ^ (2 * (k + 1 + (a + 1))) = q ^ (2 * (k + 1)) * q ^ (2 * (a + 1)) := by
+      rw [← pow_add]; congr 1; omega
+    have hpow2 : q ^ (2 * a * (k + 1)) = q ^ (2 * a * k) * q ^ (2 * a) := by
+      rw [show 2 * a * (k + 1) = 2 * a * k + 2 * a by ring, pow_add]
+    have hpow3 : q ^ (2 * (a + 1) * k) = q ^ (2 * a * k) * q ^ (2 * k) := by
+      rw [show 2 * (a + 1) * k = 2 * a * k + 2 * k by ring, pow_add]
+    have hpow4 : q ^ (2 * (a + 1)) = q ^ (2 * a) * q ^ 2 := by
+      rw [show 2 * (a + 1) = 2 * a + 2 by omega, pow_add]
+    have hpow5 : q ^ (2 * a + 1) = q ^ (2 * a) * q := pow_succ q (2 * a)
+    have hpow6 : q ^ (2 * (k + 1)) = q ^ (2 * k) * q ^ 2 := by
+      rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add]
+    rw [hpow1, hpow2, hpow3, hpow4, hpow5, hpow6, pow_succ (-q)]
+    ring
 
-/-- `c₀ ρ^(i+j) / ∏_{m<A} (1 - q^(2(i+j+n+1+m)))` is a weighted sum of squares. -/
-theorem isWSOS_qPick (s : Finset ℕ) (A n : ℕ) (ρ : K) {c₀ : K} (hc₀ : 0 ≤ c₀) :
-    IsWSOS s fun i j => c₀ * ρ ^ (i + j) / denQ q A (i + j + n) := by
-  have hX : ∀ m, ∀ i ∈ s, |q ^ (n + m + 2 * i + 1)| < 1 := fun m i _ => by
-    rw [abs_of_pos (pow_pos hq0 _)]
-    exact pow_lt_one' hq0 hq1 (by omega)
-  have hP := IsWSOS.prod (range A) fun m _ =>
-    isWSOS_pick (fun i => q ^ (n + m + 2 * i + 1)) s (hX m)
+/-- `c₀ ρ^(i+j) · (∏_{m<A} (1 - q^(2(i+j+n+1+m))))⁻¹` is a weighted sum of squares. -/
+theorem isWSOS_qPick (hu : ∀ e : ℕ, e ≠ 0 → IsUnit (1 - q ^ e))
+    (s : Finset ℕ) (A n : ℕ) (ρ : K) {c₀ : K} (hc₀ : 0 ≤ c₀) :
+    IsWSOS s fun i j => c₀ * ρ ^ (i + j) * Ring.inverse (denQ q A (i + j + n)) := by
+  have hP : IsWSOS s fun i j =>
+      ∏ m ∈ range A, Ring.inverse (1 - q ^ (2 * (i + j + n + 1 + m))) := by
+    refine IsWSOS.prod (range A) fun m _ => ?_
+    refine isWSOS_pick_of_mul_eq_one (fun i => q ^ (n + m + 2 * i + 1))
+      (fun i j => Ring.inverse (1 - q ^ (2 * (i + j + n + 1 + m)))) s ?_ ?_
+    · intro i _
+      rw [abs_of_pos (pow_pos hq0 _)]
+      exact pow_lt_one₀ hq0.le hq1 (by omega)
+    · intro i _ j _
+      have he : q ^ (n + m + 2 * i + 1) * q ^ (n + m + 2 * j + 1) =
+          q ^ (2 * (i + j + n + 1 + m)) := by
+        rw [← pow_add]; congr 1; omega
+      rw [he]
+      exact Ring.mul_inverse_cancel _ (hu (2 * (i + j + n + 1 + m)) (by omega))
   refine ((hP.outer fun i => ρ ^ i).const_mul hc₀).congr_on fun i _ j _ => ?_
-  simp only [denQ, one_div]
-  rw [div_eq_mul_inv, ← prod_inv_distrib, pow_add]
-  have : ∀ m ∈ range A, (1 - q ^ (n + m + 2 * i + 1) * q ^ (n + m + 2 * j + 1))⁻¹ =
-      (1 - q ^ (2 * (i + j + n + 1 + m)))⁻¹ := fun m _ => by
-    rw [← pow_add]; ring_nf
-  rw [prod_congr rfl this]
+  have hprod : ∏ m ∈ range A, Ring.inverse (1 - q ^ (2 * (i + j + n + 1 + m)))
+      = Ring.inverse (denQ q A (i + j + n)) := by
+    have hden : denQ q A (i + j + n) =
+        ∏ m ∈ range A, (1 - q ^ (2 * (i + j + n + 1 + m))) := rfl
+    have huA : IsUnit (denQ q A (i + j + n)) := denQ_isUnit hu A (i + j + n)
+    apply huA.mul_left_cancel
+    rw [Ring.mul_inverse_cancel _ huA, hden, ← Finset.prod_mul_distrib]
+    refine Finset.prod_eq_one fun m _ => ?_
+    exact Ring.mul_inverse_cancel _ (hu (2 * (i + j + n + 1 + m)) (by omega))
+  rw [hprod, pow_add]
   ring
 
 /-- **Weight-zero positivity**: `∑ cᵢ cⱼ λ_{i+j} ≥ 0`. -/
-theorem lamQ_quadForm_nonneg (s : Finset ℕ) (c : ℕ → K) :
+theorem lamQ_quadForm_nonneg (hu : ∀ e : ℕ, e ≠ 0 → IsUnit (1 - q ^ e))
+    (s : Finset ℕ) (c : ℕ → K) :
     0 ≤ ∑ i ∈ s, ∑ j ∈ s, c i * c j * lamQ q (i + j) := by
-  have h := isWSOS_qPick hq0 hq1 s 1 0 (-q) (c₀ := 1 - q ^ 2)
+  have h := isWSOS_qPick hq0 hq1 hu s 1 0 (-q) (c₀ := 1 - q ^ 2)
     (one_sub_pow_pos hq0 hq1 (by norm_num)).le
   refine (h.congr_on fun i _ j _ => ?_).quadForm_nonneg c
-  simp [lamQ, denQ, mul_div_assoc]
+  simp [lamQ, denQ]
 
 end Pos
 

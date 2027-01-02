@@ -33,7 +33,8 @@ where:
 
 This decomposition is the categorical scaffold for:
 
-- The **per-level mass tower** (`conj:per-braid-mass-tower`):
+- The **per-level mass tower** (`conj:per-braid-mass-tower`, in the Recycle Bin since
+  2027-01-01: it is not the mass, `QOU.MassTheory.PerBraidMassTowerNotMass`):
   the descended part contributes only at base level
   (`conj:descended-level-zero`); the transient part carries the
   new contribution at each ascension step.

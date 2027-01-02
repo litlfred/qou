@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:birman-murakami-wenzl-relations-on-a-self-dual-strand",
+  "kind": "proposition",
+  "title": "The Birman–Murakami–Wenzl relations on a self-dual strand",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tl-relations-from-self-dual-strand",
+    "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-birman-murakami-wenzl-relations-on-a-self-dual-strand"
+  ],
+  "cites": [
+    "references/birmanwenzl1989",
+    "references/murakami1987",
+    "references/turaev1988",
+    "references/wenzl1990"
+  ],
+  "tags": [
+    "birman-murakami-wenzl",
+    "temperley-lieb",
+    "braiding",
+    "self-dual-object"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.isBMWRep_strand",
+  "text": "birman-murakami-wenzl-relations-on-a-self-dual-strand.md",
+  "provenance": "authored"
+}
