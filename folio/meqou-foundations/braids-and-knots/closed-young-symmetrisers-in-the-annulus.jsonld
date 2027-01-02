@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Closed Young symmetrisers are eigenvectors of the meridian map",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus",
     "papers/meqou-foundations/blocks/prop-hadji-morton-basis",
     "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring"
   ],
