@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:40:25Z",
- "generatedBy": "preview-index.yml run 53305088663",
+ "generatedAt": "2027-01-02T13:43:24Z",
+ "generatedBy": "preview-index.yml run 53305404261",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,23 +59,6 @@
   }
  },
  "prs": [
-  {
-   "number": 22879,
-   "title": "lean: Stale Lean Cleanup Train 21 (close #20480 + #21540, transcendental debt 2214 -> 2186)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8fda18d424366da0e10d8c86fe34bb2eb66364e0",
-   "branch": "claude/stale-lean-train-21-2027-01-02",
-   "updatedAt": "2027-01-02T13:39:21Z",
-   "createdAt": "2027-01-02T13:39:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
   {
    "number": 22823,
    "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
@@ -180,36 +163,6 @@
    "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21540,
-   "title": "Transcendental batch 3: split algebraic lemmas out of four mixed modules",
-   "stage": "ready",
-   "labels": [],
-   "head": "c101c019e6e7bea88975b7403517aea9577c2aba",
-   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
-   "updatedAt": "2027-01-02T12:26:00Z",
-   "createdAt": "2026-12-29T13:36:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 20480,
-   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "513ccfea7ef02510fea9c169d346f2d35a6cc8f7",
-   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
-   "updatedAt": "2027-01-02T12:26:00Z",
-   "createdAt": "2026-12-27T06:11:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
   },
   {
    "number": 22860,
