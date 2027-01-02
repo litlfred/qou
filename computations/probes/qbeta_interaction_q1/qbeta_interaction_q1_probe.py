@@ -11,7 +11,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json, sys
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
@@ -82,4 +82,4 @@ print(f"electron t(Delta) at q=1: {sp.limit(tD, q, 1)}; at q0: {mp.nstr(sp.lambd
 print("\nComparison (CODATA, outside any proof): Q_beta/m_e = 1.530988; scored cell c = 3/4")
 from q0_stamp import stamp_q0_anchor  # noqa: E402
 OUT = stamp_q0_anchor({"rows": out, "electron_tDelta_q1": str(sp.limit(tD, q, 1))}, __file__)
-atomic_write_json(_HERE / "qbeta-interaction-q1.witness.json", OUT, indent=1, ensure_ascii=False)
+atomic_write_json(_HERE / "qbeta-interaction-q1.witness.json", _WB.stamp_staleness_metadata(OUT, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=False)

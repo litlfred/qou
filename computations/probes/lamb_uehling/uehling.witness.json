@@ -1,5 +1,4 @@
 {
-  "scriptFile": "uehling_probe.py",
   "q0Anchor": "independent",
   "moment_spinor_beta": "1/5",
   "moment_spinor_s": "1/5",
@@ -19,5 +18,14 @@
   "scalar_over_spinor": "1/8",
   "bracket_scalar": "-1/40",
   "P2_held": true,
-  "P3_held": true
+  "P3_held": true,
+  "scriptFile": "uehling_probe.py",
+  "scriptHash": "96d4cd532142",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T10:50:47.261847+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

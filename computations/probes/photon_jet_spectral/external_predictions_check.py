@@ -4,6 +4,13 @@ C: rank of mu_sym: Sym^2(W) -> H3 and whether [s0,s1] is in its image.
 2.2: *-Gram with s* = s^{-1}: tr(V* s0) vs tr(V* s1).
 3: S6 outer-automorphism claim: are the point-stabiliser S5 and the transitive S5 almost conjugate?
 B: grouplike coproduct Delta(s)=s(x)s is incompatible with the Hecke relation unless h=0."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, sympy as sp
 from pathlib import Path
 import importlib.util
@@ -57,5 +64,5 @@ out['3_profile_point_stabiliser'] = str(prof(stab)); out['3_profile_transitive']
 out['3_almost_conjugate'] = prof(stab) == prof(trans)
 # B: grouplike Delta(s)=s(x)s: in a pair of irreps s->q, s->-1/q the product eigenvalue -1 must satisfy x^2 = h x + 1
 out['B_grouplike_constraint_at_eig_-1'] = str(sp.factor((-1)**2 - (h*(-1) + 1)))
-Path(__file__).with_name('external-predictions-check.witness.json').write_text(json.dumps(out, indent=1))
+Path(__file__).with_name('external-predictions-check.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1))
 for k,v in out.items(): print(k, ':', v)

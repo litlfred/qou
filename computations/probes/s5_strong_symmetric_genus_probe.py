@@ -7,6 +7,13 @@ Checks that no generating vector of S5 has a Euclidean (genus-1) type:
 and that the hyperbolic type (0; 2,4,5) of Bring's curve does have one.
 So S5 acts on no torus; with the Lean arithmetic (no genus 0, 2, 3) its least genus is 4.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, os
 
 E = tuple(range(5))
@@ -73,6 +80,6 @@ out = {"probe": "s5_strong_symmetric_genus_probe", "bean": "qou-qhcr",
        "q0AnchorReason": "exact enumeration in S5; no substrate q0 is read",
        "checks": checks, "passed": sum(checks.values()), "total": len(checks)}
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "s5-strong-symmetric-genus.witness.json")
-with open(path, "w") as f: json.dump(out, f, indent=2); f.write("\n")
+with open(path, "w") as f: json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), f, indent=2); f.write("\n")
 print(json.dumps(counts)); [print(("PASS " if v else "FAIL ") + k) for k, v in checks.items()]
 raise SystemExit(0 if all(checks.values()) else 1)
