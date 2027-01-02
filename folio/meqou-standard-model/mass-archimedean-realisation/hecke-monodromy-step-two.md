@@ -1,14 +1,40 @@
-Let $P(X, z) = X^3 + (z+1)X^2 + (z^2+z+1)X + (z^3+z^2+z+1)$ be the colour cubic, whose root $X(z)$ and its jets are the Seiberg--Witten periods, and let $\Delta \subset \mathbb{C}$ be its discriminant locus in $z$. The :refterm[aether]{#meqou-annexes:aether} connection on $\mathbb{C} \setminus \Delta$ has braid-group monodromy $\varrho \colon B_n \to H_n(q)$ into the Hecke tower carrying the Markov trace, such that for every generator $g_i = \varrho(\sigma_i)$:
+*Let $P(X,z) = X^3 + (z+1)X^2 + (z^2+z+1)X + (z^3+z^2+z+1)$ be the colour cubic, and let
+$\Delta \subset \mathbb{C}$ be the zero set of its discriminant in $z$. Let $q > 0$. There is a
+flat vector bundle on $\mathbb{C} \setminus \Delta$ with fibre $(\mathbb{C}^2)^{\otimes 3}$ with the
+following properties.*
 
-1. the Hecke quadratic $g_i^2 = (q - q^{-1})\, g_i + 1$ holds, together with the braid relation $g_i g_{i+1} g_i = g_{i+1} g_i g_{i+1}$ and far commutation;
-2. the tower is defined over the Laurent ring $\mathbb{Z}[q, q^{-1}]$, and the classical specialisation $\varepsilon \colon H_n(q) \to \mathbb{Q}S_n$ sends $q \mapsto 1$; then each $g_i$ becomes an involution, $\varepsilon(g_i)^2 = 1$ --- the Picard--Lefschetz transposition of the two roots of $P$ that collide at a branch point.
+1. *Its monodromy factors through the map $\pi_1(\mathbb{C} \setminus \Delta) \to B_3$ given by the
+   motion of the three roots of $P$, and through the Hecke algebra $H_3(q)$, whose generators
+   $g_1, g_2$ satisfy $g_i^2 = (q - q^{-1})g_i + 1$ and $g_1g_2g_1 = g_2g_1g_2$.*
+2. *A simple loop around a point of $\Delta$ acts by a conjugate of $g_1$. So its monodromy $T$
+   satisfies $(T - q)(T + q^{-1}) = 0$.*
+3. *For $q = 1$ this $T$ is an involution: it exchanges the two tensor factors that belong to the two
+   roots of $P$ that meet at the point.*
 
-The two eigenvalues $q$ and $-q^{-1}$ of the monodromy quadratic $F(\sigma) = \sigma^2 - (q - q^{-1})\sigma - 1$ are then a consequence: $(g_i - q)(g_i + q^{-1}) = 0$. The polynomial $F$ is an eigenvalue relation of the monodromy of a flat connection, not a curvature: a curved connection has path-dependent holonomy and gives no braid representation. For the $\mathfrak{sl}_2$ :refterm[Knizhnik--Zamolodchikov connection]{#meqou-geometry-and-mass:kz-connection-sl2} on two points, the quadratic and the involutive shadow are theorems, derived from the Casimir eigenvalues $\tfrac12$ and $-\tfrac32$; the connection itself is flat on any number of points ([KZ flatness](#prop:kz-flat-every-n)).
+**The connection.** The discriminant of $P$ is
+$-(16z^6 + 24z^5 + 35z^4 + 50z^3 + 35z^2 + 24z + 16)$ up to a positive constant. It has six different
+zeros, so at each of them exactly two roots of $P$ meet, and they meet as the two values of a square root.
+Going once around the point turns these two roots around each other by a half turn, and the third root
+stays away. In the braid group $B_3$ of the three roots this is a conjugate of $\sigma_1$.
 
-**Derived and conjectured parts**
+On configurations of three points take the Knizhnik–Zamolodchikov connection of $\mathfrak{sl}_2$ in
+its two-dimensional representation,
 
-The discriminant is the reciprocal irreducible sextic $16z^6 + 24z^5 + 35z^4 + 50z^3 + 35z^2 + 24z + 16$, with six simple complex branch points and no branching at infinity. Continuing the three roots of $P$ around each branch point gives a transposition every time; three distinct transpositions occur, so the monodromy group is $S_3$, and the ordered product of the six local monodromies is the identity. On the two colliding roots a transposition is the swap, an involution with eigenvalues $\pm 1$ and minimal polynomial $\sigma^2 - 1 = (\sigma - q)(\sigma + q^{-1})|_{q=1}$. So item 2, and the $q = 1$ specialisation of item 1, are theorems about the geometry the framework already carries. Since $\varepsilon(q) = 1$, the term $\varepsilon\bigl((q - q^{-1})\, g_i\bigr)$ vanishes, and pushing item 1 through $\varepsilon$ gives the involution: the classical shadow forgets exactly the deformation parameter. The parameter $q$ must vary for this to make sense. Over a field in which $q - q^{-1}$ is invertible, a map sending $q$ to $1$ kills the whole algebra.
+$$
+  d \;-\; \lambda \sum_{i<j} \Omega_{ij}\, d\log(X_i - X_j), \qquad q = e^{\pi i \lambda}.
+$$
 
-What remains conjectural is the deformation $1 \mapsto q$ itself: no connection with $q$-deformed monodromy has been constructed, and the monodromy quadratic the chain names is stipulated for the aether connection rather than computed. The literature model is Kohno--Drinfeld \cite{kohno1987,drinfeld1990}: the monodromy of a Knizhnik--Zamolodchikov connection factors through the Hecke algebra $H_n(q)$ \cite{jones1987}. At real level that monodromy has unit-modulus eigenvalues, which the real aether pin $q_0 \approx 1.11$ is not; a Knizhnik--Zamolodchikov realisation therefore requires the non-unitary level $k + 2 = 2\pi i/\ln q_0 \approx 60.218\, i$ in the convention $q = e^{2\pi i/(k+2)}$. Whether the aether connection is such a connection is the open construction. That hypothesis is stated precisely (the KZ pullback-generator hypothesis): each aether generator is conjugate in the tower to a monodromy generator of the $\mathfrak{sl}_2$ Knizhnik--Zamolodchikov connection on $\mathrm{Conf}_3(\mathbb{C})$ pulled back along the root map $z \mapsto \{X_1(z), X_2(z), X_3(z)\}$ at the level fixed by the aether deformation parameter ($k + 2 = i\pi/\ln q_0$ in Kohno's convention $q = e^{i\pi/(k+2)}$, $q_0$ an input), and from that hypothesis the Hecke quadratic is derived rather than assumed. What is established on the way, and what is not: the six branch points are fixed, so the base is $\mathbb{C} \setminus \Delta$ with free fundamental group and the braid group enters only through the root map; every lasso lifts to a positive half-twist, the six composing to the full twist $\Delta^2$ (probe, 13/13); the Markov parameter $z = q^3/(q^2+1)$ is exactly the $U_q(\mathfrak{sl}_2)$ fundamental quantum trace, and $\mathfrak{sl}_3$ never reproduces it; flatness of a Knizhnik--Zamolodchikov connection is independent of the level, so the level enters only through the monodromy's target. Constructing the connection itself, and hence a realisation of the hypothesis, remains open.
+It is [flat](#prop:kz-flat-every-n), and it descends to unordered configurations, where the
+symmetric group permutes the tensor factors. The Casimir $\Omega$ has the eigenvalues $\tfrac12$ on the
+symmetric and $-\tfrac32$ on the antisymmetric part. So a half turn of two neighbouring points acts with the
+eigenvalues $e^{\pi i\lambda/2}$ and $-e^{-3\pi i\lambda/2}$. Multiplying each half turn by
+$e^{\pi i \lambda/2}$ makes them $q$ and $-q^{-1}$. This is the monodromy representation that Kohno and
+Drinfeld identified with the representation of $H_3(q)$ on the tensor power
+\cite{kohno1987,drinfeld1990}; the passage to the Hecke algebra is that of Jones \cite{jones1987}. The bundle
+of the statement is the pull-back of this one along $z \mapsto \{X_1(z), X_2(z), X_3(z)\}$. For $q = 1$ we have
+$\lambda = 0$, and only the permutation of the factors is left.
 
-A second route to the same deformation --- the family's own periods, rather than an imported Knizhnik--Zamolodchikov connection --- is narrowed from both sides, and the narrowing is negative. The framework's one candidate connection on this family is the abelianised Cartan form $A^0 = X\,dz$, which is the Seiberg--Witten differential itself; its push-down $\sum_j X_j\,dz = -(z+1)\,dz$ is exact by Vieta, and around every branch point both the fixed sheet's circle integral and the exchanged pair's sum vanish to $10^{-30}$ at 50 digits, so every lasso has holonomy $1$. That connection supplies no twist. Untwisted periods fare no better in principle: Gauss--Manin monodromy on such a family is quasi-unipotent, and an eigenvalue of finite order --- or, more generally, a quasi-unipotent one --- is never a real number greater than one, so neither $q_0 \approx 1.11$ nor $-q_0^{-1}$ can arise that way. What survives is a *twisted* period: a local system with exponent $\mu$, whose pseudo-reflection monodromy has eigenvalues $\{1, e^{2\pi i \mu}\}$. Matching the Hecke ratio forces $e^{2\pi i \mu} = -q^2$, and that forces $\operatorname{Im} \mu = -\ln q / \pi$, which is non-zero for every $q > 1$; so no unitary local system, no rational twist and no root-of-unity twist can carry the deformation. The exponent is where $q_0$ enters, and it enters as an input: $\mu(q_0)$ is a label for the aether deformation parameter, not a derivation of it. Whether such a twisted family exists on $\mathbb{C} \setminus \Delta$ is the open construction on this route, exactly as a realisation of the KZ pullback-generator hypothesis is on the other.
+**The level.** For real $q \ne 1$ the coupling $\lambda = \ln q/(\pi i)$ is imaginary. In the usual
+notation $\lambda = 1/(k+2)$ the level is not unitary: at a real level the eigenvalues have absolute value $1$.
+The polynomial $T^2 - (q - q^{-1})T - 1$ is a relation between eigenvalues of a monodromy and not a
+curvature, since a connection with curvature has no monodromy representation.

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Shadow prices of the partition-indexed program: all optimal prices, their bound by $1$, and four mass-formula coefficients that exceed it",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-q-integer-mass-formula",
+    "papers/meqou-standard-model/blocks/rem-q-integer-mass-formula",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
     "papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical"
   ],

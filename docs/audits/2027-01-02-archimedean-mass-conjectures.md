@@ -1,7 +1,9 @@
 # Verdicts on the 20 open conjectures of the Archimedean mass chapter (2027-01-02)
 
 Chapter `folio/meqou-standard-model/mass-archimedean-realisation`. This note records verdicts and
-proofs. No page, number, axiom or label has changed. Four of the 20 were sorted by the thread
+proofs. The owner approved all of them (card tap 2027-01-02 10:11:57Z, "Yes, apply all the verdicts"), and
+the pages now follow them. No number and no axiom changed. Old text is in the Recycle Bin under
+`retired-blocks/one-rule-2027-01-02-mass-archimedean/`. Four of the 20 were sorted by the thread
 "Narrow the mass tower's unknowns"
 ([its note](https://github.com/litlfred/qou/blob/claude/mass-formula-conjectures-2027-01-02/docs/audits/2027-01-02-mass-formula-conjectures-triage.md)).
 
@@ -118,8 +120,6 @@ generators (Kohno 1987, Drinfeld 1990). It is a statement for three strands, wit
   since `z = 1` needs a square root of 2.
 * **16.** The remark that the five-term relation is an accident of the archimedean place should go: the
   quantum pentagon holds for generic `q`.
-* **10, 7.** The pages point to Lean declarations (`regimeSwitchedBinding`, `beta4_hook`) that do not
-  exist on main.
 
 ## Literature
 
@@ -128,9 +128,14 @@ generators (Kohno 1987, Drinfeld 1990). It is a statement for three strands, wit
 * H. Schubert, *Ueber eine numerische Knoteninvariante*, Math. Z. 61 (1954), 245-288; J. Schultens,
   arXiv math/0111032 (additivity for knots; not needed here).
 * Y. Zenkevich, JHEP 03 (2023) 193, arXiv 2112.14687.
-* M. Hu, *A proof of the pentagon relation for skeins*, arXiv 2401.10817v2.
+* M. Hu, *A proof of the pentagon relation for skeins*, Adv. Theor. Math. Phys. 29 (2025) 1991-2004, arXiv
+  2401.10817v2.
+* J. Przytycki, *3-coloring and other elementary invariants of knots*, Banach Center Publ. 42 (1998) 275-295,
+  arXiv math/0608172, Theorem 3.6 (Wada's theorem).
+* J. Birman, H. Hilden, *Heegaard splittings of branched coverings of S^3*, Trans. Amer. Math. Soc. 213 (1975)
+  315-352.
 * A. Garsia, A. Mellit, arXiv 1604.08655v2.
 * T. Kohno, *Monodromy representations of braid groups and Yang-Baxter equations*, Ann. Inst. Fourier
   37 (1987); V. Drinfeld, *Quasi-Hopf algebras*, Leningrad Math. J. 1 (1990).
 
-Locators in Wada and Grushko were not checked against the printed papers.
+Wada's theorem was checked in Przytycki's Theorem 3.6. The printed papers of Wada and Grushko were not read.
