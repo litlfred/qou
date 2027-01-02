@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:25:10Z",
- "generatedBy": "preview-index.yml run 53290086009",
+ "generatedAt": "2027-01-02T11:31:51Z",
+ "generatedBy": "preview-index.yml run 53291201444",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,49 @@
  },
  "prs": [
   {
+   "number": 22844,
+   "title": "N33 is a choice, the electron of beta decay, and averages inside a body",
+   "stage": "draft",
+   "labels": [],
+   "head": "7e43822c92b826ae806271bfe9ee7a3f5f77d21f",
+   "branch": "claude/two-choices-n33-electron-2027-01-02",
+   "updatedAt": "2027-01-02T11:31:31Z",
+   "createdAt": "2027-01-02T11:31:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22843,
+   "title": "lean-axiom-guard: build the registry modules from the repo root",
+   "stage": "ready",
+   "labels": [],
+   "head": "accaf304223d2a07073248d0eca98773ba7df019",
+   "branch": "claude/axiom-guard-root-build-2027-01-02",
+   "updatedAt": "2027-01-02T11:31:24Z",
+   "createdAt": "2027-01-02T11:31:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "555b849b60eb586ded48faa24c86d0a7a564b391",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:30:33Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22828,
    "title": "Notes: where the number 9 in the fine-structure formula could come from",
    "stage": "draft",
    "labels": [],
-   "head": "4aa6d38c12d7335bc898099da8a84ec0bd687822",
+   "head": "cbba75f79269b942646e15c8048cd3cf47e2cc53",
    "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T11:24:52Z",
+   "updatedAt": "2027-01-02T11:29:29Z",
    "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {
@@ -75,14 +111,29 @@
    }
   },
   {
-   "number": 22827,
-   "title": "Shell volume: literature and reduction; 3d-3d: the h\u2074 coefficient belongs to the trivial flat connection",
+   "number": 22842,
+   "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
    "stage": "ready",
    "labels": [],
-   "head": "b7ae0f14932660390ddbe488fb7d6b964f53a5eb",
-   "branch": "claude/s-c-shell-volume-3d3d",
-   "updatedAt": "2027-01-02T11:24:02Z",
-   "createdAt": "2027-01-02T10:44:37Z",
+   "head": "9355edb1bd2d93226be583802effc41f6f5cef61",
+   "branch": "claude/droplet-eigenphase-2027-01-02",
+   "updatedAt": "2027-01-02T11:29:14Z",
+   "createdAt": "2027-01-02T11:29:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22841,
+   "title": "Paper pages: kernel of the BMW action, and quantum skew Howe duality (bean qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8638001eb098aadb0b329a5e0c1739f41a037ab1",
+   "branch": "claude/braids-knots-kg-backfill-5-2027-01-02",
+   "updatedAt": "2027-01-02T11:28:34Z",
+   "createdAt": "2027-01-02T11:28:34Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -91,27 +142,15 @@
    "title": "Settle twelve conjectures in the foundations and on Bring's surface",
    "stage": "ready",
    "labels": [],
-   "head": "221ac91daa4d3b2767456ca06cf818e2a0998f23",
+   "head": "aa5969a56b10c7d44dd4472a597433b7c8585547",
    "branch": "claude/foundations-bring-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T11:23:59Z",
+   "updatedAt": "2027-01-02T11:27:27Z",
    "createdAt": "2027-01-02T10:33:56Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9f0352a9933d61efaab019fbd9d9d58d2fa8451f",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:23:23Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21538,
@@ -284,21 +323,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 22807,
-   "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
-   "stage": "ready",
-   "labels": [],
-   "head": "5257078addf9e4d9197a0329387cea44faadbafa",
-   "branch": "claude/habiro-mass-theory-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:39:39Z",
-   "createdAt": "2027-01-02T10:23:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
    }
   },
   {
