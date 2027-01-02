@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rocamaza2015",
+  "type": "article-journal",
+  "title": "Neutron skin thickness from the measured electric dipole polarizability in 68Ni, 120Sn, and 208Pb",
+  "author": [
+    {
+      "family": "Roca-Maza",
+      "given": "X."
+    },
+    {
+      "family": "Viñas",
+      "given": "X."
+    },
+    {
+      "family": "Centelles",
+      "given": "M."
+    },
+    {
+      "family": "Agrawal",
+      "given": "B. K."
+    },
+    {
+      "family": "Colò",
+      "given": "G."
+    },
+    {
+      "family": "Paar",
+      "given": "N."
+    },
+    {
+      "family": "Piekarewicz",
+      "given": "J."
+    },
+    {
+      "family": "Vretenar",
+      "given": "D."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "92",
+  "issue": "6",
+  "page": "064304",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.92.064304",
+  "note": "Checked against Crossref (doi:10.1103/PhysRevC.92.064304) on 2027-01-02: title, authors, journal, volume, pages and year. Not ingested into library/. Source of the corrected polarizabilities 8.59 +- 0.37 fm^3 (120Sn), 19.6 +- 0.6 fm^3 (208Pb) and 3.88 +- 0.31 fm^3 (68Ni); read in arXiv:1510.01874."
+}

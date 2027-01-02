@@ -8,6 +8,13 @@ S5  Oriented colour strand: V = C^3 (quark) and V* (antiquark = reversed orienta
 All arithmetic is exact Laurent polynomials with Fraction coefficients (lalg.py). No floats.
 Pass/fail criteria are those of PREREG.md (commits abcdfc76382, 3864c1f5b69).
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lalg import M, L, lc, ladd, lmul, lstr, leval, H
@@ -545,5 +552,5 @@ if __name__ == "__main__":
     }
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "furey-oriented.witness.json"), "w") as f:
-        json.dump(out, f, indent=1, default=str)
+        json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), f, indent=1, default=str)
     print(f"{sum(c['pass'] for c in CHECKS)}/{len(CHECKS)} checks pass (FAIL lines are results, see PREREG)")

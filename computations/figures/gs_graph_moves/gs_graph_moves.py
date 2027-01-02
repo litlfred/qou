@@ -19,6 +19,13 @@ Checked here with sympy (symbols h, q0; no float):
     python3 computations/figures/gs_graph_moves/gs_graph_moves.py               # witness
     python3 computations/figures/gs_graph_moves/gs_graph_moves.py --page D.json  # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools
 import json
 import sys
@@ -172,7 +179,7 @@ def main():
                "construction": "GS reduction of s2 s2 s0 s1 s2 in H_4, the walk of delta_e on the permutahedron of S_4, and the flag graph of F_2^3",
                "illustrative": "the word is a choice; q = 2 for the flag graph is the smallest prime power, not q0",
                **mine}
-    (HERE / "gs-graph-moves.witness.json").write_text(json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "gs-graph-moves.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; exact identities verified")
 
 

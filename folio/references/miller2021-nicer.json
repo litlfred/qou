@@ -1,0 +1,133 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "miller2021-nicer",
+  "type": "article-journal",
+  "title": "The Radius of PSR J0740+6620 from NICER and XMM-Newton Data",
+  "author": [
+    {
+      "family": "Miller",
+      "given": "M. C."
+    },
+    {
+      "family": "Lamb",
+      "given": "F. K."
+    },
+    {
+      "family": "Dittmann",
+      "given": "A. J."
+    },
+    {
+      "family": "Bogdanov",
+      "given": "S."
+    },
+    {
+      "family": "Arzoumanian",
+      "given": "Z."
+    },
+    {
+      "family": "Gendreau",
+      "given": "K. C."
+    },
+    {
+      "family": "Guillot",
+      "given": "S."
+    },
+    {
+      "family": "Ho",
+      "given": "W. C. G."
+    },
+    {
+      "family": "Lattimer",
+      "given": "J. M."
+    },
+    {
+      "family": "Loewenstein",
+      "given": "M."
+    },
+    {
+      "family": "Morsink",
+      "given": "S. M."
+    },
+    {
+      "family": "Ray",
+      "given": "P. S."
+    },
+    {
+      "family": "Wolff",
+      "given": "M. T."
+    },
+    {
+      "family": "Baker",
+      "given": "C. L."
+    },
+    {
+      "family": "Cazeau",
+      "given": "T."
+    },
+    {
+      "family": "Manthripragada",
+      "given": "S."
+    },
+    {
+      "family": "Markwardt",
+      "given": "C. B."
+    },
+    {
+      "family": "Okajima",
+      "given": "T."
+    },
+    {
+      "family": "Pollard",
+      "given": "S."
+    },
+    {
+      "family": "Cognard",
+      "given": "I."
+    },
+    {
+      "family": "Cromartie",
+      "given": "H. T."
+    },
+    {
+      "family": "Fonseca",
+      "given": "E."
+    },
+    {
+      "family": "Guillemot",
+      "given": "L."
+    },
+    {
+      "family": "Kerr",
+      "given": "M."
+    },
+    {
+      "family": "Parthasarathy",
+      "given": "A."
+    },
+    {
+      "family": "Pennucci",
+      "given": "T. T."
+    },
+    {
+      "family": "Ransom",
+      "given": "S."
+    },
+    {
+      "family": "Stairs",
+      "given": "I."
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "volume": "918",
+  "issue": "2",
+  "page": "L28",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.3847/2041-8213/ac089b",
+  "note": "Checked against Crossref (doi:10.3847/2041-8213/ac089b) on 2027-01-02: title, authors, journal, volume, pages and year. Not ingested into library/. Source of the range 12.45 +- 0.65 km for the radius of a 1.4 solar mass star: all three frameworks, 68%."
+}

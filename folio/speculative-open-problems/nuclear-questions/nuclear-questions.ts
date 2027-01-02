@@ -27,5 +27,21 @@ export default chapter({
         "q-beta-transfer-eigenphase",
       ],
     }),
+    section({
+      title: "Atoms and colour pairs",
+      label: "sec:atoms-and-colour-pairs",
+      blocks: [
+        "atomic-lp-stability-dressing",
+        "color-pairing-binding",
+      ],
+    }),
+    section({
+      title: "Dipole resonances and neutron stars",
+      label: "sec:dipole-resonances-and-neutron-stars",
+      blocks: [
+        "giant-dipole-resonances",
+        "neutron-stars-five-equations",
+      ],
+    }),
   ],
 });

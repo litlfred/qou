@@ -1,6 +1,6 @@
 This section uses [*Braids and Knots*](#meqou-foundations:chap:path-integrals-braiding), [*The Mass Endomorphism*](#meqou-geometry-and-mass:chap:mass-endomorphism), [*Particles*](#chap:particles-defined) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
-This section asks which constraints the discrete symmetries $C$, $P$, $T$ impose on the mass of the atomic braid of [the previous section](#sec:atomic-braid-mass-foundations), and how the bar involution $q \mapsto q^{-1}$ acts on binding.
+This section asks which constraints the discrete symmetries $C$, $P$, $T$ impose on the mass of the [atomic braid](#def:atomic-braid), and how the bar involution $q \mapsto q^{-1}$ acts on binding.
 
 [The qCPT proposition](#meqou-foundations:prop:hecke-braid-inversion-markov-trace-law) proves that charge conjugation, parity and time reversal preserve the :refterm[Markov trace]{#meqou-annexes:markov-trace} with $q$ exchanged for $q^{-1}$; [the mirror proposition](#meqou-foundations:prop:braid-crossing-mirror-markov-shift) gives the mirror law of the braid diagram; and [the fold proposition](#meqou-foundations:prop:hecke-diagram-fold-half-twist) proves that the diagram fold is conjugation by the half twist. The fold cannot go further and stand in for parity: it keeps each letter's two eigenvalue lines, where parity exchanges them ([the fold is not parity](#prop:type-b-fold-not-parity)).
 
