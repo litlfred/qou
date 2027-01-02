@@ -14,15 +14,15 @@
   "kind": "remark",
   "title": "Topology of the confinement locus $\\Omega(P)$",
   "uses": [
-    "papers/speculative-open-problems/blocks/prop-confinement-phase-stratification"
+    "papers/speculative-open-problems/blocks/prop-confinement-phase-stratification",
+    "papers/meqou-standard-model/blocks/prop-confinement-sdp"
   ],
   "interprets": "papers/speculative-open-problems/blocks/prop-confinement-phase-stratification",
   "tags": [
     "confinement",
     "phase",
     "topology",
-    "connected-components",
-    "regime-switch"
+    "connected-components"
   ],
   "text": "confinement-phase-stratification-interpretation.md",
   "provenance": "authored"

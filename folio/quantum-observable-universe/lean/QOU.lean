@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.MaurerCartanInstanton
 import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
@@ -3416,6 +3417,8 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
+import QOU.BringsSurface.TriangleSubgroups
+import QOU.BringsSurface.ThirtyStrands
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
@@ -3582,6 +3585,7 @@ import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge
+import QOU.BringsSurface.GenusFromTheBraidClock
 import QOU.BringsSurface.GramConeMismatch
 import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
@@ -4757,12 +4761,14 @@ import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
+import QOU.Electromagnetism.GenusFourRibbon
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
+import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
@@ -5846,6 +5852,7 @@ import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
 import QOU.Nuclear.SmallestMissingPremises
+import QOU.Nuclear.OneNucleonOperatorCandidates
 import QOU.Nuclear.StarHomogenisationPairChoice
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
@@ -5890,6 +5897,7 @@ import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondPairsStrands
+import QOU.Nuclear.BondsCountPairs
 import QOU.Nuclear.BondShareClosedStrands
 import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
@@ -6002,7 +6010,10 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.ExchangeGyrator
+import QOU.Nuclear.SpinIsospinBond
 import QOU.Nuclear.NetworkPrefersSwaps
+import QOU.Nuclear.OppositeCrossings
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
@@ -7157,20 +7168,24 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DualNetworks
 import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
+import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
 import QOU.Electromagnetism.NetworkScale
 import QOU.Electromagnetism.VacuumLoop
+import QOU.Electromagnetism.PairsOfLetters
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
+import QOU.StandardModel.NeutrinoFramingFree
 import QOU.StandardModel.NeutrinoFromStrands
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
@@ -16380,6 +16395,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
+import QOU.Transcendental.Observations.StarPlaquetteResistance
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral
@@ -19191,3 +19207,32 @@ import QOU.Nuclear.NucleonSplitSignEveryItem
 import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Observations.BohrKineticEveryItem
+import QOU.StandardModel.NeutrinoOctantSign
+
+-- Stale Lean Cleanup Train 23 (#21501 Wave 6 — 20 clean non-Transcendental modules)
+import BraidKnotOctonion.AssemblyProjector
+import BraidKnotOctonion.BraidTraceNeverZeroEveryItem
+import BraidKnotOctonion.CentralProjections
+import BraidKnotOctonion.ColourPointEveryItem
+import BraidKnotOctonion.CrossingGradedMassEveryItem
+import BraidKnotOctonion.HeckeContentCasimir
+import BraidKnotOctonion.HeckeExtremalBlocks
+import BraidKnotOctonion.HookContentTelescopeEveryItem
+import BraidKnotOctonion.MarkovLocality
+import BraidKnotOctonion.MurphyRestrictedOrders
+import BraidKnotOctonion.MurphySimpleEveryItem
+import BraidKnotOctonion.NoVolumeMassEveryItem
+import BraidKnotOctonion.SlNFramingEveryItem
+import HeckeTemperleyLieb.CycleHolonomy
+import HeckeTemperleyLieb.HeckeAnyRing
+import HeckeTemperleyLieb.TruncatedRootSummary
+import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
+import QOU.FluidDynamics.TowerPressureEveryItem
+import QOU.MassTheory.DominantBlocksEveryItem
+import QOU.MassTheory.StaircaseShellEveryItem
+
+-- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
+import QOU.StandardModel.SpinOneEmBetaNoGo
+import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
+import QOU.StandardModel.PhotonCurvatureGram
+import QOU.StandardModel.ElectronVertexCollapse

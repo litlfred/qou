@@ -5,8 +5,7 @@ import Mathlib.CategoryTheory.Category.Basic
 # Confinement Category
 
 The category `Conf` has confined particles as objects and
-{unfolding, folding, dressing} as morphisms. The Markov trace
-extends to a functor `tr_M : Conf → R_q`.
+{unfolding, folding, dressing} as morphisms.
 
 ## Design — list-based morphisms (Pattern 4 / no axioms)
 
@@ -24,7 +23,6 @@ need for them.
 
 - [def:confinement-category]
 - [def:confined-particle]
-- [prop:level-sufficiency]
 - [maclane1971] https://doi.org/10.1007/978-1-4757-4721-8 (Ch I)
 -/
 

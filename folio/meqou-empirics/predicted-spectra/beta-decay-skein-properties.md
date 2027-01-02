@@ -11,7 +11,7 @@ The crossing type at each generator $\sigma_i$ depends on the quark flavours of 
 
 **The $T_{3,5}$ weak vertex**
 
-That the torus knot $T_{3,5}$ mediates beta decay is an assumption of [the definition](#meqou-standard-model:def:beta-decay-skein). Its braid word in $B_3$ is:
+That the torus knot $T_{3,5}$ is the vertex of beta decay is an assumption of [the definition](#meqou-standard-model:def:beta-decay-skein). Its braid word in $B_3$ is:
 
 $$
   \beta_{T_{3,5}} =  (\sigma_1 \sigma_2)^5

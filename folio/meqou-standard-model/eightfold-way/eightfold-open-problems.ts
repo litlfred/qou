@@ -31,6 +31,7 @@ export default remark({
     "prop:color-su3-from-g2",
     "prop:fano-symmetries-lift-to-octonions",
     "prop:octahedral-quartic-pencil",
+    "prop:four-homogeneous-nearly-kahler-models",
     "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "rem:flavor-charge-assignments",
     "meqou-foundations:prop:quantum-group-weight-multiplicities",
