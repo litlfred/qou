@@ -2,14 +2,14 @@
 # qou-sdx5
 $schema: bean/1.0.0
 title: 'Drain non-exact saddle exposition (Lean docs, paper) and compute root finders'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-27T11:40:00Z
+updated_at: 2027-01-02T00:50:00Z
 parent: qou-sdx0
 ---
 
@@ -40,3 +40,5 @@ On main 3 scopes: Lean 6 files / 26 hits, paper 6 / 6, compute 21 / 60. Working 
 
 ## 2026-12-27 11:40Z PR #20549 (issue #20548)
 Tooling-only: 17 compute files excluded with checkable reasons (Kashaev discrete argmax proved in Lean, import name of a solver already on certified quartic roots, route36 crossing = real root of r^5-r^3+1, finite-set extrema, measured-data inverses, comments). Compute 21/60 -> 4/9. Paper gate was red on main (N28 row, ratios at q0, not a saddle) -> green. Baseline locks earlier drains (compute 54 -> 4 files, paper 6 -> 5). Remaining genuine: koide whitehead Dehn-filling Newton, v3_from_borel_poles Pade poles, two files in open PRs #20017/#15875; Lean 6 files/26 hits and paper 5 files still open. Bean stays open.
+
+## 2027-01-02 00:50Z PR #20549 salvaged into main by Merge Train 18l (3f7a9cebd0, 15 non-saddle compute exclusions); PR closed. Claim released (in-progress -> todo). Still open: remaining genuine compute hits, Lean 6 files, paper 5 files.
