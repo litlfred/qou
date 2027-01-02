@@ -8,7 +8,7 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "meqou-foundations:def:skein-two-q-adic-valuation",
   ],
   tags: ["collatz", "contact-boundary", "valuation", "orbit-average"],

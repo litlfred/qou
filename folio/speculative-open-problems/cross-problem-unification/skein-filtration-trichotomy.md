@@ -1,8 +1,8 @@
-Three speculative reformulations—[$q$-Collatz convergence](#conj:q-collatz), [the skein P-versus-NP boundary](#conj:p-vs-np-boundary) ([obstruction form](#conj:qou-p-neq-np)), and $q$-Navier--Stokes vortex complexity—can be phrased as predicates on an abstract length-filtered observation system $(X, T, \ell, \mathrm{obs})$:
+Three questions—[$q$-Collatz convergence](#meqou-foundations:thm:q-affine-convergence), which is a theorem, [the skein P-versus-NP boundary](#conj:p-vs-np-boundary) ([obstruction form](#conj:qou-p-neq-np)), and $q$-Navier--Stokes vortex complexity—can be phrased as predicates on an abstract length-filtered observation system $(X, T, \ell, \mathrm{obs})$:
 
 | Reformulation | Predicate on the length filtration $\ell$ along $T$-orbits |
 | --- | --- |
-| [$q$-Collatz](#conj:q-collatz) | Does every domain-stable orbit reach a finite periodic attractor? |
+| [$q$-Collatz](#meqou-foundations:thm:q-affine-convergence) | Does every domain-stable orbit reach a finite periodic attractor? (Yes.) |
 | [P versus NP boundary](#conj:p-vs-np-boundary) | Is $\mathrm{obs}$ computable within a polynomial $\ell$-budget? |
 | $q$-Navier--Stokes | Does $\ell$ remain bounded along forward trajectories? |
 

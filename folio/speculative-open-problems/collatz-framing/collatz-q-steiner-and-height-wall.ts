@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:collatz-q-steiner-and-height-wall",
   title: "Laurent cycle classification versus the classical $q = 1$ balanced Steiner band",
-  interprets: "conj:q-collatz",
+  interprets: "meqou-foundations:thm:q-affine-convergence",
   lean: {
     ref: "qou:QOU.Observations.collatz_cycle_classification",
     validation: "leanok",
@@ -16,7 +16,7 @@ export default remark({
     },
   ],
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "rem:collatz-eisenstein-backward-tree",
     "meqou-foundations:prop:q-affine-balanced-holonomy",
   ],

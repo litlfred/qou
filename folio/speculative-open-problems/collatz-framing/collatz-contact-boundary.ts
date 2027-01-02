@@ -4,7 +4,7 @@ export default remark({
   label: "rem:collatz-contact-boundary",
   title: "The contact threshold $2$ fails on the attractor of $q$-Collatz",
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "def:collatz-contact-boundary",
     "meqou-foundations:def:skein-two-q-adic-valuation",
     "meqou-foundations:def:reeb-bundle",

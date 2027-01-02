@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:collatz-vtwo-dinf-refutation",
   title: "Structural refutation of $[2]_q$-adic valuation descent on $D_\\infty$",
-  interprets: "conj:q-collatz",
+  interprets: "meqou-foundations:thm:q-affine-convergence",
   lean: {
     ref: "qou:QOU.Observations.collatz_vtwo_dinf_refutation",
     validation: "leanok",
@@ -16,7 +16,7 @@ export default remark({
     },
   ],
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "def:collatz-contact-boundary",
     "meqou-foundations:def:skein-two-q-adic-valuation",
   ],

@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:collatz-surreal-bound",
   title: "Surreal $\\omega$-order analogy for Collatz, with its orbit-termination conclusion withdrawn",
-  interprets: "conj:q-collatz",
+  interprets: "meqou-foundations:thm:q-affine-convergence",
   uses: [
     "sec:collatz-intro",
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "meqou-foundations:prop:q-affine-balanced-holonomy",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",

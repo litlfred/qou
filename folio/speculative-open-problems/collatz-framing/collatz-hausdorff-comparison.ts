@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:collatz-hausdorff-comparison",
   title: "Heuristic comparison between the Hausdorff recurrence and real-$q$ Collatz step ratios",
-  interprets: "conj:q-collatz",
+  interprets: "meqou-foundations:thm:q-affine-convergence",
   uses: [
     "sec:collatz-intro",
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "rem:collatz-contact-boundary",
     "meqou-geometry-and-mass:rem:hausdorff-dimension-recurrence",
     "meqou-geometry-and-mass:def:operational-entropy",

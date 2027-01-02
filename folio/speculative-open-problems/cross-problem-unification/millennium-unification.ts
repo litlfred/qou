@@ -11,7 +11,7 @@ export default remark({
     "rem:bsd-surreal-bound",
     "rem:yang-mills-surreal-bound",
     "conj:classical-riemann-hypothesis",
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "conj:p-vs-np-qou",
     "conj:q-birch-swinnerton-dyer",
     "conj:yang-mills-mass-gap",

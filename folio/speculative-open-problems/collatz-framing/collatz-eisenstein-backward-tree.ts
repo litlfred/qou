@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:collatz-eisenstein-backward-tree",
   title: "Cube-root Eisenstein norms and exclusion of chained odd preimages in the backward tree",
-  interprets: "conj:q-collatz",
+  interprets: "meqou-foundations:thm:q-affine-convergence",
   lean: {
     ref: "qou:QOU.Observations.collatz_eisenstein_norm",
     validation: "leanok",
@@ -16,7 +16,7 @@ export default remark({
     },
   ],
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "rem:collatz-vtwo-dinf-refutation",
   ],
   tags: ["collatz", "eisenstein-integers", "backward-tree", "cyclotomic", "rung-1a"],

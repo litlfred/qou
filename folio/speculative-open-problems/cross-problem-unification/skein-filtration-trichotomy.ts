@@ -9,7 +9,7 @@ export default remark({
     validation: "leanok",
   },
   uses: [
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "conj:qou-p-neq-np",
     "conj:p-vs-np-boundary",
     "meqou-standard-model:def:computational-horizon",

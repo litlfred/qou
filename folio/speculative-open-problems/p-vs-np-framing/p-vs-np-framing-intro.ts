@@ -5,7 +5,7 @@ export default introduction({
   uses: [
     "rem:graded-godel-consistency-reflection",
     "rem:lacunary-qseries-logical-bridge",
-    "conj:q-collatz",
+    "meqou-foundations:thm:q-affine-convergence",
     "meqou-geometry-and-mass:prop:block-rigidity",
     "meqou-standard-model:prop:bounded-width-trace-cost",
     "meqou-geometry-and-mass:prop:jvw-tractable-orders",
