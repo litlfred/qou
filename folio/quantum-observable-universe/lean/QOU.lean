@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.MaurerCartanInstanton
 import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
