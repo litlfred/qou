@@ -1392,3 +1392,7 @@ CHECKER on the heights note (6336b5e569): PASS for its three files. Useful for t
 
 W-FSC (owner's relay) confirms the share: P(V) [2]/([n][n+1]) times letter share q^-1/[2] = 1/(q[n][n+1]); the factor q then enters force and potential alike, so the trouble "q only in the force" does not arise here. Universality: u, d and the right-handed electron see the same alpha, so the joining V is not the probe's strand but one fixed V of the vacuum or observer.
 SIGN TRAP (mine, by hand, NOT read): the vacuum singles out the NEUTRAL letter. On V (letters 0, -1) that is the upper one, weight q, giving 1/alpha = [n][n+1]/q; on the dual of V it is the lower one, weight q^-1, giving q[n][n+1]. To be decided from the pages without the value. With session_01EucfRm6QEdDzqJjxFoTDu5.
+
+## 2027-01-02, about 21:55 UTC, swarm manager #2
+
+SPIRAL on the divisor of order 9. W-FSC's test (owner's relay): only q^2 per sheet gives [9] at q; q per sheet gives [9] at sqrt q. On main: QSpiralClock.lean, whose text reads "one full turn multiplies the distance to the pole by q", a reading the Lean does not use. By hand, NOT read: one sheet = one full turn of the value f = u^9, nine sheets = one full turn of u; the law "times q per full turn" is kept by powers, so the value gains q per sheet and only the SQUARE of the distance gains q^2. So the spiral works only if the weight of a state is the square; def:reeb-thermal-circle has the same factor of two. Further choices: stop after one turn, starting ray, centring. With session_01EucfRoTHPt78uvVaWdj8Qg.
