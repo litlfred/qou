@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:43:44Z
+updated_at: 2027-01-02T11:49:50Z
 parent: qou-x2v3
 ---
 
@@ -458,3 +458,7 @@ Open: nine equal strands, why the chain order, which process reads the coefficie
 - FACTOR q, possible reason found by the checker: with the book's star structure on the dual side (prop:oq-su2-star-bialgebra) E* = q^-1 F K, so E*E on weight 0 is q[k][k+1], one q. Hand check by swarm manager agrees. Independent verification asked of session_01EucfRpmx5vQ5s5BZrP4uTV; open: sign convention (q or 1/q), scale of E, level 9, charge 2. Not to be carded before that.
 - Share of one pair: uses the trace tau(s_w) = delta; with the Markov trace the value is [N+2]/([N][2]^2).
 - Electric charge of a body does not depend on its inside: proved in #22845 head c3e937c2c3, checker asked. Assumption about the probe: at long distance only the charge-symmetry part of a full turn is left.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 10 (#22803, 9630c90b3b0 and c4596932d38). 2-3 move, twisted Dirac: W and tr D^4 are not invariant even at flat. The torsion combination is invariant at flat (1/2 log 5 on both complexes). A turn phi on the new edge changes T by a function of phi alone (about 0.18(2-2cos phi)), but that function depends on the cell-base rule, which the book lacks. Lean LegsKoszulSimplex: CAR legs give D^2 = n, d^2 = dd^2 = 0, charges are grading weights, potential twist, exterior-algebra model, abelian Bianchi and Stokes around the new edge. The simplex Dirac is not prop:koszul-dirac (n against <N>); they agree on the multilinear part only.
