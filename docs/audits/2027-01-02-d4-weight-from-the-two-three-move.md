@@ -71,3 +71,60 @@ connection. No measured number is used, and nothing about q is derived.
 
 **Overall:** candidate 1 gives an exact no (the 2-3 move with a turn forces b = 0). Candidate 2 gives no
 number (d = 3; marginal in d = 4). Candidate 3 is open.
+
+## 5. The summed case (state sum), as asked by the swarm manager
+
+In a state sum one sums over the turn of the new inner edge and asks for invariance for every turn of the
+old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴, with cells.
+
+- **Old edges flat: proved exactly here.** From the table of §2,
+  Z₃/Z₂ = e^{−24a}·(1/2π)∫ e^{−b(144 + 36(2 − 2cos φ))} dφ = e^{−24a − 216b}·I₀(72b), where I₀ is the
+  modified Bessel function. Invariance is the single equation
+  24a + 216b = ln I₀(72b). That is one relation between a and b, satisfied along a curve, so it does **not**
+  fix a ratio b/a. At b = 0 it gives a = 0.
+- **Old edges turned: not computed here.** The general statement needed is that a local weight invariant
+  under all Pachner moves, for every boundary holonomy, defines a topological invariant. **Held source:**
+  Barrett–Westbury, *Invariants of piecewise-linear 3-manifolds* (library `s0002-9947-96-01660-1`,
+  page 1): a state sum on a triangulation that is invariant under the moves on triangulations defines an
+  invariant of the piecewise-linear 3-manifold.
+- **My step, not in that source:** such an invariant depends only on the manifold (and on boundary data),
+  not on a metric or a distance. So a Pachner-invariant state sum has no local degrees of freedom: no
+  massless photon, and no 1/r between two charges. This matches the swarm manager's expectation, and it
+  agrees with the Chern–Simons-type result of `charge-in-the-dirac-clock` §5.
+- **Scope of what is proved here:** U(1), compact, 3-cells, the one 2-3 move, old edges flat. Beyond that it
+  is known (Barrett–Westbury for the invariance; the absence of local degrees of freedom is my reading) and
+  not proved here. **So this principle is not only silent about K: in its invariant form it is
+  incompatible with a Coulomb force.**
+
+## 6. Candidate 3, electric–magnetic duality
+
+- For compact U(1) in four dimensions, duality exchanges e and the monopole charge g, with Dirac's
+  condition eg = 2πn (ħ = c = 1, Heaviside–Lorentz units). The self-dual point e = g at n = 1 gives e² = 2π,
+  so **α = e²/(4π) = 1/2**. In Gaussian units (eg = n/2, α = e²) it is also 1/2, so the value does not
+  depend on the unit convention. It is exact for the Villain form of the lattice action, and approximate
+  for the Wilson form.
+- It is a fixed number with no choice in it, and it does not vanish as q → 1. **One comparison, allowed now:
+  1/2 against the measured 1/137, a factor of about 68.5 apart.** So the self-dual point is not the
+  electron's coupling.
+- What this excludes is only one reading: "the vacuum sits at the self-dual point". It says nothing about a
+  coupling away from that point. Nothing here involves q.
+
+## 7. Closing table
+
+| Principle | What it fixes | Why it does not give K |
+|---|---|---|
+| Invariance under the 2-3 move, fixed turns (§3) | b = 0 | It removes the curvature term instead of fixing it. |
+| Invariance under the 2-3 move, flat connection only (§3) | b/a = −1/6 (with cells) | Depends on counting cells; negative; fails at any turn. |
+| Invariance under the 2-3 move, summed (§5) | one relation 24a + 216b = ln I₀(72b) | A curve, not a number. In invariant form, topological: no local degrees of freedom, no 1/r. |
+| Refinement fixed point (§4) | nothing in d = 3 (needs a length); any β in d = 4 (marginal) | Classical refinement selects no value. |
+| Electric–magnetic duality, self-dual point (§6) | α = 1/2 | A fixed number, but not the electron's; it excludes only "vacuum at the self-dual point". |
+| Meeting time of two charges (clock note) | 2kxy, with k given by the S1 clause | No page turns a meeting into a duration or an energy. |
+| Tie of the L-connection to the meeting (clock note §5) | a Chern–Simons-type level | Linking phases only, no 1/r. |
+
+**Plainly: after these, I know of no candidate principle in the book that fixes K.** Two I can add, neither
+on a page:
+- (i) a renormalisation-group condition, which needs the quantum running, and the book defines none on
+  cells;
+- (ii) an anomaly or index condition tying K to the matter content. That has the trace-over-matter form of
+  the coupling note, whose premise "strength = constant/B" was withdrawn.
+Both would be new statements, not derivations from the pages.
