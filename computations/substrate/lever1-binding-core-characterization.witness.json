@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-15T23:02:56.303241+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T14:11:52.556907+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "noncyclotomic_cores_m6_to_m11_are_palindromic_and_positive_at_q1",
@@ -25,8 +25,8 @@
   "durationMs": 0,
   "computation": "lever1-binding-core-characterization",
   "scriptFile": "lever1_binding_core_characterization.py",
-  "scriptHash": "274dec090dbc",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "0698d59a55da",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

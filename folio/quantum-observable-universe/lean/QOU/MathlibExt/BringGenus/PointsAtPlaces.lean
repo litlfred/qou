@@ -76,7 +76,7 @@ theorem point_data {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0) 
     rw [he, h0]; funext i; simp [bl])
   rw [he] at hB h
   have hall := eigen_ne_zero hζ h30 hB he0 hne h
-  obtain ⟨c, b, hc0, hc1, hc2, hb0, hb, hcb⟩ := model_point hζ h30 hB hall
+  obtain ⟨c, b, hc0, hc1, hc2, hb0, hb, hcb⟩ := model_point hζ h30 hB (hall 0).isUnit (hall 1).isUnit (hall 2)
   refine ⟨c, b, e 0, hc0, hc1, hc2, hb0, hall 0, hb, fun i => ?_, hcb⟩
   rw [congrFun he i]
   simp only [bl]

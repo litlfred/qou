@@ -32,7 +32,7 @@ supplies the genericity.
 
 ## Base ring (§7c)
 
-Generic `[Field F]` — `schurPrincipal` is a quotient.  No ordering, no `ℝ`.
+Generic `[CommRing F]` with explicit `IsUnit` hypotheses on inverted denominators.  No ordering, no `ℝ`.
 
 LaTeX label: `thm:schur-principal-branching`
 -/
@@ -48,7 +48,7 @@ theorem prod_offset_eq_prod_Ico {M : Type*} [CommMonoid M] (r : ℕ) (g : ℕ �
       = ∏ i ∈ Finset.range r, ∏ j ∈ Finset.Ico (i + 1) r, g i j :=
   Finset.prod_congr rfl fun _ _ => (Finset.prod_Ico_eq_prod_range _ _ _).symm
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- `P_μ = ∏_{i<j<r} (1 − Q^{β_i − β_j})`. -/
 noncomputable def betaPairProd (Q : F) (r : ℕ) (μ : YoungDiagram) : F :=
@@ -66,7 +66,7 @@ noncomputable def rowColProd (Q : F) (r a : ℕ) (μ : YoungDiagram) : F :=
 /-- The closed form, in interval indexing. -/
 theorem schurPrincipal_mul_levelConst (Q : F) {r : ℕ} {μ : YoungDiagram}
     (hr : μ.colLen 0 ≤ r)
-    (hD : (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0) :
+    (hD : ∀ c ∈ μ.cells, IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) :
     QOU.QBeta.WenzlWeight.schurPrincipal r Q μ * levelConst Q r
       = Q ^ QOU.QBeta.WenzlWeight.nPart μ * betaPairProd Q r μ := by
   rw [levelConst, betaPairProd, ← prod_offset_eq_prod_Ico]
@@ -96,9 +96,9 @@ with `∏_{j ≠ a}(Q·x_a − x_j)/(x_a − x_j)` at `x_i = Q^{β_i}` — the h
 theorem schurPrincipal_addCell_mul (Q : F) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
     (hs : IsAddableCell μ s) (ha : s.1 < r)
     (hrμ : μ.colLen 0 ≤ r) (hrν : (addCell μ s hs).colLen 0 ≤ r)
-    (hDμ : (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0)
-    (hDν : (∏ c ∈ (addCell μ s hs).cells,
-      (1 - Q ^ QOU.QBeta.WenzlWeight.hook (addCell μ s hs) c)) ≠ 0) :
+    (hDμ : ∀ c ∈ μ.cells, IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c))
+    (hDν : ∀ c ∈ (addCell μ s hs).cells,
+      IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook (addCell μ s hs) c)) :
     QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs) * levelConst Q r
         * rowColProd Q r s.1 μ
       = Q ^ s.1 * rowColProd Q r s.1 (addCell μ s hs)
@@ -122,16 +122,19 @@ theorem schurPrincipal_addCell_mul (Q : F) {r : ℕ} {μ : YoungDiagram} {s : �
 
 /-- **The `q`-ratio is `Q^a` times the row-column ratio.**
 
-`∏_{j ≠ a} (Q·x_a − x_j)/(x_a − x_j) = Q^a · (row·col)_ν / (row·col)_μ`,  `x_i = Q^{β_i}`.
+`∏_{j ≠ a} (Q·x_a − x_j) · (x_a − x_j)⁻¹ = Q^a · (row·col)_ν · (row·col)_μ⁻¹`,  `x_i = Q^{β_i}`.
 
-Unconditional beyond `Q ≠ 0`: a product of quotients is the quotient of the products in any field,
-and the two `QRatioBetaFactors` lemmas supply the factorwise identity — `j > a` exactly, `j < a`
-with one `Q`.  The `a` copies of `Q` from the rows above are what becomes `Q^a`. -/
-theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
-    (hs : IsAddableCell μ s) (ha : s.1 < r) :
+Over any commutative ring where `Q` and the row-column denominator factors are units, the two
+`QRatioBetaFactors` lemmas supply the factorwise identity — `j > a` exactly, `j < a` with one `Q`.
+The `a` copies of `Q` from the rows above are what becomes `Q^a`. -/
+theorem qratio_prod_eq_rowColProd (Q : F) (hQ : IsUnit Q) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
+    (hs : IsAddableCell μ s) (ha : s.1 < r)
+    (hdownU : ∀ j ∈ Finset.Ico (s.1 + 1) r, IsUnit (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+    (hupU : ∀ j ∈ Finset.range s.1, IsUnit (1 - Q ^ (betaR r μ j - betaR r μ s.1))) :
     (∏ j ∈ (Finset.range r).erase s.1,
-        (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
-      = Q ^ s.1 * (rowColProd Q r s.1 (addCell μ s hs) / rowColProd Q r s.1 μ) := by
+        (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+          * Ring.inverse (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
+      = Q ^ s.1 * (rowColProd Q r s.1 (addCell μ s hs) * Ring.inverse (rowColProd Q r s.1 μ)) := by
   have hνa : betaR r (addCell μ s hs) s.1 = betaR r μ s.1 + 1 := by
     rw [betaR_addCell hs, if_pos rfl]
   have hνj : ∀ j, j ≠ s.1 → betaR r (addCell μ s hs) j = betaR r μ j := fun j hj => by
@@ -139,61 +142,91 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
   rw [VandermondeUpdateRatio.prod_erase_range_split r s.1 ha]
   -- rows above `a`: one `Q` each
   have hup : ∀ j ∈ Finset.range s.1,
-      (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+      (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+        * Ring.inverse (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
         = Q * ((1 - Q ^ (betaR r (addCell μ s hs) j - betaR r (addCell μ s hs) s.1))
-            / (1 - Q ^ (betaR r μ j - betaR r μ s.1))) := by
+            * Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1))) := by
     intro j hj
     rw [Finset.mem_range] at hj
-    have h := qratio_factor_upper Q hQ.isUnit _ _ (betaR_lt (μ := μ) hj ha)
-    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+    have h := qratio_factor_upper Q hQ _ _ (betaR_lt (μ := μ) hj ha)
     rw [h, hνa, hνj j (by omega), Nat.sub_sub]
   -- rows below `a`: exact
   have hdown : ∀ j ∈ Finset.Ico (s.1 + 1) r,
-      (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+      (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+        * Ring.inverse (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
         = (1 - Q ^ (betaR r (addCell μ s hs) s.1 - betaR r (addCell μ s hs) j))
-            / (1 - Q ^ (betaR r μ s.1 - betaR r μ j)) := by
+            * Ring.inverse (1 - Q ^ (betaR r μ s.1 - betaR r μ j)) := by
     intro j hj
     rw [Finset.mem_Ico] at hj
-    have h := qratio_factor_lower Q hQ.isUnit _ _ (le_of_lt (betaR_lt (μ := μ) (show s.1 < j by omega) hj.2))
-    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+    have h := qratio_factor_lower Q hQ _ _ (le_of_lt (betaR_lt (μ := μ) (show s.1 < j by omega) hj.2))
     rw [h, hνa, hνj j (by omega)]
+  have hrc_inv :
+      (∏ j ∈ Finset.Ico (s.1 + 1) r, Ring.inverse (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+        * (∏ j ∈ Finset.range s.1, Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1)))
+      = Ring.inverse (rowColProd Q r s.1 μ) := by
+    have hP1 : IsUnit (∏ j ∈ Finset.Ico (s.1 + 1) r, (1 - Q ^ (betaR r μ s.1 - betaR r μ j))) :=
+      Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one hdownU
+    have hP2 : IsUnit (∏ j ∈ Finset.range s.1, (1 - Q ^ (betaR r μ j - betaR r μ s.1))) :=
+      Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one hupU
+    have hRCU : IsUnit (rowColProd Q r s.1 μ) := hP1.mul hP2
+    have h1 : (∏ j ∈ Finset.Ico (s.1 + 1) r, (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+        * (∏ j ∈ Finset.Ico (s.1 + 1) r, Ring.inverse (1 - Q ^ (betaR r μ s.1 - betaR r μ j))) = 1 := by
+      rw [← Finset.prod_mul_distrib]
+      exact Finset.prod_eq_one fun j hj => Ring.mul_inverse_cancel _ (hdownU j hj)
+    have h2 : (∏ j ∈ Finset.range s.1, (1 - Q ^ (betaR r μ j - betaR r μ s.1)))
+        * (∏ j ∈ Finset.range s.1, Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1))) = 1 := by
+      rw [← Finset.prod_mul_distrib]
+      exact Finset.prod_eq_one fun j hj => Ring.mul_inverse_cancel _ (hupU j hj)
+    have hmul : rowColProd Q r s.1 μ *
+        ((∏ j ∈ Finset.Ico (s.1 + 1) r, Ring.inverse (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+          * (∏ j ∈ Finset.range s.1, Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1)))) = 1 := by
+      rw [rowColProd]
+      linear_combination
+        ((∏ j ∈ Finset.range s.1, (1 - Q ^ (betaR r μ j - betaR r μ s.1)))
+          * (∏ j ∈ Finset.range s.1, Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1)))) * h1
+        + h2
+    have e := Ring.inverse_mul_cancel _ hRCU
+    linear_combination Ring.inverse (rowColProd Q r s.1 μ) * hmul
+      - ((∏ j ∈ Finset.Ico (s.1 + 1) r, Ring.inverse (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+        * (∏ j ∈ Finset.range s.1, Ring.inverse (1 - Q ^ (betaR r μ j - betaR r μ s.1)))) * e
   rw [Finset.prod_congr rfl hup, Finset.prod_congr rfl hdown, Finset.prod_mul_distrib,
-    Finset.prod_const, Finset.card_range, Finset.prod_div_distrib, Finset.prod_div_distrib,
-    rowColProd, rowColProd]
+    Finset.prod_const, Finset.card_range, Finset.prod_mul_distrib, Finset.prod_mul_distrib,
+    ← hrc_inv, rowColProd]
   ring
 
 /-- **The box-addition ratio, in quotient form — the branching hypothesis itself.**
 
-`s_{μ+□ at row a}(1,…,Q^{r−1}) = (∏_{j ≠ a} (Q·x_a − x_j)/(x_a − x_j)) · s_μ(1,…,Q^{r−1})`,
+`s_{μ+□ at row a}(1,…,Q^{r−1}) = (∏_{j ≠ a} (Q·x_a − x_j) · (x_a − x_j)⁻¹) · s_μ(1,…,Q^{r−1})`,
 `x_i = Q^{β_i}`.
 
 This is `hw` of `LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling` for `schurPrincipal`, so with it
-`∑_a s_{μ+□ at a} = [r]_Q · s_μ` — general-`r` branching for the corpus weight.
-
-The two extra hypotheses over the cross-multiplied form are the price of dividing: `levelConst` and
-the row-column product must be invertible.  Both are products of `1 − Q^k` at nonzero `k` (the
-β-numbers are distinct by `betaR_lt`), so both hold under the same root-of-unity genericity that
-`schurPrincipal_eq_zero_iff` already assumes. -/
-theorem schurPrincipal_addCell_eq (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
+`∑_a s_{μ+□ at a} = [r]_Q · s_μ` — general-`r` branching for the corpus weight. -/
+theorem schurPrincipal_addCell_eq (Q : F) (hQ : IsUnit Q) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
     (hs : IsAddableCell μ s) (ha : s.1 < r)
     (hrμ : μ.colLen 0 ≤ r) (hrν : (addCell μ s hs).colLen 0 ≤ r)
-    (hDμ : (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0)
-    (hDν : (∏ c ∈ (addCell μ s hs).cells,
-      (1 - Q ^ QOU.QBeta.WenzlWeight.hook (addCell μ s hs) c)) ≠ 0)
-    (hC : levelConst Q r ≠ 0) (hRC : rowColProd Q r s.1 μ ≠ 0) :
+    (hDμ : ∀ c ∈ μ.cells, IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c))
+    (hDν : ∀ c ∈ (addCell μ s hs).cells,
+      IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook (addCell μ s hs) c))
+    (hC : IsUnit (levelConst Q r))
+    (hdownU : ∀ j ∈ Finset.Ico (s.1 + 1) r, IsUnit (1 - Q ^ (betaR r μ s.1 - betaR r μ j)))
+    (hupU : ∀ j ∈ Finset.range s.1, IsUnit (1 - Q ^ (betaR r μ j - betaR r μ s.1))) :
     QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs)
       = (∏ j ∈ (Finset.range r).erase s.1,
-          (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
+          (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+            * Ring.inverse (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
         * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
+  have hRC : IsUnit (rowColProd Q r s.1 μ) :=
+    (Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one hdownU).mul
+      (Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one hupU)
   have h := schurPrincipal_addCell_mul Q hs ha hrμ hrν hDμ hDν
   have h' : QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs) * rowColProd Q r s.1 μ
       = Q ^ s.1 * rowColProd Q r s.1 (addCell μ s hs)
         * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
-    refine mul_right_cancel₀ hC ?_
+    refine hC.mul_right_cancel ?_
     linear_combination h
-  rw [qratio_prod_eq_rowColProd Q hQ hs ha, div_eq_mul_inv]
-  linear_combination (rowColProd Q r s.1 μ)⁻¹ * h'
-    - QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs) * mul_inv_cancel₀ hRC
+  rw [qratio_prod_eq_rowColProd Q hQ hs ha hdownU hupU]
+  linear_combination Ring.inverse (rowColProd Q r s.1 μ) * h'
+    - QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs) * Ring.mul_inverse_cancel _ hRC
 
 /-- **A row that cannot take a box contributes nothing.**
 

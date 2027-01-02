@@ -721,10 +721,10 @@
  "allPassed": true,
  "scriptFile": "plancherel_density_u_probe.py",
  "scriptHash": "cd7b972c6397",
- "scriptCommitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
- "commitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
+ "scriptCommitSha": "5cb81725fdb9f9a09204ef25ad09d3126336cf24",
+ "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
  "engine": "python",
- "computedAt": "2026-12-23T13:48:01.665840+00:00",
+ "computedAt": "2027-01-02T13:33:51.746564+00:00",
  "durationMs": 0,
  "q0Anchor": "proton"
 }

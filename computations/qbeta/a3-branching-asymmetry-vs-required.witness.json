@@ -1,7 +1,7 @@
 {
  "computation": "a3-branching-asymmetry-vs-required",
  "scriptFile": "a3_branching_asymmetry_vs_required_probe.py",
- "computedAt": "2026-12-25T15:26:14.550387+00:00",
+ "computedAt": "2027-01-02T14:01:41.754203+00:00",
  "engine": "mpmath mpf (0 free params; structural)",
  "free_parameters": 0,
  "inputs": {
@@ -61,9 +61,9 @@
  "notes": "Honest negative on 'derive s from the branching': the branching cannot; s is transverse.",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "0538cb70d418",
- "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
- "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
+ "scriptHash": "dcbdad3f4934",
+ "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+ "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
  "durationMs": 0,
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

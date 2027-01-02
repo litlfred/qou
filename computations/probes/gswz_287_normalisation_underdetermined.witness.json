@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. A symbolic parameter count on a power series; the substrate modulus never enters and no anchor is imported.",
  "scriptFile": "gswz_287_normalisation_underdetermined_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-xx9f"
  ],
@@ -42,5 +42,9 @@
   "x200_reachable": false,
   "verdict": "NOT RESOLVABLE from the printed source. Three printed coefficients, two parameters, one genuine held-out test (x^2) -- already passed. x^3 is linear in the h^3 coefficient, so it cannot test the model that coefficient was introduced to save: adding the term consumes the evidence that detected the failure. (288)'s x^200 would be a real target but is unreachable, because Phi_1 is printed only to h^3. Stopping rather than fitting, per the standing rule. The arXiv LaTeX source or the unprinted Phi_1 coefficients would reopen it at once."
  },
- "scope": "scope-(a) STOP, not a fit. The queued step was to fit the h^1 and h^3 coefficients of the unprinted normalisation and confirm on x^3. That test does not exist. With h = log(1+x), h^3 first reaches x^3, so x^1 and x^2 are free of the h^3 coefficient while x^3 is LINEAR in it with unit slope -- any printed x^3 is matchable exactly. Three printed coefficients, two parameters, one genuine held-out test, and that test is x^2, which the earlier narrowing already passed at ~6 nontrivial digits. The control is what makes this a finding: under the one-parameter model x^3 IS a genuine test, and it is the test that failed -- so introducing the h^3 term to repair the failure consumes the very coefficient that detected it. That is the over-fitting boundary. (288)'s x^200 coefficient would be a decisive held-out target but is unreachable, because the input Phi_1 series at (282) is printed only to h^3; the limit is the printed INPUT, not the compute. VERDICT: qou-xx9f's remaining item is not resolvable from the printed source. The arXiv LaTeX source, or the unprinted Phi_1 coefficients, would reopen it immediately. Nothing wired."
+ "scope": "scope-(a) STOP, not a fit. The queued step was to fit the h^1 and h^3 coefficients of the unprinted normalisation and confirm on x^3. That test does not exist. With h = log(1+x), h^3 first reaches x^3, so x^1 and x^2 are free of the h^3 coefficient while x^3 is LINEAR in it with unit slope -- any printed x^3 is matchable exactly. Three printed coefficients, two parameters, one genuine held-out test, and that test is x^2, which the earlier narrowing already passed at ~6 nontrivial digits. The control is what makes this a finding: under the one-parameter model x^3 IS a genuine test, and it is the test that failed -- so introducing the h^3 term to repair the failure consumes the very coefficient that detected it. That is the over-fitting boundary. (288)'s x^200 coefficient would be a decisive held-out target but is unreachable, because the input Phi_1 series at (282) is printed only to h^3; the limit is the printed INPUT, not the compute. VERDICT: qou-xx9f's remaining item is not resolvable from the printed source. The arXiv LaTeX source, or the unprinted Phi_1 coefficients, would reopen it immediately. Nothing wired.",
+ "scriptHash": "804d8ce2cdb3",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:38:13.838429+00:00",
+ "durationMs": 0
 }

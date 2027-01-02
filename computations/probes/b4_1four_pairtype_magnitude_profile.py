@@ -186,7 +186,7 @@ def main() -> int:
     wb.save(extra={"auditOnly": True})
 
     print("=== [1⁴] per-pair-type magnitude profiles (type-aware Ursell) ===")
-    print(f"  z={float(z):.6f}  g={float(g):.6f}  E0={float(E0):.4f} MeV")
+    print(f"  z={z:.6f}  g={g:.6f}  E0={E0:.4f} MeV")
     print(f"  AME: b2_pn 2.2246, b3 1.4264, b4 9.2431, B(4He) 28.2957")
     for r in rows:
         if "status" in r:

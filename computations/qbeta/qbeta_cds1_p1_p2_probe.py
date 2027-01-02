@@ -22,7 +22,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
@@ -229,7 +229,7 @@ def main() -> int:
               "PASS" if out[n]["primary_pass"] else "miss")
     print("y needed:", out["y_needed"])
     from qou_substrate.witness import q0_stamped
-    atomic_write_json(Path(__file__).resolve().parent / "qbeta-cds1-p1-p2.witness.json", q0_stamped(out, "proton"), indent=2)
+    atomic_write_json(Path(__file__).resolve().parent / "qbeta-cds1-p1-p2.witness.json", _WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2)
     return 0 if out["allChecksPass"] else 1
 
 

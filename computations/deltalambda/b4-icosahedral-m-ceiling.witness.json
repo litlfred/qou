@@ -3,8 +3,8 @@
   "description": "Ceiling classification of \u03a3(2,3,5) S-matrix objects vs the b\u2084 physicality bound m<1/\u221a5. Primary entries (S_00,S_01,\u03c6\u207b\u00b9) overshoot; only secondary powers fall below and none is forced \u2014 the icosahedral-m lead does not yet supply a forward parameter-free m. scope-(a); no AME fit.",
   "audit_only": true,
   "tier": "structural classification (forward, no fit)",
-  "computedAt": "2026-12-20T21:47:45.168003+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2027-01-02T13:31:21.618877+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "b4_icosahedral_m_ceiling_probe.py",
@@ -93,7 +93,7 @@
     "lead": "docs/audits/2026-07-18-deltalambda-attack-vector-map.md Vector 2 (icosahedral 1/\u221a5 coincidence)",
     "cross_link": "the \u03a3(2,3,5) S-matrix is the keystone object (Frontier B qou-2v7k); both frontiers meet at the fibre\u2192observable archimedean-continuation wall"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

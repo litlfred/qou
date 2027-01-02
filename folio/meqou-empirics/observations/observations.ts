@@ -178,6 +178,8 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-ew-nine-strand-intro",
         "alpha-em-two-loop-bloch-schwinger",
+        "two-loop-coefficient-free",
+        "two-loop-coefficient-free-proof",
         "electroweak-vev-fixed-point",
         "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",

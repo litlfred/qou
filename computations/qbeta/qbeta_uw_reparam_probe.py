@@ -312,14 +312,14 @@ def main() -> None:
         name="v-reconstruction-error-at-q-1p001",
         computed=sp.N(err_v, 10),
         expected=0.0,
-        tolerance=1e-8,
+        tolerance="1e-8",
         source=f"Σ c_k^(v) v^k truncated at order {TAYLOR_ORDER}, reconstruct f(1.001)",
     )
     wb.add_assertion(
         name="w-reconstruction-error-at-q-1p001",
         computed=sp.N(err_w, 10),
         expected=0.0,
-        tolerance=1e-8,
+        tolerance="1e-8",
         source=f"Σ c_k^(w) w^k truncated at order {TAYLOR_ORDER}, reconstruct f(1.001)",
     )
     wb.add_data(
@@ -353,7 +353,10 @@ def main() -> None:
             "verdict_text": verdict_text,
         },
     )
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic Taylor reparameterisation of f(q)=4q/(q+1)^2 in u, v, w around q=1; no q0 calibration pin enters the computation.",
+    })
     print(f"  Witness: {out_path.name}")
 
 

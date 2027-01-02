@@ -1,9 +1,10 @@
 """Prereg 20: A-shape of the odd-even filter; band ratios only. AME2020 comparison only."""
-from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB
 from qou_substrate.witness import q0_stamped
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
+import _path_bridge  # noqa: E402, F401
 import mpmath as mp
 from fractions import Fraction
 from qou_substrate.precision import set_compute_dps
@@ -41,14 +42,13 @@ tgt = {}; Am = {}
 for lo, hi in bands:
     s = [d for a, d in pts if lo <= a <= hi]; tgt[(lo, hi)] = med(s); Am[(lo, hi)] = med([a for a, d in pts if lo <= a <= hi]); 
 
-import math
 obs = {b: tgt[b] for b in bands}; A = {b: int(Am[b]) for b in bands}
 def interp_g(a):
     pts_g = [(28,700),(65,660),(120,450),(200,260)]
-    la = math.log(a)
+    la = mp.log(mp.mpf(a))
     for (a0,g0),(a1,g1) in zip(pts_g, pts_g[1:]+[(400,260)]):
         if a <= a1 or a1 == 400:
-            t = (la-math.log(a0))/(math.log(a1)-math.log(a0)); return mp.e**((1-t)*mp.log(g0)+t*mp.log(g1))
+            t = (la-mp.log(mp.mpf(a0)))/(mp.log(mp.mpf(a1))-mp.log(mp.mpf(a0))); return mp.e**((1-t)*mp.log(g0)+t*mp.log(g1))
 S = {"S1": lambda a: mp.mpf(a)**mp.mpf(-0.5), "S2": lambda a: mp.mpf(a)**(-mp.mpf(1)/3), "S3": lambda a: mp.mpf(1),
      "S4": lambda a: mp.mpf(omega(a))/a, "S5": interp_g}
 ro = [obs[bands[1]]/obs[bands[0]], obs[bands[2]]/obs[bands[0]]]
@@ -57,4 +57,6 @@ for k, f in S.items():
     r = [f(A[bands[1]])/f(A[bands[0]]), f(A[bands[2]])/f(A[bands[0]])]
     dev = [abs(r[i]-ro[i])/ro[i] for i in range(2)]
     res["trials"][k] = {"ratios": [mp.nstr(x,5) for x in r], "rel_dev": [mp.nstr(x,4) for x in dev], "passes": bool(max(dev) <= mp.mpf("0.10"))}
-print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); atomic_write_json(os.path.join(HERE, "ashape.witness.json"), q0_stamped(res, "proton"), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)
+_stamped = q0_stamped(res, "proton")
+_WB.stamp_staleness_metadata(_stamped, script_path=__file__, engine=None)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); atomic_write_json(os.path.join(HERE, "ashape.witness.json"), _stamped, indent=1, ensure_ascii=True, default=_mpf_strict_json_default)

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:05:21.769964+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T14:11:15.045874+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "durationMs": 0,
   "computation": "b-over-m-order-probe",
   "scriptFile": "b_over_m_order_probe.py",
-  "scriptHash": "0c1c993b78a3",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "91e01e5862d9",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

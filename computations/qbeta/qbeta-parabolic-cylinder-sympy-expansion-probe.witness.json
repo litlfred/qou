@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:05:21.279771+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T14:19:00.139227+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "weber_ode_taylor_recurrence_cancels_through_u4_and_c4_matches",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 173,
+  "durationMs": 141,
   "computation": "qbeta-parabolic-cylinder-sympy-expansion-probe",
   "scriptFile": "qbeta_parabolic_cylinder_sympy_expansion_probe.py",
   "scriptHash": "7f2dbc218501",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptCommitSha": "78665acf8583adeeb3b14408fd0a4c23fb3ac8fc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 75,
