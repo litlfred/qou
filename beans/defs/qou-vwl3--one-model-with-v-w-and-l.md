@@ -1419,3 +1419,11 @@ OWNER: "keep pushing on the blow-up and why 9 states". LEAD, computed, NOT read,
 ## 2027-01-02, about 22:55 UTC, swarm manager #2
 
 NINE STATES, second lead, by hand, NOT read, target known. The closed braid with two sheets, x^2 = y^9, genus four: under the cone's own dilation its nine coefficients have the weights 2, 4, ..., 18, one even ladder, [9]. Reason: n points on the observer's sphere P(V) are one state of the strand of n V's. Nine swap points: Sym^9 V, [10]; one point taken away, Sym^8 V, [9]; taking one away is joining with one V. So the two loops of 8 and 9 strands joined by one V (#23039) would be the nine swap points of which the observer holds one. General genus: 2g+1 points, [2g+1][2g+2]. AGAINST: two sheets is a choice, three sheets (T(3,5), ten points) would give [10][11]; Bring has three sheets and twelve points; why a loop runs over these states; why the share is the strength. W-FSC (owner's relay) independently: 3g-3 = 9, 3g-2 = 10, and 3g-3 = 2g+1 only for genus four. With session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-02, about 23:05 UTC, swarm manager #2
+
+#23043 open at 6d9db26414 (session_01EucfRm6QEdDzqJjxFoTDu5, by hand, NOT read); #23039 new head c673eb5766.
+THE LETTER: the pages give q^-1. The Higgs strand H is V with the line charge +y; its neutral letter is the lower one; the trace gives q^-1. A convention of the pages, not a theorem. My trap took the lepton doublet, where it would be q.
+ONE V: a reading. If the strand between the loops is the Higgs value, "one V" and "which letter" are one statement; no page says that the loops join to it.
+STRENGTH: 1/(q[n][n+1]) is the share of a divider (Lean on main, share_difference_eq_product), no light on faces needed. Missing: that the vacuum's 2/Z0 is all n(n+1) wires and one neutral wire is one quantum e^2/h.
+CHOICES IN THIS READING: FOUR (two loops oppositely charged; the state between them is the Higgs value; 8 strands; the share is the strength). The bean's general count of nine choices for the book's formula is unchanged until a page adopts a reading.
