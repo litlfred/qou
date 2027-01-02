@@ -22,7 +22,7 @@ Owner, 2027-01-02, relayed by swarm manager #2:
 3. **`categorical-hamiltonian` loses its closed form.**
    - **What the page does now.** It builds the clock polynomial L_clock(ω) = a₂ω² + a₁ω + a₀ from the degrees in the Reeb contraction and defines H_can = (Π − a₁)²/(4a₂) − a₀. Over an ordered field with a₂ > 0 this equals sup_ω(Πω − L_clock(ω)), attained uniquely. The page also says every energy observable is a projection of H_can.
    - **With c₄ ≠ 0.** L_clock becomes a quartic, a₄ω⁴ + a₃ω³ + a₂ω² + a₁ω + a₀.
-     - The supremum still exists when a₄ > 0 and is +∞ when a₄ < 0.
+     - Over the real numbers (or a real-closed field; over a general ordered field the cubic below may have no root), the supremum exists when a₄ > 0 and is +∞ when a₄ < 0. Here a₄ = κ₄ħ_q⁴τ((ι_ξ∇)⁴), so its sign depends on that trace as well as on κ₄.
      - It is attained at a real root of the cubic Π = L_clock′(ω).
      - The maximiser is unique for every Π exactly when L_clock is convex, i.e. 3a₃² ≤ 8a₂a₄ (with a₄ > 0).
      - There is no closed form like (Π − a₁)²/(4a₂) − a₀.
@@ -44,7 +44,7 @@ Owner, 2027-01-02, relayed by swarm manager #2:
   - What it commits to: two named free numbers, and a decision about N73 (point 1).
 - **Option 2 (smaller).**
   - What it means: leave the action as it is. Correct only the pages that claim a Yang–Mills term the action does not have, and point to item 5 of `thm:generic-qou-completeness` (the a₄ term of the spectral action of the finite triple) as the place where a Yang–Mills-type term appears in the book.
-  - What it costs: about 6 pages (table in §0c).
+  - What it costs: about 8 to 11 pages (table in §0c).
   - What it risks: nothing computed changes.
   - What it commits to: nothing new; the book keeps two actions, and each page says which one it means.
 - **Default (no-op).** If neither is chosen, nothing changes, and the contradiction the owner flagged, between "the action has no Yang–Mills term" and "its image contains Yang–Mills", stays.
@@ -56,9 +56,12 @@ Owner, 2027-01-02, relayed by swarm manager #2:
 |---|---|---|
 | models-of-qous/categorical-action-vs-chern-simons | "The archimedean image of 𝔖_q = tr(𝓛_q) is the sum of the Einstein–Hilbert, Yang–Mills, and Dirac actions." | "The gravity summand of 𝔖_q has an Einstein–Hilbert reading (named choice N28), and the state coupling is of Dirac type. 𝔖_q contains no term quadratic in the curvature. In this book a Yang–Mills-type term appears in the coefficient a₄ of the spectral action of the finite spectral triple ([completeness theorem](#thm:generic-qou-completeness), item 5)." |
 | mass-archimedean-realisation/chern-simons-as-knot-invariant | "Its archimedean image recovers Einstein--Hilbert, Yang--Mills, and Dirac." | "Its archimedean reading has an Einstein–Hilbert term (named choice N28) and a Dirac-type coupling. A Yang–Mills-type term appears in the book only in the spectral action of item 5 of the completeness theorem." |
-| models-of-qous/physicist-translation | The display "𝔖_q → (1/16πG)∫R − (1/4g²)∫Tr(F∧⋆F) + ∫ψ̄D̸ψ", then "the Einstein–Hilbert + Yang–Mills + Dirac action, with q → 1. The coupling constants G, g emerge from … They are not free parameters of the categorical theory." | Remove the −(1/4g²) term from the display of 𝔖_q, with the sentence: "𝔖_q contains no term quadratic in the curvature; a Yang–Mills term −(1/4g²)∫Tr(F∧⋆F) appears in the spectral action of item 5 of the completeness theorem, where its coefficient carries the free moment f₀ of the cutoff function. So g is not fixed by 𝔖_q." The limit of the remaining two terms is stated as a reading, not as a proved limit. |
-| quantum-observable-universes/instanton-intro | "On each topological class the Yang--Mills term attached to the canonical action is bounded below by a topological term." | "On each topological class the Yang–Mills functional ∫_A F∧_q⋆_qF is bounded below by a topological term. It is not a summand of the canonical action; it first appears in tr(𝒟⁴) and in the spectral action of item 5 of the completeness theorem." |
+| models-of-qous/physicist-translation | The display "𝔖_q → (1/16πG)∫R − (1/4g²)∫Tr(F∧⋆F) + ∫ψ̄D̸ψ", then "the Einstein–Hilbert + Yang–Mills + Dirac action, with q → 1. The coupling constants G, g emerge from … They are not free parameters of the categorical theory." | Remove the −(1/4g²) term from the display of 𝔖_q, with the sentence: "𝔖_q contains no term quadratic in the curvature; a Yang–Mills term −(1/4g²)∫Tr(F∧⋆F) appears in the spectral action of item 5 of the completeness theorem, where its coefficient carries the free moment f₀ of the cutoff function (f₀ is named in that theorem's Lean file, not in its text). So g is not fixed by 𝔖_q." The sentence on G stays, restricted to the gravity summand: "G comes from the normalization of ∫_A through the gravity summand (named choice N28)." The limit of the remaining two terms is stated as a reading, not as a proved limit. |
+| quantum-observable-universes/instanton-intro | "On each topological class the Yang--Mills term attached to the canonical action is bounded below by a topological term." | "On each topological class the Yang–Mills functional ∫_A F∧_q⋆_qF is bounded below by a topological term. It is not a summand of the canonical action. A term quadratic in the curvature, without a star, first appears in tr(𝒟⁴); the Yang–Mills term itself appears in the spectral action of item 5 of the completeness theorem." |
 | quantum-observable-universes/instanton-on-shell | "reducing the gauge sector to the topological term 𝒟_∇² = c₂(A)"; "𝓛_q\|_instanton = c₂(A) + ψ*⊗𝒟_∇ψ" | To check with the owner: this page identifies 𝒟_∇² with ‖F‖² on instantons, which treats tr(𝒟²) as quadratic in the curvature, contrary to `prop:qou-canonical-action`. It is flagged, with no after text proposed until that is settled. |
+| nuclear-interactions/skein-binding-lagrangian-derivation | Part 2: "The Coulomb term is modelled by the q-deformed wedge product in the gauge sector of 𝔖_q", with the display ∫_A tr_A(F ∧_q ⋆_q F). | The clearest case in the book. "The Coulomb term is modelled by ∫_A tr_A(F ∧_q ⋆_q F). This term is not a summand of 𝔖_q = tr(𝓛_q); a term of this type appears in the spectral action of item 5 of the completeness theorem." |
+| nuclear-interactions/hadron-q-self-correction | "The q-deformed wedge product ∧_q of the canonical action weights proton–proton crossings by q, neutron–neutron crossings by q⁻¹ …" | "of the canonical action" is removed: 𝔖_q contains no such product. The neutron weight is the old flavour rule handled in PR #22783 (session_01EucfRnEmnZw1188mv9C5Em), so this page is coordinated with that PR, not rewritten here. |
+| predicted-spectra/reidemeister-action-table, -reading; quantum-observable-universes/wavefront-propagation | "𝔖_q = grav + gauge + matter, gauge = sum over crossings"; "leaving only the topological gauge sector" | To check: whether "gauge sector" means a curvature-squared term of 𝔖_q. wavefront-propagation depends on instanton-on-shell, which is flagged. |
 | appendix-standard-model/weak-mixing-angle-what-is-missing | "The canonical action is not shown to have such a quadratic part. … first appears in the traced fourth power …, which is not part of the action." | Correct as it stands under Option 2. Add: "A Yang–Mills-type term appears in the spectral action of item 5 of the completeness theorem." |
 
 Under Option 2 no new free number is introduced, no sign changes, and `categorical-hamiltonian` and `dirac-action-minimum` are untouched.
@@ -68,7 +71,7 @@ Under Option 2 no new free number is introduced, no sign changes, and `categoric
 - **The action.** The proposed action is A(c₂, c₄) = q·tr(R_∫) + c₂·tr(𝒟²) + c₄·tr(𝒟⁴) + (state coupling), with 𝒟 the twisted Dirac operator on E = M ⊕ M*. c₂ and c₄ are symbols in R, named as free. Nothing is fitted. The book's present action is the case c₂ = 1, c₄ = 0.
 - **Proof obligations.** Every algebraic claim below is proved in Lean over a ring (non-commutative where operators are involved), or cited with a page. Claims about the book's setting that are not proved are marked "to show".
 - **No comparison with a measured number.** No coefficient is chosen by its effect on a coupling.
-- **The ratio c₂ : c₄.** It is a free ratio unless a page derives it. If no page does, it is counted as one named free number, alongside the overall unit of the action.
+- **The ratio c₂ : c₄.** It is a free ratio unless a page derives it. *(Superseded by §0, point 1: c₂ and c₄ are two new free numbers, and there is no free overall unit.)*
 
 ## 2. The algebra (Lean)
 
@@ -78,7 +81,7 @@ Under Option 2 no new free number is introduced, no sign changes, and `categoric
 - `comm_sq_of_anticomm`, `sq_of_anticomm`, `quartic_of_anticomm`: an anticommuting s commutes with 𝒟² = m, (𝒟 + s)² = m + s², and (𝒟 + s)⁴ = m² + 2ms² + s⁴.
 - `anticomm_is_commutator`: such an s is [K, 𝒟], hence a rotation (§0, point 4).
 - `six_words_of_comm`, `massive_of_comm`: a commuting r gives 6𝒟²r², and the coefficient −2c₂.
-- `generic_charge_sums`, `sm_charge_square`: per generation, tr Q = 0 and tr Q² = (r_V + 1)²/r_V; the Standard Model substitution gives 16 on M.
+- `generic_charge_sums`, `sm_charge_square`: per generation, tr Q = 0 and tr Q² = (r_V + 1)²/r_V. `sm_charge_square` is only the arithmetic 576 = 576; that it means tr Q² = 16 on M is prose.
 
 ## 5. What happens to the book's numbers
 
@@ -109,7 +112,9 @@ One line of reason each. **Affected** means the statement changes. **Wording** m
 | nuclear-interactions/tetrahedron-compact-vs-noncompact-duality, skein-binding-lagrangian-derivation | wording | They restate 𝓛_q. |
 | information-theory/braid-inertial-mass-routes | affected | It uses a₂w² + a₁w + a₀ and m_in = 2a₂: the same quadratic assumption as categorical-hamiltonian. |
 | predicted-spectra/reidemeister-action-table, nuclear-interactions/hadron-q-self-correction | to check | They rely on a gauge sector or ∧_q "of the canonical action". |
-| quantum-observable-universes/variational-equations-intro, prop:yang-mills-twisted; introduction/chapter-overview | correct | The equation is reused, not the term. |
+| quantum-observable-universes/variational-equations-intro | affected | It uses dirac-action-minimum for "a stationary connection has least action", a statement about the quadratic action. |
+| quantum-observable-universes/stokes-least-action-remark | affected | It says "the action is quadratic in it". |
+| prop:yang-mills-twisted; introduction/chapter-overview | correct | The equation is reused, not the term. |
 
 ## 7. Option 1: before/after (corrected after the independent read)
 
@@ -171,7 +176,7 @@ Owner, 2027-01-02: *"quarks, protons etc all need to follow generic QOU model ru
 **General QOU.**
 - Take a module E over A, with dual E^∨ (axiom W0), the twisted Dirac operator 𝒟 on E (`module-connection-twist` item 4), and a label charge r, a right multiplication by ι(a).
 - The action is q·tr(R_∫) + c₂·tr(𝒟²) + c₄·tr(𝒟⁴) + ⟨ψ, 𝒟ψ⟩.
-- At a stationary point 𝒟² = μ = −c₂/(2c₄), a direction r that anticommutes with 𝒟 has no θ² term, and a commuting one has −2c₂·tr(r²). This is §2, proved in any ring.
+- At a stationary point, under the hypotheses of `stationary_of_nondegenerate` (the trace pairing detects zero, all variations allowed, J = 0, 𝒟 and c₄ units), 𝒟² = μ = −c₂/(2c₄). The operator identities of §2 hold in any ring; reading them as θ² terms of the action is prose. An anticommuting direction is a rotation (§0, point 4), and a commuting one gives −2c₂·tr(r²).
 - tr(r²) stays a symbol. Which trace: the categorical trace on E, which closes through E^∨ (reading A), or the ordinary trace on E ⊕ E^∨ (reading B). Not both (§9).
 
 **General ranks** (colour rank r_V, with r_W = 2, N_g generations and N_H Higgs doublets, as in `thm:generic-qou-completeness` item 5). With the charges of that theorem, cleared by 2r_V:
@@ -186,3 +191,8 @@ Owner, 2027-01-02: *"quarks, protons etc all need to follow generic QOU model ru
 - **In the spectral action**, with the coordinator's normalisation: 1/(4e²) = f₀ tr Q²/(24π²) gives 1/e² = f₀ tr Q²/(6π²). With α = e²/(4π), 1/α = 4π/e² = (2/(3π))·f₀·tr Q². Here 2/(3π) = 4π/(6π²): the 1/(24π²) of the four-dimensional heat kernel times the 4π of α = e²/4π. It *multiplies* f₀ tr Q², where tr Q² is 16 or 32 by reading (§9) and f₀ is free.
 - **On the fine-structure pages** (`alpha-em-derivation-open-problems`, reported by session_01EucfRqUgHj8WssG2gQj3in): 2/(3π) = b₁/Area = 2g/(4π(g − 1)) at g = 4, i.e. the number of harmonic 1-forms of Bring's surface over its Gauss–Bonnet area. It is an *additive* term in 1/α = q[9][10] + 2/(3π) + …, read as a photon zero-mode shift under `conj:photon-ir-zero-mode-bring`.
 - **Verdict.** Different origins, and different roles (a factor against a summand). No link is claimed; the agreement of the numbers is not evidence of one.
+
+
+## 12. Separate question for the card
+
+The M or M ⊕ M* question (§9, the factor 2 in tr Q²) is a separate owner question. Option 2 does not need it.
