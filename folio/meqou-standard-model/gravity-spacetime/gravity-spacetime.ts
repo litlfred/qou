@@ -35,6 +35,8 @@ export default chapter({
       label: "sec:gravitational-coupling-routes",
       blocks: [
         "gravitational-coupling-conjecture",
+        "fibre-source-unconstrained",
+        "fibre-source-unconstrained-proof",
         "gravitational-coupling-routes",
         "gabriels-horn-differential-redshift",
         "gabriels-horn-differential-redshift-proof",

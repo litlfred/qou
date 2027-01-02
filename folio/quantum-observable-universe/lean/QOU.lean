@@ -4760,6 +4760,8 @@ import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.ModalAdvection
+import QOU.FluidDynamics.ModalAdvectionDifference
+import QOU.FluidDynamics.ModalAdvectionQ
 import QOU.FluidDynamics.ModalEstimates
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.PlaneFieldCalculus
@@ -9267,12 +9269,17 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
+import QOU.Transcendental.FluidDynamics.ModalFlow.Bound
+import QOU.Transcendental.FluidDynamics.ModalFlow.Statement
+import QOU.Transcendental.FluidDynamics.ModalFlow.Unique
 import QOU.Transcendental.FluidDynamics.RoughShear.Jump
+import QOU.Transcendental.FluidDynamics.RoughShear.Statement
 import QOU.Transcendental.FluidDynamics.RoughShear.TwoLeDimH
 import QOU.Transcendental.FluidDynamics.RoughShear.ViscousModeTendsto
 import QOU.Transcendental.FluidDynamics.StraightVortexPair.NotIntegrableOfRate
 import QOU.Transcendental.FluidDynamics.StraightVortexPair.NotSqrtDecay
 import QOU.Transcendental.FluidDynamics.StraightVortexPair.SeparationConst
+import QOU.Transcendental.FluidDynamics.StraightVortexPair.Statement
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain

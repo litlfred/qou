@@ -180,4 +180,16 @@ theorem transfer_le {a b : K} (hb : 0 ≤ b) (hab : b ≤ a) :
     a * (a ^ 2 - b ^ 2) ≤ a ^ 3 - b ^ 3 := by
   nlinarith [mul_nonneg (pow_nonneg hb 2) (sub_nonneg.2 hab)]
 
+/-- **The cascade spectrum, in one statement**: the size of the enstrophy, the order of the
+depth, and the bound on the transfer rate. -/
+theorem cascade_enstrophy {q p R : K} (hq : 1 < q) (p0 : 0 < p) (hqp : q * p = 1) {N : ℕ}
+    (hR2 : 2 ≤ R) (h1 : q ^ N ≤ R) (h2 : R < q ^ (N + 1)) {c b : ℕ → K} (hb : ∀ k, 0 ≤ b k)
+    (hc3 : ∀ k, 1 ≤ k → c k ^ 3 * qNum q p k = 1) (hb3 : ∀ k, b k ^ 3 = k) :
+    ((N : K) ^ 4 ≤ 16 * R ^ 2 * (∑ k ∈ Icc 1 N, k * c k ^ 2) ^ 3 ∧
+      (∑ k ∈ Icc 1 N, k * c k ^ 2) ^ 3 ≤ (N : K) ^ 4) ∧
+    (1 < 2 * ((N + 1 : ℕ) * (q - 1)) ∧ N * (q - 1) ≤ R - 1) ∧
+    ∀ x y : K, 0 ≤ y → y ≤ x → x * (x ^ 2 - y ^ 2) ≤ x ^ 3 - y ^ 3 :=
+  ⟨enstrophy_cube_bounds hq.le p0 hqp h1 hb hc3 hb3, depth_bounds hq hR2 h1 h2,
+    fun _ _ => transfer_le⟩
+
 end QOU.FluidDynamics.CascadeClosure
