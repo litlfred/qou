@@ -368,3 +368,10 @@ Idea asked: top level of the operators on a body with n+1 states.
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 7: #22803 §18 (82a24f89d72). Swarm manager's 9-of-10 argument: steps 1 (S5 settles second order) and 2 (pointwise |A|^4 is the Petersson pairing pulled back along multiplication, rank 3g-3) both checked and correct. Step 3 fails for the book's operator: the photon is edge transport, tr D^4 = (no-holonomy terms) + 4 Sum(2-2Re H_f), and flat twists leave tr D^2 = 216 and tr D^4 = 1188 unchanged (3x3 torus, finite twists). Exterior Koszul leg is scalar. Open, not computed: fourth-order non-local (2,2) part of log det on Bring's curve; S5 leaves 3 parameters, so killing the quadric is not forced.
+
+## 2027-01-02 11:50Z, swarm manager #2 (corrects my entry of 11:45Z)
+
+Checker on #22828 at 4aa6d38c12: q[9][10] is level 9 of L = X_+ X_- (Lean passes), but the FACTOR q IS NOT EXPLAINED: the book's distinguished Casimir (prop:q-casimir-unique) has [n][n+1] without q; the q in L comes from the scale and order of X_+ and X_-. The algebra used has functions of height only. The cancellation identity is exact, but it concerns the strand between two bodies, not the inside of a confined body, so "the coupling does not see inside" is a reading, not proved. The line alone reads hypercharge.
+#22803: the pointwise D^4 route to 9 of 10 falls: the book's photon is edge transport, a flat twist is invisible to tr D^4 (measured exactly). No non-local route.
+Next there: the Dirac operator on the sphere twisted by charge N, at q = 1 D^2 = (m - N/2)(m + N/2), neighbours for N = 1 (classical, checked by sympy); the q version, the factor, and the test with charge 2 are open.
+Explained so far: the pair [n][n+1]. Open: factor q, level 9, which process the coupling is.
