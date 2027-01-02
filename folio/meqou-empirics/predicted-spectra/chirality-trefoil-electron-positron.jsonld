@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Electron and positron words: a mirror pair",
   "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"

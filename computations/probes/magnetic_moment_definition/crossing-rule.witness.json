@@ -1,5 +1,4 @@
 {
- "scriptFile": "crossing_rule_probe.py",
  "q0Anchor": "proton",
  "q0AnchorReason": "evaluates the vertex dressings at the proton pin Q_50_DIGIT_STR",
  "preregistration": "PREREGISTRATION_J_crossing_rule.md",
@@ -76,5 +75,14 @@
    "pass": true,
    "detail": "[]"
   }
- ]
+ ],
+ "scriptFile": "crossing_rule_probe.py",
+ "scriptHash": "019b75d1b062",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:55.934288+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

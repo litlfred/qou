@@ -23,7 +23,7 @@ representation-theoretic discharge of the two scored free-neutron hypothesis cla
 `+35.37 eV` (`+27.35 ppm`) Two-Sector Pathway A1 residual:
 
 1. **§1 Unconditional Algebraic & Hecke `H_3(q)` Discharge of `WeakAmplitudeIsWeightTrace`
-   (`conj:weak-amplitude-weight-trace`, all 6/6 fields):**
+   (`def:weak-amplitude-weight-trace`, all 6/6 fields):**
    - `ring_inverse_eq_of_mul_eq_one`: Over any `[CommRing R]`, `q * qi = 1 → Ring.inverse q = qi`.
    - `cartan_three_quark_weights`: Exact `U_q(sl_2)` Cartan `K^{⊗3}` weight-space scalar action
      `q * qi * qi = qi` on `(1, 2)` proton and `q * q * qi = q` on `(2, 1)` neutron.
@@ -517,7 +517,7 @@ section MinimalAnalyticLeafQuarantine
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Minimal physical reading leaf isolated after unconditional algebraic discharge of
-`WeakAmplitudeIsWeightTrace` (`conj:weak-amplitude-weight-trace`):**
+`WeakAmplitudeIsWeightTrace` (`def:weak-amplitude-weight-trace`):**
 all 6 algebraic/representation-theoretic fields on `H_3(q)` are unconditionally proved in
 `weakAmplitudeIsWeightTrace_on_heckeH3_borromeanV3`; ONLY the physical identification equating the
 physical weak decay amplitude `ε_phys` with the Hecke `V³` trace amplitude remains as an explicit

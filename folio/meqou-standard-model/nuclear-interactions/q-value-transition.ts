@@ -23,6 +23,6 @@ export default definition({
   defines: ["q-value"],
   uses: [
     "meqou-foundations:def:categorical-hamiltonian",
-    "conj:q-integer-mass-formula",
+    "rem:q-integer-mass-formula",
   ],
 });

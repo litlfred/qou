@@ -1101,11 +1101,11 @@
     },
     "prop:kz-flat-every-n": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "prop:local-aether-q": {
@@ -1164,11 +1164,11 @@
     },
     "prop:pre-archimedean-figure-eight-bloch-class": {
       "derived": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ],
       "declared": [],
       "effective": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -2150,11 +2150,11 @@
     },
     "rem:lie-transfer-integrated": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "rem:linking-relations-table": {
