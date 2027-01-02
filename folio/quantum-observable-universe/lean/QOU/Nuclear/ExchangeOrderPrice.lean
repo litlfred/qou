@@ -4,7 +4,7 @@ import Mathlib.Data.ZMod.Basic
 /-!
 # What a crossing must cost for the q-ILP order (bean qou-6ldx)
 
-The q-ILP compares crossings first and the full-trace action afterwards. Here the action is weighed against the crossings,
+The q-ILP compares crossings first and an action afterwards. Here the rank-two trace is taken as the action and weighed against the crossings,
 one factor `t` for each crossing, on states that exchange strands.
 
 * `colourings σ`: the two-valued functions constant on the loops of `σ`. This is the trace at `q = 1` on strands with two
