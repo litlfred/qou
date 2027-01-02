@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:20:41Z",
- "generatedBy": "preview-index.yml run 53323477682",
+ "generatedAt": "2027-01-02T16:24:20Z",
+ "generatedBy": "preview-index.yml run 53323894507",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,115 @@
  },
  "prs": [
   {
+   "number": 22935,
+   "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "afcd3c3025794df9d32fcbb8f0ea59d6acf20cf6",
+   "branch": "claude/tannaka-krein-premises-2027-01-02",
+   "updatedAt": "2027-01-02T16:23:50Z",
+   "createdAt": "2027-01-02T15:55:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "cf057ec82bbb80fda57624dcab243101d474642e",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2027-01-02T16:23:15Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   },
+   "preview": "claude-project-thread-kgqssd"
+  },
+  {
+   "number": 22950,
+   "title": "Research notes and Lean: a bond of spin and isospin between nucleons",
+   "stage": "ready",
+   "labels": [],
+   "head": "ee5c84256e87e10cf130512bfda19c70c17416d8",
+   "branch": "claude/spin-isospin-at-one-q-2027-01-02",
+   "updatedAt": "2027-01-02T16:23:14Z",
+   "createdAt": "2027-01-02T16:23:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 21439,
+   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+   "stage": "draft",
+   "labels": [],
+   "head": "bfe6af7dce28a1e60ac07f103b28f838dc653775",
+   "branch": "claude/cup-cap-jones-2026-12-28",
+   "updatedAt": "2027-01-02T16:23:12Z",
+   "createdAt": "2026-12-28T22:26:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
+   "number": 21444,
+   "title": "Dehn twists of the gluing map are surgeries on a framed link",
+   "stage": "draft",
+   "labels": [],
+   "head": "367a7c745a3a39ee66ec24519ceb38848a610c5b",
+   "branch": "claude/dehn-twist-surgery",
+   "updatedAt": "2027-01-02T16:22:14Z",
+   "createdAt": "2026-12-28T22:28:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22948,
+   "title": "The energy of a closed shell is free, and the closures do not fix the levels (Lean and results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "770c498296e3aade814d04d628f3e89c7be5e908",
+   "branch": "claude/closed-shell-premise-2027-01-02",
+   "updatedAt": "2027-01-02T16:22:11Z",
+   "createdAt": "2027-01-02T16:22:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22947,
+   "title": "The q-ILP order of comparison is a choice: what a crossing must cost",
+   "stage": "ready",
+   "labels": [],
+   "head": "853560bb291dc47ce60ee9970ec46de7318deb20",
+   "branch": "claude/q-ilp-order-of-comparison-2027-01-02",
+   "updatedAt": "2027-01-02T16:20:56Z",
+   "createdAt": "2027-01-02T16:20:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22946,
    "title": "Huygens' principle for the clock, and the q-spiral",
    "stage": "draft",
    "labels": [],
    "head": "824258217179f9100e6bc350b2fe76c29c03130e",
    "branch": "claude/clock-huygens-q-spiral-2027-01-02",
-   "updatedAt": "2027-01-02T16:19:39Z",
+   "updatedAt": "2027-01-02T16:20:49Z",
    "createdAt": "2027-01-02T16:19:39Z",
    "author": "litlfred",
    "thread": {}
@@ -88,18 +190,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 22934,
-   "title": "q-Langlands for a torus: property 1 holds, the normalisation does not fix the equivalence (prop:q-gl-torus-case, Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "46c1dee007775d9b09ff9e92619589103f3c441e",
-   "branch": "claude/q-langlands-torus-2027-01-02",
-   "updatedAt": "2027-01-02T16:18:59Z",
-   "createdAt": "2027-01-02T15:55:38Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22936,
@@ -264,18 +354,6 @@
    }
   },
   {
-   "number": 22935,
-   "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ab9a9955d419a9ca64a51022ec5a5a769d9fcc64",
-   "branch": "claude/tannaka-krein-premises-2027-01-02",
-   "updatedAt": "2027-01-02T15:55:39Z",
-   "createdAt": "2027-01-02T15:55:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22776,
    "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
    "stage": "draft",
@@ -417,24 +495,6 @@
    "preview": "claude-project-thread-4gtp9r"
   },
   {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2027-01-02T00:58:18Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   },
-   "preview": "claude-project-thread-kgqssd"
-  },
-  {
    "number": 21508,
    "title": "Page: clock version of Huygens for the q-spiral",
    "stage": "draft",
@@ -447,21 +507,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
-   }
-  },
-  {
-   "number": 21439,
-   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
-   "stage": "draft",
-   "labels": [],
-   "head": "9a954a8c9f54c148d879511c64b71f0402ded121",
-   "branch": "claude/cup-cap-jones-2026-12-28",
-   "updatedAt": "2027-01-02T00:28:57Z",
-   "createdAt": "2026-12-28T22:26:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
   },
   {
@@ -843,18 +888,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 21444,
-   "title": "Dehn twists of the gluing map are surgeries on a framed link",
-   "stage": "draft",
-   "labels": [],
-   "head": "c817b052ecd407b5ecb464a0b9c33938e5e37af0",
-   "branch": "claude/dehn-twist-surgery",
-   "updatedAt": "2026-12-28T23:12:02Z",
-   "createdAt": "2026-12-28T22:28:05Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21429,
