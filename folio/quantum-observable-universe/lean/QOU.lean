@@ -1133,6 +1133,8 @@ import MathlibExt.BranchLocusSymmetry
 import MathlibExt.BranchedCoverRiemannHurwitz
 import MathlibExt.BrickTiling
 import MathlibExt.BringHodgeSplitting
+import MathlibExt.BringCurveDerivatives
+import MathlibExt.BringEllipticScaling
 import MathlibExt.BringMirrorCohomology
 import MathlibExt.BringCycleBasis
 import MathlibExt.BringPlaneFaceCentres
@@ -3803,6 +3805,7 @@ import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.CharPDenominatorCountermodels
 import QOU.Core.ChargeForm
+import QOU.Core.ChernSimonsVariation
 import QOU.Core.ChimneyStar
 import QOU.Core.ClassicalLimitObstruction
 import QOU.Core.ClassicalLogBindingCycleCount
@@ -5378,6 +5381,7 @@ import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
+import QOU.MassTheory.ProtonConstantPerUnit
 import QOU.MassTheory.ProtonStrandRigidity
 import QOU.MassTheory.PuncturedTorusBundleClass
 import QOU.MassTheory.PuncturedTorusBundleSharp
