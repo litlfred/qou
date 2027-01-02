@@ -50,8 +50,12 @@
     "O3_pass": false
   },
   "scope": "a: readings O1, O3 only",
-  "engine": "python",
-  "computedAt": "2026-12-29T19:16:44.844673+00:00",
-  "scriptHash": "47ef572e93f8",
-  "commitSha": "fb8d7dc81c9034398bd2c93ae5208a2040dcf4bb"
+  "scriptHash": "f85a42bcf881",
+  "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T02:46:42.588052+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
