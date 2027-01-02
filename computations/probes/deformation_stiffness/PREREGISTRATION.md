@@ -80,3 +80,36 @@ proved one. The Lean statement that the spherical floor cites also has the stiff
 (d) Every bulk nucleus has a binding in Q no larger than in K0.
 
 The result does not decide the sign. It is reported so that the owner can see what the proved term costs. Nothing is wired.
+
+## Addendum 3 — T21: the proved deformation cost in the older comparison rows (2027-01-02)
+
+Written and committed before any T21 run. Compute only: no published row, witness or choice count changes here; that needs its own owner card.
+
+**Rule.** The same as in Addendum 2, now with both parts proved (prop:quadrupole-axisymmetric-jet-shape-factors,
+prop:hexadecapole-axisymmetric-jet-shape-factors). The deformation energy enters a binding as −(5/4π) C₂ β₂² − (9/4π) C₄ β₄², with the β₂, β₄ and
+the scaling of β₄ that each calculation already has. Nothing is selected by its error, and every row is reported, better or worse.
+
+**Scope: 19 rows, 8 calculations.**
+
+| Calculation | Rows | Deformation energy today |
+|---|---|---|
+| davies_nix_droplet_qalpha_slope | 3 (binding, Q_β, Q_α) | +½ C₂ β₂², a gain |
+| shared_alpha_octupole_and_gm_spin_qbeta | 4, and part of a fifth | half of each part, a gain; its isobaric Q_β step already uses the cost |
+| unified_2548_nuclide_topological_atlas_weld | 2 | half of each part, a gain; isobaric step as above |
+| surface_symmetry_skin_and_alpha_quartet | 1 | half of each part, a gain |
+| coupled_qou_beyond_sm_predictive | 2 (Q_β, Q_α) | Q_α: half of each part, a gain. Q_β: isobaric step only |
+| dn2m stages 8 and 20 (`c1bP`) | 3 | the proved cost inside its own domain; the old production table outside it |
+| nilsson_oddodd_qbeta_and_translead_qalpha | 3 | left out in the arms shown |
+| isobaric_qbeta_wigner_tfs | parts of 2 | left out in arms 3 and 7, the proved cost in arms 10 and 11 |
+
+**Variants of each calculation.**
+- **K:** unchanged (control). It must reproduce the committed witness.
+- **C:** the proved cost in place of today's term. In nilsson_oddodd and isobaric the arms shown get the quadrupole cost, since these calculations have no β₄;
+  isobaric arm 3 also gets the step that its arms 10 and 11 use.
+- **F:** C plus the spherical floor of production (owner, 2026-12-15): a nucleus takes the undamped spherical shell term when the deformed shape costs more
+  than it gains. For Davies–Nix this is its existing arm 5. The `c1bP` calculation already has both, so it gets C only.
+
+C and F are both reported for every row; neither is preferred by its error. The floor is not applied inside steps that take a difference at one common shape.
+
+**Predictions.** (a) K reproduces every committed witness. (b) Every Q_β number that comes from an isobaric step is the same in K, C and F, except in isobaric arm 3.
+(c) In C no nucleus gains binding against K. (d) The `c1bP` bindings inside its own domain do not change.

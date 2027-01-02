@@ -152,10 +152,13 @@
       }
     }
   },
-  "elapsed_s": 24.0,
-  "engine": "python",
-  "computedAt": "2026-12-22T19:00:56.573254+00:00",
+  "elapsed_s": 27.9,
   "scriptFile": "strong_deficit_port_cap_probe.py",
-  "scriptHash": "eeccd17265d0",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "990ffbd814c9",
+  "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "engine": "python",
+  "computedAt": "2027-01-02T16:00:47.443969+00:00",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

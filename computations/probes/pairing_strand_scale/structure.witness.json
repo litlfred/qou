@@ -126,11 +126,11 @@
   "chance_expected_uniform_1_100": "10.23"
  },
  "scriptFile": "structure_probe.py",
- "scriptHash": "11367146c4e5",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "41973aeef5dfc08b0481643a0c193d69a21f8c7c",
+ "scriptHash": "b1a20a6eeedd",
+ "scriptCommitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
+ "commitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
  "engine": "python",
- "computedAt": "2026-12-19T17:18:04.626954+00:00",
+ "computedAt": "2027-01-02T16:03:36.217294+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "reads only AME2020 data; never reads q0"
