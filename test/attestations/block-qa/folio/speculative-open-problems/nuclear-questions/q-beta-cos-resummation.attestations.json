@@ -211,6 +211,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "956b41066f1c",
+          "ts": "3475fd2d6049",
+          "lean": "a2878306306e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4037385c53288d8ff50cccd1fecea7a9702e66e",
+        "evidence": "Read the page, its proof and q_beta_cos_resummation_full side by side at db014d0fea. Contraction: item 1 of the Lean statement. Half the trace is cos alpha for an operator whose characteristic polynomial has the roots e^{+-i alpha}: item 2. Bar involution: item 3, the sum (q^2-1)^2/(2q^2) recomputed by hand from z(q)-z(1/q)=h. eigenphase, markovZD and heckeH are the page's alpha, z and h. The spectrum is a hypothesis in both, and the page calls its use for the transfer matrix a conjecture.",
+        "notes": "The change in this move is link addresses only. Lean was read, not compiled."
       }
     ],
     "voice-branch-jargon": [
