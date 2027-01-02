@@ -1,6 +1,6 @@
 # Does the q-ILP come from the categorical action?
 
-Date: 2027-01-02. Status: research note. No page text, definition or number changes, and no measured value is used. Beans qou-6ldx, qou-vs2i.
+Date: 2027-01-02. Status: research note. This note changes no definition or number, and uses no measured value. Its results are on `prop:state-sum-degree` and `rem:q-ilp-and-the-action`. Beans qou-6ldx, qou-vs2i.
 
 The owner asked on 2027-01-02, 16:52:42Z, why spin is a separate choice in the q-ILP and not a consequence of the categorical action, and wrote at 19:25:59Z that the energy comes "from cap / cup to vaccuum" (verbatim). Main at 2c436ea6c25 has spin as the second label of the isospin strand (`def:quark-spin`, N77).
 
@@ -30,7 +30,7 @@ So a braid word enters the action only through a chosen way of putting strands i
 
 ## 3. Crossings, caps and cups
 
-On a rank-two strand a crossing is `q − U` and the inverse is `q⁻¹ − U`, where U is a cap followed by a cup. So at each crossing the strands either pass, or go to the vacuum through the cap and come back through the cup. A closed loop has the value `q + q⁻¹`. This is the state sum of \cite{kauffman1987}; the crossing in this form is `prop:kauffman-crossing` up to scale.
+On a rank-two strand a crossing is `q − U` and the inverse is `q⁻¹ − U`, where U is a cap followed by a cup. So at each crossing the strands either pass, or go to the vacuum through the cap and come back through the cup. A closed loop has the value `q + q⁻¹`. This is the state sum of \cite{kauffman1987}; the crossing in this form is `thm:kauffman-crossing` up to scale.
 
 Write each crossing as `q^{±1/2}` times a part without framing. A state that cuts s of the c crossings in the wrong way and has L loops has the top power `(c − 2s)/2 + L`.
 
@@ -99,7 +99,7 @@ An inactive pair is in the singlet of all its labels, and the trace there is 1. 
 
 So the action adds a cost for each pair. With 8 for a pair and the same number of pieces:
 
-- A state with fewest crossings and no active pair has the least sum (`least_of_lex`). So the ground states of the two rules agree when that state has no active pair.
+- A state with fewest crossings and no active pair has the least sum (`least_of_lex`). So among alternating states, colour aside, the ground states of the two rules agree when that state has no active pair.
 - One active pair with n crossings, against none with n + 1, n + 2 or n + 3: the q-ILP prefers the first and the sum the second (`orders_differ`).
 
 ## 6. The missing statements
@@ -117,7 +117,8 @@ The exchange rule of N77 does not follow from any of this. If spin crossed like 
 ## 7. Sources and checks
 
 - Literature: the state sum and the span are due to Kauffman \cite{kauffman1987}, Murasugi \cite{murasugi1987} and Thistlethwaite. Nothing in section 3 is new as knot theory. The use with spin as the mirror partner was not found on any page here.
-- Lean: `QOU/Nuclear/ActionSeesWords.lean`, no `sorry`. The order statements and `span_le` are arithmetic on formulas that are assumed. `state_le` assumes that a cut adds at most one loop. Not in Lean: that assumption, the bound from below, the inequality for planar diagrams, equality for alternating diagrams, the retraction, the trace of an active pair, and all tables.
+- Lean: `QOU/Nuclear/StateSumDegree.lean`, no `sorry`: the bound and the equality of section 3 for state sums given by their numbers of loops.
+- Lean: `QOU/Nuclear/ActionSeesWords.lean`, no `sorry`. The order statements and `span_le` are arithmetic on formulas that are assumed. `state_le` assumes that a cut adds at most one loop. Not in Lean: that assumption for diagrams, that the trace of a braid is the sum over states, the inequality for planar diagrams, equality for alternating diagrams, the retraction, the trace of an active pair, and all tables.
 - Scripts, exact: `computations/probes/q_ilp_action/degrees.py` (traces on weight spaces), `span.py` (state sum, an independent second computation; both agree on the words with up to 12 crossings and on 40 random words), `joined.py` (the 272 joined words, 35 s), `value.py` (values and prices).
-- An independent reader recomputed the degrees and the allowed states with other code. The reader found two wrong claims and ten smaller points. All are corrected, and the corrected text was not read again.
+- An independent reader recomputed the degrees and the allowed states with other code. The reader found two wrong claims and ten smaller points. All are corrected, and the reader checked the corrections.
 - The thread "Find what pays for a nuclear bond" has the energy relative to the vacuum and nuclei of three to five nucleons. Its note `2027-01-02-energy-per-bond.md` found the degree of the crossing energy for two of these words.

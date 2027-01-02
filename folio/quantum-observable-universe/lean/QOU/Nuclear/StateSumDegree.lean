@@ -127,8 +127,9 @@ section States
 
 variable {K : Type*} [Fintype K] [DecidableEq K]
 
-/-- The state sum without framing: a crossing is `v` times the strands passed minus `v⁻¹` times the
-strands cut. `L s` is the number of loops when the crossings in `s` are cut. -/
+/-- The state sum without framing: a crossing is `v` times one of its two choices minus `v⁻¹` times
+the other. `L s` is the number of loops when the crossings in `s` take the second choice, called *cut*
+here. For a negative crossing the second choice is to pass. -/
 noncomputable def stateSum (R : Type*) [CommRing R] (L : Finset K → ℕ) : R[T;T⁻¹] :=
   ∑ s : Finset K, C ((-1) ^ s.card) * (T (Fintype.card K - 2 * s.card) * (T 2 + T (-2)) ^ L s)
 

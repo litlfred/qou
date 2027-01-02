@@ -12,4 +12,4 @@ The idea is that one state alone produces the top power. Every other state loses
 
 *Item 3.* Put $a + b = c + 2k$ into item 2. The degree is $2c + 2k$, and for fixed $k$ it grows with $c$.
 
-*Item 4.* The top power of $v^{w}F$ is $w + c + 2a$ in $v$, which is half of this in $q$. $\square$
+*Item 4.* The step on equality uses the first of the two states only. The top power of $v^{w}F$ is $w + c + 2a$ in $v$, which is half of this in $q$. $\square$
