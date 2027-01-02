@@ -5,7 +5,7 @@ import MathlibExt.TileIntegral.DegreeLocal
 
 `DegreeSolution` shows that a cell at a crossing solves the equations inside the crossing. Here is the converse.
 
-* `Inside`: the values of the states at one crossing, for four regions whose units are `1` at both ends, such that all tiles are good.
+* `Inside`: the values of the states at one crossing, for four regions, such that all tiles are good.
 * `Inside.Y`: the triangle inside the crossing, which is known from the states.
 * `Inside.total`: the sum over the passes, without any assumption on the equations.
 * `Inside.toCell`: **if the equations inside the crossing hold, the values come from a cell.** The equations say that a triangle of units `L i j`, `i ≤ j`,
@@ -52,10 +52,11 @@ structure Inside (R : Type*) [CommRing R] (k : ℕ) where
   t : ℕ → Rˣ
   /-- The values of the quanta. -/
   N : ℕ → ℕ → Additive Rˣ
-  ends : ∀ u ∈ [l, b, r, t], u 0 = 1 ∧ u k = 1
+  e₀ : l 0 * r 0 = b 0 * t 0
+  eₖ : l k * r k = b k * t k
   out : ∀ a < k, outX k (fun a => Cell.chg l a - Cell.chg b a) N a = Cell.chg t a - Cell.chg r a
-  uJ : ∀ i j, i ≤ j → j < k → IsUnit (1 - ((jj k (fun a => Cell.chg l a - Cell.chg b a) N i j).toMul : R))
-  uQ : ∀ i j, i < j → j ≤ k → IsUnit (1 - ((rr k (fun a => Cell.chg b a - Cell.chg r a) N i j).toMul : R))
+  uJ : ∀ i j, i ≤ j → 0 < j → j < k → IsUnit (1 - ((jj k (fun a => Cell.chg l a - Cell.chg b a) N i j).toMul : R))
+  uQ : ∀ i j, i < j → i + 1 < k → j ≤ k → IsUnit (1 - ((rr k (fun a => Cell.chg b a - Cell.chg r a) N i j).toMul : R))
   uN : ∀ i j, i < j → j < k → IsUnit (1 - ((N i j).toMul : R))
 
 namespace Inside
@@ -80,9 +81,6 @@ def Ya (i j : ℕ) : Additive Rˣ := .ofMul (e.l i) + .ofMul (e.r j) + ∑ m ∈
 /-- **The triangle inside the crossing.** -/
 def Y (i j : ℕ) : Rˣ := (e.Ya i j).toMul
 
-theorem one {u : ℕ → Rˣ} (h : u ∈ [e.l, e.b, e.r, e.t]) : Additive.ofMul (u 0) = 0 ∧ Additive.ofMul (u k) = 0 := by
-  rw [(e.ends u h).1, (e.ends u h).2]; exact ⟨rfl, rfl⟩
-
 theorem Ya_diag (a : ℕ) : e.Ya a a = .ofMul (e.l a) + .ofMul (e.r a) := by simp [Ya]
 
 theorem Ya_succ {i j : ℕ} (h : i ≤ j) : e.Ya i (j + 1) + .ofMul (e.r j) = e.Ya i j + e.J i j + .ofMul (e.r (j + 1)) := by
@@ -92,24 +90,26 @@ theorem J_step {i j : ℕ} (h : i < j) : e.J (i + 1) j = e.J i j + e.N i j := jj
 
 theorem Q_step {i j : ℕ} (h : j < k) : e.Q i (j + 1) = e.Q i j + e.N i j := rr_step k e.y e.N h
 
-theorem Ya_top {a : ℕ} (h : a ≤ k) : e.Ya 0 a = .ofMul (e.t a) := by
+theorem Ya_top {a : ℕ} (h : a ≤ k) : e.Ya 0 a = .ofMul (e.b 0) + .ofMul (e.t a) := by
   have s0 : ∑ m ∈ range a, e.J 0 m = ∑ m ∈ range a, (Cell.chg e.t m - Cell.chg e.r m) := sum_congr rfl fun m hm =>
     (jj_zero k e.x e.N m).trans (e.out m ((mem_range.1 hm).trans_le h))
-  rw [Ya, (e.one (u := e.l) (by simp)).1, ← range_eq_Ico, s0, sum_sub_distrib]
+  rw [Ya, ← range_eq_Ico, s0, sum_sub_distrib]
   have s : ∀ u : ℕ → Rˣ, ∑ m ∈ range a, Cell.chg u m = Additive.ofMul (u a) - Additive.ofMul (u 0) := fun u =>
     (sum_congr rfl fun _ _ => rfl).trans (sum_range_sub (fun m => (Additive.ofMul (u m) : Additive Rˣ)) a)
-  rw [s, s, (e.one (u := e.t) (by simp)).1, (e.one (u := e.r) (by simp)).1]; abel
+  have h0 := congrArg Additive.ofMul e.e₀
+  rw [ofMul_mul, ofMul_mul, ← eq_sub_iff_add_eq] at h0
+  rw [s, s, h0]; abel
 
-theorem Ya_bot {a : ℕ} (h : a ≤ k) : e.Ya a k = .ofMul (e.b a) := by
+theorem Ya_bot {a : ℕ} (h : a ≤ k) : e.Ya a k = .ofMul (e.b a) + .ofMul (e.t k) := by
   induction h using Nat.decreasingInduction with
-  | self => rw [Ya_diag, (e.one (u := e.l) (by simp)).2, (e.one (u := e.r) (by simp)).2, (e.one (u := e.b) (by simp)).2, add_zero]
+  | self => rw [Ya_diag, ← ofMul_mul, e.eₖ, ofMul_mul]
   | of_succ a ha ih =>
     have s : ∑ m ∈ Ico a k, e.J a m = e.x a + ∑ m ∈ Ico (a + 1) k, e.J (a + 1) m := by
       rw [sum_eq_sum_Ico_succ_bot ha, sum_congr (s₁ := Ico (a + 1) k) rfl fun m hm => e.J_step (i := a) (j := m) (by have := mem_Ico.1 hm; omega),
         sum_add_distrib]
       simp only [J, jj, Ico_self, sum_empty, sub_zero]; abel
     rw [Ya] at ih
-    rw [Ya, s, x, Cell.chg, Cell.chg, ofMul_div, ofMul_div, ← ih]; abel
+    rw [Ya, s, x, Cell.chg, Cell.chg, ofMul_div, ofMul_div, eq_sub_of_add_eq' ih]; abel
 
 theorem N_eq {i j : ℕ} (h : i < j) : e.N i j = e.Ya i j + e.Ya (i + 1) (j + 1) - e.Ya (i + 1) j - e.Ya i (j + 1) := by
   have h1 := e.Ya_succ h.le
@@ -141,17 +141,17 @@ noncomputable def Z (i j : ℕ) : Rˣ := e.r (i + 1) * e.Y i j * e.uq i j
 
 theorem val_add (a b : Additive Rˣ) : ((a + b).toMul : R) = a.toMul * b.toMul := Units.val_mul _ _
 
-theorem W_val {i j : ℕ} (h : i ≤ j) (hj : j < k) : (e.W i j : R) = e.r (j + 1) * e.Y i j - e.r j * e.Y i (j + 1) := by
+theorem W_val {i j : ℕ} (h : i ≤ j) (h0 : 0 < j) (hj : j < k) : (e.W i j : R) = e.r (j + 1) * e.Y i j - e.r j * e.Y i (j + 1) := by
   have h1 := congrArg (fun a : Additive Rˣ => (a.toMul : R)) (e.Ya_succ h)
   simp only [val_add, toMul_ofMul] at h1
-  rw [W, Units.val_mul, Units.val_mul, uj, show (toU (1 - ((e.J i j).toMul : R)) : R) = _ from toU_val (e.uJ i j h hj)]
+  rw [W, Units.val_mul, Units.val_mul, uj, show (toU (1 - ((e.J i j).toMul : R)) : R) = _ from toU_val (e.uJ i j h h0 hj)]
   simp only [Y]; linear_combination h1
 
-theorem Z_val {i j : ℕ} (h : i < j) (hj : j ≤ k) : (e.Z i j : R) = e.r (i + 1) * e.Y i j - e.r i * e.Y (i + 1) j := by
+theorem Z_val {i j : ℕ} (h : i < j) (hi : i + 1 < k) (hj : j ≤ k) : (e.Z i j : R) = e.r (i + 1) * e.Y i j - e.r i * e.Y (i + 1) j := by
   have h1 : e.Q i j + .ofMul (e.r (i + 1)) + e.Ya i j = .ofMul (e.r i) + e.Ya (i + 1) j := by rw [e.Q_eq h hj]; abel
   have h1 := congrArg (fun a : Additive Rˣ => (a.toMul : R)) h1
   simp only [val_add, toMul_ofMul] at h1
-  rw [Z, Units.val_mul, Units.val_mul, uq, show (toU (1 - ((e.Q i j).toMul : R)) : R) = _ from toU_val (e.uQ i j h hj)]
+  rw [Z, Units.val_mul, Units.val_mul, uq, show (toU (1 - ((e.Q i j).toMul : R)) : R) = _ from toU_val (e.uQ i j h hi hj)]
   simp only [Y]; linear_combination -h1
 
 /-- **The triangle of the equations inside the crossing**: the differences of the quanta for `i < j`, and the product of two differences for
@@ -175,27 +175,25 @@ def Solved : Prop := ∀ i j, i < j → j + 1 < k → e.L i j + e.L (i + 1) (j +
 noncomputable def toCell (h : e.Solved) : Cell R k :=
   have uv : ∀ i j, i ≤ j → j < k → e.L i j = e.L i (k - 1) + (e.L 0 j - e.L 0 (k - 1)) := fun _ _ => split_triangle h
   have Yd : ∀ a, e.Y a a = e.l a * e.r a := fun a => congrArg Additive.toMul (e.Ya_diag a)
-  have Yt : ∀ a ≤ k, e.Y 0 a = e.t a := fun a ha => congrArg Additive.toMul (e.Ya_top ha)
-  have Yb : ∀ a ≤ k, e.Y a k = e.b a := fun a ha => congrArg Additive.toMul (e.Ya_bot ha)
+  have Yt : ∀ a ≤ k, e.Y 0 a = e.b 0 * e.t a := fun a ha => congrArg Additive.toMul (e.Ya_top ha)
+  have Yb : ∀ a ≤ k, e.Y a k = e.b a * e.t k := fun a ha => congrArg Additive.toMul (e.Ya_bot ha)
   { l := e.l, b := e.b, r := e.r, t := e.t, Y := e.Y, W := e.W, Z := e.Z
     p := fun i => (e.L i (k - 1)).toMul
     q := fun j => e.W j j / e.r j
     lb := fun _ => 1
     lt := fun j => (e.L 0 j - e.L 0 (k - 1)).toMul / (e.W j j / e.r j)
-    br := fun i => e.Z i k / (e.L i (k - 1)).toMul
-    tr := fun j => e.W 0 j / (e.W j j / e.r j)
-    r0 := (e.ends e.r (by simp)).1
-    rk := (e.ends e.r (by simp)).2
+    br := fun i => e.Z i k / e.r k / (e.L i (k - 1)).toMul
+    tr := fun j => e.W 0 j / e.r 0 / (e.W j j / e.r j)
     Yd := fun a _ => Yd a
     Yt := Yt
     Yb := Yb
-    hW := fun _ _ => e.W_val
-    hZ := fun _ _ => e.Z_val
+    hW := fun _ _ h h0 hj => e.W_val h h0 hj
+    hZ := fun _ _ h hi hj => e.Z_val h hi hj
     hN := fun i j hij hj => by
       rw [← e.L_val hij hj, uv i j hij.le hj, mul_one, mul_div_cancel]; rfl
-    W0 := fun j _ => (mul_div_cancel _ _).symm
+    W0 := fun j _ => by rw [mul_div_cancel, mul_div_cancel]
     Wd := fun j _ => by rw [mul_one, mul_div_cancel]
-    Zk := fun i _ => (mul_div_cancel _ _).symm
+    Zk := fun i _ => by rw [mul_div_cancel, mul_div_cancel]
     Zd := fun i hi => Additive.ofMul.injective (by
       have h1 := uv i i le_rfl hi
       rw [L, ite_eq_left rfl, sub_eq_iff_eq_add, sub_eq_iff_eq_add, ← eq_sub_iff_add_eq'] at h1
@@ -235,8 +233,8 @@ theorem term_eq (f : Cell R k) (hl : f.l = e.l) (hb : f.b = e.b) (hr : f.r = e.r
 /-- **The sum over the passes**: a term for the ends of the two strands and the triangle `L`. -/
 theorem total (X X' : ℕ → ℤ) (M : ℕ → ℕ → ℤ) :
     ∑ j ∈ range k, ∑ i ∈ range j, e.term i j (jj k X M i j) (rr k X' M i j) (M i j) =
-      ∑ j ∈ range k, (outX k X M j • Additive.ofMul (e.W 0 j) - jj k X M j j • (Additive.ofMul (e.W j j) - Additive.ofMul (e.r j)) +
-        rr k X' M j (j + 1) • (Additive.ofMul (e.Z j (j + 1)) - Additive.ofMul (e.r (j + 1))) - X' j • Additive.ofMul (e.Z j k)) +
+      ∑ j ∈ range k, (outX k X M j • (Additive.ofMul (e.W 0 j) - Additive.ofMul (e.r 0)) - jj k X M j j • (Additive.ofMul (e.W j j) - Additive.ofMul (e.r j)) +
+        rr k X' M j (j + 1) • (Additive.ofMul (e.Z j (j + 1)) - Additive.ofMul (e.r (j + 1))) - X' j • (Additive.ofMul (e.Z j k) - Additive.ofMul (e.r k))) +
         ∑ j ∈ range k, ∑ i ∈ range j, M i j • e.L i j := by
   have h := telescope (A := Additive Rˣ) k (jj k X M) (rr k X' M) M (fun i j => .ofMul (e.W i j) - .ofMul (e.r i))
     (fun i j => .ofMul (e.Z i j) - .ofMul (e.r j)) 0 0 (fun i j h => jj_step k X M h) (fun i j _ h => rr_step k X' M h)
@@ -244,9 +242,9 @@ theorem total (X X' : ℕ → ℤ) (M : ℕ → ℕ → ℤ) :
       jj k X M j j • ((Additive.ofMul (e.W j j) - .ofMul (e.r j) : Additive Rˣ) - (0 : ℕ → Additive Rˣ) j) +
       rr k X' M j (j + 1) • ((Additive.ofMul (e.Z j (j + 1)) - .ofMul (e.r (j + 1)) : Additive Rˣ) - (0 : ℕ → Additive Rˣ) j) -
       rr k X' M j k • ((Additive.ofMul (e.Z j k) - .ofMul (e.r k) : Additive Rˣ) - (0 : ℕ → Additive Rˣ) j)) =
-      outX k X M j • Additive.ofMul (e.W 0 j) - jj k X M j j • (Additive.ofMul (e.W j j) - Additive.ofMul (e.r j)) +
-        rr k X' M j (j + 1) • (Additive.ofMul (e.Z j (j + 1)) - Additive.ofMul (e.r (j + 1))) - X' j • Additive.ofMul (e.Z j k) := fun j _ => by
-    rw [jj_zero, rr_end, (e.one (u := e.r) (by simp)).1, (e.one (u := e.r) (by simp)).2]; simp
+      outX k X M j • (Additive.ofMul (e.W 0 j) - Additive.ofMul (e.r 0)) - jj k X M j j • (Additive.ofMul (e.W j j) - Additive.ofMul (e.r j)) +
+        rr k X' M j (j + 1) • (Additive.ofMul (e.Z j (j + 1)) - Additive.ofMul (e.r (j + 1))) - X' j • (Additive.ofMul (e.Z j k) - Additive.ofMul (e.r k)) := fun j _ => by
+    rw [jj_zero, rr_end]; simp
   rw [sum_congr rfl h'] at h
   rw [← h, ← sum_add_distrib]
   refine sum_congr rfl fun j hj => ?_

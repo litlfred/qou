@@ -1,7 +1,6 @@
 """Surface-quartet shape test of PREREGISTRATION-surface.md. Geometry from production complexes; R from the rows cache."""
 import json, os, sys
 from fractions import Fraction as Fr
-from statistics import median
 from collections import Counter
 from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -10,7 +9,18 @@ from qou_substrate.precision import set_compute_dps
 from qou_substrate.constants import q_at, M_E_MEV
 import mass_table_comprehensive as M
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
+
+
+def _fr_to_mpf(x):
+    return mp.mpf(x.numerator) / x.denominator
 q = q_at(30); ev = T(q, mp.mpf(str(M_E_MEV)), M.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"], max_a=430)
 c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
 def geom(zn):
@@ -41,12 +51,12 @@ if __name__ == "__main__":
             R = B - (e / 2 + f + t + h - C + sh); nq = min(Z // 2, N // 2)
             nT, nS, nS4 = G[(Z, N)]
             f1 = Fr(nS, nT) if nT else Fr(1); f4 = Fr(nS4, nT) if nT else Fr(1)
-            fs.append(float(f1))
+            fs.append(_fr_to_mpf(f1))
             if nq > 0:
                 a1.append(R / nq)
                 if f1 > 0: a2.append(R / (nq * f1))
                 if f4 > 0: a3.append(R / (nq * f4))
-        out["bands"][f"{lo}-{hi}"] = {"n": len(a1), "f_s_median": median(fs), "R_per_nq": float(median(a1)), "R_per_nqs": float(median(a2)), "R_per_nqs_all4_secondary": float(median(a3)) if a3 else None}
+        out["bands"][f"{lo}-{hi}"] = {"n": len(a1), "f_s_median": _median(fs), "R_per_nq": _fr_to_mpf(_median(a1)), "R_per_nqs": _fr_to_mpf(_median(a2)), "R_per_nqs_all4_secondary": _fr_to_mpf(_median(a3)) if a3 else None}
     for k in ("R_per_nq", "R_per_nqs", "R_per_nqs_all4_secondary"):
         v = [b[k] for b in out["bands"].values() if b[k] is not None]
         out[f"spread_{k}"] = max(v) / min(v) - 1
@@ -59,5 +69,5 @@ if __name__ == "__main__":
         if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
         if isinstance(o, list): return [_str_f64(v) for v in o]
         return o
-    json.dump(_str_f64(out), open(os.path.join(H, "surface-quartet-shape.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+    atomic_write_json(os.path.join(H, "surface-quartet-shape.witness.json"), _str_f64(out), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

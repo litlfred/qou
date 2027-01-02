@@ -275,25 +275,28 @@ theorem map_normExpr {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {a 
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [map_mul, map_natCast, map_wenzlWeightR f hQ h1 hB, map_pow]
 
+private theorem hgenK_isUnit : ∀ n : ℕ, 0 < n → IsUnit (1 - (xK ^ 2 : Kf) ^ n) := fun n hn =>
+  isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun heq => hgenK n (by omega) (by simpa [zpow_natCast] using heq.symm))
+
 theorem cornerExpr_xK {r : ℕ} (hr : r ≠ 0) (ν : YoungDiagram) {c : ℕ × ℕ}
     (hc : IsCornerCell ν c) : cornerExpr xK r ν c = 0 := by
-  have h := wenzlWeight_markov_corner xK xK_ne_zero hgenK hr ν hc
+  have h := wenzlWeight_markov_corner xK (isUnit_iff_ne_zero.mpr xK_ne_zero) hgenK_isUnit hr ν hc
   unfold cornerExpr
-  rw [sub_eq_zero, ← wenzlZ_eq_wenzlZR, wenzlZ, ← wenzlWeight_eq_wenzlWeightR, ← h]
+  rw [sub_eq_zero, wenzlZR, ← wenzlWeight_eq_wenzlWeightR, ← h]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [wenzlWeight_eq_wenzlWeightR]
 
 theorem branchExpr_xK {r : ℕ} (hr : r ≠ 0) (ν : YoungDiagram) : branchExpr xK r ν = 0 := by
-  have h := sum_addable_wenzlWeight_all (xK ^ 2) (pow_ne_zero 2 xK_ne_zero) hgenK
-    (levelBracket_ne_zero hgenK hr) (xK_pow_ne_one (by norm_num)) ν
+  have h := sum_addable_wenzlWeight_all (xK ^ 2) (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 xK_ne_zero))
+    hgenK_isUnit (isUnit_levelBracket_of_gen hgenK_isUnit hr) ν
   unfold branchExpr
   rw [sub_eq_zero, ← wenzlWeight_eq_wenzlWeightR, ← h]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [wenzlWeight_eq_wenzlWeightR]
 
 theorem normExpr_xK {r : ℕ} (hr : r ≠ 0) (n : ℕ) : normExpr xK r n = 0 := by
-  have h := sum_dim_wenzlWeight_eq_one (xK ^ 2) (pow_ne_zero 2 xK_ne_zero) hgenK
-    (levelBracket_ne_zero hgenK hr) (xK_pow_ne_one (by norm_num)) n
+  have h := sum_dim_wenzlWeight_eq_one (xK ^ 2) (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 xK_ne_zero))
+    hgenK_isUnit (isUnit_levelBracket_of_gen hgenK_isUnit hr) n
   unfold normExpr
   rw [sub_eq_zero, ← h]
   refine Finset.sum_congr rfl fun ν _ => ?_

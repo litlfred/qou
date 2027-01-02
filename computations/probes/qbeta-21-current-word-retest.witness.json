@@ -1,8 +1,8 @@
 {
   "engine": "python-fractions",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T15:40:49.762316+00:00",
-  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
+  "computedAt": "2027-01-02T19:13:50.885449+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "bar_odd_table_matches_preregistration",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 30,
+  "durationMs": 21,
   "computation": "qbeta-21-current-word-retest",
   "scriptFile": "qbeta_21_current_word_retest_probe.py",
-  "scriptHash": "df03fd4a0116",
-  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
+  "scriptHash": "7dea250c1a8b",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -220,5 +220,9 @@
     }
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "muon": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+  },
   "q0AnchorReason": "evaluates every route at both the proton and the muon anchor and reports each"
 }

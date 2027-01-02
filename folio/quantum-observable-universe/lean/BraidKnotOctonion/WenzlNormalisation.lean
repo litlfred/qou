@@ -29,7 +29,7 @@ are consistent under restriction, and they sum to `1`.
 
 ## Base ring (§7c)
 
-Generic `[Field F]` — the `r = 2` chain is `ℝ` only because `markovWeight` is.  No ordering.
+Generic `[CommRing F]` — no ordering, no `ℝ`.
 
 LaTeX label: `thm:wenzl-normalisation`
 -/
@@ -38,7 +38,7 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- Adding a box never lowers the row count. -/
 theorem colLen_zero_le_addCell {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAddableCell μ s) :
@@ -52,23 +52,23 @@ theorem colLen_zero_le_addCell {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAdda
     omega
 
 /-- **Branching, with no row-count hypothesis.**  Above `r` rows both sides are `0`. -/
-theorem sum_addable_wenzlWeight_all (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1)
+theorem sum_addable_wenzlWeight_all (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} (hbr : IsUnit (levelBracket r Q))
     (μ : YoungDiagram) :
     (∑ s : {s : ℕ × ℕ // IsAddableCell μ s}, wenzlWeight r Q (addCellOrSelf μ s.1))
       = wenzlWeight r Q μ := by
   rcases le_or_gt (μ.colLen 0) r with hle | hgt
-  · exact sum_addable_wenzlWeight Q hQ0 hgen hbr hQ1 hle
-  · rw [(wenzlWeight_eq_zero_iff hQ0 hgen hbr μ).mpr hgt]
+  · exact sum_addable_wenzlWeight Q hQ0 hgen hbr hle
+  · rw [wenzlWeight_eq_zero_of_lt_colLen Q hgt]
     refine Finset.sum_eq_zero fun s _ => ?_
     rw [addCellOrSelf_of s.2]
-    refine (wenzlWeight_eq_zero_iff hQ0 hgen hbr _).mpr ?_
+    refine wenzlWeight_eq_zero_of_lt_colLen Q ?_
     have := colLen_zero_le_addCell s.2
     omega
 
 /-- **The weighted dimension sum does not depend on `n`.** -/
-theorem sum_dim_wenzlWeight_succ (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1)
+theorem sum_dim_wenzlWeight_succ (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} (hbr : IsUnit (levelBracket r Q))
     (n : ℕ) :
     (∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
         (numStandardYoungTableaux L.1 : F) * wenzlWeight r Q L.1)
@@ -107,7 +107,7 @@ theorem sum_dim_wenzlWeight_succ (Q : F) (hQ0 : Q ≠ 0)
         refine Finset.sum_congr rfl fun ν _ => ?_
         rw [hG]
         simp only
-        rw [← Finset.mul_sum, sum_addable_wenzlWeight_all Q hQ0 hgen hbr hQ1 ν.1]
+        rw [← Finset.mul_sum, sum_addable_wenzlWeight_all Q hQ0 hgen hbr ν.1]
 
 theorem eq_bot_of_card_zero' (ν : YoungDiagram) (h : ν.cells.card = 0) : ν = ⊥ := by
   have hc : ν.cells = ∅ := Finset.card_eq_zero.mp h
@@ -125,44 +125,44 @@ theorem sum_dim_wenzlWeight_zero (Q : F) (r : ℕ) :
   norm_num
 
 /-- **The normalisation, at every `n` and every level `r`.** -/
-theorem sum_dim_wenzlWeight_eq_one (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1)
+theorem sum_dim_wenzlWeight_eq_one (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} (hbr : IsUnit (levelBracket r Q))
     (n : ℕ) :
     (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
         (numStandardYoungTableaux ν.1 : F) * wenzlWeight r Q ν.1) = 1 := by
   induction n with
   | zero => exact sum_dim_wenzlWeight_zero Q r
-  | succ n ih => rw [sum_dim_wenzlWeight_succ Q hQ0 hgen hbr hQ1 n]; exact ih
+  | succ n ih => rw [sum_dim_wenzlWeight_succ Q hQ0 hgen hbr n]; exact ih
 
 /-- **The termwise box-addition ratio for the normalised weight.**
 
-`w_{μ+□ at row a} = (q-ratio_a / [r]_Q) · w_μ`.
+`w_{μ+□ at row a} = (q-ratio_a · [r]_Q⁻¹) · w_μ`.
 
 `sum_wenzlWeight_addCellOrSelf` sums these; the corner identity needs them one at a time, because it
 weights each by the seminormal entry before summing.  The `[r]_Q` is the one extra cell's worth of
 normalisation, exactly as in `card_addCell`. -/
-theorem wenzlWeight_addCell_eq (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
+theorem wenzlWeight_addCell_eq (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
     (hs : IsAddableCell μ s) (ha : s.1 < r) (hrμ : μ.colLen 0 ≤ r)
-    (hbr : levelBracket r Q ≠ 0) :
+    (hbr : IsUnit (levelBracket r Q)) :
     wenzlWeight r Q (addCell μ s hs)
       = (∏ j ∈ (Finset.range r).erase s.1,
-          (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
-        / levelBracket r Q * wenzlWeight r Q μ := by
+          (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
+            * Ring.inverse (Q ^ betaR r μ s.1 - Q ^ betaR r μ j))
+        * Ring.inverse (levelBracket r Q) * wenzlWeight r Q μ := by
   have hrν : (addCell μ s hs).colLen 0 ≤ r :=
     le_trans (colLen_zero_addCell_le hs) (by simp only [max_le_iff]; omega)
-  have hadd_eq := schurPrincipal_addCell_eq Q hQ0.isUnit hs ha hrμ hrν
-    (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
-    (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
-    (levelConst_ne_zero hgen r).isUnit
-    (fun j hj => (one_sub_pow_ne_zero hgen (by
+  have hadd_eq := schurPrincipal_addCell_eq Q hQ0 hs ha hrμ hrν
+    (fun c hc => one_sub_pow_isUnit hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega))
+    (fun c hc => one_sub_pow_isUnit hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega))
+    (levelConst_isUnit hgen r)
+    (fun j hj => one_sub_pow_isUnit hgen (by
       rw [Finset.mem_Ico] at hj
-      have := betaR_lt (μ := μ) (r := r) (by omega : s.1 < j) hj.2; omega)).isUnit)
-    (fun j hj => (one_sub_pow_ne_zero hgen (by
+      have := betaR_lt (μ := μ) (r := r) (by omega : s.1 < j) hj.2; omega))
+    (fun j hj => one_sub_pow_isUnit hgen (by
       rw [Finset.mem_range] at hj
-      have := betaR_lt (μ := μ) (r := r) hj ha; omega)).isUnit)
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hadd_eq
-  rw [wenzlWeight, wenzlWeight, card_addCell hs, hadd_eq, pow_succ]
+      have := betaR_lt (μ := μ) (r := r) hj ha; omega))
+  rw [wenzlWeight, wenzlWeight, card_addCell hs, hadd_eq, pow_succ, Ring.mul_inverse_rev]
   ring
 
 end QOU.SchurWeyl

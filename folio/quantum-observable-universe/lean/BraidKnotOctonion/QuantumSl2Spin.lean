@@ -84,8 +84,9 @@ include hgen in
 /-- **No spin sector has three rows**: `s_λ(1, q²) = 0` when `λ` has more than two rows. -/
 theorem schurPrincipal_two_eq_zero_of_three_rows {μ : YoungDiagram} (hμ : 2 < μ.colLen 0) :
     schurPrincipal 2 (qF q ^ 2) μ = 0 :=
-  (schurPrincipal_eq_zero_iff (pow_ne_zero 2 (qF_ne_zero hgen))
-    (gen_of_notRootOfUnity (qF_notRootOfUnity hgen)) 2 μ).2 hμ
+  have hQ0 : IsUnit (qF q ^ 2) := (pow_ne_zero 2 (qF_ne_zero hgen)).isUnit
+  have h1 := isUnit_one_sub_pow (qF_notRootOfUnity hgen)
+  (schurPrincipal_eq_zero_iff hQ0 (ringZpow_ne_one_of_isUnit_one_sub_pow hQ0 h1) h1 2 μ).2 hμ
 
 /-- **(A) The spin-`j` multiplicity space.** For a two-row shape `λ = (a, b)`, `K^{⊗(m+1)}` has
 trace `q^{2b}(1 + q² + ⋯ + q^{2(a−b)})` on `M_λ`: the character of the spin `(a − b)/2` module. -/
@@ -115,13 +116,12 @@ theorem qtr_jimbo_eq_sum_schurPrincipal (m : ℕ) (x : Hecke (FractionRing R) (q
           schurPrincipal 2 (qF q ^ 2) ν.1
             * (seminormalRep (qF q) (qF_ne_zero hgen) (qF_notRootOfUnity hgen) m ν.2 x).trace := by
   have hL : levelBracket 2 (qF q ^ 2) ^ (m + 1) ≠ 0 :=
-    pow_ne_zero _ (levelBracket_ne_zero_of_gen
-      (gen_of_notRootOfUnity (qF_notRootOfUnity hgen)) two_ne_zero)
+    pow_ne_zero _ (levelBracket_ne_zero_of_gen (isUnit_one_sub_pow (qF_notRootOfUnity hgen)) two_ne_zero)
   have h := jimboTrace_eq_wenzl (d := 2) (qF q) (qF_ne_zero hgen) (qF_notRootOfUnity hgen) m x
   rw [jimboTrace_apply, wtraceW_apply] at h
   rw [← mul_right_inj' hL.symm.symm, ← mul_assoc, mul_inv_cancel₀ hL, one_mul] at h
   rw [h, Finset.mul_sum]
   refine Finset.sum_congr rfl fun ν _ => ?_
-  rw [wenzlWeight, ν.2, ← mul_assoc, mul_div_cancel₀ _ hL]
+  rw [wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv, ν.2, ← mul_assoc, mul_div_cancel₀ _ hL]
 
 end QOU.SchurWeyl.QuantumSl2Spin

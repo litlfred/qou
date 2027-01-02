@@ -130,6 +130,8 @@ export default chapter({
         "all-solutions-come-from-representations-proof",
         "figure-eight-in-degree-three",
         "figure-eight-in-degree-three-proof",
+        "trefoil-in-degree-three",
+        "trefoil-in-degree-three-proof",
         "link-diagram-moves",
         "link-diagram-conventions",
       ],
