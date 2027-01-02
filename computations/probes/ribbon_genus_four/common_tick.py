@@ -56,5 +56,7 @@ if __name__ == "__main__":
     for o in (1, -1):                                     # exponents o + m a (charge 1), -o (charge 0); W: c + 2, c, c - 2
         for p1, p2 in ((4, 6), (6, 4), (-4, -6), (-6, -4), (4, -4), (-4, 4)):   # places of charge 0 and charge 1, seen from c
             c = -o-p1; ma = c+p2-o; m = (c-F(ma, 9))/F(8, 3)
-            if m > 0 and m.denominator == 1: sol.append((o, c, ma, m))
+            if m != 0 and m.denominator == 1: sol.append((o, c, ma, m))
     print("clock of light and colour: ticks with one even ladder, any strength:", sol)
+    at5 = {"u singlet": [16+x for x in lad(3)], "d singlet": [14+x for x in lad(3)], "lepton doublet": [9+x for x in lad(2)], "u d doublet": [21+x+y for x in lad(2) for y in lad(3)], "e singlet": [6]}
+    print("places after five ticks with the trace weight:", {n: sorted(set(v)) for n, v in at5.items()})

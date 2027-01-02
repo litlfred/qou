@@ -44,9 +44,9 @@ One more hint of the owner: "wick time". Added before the page was read:
 
 ## 2. Answer
 
-1. **Yes, being bound to L spaces the letters of V and W evenly, and the book's own clock does it.** After d + e ticks all charged strands have whole powers of q, for the first time. In the Standard Model this is **tick 5**. There the letters of V and W are one even ladder of five. No joining is used.
+1. **Yes, being bound to L spaces the letters of V and W evenly, and the book's own clock does it.** After d + e ticks all charged strands have whole powers of q, for the first time. In the Standard Model this is **tick 5**. There the letters of V and W, taken together with the weight of the trace, are one even ladder of five. No joining is used.
 2. This holds for neighbouring degrees only (d and d + 1). With turns round L in place of the clock it holds for all coprime degrees, at the charge P = de(d+e)/2, here 15.
-3. Tick 5 is the better reading. It is an operation of a page, it is the same for quarks, electron and proton, and closing both strands by cap and cup after five ticks shows the whole ladder in one operation.
+3. Tick 5 is the better reading. It is an operation of a page, it is the same for quarks, electron and proton, and closing the sum of the two strands (V or W, each with its line) by cap and cup after five ticks shows the whole ladder in one operation.
 4. **CT2 is not on the pages in the form that is needed.** The book's quotient keeps how often an outcome occurs. That gives [5]², and not [9]. And for the book's processes the letters are no outcomes at all.
 5. **CT fails for light, and so it does not reach alpha.** By electric charge the five letters give seven outcomes. And for *no* strength of its line are the letters of V and W one even ladder (section 5b).
 6. **A sixth letter exists, and only for the degrees 2 and 3.** The smallest charged singlet, the one of the right-handed electron, stands exactly on the next place of the ladder. Five against six letters then give q^(±1)[10].
@@ -79,7 +79,7 @@ One more hint of the owner: "wick time". Added before the page was read:
 - *Who carries it?* The lines that can be made from the charged strands are the singlets, with charges that are multiples of de = 6. So no line of charge 15 is made of them. 15 turns round the unit of L do the same as one turn round charge 15, but the unit line is not a state of charged matter either.
 
 - *As an LCM.* The period of a strand is the least charge at which its own turn is whole: for V it is d(d+e), halved if that is even (5), and for W it is e(d+e), halved if that is even (15). P is the LCM of the two (`period_iff`, `common_iff_periods`; swarm manager). For the clock both periods are d + e.
-- *One operation here too.* The turn round L^P is a number on each strand with its line. Close both strands by cap and cup, with L^P running through them. The value is the trace times the turn, q^e[d] + q^-d[e] = [d+e] (swarm manager). It is larger than [d] + [e], the value without the line. So this does not contradict the earlier note, in which a closed strand with equal weights never costs a charge anything.
+- *One operation here too.* The turn round L^P is a number on each strand with its line. Close the *sum* V ⊕ W, each with its line, by cap and cup, with L^P running through it. The value is the trace times the turn, q^e[d] + q^-d[e] = [d+e] (swarm manager). It is larger than [d] + [e], the value without the line. So this does not contradict the earlier note, in which a closed strand with equal weights never costs a charge anything.
 
 **No average.** Between the common ticks the exponents have fractional parts, and these are characters of the cyclic group of order P. If q^(1/P) were a root of unity, an average over a period would remove them. But q is real. Then q^(1/P) is a number above 1, nothing cancels, and the average over ticks is a sum of positive terms. One can project onto whole powers by hand, as a grading. But this keeps tick 0 as well, where there is no even ladder of step q², and it keeps V alone at the ticks 5 and 10. So the average is another rule, and "only at the common tick" stays a rule of its own.
 
@@ -91,7 +91,7 @@ One more hint of the owner: "wick time". Added before the page was read:
 
 *A correction to the earlier note.* It said that five ticks are chosen for the ladder. Now there is a reason for 5 that does not look at the ladder.
 
-**One operation.** The clock multiplies all letters of a strand alike, and the distances inside a strand come from the quantum trace. But closing a strand by cap and cup after five ticks is one operation of the book. For both strands together its value is q^9[2] + q^14[3] = q^12[5]. So the ladder is not put together by hand if the observer closes the strands. He then sees one number, and not its five parts.
+**One operation.** The clock multiplies all letters of a strand alike, and the distances inside a strand come from the quantum trace. But closing an object by cap and cup after five ticks is one operation of the book. For the sum V ⊕ W, each with its line, its value is q^9[2] + q^14[3] = q^12[5]. This is for the one object that is *either V or W*. Axiom S1 uses this sum, in its exterior algebra. Two strands **side by side** give the product instead, q^9[2] · q^14[3] = q^23[2][3], and there is no ladder of five in it (independent reader). So the ladder is not put together by hand if the observer closes the strands. He then sees one number, and not its five parts.
 
 ## 4. Who sees tick 5?
 
@@ -160,7 +160,7 @@ So **CT does not give light the nine**.
 
 The reason is simple. The line of light turns the two letters of V *differently*, and it is no longer one number on the strand. The even ladder needs the line that treats V as a whole.
 
-*And the clock?* The fifth tick does not help light either. The number 5 comes from the twists of V and W with their lines, and these contain the weak and the colour part with one scale. So it speaks of the strands **before the vacuum is chosen**. After that the clock is the one of colour and the line of light. It gives the letters of V two different twists, q^(tQ²) with Q = 1 and 0, and W has q^(8/3 + t/9). For no number of ticks and no real t is there one even ladder (exact: six placements of V against W, each way round, none with a whole number of ticks; `common_tick.py`).
+*And the clock?* The fifth tick does not help light either. The number 5 comes from the twists of V and W with their lines, and these contain the weak and the colour part with one scale. So it speaks of the strands **before the vacuum is chosen**. After that the clock is the one of colour and the line of light. It gives the letters of V two different twists, q^(tQ²) with Q = 1 and 0, and W has q^(8/3 + t/9). For no number of ticks and no real t is there one even ladder (exact: six placements of V against W, each way round, none with a whole number of ticks, positive or negative; `common_tick.py`).
 
 **What CT can speak about.** The even ladder belongs to L, with the weak strand and the line both unbroken, or to the clock of the charged strands, which uses the same scale. So CT says something about L at most, and nothing about the strength of light. Light is a mixture of L and a weak part, and its strength is made from two strengths. A step from L to light is needed. I found no page that makes it with these counts. This is the older open point, *at which length the formula is meant*, in another form: the count would belong to the short length, before the vacuum is chosen.
 
@@ -169,12 +169,13 @@ The reason is simple. The line of light turns the two letters of V *differently*
 By rule T5: the lines made from the charged strands are the singlets, with charges that are multiples of de. The smallest with a charge is de = 6: two V, closed by their volume form. In the Standard Model it has the line charge of the right-handed electron, up to the sign.
 
 - *Turns.* At P it has the exponent de. The next place on the ladder is d + e + 1. These agree exactly when (d − 1)(e − 1) = 2, so **exactly for the degrees 2 and 3** (`next_place_iff`).
-- *Clock.* After d + e ticks it has the exponent de, and the ladder ends at 2d². The next place below is 2d² − 2. For neighbouring degrees this agrees exactly for d = 2 (`next_place_clock_iff`). The ladder is then 16, 14, 12, 10, 8, **6**. Closed by cap and cup the value is q^11[6].
+- *Clock.* After d + e ticks it has the exponent de, and the ladder ends at 2d². The next place below is 2d² − 2. For neighbouring degrees this agrees exactly for d = 2 (`next_place_clock_iff`). The ladder is then 16, 14, 12, 10, 8, **6**. The sum of the three, closed by cap and cup, has the value q^11[6].
 
 Five letters against these six have ten different outcomes, all shifted by one: q[10] or q^-1[10], depending on which is subtracted from which (`outcomes_next`, for every N). So *under CT2* the two counts are [9] and q^(±1)[10].
 
 **What this is worth.** It is the first place where the factor q comes with the [10] without being put in, and where the degrees 2 and 3 are singled out. It is also a small arithmetic fact, (d − 1)(e − 1) = 2, found by somebody who knew the target. What is missing:
 
+- **why only the singlet is added.** It is not the only body next to the ladder (independent reader). After five ticks, with the weight of the trace, the right up quark stands at 14, 16, 18, and 18 is the next place on the *other* side. The quark doublet stands at 18, 20, 22, 24. The right down quark and the lepton doublet stand on the places of W and of V. With all light bodies the places run on from 6 to 24. So "six" comes from stopping at the singlet;
 - why five letters are compared with five *and* with six;
 - why the two counts are multiplied. They belong to different pairs, and nobody has shown that both happen together. If each pair counts, the same pairs give [5]² and q^(±1)[5][6];
 - why the inverse of the product is the strength of light, with the factor 1. Light is not the observer here;
@@ -182,7 +183,7 @@ Five letters against these six have ten different outcomes, all shifted by one: 
 
 ## 7. Choices
 
-Principles of the owner, tested and not adopted: (1) CT1; (2) CT2. Own choices: (3) the first common tick only; (4) the letters count as outcomes, read by one factor that joins the cap weight and the line; (5) the second count is five against six; (6) the sixth letter is the smallest charged singlet; (7) the two counts are multiplied; (8) the inverse is the strength of light with the factor 1, although light itself does not see the ladder; (9) the direction.
+Principles of the owner, tested and not adopted: (1) CT1; (2) CT2. Own choices: (3) the first common tick only; (4) the sum of the strands is closed, and not the strands side by side, and the letters count as outcomes, read by one factor that joins the cap weight and the line; (5) the second count is five against six; (6) the sixth letter is the smallest charged singlet and only that, with no other body beside the ladder; (7) the two counts are multiplied; (8) the inverse is the strength of light with the factor 1, although light itself does not see the ladder; (9) the direction.
 
 *The line on the tick.* The tick itself is the clock of the page `def:categorical-time`, and its number 5 follows from the scales of bound strands. So neither "which operation" nor "five" is in the list. What stays on the tick is CT1 (look only there), the word "first" in number 3, since tick 10 is common as well and has no ladder, and in number 4 the joining with the cap weight. So the clock saves one choice against the turns round L, where the charge 15 has to be brought in by something. The nine below are counted with the clock; with the turns they are ten.
 
@@ -197,5 +198,6 @@ Principles of the owner, tested and not adopted: (1) CT1; (2) CT2. Own choices: 
 ## 9. Literature and limits
 
 - Twists and full turns of bodies: the balancing rule, a textbook fact, and the pages. The charges of the Standard Model: known. Nothing else was looked up; no paper was opened.
+- The independent reader corrected "both strands" to the sum of the two, and named the other bodies beside the ladder.
 - The statement on bodies of k strands is by hand, and checked on eleven states.
 - No measured value was used. The equality of electric charges is used as a known fact in section 4.
