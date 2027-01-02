@@ -131,7 +131,7 @@ old edges. Weight e^{−S}, S = a·tr D² + b·tr D⁴.
 | Meeting time of two charges (clock note) | 2kxy, with k given by the S1 clause | No page turns a meeting into a duration or an energy. |
 | Tie of the L-connection to the meeting (clock note §5) | a Chern–Simons-type level | Linking phases only, no 1/r. |
 
-**Plainly: after these, I know of no candidate principle in the book that fixes K.** Two I can add, neither
+**Plainly: after these, I know of no candidate principle in the book that derives K (the named choice N76 selects q[9][10] by assumption; that is a selection, not a derivation).** Two I can add, neither
 on a page:
 - (i) a renormalisation-group condition, which needs the quantum running, and the book defines none on
   cells;
