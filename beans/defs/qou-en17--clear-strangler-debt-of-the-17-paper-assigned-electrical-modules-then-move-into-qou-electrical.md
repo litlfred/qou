@@ -39,3 +39,6 @@ Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with str
 
 ## 2027-01-02 (slice 4): Train 8 hold addressed on #21168 (3f9f366512)
 Main had already rewritten FacetSqrt3Flip/FacetStellarCotan over CommRing at the old path; merge keeps main versions as pure renames (deletion guard OK), drops this branch duplicate rewrite, leaves plan JSON and base-ring-exceptions identical to main, adds Electrical to BP009 approved dirs (owner card 2026-12-28 option C). Strangler diff clean.
+
+## 2027-01-02 11:50Z
+PR 21168 closed; its move landed on main via Stale Lean Cleanup Train 20 (#22854). The nine modules now live in QOU/Electrical on main. Remaining held modules: bean qou-en18.
