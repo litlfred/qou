@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:21:26Z",
- "generatedBy": "preview-index.yml run 53228669220",
+ "generatedAt": "2027-01-02T01:26:05Z",
+ "generatedBy": "preview-index.yml run 53229196391",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,42 +60,161 @@
  },
  "prs": [
   {
-   "number": 22658,
-   "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7fbfc71c4c9636958820bee7d36ebbfca54bcb54",
-   "branch": "claude/soliton-corrections-2027-01-01",
-   "updatedAt": "2027-01-02T01:20:49Z",
-   "createdAt": "2027-01-01T22:13:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9cb3a6941c14568c81d3c664adab60f1d18c71a5",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-02T01:20:48Z",
-   "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22667,
-   "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fd1be9130d2d0f19b0ced9921d6dbf92c3fde751",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-02T01:20:46Z",
-   "createdAt": "2027-01-01T22:25:49Z",
+   "number": 22731,
+   "title": "Stale Lean Cleanup Train 16: harvest 33 standalone Lean v4.35 foundation modules from #21501",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5a8ea2b96be631647dd0aeca3cc510940bd66968",
+   "branch": "claude/stale-lean-rescue-train-16-2027-01-02",
+   "updatedAt": "2027-01-02T01:25:54Z",
+   "createdAt": "2027-01-02T01:25:51Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22730,
+   "title": "Paper: four results on the Jones and Alexander polynomials of closed braids",
+   "stage": "ready",
+   "labels": [],
+   "head": "111d278dd2f41628bdbf5c7facba759693dbfe73",
+   "branch": "claude/hecke-kg-backfill-1-2027-01-01",
+   "updatedAt": "2027-01-02T01:25:01Z",
+   "createdAt": "2027-01-02T01:25:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21506,
+   "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
+   "stage": "ready",
+   "labels": [],
+   "head": "aee9c9b17d7594ce6ef57ac2762ac80445485079",
+   "branch": "claude/project-thread-l8hf08",
+   "updatedAt": "2027-01-02T01:24:58Z",
+   "createdAt": "2026-12-29T08:44:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20817,
+   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2a44a7f332cf8c5871a70b56729dd0b5163d9d7",
+   "branch": "claude/project-thread-e2pxws",
+   "updatedAt": "2027-01-02T01:24:57Z",
+   "createdAt": "2026-12-27T14:50:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22704,
+   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a00a63ef6fa044fb639fd8b6587674d00c9ca947",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-02T01:24:35Z",
+   "createdAt": "2027-01-01T23:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "ready",
+   "labels": [],
+   "head": "816c00a225325129467ea2a9ef5b341b100ab0ea",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-02T01:24:09Z",
+   "createdAt": "2027-01-01T03:59:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22728,
+   "title": "Neutrino pages: both seesaw scales are excluded; unknot-Sweedler powers are a fit",
+   "stage": "ready",
+   "labels": [],
+   "head": "a1d1f654419482dd258d8c3b8ce9dc59c82e8c23",
+   "branch": "claude/neutrino-two-scales-2027-01-01",
+   "updatedAt": "2027-01-02T01:23:44Z",
+   "createdAt": "2027-01-02T01:23:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
+  },
+  {
+   "number": 22727,
+   "title": "weak-axial-cabibbo-cayley: name the conflict between the closure-trace factor and the one-strand 5/3",
+   "stage": "ready",
+   "labels": [],
+   "head": "e11a932963897f8e2a24a94fd72f2e4de8455470",
+   "branch": "claude/axial-factor-conflict-note-2027-01-02",
+   "updatedAt": "2027-01-02T01:22:30Z",
+   "createdAt": "2027-01-02T01:22:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22708,
+   "title": "The neutrino from three strands: its own antiparticle, Majorana mass allowed",
+   "stage": "ready",
+   "labels": [],
+   "head": "bcd1746843d5154dc38f85e4c54ef0ef11e4de44",
+   "branch": "claude/neutrino-from-strands-2026-12-29",
+   "updatedAt": "2027-01-02T01:21:28Z",
+   "createdAt": "2027-01-02T00:04:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMX2bNnmQy92rXSxYShk2P21"
+   }
+  },
+  {
+   "number": 22726,
+   "title": "Show the lithium-6 fusion row for both nuclear shapes",
+   "stage": "ready",
+   "labels": [],
+   "head": "7f599f0e8d4bf06ba808c8c719bdbe285881f413",
+   "branch": "claude/lithium-six-both-shapes-2027-01-01",
+   "updatedAt": "2027-01-02T01:21:26Z",
+   "createdAt": "2027-01-02T01:21:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -219,18 +338,6 @@
    "preview": "claude-project-thread-kgqssd"
   },
   {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e7b461f9bdbf7e4d6956a0defaabbc4fb41c4715",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-02T00:47:58Z",
-   "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21508,
    "title": "Page: clock version of Huygens for the q-spiral",
    "stage": "draft",
@@ -243,21 +350,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
-   }
-  },
-  {
-   "number": 22704,
-   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f55505cd33e1ef74fe591a7d63f72c358ec0b03d",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-02T00:32:46Z",
-   "createdAt": "2027-01-01T23:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
   },
   {
@@ -355,21 +447,6 @@
    "createdAt": "2026-12-25T18:25:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22708,
-   "title": "The neutrino from three strands: its own antiparticle, Majorana mass allowed",
-   "stage": "draft",
-   "labels": [],
-   "head": "bcd1746843d5154dc38f85e4c54ef0ef11e4de44",
-   "branch": "claude/neutrino-from-strands-2026-12-29",
-   "updatedAt": "2027-01-02T00:04:09Z",
-   "createdAt": "2027-01-02T00:04:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMX2bNnmQy92rXSxYShk2P21"
-   }
   },
   {
    "number": 22468,
@@ -1075,27 +1152,6 @@
    }
   },
   {
-   "number": 21506,
-   "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
-   "stage": "ready",
-   "labels": [],
-   "head": "aee9c9b17d7594ce6ef57ac2762ac80445485079",
-   "branch": "claude/project-thread-l8hf08",
-   "updatedAt": "2026-12-29T08:45:03Z",
-   "createdAt": "2026-12-29T08:44:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21410,
    "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
    "stage": "draft",
@@ -1207,27 +1263,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2a44a7f332cf8c5871a70b56729dd0b5163d9d7",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T22:55:48Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
    },
    "checks": {
     "preflight": "",
