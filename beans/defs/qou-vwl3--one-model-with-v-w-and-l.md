@@ -1427,3 +1427,7 @@ THE LETTER: the pages give q^-1. The Higgs strand H is V with the line charge +y
 ONE V: a reading. If the strand between the loops is the Higgs value, "one V" and "which letter" are one statement; no page says that the loops join to it.
 STRENGTH: 1/(q[n][n+1]) is the share of a divider (Lean on main, share_difference_eq_product), no light on faces needed. Missing: that the vacuum's 2/Z0 is all n(n+1) wires and one neutral wire is one quantum e^2/h.
 CHOICES IN THIS READING: FOUR (two loops oppositely charged; the state between them is the Higgs value; 8 strands; the share is the strength). The bean's general count of nine choices for the book's formula is unchanged until a page adopts a reading.
+
+## 2027-01-02, about 23:20 UTC, swarm manager #2
+
+LANDED: #23039 (tetrahedral flip and light; two loops as one object; the share 1/(q[n][n+1])) at c673eb5766, whole request PASS, tests green. #23043 (the letter, one V, the divider) not yet: the checker agrees with the main answer, but q^-1 rests on page conventions (sign of T3, side of the trace), and the neutral state is one of n with the same share, so 8 and "the one of nine" stay choices. My "four choices" was too low; the corrected note will give the count.
