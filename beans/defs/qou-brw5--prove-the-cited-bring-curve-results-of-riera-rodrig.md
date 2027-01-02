@@ -99,3 +99,7 @@ PR #21354 merged 19:21Z. The period matrix of Bring's curve is proved on branch 
 
 ## 2026-12-28 20:55Z
 PR #21404 (owner card, DR-3664) is with the merge manager: the period matrix, Theorems 1-3 and Prop. 4.6, complete.
+
+
+## 2027-01-02 16:15Z
+PR #21404 was closed into #21506 and is NOT on main: the period matrix, Theorems 1-3 and Prop. 4.6 are there on Lean 4.24 only. session_01Qmmkt4y4ks9fy9jda4aR4p ports these files to Lean 4.35.
