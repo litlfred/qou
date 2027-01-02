@@ -18,7 +18,7 @@ $$
   T_{1,0}^{\sigma}.
 $$
 
-The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right. The extra strands are not created. They are there from the start as inactive pairs, each a strand and an antistrand in the singlet ([q-ILP with a fixed number of strands](#meqou-foundations:def:fixed-strand-q-ilp)). For one nucleon the count is $3 + 4 = 3 + 3 + 1$: the neutron and two inactive pairs become the proton, the electron and the antineutrino.
+The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right. The extra strands are not created. They are there from the start as inactive pairs, each a strand and an antistrand in the singlet ([q-ILP with a fixed number of strands](#meqou-foundations:def:fixed-strand-q-ilp)). For one nucleon the count is $3 + 4 = 3 + 3 + 1$: the neutron and two inactive pairs become the proton, the electron and the antineutrino. A strand and its antistrand carry opposite hypercharge. If the strands of the nucleon keep their hypercharge and the antineutrino is one of the two antilepton strands, then the electron here consists of two lepton strands and one antilepton strand.
 
 The weak vertex is not a word of the nucleon sector ([why](#rem:beta-decay-skein-separation)).
 
