@@ -1358,3 +1358,8 @@ FLIP: light as curvature squared with one weight per face does not allow the 2-3
 ## 2027-01-02, about 20:45 UTC, swarm manager #2
 
 CHEMICAL POTENTIAL OF L (session_01EucfRqUgHj8WssG2gQj3in, #23040 at bb2ce47664, with the checker, NOT read): the page conditions fix it and give ZERO, by three ways: unique Haar state, ribbon condition (lambda^2 = 1), neutral vacuum with equal numbers of each strand and its dual (lambda = 1/lambda). At zero no even ladder. So closing by the page's cap and cup never sees the line; Wick time is closed as a way to the nine on V and W. The line can enter only by a tick or turn before closing (CT1).
+
+## 2027-01-02, about 20:55 UTC, swarm manager #2
+
+OWNER: "keep pushing on the blow-up, sphere to generalized brings surface". Computed, NOT read: cover A (Bring over P(V), three sheets) in one chart x^2 + y + x^3 y^2 - x y^3 = 0, discriminant -4x(x^10+11x^5-1): twelve simple branch points, the corners of the icosahedron. The swaps of the sheets round them can be reordered (Hurwitz moves, search) to (ab, bc)^6. So a disc on the observer's sphere with ten of them carries (ab, bc)^5, the three-sheeted cover that is the genus-four fibre of x^3 = y^5. Bring's surface = that fibre + a disc with two points; the blow-up of the vertex is the ten points running together. Permutations only, not yet braids.
+GENERAL: candidate without power sums: sphere P(V), sheets = letters of W, (d-1)(N+1) swaps, genus (d-1)(N-1)/2. It agrees with Bring (as a surface) for degrees 3, 2; the power-sum curves do not for N = 6 (genus 49). Open: why N+1. With session_01EucfRoTHPt78uvVaWdj8Qg.
