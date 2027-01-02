@@ -11,8 +11,8 @@ saddle-vector picture (`qou-q86o`).**
 After the sibling gates:
 
 * `IotaOddSaddleOffsetAmphichiral` (#4577) — the certified saddle offset
-  `o = c⁺ − c⁻` vanishes iff the knot is (ι-fixed) *amphichiral*, modelling the
-  **chirality** swap `(a,b) ↦ (b,a)` as the involution;
+  `o = c⁺ − c⁻` vanishes iff the pair `(c⁺, c⁻)` is fixed by the swap
+  `(a,b) ↦ (b,a)`. This swap is a formal one and not the mirror image of the knot;
 * `SaddleOffsetBarGrade` (#4583) — that certified offset is **not** a
   `q ↔ q⁻¹` bar-odd Laurent object (its `q→0` constant coefficient is the
   certified datum `chiralityOdd 4 3 = 1 ≠ 0`, whereas a genuinely `q↔q⁻¹`-odd
@@ -49,6 +49,11 @@ is content-free (vacuous horn); one additionally reproducing the `{3,4}` datum
 is a fit (fit horn).  See the audit doc for the four-pillar synthesis (this file
 is pillar 1; #4583, `HabiroMagnitudeA3` substrate-wall, and the q-exact
 `StokesSymmetryConstant` no-resurgent-tail keystone are pillars 2–4).
+
+**The swap is not the mirror image.** The numbers `4` and `3` are Stokes constants of two different pairs of
+branches, and the mirror image of `5₂` exchanges neither. At `q = 0` it changes the sign of every Stokes constant
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`). In this file
+`chiralityOdd a b` is only the name of the difference `a - b`.
 
 ## What is proved (non-vacuous, sorry-free, falsifiable)
 

@@ -39,7 +39,7 @@ polygon look like the internal handle. Two **negative** results decide the matte
 The surviving reading `R1` is an Euler-characteristic-type datum, which is why the
 audit pivots to Route C; and by
 `FiveTwoDTSpectrumSplit.symmetric_scalar_blind_to_chirality` even `R1`, being a
-scalar, cannot equal the chirality-split datum. Nothing here derives `A_ω`.
+scalar, cannot equal the ordered pair `(4, 3)`. Nothing here derives `A_ω`.
 
 **Caveat retired 2026-09-07.** The `5₂` boundary-slope datum (`{0,−4,−10}`)
 and connection count (`4`) were *literature-recalled* `def`s (bean `qou-52sn`).
@@ -48,7 +48,9 @@ They are now derived from the corpus's own `A_{5₂}` (#6985, Farey word `RL`):
 `fiveTwoConnections_eq_four`. The section *The mirror* proves both Route-A
 inputs mirror-invariant, so the derived frame's sign information — the one
 thing #6985 adds beyond the recalled table — is invisible to Route A by
-construction.
+construction. This is about the mirror image of the Newton polygon. The swap
+`(4, 3) ↦ (3, 4)` of two Stokes constants is not the mirror image
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`).
 
 -- Ref: [leitner2026] docs/audits/2026-08-11-aomega-internal-derivation-attack-options.md (Route A)
 -/
@@ -269,14 +271,15 @@ def a52FullLDegree : Int := a52GeomLDegree + 1
 The mirror image `K̄` has `A_{K̄}(L, M) = A_K(L, M⁻¹)` up to a unit, so on exponents
 it is `(m, l) ↦ (−m, l)`: every boundary slope changes sign, and the `L`-profile
 is untouched. The two Route-A inputs — the maximal **absolute** slope (`R2`) and
-the `L`-degree (`R1`) — are therefore invariant under the mirror. The `5₂` DT
-datum is the *ordered* pair `(4 ∈ S⁺, 3 ∈ S⁻)` whose bar-odd part is nonzero
-(`FiveTwoDTSpectrumSplit.chirality_odd_datum_ne_zero`); a quantity that cannot
-tell `5₂` from its mirror cannot carry it. This sharpens
-`FiveTwoDTSpectrumSplit.symmetric_scalar_blind_to_chirality` from "no symmetric
-scalar" to "no Newton-polygon slope-magnitude or degree datum", and it is the
-reason the derived frame (#6985, which fixes the *sign* of the slopes) adds
-nothing to Route A: the sign is exactly what Route A discards. -/
+the `L`-degree (`R1`) — are therefore invariant under the mirror. So the derived
+frame (#6985, which fixes the *sign* of the slopes) adds nothing to Route A: the
+sign is exactly what Route A discards.
+
+The mirror image also changes the signs of the Stokes constants of `5₂` at
+`q = 0`, and it keeps their absolute values `4` and `3`
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`). It does not exchange
+them. So the invariance proved here is no reason against a reading of the
+absolute values `4` and `3`. -/
 
 /-- The mirror on exponents: `M ↦ M⁻¹`. -/
 def mirrorPt (p : Pt) : Pt := (-p.1, p.2)
@@ -330,7 +333,7 @@ values the gate was first run on (bean `qou-52sn`, literature-recalled) are
 recovered from them, so the refutation below is exactly as strong as #6985's
 derivation and no longer conditional on a recalled table. -/
 
-/-- The certified DT spectrum (both `4₁` and `5₂`; chirality-split at `5₂`). -/
+/-- The certified DT spectrum (both `4₁` and `5₂`; two different constants at `5₂`). -/
 def dtSpectrum : List Int := [3, 4]
 
 /-- `5₂` maximal absolute boundary slope. Derived: `a52_edge_slopes_in_0_m4_m10`
@@ -371,7 +374,7 @@ theorem r1_connection_reading_survives :
 /-- **Route-A verdict, assembled.** The slope reading dies on `5₂`; the
 connection-count reading survives both knots; and C1 is not the quantum
 A-polynomial. (That the surviving scalar reading still cannot *equal* the
-chirality-split datum is
+ordered pair `(4, 3)` is
 `FiveTwoDTSpectrumSplit.symmetric_scalar_blind_to_chirality` — which is why the
 programme pivots to Route C.) -/
 theorem route_a_verdict :

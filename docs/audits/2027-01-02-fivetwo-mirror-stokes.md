@@ -95,9 +95,10 @@ and the Lean file behind the second one are in the Recycle Bin (`retired-blocks/
 
 Lean: `QOU/Nuclear/DTChiralityBarInvolutionLink.lean` takes the exchange (`dt_mirror_swap`) as a hypothesis and calls it
 a fact of the literature. For 5₂ it is not. No instance for a knot is declared, so nothing false is proved. The
-docstring is corrected. `ChiralityGradedCount` and the files that import it (for example
-`BarOddQOneCentringNonselective`, `SaddleOffsetBarGrade`, `IotaOddSaddleOffsetAmphichiral`, `RouteANewtonPolygonDT`, `AdjointIndexSetM3`, `QuiverMirrorAutomorphismExcluded`)
-use the same words in comments. They are not changed here.
+docstring is corrected. The comments of `BarOddQOneCentringNonselective`, `SaddleOffsetBarGrade`, `IotaOddSaddleOffsetAmphichiral`, `RouteANewtonPolygonDT`,
+`AdjointIndexSetM3` and `QuiverMirrorAutomorphismExcluded` used the same reading and are corrected. Their names and theorems
+are unchanged. `ChiralityGradedCount` and `FiveTwoDTSpectrumSplit` are in the library litlfred/mathlib4, and their comments are
+not changed.
 
 ## Checks
 

@@ -3,17 +3,16 @@ import Mathlib.Algebra.Group.Invertible.Basic
 import QOU.Nuclear.FiveTwoDTSpectrumSplit
 
 /-!
-# QOU.QBeta.SaddleOffsetBarGrade — chirality-grade ≠ q↔q⁻¹ Laurent bar-grade
+# QOU.QBeta.SaddleOffsetBarGrade — the swap of a pair ≠ the q↔q⁻¹ Laurent bar-grade
 
 **Formalize-first honest negative for the `qou-q86o` "origin-centred only at
 `q = 1`" leg of the owner's saddle-vector picture.**
 
 The sibling gate `IotaOddSaddleOffsetAmphichiral` (#4577) proves the certified
-saddle offset `o = c⁺ − c⁻` vanishes iff the knot is (ι-fixed) amphichiral, by
-*modelling* the chirality swap `(a,b) ↦ (b,a)` **as** the bar involution
-`q ↔ q⁻¹`.  The exact integer coefficients of `o` (from the certified sandwich,
+saddle offset `o = c⁺ − c⁻` vanishes iff the swap `(a,b) ↦ (b,a)` fixes the pair.
+The picture took this swap **as** the bar involution `q ↔ q⁻¹`.  The exact integer coefficients of `o` (from the certified sandwich,
 `saddle_offset_zero_location_probe.py`, `qou-q86o`, #4583) show those two involutions are **genuinely different at the
-q-series level**: the certified offset is odd under the *chirality* swap, but its
+q-series level**: the certified offset is odd under the swap, but its
 *q*-dependence is **not** odd under `q ↔ q⁻¹` — its `q → 0` constant coefficient
 is the certified datum `chiralityOdd 4 3 = 1 ≠ 0`, whereas any object that is
 genuinely antisymmetric under `q ↔ q⁻¹` has a *zero* constant coefficient.
@@ -22,10 +21,15 @@ This file states that structural fact honestly.  It is the reason the "the
 offset is origin-centred **only** at `q = 1`" leg is **not** delivered by the
 bar-fixed-point argument: that argument makes any genuinely `q ↔ q⁻¹`-odd object
 vanish at the fixed point `q = q⁻¹ = 1` for free, but the certified DT offset is
-**not** such an object — it is a cross-chirality difference whose non-trivial
+**not** such an object — it is a difference of two constants whose non-trivial
 content lives at `q → 0`, with its own zero-crossing at a small finite `q` in the
 rational cut `(893108/10⁷, 893109/10⁷)` of `QOU.Mass.SaddleOffsetZeroCut` (a
 substrate-free point inside the region of convergence).
+
+**The swap is not the mirror image.** The numbers `4` and `3` are Stokes constants of two different pairs of
+branches, and the mirror image of `5₂` exchanges neither. At `q = 0` it changes the sign of every Stokes constant
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`). So the
+"chirality" in the names below means only this swap.
 
 ## The two gradings
 
@@ -35,9 +39,9 @@ on coefficients by `n ↦ -n`.  Thus:
 
 * **q↔q⁻¹ bar-grade.** `g` is *bar-odd in the modulus* — `BarAntisym g` — when
   `g (-n) = - g n` for all `n`.
-* **chirality-grade.** The certified offset is odd under the *chirality* swap
+* **swap-grade.** The certified offset is odd under the swap
   `c⁺ ↔ c⁻` (the #4577 gate); this is a **different** involution on a
-  **different** index set (the two chirality labels), not on the q-degree.
+  **different** index set (the two entries of the pair), not on the q-degree.
 
 ## What is proved (non-vacuous, sorry-free, falsifiable)
 
@@ -105,7 +109,7 @@ def offsetConst : ℤ := chiralityOdd (Splus0 0 1) (Sminus0 0 2)
 /-- **Headline (honest negative).**  No Laurent object whose constant coefficient
 equals the certified offset datum can be `q↔q⁻¹`-antisymmetric.  Hence the
 certified saddle offset's `q = 1` vanishing is **not** delivered by the
-bar-fixed-point argument — the offset is a cross-chirality difference (constant
+bar-fixed-point argument — the offset is a difference of two constants (constant
 coefficient `1 ≠ 0`), not a genuinely bar-odd-in-`q` object. -/
 theorem certified_offset_not_barAntisym
     (g : ℤ → ℤ) (hconst : g 0 = offsetConst) (hbar : BarAntisym g) : False := by
