@@ -36,7 +36,7 @@ Take a circular orbit in the potential α/r, in units ħ = c = 1. The balance of
 |---|---|
 | One orbit is one meeting | **Excluded.** The meeting has the fixed exponent 2c ln q, and the orbit has 2πn, which changes with n |
 | One orbit is a fixed number of meetings | **Excluded** for the same reason |
-| One orbit is πn/(c ln q) meetings | Possible, and says nothing: it holds for every alpha |
+| One orbit is πn/(c ln q · \|Q_A Q_B\|) meetings | Possible, and says nothing: it holds for every alpha |
 
 Two more reasons against the orbit:
 - Its period at a given radius grows like r^(3/2), not like r. So it fails condition (a).
@@ -50,14 +50,14 @@ Two more reasons against the orbit:
 |---|---|---|
 | (a) t proportional to r | **Yes, if no mass enters.** With ħ and c fixed only one unit is left (`no-free-scale`, item 1), so t c/r is a pure number. That masses do not enter is a premise | t = r/(f c_q) |
 | (b) Same for both bodies | Follows from (c) | nothing new |
-| (c) Energies add | The **exponents** add, because one meets a product by meeting its parts in turn. That the **energies** add is a premise (superposition) | f is the same for all charges that are not zero (Lean, `energy_bilinear`, `one_duration`). Adding a neutral body changes nothing, so f does not depend on other labels either |
+| (c) Energies add | The **exponents** add, because one meets a product by meeting its parts in turn. That the **energies** add is a premise (superposition) | f is the same for all charges that are not zero, if q ≠ 1 and c ≠ 0 (Lean, `energy_bilinear`, `one_duration`, `same_duration`). It does not depend on other labels either: for two kinds of body A, A′ of the same charge, put A′ together with the antibody of A. This is neutral, its exponent and so its energy is 0, and the energies add |
 | (d) T_(X⊗Y) = M (T_X ⊗ T_Y) | Yes | fixes *what* is timed, see below |
 | (e) alpha → 0 for q → 1 | A property, not an axiom | f ln q → 0. Every bounded f has this |
 | (f) Like charges repel | A choice: the direction of time is separate data (`def:categorical-time`) | one sign |
 
 **Condition (d) in detail.** One turn of the pair is three things at once: each body turns once, and they meet once. The charge part of the exponents is c ln q times (Q_A + Q_B)² = Q_A² + Q_B² + 2 Q_A Q_B.
-- Give the whole turn the duration t(r). Then the own turns also cost an energy that depends on r. The energies do not add (Lean, `whole_turn_defect`). For opposite charges the sum Q_A + Q_B is 0, and there is no energy at all. So this reading is **excluded**.
-- So only the meeting M has the duration t(r). The own turns belong to the bodies alone, and their durations do not depend on r. Then the equation above is one between operators and not one between durations. It puts **no condition on f**.
+- Give the whole turn the duration t(r), and let the energy be the **whole** exponent divided by t(r). Then the own turns also cost an energy that depends on r. The energies do not add (Lean, `whole_turn_defect`). For opposite charges the sum Q_A + Q_B is 0, and there is no energy at all. So this reading is **excluded**. One could subtract what each body has alone over the same t(r), and then the energies add again. But a body alone knows no r, so there is nothing to subtract over t(r).
+- So only the meeting M has the duration t(r). The own turns belong to the bodies alone, and their durations do not depend on r. Then the equation above is one between operators and not one between durations. It puts **no condition on f**. So the turn of a pair has no single duration: its three parts are timed differently.
 
 ## 5. What is left
 
@@ -83,6 +83,7 @@ One number for the other (by hand). The earlier note on the form of the Coulomb 
 - It closes the circle of imaginary time after the period 2 ln q, in the unit of the Reeb weight. Let one meeting take one such period. Then ln q cancels, and the energy is **c Q_A Q_B**, a pure number (Lean, `thermal_period`).
 - There is no r in it. So it fails (a). In the book the period does not depend on a distance. Space enters next to this circle only in a conjecture (`conj:os-reflection-positivity-from-reeb`), and there the period is a constant too.
 - It would need a page that says: *the period at a distance r is proportional to r*. Physics has such a law near a horizon, where the period is 2πr/c. Two charges at rest are not a horizon, and the book does not say that they are.
+- **It would fail even then** if the period at the distance r were 2 ln q · r/c_q. Then f = 1/(2 ln q) and alpha = c for every q. This does not go to 0 for q → 1, so condition (e) fails.
 
 **3. The cone condition τ_q² P = q. Fixes the speed, not the duration.**
 - The cone is homogeneous: if (ω, u) lies on it, so does every multiple (Lean, `cone_scale`). It fixes the ratio, that is c_q, which is already used.
@@ -108,14 +109,17 @@ One number for the other (by hand). The earlier note on the form of the Coulomb 
 | Self-dual lattice, thermal step, cone, Haar state | none fixes f |
 | alpha from the meeting time | **not derived**. One number is missing, the same as the photon's own term |
 
-**What would settle it.** One statement of the book that contains both a charge and a distance, and that is not homogeneous in the field. All statements found so far are either without a distance (turn, meeting, thermal step, Haar state) or without a scale (cone, units). This is why alpha stays free in them. The book has one place for such a statement: the named choice N64 assumes the gauge action at quadratic order on the lattice. But it leaves the coefficient open ("dimensionless couplings lie in the vacuum ring"), so K is a free input there. What is missing is a rule for K. It does not follow from the clock.
+**What would settle it.** One of two statements:
+- one that gives the duration of a meeting at the distance r as a number times r/c_q, or
+- one that gives the coefficient K of the photon's own term.
+
+Either fixes the other. Among the statements tested here none does. They are either without a distance (turn, meeting, thermal step, Haar state) or without a number for the duration (cone, units). The book has a place for K: the named choice N64 assumes the gauge action at quadratic order on the lattice. But it leaves the coefficient open ("dimensionless couplings lie in the vacuum ring"), so K is a free input there. It does not follow from the clock and these four principles.
 
 By rule H5 there is no comparison with a measured value.
 
 ## 9. Checks
 
-- Lean: `QOU/Electromagnetism/DurationOfMeeting.lean`, seven exact steps, no `sorry`. The premises are not in Lean.
+- Lean: `QOU/Electromagnetism/DurationOfMeeting.lean`, eight exact steps, no `sorry`. The premises are not in Lean.
 - By hand: the ellipse, K in terms of f, the list of principles.
-- "All statements found so far" means the pages cited in this note.
 - "None fixes f" is shown for these four principles. It is not a proof that no page of the book can fix it.
 - The rules were committed at b11222d1a5, before sections 2 to 9. After that I read the two notes of #22803 on the clock and on the exchange.

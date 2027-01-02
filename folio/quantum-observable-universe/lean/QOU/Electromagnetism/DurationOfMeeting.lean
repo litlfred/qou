@@ -15,7 +15,7 @@ Exact steps. No measured value, no physical constant and no value of a duration 
 
 * `orbit_action`: on a circular orbit in a potential `α / r` the potential times the period is the
   full angle times the angular momentum. The strength `α` is gone.
-* `energy_bilinear`, `one_duration`: if the energies add when charges are put together, and energy
+* `energy_bilinear`, `one_duration`, `same_duration`: if the energies add when charges are put together, and energy
   times duration is the exponent `m n k`, then the duration is the same for all charges that are not zero.
 * `every_duration_allowed`: every invertible number is allowed as this duration.
 * `whole_turn_defect`: with the exponent `(m + n) ^ 2 k` of the whole turn of a pair instead of that of
@@ -51,6 +51,16 @@ theorem one_duration {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (w : ℤ
   have hmn : (m : R) * (n : R) ≠ 0 := mul_ne_zero (Int.cast_ne_zero.mpr hm) (Int.cast_ne_zero.mpr hn)
   apply mul_left_cancel₀ hmn
   rw [← h m n, energy_bilinear w m n]; ring
+
+/-- The duration is the same for any two pairs of charges, if the meeting is not trivial. -/
+theorem same_duration {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (w : ℤ →+ ℤ →+ R)
+    (t : ℤ → ℤ → R) {k : R} (hk : k ≠ 0) (h : ∀ m n, w m n * t m n = (m : R) * (n : R) * k)
+    {m n m' n' : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) (hm' : m' ≠ 0) (hn' : n' ≠ 0) :
+    t m n = t m' n' := by
+  have e := one_duration w t k h hm hn
+  have e' := one_duration w t k h hm' hn'
+  have hw : w 1 1 ≠ 0 := fun h0 => hk (by rw [← e, h0, zero_mul])
+  exact mul_left_cancel₀ hw (e.trans e'.symm)
 
 /-- **Every duration is allowed.** For each invertible `t` there are energies that add and satisfy
 energy times duration equals exponent. -/
