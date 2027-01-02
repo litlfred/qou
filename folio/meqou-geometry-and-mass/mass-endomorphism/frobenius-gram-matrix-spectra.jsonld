@@ -26,6 +26,5 @@
   ],
   "leanRef": "qou:QOU.Interactions.GramMatrixH3Symbolic.gram_matrix_h3_symbolic_complete",
   "text": "frobenius-gram-matrix-spectra.md",
-  "leanSource": "frobenius-gram-matrix-spectra.lean",
   "provenance": "authored"
 }
