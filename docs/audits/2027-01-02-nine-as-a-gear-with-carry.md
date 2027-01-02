@@ -68,14 +68,27 @@ Checked exactly for d = 2 to 6 on all channels, at q = 2 and q = 5/3. For all d:
 - **Steinberg and Lusztig.** At a root of 1 with [d] = 0, the simple object with d^2 states is the product of the one with d states and a twisted copy of it. There [9] = 0 for d = 3. So it cannot be used as a factor in a denominator, and the book's q is not a root of 1. Only the identity of characters carries over.
 - **T(2,9) on main.** `thm:bring-genus-adams-cabling-three-generations`, item 4, already has the same factorisation, as the Alexander polynomial of T(2,9): that of T(2,3) times that of T(2,3) at the third power. It gives no generations: the page itself calls that reading superseded.
 
-## 6. What would close it
+## 6. Several strands: what the size of the step is
+
+Owner, the same day: "so if have multiple characters in gernal modell (multiple charge lines, fundamental strands) wick step size would be like at \Prod_i |\xhi_i|". Take fundamental strands of degrees d_1, ..., d_m.
+
+- **Turned together**, all gears are back after lcm(d_i) steps. This is the product only for coprime degrees, such as 2 and 3. All positions together number the product.
+- **With a carry**, the product is right for all degrees: [d_1 ... d_m] = [d_1]_q [d_2]_(q^(d_1)) [d_3]_(q^(d_1 d_2)) ... (**Lean** `MathlibExt.GearWithCarry.chain_eq`, over every commutative semiring, in the form 1 + x + ... + x^(n-1) with x = q^2).
+- **A charge line has infinite order.** It has no teeth and adds no factor, only its power.
+- **The size of one step.** To make the determinant of a strand of degree d trivial, each crossing is rescaled by r with r^d = q^-1, up to a root of 1 (by hand: a strand passes its own determinant by r^(2d) q^2). The number of crossings d(d-1)/2 inside the determinant does not enter.
+  So q needs a root of order d_i for each strand. All are powers of one s with s^lcm = q.
+  For V and W: s^6 = q, r_V = s^-3, r_W = s^-2. This agrees with `2027-01-02-all-strands-one-photon-loop.md` (#22811). So the common step is q^(1/6), from axiom S0.
+
+**This does not support 9.** With V and W the product is 2 x 3 = 6, which gives [6][7] and not [9][10]. For 9 the colour gear has to be used twice and the weak gear left out. No axiom says so.
+
+## 7. What would close it
 
 One statement: *the three copies in S2 are the three channels of the colour gear*. It would have to explain equal colour of the generations and act on leptons. As the axioms stand it conflicts with both. A weaker form would be a gear on the whole generation object. Its determinant condition would have to give order 3 for leptons too.
-Then the factor [d^2 + 1] and the factor q remain open.
+With that, the factor [d^2 + 1] and the factor q remain open.
 
-## 7. Limits and literature
+## 8. Limits and literature
 
-Script: `scripts/gear_check.py`, exact. Not in Lean. No search beyond text patterns in the corpus: I found no earlier use of the hooks for the step of a generation.
+Script: `scripts/gear_check.py`, exact. In Lean only the count with a carry. No search beyond text patterns in the corpus: I found no earlier use of the hooks for the step of a generation.
 
 - Hook characters of the Coxeter element and the full turn on each channel: standard (Jones 1987; Ram 1991; Rosso and Jones 1993, for torus knots), cited from memory.
 - Tensor product at a root of 1: Steinberg; Lusztig. From memory.

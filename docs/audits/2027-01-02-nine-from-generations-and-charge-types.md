@@ -63,7 +63,8 @@ The levels 0, ..., r give r + 1 values. Leaving out 0 is done by hand.
 
 *A2, a step q^(2r) for each generation: fails.* S2 takes three equal copies. That is a multiplicity: a factor N, not [N]. The words of the leptons do differ, by one full twist of two strands for each generation (named choice N5).
 The two values of that twist have ratio q^4, for every r. The string needs q^(2r), which is q^6 for r = 3.
-The step q^(2r) itself does exist, for the full turn of r colour strands, between its channels (`2027-01-02-nine-as-a-gear-with-carry.md`, added later). Nothing says that these channels are the generations.
+The step q^(2r) itself does exist, in two places. The full turn of W round its dual W* has two values, on the singlet and on the adjoint, with ratio q^(2r) up to direction, for every r (found by the independent checker; exact for r = 2, 3, 4).
+The full turn of r colour strands steps by q^(2r) between r channels (`2027-01-02-nine-as-a-gear-with-carry.md`, added later). Both tell colour channels apart. No operation of the axioms gives this step to a generation.
 
 *A3: fails.* A colour triplet is counted once, and the three neutrinos not at all. For the second factor 10 the neutral type comes back, once and not three times. Other consistent counts give 12 (a neutral type in each generation) or 21 (with colours).
 
@@ -98,7 +99,7 @@ For l = 9 this is [9][10], and the object has 19 states. It is not V_8, which ha
 
 - *C1 fails.* The 9 needs the common centre. The book glues tetrahedra along faces; I found no place that puts two on one centre.
 - *C2 fails.* The third figure has four kinds of sign behaviour, and their first degrees are 4, 3, 6 and 9. The 9 belongs to one of them.
-  The photon does not ask for it: the bare photon is the identity, which the mirror fixes. So it is even, not odd.
+  Nothing in the definition of the photon asks for an odd function. The bare photon is the identity, which the mirror of braids fixes. The photon with colour weights is not fixed by it. That the mirror of braids is the mirror of space would be a further reading.
 - *C3 fails.* For q not 1 the finite group does not act on the quantum sphere. The selection is made at q = 1 and then carried over.
 
 The nine mirrors correspond to the nine half-turns of the rotation group S_4, six and three. S_4 sits in the S_5 of Bring's surface, but S_5 has 25 elements of order two. So the surface does not select nine either.
