@@ -83,7 +83,34 @@ def job(h):
     return fits(h, T35)
 
 
+def divisors(n, s):
+    """Weights (of x, of y) of the blow-ups that resolve x^n = y^s, n < s, in the order they appear."""
+    lo, hi, out = (1, 0), (0, 1), []
+    while not out or out[-1] != (s, n):
+        mid = (lo[0] + hi[0], lo[1] + hi[1])
+        out.append(mid)
+        if mid[0] * n > s * mid[1]:         # x^n has the higher order here
+            lo = mid
+        else:
+            hi = mid
+    return out
+
+
+def blow_up():
+    assert divisors(3, 5) == [(1, 1), (2, 1), (3, 2), (5, 3)]
+    assert [(a * 3, b * 5) for a, b in divisors(3, 5)] == [(3, 5), (6, 5), (9, 10), (15, 15)]
+    for t in range(2, 40):                  # the last but one: (2t-3, t-1)
+        a, b = (2 * t - 3, t - 1)
+        assert (a, b) in divisors(t, 2 * t - 1)
+        assert b * (2 * t - 1) - a * t == 1 and (a * t == 4 * t - 3) == (t == 3)
+    hits = [(n, s) for s in range(3, 16) for n in range(s // 2 + 1, s) if gcd(n, s) == 1
+            and 2 * s - 1 in {min(a * n, b * s) for a, b in divisors(n, s)}]
+    every = sum(1 for s in range(3, 16) for n in range(s // 2 + 1, s) if gcd(n, s) == 1)
+    print("petal number 2s-1 is an order of x^n - y^s on a divisor, s < 16:", hits, "of", every)
+
+
 def main():
+    blow_up()
     start = (5, 7, 4, 9, 3, 8, 2, 6, 1)
     assert fits(start, T35)
     for c in range(9):                      # the top pass goes to the bottom: nothing changes

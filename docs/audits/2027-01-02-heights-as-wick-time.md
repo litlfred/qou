@@ -57,11 +57,29 @@ This is a difference to time. A thread can wait for one tick. Here it cannot mov
 - **Ten.** An even number `p` of passes gives `p/2` threads (Lee and Lee, introduction; script). So ten passes are five threads and not one. The next picture of one thread has eleven passes. A full turn more on three strands costs up to four passes more, and not one (by their Corollary 4.10). So `[10]` has no reason of this kind, and `[9]` and `[10]` do not stand side by side here.
 - **Direction.** Turning the heights upside down gives the mirror image. The sum is the same, so it cannot decide between `q` and `1/q`.
 
-*What would reopen it:* a structure on the closed braid that fixes the distance between two heights.
+## 5a. The order 9 in the blow-up (question added after the rules)
+
+Owner, relayed: *"cap cup observer on the exceoption divisor... wick time is happening inside of this blowup which is why we need the mkinimal torus knots to perform the computation"*. The manager asks whether the nine heights have to do with an order 9 there. I use only the standard picture of `x³ = y⁵`, whose link is `T(3,5)`. The blow-up itself is the work of another session.
+
+**The orders are right.** On the divisor with weights `(3,2)` the order of `x³` is 9 and of `y⁵` is 10. It is one of the four divisors that resolve the curve; on them `x³ - y⁵` has the orders 3, 5, 9, 15.
+
+**But the nine heights have only the number in common with it.**
+- *General `t`.* The same divisor, the last but one, has the weights `(2t-3, t-1)`. The orders are `(2t-3)t` and `(t-1)(2t-1)`. The first is the number `4t-3` of passes only for `t = 3` (Lean `neighbour_orders`).
+- *Control.* For `T(n,s)` with `n < s < 2n` and `s < 16` the number of passes is an order on some divisor in 4 of 35 cases. For `T(4,5)`, also with nine passes, there is none.
+- *Different places.* The thread crosses only the last divisor, the one with order 15. It does not come near the one with order 9.
+
+**What the order 9 really is.** It is a true grading, but not one with nine levels.
+- *Along the radius, Wick time in the owner's reading:* if the radius grows by one factor `λ`, `x³ - y⁵` grows by `λ⁹` to leading order. So 9 is the *rate* of one step, and it gives `q⁹` and not the sum `[9]`.
+- *Around the divisor:* the fibre surface `x³ - y⁵ = ε` has nine sheets over a point of it. They lie on a circle and are carried into each other by the turn. They are equal, so they have no heights either.
+
+**One thing is better here than with passes and crossings.** The two orders are neighbours for *every* `t`: `(t-1)(2t-1) = (2t-3)t + 1`. And `(t-1)(2t-1)` is the number of crossings for every `t`. So "`n` and `n+1`" is general in the blow-up, and not special to degrees 2 and 3. The difference 1 is the usual one for neighbouring divisors. Still chosen are this divisor, the step from orders to brackets, and the product.
+
+**What would reopen it:** a structure on the closed braid that fixes the distance between two heights.
 
 ## 6. Checks and limits
 
-- Lean: [`QOU/StandardModel/HeightsOnACircle.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/HeightsOnACircle.lean), three short theorems, no `sorry`.
+- Lean: [`QOU/StandardModel/HeightsOnACircle.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/HeightsOnACircle.lean), four short theorems, no `sorry`.
 - Script: `computations/audits/heights_as_wick_time.py`, whole numbers only. The polynomial is compared at three values mod a prime. So "36" counts orders with this polynomial. A change of the polynomial proves a change of the thread; agreement does not prove that it is the same.
+- Section 5a: the resolution of `x³ = y⁵` and the sheets of the fibre are standard (A'Campo; Eisenbud and Neumann), from memory. The orders come from the script.
 - Page read: `def:reeb-thermal-circle`. That a whole turn of the heights is one thermal step is a reading of mine, and no page says it.
 - **Literature.** As in `2027-01-02-every-pair-meets-once.md`: Lee and Lee, arXiv 2310.19486, for the flower. That `T(3,5)` is not its own mirror image is standard, from memory. I found no page or paper that reads the heights as time; I searched the corpus only.
