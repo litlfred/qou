@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:35:32Z",
- "generatedBy": "preview-index.yml run 53318100772",
+ "generatedAt": "2027-01-02T15:38:43Z",
+ "generatedBy": "preview-index.yml run 53318583699",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,30 @@
  },
  "prs": [
   {
+   "number": 22920,
+   "title": "The theorem on the vacuum supertrace moves to the speculations (tenth cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c6411f9411a55210040cc507a6f5e9169af592cf",
+   "branch": "claude/move-vacuum-supertrace-2027-01-02",
+   "updatedAt": "2027-01-02T15:38:18Z",
+   "createdAt": "2027-01-02T15:31:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22924,
+   "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
+   "stage": "draft",
+   "labels": [],
+   "head": "477e703d35692d05111794d482f8d2dc01a41519",
+   "branch": "claude/fsc-derivation-leads-2027-01-02",
+   "updatedAt": "2027-01-02T15:38:06Z",
+   "createdAt": "2027-01-02T15:38:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22922,
    "title": "A reflection-positive field on the Reeb thermal circle, proved on any set of sites",
    "stage": "ready",
@@ -73,18 +97,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
-  },
-  {
-   "number": 22920,
-   "title": "The theorem on the vacuum supertrace moves to the speculations (tenth cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b90b680b644ce9816e5fedd9a676bdad55c6c968",
-   "branch": "claude/move-vacuum-supertrace-2027-01-02",
-   "updatedAt": "2027-01-02T15:31:25Z",
-   "createdAt": "2027-01-02T15:31:25Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22783,
