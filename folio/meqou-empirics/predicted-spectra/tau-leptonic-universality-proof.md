@@ -8,9 +8,9 @@ $$
 
 This is an assumption about the decay amplitude; the Hecke algebra does not force it. A composed model, with amplitude the trace of the product of the daughter word, the vertex and the parent word, can depend on the daughter, because the daughter word then stands inside the trace. The proposition concerns the factorised model only.
 
-**The matrix elements cancel.** The vertex trace is the weak form factor $\mathcal{W}(q) = q^2(q^{12} + q^8 - 1)/(q^2+1)^2$, which is positive for $q \geq 1$ because $q^{12} + q^8 > 1$. So $|\mathcal{M}_e|^2 = |\mathcal{M}_\mu|^2 \neq 0$, and their ratio is exactly $1$.
+**The matrix elements cancel.** Both matrix elements are the squared vertex trace, which is not zero by assumption. So $|\mathcal{M}_e|^2 = |\mathcal{M}_\mu|^2 \neq 0$, and their ratio is exactly $1$. The assumption holds for every real $q \geq 1$ at the Markov parameter $z = q^3/(q^2+1)$: there the trace is the [weak form factor](#rem:beta-decay-skein-properties) $\mathcal{W}(q) = q^2(q^{12} + q^8 - 1)/(q^2+1)^2$, which is positive because $q^{12} + q^8 > 1$.
 
-**The branching ratio.** Each leptonic branching fraction is the squared matrix element times the phase-space factor $f(x)$ at $x = (m_\ell/m_\tau)^2$, times one constant that is the same for both channels and not zero; it contains the total width. So both fractions are one common nonzero factor times $f$. By the assumption $f(m_\mu^2/m_\tau^2) \neq 0$ the fraction for $\mu$ is not zero, the common factor cancels in the quotient, and
+**The branching ratio.** By assumption each leptonic branching fraction is the squared matrix element times the phase-space factor $f(x)$ at $x = (m_\ell/m_\tau)^2$, times the constant $C \neq 0$, which is the same for both channels and contains the total width. So both fractions are one common nonzero factor times $f$. By the assumption $f(m_\mu^2/m_\tau^2) \neq 0$ the fraction for $\mu$ is not zero, the common factor cancels in the quotient, and
 
 $$
   \frac{\mathrm{BR}(\tau \to e\bar\nu_e\nu_\tau)}{\mathrm{BR}(\tau \to \mu\bar\nu_\mu\nu_\tau)} = \frac{f(m_e^2/m_\tau^2)}{f(m_\mu^2/m_\tau^2)}.

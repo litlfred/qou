@@ -2,14 +2,14 @@ The tau lepton decays leptonically via the $T_{3,5}$ weak vertex. The factorized
 
 **Statement**
 
-Let $T_{3,5} = (\sigma_0 \sigma_1)^5$ be the weak vertex in $H_3(q)$. Let $f(x)$ denote the phase-space factor for $\tau \to \ell \bar\nu_\ell \nu_\tau$. Here $x = (m_\ell / m_\tau)^2$ with positive masses. Assume that $\mathrm{tr}_{\mathrm{Markov}}(T_{3,5}) \neq 0$ and $f(m_\mu^2/m_\tau^2) \neq 0$, so that the quotients below exist:
+Let $T_{3,5} = (\sigma_0 \sigma_1)^5$ be the weak vertex in $H_3(q)$. Let $f(x)$ denote the phase-space factor for $\tau \to \ell \bar\nu_\ell \nu_\tau$, where $x = (m_\ell / m_\tau)^2$ with positive masses:
 
 $$
   f(x)
   = 1 - 8x + 8x^3 - x^4 - 12 x^2 \ln x.
 $$
 
-The ratio of leptonic branching fractions is
+Assume that each leptonic branching fraction is $C\,|\mathcal{M}_\ell|^2 f(m_\ell^2/m_\tau^2)$ with the same constant $C \neq 0$ for both channels. Assume also that $\mathrm{tr}_{\mathrm{Markov}}(T_{3,5}) \neq 0$ and $f(m_\mu^2/m_\tau^2) \neq 0$, so that the quotients exist. Then the ratio of the two fractions is
 
 $$
   \frac{\mathrm{BR}(\tau \to e\bar\nu_e\nu_\tau)}

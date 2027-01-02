@@ -19,7 +19,7 @@ export default proposition({
   },
   uses: ["meqou-standard-model:prop:lepton-continuant-recurrence", "meqou-standard-model:rem:force-knot-identification"],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager: \"Repair the tau-decay page (wrong theorem cited, two conditions missing) and the beta-decay page (a false condition, a claim that is too wide)?\" \"Yes, repair both (Recommended)\". The cited theorem is the case of the real logarithm. The algebraic identity behind it, tau_leptonic_universality, holds over any ordered commutative ring. The path in the 2026-08-07 note below is an old one. Texts and reasons: docs/audits/2027-01-02-weak-vertex-repairs-and-genus-four-pair.md." },
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager: \"Repair the tau-decay page (wrong theorem cited, two conditions missing) and the beta-decay page (a false condition, a claim that is too wide)?\" \"Yes, repair both (Recommended)\". The cited theorem is the case of the real logarithm. The algebraic identity behind it, tau_leptonic_universality, holds over any ordered commutative ring. In Lean the shared factor weakVertexTraceSq is one nonzero number; it stands for the constant $C$ times the squared trace, and its relation to the trace is the assumption of the model. The path in the 2026-08-07 note below is an old one. Texts and reasons: docs/audits/2027-01-02-weak-vertex-repairs-and-genus-four-pair.md." },
     {
       kind: "note",
       date: "2026-08-07",
