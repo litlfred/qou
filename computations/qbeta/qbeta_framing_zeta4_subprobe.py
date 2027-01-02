@@ -36,8 +36,7 @@ s = sp.symbols('s', positive=True)   # s = √q
 
 def order_in_q(d):
     """Order of q=s² when s is a primitive d-th root of unity: d/gcd(d,2)."""
-    import math
-    return d // math.gcd(d, 2)
+    return d // (2 if d % 2 == 0 else 1)
 
 
 def s_carriers(expr_s, dmax=16):

@@ -743,20 +743,20 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
 
 /-! ## §3 Clean, Light `QOUModel R` & Canonical Two-Layer Readout (`closedEval` + `fibreTrace`) -/
 
-/-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):**
+/-- **Model of a quantum observable universe, without two-strand chirality (`AchiralQOUModel R`):**
 Extends `QUModel R` with the Wigner axioms W0 rigidity on `D_R` (`rigid`), W1 non-degenerate Haar
 pairing `ker τ(ev_A)^♭ = 0` (`haarPairing_nondeg`), W2 the volume form
 `Λ²_R τ(V₀) ≅ 𝟙_ D` with the crossing acting by `-s⁻¹` (`volumeIso`, `exteriorSquare_antisym`),
-W3 local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)` (`two_strand_chirality`), and the Noether
-axioms N0, a Noetherian vacuum algebra (`vacuumNoetherian`), and the former N1, no invariant state in the reduced
-adjoint of the aether (`adjoint_vanishing`). The N1 of the paper asks this of each fundamental strand
-(`CategoryTheory.HiddenCharge.NoHiddenCharge`) and is not a field here. Contains **zero**
-Hilbert-space, dagger, or unitarity assumptions!
+and the Noether axioms N0, a Noetherian vacuum algebra (`vacuumNoetherian`), and the former N1,
+no invariant state in the reduced adjoint of the aether (`adjoint_vanishing`). The N1 of the paper
+asks this of each fundamental strand (`CategoryTheory.HiddenCharge.NoHiddenCharge`) and is not a
+field here. A model may be chiral or not; W3 chirality is the last condition, in `QOUModel`.
+Contains **zero** Hilbert-space, dagger, or unitarity assumptions!
 
 Rigidity is asked of the objects whose fibre is finitely generated and projective. No other object can
 have a dual (`MathlibExt.DualizableFibre.finite_of_exactPairing`, `projective_of_exactPairing`), so the
 Hopf–Haar object may have infinite rank. -/
-structure QOUModel (R : Type w) [CommRing R]
+structure AchiralQOUModel (R : Type w) [CommRing R]
     extends QUModel.{u, v, u', v', w} R where
   /-- **Rigidity:** every object of `D_R` with finitely generated projective fibre has left and right
   duals. -/
@@ -802,6 +802,12 @@ structure QOUModel (R : Type w) [CommRing R]
   vacuumNoetherian :
     MathlibExt.VacuumAlgebra.IsNoetherianAlg
       (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))
+
+/-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):** an `AchiralQOUModel R` with
+W3 local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)` (`two_strand_chirality`). Contains **zero**
+Hilbert-space, dagger, or unitarity assumptions! -/
+structure QOUModel (R : Type w) [CommRing R]
+    extends AchiralQOUModel.{u, v, u', v', w} R where
   /-- **Local 2-strand chirality:** the transcribed braiding on `V₀ ⊗ V₀` differs from its inverse. -/
   two_strand_chirality :
     toQUModel.compositeFibre.map (β_ fundamentalSource fundamentalSource).hom ≠

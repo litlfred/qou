@@ -177,16 +177,18 @@ def _main() -> int:
     for label, val in (("real q=1.1", sp.Rational(11, 10)),
                        ("q=e^(i/3)", sp.exp(sp.I * sp.Rational(1, 3))),
                        ("q=e^(i pi/3)", sp.exp(sp.I * sp.pi / 3))):
-        w = complex(sp.N(written.subs(qs, val), 20))
-        d = complex(sp.N(defn.subs(qs, val), 20))
+        _wn = sp.N(written.subs(qs, val), 30)
+        _dn = sp.N(defn.subs(qs, val), 30)
+        w = mp.mpc(mp.mpf(str(sp.re(_wn))), mp.mpf(str(sp.im(_wn))))
+        d = mp.mpc(mp.mpf(str(sp.re(_dn))), mp.mpf(str(sp.im(_dn))))
         gaps[label] = abs(w - d)
-        print(f"    {label:14} |written - definition| = {gaps[label]:.6g}")
+        print(f"    {label:14} |written - definition| = {mp.nstr(gaps[label], 6)}")
     check(
         "written_form_is_archimedean_only",
-        gaps["real q=1.1"] < 1e-25 and gaps["q=e^(i/3)"] > 1,
+        gaps["real q=1.1"] < mp.mpf("1e-25") and gaps["q=e^(i/3)"] > 1,
         f"the written |q^2-2q-1|(q+1)/(2q^3) matches the block's "
-        f"|Delta(net)|*E_0 on the real axis (gap {gaps['real q=1.1']:.2g}) and "
-        f"NOT off it (gap {gaps['q=e^(i/3)']:.4g} at q = e^(i/3)) -- it follows "
+        f"|Delta(net)|*E_0 on the real axis (gap {mp.nstr(gaps['real q=1.1'], 2)}) and "
+        f"NOT off it (gap {mp.nstr(gaps['q=e^(i/3)'], 4)} at q = e^(i/3)) -- it follows "
         f"only via |q^2-1| = (q-1)(q+1), which needs q real > 1. #6875's "
         f"N = 5 / N = 4 are artifacts of that simplification.",
     )
@@ -289,7 +291,7 @@ def _main() -> int:
                  "exact and theta-independent. Does NOT close route 5: |q| = 1 "
                  "is more than its roots of unity, and a full projection remains "
                  "available at the price of selecting nothing.",
-        "written_vs_definition_gap": {k: repr(v) for k, v in gaps.items()},
+        "written_vs_definition_gap": {k: mp.nstr(v, 17) for k, v in gaps.items()},
         "partial_projection_zero_set": "phi in {pi/3, pi, 5pi/3} (sixth roots)",
         "degeneracy": {k: v for k, v in degen.items()},
         "theta_required": mp.nstr(theta, 20),

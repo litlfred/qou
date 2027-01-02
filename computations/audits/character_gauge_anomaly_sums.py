@@ -10,7 +10,17 @@ from itertools import combinations
 
 yV, yW = F(1, 2), F(-1, 3)
 assert 2 * yV + 3 * yW == 0
-from math import comb
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 # Each subset is ONE weight state. Group by (nv, nw) to recover multiplets.
 mult = []   # (SU2 dim, SU3 label, Y, number of multiplets)
 for nv in range(3):

@@ -128,8 +128,8 @@ def main() -> int:
             max_abs_imS = imS
         if imS >= S_SCALE:
             crossed_S_scale = True
-        if th <= mp.pi * mp.mpf("0.5") or (float(th) * 40 / float(mp.pi)) % 4 < 1:
-            print(f"    th={float(th):.3f}  |u~|={mp.nstr(au,6):>10}  N*={Nstar:>2}"
+        if th <= mp.pi * mp.mpf("0.5") or mp.fmod(th * 40 / mp.pi, 4) < 1:
+            print(f"    th={mp.nstr(th,4)}  |u~|={mp.nstr(au,6):>10}  N*={Nstar:>2}"
                   f"{' edge' if edge else '     '}  d_np={mp.nstr(delta,5):>11}  "
                   f"|ImS|={mp.nstr(imS,5):>11}", flush=True)
 
@@ -169,7 +169,7 @@ def main() -> int:
             cross_fine = au
         if A_eff is not None:
             aeff_interior.append((au, Nstar, A_eff))
-        if interior or (float(x) * 100) % 2 < 1:
+        if interior or mp.fmod(x * 100, 2) < 1:
             print(f"    |u~|={mp.nstr(au,6):>9}  N*={Nstar:>2}{'' if edge else ' <int>'}  "
                   f"d_np={mp.nstr(delta,5):>11}  A_eff="
                   f"{mp.nstr(A_eff,6) if A_eff is not None else '   -   ':>9}", flush=True)

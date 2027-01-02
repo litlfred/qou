@@ -280,7 +280,6 @@ def measure_tower_bond(As=(2, 3, 4, 5, 6, 8)):
     print("[step2] nucleon-chain transfer-matrix feasibility (bond + germ locality)\n")
     print(f"  {'A':>2} {'n=3A':>5} {'#cuts':>6} {'max bond p(3k)':>15} "
           f"{'max germ terms/cut':>20} {'flat cost (3A)!':>18}")
-    import math
     all_poly = True
     for A in As:
         Z, N = A // 2, A - A // 2
@@ -296,7 +295,9 @@ def measure_tower_bond(As=(2, 3, 4, 5, 6, 8)):
             max_bond = max(max_bond, _npart(c))
             straddle = sum(1 for a in germ_terms if a in (c - 2, c - 1))
             max_germ = max(max_germ, straddle)
-        flat = math.factorial(n)
+        flat = 1
+        for _i in range(2, n + 1):
+            flat *= _i
         poly = max_germ <= 2
         all_poly = all_poly and poly
         print(f"  {A:>2} {n:>5} {len(cuts):>6} {max_bond:>15} {max_germ:>20} {flat:>18.3g}")

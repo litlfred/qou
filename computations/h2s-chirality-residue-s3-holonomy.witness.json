@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:32:25.847673+00:00",
-  "commitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T22:03:37.840251+00:00",
+  "commitSha": "950996ce9448962b89affb84538be29cb2679488",
   "assertions": [
     {
       "name": "both lone-pair characters vanish identically on the (2,1) block",
@@ -20,27 +20,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 465,
+  "durationMs": 253,
   "computation": "h2s-chirality-residue-s3-holonomy",
   "scriptFile": "h2s_chirality_residue_s3_holonomy.py",
-  "scriptHash": "5c214df38381",
-  "scriptCommitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
+  "scriptHash": "cb79b0ceb964",
+  "scriptCommitSha": "950996ce9448962b89affb84538be29cb2679488",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -51,23 +51,23 @@
   "description": "Pins the H₂S +2.1° chiral residue to the framework's exact chirality machinery. The chirality cell is the Wedderburn block with signed content c_λ=0 (q-Dirac kernel D_q²=[c_λ]_q²=0): for H₃ this is exactly the (2,1) standard block (sym (3) c=+3, alt (1,1,1) c=−3) — the block the chiral p-orbital occupies. The residue is the braid holonomy ρ(β) around the singular fibre = the q-deformed Chern–Simons holonomy of a Wilson loop in S³. So the +2.1° = the S³ holonomy phase of the chiral p-lone on the c_λ=0 (2,1) cell; the exact angle is the monodromy phase around ζ_ℓ, the remaining compute.",
   "contentBlock": "prop:symmetric-block-domain-weight",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
     "blocks_signed_content_and_dirac_curvature": {
       "sym (3)": {
         "content": 3,
-        "D_q2": 9.264147483859418,
+        "D_q2": "9.26414748385942023436245258867128976100066226293665678282918",
         "chirality_cell": false
       },
       "std (2,1)": {
         "content": 0,
-        "D_q2": 0.0,
+        "D_q2": "0.0",
         "chirality_cell": true
       },
       "alt (1,1,1)": {
         "content": -3,
-        "D_q2": 9.264147483859418,
+        "D_q2": "9.26414748385942023436245258867128976100066226293665678282918",
         "chirality_cell": false
       }
     },

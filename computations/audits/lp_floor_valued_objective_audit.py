@@ -146,8 +146,8 @@ def main() -> int:
         print(f"{'ratio':>6}  {'cancel':>7}  {'avail':>6}  {'bits':>5}  record")
         print("-" * 100)
         for name, cancel, avail, bits, mx, pv in flagged:
-            print(f"{float(cancel/avail):6.2f}  {float(cancel):7.1f}  "
-                  f"{float(avail):6.1f}  {str(bits or '-'):>5}  {name[:70]}")
+            print(f"{mp.nstr(cancel/avail, 4):>6}  {mp.nstr(cancel, 4):>7}  "
+                  f"{mp.nstr(avail, 4):>6}  {str(bits or '-'):>5}  {name[:70]}")
 
     # Sensitivity is printed EVERY run, so a reader cannot take one count as
     # a measurement without seeing how much it moves with the threshold.
@@ -172,7 +172,7 @@ def main() -> int:
         i, r = hit[0]
         print(f"  CALIBRATION -- the one producer PROVED floor-valued by a")
         print(f"  prec_bits sweep (qou-sof3) ranks {i + 1} of {len(scored)} "
-              f"at ratio {float(r[1]/r[2]):.2f}.")
+              f"at ratio {mp.nstr(r[1]/r[2], 4)}.")
         print(f"  It is NOT in the threshold-free set. Treat the ranking as a")
         print(f"  hint about where to spend a sweep, never as a verdict.")
     else:

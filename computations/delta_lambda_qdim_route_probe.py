@@ -60,7 +60,8 @@ Producer for: computations/delta-lambda-qdim-route-probe.witness.json
 from __future__ import annotations
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
-import json, math, os, hashlib, datetime
+import json, os, hashlib, datetime
+from decimal import Decimal as _Decimal
 from mpmath import mp, mpf
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
@@ -91,7 +92,10 @@ def dim_classic(part):
     n = sum(part); h = 1
     for x in hook_lengths(part):
         h *= x
-    return math.factorial(n) // h
+    fact = 1
+    for i in range(2, n + 1):
+        fact *= i
+    return fact // h
 
 
 def n_lambda(part):
@@ -175,7 +179,7 @@ def main():
         rows.append({"atom": name, "B_AME_MeV": fmt_datum(B, AME_SIG[name]),
                      "target_units_m_e": fmt(target),
                      "ceiling_over_target": {k: fmt(v) for k, v in ratios_mp.items()}})
-        rows_disp.append((name, {k: float(v) for k, v in ratios_mp.items()}))
+        rows_disp.append((name, {k: _Decimal(mp.nstr(v, 20)) for k, v in ratios_mp.items()}))
 
     any_overshoot = any(mpf(r["ceiling_over_target"][c]) >= mpf(1)
                         for r in rows for c in CONVENTIONS)
@@ -221,11 +225,11 @@ def main():
     ))
 
     cols = ["classic"] + list(CONVENTIONS)
-    print(f"q_0={float(q0):.5f}   ‖c‖₁(conv)/|target|")
+    print(f"q_0={_Decimal(mp.nstr(q0, 20)):.5f}   ‖c‖₁(conv)/|target|")
     print(f"{'iso':>4}" + "".join(f"{c:>12}" for c in cols))
     for atom_nm, rmap in rows_disp:
         print(f"{atom_nm:>4}" + "".join(f"{rmap[c]:>12.3f}" for c in cols))
-    print(f"\nconvention span {float(span_min):.2f}–{float(span_max):.2f}×target; "
+    print(f"\nconvention span {_Decimal(mp.nstr(span_min, 20)):.2f}–{_Decimal(mp.nstr(span_max, 20)):.2f}×target; "
           f"some convention overshoots: {any_overshoot} ⟹ route (i) under-constrained (hidden DOF)")
     print(f"wrote {out}")
 

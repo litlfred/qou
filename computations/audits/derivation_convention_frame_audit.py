@@ -38,6 +38,7 @@ convention C; it claims the document disagrees with canon and does not say why.
 from __future__ import annotations
 
 import json
+from decimal import Decimal, InvalidOperation
 import re
 import subprocess
 import sys
@@ -153,9 +154,9 @@ def canonical() -> dict[str, float]:
     if _c not in sys.path:
         sys.path.insert(0, _c)
     from canonical_trm_reference import tr_m_nucleon      # noqa: PLC0415
-    return {"p": float(tr_m_nucleon("proton")),
-            "n": float(tr_m_nucleon("neutron")),
-            "D": float(tr_m_nucleon("deuteron"))}
+    return {"p": Decimal(str(tr_m_nucleon("proton"))),
+            "n": Decimal(str(tr_m_nucleon("neutron"))),
+            "D": Decimal(str(tr_m_nucleon("deuteron")))}
 
 
 # The old AST route lived here: it parsed `TR_M_AT_Q0` out of
@@ -174,8 +175,8 @@ def _findings(text: str, canon: dict[str, float]) -> list[tuple[str, str, float]
         if _is_anchor(raw):
             continue
         try:
-            val = float(raw)
-        except ValueError:
+            val = Decimal(raw)
+        except InvalidOperation:
             continue
         # Which atom is this value about? Take the nearest atom word before it
         # that is inside a tr_M context.
@@ -194,7 +195,7 @@ def _findings(text: str, canon: dict[str, float]) -> list[tuple[str, str, float]
             continue
         ref = canon[atom]
         rel = abs(val - ref) / abs(ref)
-        if rel > REL_TOL:
+        if rel > Decimal(str(REL_TOL)):
             out.append((atom, raw, rel))
     return out
 

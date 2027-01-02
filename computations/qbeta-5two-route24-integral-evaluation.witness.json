@@ -104,10 +104,10 @@
   },
   "scriptFile": "qbeta_5two_route24_integral_evaluation_probe.py",
   "scriptHash": "54db515ed5fc",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "python",
-  "computedAt": "2026-12-22T17:54:13.299159+00:00",
+  "computedAt": "2027-01-02T21:41:49.422476+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

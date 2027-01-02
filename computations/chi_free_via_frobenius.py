@@ -208,7 +208,6 @@ def main() -> int:
          shapes the atoms use.
       3. The two routes agree per-block on D / ³He / ⁴He / ⁶Li.
     """
-    import math
     import time
 
     from witness_base import WitnessBuilder
@@ -216,7 +215,9 @@ def main() -> int:
 
     def hook_dim(lam):
         n = sum(lam)
-        num, den = math.factorial(n), 1
+        num, den = 1, 1
+        for k in range(2, n + 1):
+            num *= k
         for i in range(len(lam)):
             for j in range(lam[i]):
                 arm = lam[i] - j - 1

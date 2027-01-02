@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-06T06:47:21.447565+00:00",
-  "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
+  "computedAt": "2027-01-02T22:03:41.384709+00:00",
+  "commitSha": "950996ce9448962b89affb84538be29cb2679488",
   "assertions": [
     {
       "name": "mn_reproduces_s3_character_table",
@@ -20,18 +20,18 @@
     },
     {
       "name": "frobenius_matches_lr_all_atoms",
-      "computed": "8.61103655761e-69",
+      "computed": "1.64205725204e-68",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40"
     }
   ],
   "allPassed": true,
-  "durationMs": 3242,
+  "durationMs": 3264,
   "computation": "chi-free-via-frobenius",
   "scriptFile": "chi_free_via_frobenius.py",
-  "scriptHash": "0a4c8dd2ab12",
-  "scriptCommitSha": "c3b11a07f5988b61df58ae2185d29da9066cac95",
+  "scriptHash": "a69403eb028d",
+  "scriptCommitSha": "950996ce9448962b89affb84538be29cb2679488",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -56,15 +57,15 @@
   },
   "description": "Independent second path to the free-config chi^lambda(beta_free), by the Frobenius characteristic map: expand each nucleon's degree-3 symmetric function in the power-sum basis (where multiplication is concatenation), then convert back with Murnaghan-Nakayama. Forms no Littlewood-Richardson coefficient, so it is independent of chi_free_via_lr in ALGORITHM -- both read the same six cached nucleon characters, so this catches a combinatorial error, not a bad input. Exists so the carrier probe's 6Li assertion can be a validation rather than a regression pin.",
   "data": {
-    "worst_rel_vs_lr_D": "9.0556791e-72",
+    "worst_rel_vs_lr_D": "2.3349813e-71",
     "n_blocks_D": "11",
-    "worst_rel_vs_lr_3He": "5.4334074e-71",
+    "worst_rel_vs_lr_3He": "9.0556791e-71",
     "n_blocks_3He": "30",
-    "worst_rel_vs_lr_4He": "2.6714253e-70",
+    "worst_rel_vs_lr_4He": "4.346726e-70",
     "n_blocks_4He": "77",
-    "worst_rel_vs_lr_5Li": "7.9327749e-69",
+    "worst_rel_vs_lr_5Li": "3.4559435e-69",
     "n_blocks_5Li": "176",
-    "worst_rel_vs_lr_6Li": "8.6110366e-69",
+    "worst_rel_vs_lr_6Li": "1.6420573e-68",
     "n_blocks_6Li": "385"
   },
   "q0Anchor": "proton",

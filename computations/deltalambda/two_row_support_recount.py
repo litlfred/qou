@@ -61,7 +61,23 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
-from math import factorial
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+def _int_comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 from pathlib import Path
 
 from mpmath import mp
@@ -96,8 +112,7 @@ def delta_lambda(lam: tuple[int, ...]) -> int:
 
 
 def catalan(n: int) -> int:
-    from math import comb
-    return comb(2 * n, n) // (n + 1)
+    return _int_comb(2 * n, n) // (n + 1)
 
 
 def main() -> int:

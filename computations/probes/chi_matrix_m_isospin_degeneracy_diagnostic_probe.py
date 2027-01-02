@@ -151,7 +151,7 @@ def main() -> int:
     ctype_profiles: dict[str, dict[str, int]] = {}
     for name, Z, N in sample_nuclei:
         triples = atom_braid_word_3A(Z, N)
-        c_set = {int(round(float(c))) for (c, _d, _g) in triples}
+        c_set = {int(mp.nint(mp.mpf(str(c)))) for (c, _d, _g) in triples}
         if c_set != {1}:
             c_all_plus_one = False
         crossings = atom_canonical_crossings(Z, N)

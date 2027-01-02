@@ -91,10 +91,10 @@ def main():
         return (q**n - q**-n) / (q - q**-1)  # [n]_q
 
     AME = {
-        "D": float(AME_B_DEUTERON_MEV_VALIDATION),
-        "T": float(AME_B_TRITIUM_MEV_VALIDATION),
-        "3He": float(AME_B_HE3_MEV_VALIDATION),
-        "4He": float(AME_B_HE4_MEV_VALIDATION),
+        "D": mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
+        "T": mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+        "3He": mpf(str(AME_B_HE3_MEV_VALIDATION)),
+        "4He": mpf(str(AME_B_HE4_MEV_VALIDATION)),
     }
     cases = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
     # magic-2 shell closures: a proton (Z≥2) and/or neutron (N≥2) shell
@@ -106,11 +106,11 @@ def main():
         # Q_β value is irrelevant here (we use the q-only traces, not the
         # B output), but use the canonical high-precision constant per the
         # E_0/Q_β calibration discipline.
-        r = binding_canonical(Z, N, Q_beta_n_mev=float(Q_BETA_MEV),
+        r = binding_canonical(Z, N, Q_beta_n_mev=Q_BETA_MEV,
                               use_closed_form=True, verbose=False)
         dtr = fabs(_real(r["tr_M_free"])) - fabs(_real(r["tr_M_atom"]))
         B_endo = m_e * VOL_B3 * dtr
-        resid = mpf(str(AME[iso])) / B_endo
+        resid = AME[iso] / B_endo
         endo[iso] = {"dtr": dtr, "B_endo": B_endo, "resid": resid,
                      "n_close": n_close[iso]}
 
@@ -124,16 +124,16 @@ def main():
         d = endo[iso]
         f = (d["resid"] ** (mpf(1) / d["n_close"])) if d["n_close"] else mpf(1)
         f_needed[iso] = f
-        print(f"{iso:5s}{float(d['dtr']):>9.4f}{float(d['B_endo']):>10.4f}"
-              f"{AME[iso]:>9.3f}{float(d['resid']):>9.4f}"
-              f"{d['n_close']:>10d}{float(f):>11.4f}")
+        print(f"{iso:5s}{d['dtr']:>9.4f}{d['B_endo']:>10.4f}"
+              f"{AME[iso]:>9.3f}{d['resid']:>9.4f}"
+              f"{d['n_close']:>10d}{f:>11.4f}")
 
-    fs = [float(f_needed[i]) for i in ["T", "3He", "4He"]]
+    fs = [f_needed[i] for i in ["T", "3He", "4He"]]
     f_spread = (max(fs) / min(fs) - 1) * 100
     print(f"\nf needed per closure: {min(fs):.3f}–{max(fs):.3f} "
           f"({f_spread:.0f}% spread, ~multiplicative).")
-    print(f"p/n asymmetry: T (n-shell, f={float(f_needed['T']):.3f}) ≠ "
-          f"³He (p-shell, f={float(f_needed['3He']):.3f}) "
+    print(f"p/n asymmetry: T (n-shell, f={f_needed['T']:.3f}) ≠ "
+          f"³He (p-shell, f={f_needed['3He']:.3f}) "
           f"— same A=3, one closure each.")
 
     # Derived candidates for f (NO fit)
@@ -151,14 +151,16 @@ def main():
         errs = {}
         for iso, _, _ in cases:
             Bp = endo[iso]["B_endo"] * (f ** endo[iso]["n_close"])
-            errs[iso] = float((Bp - mpf(str(AME[iso]))) /
-                              mpf(str(AME[iso])) * 100)
+            errs[iso] = (Bp - AME[iso]) / AME[iso] * 100
         maxabs = max(abs(errs[i]) for i in ["T", "3He", "4He"])
-        cand_results[name] = {"value": mp.nstr(f, 8), "err_pct": errs,
-                              "max_abs_err_A3": maxabs}
+        cand_results[name] = {
+            "value": mp.nstr(f, 8),
+            "err_pct": {iso: mp.nstr(v, 16) for iso, v in errs.items()},
+            "max_abs_err_A3": mp.nstr(maxabs, 16),
+        }
         if best_maxabs is None or maxabs < best_maxabs:
             best_maxabs, best_name = maxabs, name
-        print(f"{name:28s}{float(f):>8.3f}   "
+        print(f"{name:28s}{f:>8.3f}   "
               + "  ".join(f"{errs[i]:>+5.0f}" for i, _, _ in cases))
 
     print(f"\nBest single candidate: {best_name} "
@@ -180,12 +182,12 @@ def main():
     wb.add_data("endomorphism", {
         iso: {"dtr": mp.nstr(endo[iso]["dtr"], 10),
               "B_endo_MeV": mp.nstr(endo[iso]["B_endo"], 10),
-              "B_AME_MeV": AME[iso],
+              "B_AME_MeV": mp.nstr(AME[iso], 16),
               "resid": mp.nstr(endo[iso]["resid"], 8),
               "n_close": endo[iso]["n_close"],
               "f_per_closure": mp.nstr(f_needed[iso], 8)}
         for iso, _, _ in cases})
-    wb.add_data("f_per_closure_spread_pct", f_spread)
+    wb.add_data("f_per_closure_spread_pct", mp.nstr(f_spread, 16))
     wb.add_data("pn_asymmetry", {
         "T_neutron_shell": mp.nstr(f_needed["T"], 6),
         "3He_proton_shell": mp.nstr(f_needed["3He"], 6),
@@ -197,7 +199,7 @@ def main():
         "deuteron": "derived (B_endo exact, resid 0.998, 0 closures)",
         "torus_knot_q2ns": "REFUTED (q^4=1.52 too small; q^12=3.50 too big)",
         "best_candidate": best_name,
-        "best_max_abs_err_A3_pct": best_maxabs,
+        "best_max_abs_err_A3_pct": mp.nstr(best_maxabs, 16),
         "structural_blocker": "p/n asymmetry T≠³He rules out any scalar f",
         "status": "A≥3 open — needs p/n-asymmetric per-closure enhancement, "
                   "no fitting",
@@ -206,7 +208,7 @@ def main():
         "deuteron_endomorphism_exact",
         computed=endo["D"]["resid"],
         expected=1.0,
-        tolerance=0.01,
+        tolerance=mpf("0.01"),
         source="B_endo = m_e·Vol(𝓑₃)·Δtr closes D (resid 0.998, 0 closures)",
     )
     # Was `computed=round(best_maxabs, 0), expected=round(best_maxabs, 0)`
@@ -235,7 +237,7 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton"})
 
 
 if __name__ == "__main__":

@@ -437,7 +437,7 @@ def main() -> int:
     )
     w.add_assertion(
         "ratio_proton_finite_and_positive",
-        computed=bool(0 < float(ratio_proton) < 10),
+        computed=bool(0 < ratio_proton < 10),
         expected=True,
     )
     # Lean SDP-uniqueness cross-reference (post-#1537 wiring).

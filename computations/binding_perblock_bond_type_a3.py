@@ -35,8 +35,12 @@ GROWTH (each bond embedded in the denser A-nucleon braid).
 from __future__ import annotations
 
 import sys as _sys
-from math import comb
+from decimal import Decimal as _Decimal
 from pathlib import Path as _Path
+
+
+def _comb2(n: int) -> int:
+    return n * (n - 1) // 2 if n >= 2 else 0
 for _d in ("hecke", "habiro", "substrate"):
     _p = str(_Path(__file__).resolve().parent / _d)
     if _p not in _sys.path:
@@ -87,25 +91,30 @@ def _per_block(Z, N, inter):
 
 
 def main() -> int:
-    print(f"E_0 = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}\n")
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
+
+    print(f"E_0 = {_dec(E0):.4f} MeV   q₀ = {_dec(q0):.6f}\n")
     B = {}
     for xy, (Z, N) in BOND_ZN.items():
         B[xy] = E0 * (_per_block(Z, N, False) - _per_block(Z, N, True))
-        print(f"  derived bond B_{xy} = {float(B[xy]):+.4f} MeV   (H_6, per-block)")
+        print(f"  derived bond B_{xy} = {_dec(B[xy]):+.4f} MeV   (H_6, per-block)")
     print()
     print(f"{'iso':<5}{'(pp,pn,nn)':<13}{'B_pred':<10}{'AME':<10}{'err%':<8}")
-    results = {"bonds_MeV": {k: float(v) for k, v in B.items()}}
+    results = {"bonds_MeV": {k: mp.nstr(v, 17) for k, v in B.items()}}
     iso_out = {}
+    err_by_iso = {}
     for name, (Z, N) in ZN.items():
-        npp, npn, nnn = comb(Z, 2), Z * N, comb(N, 2)
+        npp, npn, nnn = _comb2(Z), Z * N, _comb2(N)
         Bp = npp * B["pp"] + npn * B["pn"] + nnn * B["nn"]
         A = mp.mpf(AME[name])
         err = (Bp - A) / A
+        err_by_iso[name] = err
         iso_out[name] = {"n_pp": npp, "n_pn": npn, "n_nn": nnn,
-                         "B_pred_MeV": float(Bp), "AME_MeV": float(A),
-                         "err": float(err)}
+                         "B_pred_MeV": mp.nstr(Bp, 17), "AME_MeV": mp.nstr(A, 17),
+                         "err": mp.nstr(err, 17)}
         print(f"{name:<5}({npp},{npn},{nnn}){'':<{13-len(f'({npp},{npn},{nnn})')}}"
-              f"{float(Bp):<10.4f}{float(A):<10.4f}{float(err)*100:<+8.1f}")
+              f"{_dec(Bp):<10.4f}{_dec(A):<10.4f}{_dec(err)*100:<+8.1f}")
     results["isotopes"] = iso_out
     print(f"\n  B_nn vs B_pp (T-vs-³He split): "
           f"{'B_nn>B_pp ✓' if B['nn'] > B['pp'] else 'B_nn<B_pp'}  "
@@ -113,7 +122,7 @@ def main() -> int:
 
     wb = WitnessBuilder("binding-perblock-bond-type-a3", engine="mpmath")
     wb.data["q_0"] = str(Q0)
-    wb.data["E0_MeV"] = float(E0)
+    wb.data["E0_MeV"] = mp.nstr(E0, 17)
     wb.data["results"] = results
     wb.data["formula"] = "B = n_pp·B_pp + n_pn·B_pn + n_nn·B_nn (per-block, C(A,2) multiplicity)"
     wb.data["note"] = (
@@ -122,8 +131,8 @@ def main() -> int:
         "multiplicity = C(A,2). Zero fit; ⁴He is magic/Borromean (separate). "
         "Residual isolates the open per-bond GROWTH.")
     wb.add_assertion("deuteron_recovers_perblock_bond",
-                     computed=abs(iso_out["D"]["err"]), expected=0.0,
-                     tolerance=0.05)
+                     computed=abs(err_by_iso["D"]), expected="0",
+                     tolerance="0.05")
     wb.save()
     print("\n✓ Witness: binding-perblock-bond-type-a3.witness.json")
     return 0

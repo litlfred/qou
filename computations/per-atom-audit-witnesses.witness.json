@@ -1,8 +1,8 @@
 {
   "engine": "python+pyhecke-native-mpfr",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:08:21.340091+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T22:03:35.722144+00:00",
+  "commitSha": "950996ce9448962b89affb84538be29cb2679488",
   "assertions": [
     {
       "name": "all_audits_processed",
@@ -18,8 +18,8 @@
   "durationMs": 6,
   "computation": "per-atom-audit-witnesses",
   "scriptFile": "per_atom_audit_witnesses.py",
-  "scriptHash": "393b9e4fdf87",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "167ebdea2ac3",
+  "scriptCommitSha": "950996ce9448962b89affb84538be29cb2679488",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -74,7 +74,7 @@
           "num_partitions": 11,
           "tr_M_via_rust_atlas": "0.997126395046406774218412209870206997502483245859641991530516",
           "B_atlas_corrected_MeV": "14.9347982484570884305332703257153616023703962014112570237805",
-          "elapsed_seconds": "0.00247097"
+          "elapsed_seconds": "0.00247288"
         }
       },
       {
@@ -97,7 +97,7 @@
           "num_partitions": 30,
           "tr_M_via_rust_atlas": "0.995692690656315103760062327758871359960087878791752164387923",
           "B_atlas_corrected_MeV": "22.3699866831677559446024271333850364275509943583976389588706",
-          "elapsed_seconds": "0.0220401"
+          "elapsed_seconds": "0.020427"
         }
       },
       {
@@ -121,7 +121,7 @@
           "num_partitions": 30,
           "tr_M_via_rust_atlas": "0.995692690656315103760062327758871359960087878791752164387923",
           "B_atlas_corrected_MeV": "22.3699866831677559446024271333850364275509943583976389588706",
-          "elapsed_seconds": "0.0197811"
+          "elapsed_seconds": "0.0223761"
         }
       },
       {
@@ -146,7 +146,7 @@
           "num_partitions": 77,
           "tr_M_via_rust_atlas": "0.994261047698242863962122207597084530819128669336866945850487",
           "B_atlas_corrected_MeV": "29.7837630764588134184950680166920319081913982394388742562479",
-          "elapsed_seconds": "0.179178"
+          "elapsed_seconds": "0.174028"
         }
       },
       {
@@ -218,7 +218,7 @@
         "n_strands": 60,
         "B_AME_MeV": "160.644824",
         "B_prod_MeV": "174.0483",
-        "rel_err_pct": "8.34354675504513",
+        "rel_err_pct": "8.34354675504515",
         "klr_positivity_violates": true,
         "jet_order_classification": "≈ h^2 (0.0437)",
         "bug_type": "Type 2 (α-cluster inheritance from 4He)",
@@ -238,7 +238,7 @@
         "n_strands": 72,
         "B_AME_MeV": "198.2570472",
         "B_prod_MeV": "216.1389",
-        "rel_err_pct": "9.01952947072843",
+        "rel_err_pct": "9.01952947072844",
         "klr_positivity_violates": true,
         "jet_order_classification": "between h^2 and h/2",
         "bug_type": "Type 2 (α-cluster accumulation)",

@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:21:03.202095+00:00",
-  "commitSha": "40ea11e76e34296773847bc25bc442a00441d161",
+  "computedAt": "2027-01-02T20:52:40.993030+00:00",
+  "commitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "assertions": [
     {
       "name": "deuteron_f_is_unity",
       "computed": "4.04018228960281058433791044635",
-      "expected": "1.0",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": false,
-      "tolerance": "0.01",
+      "tolerance": "0.0100000000000000000000000000000000000000000000000000000000000",
       "source": "B(D) = m_e·8G·Δtr → f(D)=1 (Borromean volume, +0.19%)"
     }
   ],
   "allPassed": false,
-  "durationMs": 78,
+  "durationMs": 113,
   "computation": "binding-factor-f-decomposition",
   "scriptFile": "binding_factor_f_decomposition.py",
-  "scriptHash": "57cab4c99716",
-  "scriptCommitSha": "40ea11e76e34296773847bc25bc442a00441d161",
+  "scriptHash": "e1adbf0f245e",
+  "scriptCommitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "832ce4e14a00d523"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -95,7 +95,7 @@
         "N": 2,
         "A": 4,
         "tr_M_free": "0.089409980501930600382047565819885657048241375217184",
-        "tr_M_atom": "0.011237417659767421564199549374410607269662696081262",
+        "tr_M_atom": "0.01123741765976742156419954937441060726966269608126",
         "delta_tr": "0.0781725628421631788178480164455",
         "B_AME_MeV": "28.2956624",
         "f_AME_extracted": "96.6665810970779537534810816867"
@@ -141,5 +141,7 @@
       "verdict": "canonical traces: D err 304.0%, 4He err 5131.0%. The model asserts f(D) = 1 by construction (pairs = 1, no pp pair)."
     },
     "finding": "Vol(K_bind) = 8G·f(Z,N); f={D:4.04, T:20.06, 3He:15.91, 4He:96.67} (AME-extracted, canonical borromean/D/proton traces). f is NOT derived and NOT fittable from 4 points — open Barrier-1. The earlier f={D:1.00,T:2.82,3He:2.45,4He:8.29} was the retired grouped/C frame."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

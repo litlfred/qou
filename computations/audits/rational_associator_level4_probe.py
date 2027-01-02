@@ -23,7 +23,12 @@ Output:
 """
 from fractions import Fraction as F
 from itertools import product
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 
 RULES = {'PA': {'AP': 1, 'AB': 1, 'BA': -1}, 'PB': {'BP': 1, 'BA': 1, 'AB': -1}, 'PC': {'CP': 1},
          'QA': {'AQ': 1, 'AC': 1, 'CA': -1}, 'QC': {'CQ': 1, 'CA': 1, 'AC': -1}, 'QB': {'BQ': 1},
@@ -90,7 +95,7 @@ def ev(A, poly, a, b):
 
 
 def exp_half(M):
-    return {'X' * k: F(1, 2 ** k * math.factorial(k)) for k in range(M)}
+    return {'X' * k: F(1, 2 ** k * _int_factorial(k)) for k in range(M)}
 
 
 def defects(A, Phi, E):
