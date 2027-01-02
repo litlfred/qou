@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:39:42Z
+updated_at: 2027-01-02T14:51:37Z
 parent: qou-x2v3
 ---
 
@@ -624,3 +624,7 @@ SEARCH FOR THE ONE NUMBER (session_01EucfRpmx5vQ5s5BZrP4uTV, #22869 head after 3
 ## 2027-01-02, about 15:00Z, swarm manager #2
 
 CORRECTION of the 14:50Z entry: the photon's term is in the book, but NOT as part of N64. The details of N64 name only the weak, strong and Hodge terms; the hypercharge term is row 1 of the list of Standard Model terms and is conditional (checker). The short N64 row says "gauge actions"; row and details should agree. Conclusion unchanged: nothing is added, the strength is an input. f and K are one number under named premises, K taken at long wavelength. The cone is a bound, not an exclusion: with the added premise "a meeting takes the light time of r" f = 1.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 17. #22803 at f00baa9a723: checker PASS; 4 strangler crossings fixed at the source; waits only on two nonexact-compute exception rows (owner card 'Admit as tests'; my session's safety check blocked the edit, coordinator asking the owner). #22869 frozen at 87deb20658e (strangler clean, KG PASS): meeting to coupling needs two separate missing statements (duration of a turn, local phase/curvature); Lean ChargeStrandStokes. D^4 weight: 2-3 invariance with a turn forces b = 0 (exact: Delta tr D^2 = 24, Delta tr D^4 = 144 + 36(2-2cos)); the summed case gives one relation with I0; Pachner-invariant sums are topological (Barrett-Westbury), so no 1/r; the duality self-dual point is alpha = 1/2. No book principle found that fixes K.
