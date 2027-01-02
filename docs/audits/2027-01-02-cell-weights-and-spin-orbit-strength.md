@@ -1,6 +1,6 @@
 # Two inputs of the production binding, and the cause of the larger half-life errors
 
-Thread "Derive the selected choices", 2027-01-02. No value, row or page changes here.
+Thread "Derive the selected choices", 2027-01-02. No computed value changes here. The accuracy page now names both inputs as choices (owner card 2027-01-02 15:11Z).
 
 **Answer.**
 
@@ -8,7 +8,7 @@ Thread "Derive the selected choices", 2027-01-02. No value, row or page changes 
 2. The spin-orbit strength `C = ρ (q₀ - 1)/2` is not derived. Two premises are missing: what multiplies by `ρ`, and what gives the `1/2`.
 3. The larger Davies–Nix half-life errors come from the decay energies, not from the barrier.
 
-Neither input is in the list of choices (`scripts/selected_choices.py`), although production uses both.
+Production uses both inputs, so both are now in the list of choices (`scripts/selected_choices.py`). The cell weights count once, for the rule in section 1. The spin-orbit strength is named on the rows that solve for pairing on these levels or read an alpha half-life from them.
 
 Lean: `folio/quantum-observable-universe/lean/QOU/Nuclear/SmallestMissingPremises.lean`. The cell part is over any commutative ring, the spin-orbit identity over `ℚ[X]`, and the window over any ordered commutative ring.
 

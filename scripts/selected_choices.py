@@ -28,6 +28,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "HOM": ("Bonds", "star-homogenised binding"),
     "TUBE": ("Bonds", "colour-tube weight, four hinges"),
     "EUNIT": ("Bonds", "electron unit of the generator mode"),
+    "CELLW": ("Bonds", "cell weights, one factor $\\rho$ for each nucleon beyond the bond"),
     "SKEW": ("Shells and pairing", "shell skewness 4"),
     "STRORD": ("Shells and pairing", "smoothing order 4"),
     "STRWID": ("Shells and pairing", "smoothing width 6/5"),
@@ -36,6 +37,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "LADDER": ("Shells and pairing", "Pauli ladder spacing"),
     "BONUS": ("Shells and pairing", "like-pair bonus"),
     "SPINORB": ("Shells and pairing", "framing Thomas–Dirac spin–orbit scale"),
+    "LEVSO": ("Shells and pairing", "spin–orbit strength $\\rho\\,(q_0 - 1)/2$ of the pairing levels"),
     "LEN": ("Shape and charge", "nuclear length 3/2 (N47)"),
     "FIBRE": ("Shape and charge", "Coulomb cell of two fibre steps, $c = q_0^2$"),
     "BALL": ("Shape and charge", "uniform sphere for the charge"),
@@ -75,6 +77,10 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
+# Every binding built on the bond network also uses its triangles, tetrahedra and octahedra, so a row with one of these
+# choices rests on the cell weights too (QOU/Nuclear/SmallestMissingPremises.lean: no derivation of them is known).
+_USES_CELLS = {"CONTACT", "EDGE", "TURN", "PROJ", "ENDS", "QCELL", "MARKOV", "HALF", "HOM", "TUBE", "EUNIT", "PAIR", "LADDER", "LI6"}
+
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
@@ -107,11 +113,14 @@ RULES: list[tuple[str, str]] = [
     (r"G_q\^\{\\sinh\}", "SINH"),
     (r"K_3\$ mirror doublet", "SINH LEN"),
     # Production counts the deformation energy as its proved cost (2027-01-02), so it does not rest on DEFEN.
-    (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
-    (r"Second-Harmonic", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"^Deformed-level pairing arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR LEVSO WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"Second-Harmonic", "PAIR LEVSO WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"^Deformed-level pairing arm", "PAIR LEVSO WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    # The alpha rows compute half-lives, whose preformation reads the pairing levels; the beta rows do not.
+    (r"Neutral-Atomic \$Q_\\alpha\$ Superadditivity", "PAIR LEVSO WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"Cubic Strutinsky|Discrete \$4Z-6\$ Peel", "PAIR LEVSO SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"Hellmann–Feynman|Hartree–Thomas", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"^Level-crossing-saturated|^3D Nilsson Quadrupole|Cubic Strutinsky", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"^Level-crossing-saturated|^3D Nilsson Quadrupole", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"Davies–Nix", "PAIR EDGE EUNIT HOM LEN SPINORB SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
@@ -141,18 +150,20 @@ RULES: list[tuple[str, str]] = [
     (r"Production binding \+ Pauli ladder \+ T = 1", "BONUS LADDER LEN CONTACT EUNIT"),
     (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
     (r"TF edges, plus the Pauli", "LADDER LEN"),
-    (r"^One density", "LEN"),
+    (r"^One density", "LEN CELLW"),
     (r"min of its vertex caps", "EUNIT CAP CMIN"),
     (r"^Contact budget", "EUNIT CONTACT"),
     (r"SU\(4\) Casimir column", "EUNIT CAP CMEAN"),
     (r"[Ss]tate-keyed", "HALF LEN CAP CMEAN"),
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
-    (r"Pion-Compton|1D Ruled", "LEN"),
+    (r"3D Strong \+ Pion-Compton|1D Ruled", "LEN CELLW"),
+    (r"Pion-Compton", "LEN"),
     (r"K_4 \\vee K_3", "LI6 EUNIT CAP CMEAN"),
     (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
-    (r"Coulomb|Sylvester|branch split", "LEN"),
+    (r"3D binding difference|Sylvester|lattice-Coulomb binding", "LEN CELLW"),
+    (r"Coulomb|branch split", "LEN"),
     (r"[Ss]implicial|All AME2020|[Tt]etrahedral", "EUNIT CONTACT LEN FIBRE"),
 ]
 
@@ -177,6 +188,8 @@ def codes_of(line: str) -> list[str] | None:
             return None
     if "CAP" not in found and (found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head)):
         found |= {"CAP", "CMEAN"}  # every cell of the lattice carries the geometric mean of its corners' caps
+    if found & _USES_CELLS:
+        found.add("CELLW")
     if "Selected input" in line and "Pathway A1" in line:
         found.add("A1")
     return [c for c in CHOICES if c in found]
