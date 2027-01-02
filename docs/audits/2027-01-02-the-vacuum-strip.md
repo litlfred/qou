@@ -62,6 +62,7 @@ So the strip's condition is a condition on the ratio. The strip leaves the produ
 
 - The box has N interior sites on the middle row, N + 1 row edges along it and 2 cross edges across it. With cells of sides ℓ_x (row) and ℓ_y (cross), the Hodge-star weights are a = ℓ_y/ℓ_x and b = ℓ_x/ℓ_y, so t = ℓ_x/ℓ_y. The box is (N + 1)·ℓ_x long and 2ℓ_y wide: (N + 1)·t/2 widths. The page gives no unit of length.
 - The step from 8 to 9 sites, 1/([9][10]), lengthens the box from 9 to 10 cells along the row (script).
+- *Two further points (the checker's).* The strip's step is 1/([9][10]), without the factor 1/q of the chain: like the two-way cable, a strip with ordinary conductances has no direction, and the 1/q is the direction (#23029 §11 (2)). And the strip gives T only after division by the row conductance: L = a·T. So the true corner response is [n]/(a[n+1]), and the step is 1/(a·[9][10]). The number 1/([9][10]) is a resistance in units of one row edge, and that unit is exactly what `mass_condition_scale` leaves free. With Kenyon's weights, a = 1/t and the step is t/([9][10]). This is the same gap as in #23029: why one row edge should be one quantum of resistance, and half of Z₀ the response.
 - *The ends.* The two outer rows and the two end columns are grounded. A ground is forced: every row sum of a Laplacian without ground is 0, while the rows of T sum to [2] − 1 at the ends and [2] − 2 inside (page item 6, script). So the mass always comes from a ground. Where the grounds are is the page's construction. That the end columns are the boundary of the surface, or a cap and a cup, is on no page I found (reading).
 
 ## 6. The choices, counted
@@ -71,7 +72,9 @@ So the strip's condition is a condition on the ratio. The strip leaves the produ
 3. The strip as the vacuum of light: a reading. Same picture, but the impedance, the part that carries α, is exactly what the strip leaves free.
 4. The colour, 9 and 10 states: by hand (from the chain of curves).
 5. The meaning of the ends: a reading. The ground itself is forced.
-So there are five. Two of them (1 and 2) are choices on the page, two (3 and 5) are readings, and one (4) is put in by hand. None is made here, and nothing is compared with a measured value.
+6. The factor 1/q of the chain: absent from the strip, which has no direction; it is the direction choice of #23029 §11 (2).
+7. The unit of resistance: the strip's step is 1/(a·[9][10]), so 1/([9][10]) is measured in units of one row edge, the scale that `mass_condition_scale` leaves free; with Kenyon's weights it is t/([9][10]). Why that unit is one quantum of resistance is the gap of #23029.
+So there are seven. Two of them (1 and 2) are choices on the page, two (3 and 5) are readings, one (4) is put in by hand, and two (6 and 7) are the open choices of #23029 seen again. None is made here, and nothing is compared with a measured value.
 
 ## 7. Verdicts
 
@@ -80,7 +83,7 @@ So there are five. Two of them (1 and 2) are choices on the page, two (3 and 5) 
 | strip Dirichlet Laplacian = T under 2b = ([2] − 2)a | cited (page item 5; Lean on the page) |
 | the condition fixes the ratio b/a only; the product is free | proved (`mass_condition_scale`) |
 | Kenyon weights: product 1 for every t; condition 2t² = m | proved (`kenyon_weights`) |
-| impedance = product, speed = ratio; the strip fixes only the ratio | proved (`mean_and_ratio`) and by hand |
+| impedance = product, speed = ratio; the strip fixes only the ratio | proved (`mean_and_ratio`: the squares, times other factors; with units the pair is fixed up to sign, and for positive costs it is unique) and by hand |
 | strip = vacuum of light | same picture, not the same object |
 | t = (q^{1/2} − q^{−1/2})/√2 | script; a hypothesis on the page |
 | the network behind the leak is not unique | cited (page item 8), script |
