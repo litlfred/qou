@@ -15,7 +15,7 @@ Owner, relayed by the swarm manager: *"keep psuhing"* (pushing).
 3. **It counts ticks.** A row of `n` strands makes a full turn in `n` passes. So 9 and 10 are the numbers of passes for the two rows.
 4. **No quantum.** At the tick the channel of the circuit has the resistance zero, so the drop of the conductance has no value there. It is not one quantum. And a channel with a transmission fits the circle, while the drop lies on the real line.
 5. **A better picture of the word.** Take the row in which *all* strands are neutral, as the Higgs vacuum would have it. Let one strand become charged and return. For `q > 1` the **last** strand is then the **most likely** one, and its share is exactly `1/(q[n][n+1])`. Before, the last place was the least likely one. That a row is read in this way is on no page, and the strand changes its letter, which light does not do.
-6. **Better still** (added later, section 7d). Spread one charge over nine strands and let a tenth join. The largest chance falls by exactly `1/(q[9][10])`. No letter changes and no direction is left. The fact was known before (`2027-01-02-one-charge-on-a-row-of-strands.md`); this wording is new. That this loss is the strength of light is still put in, and so is nine.
+6. **Better still** (added later, section 7d). Spread one charge over nine strands and let a tenth join. The largest chance falls by exactly `1/(q[9][10])`. No letter changes, and no end has to be named. The old yes or no is now "largest, not smallest". The fact was known before (`2027-01-02-one-charge-on-a-row-of-strands.md`); this wording is new. That this loss is the strength of light is still put in, and so is nine.
 
 ## 2. What the pages say about the turn
 
@@ -115,7 +115,7 @@ Owner, relayed: *"keep pushing on the wick rotation in q"*, *"keep pushing on th
 > `ln [n](q) = (n-1) ln q +` the average of `ln |[n](e^(it))|` over one turn, with the Poisson weight `(q²-1)/(q² - 2q cos t + 1)`.
 
   *Proof.* `q^(n-1)[n]` is `f(q) = 1 + q² + … + q^(2n-2)`, and `f(q) = q^(2n-2) f(1/q)`. All zeros of `f` lie on the circle. So `ln|f|` is harmonic inside, and its value at `1/q` is the average with this weight. The singularities on the circle are logarithms and do no harm (take the series of `ln(1 - z/ω)` term by term). ∎ The weight is the sum of `q^(-|m|) e^(imt)` over all whole `m`.
-- **Is this damping the thermal step of the pages? Only for one sign of the charge.** The thermal step multiplies the weight `k` by `q^(-2k)`, so it makes negative weights larger. The Poisson weight damps both signs, by `|m|`. No page has it. The pages on harmonic extension are about networks.
+- **Is this damping the thermal step of the pages? Only for one sign of the charge.** The thermal step multiplies the weight `k` by `q^(-2k)`, so it makes negative weights larger. The Poisson weight damps both signs, by `q^(-|m|)`. The rates look different too, `q^(-|m|)` against `q^(-2k)`. They agree only if the weight `k` is read as half of `m`; for `ln|[n]|` only even `m` occur. No page has it. The pages on harmonic extension are about networks.
 - **The factor `q^(2n)`** (Lean, `turns`): `q[n][n+1](1-q⁻²)² = q^(2n)(1-q^(-2n))(1-q^(-2n-2))`. It can be read as a turn. On a sorted row every crossing is the number `q`. One strand once round `n` others has `2n` crossings, so `q^(2n)`. With `n = 9` this is the tenth strand once round the nine. *But* the other sign, `q⁻¹[n][n+1]`, has `q^(2n-2)`, and this is one of the nine strands once round the other eight. So the reading fits both and decides nothing.
 - **The last loop.** The ticks `±i` (`q² = -1`) are on the clock of 20 and not on that of 18. They give the size of `[10]` exactly one factor, `q + q⁻¹ = [2]`. That is all that the ninth loop carries over. The *response* of the chain is the ratio of the two clocks; the *drop* is one over their product.
 
@@ -132,7 +132,7 @@ Owner, relayed: *"keep pushing on the wick rotation in q"*, *"keep pushing on th
 
 ### 7c. Why whole steps?
 
-- **By counting.** Put one charged letter on a sorted row of `n` strands. Each place has the share (a power of `q`)`/[n]`. A question "is the charge on one of these places?" adds such shares. So every answer is `a/[n]` with a whole `a`. The reading has to ask for the letter at places. A reading that mixes letters is excluded.
+- **By counting.** Put one charged letter on a sorted row of `n` strands. Each place has the share (a power of `q`)`/[n]`. A question "is the charge on one of these places?" adds such shares. So every answer is `a/[n]`, where `a` is a sum of powers of `q`, each taken 0 or 1 times. It is not a whole number: at `q = 1` it becomes one. The reading has to ask for the letter at places. A reading that mixes letters is excluded.
 - **Pages.** `sm-fc-groups`: hypercharge is a whole number of units. `elementary-strand-force`, item 2: no power of an elementary line is the vacuum. `pieces-phase-force`: a state of charge `n` is multiplied by `λⁿ` for each strand `L` round it. So yes, charge comes in whole units. This is about charge and not about the reading.
 - **Can light ask at one place?** `field-of-light` gives a phase to any object with a charge. So a line round *one* strand tells its neutral letter from its charged one and changes none. That is a reading which is diagonal in the letters.
 - **The photon of the book is not.** It is a class of sums of crossings, and a crossing exchanges the letters of two places. On a sorted row every crossing is the number `q`, so there its element is only a number, `1 + φ₀q + φ₁q + φ₀₁`. It tells no place from another. How it is related to the field of light is open on the page itself.
@@ -145,13 +145,14 @@ With one charge on `n` sorted strands let the places be numbered `k = 0, 1, …`
 
 and the `n` losses add up to the share of the new place, `q^(-n)/[n+1]`. The losses stand to each other like the resistors of `2027-01-02-is-the-share-lights-strength.md`: `1, q⁻², q⁻⁴, …`.
 
-**Known before.** That strand 1 loses `1/(q[n][n+1])` and strand `i` loses `q^(1-2i)/([n][n+1])` is in `2027-01-02-one-charge-on-a-row-of-strands.md`, section 4 (Lean `first_loses`). New here are only the sum of the losses, the link to the resistors, and the wording without a direction:
+**Known before.** That strand 1 loses `1/(q[n][n+1])` and strand `i` loses `q^(1-2i)/([n][n+1])` is in `2027-01-02-one-charge-on-a-row-of-strands.md`, section 4 (Lean `first_loses`). New here are only the sum of the losses, the link to the resistors, and the wording without an end or a letter:
 
 > **One charge is spread over nine strands. Let a tenth strand join. The largest chance falls by `1/(q[9][10])`.**
 
 - *No letter changes.* So the objection "this is W and not light" of section 6 falls away.
 - *No trace.* The shares are those of one state, and nothing is closed.
-- *No direction, in this wording.* That note counts a yes or no: which letter is the odd one, and at which end the strand joins. The *largest* chance does not ask for it. It is `q^(n-1)/[n]` before and `q^n/[n+1]` after, for `q > 1`, in all four cases. The price: if the strand joins at the other end, the largest chance after the step is on the new strand. So then it is no longer the loss of one strand.
+- *No letter, no end and no mirror image has to be named.* The largest chance is `q^(n-1)/[n]` before and `q^n/[n+1]` after, for `q > 1`, whichever letter is the odd one and at whichever end the strand joins. If it joins at the end of the most likely place, the largest chance after the step is on the new strand, and then it is no longer the loss of one strand.
+- *But the yes or no has not gone* (the checker). The *smallest* chance falls too, from `q^(1-n)/[n]` to `q^(-n)/[n+1]`, and this is `q/([n][n+1])`. So the old choice "which letter, which end" is now the choice "largest or smallest", and for `q < 1` the two exchange. "Largest" is a more natural choice than an end, but it is a choice.
 - *It is the circuit.* This is the drop from `G₉` to `G₁₀`, now as a chance.
 
 **Against it.** It is a chance again, and the book has no Born rule. The largest chance is barely singled out near `q = 1`, where all places become equal. Why should the strength be the *loss* at *one* place? All places together lose exactly what the new one gains. And nine is put in. That note has two more objections, and they stand: the sorted row is not the vacuum of the book, and a chance is not the coefficient of `ħc/r`.
@@ -164,9 +165,9 @@ and the `n` losses add up to the share of the new place, `q^(-n)/[n+1]`. The los
 
 ## 8. What is left
 
-- **Gain:** the wording of 7d. It needs no change of a letter, no closing by the trace and no direction. The fact behind it was known.
-- **Still put in:** (1) a sorted row of strands V with one charge on it; (2) nine; (3) the fall of the largest chance, when one strand joins, is what counts; (4) this chance is the strength of light, in units where the first resistor is `Z₀/2`.
-- So four, and no sign. Before, it was four and one sign.
+- **Gain:** the wording of 7d. It needs no change of a letter and no closing by the trace, and it names no letter and no end. The fact behind it was known.
+- **Still put in:** (1) a sorted row of strands V with one charge on it; (2) nine; (3) the fall of the *largest* chance, and not of the smallest, is what counts when one strand joins; (4) this chance is the strength of light, in units where the first resistor is `Z₀/2`.
+- So four and one sign, as before. The sign is now inside (3): "largest, not smallest".
 - **The turn of `q`** explains 9 and 10 as ticks, and one strand more as one mark. It gives no quantum of a fixed size, and it does not choose nine.
 
 ## 9. Checks
