@@ -131,11 +131,16 @@ def main() -> int:
 
     f_by_kind = interface_factor_values(q0)
 
+    from decimal import Decimal as _Decimal
+
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
+
     w = WitnessBuilder("probe-9b-manybody-expansion", engine="mpmath")
     w.set_audit_only("docs/audits/2026-07-02-9b-probes-laurent-degree-manybody.md")
     w.add_parameter("compute_dps", mp.mp.dps)
     w.add_parameter("q0", Q_50_DIGIT_STR)
-    w.add_parameter("Q_beta_n_MeV", float(Q_NEUTRON_MEV))
+    w.add_parameter("Q_beta_n_MeV", mp.nstr(Q_NEUTRON_MEV, 17))
     w.add_parameter("E0_full_MeV", mp.nstr(e0_full, 30))
     w.add_parameter("pn_convention", "bring_color_weighted (proven leading δ)")
     w.add_data("magic_A_4He_MeV_2_me_4_8G", mp.nstr(b_magic_4he, 30))
@@ -173,7 +178,7 @@ def main() -> int:
         rel_vs_transfer = abs(B_pred - B_pred_transfer) / abs(B_pred_transfer)
         w.add_assertion(
             name=f"closed_form_B_matches_transfer_{name}",
-            computed=rel_vs_transfer, expected=0, tolerance=1e-18,
+            computed=rel_vs_transfer, expected="0", tolerance="1e-18",
             source="B from the closed form vs B from the independent "
                    "transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ "
                    "in the canonical word vs 50-digit δ(q₀) here)",
@@ -206,13 +211,13 @@ def main() -> int:
                                                for s in subsets}),
                 "T_k_MeV": mp.nstr(T_k, 30),
                 "cumulative_MeV": mp.nstr(total, 30),
-                "frac_of_B_pred": float(T_k / B_pred),
-                "cumulative_frac_of_B_pred": float(total / B_pred),
-                "frac_of_B_AME_Qbeta_scale": float(T_k / B_ame),
-                "cumulative_frac_of_B_AME_Qbeta_scale": float(total / B_ame),
-                "frac_of_B_AME_E0_scale": float(T_k * e0_full / (qb * B_ame)),
+                "frac_of_B_pred": mp.nstr(T_k / B_pred, 17),
+                "cumulative_frac_of_B_pred": mp.nstr(total / B_pred, 17),
+                "frac_of_B_AME_Qbeta_scale": mp.nstr(T_k / B_ame, 17),
+                "cumulative_frac_of_B_AME_Qbeta_scale": mp.nstr(total / B_ame, 17),
+                "frac_of_B_AME_E0_scale": mp.nstr(T_k * e0_full / (qb * B_ame), 17),
                 "cumulative_frac_of_B_AME_E0_scale":
-                    float(total * e0_full / (qb * B_ame)),
+                    mp.nstr(total * e0_full / (qb * B_ame), 17),
                 "subsets": subsets,
             })
 
@@ -220,7 +225,7 @@ def main() -> int:
         sum_err = abs(total - B_pred)
         w.add_assertion(
             name=f"expansion_sums_exactly_to_B_pred_{name}",
-            computed=sum_err, expected=0, tolerance=1e-40,
+            computed=sum_err, expected="0", tolerance="1e-40",
             source="finite inclusion–exclusion identity "
                    "1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps",
         )
@@ -233,8 +238,8 @@ def main() -> int:
             "B_pred_MeV_Qbeta_scale": mp.nstr(B_pred, 30),
             "B_pred_MeV_E0_scale": mp.nstr(B_pred * e0_full / qb, 30),
             "B_AME_MeV": mp.nstr(B_ame, 30),
-            "B_pred_over_B_AME_Qbeta_scale": float(B_pred / B_ame),
-            "B_pred_over_B_AME_E0_scale": float(B_pred * e0_full / (qb * B_ame)),
+            "B_pred_over_B_AME_Qbeta_scale": mp.nstr(B_pred / B_ame, 17),
+            "B_pred_over_B_AME_E0_scale": mp.nstr(B_pred * e0_full / (qb * B_ame), 17),
             "orders": orders,
         }
         isotope_results.append(row)
@@ -247,9 +252,9 @@ def main() -> int:
             bodies = "/".join(str(b) for b in o["nucleon_body_counts"])
             print(f"  order {o['interface_order_k']} ({bodies}-body): "
                   f"T_k = {mp.nstr(mp.mpf(o['T_k_MeV']), 8)} MeV  "
-                  f"({o['frac_of_B_pred']:+.2%} of B_pred; "
-                  f"{o['frac_of_B_AME_Qbeta_scale']:+.3%} of B_AME @Q_β; "
-                  f"{o['frac_of_B_AME_E0_scale']:+.3%} of B_AME @E_0)")
+                  f"({_Decimal(o['frac_of_B_pred']):+.2%} of B_pred; "
+                  f"{_Decimal(o['frac_of_B_AME_Qbeta_scale']):+.3%} of B_AME @Q_β; "
+                  f"{_Decimal(o['frac_of_B_AME_E0_scale']):+.3%} of B_AME @E_0)")
 
     w.add_data("isotope_results", isotope_results)
 
@@ -265,8 +270,8 @@ def main() -> int:
         "connected_4body_cross_term_MeV_Qbeta_scale": mp.nstr(T3, 30),
         "connected_4body_cross_term_MeV_E0_scale": mp.nstr(T3_e0, 30),
         "magic_A_value_MeV": mp.nstr(b_magic_4he, 30),
-        "magic_over_4body_Qbeta_scale": float(ratio_qb),
-        "magic_over_4body_E0_scale": float(ratio_e0),
+        "magic_over_4body_Qbeta_scale": mp.nstr(ratio_qb, 17),
+        "magic_over_4body_E0_scale": mp.nstr(ratio_e0, 17),
         "order2_disconnected_2plus2_subset": [
             s for s in he4["orders"][1]["subsets"] if not s["connected"]],
     }
@@ -275,8 +280,8 @@ def main() -> int:
     print(f"  T_3 (connected 4-body) = {mp.nstr(T3, 8)} MeV @Q_β  "
           f"/ {mp.nstr(T3_e0, 8)} MeV @E_0")
     print(f"  magic-A 2·m_e·4·8G     = {mp.nstr(b_magic_4he, 8)} MeV")
-    print(f"  shortfall: {float(ratio_qb):.0f}× @Q_β,  "
-          f"{float(ratio_e0):.0f}× @E_0")
+    print(f"  shortfall: {_dec(ratio_qb):.0f}× @Q_β,  "
+          f"{_dec(ratio_e0):.0f}× @E_0")
     # Was `computed=float(ratio_e0), expected=float(ratio_e0)` -- the ratio as
     # its own expectation, so it passed even if the cross-term had EXCEEDED
     # magic-A, which is the one outcome the name excludes (bean qou-3e5m).
@@ -302,10 +307,10 @@ def main() -> int:
     # fraction of B_AME at the E_0 scale for ⁴He should sit near the
     # audit's 26% pairwise figure (same object modulo tr_free vs per-pair
     # free-product normalisation, |1 − (0.98)^{A−2}| ≈ 2%-level).
-    frac_2body_e0 = he4["orders"][0]["frac_of_B_AME_E0_scale"]
+    frac_2body_e0 = mp.mpf(he4["orders"][0]["frac_of_B_AME_E0_scale"])
     w.add_assertion(
         name="he4_2body_fraction_matches_ceiling_audit_26pct",
-        computed=float(frac_2body_e0), expected=0.26, tolerance=0.03,
+        computed=frac_2body_e0, expected="0.26", tolerance="0.03",
         source="order-1 (pairwise) fraction of B_AME(⁴He) at the E_0 scale "
                "vs the 26% pairwise ceiling in "
                "docs/audits/2026-06-02-binding-many-body-ceiling.md",
@@ -316,8 +321,8 @@ def main() -> int:
         "question_1": "What fraction of B_AME does each exact order capture?",
         "answer_1": (
             "The FULL closed form captures only "
-            f"{isotope_results[0]['B_pred_over_B_AME_Qbeta_scale']:.1%} (D) → "
-            f"{he4['B_pred_over_B_AME_Qbeta_scale']:.1%} (⁴He) of B_AME on "
+            f"{_Decimal(isotope_results[0]['B_pred_over_B_AME_Qbeta_scale']):.1%} (D) → "
+            f"{_Decimal(he4['B_pred_over_B_AME_Qbeta_scale']):.1%} (⁴He) of B_AME on "
             "the Q_β scale (the 10A−5 residual), so every order is bounded "
             "by that ceiling. The expansion is ALTERNATING with g_i ≈ "
             "0.5–0.7 (not small): order-1 overshoots B_pred, order-2 "
@@ -330,8 +335,8 @@ def main() -> int:
         "answer_2": (
             "No. The exact connected 4-body cross-term is "
             f"{mp.nstr(T3, 6)} MeV (Q_β scale) / {mp.nstr(T3_e0, 6)} MeV "
-            f"(E_0 scale) — a factor ≈{float(ratio_qb):.0f}× / "
-            f"≈{float(ratio_e0):.0f}× below the magic-A value. Scope-(a): "
+            f"(E_0 scale) — a factor ≈{_dec(ratio_qb):.0f}× / "
+            f"≈{_dec(ratio_e0):.0f}× below the magic-A value. Scope-(a): "
             "the multiplicative interface product of the Phase-5q closed "
             "form, ALONE, at either canonical scale, does not generate the "
             "4-body α-cooperativity; the probe MEASURES the missing "
