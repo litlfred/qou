@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:53:46Z
+updated_at: 2027-01-02T11:55:53Z
 parent: qou-x2v3
 ---
 
@@ -477,3 +477,5 @@ NEW READING under test: the operator belongs to the photon (functions, charge 0)
 ## 2027-01-02 15:30Z, swarm manager #2
 
 FACTOR q, verified by a second route (session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 head 6ea13b465a, Lean star_level, exact matrices on 2 to 4 strands): with the book's coproduct and star structure, E* = (x^2/q) F K, x the size of E on one strand; E*E at unit charge = x^2 q [k][k+1]; charge +1 and -1 give the same q. The book's coproduct (K, not K^-1) selects q and not 1/q. NOT fixed: x. E -> xE, F -> F/x keeps all relations and the coproduct; the book's matrix has x = 1. Status: well-motivated convention, not derived. Level 9 not selected; charge Q gives [k][k+Q] with x^2 q^Q.
+
+_2027-01-02T11:55:53Z_ — 2027-01-02: #22857 (draft), two charged bodies and gears. Charge part of a full turn = q^(2c Q_A Q_B), 1/c = 1/2 + 1/kappa, kappa = line strength, free; 3/4 under one scale. Lining up fixes the line only up to a period at roots of unity, nothing for real q > 1. [n][n+1] is what a closed strand reads from a body of weak spin n. Open: kappa for real q; the radius factor of a tick; why the weak parts drop; turn to coupling. #22840 landed; #22845 at 1727ea0dbc70.
