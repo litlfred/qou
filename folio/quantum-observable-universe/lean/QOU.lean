@@ -18838,6 +18838,7 @@ import MathlibExt.TangentTowerPolynomial
 import MathlibExt.VacuumFunctional
 import QOU.BraidsAndKnots.HalfTwistEveryItem
 import QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume
+import QOU.BraidsAndKnots.QuarticActionMasslessDirection
 import QOU.BringsSurface.BringSymmetryPresentation
 import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.InductiveReductionEveryItem
