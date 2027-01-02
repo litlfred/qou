@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T16:55:36.199570+00:00",
-  "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+  "computedAt": "2027-01-02T17:28:51.040891+00:00",
+  "commitSha": "dc68d5eb3d07d17cade6ad6d2f5b28fceb937ffe",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "1da38e1d6c2d",
+  "scriptHash": "a5c7c8e02523",
   "scriptCommitSha": "b83491bf507124a7e35272c3e2307ee8234c8a02",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -186,14 +186,12 @@
         "conjecture_missing": "minimal N_H = 2 vacuum-ratio leaf SeesawTwoLoopThresholdRGQuarantinePremise (zero global instances)"
       },
       "mk_over_mpi_charged_core": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/FlavorVubVusKaonPionAndTwoStageMbClosureBridge.lean",
-        "basis_excerpt": "theorem dashen_violation_sign_threshold_iff",
-        "gloss": "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem (FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; conditional on minimal h = 5 ladder premise A_K1 (FlavorAndKaonClosureQuarantinePremise)",
-        "conjectures": [],
-        "conjecture_missing": "minimal h = 5 ladder premise A_K1 in FlavorAndKaonClosureQuarantinePremise (zero global instances)"
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md",
+        "basis_excerpt": "The pair (3, 4) was kept because it came closest",
+        "gloss": "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem (FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; conditional on minimal h = 5 ladder premise A_K1 (FlavorAndKaonClosureQuarantinePremise)"
       },
       "mk_over_mpi": {
         "status": "Selected",
@@ -226,20 +224,12 @@
         "name": "charged-kaon mass"
       },
       "ckm_vub_vus_framed": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/FlavorVubVusKaonPionAndTwoStageMbClosureBridge.lean",
-        "basis_excerpt": "theorem ribbon_framing_vub_strict_imag_and_leading_lift",
-        "gloss": "q_0-framed Bring-surface and 4-loop QCD CKM closure (zero fitted parameters, selected = none): exact Hodge-dual skew-Cayley SU(3) lift resolves both legacy -3.41 sigma |V_ub| and -9.24% |V_us| outliers (pure Bring 3B zero-mass: |V_us| = 0.22567 +0.97 sigma, |V_ub| = 0.003787 +0.61 sigma, J_CP -0.51 sigma; 4-loop QCD 2 GeV q_0-framed two-stage: |V_us| = 0.22533 +0.46 sigma, |V_ub| = 0.003737 +0.053 sigma, J_CP = 3.075e-5 -0.033 sigma, sin(2 beta) = 0.6951 -0.23 sigma, |theta_bar_tree| = 0); conditional on conj:common-scale-skew-cayley-ckm-texture and FlavorAndKaonClosureQuarantinePremise",
-        "conjectures": [
-          {
-            "label": "conj:common-scale-skew-cayley-ckm-texture",
-            "md": "folio/meqou-annexes/appendix-standard-model/common-scale-skew-cayley-ckm-texture.md",
-            "lean_ref": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass",
-            "title": "Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md",
+        "basis_excerpt": "Nothing derives the factor on the 2-3 down step",
+        "gloss": "q_0-framed Bring-surface and 4-loop QCD CKM closure (zero fitted parameters, selected = none): exact Hodge-dual skew-Cayley SU(3) lift resolves both legacy -3.41 sigma |V_ub| and -9.24% |V_us| outliers (pure Bring 3B zero-mass: |V_us| = 0.22567 +0.97 sigma, |V_ub| = 0.003787 +0.61 sigma, J_CP -0.51 sigma; 4-loop QCD 2 GeV q_0-framed two-stage: |V_us| = 0.22533 +0.46 sigma, |V_ub| = 0.003737 +0.053 sigma, J_CP = 3.075e-5 -0.033 sigma, sin(2 beta) = 0.6951 -0.23 sigma, |theta_bar_tree| = 0); conditional on conj:common-scale-skew-cayley-ckm-texture and FlavorAndKaonClosureQuarantinePremise"
       },
       "mb_twostage_sweedler": {
         "status": "Conditional",
@@ -1740,14 +1730,13 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 68,
-      "Conditional": 26,
+      "Selected": 70,
+      "Conditional": 24,
       "Identification": 1,
       "SM axioms": 1,
       "Unclassified": 0
     },
     "conditional_without_paper_conjecture": [
-      "mk_over_mpi_charged_core",
       "mb_twostage_sweedler",
       "vsepr",
       "mu_p_mu_n",
