@@ -282,6 +282,7 @@ import BraidKnotOctonion.RationalSchur
 import BraidKnotOctonion.RationalStateIntegralCuspTorsionBringHomologyGoldenDilogCostinTransseriesBridge
 import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.RossmannCCBridge
+import BraidKnotOctonion.ExteriorPair
 import BraidKnotOctonion.S5CharactersOnBringDeformations
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.SYTEnumeration
@@ -6145,7 +6146,6 @@ import QOU.Nuclear.NucleonSplitScale
 import QOU.Nuclear.DecayScaleLiteralH
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
-import QOU.Nuclear.CellClosingGroup
 import QOU.Nuclear.NucleonSplitTwoScale
 import QOU.Nuclear.NucleusFlavourRankOneLedger
 import QOU.Nuclear.NucleusFlavourTerm

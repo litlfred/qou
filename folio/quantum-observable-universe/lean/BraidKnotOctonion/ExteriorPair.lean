@@ -3,24 +3,25 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
 /-!
-# Which cells close depends on the symmetry group
+# A map of determinant one fixes the product of the two vectors it mixes
 
-`QuartetCellInvariant.lean` proves that the antisymmetric state of a cell is fixed by all maps of
-determinant one on the four spin-isospin states exactly when the cell is empty or complete. Here the
-spin rotations alone are used. They mix `p↑` with `p↓`, and they fix the state of that pair
-(`spin_pair_fixed`). So with spin alone a cell of two nucleons closes, and the restriction to
-complete quartets comes from the choice of the larger group. No measured value enters.
+`pair_fixed`: in the exterior algebra of a module, the product `u v` is fixed by every linear map that
+mixes `u` with `v` by coefficients of determinant one. The other vectors of the module play no part.
+
+Use: `def:closes-only-on-zero-weight`. Spin rotations alone mix `p↑` with `p↓`, so they fix the state
+of that pair, while all maps of determinant one on the four spin-isospin states fix only the empty
+and the complete cell (`QOU/Nuclear/QuartetCellInvariant.lean`).
 -/
 
 set_option autoImplicit false
 
-namespace QOU.Nuclear.CellClosingGroup
+namespace BraidKnotOctonion.ExteriorPair
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- **Two states mixed by a map of determinant one.** If `f` sends `u` to `a u + b v` and `v` to
 `c u + d v` with `a d - b c = 1`, the product `u v` in the exterior algebra is fixed. -/
-theorem spin_pair_fixed (f : M →ₗ[R] M) {u v : M} {a b c d : R} (hu : f u = a • u + b • v)
+theorem pair_fixed (f : M →ₗ[R] M) {u v : M} {a b c d : R} (hu : f u = a • u + b • v)
     (hv : f v = c • u + d • v) (h : a * d - b * c = 1) :
     ExteriorAlgebra.map f (ExteriorAlgebra.ι R u * ExteriorAlgebra.ι R v)
       = ExteriorAlgebra.ι R u * ExteriorAlgebra.ι R v := by
@@ -34,4 +35,4 @@ theorem spin_pair_fixed (f : M →ₗ[R] M) {u v : M} {a b c d : R} (hu : f u = 
     zero_add, add_zero, smul_neg]
   rw [add_comm, ← sub_eq_add_neg, ← sub_smul, h, one_smul]
 
-end QOU.Nuclear.CellClosingGroup
+end BraidKnotOctonion.ExteriorPair

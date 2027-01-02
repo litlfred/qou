@@ -16,7 +16,7 @@ by all maps of determinant one, the statement is already proved on main, and `cl
 instance of the Lean class. So nothing is left to conjecture: the sentence defines when a cell closes.
 
 The choice sits in the group. With SU(4) only the complete quartet closes. Spin rotations alone mix p↑ with p↓ and fix
-the state of that pair (`CellClosingGroup.spin_pair_fixed`), so with that group two nucleons would close.
+the state of that pair (`BraidKnotOctonion.ExteriorPair.pair_fixed`), so with that group two nucleons would close.
 
 The reading that a closed cell changes the share of its bonds stays where it is, in `conj:quartet-bonds-close-loop`.
 
