@@ -85,7 +85,6 @@ def q_int(k, q):
 
 
 def wedderburn_weight(shape, q):
-    from math import prod
     n = sum(shape)
     rows = list(shape)
     cols = [sum(1 for r in rows if r > c) for c in range(rows[0])]

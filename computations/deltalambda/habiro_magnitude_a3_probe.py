@@ -103,7 +103,7 @@ for k in range(1,4):
 import json, os, hashlib, datetime, subprocess
 poch40 = poch(q0, 40)
 best_scan = min(
-    [(float(abs(qs[a]/qs[b]-rstar)), f"[{a}]_q/[{b}]_q", float(qs[a]/qs[b]))
+    [(abs(qs[a]/qs[b]-rstar), f"[{a}]_q/[{b}]_q", qs[a]/qs[b])
      for a in range(1,8) for b in range(1,8)],
     key=lambda t: t[0])
 here = os.path.dirname(os.path.abspath(__file__))
@@ -149,8 +149,8 @@ witness = {
         {"name": "rstar_in_open_3half_2",
          "computed": mp.nstr(rstar, 8), "expected": "(1.5, 2.0)", "passed": bool((mp.mpf('1.5') < rstar) and (rstar < mp.mpf('2')))},
         {"name": "no_quantum_integer_matches_rstar_0fit",
-         "computed": f"best={best_scan[1]}={best_scan[2]:.4f} (diff {best_scan[0]:.4f})",
-         "expected": "no [k]_q/[m]_q equals r* (best is a fit-scan near-miss)", "passed": bool(best_scan[0] > 1e-3)},
+         "computed": f"best={best_scan[1]}={mp.nstr(best_scan[2], 5)} (diff {mp.nstr(best_scan[0], 3)})",
+         "expected": "no [k]_q/[m]_q equals r* (best is a fit-scan near-miss)", "passed": bool(best_scan[0] > mp.mpf("1e-3"))},
         {"name": "alpha_em_shape_correction_negligible",
          "computed": mp.nstr(h0**2 * defval, 4), "expected": "~6e-5 (finite element ~ [k]_q)", "passed": bool(h0**2*defval < mp.mpf('1e-3'))},
     ],
