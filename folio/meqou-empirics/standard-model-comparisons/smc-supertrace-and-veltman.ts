@@ -4,7 +4,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:smc-supertrace-and-veltman",
   title: "The vacuum supertrace and the Veltman condition",
-  cites: [],
+  cites: ["veltman1977", "pdg2024"],
   authorNotes: [
     {
       kind: "status",

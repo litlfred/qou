@@ -60,6 +60,22 @@ Closure requires an off-diagonal approach or an additive form. The additive Brin
 
 The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#rem:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture and on the assumptions behind the bare formula, among them :refterm[N76]{#meqou-foundations:named-choice-n76}, the prediction reaches $\approx 4\;\mathrm{ppm}$ with no adjustable parameter. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
 
+**What the axioms say about the strength of the electric force**
+
+The axioms do not give the size of $\alpha$. With the assumptions named here they give how the force depends on the charges and on the distance, and exactly one number is left.
+
+Let $q > 1$ be real and let the line $L$ [cross itself by a positive number](#meqou-standard-model:prop:strength-of-the-line). Suppose that $V$ and $W$ are [bound to $L$](#meqou-foundations:def:bound-to-a-line), as in [the Standard Model](#meqou-standard-model:def:standard-model). In the exponent of a [full turn](#meqou-foundations:def:strand-force) of two bodies, the part that belongs to their electric charges $Q_A$ and $Q_B$ is then $2c \ln q \cdot Q_A Q_B$, with $c = \tfrac34$. This uses one reading: at long distance only the part along the electric charge is kept.
+
+This exponent is not yet a force. It contains no distance. Suppose further that the exponent divided by a duration is an energy, that energies add, and that no mass enters. Then, in units with $\hbar = c_{\mathrm{light}} = 1$, the energy is $\alpha\, Q_A Q_B / r$ with
+
+$$
+  \alpha \;=\; 2 f c \ln q .
+$$
+
+The number $f$ is the same for all charges. It says how often two charges meet in the time that light needs for their distance $r$. Every positive value of $f$ is compatible with these assumptions. The formula $q\,[9]_q[10]_q$ above is a choice of this number (:refterm[N76]{#meqou-foundations:named-choice-n76}).
+
+Three attempts to fix $f$ do not fix it. The duration of a meeting stays free under these assumptions. For an action built from the second and fourth powers of the twisted Dirac operator of a cell complex, with weights that contain no lengths, invariance under the $2$–$3$ move removes the term of light. Refining a lattice in four dimensions classically selects no strength. Other principles are not excluded.
+
 **Promising lead: additive QED-style correction**
 
 An additive form yields the following numerical comparison:

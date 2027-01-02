@@ -2,13 +2,14 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:generic-qou-supertrace-diophantine-and-veltman",
+  renamedFrom: ["meqou-standard-model:thm:generic-qou-supertrace-diophantine-and-veltman"],
   title:
     "Degree-of-freedom supertrace Diophantine solutions, mod-$4$ graviton obstruction, and Veltman mass-to-coupling identities",
   lean: {
     ref: "qou:QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion.generic_qou_supertrace_diophantine_and_veltman_package",
   },
   uses: [
-    "def:standard-model",
+    "meqou-standard-model:def:standard-model",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

@@ -3,15 +3,15 @@
   "description": "Resurgent-bridge large-order extraction of the 4\u2081 Stokes constant from the geometric \u03ba-tower: Borel radius (|action|), conjugate-pair oscillation, and the amplitude test 2\u03c0C_n vs the GGM integer 3. Cross-check of the algebraic A_\u03c9=3, not a re-derivation. Honest: this RAW extraction is SUPERSEDED by the refined fit qbeta-stokes3-largeorder-amplitude-fit.witness.json (authoritative) \u2014 the raw ratio-test oscillation is a low-order transient that the refined Aitken/trust-gate analysis resolves to a SINGLE REAL singularity (action 0.6443, -0.28% vs Vol/pi; Pade poles real-positive). allPassed:false reflects the loose raw crude-radius test, not the final result.",
   "audit_only": true,
   "tier": "numerical (large-order asymptotics; exact-\u03ba-validated low orders)",
-  "computedAt": "2026-12-23T17:07:46.421918+00:00",
-  "commitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
+  "computedAt": "2027-01-02T15:20:41.163208+00:00",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "dps": 300,
   "order": 12,
   "fit_order": 18,
   "scriptFile": "qbeta_stokes3_largeorder_amplitude_probe.py",
-  "scriptHash": "ea5284f677b6",
+  "scriptHash": "4886c878c140",
   "assertions": [
     {
       "name": "kappa1_4_reproduce_closed_forms_10d",
@@ -106,7 +106,7 @@
     "prior_action_audit": "docs/audits/2026-07-07-fmap-resurgence-action-and-pion-knot.md (action complex \u00b1\ud835\udd19, preliminary 6 orders)",
     "anti_fit": "\u03ba_n derived from 4\u2081 Kashaev sum; nothing tuned to 3; no c_k wired; A_\u03c9=3 stays the GGM-algebraic result."
   },
-  "scriptCommitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
