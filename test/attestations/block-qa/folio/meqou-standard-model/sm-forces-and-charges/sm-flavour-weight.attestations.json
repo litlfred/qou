@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/sm-forces-and-charges/sm-flavour-weight",
+    "path": "folio/meqou-standard-model/sm-forces-and-charges/sm-flavour-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3d653d06cdbf",
+          "ts": "77991b7c971d",
+          "lean": "d6530d687a3b",
+          "lean_statement": "c8ee7f345851"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5f7efda0dd82e36e18c0c3d2dd9ef6d74200953",
+        "evidence": "Read the .md, the narrative proof and the Lean statement at 5618f26e5f. Both statements are the conjuncts of FlavourWeightFromStrands.flavour_weight_from_strands. The Lean identity is the formula of the page multiplied by 12m, over the integers. The assumption on exterior states is named on the page. The identification with (B - L)/2 is a remark and is not claimed by the Lean. Compiles; axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Verdict and evidence given by the reviewer, a separate read-only session, and copied here word for word by the author of the block."
+      }
+    ]
+  }
+}

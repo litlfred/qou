@@ -132,6 +132,9 @@ if __name__ == "__main__":
         out["surplus_MeV_by_A_near_sym"] = {A: N(mean(r["S"] - r["C"] - r["Bame"] for r in near if r["A"] == A), 5)
                                             for A in range(2, 17) if any(r["A"] == A for r in near)}
         print(json.dumps(out, indent=1, default=str))
-        atomic_write_json(os.path.join(HERE, "light-band-overbinding.witness.json"), {
+        from qou_substrate.witness import WitnessBuilder as _WB
+        _payload = {
             "description": "Light-band (A<=16) overbinding decomposition, tests C1-C5 of PREREGISTRATION.md. Production P=3 evaluator, corpus Coulomb; AME2020 comparison only.",
-            "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": out})
+            "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": out}
+        _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+        atomic_write_json(os.path.join(HERE, "light-band-overbinding.witness.json"), _payload)

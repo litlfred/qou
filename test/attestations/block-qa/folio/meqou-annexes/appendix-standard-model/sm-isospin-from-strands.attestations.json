@@ -55,6 +55,23 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "1131ab6098a3",
+          "ts": "166f78b6b786",
+          "lean": "9161fa44a8d8",
+          "lean_statement": "84fdf9d20deb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5f7efda0dd82e36e18c0c3d2dd9ef6d74200953",
+        "evidence": "Read the .md, the narrative proof and the Lean statement at 5618f26e5f. Items 1 to 4 are the conjuncts of IsospinFromStrands.isospin_from_strands. Item 1 is stated multiplied by 6. Item 4 needs q + q^-1 cancellable in both. The sentence on states without colour points to cor:sm-flavour-weight and is not part of this statement. Compiles; axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Verdict and evidence given by the reviewer, a separate read-only session, and copied here word for word by the author of the block."
       }
     ]
   }

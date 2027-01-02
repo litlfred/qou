@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ariki-koike1994",
+  "type": "article-journal",
+  "title": "A Hecke algebra of (Z/rZ) ≀ S_n and construction of its irreducible representations",
+  "author": [
+    {
+      "family": "Ariki",
+      "given": "Susumu"
+    },
+    {
+      "family": "Koike",
+      "given": "Kazuhiko"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "container-title": "Advances in Mathematics",
+  "volume": "106",
+  "page": "216-243",
+  "note": "Bibliographic data and theorem number taken from the survey of Mathas, arXiv:math/0204025; the article itself was not read."
+}
