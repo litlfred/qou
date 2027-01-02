@@ -1,0 +1,12 @@
+# Retired to the Recycle Bin: superseded-wording/2027-01-02-initial-conditions-and-observation
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-02 | `folio/meqou-foundations/measurement-observation/bundle-initial-conditions-remark.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
+| 2027-01-02 | `folio/meqou-foundations/measurement-observation/bundle-initial-conditions.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
+| 2027-01-02 | `folio/meqou-foundations/measurement-observation/bundle-observation-intro.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
+| 2027-01-02 | `folio/meqou-foundations/measurement-observation/observation-braid-not-predetermined.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
+| 2027-01-02 | `folio/meqou-foundations/measurement-observation/observation-braid.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
+| 2027-01-02 | `folio/meqou-standard-model/particles-defined/beta-decay-skein-separation.md` | 00eba42aa2a9 | wording replaced: initial conditions are open strands, an observation conjugates, no strand is created in beta decay (PR #22812) | Yes, closed case beside it / Yes, both / Yes / Acts from both sides (card answers 2027-01-02, relayed) | kept |
