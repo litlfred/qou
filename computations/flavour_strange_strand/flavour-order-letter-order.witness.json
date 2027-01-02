@@ -1,5 +1,4 @@
 {
-  "scriptFile": "flavour_order_letter_order_probe.py",
   "q0Anchor": "proton",
   "q0AnchorReason": "evaluation at the proton 50-digit pin only; all algebra exact in Q(q)",
   "hypothesis": "flavour order = letter order (sign table row F1)",
@@ -24,5 +23,13 @@
     }
   },
   "reflected_strands_equal_reversed_flavour_order": true,
-  "reversal_flips_gmo_sign": true
+  "reversal_flips_gmo_sign": true,
+  "scriptFile": "flavour_order_letter_order_probe.py",
+  "scriptHash": "ad28310c6c8c",
+  "scriptCommitSha": "45dd859092fac479924fe139be5af8eec17c7f74",
+  "commitSha": "45dd859092fac479924fe139be5af8eec17c7f74",
+  "engine": "python",
+  "computedAt": "2027-01-02T20:39:04.494098+00:00",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

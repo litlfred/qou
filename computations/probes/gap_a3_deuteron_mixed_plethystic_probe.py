@@ -39,7 +39,6 @@ import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
 import json
-import math
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -90,7 +89,7 @@ def specht_dim(lam):
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
-    return math.factorial(n) // prod
+    return int(sp.factorial(n)) // prod
 
 
 def m_half_su2(lam):

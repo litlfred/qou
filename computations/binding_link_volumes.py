@@ -97,7 +97,7 @@ def _delta_tr(Z: int, N: int) -> mpf:
     endomorphism result."""
     from binding_canonical import binding_canonical
     from codata_constants import Q_BETA_MEV
-    r = binding_canonical(Z, N, Q_beta_n_mev=float(Q_BETA_MEV),
+    r = binding_canonical(Z, N, Q_beta_n_mev=Q_BETA_MEV,
                           use_closed_form=True, verbose=False)
     tr_free = mpf(str(r["tr_M_free"]))
     tr_atom = mpf(str(r["tr_M_atom"]))
@@ -132,7 +132,7 @@ def main():
     print("BINDING-LINK HYPERBOLIC VOLUMES (SDP registry + SnapPy)")
     print("=" * 70)
     print()
-    print(f"Vol(𝓑₃) = 8G = {float(VOL_B3):.10f}")
+    print(f"Vol(𝓑₃) = 8G = {VOL_B3:.10f}")
     print()
 
     results = {}
@@ -150,26 +150,25 @@ def main():
         v_eff = v if vols[iso]["hyperbolic"] else VOL_B3
         B = m_e * v_eff * dtr[iso]
         err_mp = (B - AME[iso]) / AME[iso] * 100
-        err = float(err_mp)
         if iso == "2H":
             err_2h_mp = err_mp
         results[iso] = {
             "link": vols[iso]["link"],
-            "vol": str(float(v)),
-            "vol_eff": str(float(v_eff)),
-            "B_pred_MeV": str(float(B)),
-            "B_AME_MeV": str(float(AME[iso])),
-            "err_pct": err,
+            "vol": mp.nstr(v, 16),
+            "vol_eff": mp.nstr(v_eff, 16),
+            "B_pred_MeV": mp.nstr(B, 16),
+            "B_AME_MeV": mp.nstr(AME[iso], 16),
+            "err_pct": mp.nstr(err_mp, 16),
         }
-        print(f"  {iso:4s} [{vols[iso]['link']:11s}]: Vol = {float(v):.7f}"
+        print(f"  {iso:4s} [{vols[iso]['link']:11s}]: Vol = {v:.7f}"
               f"{'' if vols[iso]['hyperbolic'] else '  → 8G (Hopf=0)'}")
-        print(f"        B = m_e·Vol·Δtr = {float(B):.3f} vs AME {float(AME[iso]):.3f}"
-              f"  err = {err:+.1f}%")
+        print(f"        B = m_e·Vol·Δtr = {B:.3f} vs AME {AME[iso]:.3f}"
+              f"  err = {err_mp:+.1f}%")
 
     print()
-    print("L6a4 = Borromean: Vol(L6a4) =", float(vols["3He"]["vol"]),
-          "= 8G =", float(VOL_B3),
-          f"(match {float(fabs(vols['3He']['vol'] - VOL_B3)):.2e})")
+    print("L6a4 = Borromean: Vol(L6a4) =", mp.nstr(vols["3He"]["vol"], 16),
+          "= 8G =", mp.nstr(VOL_B3, 16),
+          f"(match {fabs(vols['3He']['vol'] - VOL_B3):.2e})")
     print()
     print("CONCLUSION: single-link endomorphism extends to ²H only.")
     print("A ≥ 3 (−60%) needs structure beyond one binding-link volume.")
@@ -184,7 +183,7 @@ def main():
         "Hopf_2H": "0 (Seifert-fibred)",
         "knot_8_11_3H": "8.2863168178",
         "L6a4_3He": "7.3277247534",
-        "Vol_B3_8G": str(float(VOL_B3)),
+        "Vol_B3_8G": mp.nstr(VOL_B3, 16),
         "L6a4_equals_borromean": bool(fabs(vols["3He"]["vol"] - VOL_B3) < mpf("1e-6")),
     })
     wb.add_data("endomorphism_extension_test", results)
@@ -203,7 +202,7 @@ def main():
         tolerance="1",
         source="B(²H) = m_e·Vol(𝓑₃)·Δtr within 1%",
     )
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton"})
 
 
 if __name__ == "__main__":

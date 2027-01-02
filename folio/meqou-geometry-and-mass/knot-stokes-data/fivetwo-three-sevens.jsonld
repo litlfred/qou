@@ -12,10 +12,10 @@
   ],
   "label": "rem:fivetwo-three-sevens",
   "kind": "remark",
-  "title": "Three different sevens attach to $5_2$ — the determinant, the $\\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field",
+  "title": "Three different sevens attach to $5_2$ — the determinant, the sum of two Stokes constants, and the cyclotomic level — and none of them is the trace field",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-trace-field",
-    "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-dt-spectrum-split",
+    "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-mirror-stokes",
     "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-level-seven-ladder"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-trace-field",

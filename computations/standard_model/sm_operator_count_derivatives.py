@@ -19,8 +19,19 @@ docs/audits/2026-12-13-sm-operator-count-one-generation.md before the first run.
 """
 from collections import Counter
 from itertools import combinations
-from math import comb
 import sys
+
+
+def comb(n, k):
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 Z = (0, 0, 0, 0, 0, 0)
 

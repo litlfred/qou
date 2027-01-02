@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:16:27.952031+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T19:52:59.913906+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "weyl_dim_lambda=(1,)_n=2",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "crystal-basis-primitives",
   "scriptFile": "crystal_basis.py",
   "scriptHash": "eae7fb051717",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

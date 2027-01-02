@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:49.959560+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:52:26.828056+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "exact_collapse_of_12560_walks_to_10_canonical_orbits",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 9,
   "computation": "alpha-em-qou-d0g8-ten-orbit-reason-probe",
   "scriptFile": "alpha_em_qou_d0g8_ten_orbit_reason_probe.py",
   "scriptHash": "20c6bc396e18",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

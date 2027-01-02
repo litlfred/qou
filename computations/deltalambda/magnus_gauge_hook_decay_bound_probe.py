@@ -29,7 +29,18 @@ scope-(a); NO-FLOAT64 (mpf). No fit, no witness, nothing wired.
 from __future__ import annotations
 
 import argparse
-import math
+
+def _int_comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
 import os
 import sys
 
@@ -103,7 +114,7 @@ def analyze(A):
         else:
             worst_rel = max(worst_rel, abs(cf - direct) / abs(direct))
         Tj = coef * q ** ((L + 2) * (1 - j))
-        B = Tj * 2 * (ngen - 1) * mp.mpf(math.comb(n - 1, j)) * r ** j
+        B = Tj * 2 * (ngen - 1) * mp.mpf(_int_comb(n - 1, j)) * r ** j
         Bp = Tj * sum(elem_sym_from_eigs(m)[j] for m in mods)
         Bs.append(B); Bps.append(Bp); trs.append(abs(direct)); dims.append(dim)
     for j in range(0, n):

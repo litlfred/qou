@@ -4,7 +4,7 @@ import MathlibContrib.LowDimTopology.Braids.BraidHeckeFactor
 /-!
 # `5₁` and `10₁₃₂` have the same value for every skein functional
 
-Jones (Ann. Math. 126, 1987) found that the torus knot `5₁` and the hyperbolic knot `10₁₃₂` have the same HOMFLY
+It is well known that the torus knot `5₁` and the hyperbolic knot `10₁₃₂` have the same HOMFLY
 polynomial. Here `10₁₃₂` is the closure of `σ₀³ σ₁⁻¹ σ₀⁻² σ₁⁻¹ σ₂⁻¹ σ₁ σ₂⁻²` on four strands and `5₁` that of `σ₀⁻⁵` on
 two strands. `skein_pair` derives the equality from the skein relation and the Markov moves alone, over every commutative
 ring, with both parameters free. So it holds for the closed trace of every fundamental colour, in particular for `V`
@@ -200,6 +200,31 @@ theorem skein_pair :
       z ^ 4 + 2 * u ^ 3 * u' * z ^ 2 - u ^ 2 * z ^ 2 - u ^ 2 + u * u' * z ^ 2) * h.unit +
     P ⟨0, 1⟩ * (-d ^ 2 * u ^ 3 * z ^ 2 - d * u ^ 4 * z ^ 3 - 2 * d * u ^ 4 * z + d * u ^ 2 * z ^ 3 + u ^ 3 * z ^ 4 + 3 *
       u ^ 3 * z ^ 2 + u ^ 3 + u * z ^ 2) * h.loop
+
+/-- **The common value**, as a multiple of the value of the unknot. It follows from the five
+crossings of `5₁` on two strands. -/
+theorem skein_value :
+    P ⟨3, σ 0 ^ 3 * (σ 1)⁻¹ * (σ 0)⁻¹ * (σ 0)⁻¹ * (σ 1)⁻¹ * (σ 2)⁻¹ * σ 1 * (σ 2)⁻¹ *
+        (σ 2)⁻¹⟩ =
+      u ^ 4 * (3 - 2 * u ^ 2 + (4 - u ^ 2) * z ^ 2 + z ^ 4) * P ⟨0, 1⟩ := by
+  have p1 : P ⟨1, (σ 0)⁻¹⟩ = P ⟨0, 1⟩ := by
+    have e := h.stabInv 0 1
+    rw [map_one, one_mul] at e
+    exact e
+  have p0 : P ⟨1, 1⟩ = d * P ⟨0, 1⟩ := by
+    have e := h.free 0 1
+    rwa [map_one] at e
+  have p2 := h.inv_inv 1 1 0
+  rw [one_mul, p0, p1] at p2
+  have p3 := h.inv_inv 1 (σ 0)⁻¹ 0
+  rw [p1, p2] at p3
+  have p4 := h.inv_inv 1 ((σ 0)⁻¹ * (σ 0)⁻¹) 0
+  rw [p2, p3] at p4
+  have p5 := h.inv_inv 1 ((σ 0)⁻¹ * (σ 0)⁻¹ * (σ 0)⁻¹) 0
+  rw [p3, p4] at p5
+  rw [h.skein_pair, p5]
+  linear_combination P ⟨0, 1⟩ * (-u ^ 5 * z ^ 2 - 2 * u ^ 5) * h.loop +
+    P ⟨0, 1⟩ * (u ^ 4 * z ^ 2 + 2 * u ^ 4) * h.unit
 
 end Skein
 

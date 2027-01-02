@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/torus-links-by-markov-moves",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/torus-links-by-markov-moves"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b01a92ee98f6",
+          "ts": "16613a1c2bc5",
+          "lean": "90f75f73d63e",
+          "lean_statement": "6cf7362db3c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a275a8fcfec35d30d16a9e3744fcacd4a664775",
+        "evidence": "Independent review agent, 2027-01-02, compared statement and proof with torusBraid_markov, all steps by hand, and the count, sign and constant numerically. It found no mathematical error. Its wording and credit corrections (Birman-Kofman Lemma 1, inverse stabilisations, kappa not assumed a unit) were applied and not reviewed again. The number of moves, the constant and the example are not in Lean; the note says so."
+      }
+    ]
+  }
+}

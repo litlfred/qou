@@ -106,9 +106,9 @@ def main() -> int:
     # ── Sanity check at q_0 ──────────────────────────────────────
     print("Numerical check at q_0:")
     fa_val = sp.lambdify((), 5*sp.Rational(1,2) + sp.Rational(3,4)*h0**2)
-    bring_val_q0 = float(1 / (1 - h0 * Q0 ** 10))
-    print(f"  Family A          @ q_0: {float(mp.mpf('5')/2 + mp.mpf('3')/4 * h0_sq):.15f}")
-    print(f"  canonical+Yek     @ q_0: {float(mp.mpf('5')/2 + (mp.mpf('3')/4 - G_mp) * h0_sq):.15f}")
+    bring_val_q0 = mp.mpf(1) / (1 - h0 * Q0 ** 10)
+    print(f"  Family A          @ q_0: {mp.mpf('5')/2 + mp.mpf('3')/4 * h0_sq:.15f}")
+    print(f"  canonical+Yek     @ q_0: {mp.mpf('5')/2 + (mp.mpf('3')/4 - G_mp) * h0_sq:.15f}")
     print(f"  Bring color-tube  @ q_0: {bring_val_q0:.15f}")
     print()
 
@@ -116,22 +116,24 @@ def main() -> int:
     bring_h2_coeff = bring_coeffs[2]
     canonical_yek_h2 = sp.Rational(3, 4) - G_sym
     family_a_h2 = sp.Rational(3, 4)
+    three_fourths_mp = mp.mpf(3) / 4
+    canonical_yek_h2_mp = three_fourths_mp - G_mp
 
     print("=" * 76)
     print("H² COEFFICIENT COMPARISON (the load-bearing concrete test)")
     print("=" * 76)
     print(f"  Family A h² coeff           = {family_a_h2}")
-    print(f"  canonical + Yek h² coeff    = {canonical_yek_h2}  ≈ {float(sp.Rational(3,4)) - float(G_mp):.6f}")
+    print(f"  canonical + Yek h² coeff    = {canonical_yek_h2}  ≈ {canonical_yek_h2_mp:.6f}")
     print(f"  Bring color-tube h² coeff   = {bring_h2_coeff}")
-    bring_h2_val = float(bring_h2_coeff)
+    bring_h2_val = mp.mpf(str(sp.N(bring_h2_coeff, 80)))
     print(f"                              ≈ {bring_h2_val:.6f}")
     print()
-    diff = bring_h2_val - (float(sp.Rational(3, 4)) - float(G_mp))
+    diff = bring_h2_val - canonical_yek_h2_mp
     print(f"  Bring h² − (Family A + Yek h²) = {diff:+.6f}")
     print()
 
-    bring_eq_family_a_yek = abs(bring_h2_val - (3/4 - float(G_mp))) < 1e-10
-    bring_eq_family_a_only = abs(bring_h2_val - 3/4) < 1e-10
+    bring_eq_family_a_yek = bool(abs(bring_h2_val - canonical_yek_h2_mp) < mp.mpf("1e-10"))
+    bring_eq_family_a_only = bool(abs(bring_h2_val - three_fourths_mp) < mp.mpf("1e-10"))
 
     if bring_eq_family_a_yek:
         print("✓ MATCH: Bring h² coeff = (3/4 − G). Path C IS the resummed Path B.")
@@ -142,9 +144,9 @@ def main() -> int:
     else:
         print("✗ NO MATCH: Bring color-tube h² coeff differs from canonical + Yekutieli.")
         print("  → They are categorically distinct mechanisms.")
-        print(f"  Bring h² coeff = {float(bring_h2_coeff):.10f}")
-        print(f"  (3/4 − G) =       {float(sp.Rational(3,4)) - float(G_mp):.10f}")
-        print(f"  (3/4) =           {float(sp.Rational(3,4)):.10f}")
+        print(f"  Bring h² coeff = {bring_h2_val:.10f}")
+        print(f"  (3/4 − G) =       {canonical_yek_h2_mp:.10f}")
+        print(f"  (3/4) =           {three_fourths_mp:.10f}")
 
     # ── H⁴ COEFFICIENT — concrete target for Option A derivation ──
     bring_h4_coeff = bring_coeffs[4]
@@ -152,14 +154,14 @@ def main() -> int:
     print("=" * 76)
     print("H⁴ COEFFICIENT — target for Option A categorical derivation")
     print("=" * 76)
-    bring_h4_val = float(bring_h4_coeff)
+    bring_h4_val = mp.mpf(str(sp.N(bring_h4_coeff, 80)))
     print(f"  Bring h⁴ coeff (symbolic): {bring_h4_coeff}")
     print(f"  Bring h⁴ coeff (numeric):  {bring_h4_val:.10f}")
     print()
     print("  Empirical residual α (CODATA back-solve − Bring) / h⁴ ≈ 1.011")
     print("  (from lambda_scale_refinement_h4_correction_bring.py — retired empirical fit)")
     print()
-    print(f"  Combined target h⁴ coeff = Bring h⁴ + 1.011 = {bring_h4_val + 1.011:.6f}")
+    print(f"  Combined target h⁴ coeff = Bring h⁴ + 1.011 = {bring_h4_val + mp.mpf('1.011'):.6f}")
     print("  (or 1·h⁴ if we model the residual as an additive +1·h⁴ correction)")
     print()
     print("Categorical drivers (13-driver menu, see")
@@ -200,7 +202,7 @@ def main() -> int:
     w.add_data("bring_h2_coeff_symbolic", str(bring_h2_coeff))
     w.add_data("bring_h2_coeff_numeric", f"{bring_h2_val:.20f}")
     w.add_data("canonical_plus_yek_h2_numeric",
-               f"{float(sp.Rational(3,4)) - float(G_mp):.20f}")
+               f"{canonical_yek_h2_mp:.20f}")
     w.add_data("h2_match_canonical_plus_yek", bring_eq_family_a_yek)
     w.add_data("h2_match_family_a_only", bring_eq_family_a_only)
     w.add_data("h2_difference_bring_minus_canonical_yek", f"{diff:.20f}")
@@ -232,7 +234,13 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Symbolic Taylor expansion in h around h = 0 (q_0 is printed to "
+            "stdout only; all witness data and assertions are q_0-independent)."
+        ),
+    })
     print(f"Witness emitted: {out.name}")
     return 0
 

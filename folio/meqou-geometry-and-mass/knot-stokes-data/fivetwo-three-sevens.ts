@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["meqou-annexes:rem:fivetwo-three-sevens"],
   interprets: "prop:fivetwo-trace-field",
   title:
-    "Three different sevens attach to $5_2$ — the determinant, the $\\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field",
+    "Three different sevens attach to $5_2$ — the determinant, the sum of two Stokes constants, and the cyclotomic level — and none of them is the trace field",
   tags: [
     "five-two",
     "notation-collision",
@@ -16,7 +16,7 @@ export default remark({
   ],
   uses: [
     "prop:fivetwo-trace-field",
-    "prop:fivetwo-dt-spectrum-split",
+    "prop:fivetwo-mirror-stokes",
     "prop:fivetwo-level-seven-ladder",
   ],
   authorNotes: [

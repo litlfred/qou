@@ -1451,6 +1451,7 @@ import MathlibExt.DualizableFibre
 import MathlibExt.Electrical.AlternatingContraction
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
+import MathlibExt.Electrical.CurvatureFlip
 import MathlibExt.Electrical.EfficientPerm
 import MathlibExt.Electrical.ElectricalBigCell
 import MathlibExt.Electrical.ElectricalCellRegular
@@ -1895,6 +1896,7 @@ import MathlibExt.QuantumSixJ.Tetrahedron
 import MathlibExt.QuantumSixJ.TetrahedronLabels
 import MathlibExt.QuantumSixJ.TetrahedronSymmetry
 import MathlibExt.QuantumSixJ.TwoColour
+import MathlibExt.QuantumSixJ.VacuumTriangle
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
@@ -2916,9 +2918,11 @@ import QCalculus.FigureEightJumpConstants
 import QCalculus.FigureEightJumpSeries
 import QCalculus.FiveTwoJumpSeries
 import QCalculus.FigureEightStokesDeterminant
+import QCalculus.FigureEightStokesMirror
 import QCalculus.FiveTwoStokesColumn
 import QCalculus.FiveTwoStokesDeterminant
 import QCalculus.FiveTwoStokesQSeries
+import QCalculus.FiveTwoStokesMirror
 import QCalculus.FiveTwoStokesSource
 import QCalculus.GGMFigureEightAllIndices
 import QCalculus.GGMFigureEightWronskian
@@ -3414,6 +3418,8 @@ import QOU.BringsSurface.ArrowChains
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BaryonIntegrand
+import QOU.BringsSurface.BlowUpHandles
+import QOU.BringsSurface.BlowUpOrders
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.ChainFreeEnd
@@ -4781,11 +4787,13 @@ import QOU.Electromagnetism.ChargeOnLoops
 import QOU.Electromagnetism.ChargedStatesOfMatter
 import QOU.Electromagnetism.ChainShare
 import QOU.Electromagnetism.CircuitShares
+import QOU.Electromagnetism.SeriesRow
 import QOU.Electromagnetism.CoherentCrossings
 import QOU.Electromagnetism.ChargeOnStrands
 import QOU.Electromagnetism.MasslessRow
 import QOU.Electromagnetism.StepsBetweenLetters
 import QOU.Electromagnetism.CommonTick
+import QOU.Electromagnetism.OneTurnPerFace
 import QOU.Electromagnetism.StatesOnCurves
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
@@ -5079,7 +5087,6 @@ import QOU.MassTheory.Backing.BorromeanHeckeTrace
 import QOU.MassTheory.Backing.ChiLambdaW0SignWeighting
 import QOU.MassTheory.Backing.ChiralityDualSpaceDerivation
 import QOU.MassTheory.Backing.DeuteronFusionFrame
-import QOU.MassTheory.Backing.DtSpectrumBarEigenspace
 import QOU.MassTheory.Backing.ExplicitAlphaKH3
 import QOU.MassTheory.Backing.FiniteConnesForcesTrivialKernel
 import QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert
@@ -6676,6 +6683,7 @@ import QOU.Photon
 import QOU.PreTranscription.BarInvolutionCosymmetryFolding
 import QOU.PreTranscription.FoldedWalkJetCutoff
 import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
+import QOU.PreTranscription.T0BlowUpTurn
 import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
@@ -6810,6 +6818,7 @@ import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.TorusKnotOperators
 import QOU.StandardModel.EveryPairMeetsOnce
 import QOU.StandardModel.HeightsOnACircle
+import QOU.StandardModel.LeastCostStates
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
@@ -6976,6 +6985,7 @@ import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWChoicesOverSMModel
 import QOU.StandardModel.QuarkLocksAndWeakAmplitudeOverSMModel
+import QOU.StandardModel.CharmBottomWindowOverSMModel
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 import QOU.StandardModel.EWQuotientFibreTilingN12
@@ -7205,6 +7215,7 @@ import QOU.Electromagnetism.VacuumStrip
 import QOU.Electromagnetism.LastTick
 import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.LinkedLoops
+import QOU.Electromagnetism.StrandInTheAether
 import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
@@ -19263,12 +19274,21 @@ import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
 import QOU.FluidDynamics.TowerPressureEveryItem
 import QOU.MassTheory.DominantBlocksEveryItem
 import QOU.MassTheory.StaircaseShellEveryItem
+import QOU.MassTheory.ClosingArcEnergy
 
 -- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
 import QOU.StandardModel.SpinOneEmBetaNoGo
 import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
 import QOU.StandardModel.PhotonCurvatureGram
 import QOU.StandardModel.ElectronVertexCollapse
+
+-- FSC Phase 4–5 Pure-Algebraic [CommRing R] Theorems (zero Matrix, zero Field, zero sorry)
+import QOU.StandardModel.FscQuarkAntiquarkMonodromyIncoherence
+import QOU.StandardModel.FscNinthCurveNonUniformity
+import QOU.StandardModel.FscOddDiracChainFactorization
+import QOU.StandardModel.FscBalancedChainGyratorGalois
+import QOU.StandardModel.FscGenerationQDimSqrtQDescent
+import QOU.StandardModel.FscFourWayHopfWenzlCassiniUnity
 
 -- Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic library salvage)
 import BraidKnotOctonion.HeckeStarStructure
@@ -19285,7 +19305,15 @@ import QOU.BringsSurface.CurveTriangulation.ChamberExact
 import QOU.BringsSurface.CurveTriangulation.ChamberJump
 import QOU.BringsSurface.CurveTriangulation.ChamberPeriods
 import QOU.BringsSurface.CurveTriangulation.ChamberPotential
+import QOU.BringsSurface.RelationsAtTheClock
+import QOU.BringsSurface.ValuesOfTwoStrands
 import QOU.Core.FigureEightHolonomy
 import QOU.Core.IdealShapeOrientation
 import QOU.Core.SurfaceCurveReverse
 import QOU.Core.SurfaceSideValues
+import BraidKnotOctonion.CupCapJones
+import BraidKnotOctonion.PLImageStraight
+import QOU.StandardModel.FscClebschGordanNineStepObstruction
+import QOU.StandardModel.FscSymEightWUniquenessAndCoendNoGo
+import QOU.StandardModel.FscAdeSeifertChebyshevSeparation
+import QOU.StandardModel.FscMonopoleAsymmetryScaleIdentity

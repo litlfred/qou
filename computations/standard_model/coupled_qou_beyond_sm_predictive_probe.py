@@ -328,7 +328,9 @@ def _verify_stage_t2_identities() -> dict[str, Any]:
     }
 
 
-def _evaluate_coupled_beyond_sm_system(q0: mp.mpf, m_e_mev: mp.mpf) -> dict[str, Any]:
+def _evaluate_coupled_beyond_sm_system(
+    q0: mp.mpf, m_e_mev: mp.mpf, boundary_key: str = "m4c_patisalam_k7_gev"
+) -> dict[str, Any]:
     """Evaluate the coupled beyond-SM electroweak/flavour/seesaw predictive vector
     `(sin^2 theta_W(M_Z), M_W, m_b(m_b), m_s(2 GeV), m_c(m_c), sqrt(Delta m^2_31))`
     simultaneously across Sweedler rungs `k_H in {0, 1, 2, 3, 7, 14}` at `k_U = 7, k_R = 14`
@@ -350,7 +352,10 @@ def _evaluate_coupled_beyond_sm_system(q0: mp.mpf, m_e_mev: mp.mpf) -> dict[str,
     mz_gev = sc["mz_gev"]
     mw_plancherel_gev = sc["mw_gev"]
     mr_gev = sc["mr_sweedler_k14_gev"]
-    m4c_gev = sc["m4c_patisalam_k7_gev"]
+    # Quark-lepton boundary of the Yukawa chain (b-tau, Clebsch and charm locks). It must lie at or below M_R for
+    # this chain; the P2 boundary M_U = Lambda_EWB lies above M_R and needs the left-right Yukawa stage, which is
+    # heavy-quark-unification-rg lr_three_stage_bidoublet_family.
+    m4c_gev = sc[boundary_key]
     mu_ewb_gev = sc["mu_lambda_ewb_gev"]
     u0_sweedler = sc["u0_sweedler"]
     v_ew_gev = sc["v_ew_gev"]
@@ -1353,6 +1358,37 @@ def main() -> int:
 
     stage_t2 = _verify_stage_t2_identities()
     beyond_sm = _evaluate_coupled_beyond_sm_system(q0, m_e_mev)
+    # Owner tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ, "Show the P2
+    # arms, list every rung"): k_U = 7 was the centre of the window k in [6, 8] (F19), a selection by miss that is
+    # no longer used. Every quark-lepton boundary rung this chain can carry (k = 6, 7, 8 and M_R(k_R = 14)) is
+    # computed and listed; none is picked. The fifth rung, the P2 boundary M_U, is above M_R and is computed with
+    # the left-right stage in heavy-quark-unification-rg (lr_three_stage_bidoublet_family).
+    boundary_rungs: dict[str, Any] = {}
+    for b_id, b_key in (
+        ("k_6", "m4c_patisalam_k6_gev"),
+        ("k_7", "m4c_patisalam_k7_gev"),
+        ("k_8", "m4c_patisalam_k8_gev"),
+        ("M_R_k_R_14", "mr_sweedler_k14_gev"),
+    ):
+        b_sys = beyond_sm if b_key == "m4c_patisalam_k7_gev" else _evaluate_coupled_beyond_sm_system(q0, m_e_mev, b_key)
+        boundary_rungs[b_id] = {
+            rk: {
+                f: rv[f]
+                for f in ("k_H", "mb_msbar_mb_GeV", "mb_pull_sigma_vs_pdg", "mc_msbar_mc_GeV", "mc_pull_sigma_vs_pdg",
+                          "ms_2GeV_MeV", "ms_pull_sigma_vs_pdg", "md_2GeV_MeV", "sin2_theta_W_MZ_MSbar")
+            }
+            for rk, rv in b_sys["rungs"].items()
+        }
+    beyond_sm["quark_lepton_boundary_rungs"] = {
+        "selected": "none",
+        "rule": (
+            "every boundary rung of this chain at or below M_R is listed (k = 6, 7, 8, M_R(k_R = 14)); the window "
+            "k in [6, 8] (F19) was a selection by miss and is no longer used "
+            "(CharmBottomWindowOverSMModel.window_free_over_model); the P2 rung M_U = Lambda_EWB is in "
+            "heavy-quark-unification-rg lr_three_stage_bidoublet_family; sin^2 theta_W does not depend on the rung"
+        ),
+        "rungs": boundary_rungs,
+    }
     atomic_boundary = _evaluate_neutral_atomic_comparison_boundary(q0)
 
     raw_m = atomic_boundary["_raw"]

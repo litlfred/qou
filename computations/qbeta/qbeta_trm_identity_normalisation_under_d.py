@@ -93,7 +93,6 @@ Run:  python3 -u computations/qbeta/qbeta_trm_identity_normalisation_under_d.py
 from __future__ import annotations
 
 import json
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -107,8 +106,18 @@ for _p in (str(COMP), str(COMP / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402 — proton pin
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
+
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 
 WENZL_WITNESS = COMP / "markov-trace-weights-wenzl.witness.json"
 
@@ -121,7 +130,7 @@ def s_n_dimension(lam: tuple[int, ...]) -> int:
     for i, r in enumerate(lam):
         for j in range(r):
             prod *= (r - j) + (conj[j] - i) - 1
-    return math.factorial(n) // prod
+    return _int_factorial(n) // prod
 
 
 def symbolic_h3_weights():

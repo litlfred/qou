@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:55:07.667047+00:00",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "computedAt": "2027-01-02T21:16:01.320327+00:00",
+  "commitSha": "96dae937ab65dca73948f1ba4cbda1f29f65e920",
   "assertions": [
     {
       "name": "he4_requires_super_pairwise_enhancement",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "interface-operator-pairwise-ceiling",
   "scriptFile": "interface_operator_pairwise_ceiling_probe.py",
-  "scriptHash": "f930d92a5c7b",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptHash": "461f22e52ce6",
+  "scriptCommitSha": "92357eb1506aa6d4afef51014ebed7e553a4a1da",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -123,8 +123,8 @@
           "Z": 3,
           "N": 3,
           "A": 6,
-          "B_AME_MeV": "31.993987199999996",
-          "ame_ratio_over_D": "14.3821241193002015404171833591645867855045176897859906349382",
+          "B_AME_MeV": "31.9939872",
+          "ame_ratio_over_D": "14.3821241193002033385205618965171726514589675955698688580272",
           "pairwise_ratios_over_D": {
             "mult_chain": "1.97026691259581009875952219137322578114885387815548418211149",
             "mult_complete": "2.03340048771395950726737522305156700292870219216684758269316",
@@ -133,7 +133,7 @@
           },
           "pairwise_ceiling_over_D": "15.1928948433614087043172828856271827243751706537790382236057",
           "ceiling_model": "add_complete",
-          "super_pairwise_enhancement": "0.946634875550693591842881081993775575244246631589185137591317"
+          "super_pairwise_enhancement": "0.946634875550693710194478791040019138719672544120542119527291"
         }
       ]
     }

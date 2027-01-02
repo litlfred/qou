@@ -24,7 +24,12 @@ Closing any gap must come from the FORCED q-deformation, never a tuned prefactor
 from __future__ import annotations
 
 import json
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import pathlib
 
 from mpmath import mp, mpf, qp, fabs, acos, acosh, besselj, bessely, pi
@@ -54,7 +59,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _int_factorial(n) // den
 
 
 def c_k(k, nu, q):
@@ -107,7 +112,7 @@ def delta_q(free, atom, q, offset=mpf("-0.5")):
         wf, wa = q * xf ** 2, q * xa ** 2
         dG = Gq(wa, nu, q) - Gq(wf, nu, q)
         tot += dG
-        rows.append((lam, d, float(nu), float(xf), float(xa), dG))
+        rows.append((lam, d, nu, xf, xa, dG))
     return tot, rows
 
 
@@ -115,7 +120,7 @@ def main():
     free, atom = load("free"), load("atom")
     print("q-deformed Reeb-flow scale test  (G_q = g1 g2/D, w=q theta^2, nu=dim-1-1/2)")
     print("=" * 78)
-    print(f"deuteron n=6, {len(free)} blocks; q_0={float(Q0)}; B(D)/m_e={float(B_DEU_OVER_ME):.4f}\n")
+    print(f"deuteron n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 15)}; B(D)/m_e={mp.nstr(B_DEU_OVER_ME, 5)}\n")
 
     d0, rows = delta_q(free, atom, Q0, mpf("-0.5"))
     dmu, _ = delta_q(free, atom, QMU, mpf("-0.5"))
@@ -124,7 +129,7 @@ def main():
     print(f"{'lambda':<15}{'dim':>5}{'nu':>7}{'x_free':>10}{'x_atom':>10}{'dG_q':>14}")
     srows = sorted(rows, key=lambda r: r[1], reverse=True)
     for lam, d, nu, xf, xa, dG in srows:
-        print(f"{str(list(lam)):<15}{d:>5}{nu:>7.1f}{xf:>10.5f}{xa:>10.5f}{mp.nstr(dG,7):>14}")
+        print(f"{str(list(lam)):<15}{d:>5}{mp.nstr(nu,4):>7}{mp.nstr(xf,6):>10}{mp.nstr(xa,6):>10}{mp.nstr(dG,7):>14}")
 
     # domination + proxy-sensitivity diagnostics (critical distance)
     absmax = max(fabs(r[5]) for r in rows)
@@ -141,7 +146,7 @@ def main():
     print(f"  half-integer proxy swing     = {mp.nstr(proxy_swing, 4)}  "
           f"(|+0.5 vs -0.5| / sum)")
     print(f"  single-block domination      = {mp.nstr(top_share*100, 4)}%  "
-          f"(block {list(top_lam)}, an UNPHYSICAL nu={float(dim_sn(list(top_lam))-1-0.5)} proxy)")
+          f"(block {list(top_lam)}, an UNPHYSICAL nu={mp.nstr(mpf(dim_sn(list(top_lam))-1)-mpf('0.5'), 4)} proxy)")
 
     # contrast: the classical first-pass value (#2541) for the record
     print(f"\n  (for the record, #2541 classical proxy gave delta = -0.172, ratio -0.0395;")

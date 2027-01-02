@@ -65,11 +65,11 @@ from qou_substrate.constants import M_E_MEV, q_at  # noqa: E402
 # so this audit reads that value by name. The default Q_NEUTRON_MEV is CODATA
 # 2022 since the owner ruling of 2026-12-22.
 from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
-Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
+Q_NEUTRON_MEV = mp.mpf(str(_Q_AME_DERIVED))
 from qbeta_utils import c3_proton_extracted  # noqa: E402
 
 ME = mp.mpf(str(M_E_MEV))
-QEXP = mp.mpf(str(Q_NEUTRON_MEV))
+QEXP = Q_NEUTRON_MEV
 # The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
 # direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
 # is the same 70-digit string as q-pinning-50-digit.witness.json:

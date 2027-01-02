@@ -53,7 +53,6 @@ tier change; scope-(a) wording throughout.  Self-contained (mpmath only).
 """
 import datetime
 import hashlib
-import math
 import os
 import subprocess
 import time
@@ -170,30 +169,37 @@ def extract_ladder(K, Ns, tag):
 # ----------------------------------------------------------------------------
 # Entropy budget (PR #1805 rule): trusted digits > n_terms·log10(2·height) + margin.
 # ----------------------------------------------------------------------------
+def _factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
+
+
 def needed_digits(H, trials=TRIALS_PER_ORDER):
     """Digits required to certify a 2-term relation of height H, with a
     multiple-testing surcharge log10(trials)."""
-    return PSLQ_N_TERMS * math.log10(2 * H) + BASE_MARGIN + math.log10(trials)
+    return PSLQ_N_TERMS * mp.log10(2 * H) + BASE_MARGIN + mp.log10(trials)
 
 
 def budget_maxcoeff(digits, trials=TRIALS_PER_ORDER):
     """Largest height H such that needed_digits(H) <= digits (inverse of the
     bound: H = 10^((digits − margin)/n)/2)."""
-    margin = BASE_MARGIN + math.log10(trials)
+    margin = BASE_MARGIN + mp.log10(trials)
     if digits <= margin:
         return 0
-    return int(10 ** ((digits - margin) / PSLQ_N_TERMS) / 2)
+    return int(mp.power(10, (digits - margin) / PSLQ_N_TERMS) / 2)
 
 
 def spot_check_entropy_arithmetic():
     """In-script arithmetic spot-checks of the budget formula (hard asserts)."""
     # Hand value: n=2, H=100, trials=1, margin=3 ⇒ 2·log10(200)+3 = 7.60206…
-    v = PSLQ_N_TERMS * math.log10(2 * 100) + BASE_MARGIN
-    assert abs(v - 7.6020599913) < 1e-6, "entropy-bound arithmetic broken"
+    v = PSLQ_N_TERMS * mp.log10(2 * 100) + BASE_MARGIN
+    assert abs(v - mp.mpf("7.6020599913")) < mp.mpf("1e-6"), "entropy-bound arithmetic broken"
     # Inverse consistency: needed(budget_maxcoeff(d)) <= d for representative d.
     for d in (10, 14, 18, 25):
         H = budget_maxcoeff(d)
-        assert H == 0 or needed_digits(H) <= d + 1e-9, \
+        assert H == 0 or needed_digits(H) <= d + mp.mpf("1e-9"), \
             f"budget inversion over-asks at digits={d}"
     # Monotonicity: more digits ⇒ larger admissible height.
     assert budget_maxcoeff(20) > budget_maxcoeff(12) > 0
@@ -338,7 +344,7 @@ def main():
                             "precision; not a structural exclusion" % m)
             if m in KNOWN_RUNGS:
                 p, q, _ = KNOWN_RUNGS[m]
-                exp_frac = Fraction(p, q * math.factorial(m))
+                exp_frac = Fraction(p, q * _factorial(m))
                 h_known = max(abs(exp_frac.numerator), exp_frac.denominator)
                 row["known_rung_height"] = h_known
                 row["budget_explained"] = bool(needed_digits(h_known) > dg)
@@ -371,7 +377,7 @@ def main():
                                    (fname.startswith("F3") and m % 2 == 0)):
             # For even m, F3 = F4 (√3^0 = 1): a F3 hit is the parity form.
             p, q, eps = KNOWN_RUNGS[m]
-            expected = Fraction(p, q * math.factorial(m))
+            expected = Fraction(p, q * _factorial(m))
             if frac == expected:
                 row["outcome"] = "VALIDATED-CONTROL"
                 row["reason"] = (f"recovers the known exact rung κ_{m}/{m}! = "

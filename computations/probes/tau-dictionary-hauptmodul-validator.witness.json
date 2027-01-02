@@ -1,31 +1,31 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T23:46:05.723388+00:00",
-  "commitSha": "d15ca14cbb8d6b280ae602f1581bdb606fc784da",
+  "computedAt": "2027-01-02T21:16:00.992145+00:00",
+  "commitSha": "96dae937ab65dca73948f1ba4cbda1f29f65e920",
   "assertions": [
     {
       "name": "control_tau0_passes",
-      "computed": "0.00001684575448358053589530158667906255226137415335032576977242117399578368",
+      "computed": "0.0000168457544835805358953015866790625522613741533503257697724212",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "0.00100000000000000000000000000000000000000000000000000000000000",
       "source": "|t5(tau0)+10| at BDH22 6-d.p. tau0 (truncation-limited ~2e-5)."
     },
     {
       "name": "gamma0_5_invariance",
-      "computed": "8.554289656211400700923184547352789712336555206274128745379974776537298e-69",
+      "computed": "8.55428965621140070092318454735278971233655520627412874537997e-69",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-30",
       "source": "max |t5(gamma tau0) - t5(tau0)| over gamma in {T, [[1,0],[5,1]]} subset Gamma0(5) — the validator tests class membership."
     },
     {
       "name": "fricke_involution",
-      "computed": "1.948500412278036368264961264495223017983635661508457029397365706021618e-69",
+      "computed": "1.94850041227803636826496126449522301798363566150845702939737e-69",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-25",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-25",
       "source": "|t5(-1/(5 tau0)) - 5^3/t5(tau0)|; image ~ -25/2 = j(5 tau0)."
     },
     {
@@ -53,11 +53,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2812,
+  "durationMs": 473,
   "computation": "tau-dictionary-hauptmodul-validator",
   "scriptFile": "tau_dictionary_hauptmodul_validator.py",
-  "scriptHash": "a5ac15187e22",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "9e3a1deeb142",
+  "scriptCommitSha": "92357eb1506aa6d4afef51014ebed7e553a4a1da",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -65,14 +65,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
