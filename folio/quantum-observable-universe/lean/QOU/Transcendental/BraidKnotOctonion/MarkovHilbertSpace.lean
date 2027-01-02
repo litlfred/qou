@@ -18,9 +18,19 @@ namespace QOU.SchurWeyl.HeckeStar
 
 open QOU.SchurWeyl QOU.SchurWeyl.HeckeColimit QOU.SchurWeyl.HeckeMarkovGns QOU.SchurWeyl.HeckeLimitTraceUnique
 open QOU.SchurWeyl.TwoRow QOU.SchurWeyl.SemisimpleCriterion QOU.Mathlib
-open QOU.PhotonInaudibleTL (toTL)
+open QOU.PhotonInaudibleTL (toTL antisym)
+open QOU.SchurWeyl.SeparatedRing (act)
 open QOU.SchurWeyl.HeckeColimitFamilyTrace QOU.SchurWeyl.HeckeDirectedSystem
 open ComplexConjugate
+
+/-- The factor `q^{±1} / (q + q⁻¹)` of a letter. -/
+noncomputable def letterWeight (q : ℝ) (i : Fin 2) : ℝ := (if i = 0 then q⁻¹ else q) / (q + q⁻¹)
+
+theorem letterWeight_pos {q : ℝ} (hq : q ≠ 0) (i : Fin 2) : 0 < letterWeight q i := by
+  have h : (0 : ℝ) < q ^ 2 := by positivity
+  have h1 : letterWeight q i = (if i = 0 then 1 else q ^ 2) / (q ^ 2 + 1) := by
+    unfold letterWeight; split_ifs <;> field_simp
+  rw [h1]; split_ifs <;> positivity
 
 set_option maxHeartbeats 1000000 in
 /-- **The GNS completion of the Markov trace, every item.** `Q` is the real number `q` as a unit of `ℂ`. -/
@@ -39,15 +49,29 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
       (∃ ε : Hlim Q →ₐ[ℂ] ℂ, (∀ n, ε (gLim ℂ _ _ n) = q) ∧ (∀ x, ε (s x) = conj (ε x)) ∧ (∀ x, ε (s x * x) = Complex.normSq (ε x)) ∧
         ε.toLinearMap ≠ τ) ∧
       -- POSITIVITY
-      ((∀ x, τ (s x) = conj (τ x)) ∧ ∀ x, ∃ r : ℝ, 0 ≤ r ∧ τ (s x * x) = r) ∧
+      ((∀ x, τ (s x) = conj (τ x)) ∧ (∀ x, ∃ r : ℝ, 0 ≤ r ∧ τ (s x * x) = r) ∧
+        -- the formula for it: `act` is Jimbo's action of `H_n(q)` on the functions on the words in two letters, and the weight of a word is
+        -- the product of the positive factors `q^{±1} / (q + q⁻¹)` of its letters
+        (∀ i : Fin 2, 0 < letterWeight q i) ∧
+        ∀ n (x : Hn Q n), τ (ofLimₐ ℂ _ _ n x) = ∑ a, ((∏ k, letterWeight q (a k) : ℝ) : ℂ) * act 2 n Q x (Pi.single a 1) a ∧
+          τ (s (ofLimₐ ℂ _ _ n x) * ofLimₐ ℂ _ _ n x) =
+            ((∑ a, (∏ k, letterWeight q (a k)) * ∑ b, Complex.normSq (act 2 n Q x (Pi.single a 1) b) : ℝ) : ℂ)) ∧
       -- THE WEIGHTS, for `q² ≠ 1`: the trace is a sum over the shapes with at most two rows, with positive weights
       (q ^ 2 ≠ 1 → ∀ m : ℕ, ∃ h : SeparatedUpTo Q (m + 1), ∃ w : Nat.Partition (m + 1) → ℝ,
         (∀ x : Hn Q m, τ (ofLimₐ ℂ _ _ m x) = ∑ lam, (w lam : ℂ) * character h lam x) ∧
         (∀ lam, (w lam : ℂ) * ((q : ℂ) + (q : ℂ)⁻¹) ^ (m + 1) = weight Q lam) ∧
         (∀ lam, (partitionShape lam).colLen 0 ≤ 2 → 0 < w lam) ∧ ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0) ∧
-      -- THE NULL ELEMENTS are the kernels of the surjections `H_n(q) → TL_n(q + q⁻¹)`, and there are non-zero ones
+      -- THE NULL ELEMENTS are the elements that act as zero, and the kernels of the surjections `H_n(q) → TL_n(q + q⁻¹)`
       ((∀ n (x : Hn Q n), τ (s (ofLimₐ ℂ _ _ n x) * ofLimₐ ℂ _ _ n x) = 0 ↔ toTL n Q.mul_inv x = 0) ∧
-        (∀ n, Function.Surjective (toTL (R := ℂ) n Q.mul_inv)) ∧ ∃ x ≠ 0, τ (s x * x) = 0) ∧
+        (∀ n (x : Hn Q n), τ (s (ofLimₐ ℂ _ _ n x) * ofLimₐ ℂ _ _ n x) = 0 ↔ act 2 n Q x = 0) ∧
+        (∀ n, Function.Surjective (toTL (R := ℂ) n Q.mul_inv)) ∧
+        -- the element `∑_w (-q)^{-ℓ(w)} T_w` of `H_3(q)` is null, and the character `σᵢ ↦ -q⁻¹` is not zero on it
+        (let g := fun i => Hecke.σ ℂ (Q : ℂ) ((Q⁻¹ : ℂˣ) : ℂ) 2 i
+          let x : Hn Q 2 := 1 - (q : ℂ)⁻¹ • g 0 - (q : ℂ)⁻¹ • g 1 + (q : ℂ)⁻¹ ^ 2 • (g 0 * g 1) + (q : ℂ)⁻¹ ^ 2 • (g 1 * g 0) -
+            (q : ℂ)⁻¹ ^ 3 • (g 0 * g 1 * g 0)
+          τ (s (ofLimₐ ℂ _ _ 2 x) * ofLimₐ ℂ _ _ 2 x) = 0 ∧ ofLimₐ ℂ _ _ 2 x ≠ 0 ∧
+            ∃ χ : Hn Q 2 →ₐ[ℂ] ℂ, (∀ i, χ (g i) = -(q : ℂ)⁻¹) ∧
+              χ x = ((1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6 : ℝ) : ℂ) ∧ 0 < 1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6)) ∧
       -- THE HILBERT SPACE
       ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℂ E) (_ : CompleteSpace E) (Λ : Hlim Q →ₗ[ℂ] E)
         (π : Hlim Q →ₐ[ℂ] (E →L[ℂ] E)),
@@ -84,6 +108,10 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
   have pos : ∀ x, ∃ r : ℝ, 0 ≤ r ∧ τ (s x * x) = r := exists_nonneg Q U q' u h1 h2 hc hU hu
   have null : ∀ n (x : Hn Q n), τ (s (ofLimₐ ℂ _ _ n x) * ofLimₐ ℂ _ _ n x) = 0 ↔ toTL n Q.mul_inv x = 0 :=
     null_iff_toTL Q U q' u h1 h2 hc hU hu
+  have kap : ∀ (n : ℕ) (a : Fin n → Fin 2), kappa q' u a = ∏ k, letterWeight q (a k) := fun n a =>
+    Finset.prod_congr rfl fun k _ => by
+      unfold letterWeight QOU.SchurWeyl.QuantumGLRing.kSl2
+      rw [Units.val_inv_eq_inv_val, Units.val_inv_eq_inv_val, div_eq_inv_mul]; rfl
   have hz : ((U⁻¹ : ℂˣ) : ℂ) * (Q : ℂ) ^ 2 = (q : ℂ) ^ 3 / ((q : ℂ) ^ 2 + 1) := by
     rw [Units.val_inv_eq_inv_val, hU, hQi, hQ]
     field_simp
@@ -94,11 +122,11 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
     linear_combination Q.mul_inv
   have es : ∀ x, charLim Q (q : ℂ) root (s x) = conj (charLim Q (q : ℂ) root x) :=
     charLim_star (starRingEnd ℂ) Q hc (q : ℂ) root (Complex.conj_ofReal q)
-  refine ⟨s, τ, ⟨⟨s1, sadd, ssm, smul, sg⟩, fun s' a1 a2 a3 a4 a5 => funext (starLim_unique (starRingEnd ℂ) Q hc s' a1 a2 a3 a4 a5), ss, ?_⟩,
+  refine ⟨s, τ,
+    ⟨⟨s1, sadd, ssm, smul, sg⟩, fun s' a1 a2 a3 a4 a5 => funext (starLim_unique (starRingEnd ℂ) Q hc s' a1 a2 a3 a4 a5), ss, ?_⟩,
     ⟨tr, fun τ' h => limitTrace_unique h tr⟩,
-    ⟨charLim Q q root, charLim_gLim Q _ root, es, fun x => ?_, fun h => ?_⟩, ⟨herm, pos⟩,
-    fun hq2 m => ?_, ⟨null, fun n => QOU.PhotonInaudibleTL.toTL_surjective n Q.mul_inv, ofLimₐ ℂ _ _ 2 (anti Q), fun h => ?_,
-      (null 2 _).2 (toTL_anti Q)⟩, ?_⟩
+    ⟨charLim Q q root, charLim_gLim Q _ root, es, fun x => ?_, fun h => ?_⟩, ⟨herm, pos, letterWeight_pos hq, fun n x => ⟨?_, ?_⟩⟩,
+    fun hq2 m => ?_, ⟨null, null_iff_act Q U q' u h1 h2 hc hU hu, fun n => QOU.PhotonInaudibleTL.toTL_surjective n Q.mul_inv, ?_⟩, ?_⟩
   · rintro n _ ⟨x, rfl⟩
     change (starLim _ Q hc (ofLimₐ ℂ _ _ n x)).unop ∈ _
     rw [starLim_ofLim]; exact ⟨_, rfl⟩
@@ -108,6 +136,10 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
     have h3 : (q : ℂ) = (q : ℂ) ^ 3 / ((q : ℂ) ^ 2 + 1) * 1 := (charLim_gLim Q _ root 0).symm.trans h'
     rw [mul_one, eq_div_iff hq1] at h3
     exact hq0 (by linear_combination h3)
+  · rw [show τ (ofLimₐ ℂ _ _ n x) = (markovFamily Q U hU).tr n x from markovLim_ofLim Q U hU n x, markovFamily_apply]
+    exact Finset.sum_congr rfl fun a _ => by rw [kappa_ofReal Q U q' u h1 h2, kap]
+  · refine (star_mul_self Q U q' u h1 h2 hc hU n x).trans ?_
+    simp only [kap]
   · have hs := separated Q q' h1 hq2 (m + 1)
     have key : ∀ lam : Nat.Partition (m + 1), ∃ r : ℝ, ((U⁻¹ : ℂˣ) : ℂ) ^ (m + 1) * weight Q lam = r ∧
         ((partitionShape lam).colLen 0 ≤ 2 → 0 < r) ∧ (2 < (partitionShape lam).colLen 0 → r = 0) := fun lam => by
@@ -121,10 +153,19 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
         qtr_eq_sum hs (hU ▸ U.isUnit), Finset.mul_sum]
       exact Finset.sum_congr rfl fun lam _ => by rw [← w1, mul_assoc]
     · rw [← w1, ← hQi, ← hQ, ← hU, mul_right_comm, ← mul_pow, Units.inv_mul, one_pow, one_mul]
-  · have h3 := charN_anti Q _ root' rfl
-    rw [← charLim_ofLim Q _ root' 2, h, map_zero, hQi] at h3
+  · have ex : ∀ a b : Hn Q 2, 1 - (q : ℂ)⁻¹ • a - (q : ℂ)⁻¹ • b + (q : ℂ)⁻¹ ^ 2 • (a * b) + (q : ℂ)⁻¹ ^ 2 • (b * a) -
+        (q : ℂ)⁻¹ ^ 3 • (a * b * a) = antisym ((Q⁻¹ : ℂˣ) : ℂ) a b := fun a b => by
+      simp only [antisym, hQi, smul_add]; abel
     have h4 : (0 : ℝ) < 1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6 := by positivity
-    exact h4.ne (by exact_mod_cast h3)
+    have h3 := charN_anti Q _ root' rfl
+    intro g x
+    have hx : x = anti Q := ex _ _
+    rw [hx]
+    refine ⟨(null 2 _).2 (toTL_anti Q), fun h => ?_, charN Q _ root' 2, fun i => ?_, ?_, h4⟩
+    · rw [← charLim_ofLim Q _ root' 2, h, map_zero, hQi] at h3
+      exact h4.ne (by exact_mod_cast h3)
+    · rw [charN_σ, hQi]
+    · rw [h3, hQi]; push_cast; rfl
   · letI : StarRing (Hlim Q) := { star := s, star_involutive := ss, star_mul := smul, star_add := sadd }
     haveI : StarModule ℂ (Hlim Q) := ⟨ssm⟩
     obtain ⟨E, i1, i2, i3, Λ, π, a1, a2, a3, a4, a5, a6⟩ := MathlibExt.HilbertCompletion.exists_hilbert_completion τ herm

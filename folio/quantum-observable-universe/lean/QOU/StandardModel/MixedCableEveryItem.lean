@@ -34,16 +34,14 @@ theorem projection_weights {H : Type*} [Ring H] (δ δi e₁ e₂ : H) (hδ : �
     calc x * δi = δi * δ * (x * δi) := by rw [hi', one_mul]
       _ = δi * (x * (δ * δi)) := by rw [mul_assoc, ← mul_assoc δ, hδ, mul_assoc]
       _ = δi * x := by rw [hi, mul_one]
+  have c1 : ∀ y : H, e₁ * (δi * y) = δi * (e₁ * y) := fun y => by rw [← mul_assoc, c, mul_assoc]
+  have c2 : ∀ y : H, e₂ * (δi * y) = δi * (e₂ * y) := fun y => by rw [← mul_assoc, c, mul_assoc]
   have a : (δi * e₁) * (δi * e₂) * (δi * e₁) = δi * δi * (δi * e₁) := by
-    calc (δi * e₁) * (δi * e₂) * (δi * e₁) = δi * (e₁ * δi) * (e₂ * δi) * e₁ := by simp only [mul_assoc]
-      _ = δi * δi * (e₁ * δi) * (e₂ * e₁) := by rw [c e₁, c e₂]; simp only [mul_assoc]
-      _ = δi * δi * δi * (e₁ * e₂ * e₁) := by rw [c e₁]; simp only [mul_assoc]
-      _ = _ := by rw [h, mul_assoc]
+    simp only [mul_assoc, c1, c2]
+    rw [← mul_assoc e₁, h]
   have b : (δi * e₁) * (δi * e₁) = δi * e₁ := by
-    calc (δi * e₁) * (δi * e₁) = δi * (e₁ * δi) * e₁ := by simp only [mul_assoc]
-      _ = δi * δi * (e₁ * e₁) := by rw [c e₁]; simp only [mul_assoc]
-      _ = δi * (δi * δ) * e₁ := by rw [h1]; simp only [mul_assoc]
-      _ = _ := by rw [hi', mul_one]
+    simp only [mul_assoc, c1]
+    rw [h1, ← mul_assoc δi δ, hi', one_mul]
   have d : δ * δ * (δi * δi) = 1 := by rw [mul_assoc, ← mul_assoc δ δi, hi, one_mul, hi]
   exact ⟨a, by rw [mul_sub, mul_one, sub_mul, a, b, sub_mul, sub_mul, d, one_mul, one_mul]⟩
 

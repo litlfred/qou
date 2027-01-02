@@ -1,4 +1,5 @@
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
+import Mathlib.GroupTheory.GroupAction.Quotient
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -126,17 +127,23 @@ theorem eq_stab_of_index_five (H : Subgroup (Perm (Fin 5))) [DecidablePred (· �
     ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i :=
   eq_stab_of_card H (card_of_index_five H h)
 
+/-- A transitive action is the action on the cosets of a point stabiliser. -/
+theorem exists_coset_equiv {G Z : Type*} [Group G] [MulAction G Z] [MulAction.IsPretransitive G Z] (z : Z) :
+    ∃ e : G ⧸ MulAction.stabilizer G z ≃ Z, ∀ g : G, e g = g • z :=
+  ⟨(MulAction.orbitEquivQuotientStabilizer G z).symm.trans
+    ((Equiv.subtypeEquivRight fun w => by rw [MulAction.orbit_eq_univ]).trans (Equiv.Set.univ Z)),
+    fun g => MulAction.orbitEquivQuotientStabilizer_symm_apply G z g⟩
+
 /-- Two transitive actions of a group with equal point stabilisers are isomorphic. -/
 theorem exists_equivariant_equiv {G X Y : Type*} [Group G] [MulAction G X] [MulAction.IsPretransitive G X] [MulAction G Y]
     [MulAction.IsPretransitive G Y] (x : X) (y : Y) (h : MulAction.stabilizer G x = MulAction.stabilizer G y) :
     ∃ e : X ≃ Y, ∀ (g : G) (z : X), e (g • z) = g • e z := by
-  let e : X ≃ Y := (MulAction.equivQuotientStabilizer G x).trans
-    ((Subgroup.quotientEquivOfEq h).trans (MulAction.equivQuotientStabilizer G y).symm)
+  obtain ⟨e₁, h₁⟩ := exists_coset_equiv (G := G) x
+  obtain ⟨e₂, h₂⟩ := exists_coset_equiv (G := G) y
+  let e : X ≃ Y := e₁.symm.trans ((Subgroup.quotientEquivOfEq h).trans e₂)
   have he : ∀ g : G, e (g • x) = g • y := fun g => by
-    have h1 : MulAction.equivQuotientStabilizer G x (g • x) = (g : G ⧸ MulAction.stabilizer G x) :=
-      (Equiv.apply_eq_iff_eq_symm_apply _).2 (MulAction.equivQuotientStabilizer_symm_apply G x g).symm
-    change (MulAction.equivQuotientStabilizer G y).symm (Subgroup.quotientEquivOfEq h (MulAction.equivQuotientStabilizer G x (g • x))) = _
-    rw [h1, Subgroup.quotientEquivOfEq_mk, MulAction.equivQuotientStabilizer_symm_apply]
+    change e₂ (Subgroup.quotientEquivOfEq h (e₁.symm (g • x))) = _
+    rw [← h₁, Equiv.symm_apply_apply, Subgroup.quotientEquivOfEq_mk, h₂]
   refine ⟨e, fun g z => ?_⟩
   obtain ⟨k, rfl⟩ := MulAction.exists_smul_eq G x z
   rw [he, smul_smul, he, mul_smul]
