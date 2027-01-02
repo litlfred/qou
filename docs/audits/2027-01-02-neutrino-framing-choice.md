@@ -67,13 +67,16 @@ At q₀, with no version removed and nothing measured in the table. The two that
 | 1 | 2 | − | 0.021805 | 0.29588 | 0.42011 | |
 
 The sign of ε decides the octant in all twelve: θ₂₃ > 45° for ε = +1 and θ₂₃ < 45° for ε = −1. The five rows
-with k ≥ 0 that the witness `f9-f10-bring-discrete-bits.witness.json` also computes agree with it, and the
-half-size row (0, 1, ±) is new: that witness never listed it, so main's reduction to two did not consider it.
+that the witness `f9-f10-bring-discrete-bits.witness.json` also computes, (0, 2, ±), (1, 1, ±) and (1, 2, +),
+agree with it. That witness never listed (0, 1, ±) and (1, 2, −), so main's reduction to two did not consider
+them, and a reduction by the reactor angle was not even complete.
 
 The framing could be any whole number; the table stops at |k| = 1, the range main uses for quarks.
 
 ## What this changes
 
 Nothing on a page yet. The page on the DUNE and Hyper-Kamiokande test says the data decide between two versions.
-Without the choice by the miss there are more than two, so its two ranges for sin²θ₂₃ no longer cover the model.
+It also says that
+a value of sin²θ₂₃ between 0.475 and 0.535 excludes the model. The three versions (k, 1, +) lie in that gap, so
+without the choice by the miss this test is too strong.
 Changing that page, or the accuracy rows that use version A alone, waits for the owner.
