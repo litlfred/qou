@@ -6747,6 +6747,7 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.CharacterAverageOfCrossing
 import QOU.StandardModel.CrossingRuleForComposites
 import QOU.StandardModel.ConfinedBodyAverage
+import QOU.StandardModel.TorusKnotOperators
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
@@ -6811,9 +6812,6 @@ import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge
 import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
-import QOU.StandardModel.CharacterAverageOfCrossing
-import QOU.StandardModel.CrossingRuleForComposites
-import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
