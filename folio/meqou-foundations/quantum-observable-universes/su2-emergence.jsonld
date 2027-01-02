@@ -32,7 +32,7 @@
     "gauge-group",
     "su2"
   ],
-  "leanRef": "qou:QOU.su2_emergence_of_chiral",
+  "leanRef": "qou:QOU.su2_emergence_of_fundamental_strand",
   "text": "su2-emergence.md",
   "leanSource": "su2-emergence.lean",
   "provenance": "authored"
