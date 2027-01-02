@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T03:00:15Z",
- "generatedBy": "preview-index.yml run 53238999176",
+ "generatedAt": "2027-01-02T03:07:04Z",
+ "generatedBy": "preview-index.yml run 53239745605",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,18 @@
   }
  },
  "prs": [
+  {
+   "number": 22651,
+   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
+   "stage": "draft",
+   "labels": [],
+   "head": "f92065f6b6606c3a08e9b736c3235fa16d51a2cb",
+   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
+   "updatedAt": "2027-01-02T03:01:47Z",
+   "createdAt": "2027-01-01T22:02:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21506,
    "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
@@ -445,18 +457,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22651,
-   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
-   "stage": "draft",
-   "labels": [],
-   "head": "1c42a549d5985d310042ea2844cfe99146b72a13",
-   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
-   "updatedAt": "2027-01-01T22:56:06Z",
-   "createdAt": "2027-01-01T22:02:00Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22662,
