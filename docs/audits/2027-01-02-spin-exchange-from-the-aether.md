@@ -12,13 +12,13 @@ The named choice N77 has three parts: (a) the second label of the isospin strand
 
 **Part (c) can be replaced by a statement that names neither O_q(SU(2)) nor a direction:**
 
-> **Q.** A state carries the pair of labels X^∨ ⊗ X on its strands X, a functional and a state. A braid word is an isomorphism w of the strands. It acts on the pair as an isomorphism of X does: on the state by w, and on the functional by the dual of w⁻¹.
+> **Q.** A state carries the pair of labels X^∨ ⊗ X on its strands X, a functional and a state. A braid word is an isomorphism w of the strands, and it acts on the pair as any isomorphism of X does.
 
-Then:
+So it acts on the state by w and on the functional by the dual of w⁻¹. This is the only way to carry a functional along that keeps its value on every state (`prop:aether-second-label`, item 2). Then:
 
-1. **Direction.** Where one label crosses by c, the other crosses by the inverse, at the same q.
-2. **Nothing changes in the aether.** The element of the aether that the pair defines stays the same (Lean `transport`). The old exchange rule is now a conclusion.
-3. **Cost.** The trace of the word over the pair is tr(w) · tr(w⁻¹), and tr(w⁻¹) is the trace of the mirror word. This is the isospin and spin part of the full-trace action in `def:fixed-strand-q-ilp`.
+1. **Direction.** Where one label crosses by c, the other crosses by the inverse, at the same q. This fixes the direction of spin relative to isospin. The direction of isospin itself is the choice N71.
+2. **Nothing changes in the aether.** The element of the aether that the pair defines stays the same (Lean `transport`). The old exchange rule is now a conclusion of Q.
+3. **Cost.** The trace of the word over the pair is tr(w) · tr(w⁻¹), and tr(w⁻¹) is the trace of the mirror word. For quark strands without active pairs this is the isospin and spin part of the full-trace action in `def:fixed-strand-q-ilp`. The scales of the crossings cancel, as they do there. With leptons the isospin trace also runs over their strands, and with an active pair the projector does not split into the two labels.
 
 Q is how functoriality makes any isomorphism act on X^∨ ⊗ X, which is End(X): by conjugation. It is still a premise, because **C** also has another exchange (section 3). Parts (a) and (b) stay choices.
 
@@ -28,8 +28,8 @@ Let j : X^∨ ⊗ X → A be the map to the aether. Its relation is j ∘ (f^∨
 
 - j ∘ move(w) = j ∘ ((w⁻¹)^∨ ∘ w^∨ ⊗ 1) = j (Lean `transport`, also for w : X → Y between different strands, so a quark may pass an antiquark).
 - move(v) ∘ move(w) = move(v ∘ w) (Lean `move_comp`), so a word acts crossing by crossing, in its order.
-- The trace of f^∨ ⊗ g over X^∨ ⊗ X is tr(f) · tr(g) (standard in a category with a spherical structure). So the trace of move(w) is tr(w⁻¹) · tr(w).
-- Reading a word backwards fixes each crossing and does not change the trace. It turns w⁻¹ into the mirror word (Lean `mirror_trace`, with these two facts as hypotheses). The independent reader checked tr(w⁻¹) = tr(mirror) exactly on 36 random words with three to five strands.
+- The trace of f^∨ ⊗ g over X^∨ ⊗ X is tr(f) · tr(g) (standard in a category with a spherical structure, not in Lean). So the trace of move(w) is tr(w⁻¹) · tr(w).
+- Reading a word backwards fixes each crossing and does not change the trace, for strands of rank two, where the trace is a sum of Hecke characters. It turns w⁻¹ into the mirror word (Lean `mirror_trace`, with these two facts as hypotheses). The independent reader checked tr(w⁻¹) = tr(mirror) exactly on 36 random words with three to five strands.
 
 ## 2. Is another exchange possible? Only up to a scale
 
@@ -46,7 +46,7 @@ P is the old exchange rule up to the scale a. It adds a reason: an exchange that
 
 ## 3. What is still assumed in Q
 
-The braiding of **C** also exchanges two factors F^∨ ⊗ F of the aether. It moves both labels in the same direction, and crosses each label with the other label of the second factor. So **C** supplies two exchanges: that of the factors, and that of the strands inside one pair. Q takes the second. The reason is that in the q-ILP a braid word is an isomorphism of the strands X and not a braiding of elements of the aether. This is how its states are written; it is not derived from the axioms of a quantum universe.
+The braiding of **C** also exchanges two factors F^∨ ⊗ F of the aether. It moves both labels in the same direction, and crosses each label with the other label of the second factor. So **C** supplies two exchanges: that of the factors, and that of the strands inside one pair. Q takes the second. The reason is that in the q-ILP a braid word is an isomorphism of the strands X and not a braiding of elements of the aether. This is how its states are written; it is not derived from the axioms of a quantum universe. Q also uses that isospin labels do not cross spin labels, as the product ⊠ in `def:quark-spin` says.
 
 `def:quark-spin` says that the relation of the aether "is not imposed on these states". Q agrees with this: move(w) acts on the pair before the relation, and only its image in the aether does not change.
 
@@ -54,10 +54,10 @@ The braiding of **C** also exchanges two factors F^∨ ⊗ F of the aether. It m
 
 The categorical action is a trace over A. By item 2 an exchange acts there as the identity, so that trace does not see the word. The cost tr(w) · tr(w⁻¹) is a trace over the pair, before the relation.
 
-Maps i, p between the pair and the aether with p ∘ i = 1 cannot repair this and respect the exchange at once (by hand). If Φ ∘ i = i ∘ move(w) and Φ is a scalar, then move(w) = p ∘ Φ ∘ i is that scalar. But for one crossing of two strands move(w) has the eigenvalues 1, −q² and −q⁻², so this fails.
+Maps i, p between the pair and the aether with p ∘ i = 1 cannot repair this and respect the exchange at once (by hand). Let one Φ serve the exchange whatever other strands are present: Φ ∘ j = j ∘ move(w ⊗ 1) for every number of further strands. These images fill the aether, so Φ = 1. If also Φ ∘ i = i ∘ move(w), then move(w) = p ∘ i ∘ move(w) = 1. But for one crossing of two strands move(w) has the eigenvalues 1, −q² and −q⁻², so for q ≠ 1 this fails.
 With a retraction that does not respect the exchange (`ActionSeesWords.retract`), the cost is a trace over the aether.
 
-So Q answers the first of the three missing statements of `rem:q-ilp-and-the-action` in part: the mirror word on spin has a reason. The step from the pair to the aether is still missing.
+So Q answers the first of the three missing statements of `rem:q-ilp-and-the-action` in part: the mirror word on spin has a reason. The step from the pair to the aether is still missing, and so are the projector for active pairs and colour and the other terms of the action.
 
 ## 5. Colour
 
@@ -71,7 +71,21 @@ Q applies to every strand. If the second label of colour were counted, it too wo
 
 That an operation on the coend which comes from the strands is a central element is standard (Lyubashenko; Majid). The relation of O_q with one index crossing by R and the other by its inverse is due to Faddeev, Reshetikhin and Takhtajan. The papers were found by a search and not reread.
 
-## 8. Still open
+## 8. Proposed wording for N77 (not made; it needs the owner's tap)
+
+Isospin becomes the state and spin the functional, so that isospin keeps the direction N71 gives it. Today `def:quark-spin` has them the other way round and uses that the matrix of a crossing is symmetric, which is then not needed. No number changes, since the trace is the same.
+
+> Take the strand F that carries the isospin of a quark. Its isospin label is the state. Call the module of the other label, the functional, F′. It is the dual of F, so it has rank two as well.
+>
+> **How it crosses.** A braid word is an isomorphism w of the strands, and it acts on the pair of labels as an isomorphism does: on the state by w, and on the functional so that its value on every state is kept. So where isospin crosses by a braid word, spin crosses by its mirror word: the same crossings in the same order, each one inverted. The element of the aether that the pair defines does not change.
+>
+> **What is chosen.** This is the named choice N77. It has three parts: the second label of F is the spin; the second label of the colour W is not a label of the quark; and a braid word acts on the two labels of F as an isomorphism of the strands does. The third part is a choice because the category also has another exchange, the braiding of two elements of the aether, which moves both labels in the same direction. Given the third part, spin crosses by the inverse of the crossing of F, at the same q, and N71 fixes the crossing of F.
+
+Taking the dual of the strands reverses their places. This does not change the trace.
+
+The count of choices stays 14. Part three changes from a comparison with O_q(SU(2)) to a statement about braid words.
+
+## 9. Still open
 
 1. Why the second label of F is the spin, and why the one of colour does not count.
 2. The step from the pair to the aether (section 4).

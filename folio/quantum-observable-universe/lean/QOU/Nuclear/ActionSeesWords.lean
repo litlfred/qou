@@ -13,7 +13,7 @@ The categorical action is the trace of an endomorphism of the aether.
 * `retract`: if the strands `X` are a retract of the aether, each endomorphism `w` of `X` gives an
   endomorphism of the aether with the same trace, and the trace does not depend on the retraction.
 * `central_of_seen`, `seen_of_central`: moving the first label alone by `w` is well defined on the aether exactly when `w`
-  commutes with every endomorphism of `X`.
+  commutes with every map of strands on `X`.
 * `span`: the degree of a Laurent polynomial times its mirror image is its span.
 * `state_le`, `span_le`: the bound on the span of a state sum of cups and caps.
 * `least_of_lex`, `orders_differ`: the degree with active pairs against "crossings first".
