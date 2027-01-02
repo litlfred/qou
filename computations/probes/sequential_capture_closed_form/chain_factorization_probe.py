@@ -52,5 +52,7 @@ for v in ("over", "under"):
     print(v, out["variants"][v], flush=True)
 out["pass"] = all(x["product_exact"].split("/")[0] == x["product_exact"].split("/")[1]
                   and x["rho_depends_on_receiver_only"] for x in out["variants"].values())
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="flint", q0_anchor=False, q0_anchor_reason='exact fmpq algebra at q = 3/2; never reads q0')
 atomic_write_json(os.path.join(HERE, "chain-factorization.witness.json"), out, indent=1, ensure_ascii=True)
 print("pass", out["pass"])

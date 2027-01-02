@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "danos1958",
+  "type": "article-journal",
+  "title": "On the long-range correlation model of the photonuclear effect",
+  "author": [
+    {
+      "family": "Danos",
+      "given": "M."
+    }
+  ],
+  "container-title": "Nuclear Physics",
+  "volume": "5",
+  "page": "23-32",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.1016/0029-5582(58)90005-1",
+  "note": "Checked against Crossref (doi:10.1016/0029-5582(58)90005-1) on 2027-01-02: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

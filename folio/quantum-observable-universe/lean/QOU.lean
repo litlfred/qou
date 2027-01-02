@@ -1755,6 +1755,7 @@ import MathlibExt.PairTerms
 import MathlibExt.StrandsSplit
 import MathlibExt.StrandsMeet
 import MathlibExt.StrandsMeetExample
+import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeOfADual
@@ -3642,6 +3643,7 @@ import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
+import QOU.Confinement.ConfinedNucleonTwoDimCharacter
 import QOU.Confinement.ConfinementLPHomogeneity
 import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.ElectronHalfTwistDressing
@@ -5749,6 +5751,7 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Molecular.HundSecondRule
+import QOU.Molecular.HydrogenBondFactorFree
 import QOU.Molecular.OrganicConfinementAndToolbox
 import QOU.Molecular.SigmaPiMixing
 import QOU.Molecular.SigmaPiMixingBraid
@@ -6507,10 +6510,12 @@ import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
+import QOU.Observations.QuotientAtomPowerCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.ShellFillingEquivalentOrbitals
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
@@ -11631,6 +11636,8 @@ import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolu
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterComplement
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterBraidAxis
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate
@@ -18752,6 +18759,7 @@ import QOU.StandardModel.PhotonInField
 import QOU.PreTranscription.T2HyperchargeLineFromLevi
 import QOU.MassTheory.WhiteheadFillingPhoton
 import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Core.LayeredGluing.RRLLWord
 import QOU.Transcendental.LayeredGluing.Whitehead.Complement
 import QOU.Transcendental.LayeredGluing.Whitehead.Shape
 import QOU.Transcendental.LayeredGluing.Whitehead.Critical

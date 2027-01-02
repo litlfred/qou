@@ -1,6 +1,6 @@
 *Let $P_Z = \prod_{k=1}^{Z} (\sigma_0^{-1})^Z\,\sigma_1\sigma_2\cdots\sigma_{k-1}$ in $H_{Z+1}(q)$ over $\mathbb{Z}[q, q^{-1}]$, the quotient atom with $Z$ electrons added one at a time. For every $Z \ge 1$ its Gröbner–Shirshov normal form has exactly $(\lceil Z/2\rceil + 1)!$ terms.*
 
-The count is at most $(\lceil Z/2\rceil + 1)!$ over every commutative ring, and it equals $24$ for $Z = 5$ and $Z = 6$. Both are proved. Equality is computed for $Z \le 12$ and open beyond.
+The count is at most $(\lceil Z/2\rceil + 1)!$ over every commutative ring, and it equals $24$ for $Z = 5$ and $Z = 6$. Both are proved. Equality is computed for $Z \le 14$ and open beyond. With the number of electrons fixed and the power of the crossing free, [equality holds for all but finitely many powers](#prop:quotient-atom-almost-every-power).
 
 If the statement holds, an even electron never adds a term, and the odd electron $Z$ multiplies the count by $(Z+3)/2$, which grows without bound. So the count pairs the electrons, by one formula for $s$ and $p$ sub-shells alike.
 

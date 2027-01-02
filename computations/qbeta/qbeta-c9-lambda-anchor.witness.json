@@ -133,9 +133,12 @@
   "posthoc_q^19_err_pct": "-1.03326",
   "posthoc_q^20_err_pct": "9.85096"
  },
- "engine": "python",
- "computedAt": "2026-12-23T06:37:30.282294+00:00",
  "scriptFile": "qbeta_c9_lambda_anchor_probe.py",
- "scriptHash": "55911eb04329",
- "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056"
+ "scriptHash": "5ccd724a95f2",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:33:07.645823+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

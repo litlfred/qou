@@ -1,5 +1,4 @@
 {
- "scriptFile": "c_eff_probe.py",
  "id": "bond-length-c-eff-fixed-d",
  "c_fcc": "0.82900418571",
  "skin_L2": "0.403048268457",
@@ -50,9 +49,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-27T10:54:40.789374+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:33.304792+00:00",
  "scriptFile": "c_eff_probe.py",
- "scriptHash": "1f31a86f433c",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "84703bbf8fee",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

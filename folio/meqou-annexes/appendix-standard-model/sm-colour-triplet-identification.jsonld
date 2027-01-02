@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Identification: the tower's colour triplet is the up-quark triplet",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-sm-colour-stabilizer-action"
+    "papers/meqou-annexes/blocks/prop-sm-colour-stabilizer-action"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-sm-colour-stabilizer-action",
+  "interprets": "papers/meqou-annexes/blocks/prop-sm-colour-stabilizer-action",
   "cites": [
     "references/furey2016"
   ],
