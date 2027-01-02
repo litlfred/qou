@@ -1,7 +1,7 @@
 """Points, curves and shapes: exact checks for 2027-01-02-why-nine-states.md. Whole numbers and fractions only."""
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations_with_replacement
+from itertools import combinations_with_replacement, permutations
 from math import comb, gcd
 
 
@@ -215,4 +215,58 @@ assert least_cost(6, row(5) + [(2, 5)]) == 7 and least_cost(4, [(0, 1), (2, 3)])
 tree = least_cost(8, row(7) + [(2, 7)])
 print("states of least cost of eight strands: row", least_cost(8, row(8)), " tree E8", tree)
 assert tree == 9
+
+
+# 8. Nine places: the 8 pairs a e_i - b e_(i+1) on n places. The determinant of their products is the
+#    sum over the place left out (Cauchy-Binet), one power of q for each place.
+def small_det(m):
+    if not m:
+        return Fraction(1)
+    m, d = [r[:] for r in m], Fraction(1)
+    for c in range(len(m)):
+        x = next((x for x in range(c, len(m)) if m[x][c]), None)
+        if x is None:
+            return Fraction(0)
+        if x != c:
+            m[c], m[x], d = m[x], m[c], -d
+        d *= m[c][c]
+        for x in range(c + 1, len(m)):
+            u = m[x][c] / m[c][c]
+            m[x] = [a - u * b for a, b in zip(m[x], m[c])]
+    return d
+
+
+a, b = Fraction(3), Fraction(2)
+for n in range(2, 11):
+    pairs = [[a if j == i else -b if j == i + 1 else Fraction(0) for j in range(n)] for i in range(n - 1)]
+    gram = [[sum(x * y for x, y in zip(r, s)) for s in pairs] for r in pairs]
+    left_out = [small_det([r[:k] + r[k + 1:] for r in pairs]) ** 2 for k in range(n)]
+    assert left_out == [a ** (2 * k) * b ** (2 * (n - 1 - k)) for k in range(n)]
+    assert small_det(gram) == sum(left_out)
+print("determinant of n-1 curves in a row = sum over the n places, for n < 11")
+
+# 9. Chains of eight arrows between V = {1,2} and W = {3,4,5} (page arrow-chains-five-letters)
+V, W = (1, 2), (3, 4, 5)
+arrows = [(x, y) for x in V for y in W] + [(y, x) for x in V for y in W]
+meet = lambda f, g: (f[1] == g[0]) != (g[1] == f[0])
+chains = []
+
+
+def grow(c):
+    if len(c) == 8:
+        chains.append(tuple(c))
+        return
+    for f in arrows:
+        if f not in c and meet(c[-1], f) and not any(meet(f, g) for g in c[:-1]):
+            grow(c + [f])
+
+
+for f in arrows:
+    grow([f])
+rename = [dict(zip((1, 2, 3, 4, 5), v + w)) for v in permutations(V) for w in permutations(W)]
+move = lambda c, r: tuple((r[x], r[y]) for x, y in c)
+first = chains[0]
+keep = [r for r in rename if move(first, r) in (first, first[::-1])]
+print("chains of eight, as rows with a direction:", len(chains), " renamings that keep one:", len(keep))
+assert {move(first, r) for r in rename} | {move(first[::-1], r) for r in rename} == set(chains)
 print("all checks pass")

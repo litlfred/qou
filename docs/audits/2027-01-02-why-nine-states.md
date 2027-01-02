@@ -21,12 +21,13 @@ Two readings of the manager are tested. **Shapes:** a surface of genus `g` has `
 
 ## 2. Answer
 
-1. **With two sheets there is a reason for nine, with the right weights.** The dilation of the cone `x² = y^n` itself gives `n` even steps, for every odd `n`. So `[n]` is the graded count of the places of `n` swap points, and `n = 2g+1` for genus `g`.
-2. **With three or more sheets there is none.** For `x³ = y⁵`, the cone of `T(3,5)`, the weights 1, 4, 6, 7, 9, 10, 12, 15 are eight and no ladder. So the page-made Wick step does not give `[9]` there.
-3. **The shapes of a surface, `3g-3`, give the number only.** On Bring's surface there is a true map to the strand of nine states, but only for the icosahedral group and not for the cap weight.
-4. **The product `[9][10]` does not come from nine points of which one is held.** It comes, as on the chain of earlier notes, from comparing nine points with ten.
-5. **Least action gives nine states without two sheets** (section 5a): eight strands of `V`, one for each of the `2g` loops, have `2g+1` states of least cost, for *every* connected arrangement, the branched tree of `T(3,5)` included. That each loop carries one `V`, and that neighbours pay for a cap and cup, are put in.
-6. So "8 strands" is traced back to genus 4 and one of these two sets of premises. It is not derived.
+1. **Nine is the number of places.** Take the owner's rule that strands are a *row* of loops (*"only a chain gives strands that can be braided"*). To reach every loop of a surface of genus `g`, a row needs `2g` loops. These are the crossings of `2g+1` strands. The bracket `[2g+1]` is the weighted count of the `2g+1` places at which one different letter can stand, and this is a true map (section 3a). For genus 4: eight loops, nine strands, nine places.
+2. So "nine states" are nine *places in a row of nine strands*. They are not the nine states of one strand made of eight `V`. That strand has the same value `[9]`, but the map does not lead to it.
+3. **Nothing here needs two sheets or a held point.** It works on Bring's surface, where the page `arrow-chains-five-letters` already has the rows of eight.
+4. **Still put in:** genus 4, and everything that makes a strength out of it (section 7). One more loop gives ten places. That both lengths are compared is a choice.
+5. **Other sources give only the number, or need more:** the shapes `3g-3` (section 6), points on two sheets (sections 3 and 5), least cost (section 5a). For `x³ = y⁵` the dilation of the cone gives eight uneven steps and no `[9]`.
+
+This is the known reading by the chain (`coupling-as-chain-response`) with a better reason for its nine. It is not a new derivation.
 
 ## 3. Points (S1 to S3)
 
@@ -35,11 +36,32 @@ Two readings of the manager are tested. **Shapes:** a surface of genus `g` has `
 - *The step is no choice here,* if `y` is the ratio of the two letters of `V`: their cap weights are `q` and `q⁻¹`, so `y` has `q²`.
 - *Why only two sheets.* For `x^p = y^m` without common factor, `3 ≤ p < m`, the highest weight is `pm` and the next is `pm - p`. A constant step would be `p`. But `pm - m` is a weight too, and `p` does not divide `m`. ∎ The script confirms it for `m < 30`.
 
-**The same polynomial on the chain.** Neighbouring swap points are joined by a curve. So `n` points give a chain of `n-1` curves, and the form of the chain note has the determinant `1 + t + ... + t^(n-1)`, at `t = q²` the same ladder (`chainDet_geom`, Lean). Both hold for every `n`. I have no map that explains why.
+**The same polynomial on the chain.** Neighbouring swap points are joined by a curve. So `n` points give a chain of `n-1` curves, and the form of the chain note has the determinant `1 + t + ... + t^(n-1)`, at `t = q²` the same ladder (`chainDet_geom`, Lean). Both hold for every `n`. Section 3a gives the reason.
 
 **Three sheets in the same form.** The eight curves of `T(3,5)` form `E8`. Its determinant is `1 + t - t³ - t⁴ - t⁵ + t⁷ + t⁸`, which is 1 at `t = 1`, and not nine.
 
 **The closed surface.** In the window `x² = y^n`, `n` odd, one more swap point sits at infinity. The closed two-sheeted surface of genus `g` has `2g+2`: ten for genus 4. With three sheets and only simple swap points it has twelve, by the formula of Riemann and Hurwitz. In general the window of `T(p,m)` has `(p-1)m` swap points, one for each crossing. Only for two sheets can they be placed freely.
+
+## 3a. Why the row gives nine (added after the rules; the manager's fifth part)
+
+**The count of loops.** A row of `k` loops, each meeting only the next, and once, has a neighbourhood of genus `k/2` with one hole for even `k`, and of genus `(k-1)/2` with two holes for odd `k` (standard). So on a surface of genus `g` no row has more than `2g+1` loops.
+- "Longest" need not be assumed. The condition *every loop of the surface is reached* asks for `2g` independent loops, and a row of `2g` reaches all (its form without phase has determinant 1). Fewer do not.
+- Least action alone would prefer no loop at all. So "every loop is reached" is a condition put in. It is the principle of full exchange.
+
+**The places.** Let `n` strands stand in a row, with one letter different from the rest. That letter has `n` places. A crossing between the strands `i` and `i+1` singles out the pair `p_i = a·(place i) - b·(place i+1)`. These `n-1` pairs are the loops (`2027-01-02-coherently-bound-strands-and-the-chain.md`, section 3). Their table of products has `a² + b²` on the diagonal and `-ab` beside it. With `a² = q`, `b² = 1/q` this is the balanced form of the chain. By the formula of Cauchy and Binet
+
+> determinant = sum over the place `k` that is left out = `Σ_k a^(2k) b^(2(n-1-k))` = `[n]`.
+
+So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (script, exact for `n < 11`). It also explains section 3: on two sheets the places are the swap points.
+
+**Why the tree of `T(3,5)` has no nine.** Its eight loops are not the crossings of a row of strands, so there are no places to sum over. Its determinant is 1 at `q = 1`. Row and tree lie on the same surface of genus 4, and the owner's rule picks the row.
+
+**Against it.**
+- *Loops and strands of `V`.* Eight loops are the crossings of *nine* strands. The value `[9]` of *eight* strands `V` in one is the same number by the same three-term rule. I found no map between nine places and the nine states "k letters up of eight". So the picture "loops of 8 and 9 strands joined by one `V`" does not follow from the loops.
+- *Symmetry.* A row breaks the symmetry of Bring's surface. Splitting the five letters into 2 and 3, as the vacuum does, leaves 12 rows of eight (24 with a direction). No renaming inside the two parts keeps any of them (script). So the vacuum's choice does not pick a row. All twelve give the same `[9]`.
+- *The ninth loop* is not one of the short ones, and it runs through the disc that closes the hole. Its phase there is a further assumption (`coupling-as-chain-response`, item 6).
+
+**Other degrees, without judging.** The formula is `[2g+1][2g+2]`. If the surface is the fibre of `T(t, 2t-1)`, `g = (t-1)²`: `[3][4]`, `[9][10]`, `[19][20]` for `t = 2, 3, 4`. If it is spanned by the arrows of `N = 2t-1` letters, `g = N-1`: `[5][6]`, `[9][10]`, `[13][14]`. The two rules for the genus agree only at `t = 3` (and `t = 1`).
 
 ## 4. Is a configuration a state? (S4)
 
@@ -73,15 +95,16 @@ W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; amo
 **Result: the same nine states, for a row or a tree.** Let the strands stand at the corners of a tree drawn in the plane, and let each edge carry a cap with a cup. The states on which all of them vanish are `n+1`, those of the one strand `Symⁿ V`.
 - *Proof.* Where the cap-cup of an edge is zero, its crossing acts by the one number `q`. The crossings along the edges of a plane tree generate the braid group, and all are conjugate to each other. So every crossing acts by `q` on such a state (Lean `least_cost_eq`, over every commutative ring), also those of a row. For a row the count `n+1` is standard: the states are fixed by their value on ordered words. ∎
 - *Check:* eight strands at `q = 3/2` (mod a prime): 9 for the row and 9 for `E8`. Two separate pieces give more: two pairs have 9 instead of 5.
-- So the manager's remark that "neighbours in a row" is used also here is not needed. Only *connected* is used. For every genus: `2g` loops give `[2g+1]`, one loop more gives `[2g+2]`.
+- Here the tree joins *strands*. That is not the tree of *loops* in section 3a, whose crossings form another group without strands. For strands only *connected* is used, and a row is not needed. For every genus: `2g` loops give `[2g+1]`, one loop more gives `[2g+2]`.
 
 **What it does not explain.**
 - *Loops and strands.* In the usual dictionary a turn along a loop is a crossing *between* two strands, so eight loops in a row belong to nine strands. Least cost of nine strands gives `[10]`. "One `V` for each loop" is another dictionary, and no page that I know gives it.
+- *Letters in a word.* The manager notes that `n` letters of the quantum plane with the one rule `yx → q xy` have `n+1` normal forms (`gs-normal-form-basis`), and that `V ⊗ Symⁿ⁻¹ → Symⁿ` is one step of the Koszul complex. Right, and there the row comes for free. But nothing stops at eight letters. As loops, 8 = `2g` comes for free and the row is the owner's rule. As letters, the row is free and 8 is not explained. I found no page map that keeps both.
 - *The two counts disagree for the tree.* The determinant of the loops is 1 at `q = 1`, and the states of least cost are nine. For the row both are nine.
 - *The cost.* For real `q > 0` a cap with a cup is a non-negative operator, so zero is least if it *costs*. If it gains, the answer is another one. A note of today finds no energy of caps and cups in the formula for one nucleon (`2027-01-02-cap-cup-energy-one-nucleon.md`). So the cost is a premise.
 - *The product* again needs two separate loops, or the comparison of `2g` with `2g+1`.
 
-**Points or loops?** The manager asked which to keep. Keep the loops: no point has to be held, `[2g+1][2g+2]` follows from `2g` and `2g+1` loops, and no second point for a cap and cup has to be assumed. I would not use "the observer holds two points": it is fitted to the numbers.
+**Points, loops or least cost?** Keep the loops of section 3a. No point has to be held, no dictionary "one `V` for each loop" is needed, and it is already on a page. I would not use "the observer holds two points": it is fitted to the numbers.
 
 ## 6. Shapes (S5)
 
@@ -97,23 +120,24 @@ W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; amo
 
 ## 7. What is still chosen (S7)
 
-| | Points, or the chain (sections 3, 5) | Least cost (section 5a) |
-|---|---|---|
-| 1 | two sheets. Bring's surface has no such map (`quantum-gap-collapse-serre-remark`: not hyperelliptic) | one `V` for each loop |
-| 2 | the answer is read at the free end | neighbours pay for a cap and cup |
-| 3 | genus 4 | genus 4 |
-| 4 | `2g` and `2g+1` loops are compared | two separate strands, from `2g` and from `2g+1` loops |
-| 5 | the factor in front, `q` or `1/q` | one letter of `V`, and its direction |
-| 6 | the number is the strength of light | the same |
+For the loops in a row, in the order of the steps:
 
-Six on both sides, against five in the flip note, where "8 strands" is one entry. I draw no conclusion from six against five, since the lists are not cut equally fine. The right-hand side fits surfaces with three sheets too, so it does not contradict Bring. Neither is a derivation.
+1. Strands are a row of loops (the owner's rule).
+2. Every loop of the surface is reached (full exchange). With 1 this gives `2g`.
+3. Genus 4, from Bring's surface.
+4. One letter is different from the rest, with the phase `q²` at each place.
+5. `2g` and `2g+1` loops are compared. This needs the ninth loop and its phase.
+6. The answer is read at the free end.
+7. The factor in front, `q` or `1/q`.
+8. This number is the strength of light.
 
-**What would help most:** a page reason that a loop of the surface carries one strand `V`.
+Eight here. The page `coupling-as-chain-response` lists seven and counts 1 and 2 as one. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops and nine places follow from 1 to 3, and no longer from "the longest chain of shortest loops". What is not touched: 5 to 8.
 
 ## 8. Checks and limits
 
 - Script: `computations/audits/why_nine_states.py`, whole numbers and fractions only. Lean: [`QOU/StandardModel/LeastCostStates.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/LeastCostStates.lean), three theorems, no `sorry`. The theorems of the chain are on main.
+- The map in section 3a is linear algebra (Cauchy and Binet); the determinant itself is `chainDet_geom` in Lean. I did not search whether a page already has the places.
 - By hand: the argument on the constant step, sections 4 and 5, the cutting loops.
 - The map in section 6 uses Klein's form `xy(x¹⁰ + 11x⁵y⁵ - y¹⁰)`. It splits the forms of degree 6 into 3 + 4. That the 3 is the second one and not `Sym² V` is standard (spin 3 under the icosahedral group is `3' + 4`).
-- The note was first written before the manager's third message. Sections 5a and 7 and answers 5 and 6 are from after it.
+- The note was first written before the manager's third message. Sections 2, 3a, 5a and 7 are from after it.
 - **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.
