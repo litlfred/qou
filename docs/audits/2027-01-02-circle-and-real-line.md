@@ -10,11 +10,11 @@ Owner, relayed by the swarm manager: *"keep psuhing"* (pushing).
 
 ## 1. Answer
 
-1. **Yes, the book turns `q`.** It is proved for the crossing (`categorical-wick-rotation`), and the owner has ruled what the step is: the Reeb turn by the imaginary angle `i ln q`.
+1. **Yes, the book turns `q`.** It is proved for the crossing (`categorical-wick-rotation`), and the row of an owner ruling describes the step as the Reeb turn by the imaginary angle `i ln q`.
 2. **It carries the whole number, but no new fact.** The zeros on the circle fix the value at every real `q`. This holds for every length of the row.
 3. **It counts ticks.** A row of `n` strands makes a full turn in `n` passes. So 9 and 10 are the numbers of passes for the two rows.
-4. **No quantum.** At the tick the channel of the circuit has resistance zero, not one quantum. And a channel with a transmission fits the circle, while the drop lies on the real line.
-5. **A better picture of the word.** Take the row in which *all* strands are neutral, as the Higgs vacuum would have it. Let one strand become charged and return. The **last** strand is then the **most likely** one, and its share is exactly `1/(q[n][n+1])`. Before, the last place was the least likely one. That a row is read in this way is on no page, and the strand changes its letter, which light does not do.
+4. **No quantum.** At the tick the channel of the circuit has the resistance zero, so the drop of the conductance has no value there. It is not one quantum. And a channel with a transmission fits the circle, while the drop lies on the real line.
+5. **A better picture of the word.** Take the row in which *all* strands are neutral, as the Higgs vacuum would have it. Let one strand become charged and return. For `q > 1` the **last** strand is then the **most likely** one, and its share is exactly `1/(q[n][n+1])`. Before, the last place was the least likely one. That a row is read in this way is on no page, and the strand changes its letter, which light does not do.
 6. **Better still** (added later, section 7d). Spread one charge over nine strands and let a tenth join. The largest chance falls by exactly `1/(q[9][10])`. No letter changes and no direction is left. The fact was known before (`2027-01-02-one-charge-on-a-row-of-strands.md`); this wording is new. That this loss is the strength of light is still put in, and so is nine.
 
 ## 2. What the pages say about the turn
@@ -26,7 +26,7 @@ Owner, relayed by the swarm manager: *"keep psuhing"* (pushing).
 | `reeb-thermal-circle` | The thermal step multiplies the weight `n` by `q^(-2n)`. For `q > 1` it never returns. |
 | `quantum-integers-vanish-only-at-roots-of-unity` | `[n]` can be zero on the circle and is never zero at real `q > 1`. |
 | `tv-rt-string-net-root-of-unity-only` | The constructions with finitely many labels exist on the circle only. What carries over are identities such as those of the 6j symbols. |
-| Owner, 2026-12-27 | `q` acts only in the time step, "the Reeb turn by the imaginary angle `i ln q`". On Bring's surface the surface itself stays classical. |
+| Owner, 2026-12-27 | *"Only in the time step"* (the option chosen). The row adds: the Reeb turn by the imaginary angle `i ln q`. On Bring's surface the surface itself stays classical. |
 | Owner, 2026-12-27 | *"there is plank time tick which is complete reeb circuit. then there is the wick time that is sub-plank and on which the crossings CNA happen. they are already related"* |
 
 Two consequences:
@@ -61,7 +61,7 @@ So "9 and 10 are the steps of a full turn" is right, and it is a plain count, li
 
 ## 5. One quantum?
 
-- **At the tick the value is zero, not one.** The drop is `1/X` with `X = q[n][n+1]`. At a zero of `[n+1]` one has `[n]² = 1` and `X = 0`. The row with the added strand then has no resistance at all. Nothing there is equal to one quantum in units of the first resistor.
+- **At the tick the drop has no value.** The drop is `1/X`, and `X = q[n][n+1]` is a *resistance*. At a zero of `[n+1]` one has `[n]² = 1` and `X = 0`, so `1/X` does not exist there. The row with the added strand then has no resistance at all. At a zero of `[n]` it is the same with the shorter row (`[n+1]² = 1`). Nothing there is equal to one quantum in units of the first resistor.
 - **Two different sides.** A channel of `transport-material-boundary` has a transmission between 0 and 1. That fits a crossing that preserves lengths, so the circle. The drop needs real `q`, where the crossing stretches one state by `q` and shrinks the other to `q⁻¹`. So "one channel" and "the size of the drop" are natural on different sides of the turn. This is an argument and not a proof.
 
 **So the gap of the last note stays: nothing here says that the step is one quantum.**
@@ -81,7 +81,7 @@ So "9 and 10 are the steps of a full turn" is right, and it is a plain count, li
 
 > `q^(2k-1-2n)/([n][n+1])`, and for the last strand `k = n` it is `1/(q[n][n+1])`.
 
-The value for the last strand is in Phase 8 (`C^{vac,d}`). New here is the comparison of the places:
+The value for the last strand is in Phase 8 (`C^{vac,d}`). New here is the comparison of the places, for `q > 1` (for `q < 1` first and last exchange, and at `q = 1` all places are equal):
 
 | Row at rest | The changed strand with the largest share | Share of the last strand |
 |---|---|---|
@@ -94,6 +94,7 @@ So three things improve against the word:
 3. "The last place" is singled out as the largest share. In `2027-01-02-why-nine-states.md` it was the least likely one, and that was an objection.
 
 **Read as an opponent.**
+- *It is barely singled out near `q = 1`* (the checker). Neighbouring places differ by the factor `q²` only. Among all single changes the last place has the part `q^(n-1)/[n]`, and this goes to `1/n` when `q` goes to 1.
 - *The strand changes its letter.* `d` to `u` and back is what a charged W does. Light changes no letter (`field-of-light`). One can say that light only meets the strand while it is charged, but no page does.
 - *The largest share is not the only share.* The other places are there too. Together they have `q^(-n)/[n+1]`, and `[n]` drops out. Light cannot tell the places apart.
 - *The vacuum is looked at once.* If the background is left open, the sum over all backgrounds is another number (Phase 8, test 8C).
@@ -153,7 +154,7 @@ and the `n` losses add up to the share of the new place, `q^(-n)/[n+1]`. The los
 - *No direction, in this wording.* That note counts a yes or no: which letter is the odd one, and at which end the strand joins. The *largest* chance does not ask for it. It is `q^(n-1)/[n]` before and `q^n/[n+1]` after, for `q > 1`, in all four cases. The price: if the strand joins at the other end, the largest chance after the step is on the new strand. So then it is no longer the loss of one strand.
 - *It is the circuit.* This is the drop from `G₉` to `G₁₀`, now as a chance.
 
-**Against it.** It is a chance again, and the book has no Born rule. Why should the strength be the *loss* at *one* place? All places together lose exactly what the new one gains. And nine is put in. That note has two more objections, and they stand: the sorted row is not the vacuum of the book, and a chance is not the coefficient of `ħc/r`.
+**Against it.** It is a chance again, and the book has no Born rule. The largest chance is barely singled out near `q = 1`, where all places become equal. Why should the strength be the *loss* at *one* place? All places together lose exactly what the new one gains. And nine is put in. That note has two more objections, and they stand: the sorted row is not the vacuum of the book, and a chance is not the coefficient of `ħc/r`.
 
 ### 7e. Why α, and not 2α or 4πα?
 
