@@ -74,6 +74,32 @@ So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (scri
 
 **Other degrees, without judging.** The formula is `[2g+1][2g+2]`. If the surface is the fibre of `T(t, 2t-1)`, `g = (t-1)²`: `[3][4]`, `[9][10]`, `[19][20]` for `t = 2, 3, 4`. If it is spanned by the arrows of `N = 2t-1` letters, `g = N-1`: `[5][6]`, `[9][10]`, `[13][14]`. The two rules for the genus agree only at `t = 3` (and `t = 1`).
 
+## 3b. Two pictures of the manager, tested (parts eight and nine)
+
+**Cup, cap and nine strands.** Take two discs and `n` strands from one to the other, each with one half turn of the same hand. The surface closes with one disc for odd `n = 2g+1` and with two for even `n = 2g+2`. Conversely, a surface of genus `g` with two discs taken out is cut to one disc by exactly `2g+1` strands, with one disc taken out by `2g`. All this is right (Euler number). It is the surface of section 3 again: its two sheets are the two discs.
+
+*What survives:* the number of strands. *What does not:*
+- **"The row is automatic."** The count does not fix the order in which the strands arrive at the second disc. For nine strands 8064 of the 40320 orders leave one disc (script; `2(n-1)!/(n+1)` for odd `n`). Only for a suitable order does each loop through neighbours meet just the next. So the row is still the owner's rule.
+- **The cup as a map.** A disc with nine strands `V` is not a cup of the pages, which makes *two* strands. Nor is it another map from the empty strand: for generic `q` there is none to an odd number of `V`. So this is a picture of the surface and not a diagram of the category. That "an observation has two closings" therefore gives no reason for two sheets.
+- **The half turns** are put in. With flat strands the same two discs give a sphere with `n` holes. I found no page that gives a strand one half turn here.
+- **The product.** Nine strands give `[9]` as places of one letter and `[10]` as the sorted strand. These are two readings of the *same* strands and not two factors.
+
+Compared with the frame of `universal-frame`: that one is the page object, but it is a statement on handles and has no cup and cap with `2g+1` strands. Neither gives one `V` for each loop (section 5a).
+
+**Area form and volume form.** The claim: `W` closes all five letters with its volume form, three discs, which gives `T(3,5)` and genus 4; `V` closes the same surface with its area form, two discs, which then needs nine strands. So nine would not be put in.
+
+*What survives:* the arithmetic. With `N = d+e` strands on `d` discs, `2g = (d-1)(N-1)`, and `n = 1 + 2g/(e-1)` strands on `e` discs have the same Euler number. The swaps differ by `d-e`. For `(3,2)`: ten and nine. The corner `Λ²V ⊗ Λ³W` is neutral by axiom S1.
+
+*Where it breaks:*
+- **Discs are counted in two ways.** For `V` the two discs are two *closings*, a cap and a cup, each of degree two. For `W` the three discs are the *degree* of one closing. If a disc is a closing, `W` also has two. If a disc is a letter, one is back at "letters are sheets". For Bring's three sheets the page denies this, and the page's own curve with letters as sheets gives `T(3,3)` (`2027-01-02-blow-up-from-the-sphere-to-the-strand-surface.md`, 10.1, draft #23047).
+- **Five strands through the closing of `W`.** The volume form joins three. That five run through is put in, and it puts in the genus.
+- **"Only together"** holds for `V ⊗ V` against `W ⊗ W ⊗ W`. But `V ⊗ V*` closes alone.
+- **The same surface** means the same genus and one edge, no more.
+- **Other degrees.** For `e < d < 9` the number `n` is whole and both sides have one hole only for (3,2), (4,3), (5,2), (7,2), (7,3), (7,4), (8,5) (script). For `e = 2` it is `n = d²`, for odd `d`.
+- **The product** is not one factor from each side, as the manager says too.
+
+So genus 4 is still put in, now as "five strands through three discs".
+
 ## 4. Is a configuration a state? (S4)
 
 - *At `q = 1`:* yes, up to a factor. A form of degree `n` in the two letters of `V` has `n` zeros on the sphere, and every set of `n` points comes from one form (standard).

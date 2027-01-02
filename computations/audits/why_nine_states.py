@@ -269,4 +269,39 @@ first = chains[0]
 keep = [r for r in rename if move(first, r) in (first, first[::-1])]
 print("chains of eight, as rows with a direction:", len(chains), " renamings that keep one:", len(keep))
 assert {move(first, r) for r in rename} | {move(first[::-1], r) for r in rename} == set(chains)
+
+
+# 10. Two discs, n strands from one to the other. The order round the second disc is free.
+#     Count the orders for which the rest of the closed surface is one disc.
+from math import factorial, gcd
+
+
+def one_disc(n):
+    count = 0
+    for rest in permutations(range(1, n)):
+        cycle = (0,) + rest
+        nxt = dict(zip(cycle, cycle[1:] + cycle[:1]))
+        x, steps = 0, 0
+        while True:
+            x, steps = nxt[(x + 1) % n], steps + 1
+            if x == 0:
+                break
+        count += steps == n
+    return count
+
+
+orders = {n: one_disc(n) for n in range(2, 10)}
+print("orders round the cap that leave one disc:", orders)
+assert all(c == (2 * factorial(n - 1) // (n + 1) if n % 2 else 0) for n, c in orders.items())
+
+# 11. The same genus from d discs with N = d+e strands and from e discs with n strands.
+print("d e | N  2g  n  one hole on both sides")
+for d in range(3, 9):
+    for e in range(2, d):
+        N, two_g = d + e, (d - 1) * (d + e - 1)
+        n = 1 + Fraction(two_g, e - 1)
+        ok = n.denominator == 1 and gcd(int(n), e) == 1 and gcd(N, d) == 1
+        if n.denominator == 1:
+            assert (d - 1) * N - (e - 1) * n == d - e
+        print(d, e, "|", N, two_g, n, ok)
 print("all checks pass")
