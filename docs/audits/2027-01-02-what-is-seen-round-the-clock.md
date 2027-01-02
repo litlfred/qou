@@ -38,6 +38,8 @@ Follows `2027-01-02-why-the-closings-vanish.md`. That note left open why V and W
 
 **Lean** `corner_tick`, for all degrees, with the denominators cleared, and `charge_level` for the charge. The strength of the line is the one of `2027-01-02-the-first-common-tick-of-bound-strands.md`. The formula gives all values of the table there.
 
+**It depends on this strength** (the checker). V and W alone have the ticks `q^(3/2)` and `q^(8/3)`, and the line adds its strength times the square of the charge. Both charged strands have the same broken part only for the strength `1/30`, up to multiples of `1/5`. For these strengths every corner sorts by level, and for no other. So "the clock sorts by level" says exactly this: V and W, bound to L, have one common scale.
+
 | Broken part | Levels | Corners `(V, W)` and ticks |
 |---|---|---|
 | 0 | 0, 5 | (0,0): 0. (2,3): 0 |
@@ -56,7 +58,7 @@ Let `e_k` be the trace on level `k`. Let all levels between 0 and 5 be unseen bu
 |---|---|---|---|
 | 4 | 1, 2, 3 | 4 | 4, Bring's surface |
 | 3 | 1, 2, 4 | 9 | 9, smooth |
-| 2 | 1, 3, 4 | 19 | 9, the mirror of the one above |
+| 2 | 1, 3, 4 | 19, with ten simple crossings at the points `(1, -1, 0, 0, 0)` (the checker) | 9, the mirror of the one above |
 | 1 | 2, 3, 4 | 49 | 4, the mirror of Bring's surface |
 
 - **The mirror** is `F ↦ F⁻¹`. It exchanges the levels `k` and `5 - k` (**Lean** `mirror`). So the seen levels 1 and 4 give the same surface. In the case 1 there are five singular points, one where only one value is not zero. Six sheets meet in each of them, and each costs 9: `49 - 5·9 = 4`.
@@ -113,10 +115,11 @@ So the first meaning gives the equation in another sense, as the manager suspect
 |---|---|
 | one condition of degree 2, one of degree 3, equal weights | the class `{2, 3}` is not seen: **one** choice |
 | | only the broken part of the tick is read: a choice |
+| | levels 2 and 3 are read separately. The broken part does not separate them; matter and antimatter of S1 do (the checker) |
 | `F` exists and is read in two ways | the same |
 | values told apart; the base curve of the model is this surface | the same |
 
-So the count is **the same** for genus 4, and one less for Bring's surface itself, since the equal weights are no longer extra. What is better is the wording: the condition is now about particles and the clock, and not about degrees of polynomials.
+So the count is **the same at best** for genus 4. For Bring's surface itself the equal weights are no longer extra, but the separate reading of levels 2 and 3 is a premise that has to be named. What is better is the wording: the condition is now about particles and the clock, and not about degrees of polynomials.
 
 ## 9. Checks and limits
 
