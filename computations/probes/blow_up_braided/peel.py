@@ -1,7 +1,7 @@
 """Peeling full turns off a closed braid: exact checks for
 docs/audits/2027-01-02-blow-up-inside-the-braided-category.md. No measured value."""
 from math import gcd
-from sympy import Poly, eye, symbols, zeros, cancel
+from sympy import Poly, cancel, eye, symbols
 
 t = symbols("t")
 
