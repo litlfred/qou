@@ -165,3 +165,10 @@ fraction, no measured value and no `classical` tactic. Compiled with no errors a
   such models (e.g. Marzocca–Petcov–Romanino–Sevilla 2013; Girardi–Petcov–Titov 2015 sum rules). μ–τ reflection
   symmetry (Harrison–Scott 2002; Grimus–Lavoura 2004) forces θ₂₃ = 45°, which both branches break. This matches
   §1–§3. No source derives the sign from a fifth-root-of-unity phase rule. The §4 reduction is this model's own.
+
+## Owner decision (2027-01-02 16:20:40Z)
+
+Carl tapped *"Name it free, show both"* on "The neutrino octant sign is proved free; how should the pages read?"
+(decision cmsg_01CLiYvjTLE97k3bqmy2GDQMBdByyRgJugfkiWMmNmpxPr). Consequence: "Both octant branches stay; pages say
+the sign is proved free and not a convention. No number moves." The free-version edits 1–3 of §7 are applied in the
+PR from `claude/octant-sign-free-2027-01-02`; the clause that k_e was chosen by the reactor angle stays.
