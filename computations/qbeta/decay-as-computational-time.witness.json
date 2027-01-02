@@ -1,6 +1,6 @@
 {
   "description": "Owner proposal: read a decay rate as COMPUTATIONAL TIME. The corpus's per-operation tick is the electron Compton time (2026-07-11 audit). On a FIXED electron tick N_ops = tau/t_C is < 1 for the Z, which is impossible for a decay-as-computation. Making the tick particle-relative forces N_ops = m/Gamma, the resonance narrowness \u2014 >= 1 by construction and DIMENSIONLESS, which is the regime open to this framework. Establishes the TARGET; proposes no mechanism and fits nothing.",
-  "engine": "mpmath 50 dps; no float64",
+  "engine": "mpmath",
   "q0Anchor": "proton",
   "q0AnchorReason": "AGENTS.md 2026-08-07 owner directive; no q0 enters this probe, recorded for manifest consistency",
   "data": {
@@ -58,8 +58,12 @@
     }
   ],
   "allPassed": true,
-  "computedAt": "2026-12-29T18:10:47.449323+00:00",
   "scriptFile": "decay_as_computational_time_probe.py",
-  "scriptHash": "a8b91dd976c6",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38"
+  "scriptHash": "386bdf0f7be6",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "computedAt": "2027-01-02T02:59:52.983317+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

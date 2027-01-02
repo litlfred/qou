@@ -377,6 +377,55 @@
         },
         "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
         "evidence": "Independent review 2026-12-25. Change is the rename Y -> Y_s in the plane, the formula Y_s=(lambda1+lambda2)/3 and the table header; values unchanged. Lean meson_octet_decomposition untouched and still matches. Non-blocking: the block says the formulas of prop:a2-from-three-strands 'apply verbatim', but that block still writes Y, not Y_s."
+      },
+      {
+        "field_hash": {
+          "md": "131022438c9d",
+          "ts": "fda39f4d3191",
+          "lean": "bec2418cb297",
+          "lean_statement": "70fb29dda7c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against folio/meqou-standard-model/eightfold-way/meson-octet-decomposition.lean :: meson_octet_decomposition: idempotent trace/coevaluation splitting in any k-linear category over [CommRing k] with unit d = e o c, rank-8 kernel on free rank-3 R-modules, SL(V)-stable ideal submodules I(V tensor V^*) cap ker e when 3 in R^x, SU(3) irreducibility, and U_q(sl_3) ideal-lattice decomposition I*ker e + J*im c when q, [3]_q in R^x.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      },
+      {
+        "field_hash": {
+          "md": "53cfc70c7879",
+          "ts": "fda39f4d3191",
+          "lean": "bec2418cb297",
+          "lean_statement": "70fb29dda7c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:general-theory-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd6911572d64e34b98f1d2480ffb504a08848f9a",
+        "evidence": "Statement compared again with meson_octet_decomposition after an edit to the closing commentary only. Idempotents of the splitting over a commutative ring, rank 8 of the kernel, item 1 (ideals, 3 a unit), item 2 (SU(3) over C) and item 3 (two ideals, q and [3]_q units, and the real case) each match a clause. The statement and the proof are unchanged; the weight table stays narrative, as the scope note says."
+      },
+      {
+        "field_hash": {
+          "md": "0a8d1f7f78ff",
+          "ts": "9afedd295b8d",
+          "lean": "1ceb71a9ea56",
+          "lean_statement": "32e69ef103d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:general-theory-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "94f4823377e74afa1c2b65fabd35c77ba36c470e",
+        "evidence": "Statement and Lean theorem meson_octet_decomposition both restated for every rank n and compared clause by clause: idempotents of the splitting over a commutative ring; rank n^2-1 of the kernel for a free module of rank n >= 1 over a nonzero ring; item 1 (ideals, n a unit); item 2 (SU(n) over C); item 3 (two ideals, q and [n]_q units; Lean index n+1 for n) and the real case for every q != 0. Compiled with lean directly, axioms propext, Classical.choice, Quot.sound. The n = 3 line is the special case; the weight table stays narrative, as the scope note says."
       }
     ]
   }

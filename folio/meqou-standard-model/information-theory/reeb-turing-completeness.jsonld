@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
     "papers/meqou-geometry-and-mass/blocks/rem-skein-turing-machine"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-quantum-computational-universality",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
   "cites": [
     "references/cardona2021",
     "references/cardona2023",

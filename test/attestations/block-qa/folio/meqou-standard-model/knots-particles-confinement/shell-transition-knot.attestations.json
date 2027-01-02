@@ -621,6 +621,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0a0187c9379a",
+          "ts": "dbf0d92b4ac0",
+          "lean": "94fc0ad1e5d1",
+          "lean_statement": "7b2bc6929298"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "14ea04811cd65adb5890ad355eaf99e8482502b6",
+        "evidence": "QOU.Conjectures.shellClosure_eq_stabilityPairs_iff proves, for every natural t, that the list of shellClosure t N for N = 0..6 equals [2,8,20,28,50,82,126] iff t = 3. shellClosure is C_N for N < t and C_{N-1} + 2(N+1) for N >= t, with C_N = (N+1)(N+2)(N+3)/3, as in the statement; the statement's t >= 1 is a special case of the Lean range. The narrative gives both directions correctly (t >= 4 fails at N = 3 with 40, t = 2 at N = 2 with 14, t = 1 at N = 1 with 6); all values recomputed independently. Non-vacuous: no hypotheses, and t = 3 realises the left side.",
+        "notes": "Source read, not rebuilt. The physical reading is outside the statement and is marked as such."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -175,7 +175,7 @@ theorem classification_transcendental (hq : Transcendental ℚ (q : L)) :
       (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End L V)), ρ.IsSimple →
       ∃! lam : Fin n → ℕ, ∃ v, v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v) :=
   classification (fun _ _ _ _ _ _ h => isSimple_transcendental hq h)
-    fun _ hm => qIntZ_ne_zero_of_transcendental hq hm
+    fun _ hm => (qIntZ_ne_zero_of_transcendental hq hm).isUnit
 
 /-- **Complete reducibility.** -/
 theorem isCompl_transcendental (hq : Transcendental ℚ (q : L)) {M : Type} [AddCommGroup M]

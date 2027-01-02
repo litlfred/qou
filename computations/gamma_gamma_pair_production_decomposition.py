@@ -384,7 +384,7 @@ def main():
         name="family_a_disagrees_jones_at_h2_corrected",
         computed=mp.nstr(delta_h2_jones_vs_fa, 20),
         expected="-0.75",  # Family A: +3/4; Jones: 0  →  delta = -3/4
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="With the CORRECT Kauffman-Jones normalisation [2]_q² = q² + 2 + q⁻² "
                "(matching `BorromeanMarkovTrace.lean § h2_coefficient_cancellation`), the "
                "h² coefficient of tr_M(β_Bor) is exactly ZERO.  Family A's +3/4 h² "
@@ -399,7 +399,7 @@ def main():
         name="family_a_terminates_at_h2",
         computed=mp.nstr(fa_max_higher, 20),
         expected="0",
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="Family A linking_weight = (1/4)·Σ_{λ⊢4} dim_q V_λ = 5/2 + (3/4) h² "
                "terminates exactly at h² (Lean-proved in lambda-scale-substrate-form.lean).",
     )
@@ -412,9 +412,9 @@ def main():
     jones_h4_minus_threshold = jn_max_higher - mpf(1)
     w.add_assertion(
         name="jones_has_h4_or_higher_correction_above_unit_threshold",
-        computed=float(jones_h4_minus_threshold > 0),
+        computed=1.0 if (jones_h4_minus_threshold > 0) else 0.0,
         expected=1.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="Jones polynomial V(𝓑₃, q²) is degree-3 in q²; its expansion in h "
                "necessarily has terms beyond h².  Max |c_{2k>2}| ≈ 3.03 (the h⁴ "
                "coefficient).  Pass iff |c_{h⁴}| > 1.",
@@ -460,12 +460,12 @@ def main():
     })
 
     # Flag-style assertion: confirm Jones lands closer to target than Family A.
-    jones_beats_family_a = float(jones_residual_abs < fa_residual_abs)
+    jones_beats_family_a = 1.0 if (jones_residual_abs < fa_residual_abs) else 0.0
     w.add_assertion(
         name="jones_closer_to_target_than_family_a",
         computed=jones_beats_family_a,
         expected=1.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source=(
             f"Lean-correct Jones gives |residual| = {mp.nstr(jones_residual_abs, 6)}, "
             f"Family A gives |residual| = {mp.nstr(fa_residual_abs, 6)}.  Jones closes "

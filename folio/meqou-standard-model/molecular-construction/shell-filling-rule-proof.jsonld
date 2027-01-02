@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-lp-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/thm-lp-duality-ordered-ring",
     "papers/meqou-standard-model/blocks/prop-shell-filling-rule",
     "papers/meqou-standard-model/blocks/rem-shell-filling-rule-aufbau-hund"
   ],

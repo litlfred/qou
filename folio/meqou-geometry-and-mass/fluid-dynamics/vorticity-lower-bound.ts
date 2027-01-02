@@ -6,8 +6,9 @@ export default conjecture({
   title:
     "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   uses: [
-    "conj:q-bkm",
+    "prop:q-bkm",
     "conj:q-aubin-lions",
+    "prop:straight-vortex-pair",
   ],
   tags: [
     "vorticity",
@@ -18,6 +19,7 @@ export default conjecture({
     "last-gap",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02 10:12Z, option \"Correct all ten, open the PR\". The data now carry a disturbance along the vortices, because the statement is false for a straight pair (prop:straight-vortex-pair)." },
     { kind: "note", date: "2026-12-07", body: "Open; tracked by bean qou-ivc4 (prove or refute)." },
     {
       kind: "status",

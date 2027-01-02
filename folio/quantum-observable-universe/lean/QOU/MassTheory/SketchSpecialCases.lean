@@ -37,7 +37,7 @@ theorem qInt_four (q : Rˣ) :
   simp [sum_range_succ]
   all_goals simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
 
-/-! ### `prf:hook-weight-derivation-sketch`
+/-! ### The quantum dimension of `[2,2]`
 
 The hook formula gives `dim_q [2,2] = [4]_q! / ([3]_q [2]_q² [1]_q) = [4]_q / [2]_q`.
 That quotient is the Laurent polynomial `q² + q⁻²`, the q-analogue of
@@ -117,7 +117,7 @@ theorem hecke_inv_ne_self {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Fai
   linear_combination (q : R) * this + hq
 
 
-/-! ### `prf:topological-mass-dilogarithm-sketch` (second equality)
+/-! ### `rem:dilogarithm-heisenberg-q-version` (the ordinary-outer, q-inner identity)
 
 As formal power series over a `ℚ`-algebra (ring-first: the coefficients need `1/n`,
 nothing more; a field of characteristic zero is one), with `q` a unit,
@@ -127,8 +127,8 @@ nothing more; a field of characteristic zero is one), with `q` a unit,
 is `⁻¹` over a field. The formal integral is characterised by
 derivative plus zero constant term (`PowerSeries.derivative.ext`), so the
 identity is: `X · (ln_q(1+t)/t) = ln_q(1+t)`, and `-Li₂^q(-z)` has derivative
-`ln_q(1+t)/t` and constant term `0`. The first equality of the sketch (the
-multiplicative integral) is not touched here. -/
+`ln_q(1+t)/t` and constant term `0`. The multiplicative-integral reading is an
+analogy and is not touched here. -/
 
 section Dilog
 

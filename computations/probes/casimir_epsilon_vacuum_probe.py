@@ -220,7 +220,7 @@ def main() -> int:
         .add_data("open_subproblems_for_closure", open_subproblems)
         .add_assertion(
             name="symbolic_derivative_matches_pi2_over_240_d4",
-            computed=float(0 if calculus_ok else 1),
+            computed=0.0 if calculus_ok else 1.0,
             expected=0.0,
             tolerance=0.0,
             unit="0 = sympy.simplify(deriv - π²/(240 d⁴))",
@@ -247,7 +247,13 @@ def main() -> int:
     })
 
 
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Symbolic calculus check d/dd[-pi^2/(720 d^3)] = pi^2/(240 d^4) "
+            "and SI-constant Casimir force table; independent of q_0."
+        ),
+    })
     print(f"\nWitness: {out}")
     print()
     print("─── Step 1: symbolic calculus ───")
@@ -261,13 +267,9 @@ def main() -> int:
     print(f"  {'d (µm)':<10} {'F/A (Pa)':<18} {'F/A (µPa)':<14}")
     for r in force_results:
         print(
-            # float() is DISPLAY-ONLY (AGENTS.md). These three fields are now
-            # 60-dps decimal STRINGS (serialized via fmt at the point of
-            # recording), so float() here is a parse for the format spec and no
-            # arithmetic uses its result.
-            f"  {float(r['separation_um']):<10.2f} "
-            f"{float(r['force_per_area_Pa']):<18.6e} "
-            f"{float(r['force_per_area_uPa']):<14.6e}"
+            f"  {mpf(r['separation_um']):<10.2f} "
+            f"{mpf(r['force_per_area_Pa']):<18.6e} "
+            f"{mpf(r['force_per_area_uPa']):<14.6e}"
         )
     print()
     print("─── Step 3: open sub-problems for closure ───")

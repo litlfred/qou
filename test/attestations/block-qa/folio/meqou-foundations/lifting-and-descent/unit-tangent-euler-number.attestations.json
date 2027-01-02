@@ -55,6 +55,23 @@
         },
         "reviewed_tree": "9f155c2b69f6e74df8e5f8e0578495840c7b3f17",
         "notes": "Proof first paragraph now follows the Lean step by step: tauFn (lift), tauFn_antisymm, tauFn_cob_on_face (barycentric fractions cancel to the constant faceChernInt), face_gauss_bonnet/rank_rot (integrality), deg_cob + exists_cob_of_deg_eq_zero + Vg_cocycle (degree iso), sum_faceChernInt (edge terms cancel, defects give V-E+F). Lean cone of MathlibExt.SurfaceEulerNumber rebuilt on 47959c8311: 159 modules ok. Exact rational check on 4 surfaces."
+      },
+      {
+        "field_hash": {
+          "md": "1aa81c867551",
+          "ts": "075f8889c412",
+          "lean": "dcd59383a434",
+          "lean_statement": "a2bc95a96001"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

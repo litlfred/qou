@@ -12,7 +12,7 @@
   ],
   "label": "prf:quantum-schur-weyl-duality",
   "kind": "proof",
-  "title": "Proof of quantum Schur--Weyl duality away from roots of unity",
+  "title": "Proof of quantum Schur--Weyl duality",
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"

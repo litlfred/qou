@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T22:50:46.715853+00:00",
-  "commitSha": "7649db822312b29895184380c6ddb1319db04131",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:06:59.939723+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_ten_f1_f2_f4_identities_zero_defect",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 182,
+  "durationMs": 13,
   "computation": "f1-f2-f4-fixedpoint-seesaw-plancherel",
   "scriptFile": "f1_f2_f4_fixedpoint_seesaw_plancherel_probe.py",
-  "scriptHash": "9d12b0e92862",
-  "scriptCommitSha": "7649db822312b29895184380c6ddb1319db04131",
+  "scriptHash": "7f4baee64a30",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,13 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -314,5 +316,8 @@
         "f4PlancherelMassQuarticIdentityAndLift": true
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates F1/F2/F4 fixed-point, seesaw, and Plancherel closures at canonical proton pin q_at",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

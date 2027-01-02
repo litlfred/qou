@@ -1,12 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:deformed-level-pairing-shell",
+export default definition({
+  label: "def:deformed-level-pairing-shell",
+  renamedFrom: ["conj:deformed-level-pairing-shell"],
   title: "Shell and pairing energy on the $\\Delta N \\le 2$ deformed oscillator levels",
   lean: {
     ref: "qou:QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShellOnPremises",
   },
-  uses: ["conj:lipkin-nogami-shared-core-qbeta-qalpha", "meqou-geometry-and-mass:def:q-angular-momentum"],
+  uses: ["def:lipkin-nogami-shared-core-qbeta-qalpha", "meqou-geometry-and-mass:def:q-angular-momentum"],
   cites: ["nilsson1955", "strutinsky1967", "bohr-mottelson-pines1958"],
   computation: {
     engine: "mpmath",
@@ -17,6 +18,7 @@ export default conjecture({
   },
   tags: ["nuclear-binding", "shell-structure", "pairing", "deformation", "alpha-decay"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Was conj:deformed-level-pairing-shell. It specifies the shell-and-pairing term, and its remaining claim (\"better described\") was a comparison with measurement, so under the one-rule ruling of 2027-01-01 it is a definition (owner card tap 2027-01-02 09:46:20Z, \"Both, one PR\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRKKwknLBhmfVoKaU9E2dmP). Its rows were already Selected. Old text in fsh-guts retired-blocks/one-rule-2027-01-02-nuclear-interactions. No number changed." },
     {
       kind: "status",
       date: "2026-12-18",

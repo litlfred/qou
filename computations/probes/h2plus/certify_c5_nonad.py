@@ -153,7 +153,7 @@ def certify(R, beta, I_=13, J_=6, I1=13, J1=6, pool=None):
 
 if __name__ == "__main__":
     import os
-    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-9f1c / qou-3f7a)
+    from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-9f1c / qou-3f7a)
     t0 = time.time()
     if len(sys.argv) > 1:
         workers = min(4, os.cpu_count() or 1)
@@ -176,11 +176,11 @@ if __name__ == "__main__":
            "points": rows, "durationMs": int(1000 * (time.time() - t0))}
     (HERE / "h2plus-certified-c5-nonadiabatic.witness.json").write_text(
         json.dumps(
-            q0_stamped(
+            _WB.stamp_staleness_metadata(q0_stamped(
                 out,
                 "independent",
                 reason="reads no value of q0: exact rational H2+ C5.3b nonadiabatic mass-correction intervals in atomic units",
-            ),
+            ), script_path=__file__, engine=None, q0_anchor=False),
             indent=2,
         )
         + "\n"

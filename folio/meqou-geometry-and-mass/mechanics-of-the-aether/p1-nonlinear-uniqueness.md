@@ -1,23 +1,15 @@
-Let $(\mathbf{C}, A, \tau)$ define a [QOU](#meqou-foundations:def:quantum-observable-universe) anchored at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q > 1$. Let $v$ represent a divergence-free solution to the [q-NS system](#def:q-navier-stokes) spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q = (1 + 2\sum_{k \geq 1}(1+[k]_q^2)^{-1})^{1/2}$ be the categorical [Sobolev constant](#prop:q-fourier-model-spectral-sobolev).
-
-*(a) $q$-Ladyzhenskaya inequality.* The advection operator $B(v) = \mu \circ (v \otimes \nabla_q v)$ obeys
-
+Let $F$ be a finite set of modes in a commutative group, let $w_k$ be real weights, and let
 $$
-  \lVert B(v) \rVert_A
-   \leq 
-  C_q\lVert v \rVert_A\lVert d_q v \rVert_A.
+  B(u, v)_m = \sum_{k \in F} c_{m,k}\, u_k\, v_{m-k}, \qquad |c_{m,k}| \le |w_k| .
 $$
+For a real velocity $v$ with modes in $F$ put $E = \sum_k v_k^2$, $\Omega = \sum_k w_k^2 v_k^2$ and $S_F = \sum_{k \in F} (1 + w_k^2)^{-1}$. In the [$q$-Fourier model](#def:q-fourier-model), where $w_k = [k]_q$, one has $S_F \le C_q^2$ for every $F$, with $C_q$ the [Sobolev constant](#prop:q-fourier-model-spectral-sobolev).
 
-*(b) Enstrophy bound.* The enstrophy $\Omega(t) = \lVert d_q v(t) \rVert_A^2$ satisfies
-
+1. *(Advection bound.)* $\displaystyle \sum_{m \in F} B(v,v)_m^2 \le S_F\,(E + \Omega)\,\Omega$.
+2. *(Bound for all time.)* Let $\nu > 0$ and let $v(t)$, $t \ge 0$, solve $v_m' = -B(v,v)_m - \nu w_m^2 v_m$ for $m \in F$. Suppose that the advection does no work, $\sum_m v_m B(v,v)_m = 0$ at every time. Then for every $S \ge S_F$ and every $t \ge 0$
 $$
-  \frac{d\Omega}{dt}
-   \leq 
-  \Lambda_q\Omega,
-  \qquad
-  \Lambda_q = \frac{C_q^2E_0}{\nu_q} - \nu_q  <  \infty.
+  \Omega(t) \le \max\Bigl( \Omega(0), \frac{E(0)}{2\nu} \Bigr)
+  \exp\Bigl( \frac{S\,E(0)}{2\nu} + \frac{S\,E(0)}{4\nu^2} \Bigr).
 $$
+3. *(Uniqueness.)* Two such solutions with the same initial value are equal for all $t \ge 0$.
 
-In particular, $\Omega(t) \leq \Omega(0)e^{\Lambda_q t}$ unconditionally for all $t \geq 0$, so the enstrophy remains finite at every finite time.
-
-*(c) Uniqueness.* If $v_1, v_2$ represent two exact solutions with $v_1(0) = v_2(0)$, then $v_1(t) = v_2(t)$ uniformly for all $t \geq 0$.
+With $S = C_q^2$ the bound in item 2 does not depend on the number of modes. Item 1 has the Sobolev norm $E + \Omega$ where the energy $E$ alone [is not enough](#prop:modal-plain-norm-bounds-fail).

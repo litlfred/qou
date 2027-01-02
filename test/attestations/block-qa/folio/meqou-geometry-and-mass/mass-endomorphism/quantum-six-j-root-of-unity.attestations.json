@@ -20,6 +20,23 @@
         },
         "notes": "The narrative proof follows MathlibExt.QuantumSixJ.quantum_sixJ_identities_root: tri_eq_zero and tetZ_eq_zero for the two halves of the bad-face argument, tetZ_up_up, tetZ_up_down, tetZ_down_up, tetZ_down_down and tri_mul_tetZ for what carries over, pentagon_edge_one (sum_pentTerm_one, pentTerm_add_pentTerm) and pentagon_edge_zero for colours one and zero, exists_unit_tetZ and pentagon for the induction step, orthogonality for item 2. The remarks after the statement are tetra_eq_zero_root, qInt_root and qInt_golden.",
         "reviewed_tree": "b6a921ea458c75b373aa287c609ae23df5fc389f"
+      },
+      {
+        "field_hash": {
+          "md": "0358108321db",
+          "ts": "084e8885ffb5",
+          "lean": "a83dc8bb694f",
+          "lean_statement": "992b6ad1690b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/QuantumSixJ/RacahPentagon.lean :: quantum_sixJ_identities_root over {R : Type*} [CommRing R]: truncated pentagon and orthogonality identities hold whenever [r] = 0 and [1]..[r-1] are units of R for colours <= r - 2.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
       }
     ]
   }

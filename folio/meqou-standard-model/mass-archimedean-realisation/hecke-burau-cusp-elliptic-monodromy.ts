@@ -7,6 +7,6 @@ export default proposition({
     validation: "validated",
   },
   title: "At $q^2 = -1$ the Hecke fundamental representation of $B_3$ is the elliptic Picard--Lefschetz monodromy",
-  uses: ["conj:hecke-monodromy-step-two"],
+  uses: ["prop:hecke-monodromy-step-two"],
   proofs: ["prf:hecke-burau-cusp-elliptic-monodromy"],
 });

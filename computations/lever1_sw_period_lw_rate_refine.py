@@ -36,8 +36,8 @@ Audit: docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal
 from pathlib import Path
-from math import sqrt
 
 HERE = Path(__file__).resolve().parent
 for p in (str(HERE / "substrate"), str(HERE)):
@@ -148,11 +148,10 @@ def main() -> int:
     bps = branch_points()
     R = min(abs(b) for b in bps)
     abs_bps_mp = sorted(abs(b) for b in bps)
-    abs_bps = [float(v) for v in abs_bps_mp]
     print("=== lever-1: SW-period ↔ lw fork — quantitative rate refinement (mpmath) ===\n")
     print(f"color-cubic branch points |z| (6 = 3 pairs): "
-          f"{['%.4f' % v for v in abs_bps]}")
-    print(f"R (nearest to 0) = {float(R):.5f}\n")
+          f"{[mp.nstr(v, 5) for v in abs_bps_mp]}")
+    print(f"R (nearest to 0) = {mp.nstr(R, 6)}\n")
 
     # depth-2/SL2 tower
     aD = {2: mp.mpf(1), 3: lw(2), 4: lw(3)}
@@ -162,24 +161,22 @@ def main() -> int:
     print(f"  {'n':>2} {'lw(n-1)':>10} {'lw-ratio':>9} {'(n-½)/R':>9} {'√n':>6} {'depth2-ratio':>13}")
     prev = None
     lw_ratios_mp, d2_ratios_mp, naive_mp = [], [], []
-    lw_ratios, d2_ratios, naive, sqrtn = [], [], [], []
+    sqrtn_mp = []
     for n in range(2, 9):
         l = lw(n - 1)
         rl_mp = l / prev if prev else None
         st_mp = (n - mp.mpf('0.5')) / R
         rd_mp = aD[n] / aD[n - 1] if n > 2 else None
-        rl = float(rl_mp) if rl_mp is not None else float('nan')
-        st = float(st_mp)
-        rd = float(rd_mp) if rd_mp is not None else float('nan')
+        sn_mp = mp.sqrt(n)
         if n > 2:
             lw_ratios_mp.append(rl_mp)
             d2_ratios_mp.append(rd_mp)
             naive_mp.append(st_mp)
-            lw_ratios.append(rl)
-            d2_ratios.append(rd)
-            naive.append(st)
-            sqrtn.append(sqrt(n))
-        print(f"  {n:>2} {float(l):>10.4f} {rl:>9.3f} {st:>9.3f} {sqrt(n):>6.3f} {rd:>13.3f}")
+            sqrtn_mp.append(sn_mp)
+        rl_s = f"{Decimal(mp.nstr(rl_mp, 30)):>9.3f}" if rl_mp is not None else f"{'nan':>9}"
+        st_s = f"{Decimal(mp.nstr(st_mp, 30)):>9.3f}"
+        rd_s = f"{Decimal(mp.nstr(rd_mp, 30)):>13.3f}" if rd_mp is not None else f"{'nan':>13}"
+        print(f"  {n:>2} {Decimal(mp.nstr(l, 30)):>10.4f} {rl_s} {st_s} {Decimal(mp.nstr(sn_mp, 30)):>6.3f} {rd_s}")
         prev = l
 
     # --- the three structural facts ---
@@ -188,15 +185,22 @@ def main() -> int:
     fork_splits = lw_ratios_mp[-1] - d2_ratios_mp[-1] > mp.mpf('0.5')                             # split at large n
     naive_overshoots = naive_mp[-1] / lw_ratios_mp[-1] > 2                                        # ~2.5× at n=8
 
+    lw_r0_d = Decimal(mp.nstr(lw_ratios_mp[0], 30))
+    lw_rlast_d = Decimal(mp.nstr(lw_ratios_mp[-1], 30))
+    d2_rlast_d = Decimal(mp.nstr(d2_ratios_mp[-1], 30))
+    naive_last_d = Decimal(mp.nstr(naive_mp[-1], 30))
+    overshoot_d = Decimal(mp.nstr(naive_mp[-1] / lw_ratios_mp[-1], 30))
+    sqrtn_last_d = Decimal(mp.nstr(sqrtn_mp[-1], 30))
+
     print(f"\n### Findings (scope-(a))")
     print(f"  • FORK RESOLVED (reproduced in-container): lw ratio grows "
-          f"{lw_ratios[0]:.2f}→{lw_ratios[-1]:.2f} (super-exp) while depth-2 → "
-          f"λ₊≈{d2_ratios[-1]:.3f} (constant); they split at n≥5. ⇒ lw/#1765 is the true "
+          f"{lw_r0_d:.2f}→{lw_rlast_d:.2f} (super-exp) while depth-2 → "
+          f"λ₊≈{d2_rlast_d:.3f} (constant); they split at n≥5. ⇒ lw/#1765 is the true "
           f"prolongation, τ-recurrence is the n≤4 effective fit.")
-    print(f"  • NAIVE single-branch rate OVERSHOOTS: (n−½)/R = {naive[-1]:.2f} at n=8 vs true lw "
-          f"ratio {lw_ratios[-1]:.2f} ({naive[-1]/lw_ratios[-1]:.1f}×). The color cubic has 6 "
+    print(f"  • NAIVE single-branch rate OVERSHOOTS: (n−½)/R = {naive_last_d:.2f} at n=8 vs true lw "
+          f"ratio {lw_rlast_d:.2f} ({overshoot_d:.1f}×). The color cubic has 6 "
           f"branch points (3 pairs); the exact rate is the FULL multi-branch residue sum, not the")
-    print(f"    nearest point. The lw ratio tracks the involution-class ~√n ({sqrtn[-1]:.2f} at n=8),")
+    print(f"    nearest point. The lw ratio tracks the involution-class ~√n ({sqrtn_last_d:.2f} at n=8),")
     print(f"    consistent with the q→1 telephone-number limit of lw.")
     print(f"  ⇒ the open geometric piece is sharper than 'derive τ': the exact super-exp a_D^(n)")
     print(f"    kernel (q-Bessel-class / multi-branch residue sum); τ is only its n≤4 shadow.")
@@ -225,12 +229,17 @@ def main() -> int:
         wb.add_assertion(
             name="fork_resolved_naive_rate_overshoots",
             computed=str(int(ok)), expected="1", tolerance=0,
-            source=("lw ratio grows super-exp (%.2f→%.2f) vs depth-2 → λ₊≈%.3f constant (split at "
+            source=(f"lw ratio grows super-exp ({lw_r0_d:.2f}→{lw_rlast_d:.2f}) vs depth-2 → λ₊≈{d2_rlast_d:.3f} constant (split at "
                     "n≥5 ⇒ lw is the true prolongation, τ the n≤4 fit); the naive single-branch "
-                    "(n−½)/R overshoots the true lw ratio %.1f× at n=8 ⇒ the exact geometric rate "
-                    "is the full 6-branch-point residue sum, not the nearest point."
-                    % (lw_ratios[0], lw_ratios[-1], d2_ratios[-1], naive[-1] / lw_ratios[-1])))
-        out = wb.save()
+                    f"(n−½)/R overshoots the true lw ratio {overshoot_d:.1f}× at n=8 ⇒ the exact geometric rate "
+                    "is the full 6-branch-point residue sum, not the nearest point."))
+        out = wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": (
+                "evaluates SW-period vs lw(n) rate fork at proton-pinned "
+                "substrate q0 = Q_50_DIGIT_STR"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

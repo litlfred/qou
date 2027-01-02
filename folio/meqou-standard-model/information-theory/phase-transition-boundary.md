@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} with $N$ particle knots in a region $U$. A **phase transition** occurs at a critical temperature $T_q^{(c)}$. At this temperature, the dominant saddle point of the partition function $Z_q$ jumps discontinuously between topologically distinct sectors of $\mathrm{Conf}(U)$.
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} (with Haar-observable aether $A$ and rigid strand duals) containing $N$ particle knots in a region $U$. A **phase transition** occurs at a critical temperature $T_q^{(c)}$. At this temperature, the dominant saddle point of the partition function $Z_q$ jumps discontinuously between topologically distinct sectors of $\mathrm{Conf}(U)$.
 
 The **$S^3$ boundary action** dictates the critical temperatures. It restricts the :refterm[categorical action]{#meqou-foundations:categorical-action} $\mathfrak{S}_q$ to the Hopf base $S^2$ of the fibration $S^1 \hookrightarrow S^3_q \to S^2$:
 $$

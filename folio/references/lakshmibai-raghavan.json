@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lakshmibai-raghavan",
+  "type": "book",
+  "title": "Standard monomial theory: Invariant theoretic approach",
+  "author": [
+    {
+      "family": "Lakshmibai",
+      "given": "Venkatramani"
+    },
+    {
+      "family": "Raghavan",
+      "given": "Komaranapuram N."
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "ISBN": "978-3-540-76756-5",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 1137.14036): title, authors, publisher, ISBN and year on 2026-12-27. Not ingested into library/. The key carries no year; zbMATH dates the book 2008."
+}

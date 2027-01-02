@@ -141,8 +141,10 @@ theorem quantumDim_primIdem_twoRow
   have hgenN : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1 := fun i hi => by
     have := gen_of_notRootOfUnity hq2 (i : ℤ) (by exact_mod_cast hi.ne')
     rwa [zpow_natCast] at this
-  have hW := SpinSector.ocneanuWeight_twoRow_conventionD q hq0 (GenericParameter.sq_add_one_ne_zero hq2)
-    hgenN hkm
+  have hW := SpinSector.ocneanuWeight_twoRow_conventionD q hq0.isUnit
+    (GenericParameter.sq_add_one_ne_zero hq2).isUnit
+    (fun i hi => (sub_ne_zero.mpr (hgenN i hi).symm).isUnit) hkm
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hW
   rw [markov_primIdem, wD, hshape, ← hcard, ← hW]
   ring
 
@@ -173,8 +175,14 @@ theorem symTrace_primIdem (lam : Nat.Partition (n + 1)) (i : Fin (dim n lam)) :
       = q ^ (-molienContentSum (partitionShape lam))
           / ∏ x ∈ (partitionShape lam).cells,
               QOU.QInteger.qIntBal q (QOU.QBeta.WenzlWeight.hook (partitionShape lam) x) := by
-  rw [← SeminormalRep.molien_eq_symTrace q hq0 hq2 n, wtraceW_primIdem,
-    molienWeight_eq_balanced q hq0 (GenericParameter.sq_ne_one hq2)]
+  have htr : HeckeCoset.symTrace q q⁻¹ n (primIdem q hq0 hq2 n lam i)
+      = SeminormalRep.wtraceW q hq0 hq2 (molienWeight (q ^ 2)) n (primIdem q hq0 hq2 n lam i) := by
+    rw [← SeminormalRep.molien_eq_symTrace q q⁻¹ (mul_inv_cancel₀ hq0)
+      ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2) n]
+    rfl
+  rw [htr, wtraceW_primIdem,
+    molienWeight_eq_balanced q hq0.isUnit (sub_ne_zero.mpr (GenericParameter.sq_ne_one hq2)).isUnit,
+    QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv]
 
 /-- **The hook formula is the symmetrising trace's weight, up to `q^{−κ}`.**
 `[n+1]_q! · τ₀(e_{λ,i}) = q^{−κ(λ)} · [n+1]_q! / ∏_{x ∈ λ} [h(x)]_q`. -/

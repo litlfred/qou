@@ -171,7 +171,11 @@ witness = {
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+mpmath")
+WitnessBuilder.stamp_staleness_metadata(
+    witness, script_path=__file__, engine="sympy+mpmath",
+    q0_anchor="independent",
+    q0_anchor_reason="Symbolic toroidal Legendre identity tested at generic q = 1.11 (explicitly not the substrate q0 pin).",
+)
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "toroidal-level-selection-hopf-probe.witness.json")
 atomic_write_json(out, witness, indent=2, ensure_ascii=False)

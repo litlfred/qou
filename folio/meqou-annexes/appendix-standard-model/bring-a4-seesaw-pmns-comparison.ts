@@ -9,7 +9,7 @@ export default remark({
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "prop:even-strand-generation",
     "rem:lepton-word-gauge-ledger",
-    "conj:majorana-condensate-scale",
+    "def:majorana-condensate-scale",
   ],
   cites: [
     "minkowski1977",
@@ -52,6 +52,11 @@ export default remark({
       date: "2026-12-18",
       body:
         "Arm C3 demoted (owner card 2026-12-18): it is King's 2012 tri-bimaximal-Cabibbo pattern, listed because it is closest to the data, not a Georgi-Jarlskog derivation (GJ gives theta12^e = theta_C/3, Antusch-Maurer 2011). TBM is a reference frame here, not an A4 prediction (Lam 2008). Old wording in fsh-guts retired-wording/2026-12-18-pmns-tm2-restatement; audit docs/audits/2026-12-18-sm-conditional-pmns.md.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "All eight even seesaw exponents are listed; 14 was kept because it comes closest, and all eight miss. Table: computations/standard_model/every-version-quark-seesaw-kaon.witness.json. Note: docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md.",
     },
   ],
 });

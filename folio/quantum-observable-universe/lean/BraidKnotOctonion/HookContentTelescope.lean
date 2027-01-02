@@ -73,9 +73,10 @@ local notation "F" => FractionRing ℤ[X][X]
 /-- At `X = Q^r` the two-variable product is the level-`r` principal specialisation. -/
 theorem hookContent_pow {Q : F} (hQ : Q ≠ 0) (r : ℕ) (ν : YoungDiagram) :
     hookContent (Q ^ r) Q ν = schurPrincipal r Q ν := by
-  rw [schurPrincipal_def, nPart, ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
+  rw [schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]), nPart,
+    ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
   refine prod_congr rfl fun x _ => ?_
-  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
+  rw [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
   congr 1
   rw [mul_sub, mul_one, QOU.QBeta.WenzlWeight.content, ← zpow_natCast Q x.1, ← zpow_add₀ hQ,
     ← pow_add, ← zpow_natCast Q (r + x.2)]
@@ -112,9 +113,11 @@ theorem sum_dim_hookContent_of_generic {Q : F} (hQ0 : Q ≠ 0)
       intro h0
       rw [h0, mul_zero, sub_eq_zero] at hs
       exact hgen ((r + 1 : ℕ) : ℤ) (by omega) (by rw [zpow_natCast]; exact hs.symm)
+    have hgenU : ∀ m : ℕ, 0 < m → IsUnit (1 - Q ^ m) := fun m hm =>
+      (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (m : ℤ) (by exact_mod_cast hm.ne')))).isUnit
     rw [heval]
     simp only [hookContent_pow hQ0]
-    rw [sum_dim_schurPrincipal Q hQ0 hgen hbr hQ1 n, ← mul_pow, ← hs, sub_self]
+    rw [sum_dim_schurPrincipal Q hQ0.isUnit hgenU hbr.isUnit n, ← mul_pow, ← hs, sub_self]
   have := heval X
   rw [hP, eval_zero] at this
   exact (sub_eq_zero.1 this.symm)

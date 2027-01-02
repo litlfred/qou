@@ -103,6 +103,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:tl-loop-weight-cocycle (.md, prf:tl-loop-weight-cocycle, and HeckeTemperleyLieb/TLLoopWeightBlocks.lean): QOU.HeckeTemperleyLieb.TLLoopWeightBlocks.loop_weight_class proves both claims (0 sorry): (1) Hochschild 2-cocycle identity φ(a, bc) - φ(ab, c) = a φ(b, c) - φ(a, b) c over every [CommRing K], loop weight δ, and composable triple in the Temperley-Lieb category, and (2) non-triviality (non-coboundary) of φ restricted to any non-semisimple block β End(n) over a field K with n! ≠ 0, δ ≠ 0, and δ^2 ≠ 4."
+      },
+      {
+        "field_hash": {
+          "md": "4041e564d33a",
+          "ts": "566c54545500",
+          "lean": "e38f3a460e7e",
+          "lean_statement": "844a569d0218"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

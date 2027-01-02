@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-lamb-shift-and-rydberg",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-lamb-shift-and-rydberg",
+  "kind": "prose",
+  "title": "The Lamb shift and the Rydberg constant",
+  "cites": [
+    "references/codata2022"
+  ],
+  "text": "smc-lamb-shift-and-rydberg.md",
+  "provenance": "authored"
+}

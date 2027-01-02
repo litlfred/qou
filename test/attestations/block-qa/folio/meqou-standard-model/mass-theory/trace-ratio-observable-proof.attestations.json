@@ -521,6 +521,20 @@
         "reviewed_at": "2026-12-07T18:35:05Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "The exact content matches: trace_ratio_observable (telescoping given agreement beyond p) and the new trace_ratio_observable_of_local in the sibling .lean (verified exit 0, sorry-free), which derives the agreement for i > p from locality of the generator volume in the types of nucleons j >= i and a decay changing nucleon p only, as the narrative argues. The |M_q|^2 identification is a postulate in both statement and proof and has nothing to formalise."
+      },
+      {
+        "field_hash": {
+          "md": "c2448ad33fbb",
+          "ts": "1d483fd2feab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

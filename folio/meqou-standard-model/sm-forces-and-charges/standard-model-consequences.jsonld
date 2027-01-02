@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-standard-model-consequences",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:standard-model-consequences",
+  "kind": "remark",
+  "title": "What the axioms give at once",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/cor-sm-flavour-weight",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/def-elementary-strand"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "tags": [
+    "axioms",
+    "generation",
+    "identification"
+  ],
+  "text": "standard-model-consequences.md",
+  "provenance": "authored"
+}

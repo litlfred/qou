@@ -466,6 +466,20 @@
         "severity": "minor",
         "evidence": "Full read of the four-paragraph section intro. Checked each paragraph for the ten constructions; the section-contents enumerations (algebraic/vacuous primality; LP -> operator selection -> dual stability; SDP -> feasibility -> MISDP -> Picard-Lefschetz) are substantive deliverable lists, not reflex triples, and the closing 'Finally, ...' sentence is a contents item rather than an aphorism. The sentence 'The Frobenius reciprocity statement is central: every subsequent observable is ...' announced the claim's importance instead of stating it; 'is central' is an unqualified strength claim, and the colon construction made the announcement carry the sentence.",
         "notes": "FIX APPLIED: 'The Frobenius reciprocity statement is central: every subsequent observable is a $G^{-1}$-weighted dual pairing against the active set identified by the LP.' -> 'By Frobenius reciprocity, every subsequent observable is a $G^{-1}$-weighted dual pairing against the active set identified by the LP.' Content preserved; only the announcement removed. NOTE: this block writes the Q-value as \\mathfrak{Q}_\\beta while its sibling sec:garside-gram-intro writes \\mathcal{Q}_q; worth an ontologist pass."
+      },
+      {
+        "field_hash": {
+          "md": "39c7b064cbbb",
+          "ts": "d44aba4d0b2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Earlier 'central' overclaim already removed; replaced spaced em-dashes and 'cosmological hyper-stability' in Molien paragraph with parenthetical baryon-suppression phrasing."
       }
     ],
     "trap-nonspeakable": [

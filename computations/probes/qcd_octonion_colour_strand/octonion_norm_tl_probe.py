@@ -16,6 +16,13 @@ Q at q = 1 (classical Im O), the structure behind that:
      eps_{abc} is the (1^3) block and lies in D's radical.
 Exact rationals (fractions.Fraction / sympy Rational); no floats.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, os, itertools
 from fractions import Fraction as Fr
 import sympy as sp
@@ -152,5 +159,5 @@ out = {"scriptFile": "computations/probes/qcd_octonion_colour_strand/octonion_no
        "u_roots": [str(x) for x in ur],
        "checks": CHECKS}
 here = os.path.dirname(os.path.abspath(__file__))
-json.dump(out, open(os.path.join(here, "octonion-norm-tl.witness.json"), "w"), indent=1)
+json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), open(os.path.join(here, "octonion-norm-tl.witness.json"), "w"), indent=1)
 print(sum(c["pass"] for c in CHECKS), "/", len(CHECKS))

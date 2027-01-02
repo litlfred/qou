@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T05:20:31.069641+00:00",
-  "commitSha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+  "computedAt": "2027-01-02T19:05:28.376506+00:00",
+  "commitSha": "0036bcd169bffcae8c00e494c13912d4ebd0f9ec",
   "assertions": [
     {
       "name": "tl3_h3_aw3_and_takemura_q_heun_bijection_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 7,
   "computation": "pachner-2-3-regge-cocycle",
   "scriptFile": "pachner_2_3_regge_cocycle_probe.py",
   "scriptHash": "3ccff3fdacfe",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "728e98e3b834d412637fb51c6af3956d6a967ca9",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

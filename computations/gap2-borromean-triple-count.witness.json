@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T12:58:50.268186+00:00",
-  "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T04:56:08.618279+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "three_clique_overshoots_irreducible_needed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 4,
   "computation": "gap2-borromean-triple-count",
   "scriptFile": "gap2_borromean_triple_count.py",
-  "scriptHash": "235c39f4a6c2",
-  "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
+  "scriptHash": "38b3018a5f72",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -113,5 +116,7 @@
         "ratio_plus4": "1.26221037711818980951017334515194515175806128242766313810096"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Combinatorial Borromean triple counts, Coulomb energy, and AME2020 binding ratios; independent of q0."
 }

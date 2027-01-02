@@ -18,7 +18,7 @@ and its gradient is the edge cochain $Q_B - Q_A$. No volume, density per unit vo
 
 *(e)* Let $\kappa_{AB} = N_{AB}$ be the multiplicities of $- \otimes X$ on the simple objects of a tensor category, and let $a_A = d_A$ be quantum dimensions, so that $\sum_B N_{AB}\, d_B = d_X\, d_A$. Then $Q_A(d) = \deg(A) - d_X$ with $\deg(A) = \sum_B N_{AB}$.
 
-*(f)* For the simple objects $V_0, V_1, \dots$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $X = V_1$, whose fusion graph and quantum dimensions are given by the Clebsch–Gordan rule, every $V_n$ with $n \geq 1$ has $Q_n = 2 - [2]_q = -(q^{1/2} - q^{-1/2})^2$, and $Q_0 = 1 - [2]_q$. The gradient vanishes between bulk vertices and is nonzero only at $V_0$.
+*(f)* For the simple objects $V_0, V_1, \dots$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $X = V_1$, whose fusion graph and quantum dimensions are given by the Clebsch–Gordan rule, every $V_n$ with $n \geq 1$ has $Q_n = 2 - [2]_q = -(q - 2 + q^{-1})$, and $Q_0 = 1 - [2]_q$. The gradient vanishes between bulk vertices and is nonzero only at $V_0$.
 
 *(g)* Let $\kappa_{vv} = 0$, $D_v = \sum_C \kappa_{vC} \neq 0$ and $(\Delta a)_v = 0$. Eliminate $v$ by the star–mesh step of [the reduction proposition](#meqou-foundations:prop:kron-reduction), with new weights $\kappa'_{AB} = \kappa_{AB} + \kappa_{Av}\kappa_{vB}/D_v$ on $V \setminus \{v\}$. Then $Q'_A(a) = Q_A(a)$ for every $A \neq v$.
 

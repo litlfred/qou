@@ -1,7 +1,7 @@
 {
   "computation": "beta-decay-matrix",
   "description": "Beta decay as matrix-valued polynomial in q",
-  "timestamp": "2026-12-25T14:41:46.209024+00:00",
+  "timestamp": "2027-01-02T00:40:58.574070+00:00",
   "parameters": {
     "q": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "q0Anchor": "proton",
@@ -117,11 +117,11 @@
     }
   },
   "scriptFile": "beta-decay-matrix.py",
-  "scriptHash": "d9e8e49b2d4c",
-  "scriptCommitSha": "22aa8221c904a8dada8337380c0ca3218dc21272",
-  "commitSha": "0627434635e0b4f28aa463233dd3e89c61479511",
+  "scriptHash": "8fcc22a52b83",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "engine": "python",
-  "computedAt": "2026-12-25T14:41:46.403929+00:00",
+  "computedAt": "2027-01-02T00:40:58.608197+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

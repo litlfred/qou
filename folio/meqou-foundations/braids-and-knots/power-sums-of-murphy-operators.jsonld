@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-power-sums-of-murphy-operators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:power-sums-of-murphy-operators",
+  "kind": "proposition",
+  "title": "Power sums of the Murphy operators in the Homfly skein",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus",
+    "papers/meqou-foundations/blocks/prop-hadji-morton-basis"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-power-sums-of-murphy-operators"
+  ],
+  "cites": [
+    "references/morton-2001-skein-murphy"
+  ],
+  "tags": [
+    "homfly",
+    "murphy-operators",
+    "hecke-algebra",
+    "power-sums"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.morton_powerSum_skein_exists",
+  "text": "power-sums-of-murphy-operators.md",
+  "provenance": "authored"
+}

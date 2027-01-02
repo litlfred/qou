@@ -1,0 +1,5 @@
+volume required by each law, relative to Vol(4_1), minus 1
+  muon law   -2.111e-07 +- 2.2e-08
+  proton law +7.301e-11 +- 4.7e-10
+  difference 2.112e-07, 9.5 sigma
+share c of the muon correction that the proton can feel: -0.0003 +- 0.0022

@@ -32,7 +32,7 @@ The last is not a genericity fact at all — it is the shape bound that keeps `�
 
 ## Base ring (§7c)
 
-Generic `[Field F]`; `colLen_zero_addCell_le` is pure combinatorics.  No ordering, no `ℝ`.
+Generic `[CommRing F]`; `colLen_zero_addCell_le` is pure combinatorics.  No ordering, no `ℝ`.
 
 LaTeX label: `lem:branching-genericity`
 -/
@@ -41,69 +41,99 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.Mathlib.SYTBeta
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- **The primitive.**  At a non-root-of-unity `Q`, `1 − Qⁿ` vanishes only at `n = 0`. -/
-theorem one_sub_pow_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {n : ℕ} (hn : n ≠ 0) :
-    (1 : F) - Q ^ n ≠ 0 := by
-  intro h
-  have h1 : (Q : F) ^ n = 1 := by linear_combination -h
-  refine hgen (n : ℤ) (by exact_mod_cast hn) ?_
-  rw [zpow_natCast]
-  exact h1
+/-- **The primitive.**  Under `hgen`, `1 − Qⁿ` is a unit for every `n ≠ 0`. -/
+theorem one_sub_pow_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    {n : ℕ} (hn : n ≠ 0) : IsUnit ((1 : F) - Q ^ n) :=
+  hgen n (Nat.pos_of_ne_zero hn)
 
-theorem descFactF_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (m : ℕ) :
-    descFactF (fun n => 1 - Q ^ n) m ≠ 0 := by
+/-- **The primitive (nonzero form).**  In a nontrivial ring, `1 − Qⁿ ≠ 0` for `n ≠ 0`. -/
+theorem one_sub_pow_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    {n : ℕ} (hn : n ≠ 0) : (1 : F) - Q ^ n ≠ 0 :=
+  (one_sub_pow_isUnit hgen hn).ne_zero
+
+private theorem isUnit_finset_prod {ι : Type*} (s : Finset ι) (f : ι → F)
+    (hf : ∀ i ∈ s, IsUnit (f i)) : IsUnit (∏ i ∈ s, f i) :=
+  Finset.prod_induction f (fun x => IsUnit x) (fun _ _ ha hb => ha.mul hb) isUnit_one hf
+
+theorem descFactF_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (m : ℕ) :
+    IsUnit (descFactF (fun n => 1 - Q ^ n) m) := by
   rw [descFactF]
-  refine Finset.prod_ne_zero_iff.mpr fun j hj => ?_
-  rw [Finset.mem_range] at hj
-  exact one_sub_pow_ne_zero hgen (by omega)
+  exact isUnit_finset_prod _ _ fun j hj => one_sub_pow_isUnit hgen (by rw [Finset.mem_range] at hj; omega)
 
-theorem levelConst_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (r : ℕ) :
-    levelConst Q r ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun _ _ => descFactF_ne_zero hgen _
+theorem descFactF_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    (m : ℕ) : descFactF (fun n => 1 - Q ^ n) m ≠ 0 :=
+  (descFactF_isUnit hgen m).ne_zero
 
-theorem rowColProd_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r a : ℕ}
-    (ha : a < r) (μ : YoungDiagram) : rowColProd Q r a μ ≠ 0 := by
+theorem levelConst_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (r : ℕ) :
+    IsUnit (levelConst Q r) :=
+  isUnit_finset_prod _ _ fun _ _ => descFactF_isUnit hgen _
+
+theorem levelConst_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    (r : ℕ) : levelConst Q r ≠ 0 :=
+  (levelConst_isUnit hgen r).ne_zero
+
+theorem rowColProd_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r a : ℕ}
+    (ha : a < r) (μ : YoungDiagram) : IsUnit (rowColProd Q r a μ) := by
   rw [rowColProd]
-  refine mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun j hj => ?_)
-    (Finset.prod_ne_zero_iff.mpr fun i hi => ?_)
+  refine (isUnit_finset_prod _ _ fun j hj => ?_).mul (isUnit_finset_prod _ _ fun i hi => ?_)
   · rw [Finset.mem_Ico] at hj
-    exact one_sub_pow_ne_zero hgen
+    exact one_sub_pow_isUnit hgen
       (by have := betaR_lt (μ := μ) (r := r) (by omega : a < j) hj.2; omega)
   · rw [Finset.mem_range] at hi
-    exact one_sub_pow_ne_zero hgen
+    exact one_sub_pow_isUnit hgen
       (by have := betaR_lt (μ := μ) (r := r) hi ha; omega)
 
-theorem hookProd_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (μ : YoungDiagram) :
-    (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun c hc =>
-    one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)
+theorem rowColProd_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    {r a : ℕ} (ha : a < r) (μ : YoungDiagram) : rowColProd Q r a μ ≠ 0 :=
+  (rowColProd_isUnit hgen ha μ).ne_zero
 
-/-- **The nodes are distinct.**  `β` is strictly decreasing, and at a non-root-of-unity `Q` distinct
-exponents give distinct powers. -/
-theorem betaR_pow_injOn {Q : F} (hQ : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1)
-    (r : ℕ) (μ : YoungDiagram) :
+theorem hookProd_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (μ : YoungDiagram) :
+    IsUnit (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) :=
+  isUnit_finset_prod _ _ fun c hc =>
+    one_sub_pow_isUnit hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)
+
+theorem hookProd_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    (μ : YoungDiagram) :
+    (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c)) ≠ 0 :=
+  (hookProd_isUnit hgen μ).ne_zero
+
+/-- **Distinct exponents give unit differences of powers.** -/
+theorem pow_sub_pow_isUnit {Q : F} (hQ : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {m n : ℕ} (hmn : m ≠ n) :
+    IsUnit (Q ^ m - Q ^ n) := by
+  rcases Nat.lt_or_ge m n with h | h
+  · have hfac : Q ^ m - Q ^ n = Q ^ m * (1 - Q ^ (n - m)) := by
+      rw [mul_sub, mul_one, ← pow_add, Nat.add_sub_cancel' h.le]
+    rw [hfac]
+    exact (hQ.pow m).mul (one_sub_pow_isUnit hgen (by omega))
+  · have hlt : n < m := by omega
+    have hfac : Q ^ m - Q ^ n = -(Q ^ n * (1 - Q ^ (m - n))) := by
+      rw [mul_sub, mul_one, ← pow_add, Nat.add_sub_cancel' hlt.le, neg_sub]
+    rw [hfac]
+    exact ((hQ.pow n).mul (one_sub_pow_isUnit hgen (by omega))).neg
+
+/-- **The node differences are units** on `range r`. -/
+theorem betaR_pow_sub_isUnit {Q : F} (hQ : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (r : ℕ) (μ : YoungDiagram) :
+    ∀ i ∈ Finset.range r, ∀ j ∈ Finset.range r, i ≠ j →
+      IsUnit (Q ^ betaR r μ i - Q ^ betaR r μ j) := by
+  intro i hi j hj hij
+  rw [Finset.mem_range] at hi hj
+  refine pow_sub_pow_isUnit hQ hgen ?_
+  rcases lt_or_gt_of_ne hij with h | h
+  · exact (betaR_lt (μ := μ) h hj).ne'
+  · exact (betaR_lt (μ := μ) h hi).ne
+
+/-- **The nodes are distinct** (in a nontrivial ring). -/
+theorem betaR_pow_injOn [Nontrivial F] {Q : F} (hQ : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (r : ℕ) (μ : YoungDiagram) :
     Set.InjOn (fun i => Q ^ betaR r μ i) (Finset.range r) := by
-  have key : ∀ i j : ℕ, i < j → j < r → (Q : F) ^ betaR r μ i ≠ Q ^ betaR r μ j := by
-    intro i j hij hj hEq
-    have hlt : betaR r μ j < betaR r μ i := betaR_lt hij hj
-    have hfac : (Q : F) ^ betaR r μ i = Q ^ betaR r μ j * Q ^ (betaR r μ i - betaR r μ j) := by
-      rw [← pow_add]; congr 1; omega
-    rw [hfac] at hEq
-    have hQj : (Q : F) ^ betaR r μ j ≠ 0 := pow_ne_zero _ hQ
-    have hone : (Q : F) ^ (betaR r μ i - betaR r μ j) = 1 := by
-      refine mul_left_cancel₀ hQj ?_
-      rw [mul_one]
-      exact hEq
-    exact one_sub_pow_ne_zero hgen (n := betaR r μ i - betaR r μ j) (by omega)
-      (by rw [hone, sub_self])
   intro i hi j hj hEq
-  simp only [Finset.coe_range, Set.mem_Iio] at hi hj
-  rcases Nat.lt_trichotomy i j with h | h | h
-  · exact absurd hEq (key i j h hj)
-  · exact h
-  · exact absurd hEq.symm (key j i h hi)
+  by_contra hij
+  have hu := betaR_pow_sub_isUnit hQ hgen r μ i hi j hj hij
+  exact hu.ne_zero (sub_eq_zero.mpr hEq)
 
 /-- **Adding a box does not raise the row count past `max(colLen 0, a+1)`.** -/
 theorem colLen_zero_addCell_le {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAddableCell μ s) :
@@ -168,33 +198,50 @@ above.
 The summand is total (`addCellOrSelf` guarded by the decidable `IsAddableCell`) rather than indexed
 by addability proofs, which is what `qratio_prod_eq_zero_of_not_addable` buys: on a row that cannot
 take a box the `q`-ratio is already zero, so the guarded sum and a sum over addable rows agree. -/
-theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} {μ : YoungDiagram} (hrμ : μ.colLen 0 ≤ r) :
+theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} {μ : YoungDiagram} (hrμ : μ.colLen 0 ≤ r) :
     (∑ a ∈ Finset.range r,
         (if IsAddableCell μ (a, μ.rowLen a) then
           QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0))
       = (∑ k ∈ Finset.range r, Q ^ k) * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
-  have hkey := LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling
+  have hQ1 : IsUnit (Q - 1) := isUnit_sub_one_of_gen hgen
+  have hkey := LagrangeCoeffSum.sum_prod_qratio_ring
     (s := Finset.range r) (v := fun i => Q ^ betaR r μ i)
-    (betaR_pow_injOn hQ0 hgen r μ) (fun i _ => pow_ne_zero _ hQ0) hQ0 hQ1
-    (fun a => if IsAddableCell μ (a, μ.rowLen a) then
-      QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0)
-    (QOU.QBeta.WenzlWeight.schurPrincipal r Q μ) ?_
-  · rwa [Finset.card_range] at hkey
-  · intro a hi
+    (betaR_pow_sub_isUnit hQ0 hgen r μ) (fun i _ => hQ0.pow _) hQ0 hQ1
+  rw [Finset.card_range] at hkey
+  have hterm : ∀ a ∈ Finset.range r,
+      (if IsAddableCell μ (a, μ.rowLen a) then
+        QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0)
+        = (∏ j ∈ (Finset.range r).erase a, (Q * Q ^ betaR r μ a - Q ^ betaR r μ j))
+            * Ring.inverse (∏ j ∈ (Finset.range r).erase a, (Q ^ betaR r μ a - Q ^ betaR r μ j))
+            * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
+    intro a hi
     rw [Finset.mem_range] at hi
-    try dsimp only
     by_cases hadd : IsAddableCell μ (a, μ.rowLen a)
     · rw [if_pos hadd, addCellOrSelf_of hadd]
       have hrν : (addCell μ (a, μ.rowLen a) hadd).colLen 0 ≤ r :=
         le_trans (colLen_zero_addCell_le hadd) (by simp only [max_le_iff]; omega)
-      exact schurPrincipal_addCell_eq Q hQ0 hadd hi hrμ hrν
-        (hookProd_ne_zero hgen μ) (hookProd_ne_zero hgen _)
-        (levelConst_ne_zero hgen r) (rowColProd_ne_zero hgen hi μ)
+      have hadd_eq := schurPrincipal_addCell_eq Q hQ0 hadd hi hrμ hrν
+        (fun c hc => one_sub_pow_isUnit hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega))
+        (fun c hc => one_sub_pow_isUnit hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega))
+        (levelConst_isUnit hgen r)
+        (fun j hj => one_sub_pow_isUnit hgen (by
+          dsimp only at hj ⊢
+          rw [Finset.mem_Ico] at hj
+          have := betaR_lt (μ := μ) (r := r) (by omega : a < j) hj.2; omega))
+        (fun j hj => one_sub_pow_isUnit hgen (by
+          dsimp only at hj ⊢
+          rw [Finset.mem_range] at hj
+          have := betaR_lt (μ := μ) (r := r) hj hi; omega))
+      rw [hadd_eq]
+      congr 1
+      rw [Finset.prod_mul_distrib]
+      congr 1
+      exact (QOU.QInteger.inverse_prod _ _).symm
     · rw [if_neg hadd]
       obtain ⟨hpos, heq⟩ := not_isAddableCell_rowEnd μ hadd
-      rw [Finset.prod_div_distrib, qratio_prod_eq_zero_of_not_addable Q hpos hi heq,
-        zero_div, zero_mul]
+      rw [qratio_prod_eq_zero_of_not_addable Q hpos hi heq, zero_mul, zero_mul]
+  rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, hkey]
 
 theorem card_addCell {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAddableCell μ s) :
     (addCell μ s hs).cells.card = μ.cells.card + 1 := by
@@ -206,13 +253,11 @@ theorem card_addCell {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAddableCell μ
 
 /-- **Branching for the normalised weight**: `∑_{a<r} w_{μ + □ at row a} = w_μ`.
 
-The normalisation `w_μ = s_μ / [r]_Q^{|μ|}` is chosen so that the `[r]_Q` produced by
-`sum_schurPrincipal_addCellOrSelf` is exactly absorbed by the one extra cell each summand carries.
-This is the "weights are consistent under restriction" half of "these are the Ocneanu weights" —
-`MarkovNormalisation.ocneanuWeight_addable_sum` at `r = 2`, now at every level. -/
-theorem sum_wenzlWeight_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} {μ : YoungDiagram} (hrμ : μ.colLen 0 ≤ r)
-    (hbr : levelBracket r Q ≠ 0) :
+The normalisation `w_μ = s_μ · ([r]_Q^{|μ|})⁻¹` is chosen so that the `[r]_Q` produced by
+`sum_schurPrincipal_addCellOrSelf` is exactly absorbed by the one extra cell each summand carries. -/
+theorem sum_wenzlWeight_addCellOrSelf (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} {μ : YoungDiagram} (hrμ : μ.colLen 0 ≤ r)
+    (hbr : IsUnit (levelBracket r Q)) :
     (∑ a ∈ Finset.range r,
         (if IsAddableCell μ (a, μ.rowLen a) then
           wenzlWeight r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0))
@@ -222,35 +267,29 @@ theorem sum_wenzlWeight_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
           wenzlWeight r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0)
         = (if IsAddableCell μ (a, μ.rowLen a) then
             QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0)
-          / levelBracket r Q ^ (μ.cells.card + 1) := by
+          * Ring.inverse (levelBracket r Q ^ (μ.cells.card + 1)) := by
     intro a _
     by_cases h : IsAddableCell μ (a, μ.rowLen a)
     · rw [if_pos h, if_pos h, wenzlWeight, addCellOrSelf_of h, card_addCell h]
-    · rw [if_neg h, if_neg h, zero_div]
-  rw [Finset.sum_congr rfl hrw, ← Finset.sum_div,
-    sum_schurPrincipal_addCellOrSelf Q hQ0 hQ1 hgen hrμ,
+    · rw [if_neg h, if_neg h, zero_mul]
+  rw [Finset.sum_congr rfl hrw, ← Finset.sum_mul,
+    sum_schurPrincipal_addCellOrSelf Q hQ0 hgen hrμ,
     show (∑ k ∈ Finset.range r, Q ^ k) = levelBracket r Q from rfl, wenzlWeight, pow_succ,
-    mul_comm (levelBracket r Q ^ _) (levelBracket r Q), ← div_div, mul_div_cancel_left₀ _ hbr]
+    Ring.mul_inverse_rev]
+  have ebr := Ring.mul_inverse_cancel _ hbr
+  linear_combination (QOU.QBeta.WenzlWeight.schurPrincipal r Q μ
+    * Ring.inverse (levelBracket r Q ^ μ.cells.card)) * ebr
 
-/-- **The one addable cell the `range r` sum omits carries weight zero.**
-
-A diagram with exactly `r` rows has an addable cell at row `r` — start a new row — and
-`sum_wenzlWeight_addCellOrSelf` sums only over rows `< r`, so that cell is missing from it.  It
-contributes nothing: the resulting diagram has `r + 1` rows, and `wenzlWeight_eq_zero_iff` kills it.
-
-This is what makes the guarded `range r` sum agree with a sum over the addable cells of `μ`, which
-is the indexing `MarkovNormalisation`'s `(λ, corner) ↔ (ν, addable)` reindexing uses.  Stated for any
-row `a ≥ r`, since none of them can appear in the sum either. -/
-theorem wenzlWeight_addCell_beyond_eq_zero {Q : F} {r a : ℕ} {μ : YoungDiagram} (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hbr : levelBracket r Q ≠ 0)
+/-- **The one addable cell the `range r` sum omits carries weight zero** (over any commutative ring). -/
+theorem wenzlWeight_addCell_beyond_eq_zero {Q : F} {r a : ℕ} {μ : YoungDiagram}
     (hra : r ≤ a) (hs : IsAddableCell μ (a, μ.rowLen a)) :
     wenzlWeight r Q (addCell μ (a, μ.rowLen a) hs) = 0 := by
-  refine (wenzlWeight_eq_zero_iff hQ0 hgen hbr _).mpr ?_
-  · have hmem : ((a, μ.rowLen a) : ℕ × ℕ) ∈ addCell μ (a, μ.rowLen a) hs :=
-      (mem_addCell μ _ _ hs).mpr (Or.inl rfl)
-    have hcol : a < (addCell μ (a, μ.rowLen a) hs).colLen 0 :=
-      mem_iff_lt_colLen.mp
-        ((addCell μ (a, μ.rowLen a) hs).up_left_mem (le_refl a) (Nat.zero_le _) hmem)
-    omega
+  refine wenzlWeight_eq_zero_of_lt_colLen Q ?_
+  have hmem : ((a, μ.rowLen a) : ℕ × ℕ) ∈ addCell μ (a, μ.rowLen a) hs :=
+    (mem_addCell μ _ _ hs).mpr (Or.inl rfl)
+  have hcol : a < (addCell μ (a, μ.rowLen a) hs).colLen 0 :=
+    mem_iff_lt_colLen.mp
+      ((addCell μ (a, μ.rowLen a) hs).up_left_mem (le_refl a) (Nat.zero_le _) hmem)
+  omega
 
 end QOU.SchurWeyl

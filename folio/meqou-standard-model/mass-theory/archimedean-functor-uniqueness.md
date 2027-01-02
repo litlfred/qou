@@ -20,10 +20,8 @@ $z \in \mathbb{C} \setminus \{0,1\}$, where:*
 
 - *(C1) The aether's mass-formula state sum is pentagon-coherent:
    $\tau_{\text{arch}}$ is a continuous, antisymmetric, real-valued
-   functional on $B(\mathbb{C})$, so that $f(z)=\tau_{\text{arch}}([z])$ is continuous on $\mathbb{C}\setminus\{0,1\}$, satisfies $f(z^{-1})=-f(z)$ and $f(\bar z)=-f(z)$, and satisfies the five-term relation below — the structural content provided by
-   the cosimplicial / :refterm[Yekutieli triple]{#meqou-foundations:yekutieli-triple} machinery
-   ([Cosimplicial crossed groupoid](#meqou-foundations:conj:cosimplicial-crossed-groupoid))
-   together with the [archimedean limit](#thm:dilogarithm-archimedean-limit).*
+   functional on the pre-Bloch group $\mathcal{P}(\mathbb{C})$, which contains $B(\mathbb{C})$, so that $f(z)=\tau_{\text{arch}}([z])$ is continuous on $\mathbb{C}\setminus\{0,1\}$, satisfies $f(z^{-1})=-f(z)$ and $f(\bar z)=-f(z)$, and satisfies the five-term relation below. This is a hypothesis. The [cosimplicial crossed groupoid](#meqou-foundations:prop:cosimplicial-crossed-groupoid)
+   of the tower contains no five-term relation and does not give it.*
 - *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,
    `bloch2000`]: any continuous antisymmetric pentagon-coherent
    real-valued function on $\mathbb{C} \setminus \{0,1\}$ is a
@@ -44,4 +42,4 @@ $$
 (Suslin's orientation \cite{suslin1991}. The order of the last two arguments matters: with them swapped the relation fails for $D$, for example at $x=0.3+0.7i$, $y=-0.4+0.2i$.)
 
 > **Proposition (conditional on (C1)).**
-> The archimedean limit is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance `QOU.Archimedean.blochSuslinRigidity_blochD` for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It rests on the open [cosimplicial crossed groupoid](#meqou-foundations:conj:cosimplicial-crossed-groupoid) conjecture, so the statement is a conditional proposition.
+> The [archimedean limit](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit) of the quantum dilogarithm is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance `QOU.Archimedean.blochSuslinRigidity_blochD` for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It is not proved, so the statement is a conditional proposition.

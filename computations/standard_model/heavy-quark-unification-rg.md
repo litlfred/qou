@@ -29,7 +29,7 @@
 | `M_R` (`k = 14` desert) | `4.9430679` | `18.17040%` | `1.3123211` | `3.088855%` | `121.16201` | `5.1706899` |
 | `Lambda_EWB` (full desert) | `5.5478700` | `32.62897%` | `1.3380641` | `5.111084%` | `139.93068` | `5.9716584` |
 
-The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage (`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display). Sections 1–2 are a legacy display at the retired `alpha_s` threshold seeds `(3/4, 12/5) m_tau(q_0)`, kept for downstream consumers of this witness.
+The five rows above are every computed boundary rung, with SM-only running from the boundary and no left–right stage. The `Lambda_EWB` row is the rung premise P2 gives (`y_b = y_tau` at `M_U`) and is the value point; the other four are listed only. The former window `k in [6, 8]` (F19) was a selection by miss among these rungs and is no longer used (`CharmBottomWindowOverSMModel.window_free_over_model`); `k_R = 14` is F2. Sections 1–2 are a display at the retired `alpha_s` threshold seeds `(3/4, 12/5) m_tau(q_0)`, kept for downstream consumers of this witness.
 
 ## 2b. Self-Consistent `alpha_s` Thresholds (owner card 2026-12-26, `selected = none`)
 

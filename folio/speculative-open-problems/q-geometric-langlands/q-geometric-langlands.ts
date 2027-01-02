@@ -47,6 +47,21 @@ export default chapter({
       ],
     }),
 
+    // ── D_q-modules on Bun_G ─────────────────────────────────────────
+    section({
+      title: "$\\mathcal{D}_q$-modules on $\\mathrm{Bun}_G$",
+      label: "sec:dq-modules-bun-g",
+      blocks: [
+        "dq-modules-intro",
+        "dq-module-bun-g",
+        "dq-module-support",
+        "dq-module-support-proof",
+        "dq-module-consequences",
+        "q-gl-torus-case",
+        "q-gl-torus-case-proof",
+      ],
+    }),
+
     // ── q-Hecke correspondences ──────────────────────────────────────
     section({
       title: "$q$-Hecke correspondences",
@@ -170,8 +185,10 @@ export default chapter({
         "cyclotomic-l-value-decomposition-details",
         "mirror-3d-3d-correspondence",
         "modular-s-transform-q-q-tilde",
+        "modular-s-transform-q-q-tilde-proof",
         "mutant-jones-bloch-group-intro",
         "quantum-langlands-dual",
+        "quantum-langlands-dual-proof",
         "higher-rank-ptolemy-and-quantum-teichmuller-gluing",
         "outro-q-geometric-langlands",
       ],

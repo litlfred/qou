@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-quantum-langlands-dual",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-langlands-dual",
+  "kind": "proof",
+  "title": "Proof of the three properties of quantum Langlands duality on Hecke algebras",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-quantum-langlands-dual"
+  ],
+  "leanRef": "qou:QOU.Conjectures.quantumLanglandsDualItem1Statement_holds",
+  "text": "quantum-langlands-dual-proof.md",
+  "provenance": "authored"
+}

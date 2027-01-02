@@ -92,7 +92,7 @@ def main() -> None:
     hi = target * (1 + BAND_REL)
     # SnapPy's census slice takes plain floats; that is an API constraint on
     # the SEARCH BOUNDS, not on anything reported.
-    lo_f, hi_f = float(lo), float(hi)
+    lo_f, hi_f = float(lo), float(hi)  # float64-ok: SnapPy census slice API requires plain Python float search bounds
 
     hits, ceilings = [], {}
     for name in CENSUSES:

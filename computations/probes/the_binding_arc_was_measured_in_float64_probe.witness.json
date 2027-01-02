@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T09:57:45.623449+00:00",
-  "commitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:59:47.463986+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "float(Q) loses q0 below ~1e-17 (the arc's real precision ceiling)",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 9,
   "computation": "the_binding_arc_was_measured_in_float64_probe",
   "scriptFile": "the_binding_arc_was_measured_in_float64_probe.py",
-  "scriptHash": "45dffa6ffd89",
-  "scriptCommitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
+  "scriptHash": "5383223223be",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -90,12 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -126,9 +129,9 @@
     "d_pn_200bit": "-0.10445824776972628901783406629000564412800000062852",
     "q_50_digits": "1.1099785827513808075916690956107688798744991218736",
     "worst_identity_residual_200bit": "1.555754e-60",
-    "additivity_residual_200bit": "0.000000e+00",
+    "additivity_residual_200bit": "0.000000e+5",
     "float64_residuals_as_quoted_at_A5": "{'exchangeability nnnnn |S|=2': 3.33e-15, 'exchangeability nnnnn |S|=3': 5.77e-15, 'exchangeability nnnnn |S|=4': 6.22e-15, 'size-only vs Mobius': 7.55e-15, 'additivity / reconstruction': 0.0}",
-    "bond_deltas_f64_minus_200bit": "{'pp': '-1.348e-13', 'pn': '-3.434e-13', 'nn': '-2.129e-13'}"
+    "bond_deltas_f64_minus_200bit": "{'pp': '-1.349e-13', 'pn': '-3.434e-13', 'nn': '-2.129e-13'}"
   },
   "caveats": [
     "A<=4 is computed here. A=5 is RE-DERIVED here from the committed 200-bit subset traces of a detached run (sidecars *.a5_exact.{pnpnn,nnnnn}.json, same engine, 2026-09-03); the probe does not recompute those traces. The homonuclear all-pairs A=6 is exact at 128 bits in the_size_only_recursion_reaches_order_six_probe; the MIXED A=6 (6Li) figures in the arc remain float64 measurements -- sign and magnitude claims with margins ~1e13 above the float64 floor, not exact, not to be quoted as exact. The float64 12-ordering sweep at A=5 is not re-run; its sign claim is covered by the two exact orderings, its ratio range is not.",

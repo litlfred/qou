@@ -19,9 +19,9 @@ export default remark({
     "meqou-foundations:def:q-yang-mills-levi",
     "meqou-foundations:def:categorical-dirac-operator",
     "meqou-geometry-and-mass:def:gravitational-constant",
-    "conj:lqg-entropy-qdim-partition-pole",
+    "prop:lqg-entropy-qdim-partition-pole",
     "meqou-foundations:rem:archimedean-realisations",
-    "prose:cr-structure-lorentzian-lift",
+    "meqou-geometry-and-mass:prose:cr-structure-lorentzian-lift",
   ],
   cites: [
     "lee1986",

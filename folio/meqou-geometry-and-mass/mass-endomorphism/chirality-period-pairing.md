@@ -1,6 +1,6 @@
 The :refterm[bar involution]{#meqou-foundations:bar-involution} $* \colon q \mapsto q^{-1}$ on $H_n(q)$ (equivalently, the Hecke algebra antipode $*(\sigma_i) = \sigma_i^{-1}$) acts on the central primitive idempotents $e_\lambda$ by partition conjugation: $*(e_\lambda) = e_{\lambda'}$, where $\lambda'$ denotes the transposed Young diagram ([Explicit central primitive idempotents $e_\lambda$ via Jucys–Murphy elements](#prop:explicit-central-idempotent) Cross-check 3-4).
 
-Conditional on the conjectural correspondence between Gröbner--Shirshov filtration depth and Goncharov period depth, together with [Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$](#prop:hecke-baer-star-generic), this bar action categorifies the chirality structure of hyperbolic $3$-manifold volumes:
+If the quantum polylogarithms are sorted by depth and their classical values by weight, then, with [Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$](#prop:hecke-baer-star-generic), this bar action categorifies the chirality structure of hyperbolic $3$-manifold volumes:
 
 | Cell-class | Bar action on $e_\lambda$ | Knot type | Period type |
 |---|---|---|---|
@@ -28,7 +28,7 @@ where $G^{(n), \pm}$ are the $\pm 1$ eigenspaces of $*$. Under the archimedean c
 - $G^{(n), +} \to \mathcal{P}_n(\mathbb{R})$ produces real periods.
 - $G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})$ produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a $(2\pi i)^n$-factor from the Tate motive.
 
-Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$: [an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant](#meqou-annexes:prop:chern-simons-orientation), and the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-annexes:thm:complex-volume-finite-volume). Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
+Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$: [an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant](#prop:hyperbolic-cs-orientation-sign), and the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:finite-volume-rogers-complex-volume). Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
 
 **Provenance**
 

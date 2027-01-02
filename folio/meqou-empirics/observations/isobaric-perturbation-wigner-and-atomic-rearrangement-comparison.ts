@@ -7,12 +7,13 @@ export default remark({
   interprets: "meqou-standard-model:thm:isobaric-perturbation-wigner-and-atomic-rearrangement",
   uses: [
     "meqou-standard-model:thm:isobaric-perturbation-wigner-and-atomic-rearrangement",
-    "meqou-standard-model:conj:isobaric-qbeta-wigner-tfs",
+    "meqou-standard-model:def:isobaric-qbeta-wigner-tfs",
     "meqou-standard-model:thm:nilsson-deformed-shell-and-oddodd-pairing",
     "meqou-standard-model:prop:cottingham-np-split",
     "meqou-standard-model:prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
     "meqou-standard-model:prop:simplicial-jm4-topological-regime-boundary",
     "meqou-foundations:def:aether-parameter",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
   ],
   cites: [
     "ame2020",
@@ -32,6 +33,7 @@ export default remark({
     "nolen-schiffer1969",
     "froman1957",
     "thomas1927-tf",
+    "roberts1968",
     "ame2020tables",
     "scott1952",
     "lipkin1960", "nogami1964"
@@ -53,6 +55,7 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 14:29Z (\"Yes, with spherical floor, open PR\"): every variant counts the deformation energy as the proved cost, and a nucleus keeps the sphere whenever deforming costs more than it gains. The numbers in the notes below are from before this change; the witness holds the current ones, and lists under `conditions_reported_not_required` the former pass conditions that are now only reported." },
     {
       kind: "status",
       date: "2026-12-09",

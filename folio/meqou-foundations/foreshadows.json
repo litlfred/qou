@@ -19,15 +19,15 @@
         "conj:shared-denominator-cusp-holonomy"
       ]
     },
-    "conj:alpha-em-two-loop-bloch-schwinger": {
+    "def:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
-        "conj:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:em-coupling-form-b-additive",
+        "def:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
-        "conj:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:em-coupling-form-b-additive",
+        "def:proton-borromean-assembly"
       ]
     },
     "conj:archimedean-functor-uniqueness": {
@@ -59,24 +59,13 @@
         "prop:mass-energy"
       ]
     },
-    "conj:crystal-basis-resolves-mass-tower-open-problems": {
+    "rem:crystal-basis-resolves-mass-tower-open-problems": {
       "derived": [
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ],
       "declared": [],
       "effective": [
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
-      ]
-    },
-    "conj:double-magic-delta-i-bound": {
-      "derived": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
       ]
     },
     "conj:e-hartree-categorical-derivation": {
@@ -123,7 +112,7 @@
         "rem:mass-endomorphism-tower-phi-q-history"
       ]
     },
-    "prop:mass-tower-coefficient-stratification": {
+    "prop:stratified-functional-stratum-probe-isolation": {
       "derived": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ],
@@ -141,18 +130,7 @@
         "def:positron-knot"
       ]
     },
-    "conj:palindromicity-orbital-type": {
-      "derived": [
-        "tbl:palindromicity-orbital-type-table1-data",
-        "tbl:palindromicity-orbital-type-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:palindromicity-orbital-type-table1-data",
-        "tbl:palindromicity-orbital-type-table2-data"
-      ]
-    },
-    "conj:phi-q-aj-machinery-identification": {
+    "rem:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"
       ],
@@ -161,13 +139,13 @@
         "rem:phi-q-aj-machinery-identification-details"
       ]
     },
-    "conj:proton-borromean-assembly": {
+    "def:proton-borromean-assembly": {
       "derived": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ],
       "declared": [],
       "effective": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ]
     },
     "conj:qou-infra-discharges-goncharov-zeta5": {
@@ -212,7 +190,7 @@
         "tbl:shell-closure-nf-term-count-table2-data"
       ]
     },
-    "conj:shell-transition-knot": {
+    "prop:shell-transition-knot": {
       "derived": [
         "tbl:shell-transition-knot-table1-data",
         "tbl:shell-transition-knot-table2-data",
@@ -225,7 +203,7 @@
         "tbl:shell-transition-knot-table3-data"
       ]
     },
-    "conj:three-calibration-inputs": {
+    "rem:three-calibration-inputs": {
       "derived": [
         "rem:three-calibration-inputs-context"
       ],
@@ -593,14 +571,14 @@
         "rem:three-euler-characteristics"
       ]
     },
-    "lem:figure-eight-kashaev-saddle": {
+    "lem:figure-eight-kashaev-saddle-analysis": {
       "derived": [
-        "lem:figure-eight-kashaev-riemann-squeeze",
+        "lem:figure-eight-kashaev-squeeze",
         "rem:dilog-saddle-regime"
       ],
       "declared": [],
       "effective": [
-        "lem:figure-eight-kashaev-riemann-squeeze",
+        "lem:figure-eight-kashaev-squeeze",
         "rem:dilog-saddle-regime"
       ]
     },
@@ -640,7 +618,7 @@
         "tbl:borel-partial-resolution-table1-data"
       ]
     },
-    "prf:box-braid-irreducibility": {
+    "prf:positive-full-twist-braid-minimality": {
       "derived": [
         "rem:box-braid-irreducibility-interpretation"
       ],
@@ -872,7 +850,7 @@
         "rem:borromean-h4-categorical-derivation-context"
       ]
     },
-    "prop:box-braid-irreducibility": {
+    "prop:positive-full-twist-braid-minimality": {
       "derived": [
         "rem:box-braid-irreducibility-interpretation"
       ],
@@ -883,12 +861,12 @@
     },
     "prop:brane-boundary": {
       "derived": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ],
       "declared": [],
       "effective": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ]
     },
@@ -993,7 +971,7 @@
         "lem:figure-eight-quartic-complex-volume"
       ]
     },
-    "prop:five-two-branch-data-reflection-sum": {
+    "prop:five-two-cubic-branch-reflection": {
       "derived": [
         "prop:fivetwo-saddle-sum-rule"
       ],
@@ -1051,11 +1029,11 @@
     },
     "prop:habiro-tail-cyclotomic-iff-n-le-5": {
       "derived": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ],
       "declared": [],
       "effective": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ]
     },
     "prop:hoefsmit-is-surreal-construction": {
@@ -1123,11 +1101,11 @@
     },
     "prop:kz-flat-every-n": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "prop:local-aether-q": {
@@ -1186,11 +1164,11 @@
     },
     "prop:pre-archimedean-figure-eight-bloch-class": {
       "derived": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ],
       "declared": [],
       "effective": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -1271,7 +1249,7 @@
         "conj:p-from-braid-mirror"
       ]
     },
-    "prop:three-parameters-wedderburn": {
+    "prop:hecke-three-strand-wedderburn": {
       "derived": [
         "rem:three-parameters-wedderburn-context"
       ],
@@ -1360,7 +1338,7 @@
         "rem:wedderburn-as-noncomm-fourier-context"
       ]
     },
-    "prop:wedderburn-trace-identity": {
+    "prop:hecke-wedderburn-trace-normalisation": {
       "derived": [
         "rem:wedderburn-trace-identity-context"
       ],
@@ -1371,49 +1349,49 @@
     },
     "prose:accuracy-dashboard": {
       "derived": [
-        "conj:alpha-em-two-loop-bloch-schwinger",
+        "def:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
-        "conj:deuteron-counit-skein-binding",
+        "def:decay-energy-scale",
+        "def:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "def:linear-spectral-measure",
+        "def:muon-lepton-relation",
+        "rem:neutron-lifetime-weak-bridge",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
-        "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
-        "conj:ruled-trace-deuteron-bond",
+        "rem:nine-strand-hopf-quantum",
+        "def:nine-strand-saddle-factorises",
+        "def:pauli-ladder-fermi-spacing",
+        "def:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ],
       "declared": [],
       "effective": [
-        "conj:alpha-em-two-loop-bloch-schwinger",
+        "def:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
-        "conj:deuteron-counit-skein-binding",
+        "def:decay-energy-scale",
+        "def:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "def:linear-spectral-measure",
+        "def:muon-lepton-relation",
+        "rem:neutron-lifetime-weak-bridge",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
-        "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
-        "conj:ruled-trace-deuteron-bond",
+        "rem:nine-strand-hopf-quantum",
+        "def:nine-strand-saddle-factorises",
+        "def:pauli-ladder-fermi-spacing",
+        "def:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ]
     },
     "prose:chapter-overview": {
@@ -1489,7 +1467,7 @@
         "thm:garoufalidis-zagier-torsion-denominators",
         "thm:mtower-jacobi-triple-product-rothe",
         "thm:staged-surreal-lawvere-cuts",
-        "thm:volume-conjecture-figure-eight-borromean"
+        "thm:figure-eight-borromean-volume-conjecture"
       ],
       "declared": [],
       "effective": [
@@ -1504,13 +1482,13 @@
         "thm:garoufalidis-zagier-torsion-denominators",
         "thm:mtower-jacobi-triple-product-rothe",
         "thm:staged-surreal-lawvere-cuts",
-        "thm:volume-conjecture-figure-eight-borromean"
+        "thm:figure-eight-borromean-volume-conjecture"
       ]
     },
     "prose:intro-model-and-measurement": {
       "derived": [
-        "conj:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:calibration-cohomology-alignment",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",
@@ -1518,8 +1496,8 @@
       ],
       "declared": [],
       "effective": [
-        "conj:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:calibration-cohomology-alignment",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",
@@ -2062,10 +2040,10 @@
     "rem:homological-shell-condensation-interpretation": {
       "derived": [],
       "declared": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ],
       "effective": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ]
     },
     "rem:jet-planck-steps": {
@@ -2172,11 +2150,11 @@
     },
     "rem:lie-transfer-integrated": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "rem:linking-relations-table": {
@@ -2315,15 +2293,6 @@
       "declared": [],
       "effective": [
         "tbl:non-commutative-probability-dictionary-table-data"
-      ]
-    },
-    "rem:nuclear-word-classification-argument": {
-      "derived": [
-        "rem:epistemic-status-of-calibrations"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:epistemic-status-of-calibrations"
       ]
     },
     "rem:observability-independent-motivation": {
@@ -2822,12 +2791,12 @@
     },
     "sec:conditional-hypotheses-preamble": {
       "derived": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ],
       "declared": [],
       "effective": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ]
     },

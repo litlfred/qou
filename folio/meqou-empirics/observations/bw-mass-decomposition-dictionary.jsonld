@@ -14,13 +14,13 @@
   "kind": "remark",
   "title": "Empirical Bethe–Weizsäcker terms as Schur–Weyl strata",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/prop-wigner-2-coefficient",
     "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum",
     "papers/meqou-standard-model/blocks/prop-markov-pair-z2",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
   "tags": [
     "bethe-weizsacker",
     "schur-weyl",

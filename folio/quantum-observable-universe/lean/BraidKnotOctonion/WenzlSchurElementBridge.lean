@@ -216,7 +216,9 @@ theorem schurElement_eq_schurPrincipal_of_hook (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 
     schurElement Q (Q ^ r) lam
       = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl.sortedGE) := by
   rw [schurElement_eq_finset_prod]
-  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def]
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def
+    (fun a b => by rw [div_eq_mul_inv, Ring.inverse_eq_inv'])]
+  simp only [QOU.QInteger.ringZpow_eq_zpow]
   rw [prod_cells_ofRowLens lam hl, nPart_ofRowLens_eq_nLambda lam hl]
   congr 1
   apply Finset.prod_congr rfl

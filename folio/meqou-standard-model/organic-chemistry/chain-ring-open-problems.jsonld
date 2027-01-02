@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Open problems: molecular-scale $q$, Hückel's rule, heteroatoms",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+    "papers/meqou-standard-model/blocks/rem-chain-ring-comparison",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/def-threading-link"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+  "interprets": "papers/meqou-standard-model/blocks/rem-chain-ring-comparison",
   "tags": [
     "open-problems",
     "aromaticity",

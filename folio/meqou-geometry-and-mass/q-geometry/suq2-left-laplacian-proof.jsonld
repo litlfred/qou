@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-suq2-left-laplacian",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:suq2-left-laplacian",
+  "kind": "proof",
+  "title": "Proof that no left-linear Laplacian works",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-suq2-left-laplacian",
+    "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-suq2-weitzenbock"
+  ],
+  "text": "suq2-left-laplacian-proof.md",
+  "provenance": "authored"
+}

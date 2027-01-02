@@ -7,7 +7,8 @@ export default remark({
   uses: [
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "prop:two-port-transfer-channel-calculus",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
+    "meqou-foundations:rem:braided-monodromy-pressure",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "meqou-foundations:prop:kron-reduction",
   ],

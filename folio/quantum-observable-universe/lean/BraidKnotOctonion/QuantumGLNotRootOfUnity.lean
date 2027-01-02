@@ -418,15 +418,18 @@ theorem mult_ne_bot_of_rows (lam : Nat.Partition (m + 1))
   have ht := trace_kOp_mult (d := d) q hq hq2 m lam
   haveI : Subsingleton (mult d q hq hq2 m lam) := by rw [h0]; infer_instance
   rw [Subsingleton.elim ((kOp d q m).restrict (kOp_mapsTo q hq hq2 m lam)) 0, map_zero] at ht
-  have := (QBeta.WenzlWeight.schurPrincipal_eq_zero_iff (pow_ne_zero 2 hq) (fun k hk => ?_) d
+  have h2 : ∀ n : ℕ, 0 < n → ((q ^ 2) ^ n : K) ≠ 1 := fun n hn => by
+    rw [← pow_mul]; exact hq2 _ (by omega)
+  have := (QBeta.WenzlWeight.schurPrincipal_eq_zero_iff (pow_ne_zero 2 hq).isUnit
+    (fun k hk => by
+      rw [QOU.QInteger.ringZpow_eq_zpow]
+      rcases Int.natAbs_eq k with hk' | hk' <;> rw [hk']
+      · rw [zpow_natCast]; exact h2 _ (Int.natAbs_pos.mpr hk)
+      · rw [zpow_neg, zpow_natCast]
+        exact inv_ne_one.mpr (h2 _ (Int.natAbs_pos.mpr hk)))
+    (fun i hi => (sub_ne_zero.mpr (Ne.symm (h2 i hi))).isUnit) d
     (partitionShape lam)).mp ht.symm
-  · omega
-  · have h2 : ∀ n : ℕ, 0 < n → ((q ^ 2) ^ n : K) ≠ 1 := fun n hn => by
-      rw [← pow_mul]; exact hq2 _ (by omega)
-    rcases Int.natAbs_eq k with hk' | hk' <;> rw [hk']
-    · rw [zpow_natCast]; exact h2 _ (Int.natAbs_pos.mpr hk)
-    · rw [zpow_neg, zpow_natCast]
-      exact inv_ne_one.mpr (h2 _ (Int.natAbs_pos.mpr hk))
+  omega
 
 /-- Index of the matrix units of the blocks with at most `d` rows. -/
 abbrev UnitIdx (d m : ℕ) : Type :=

@@ -16,4 +16,7 @@ out = {"hw_base_MeV": mp.nstr(base, 7), "ten_pct_change": mp.nstr(r10, 5), "roun
        "checks": {"M2_ten_pct_gives_4p7pct": bool(abs(r10 + mp.mpf("0.0465")) < mp.mpf("0.002")),
                   "M3_roundtrip_under_0p1pct": bool(abs(rt) < mp.mpf("0.001"))}}
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-(Path(__file__).resolve().parent / "mass-ratio.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "plain MeV mass-premise sensitivity; never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "independent", "plain MeV mass-premise sensitivity; never reads q0")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="independent")
+(Path(__file__).resolve().parent / "mass-ratio.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default) + "\n")

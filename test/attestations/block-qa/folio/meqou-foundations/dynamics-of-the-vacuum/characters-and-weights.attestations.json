@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/characters-and-weights",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/characters-and-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c97cd7ebd9ed",
+          "ts": "929eda0d8f9f",
+          "lean": "9c3c971ef721",
+          "lean_statement": "3c024bc69bfc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5f7efda0dd82e36e18c0c3d2dd9ef6d74200953",
+        "evidence": "Read the .md, the narrative proof and the Lean statement at 5618f26e5f. Items 1 to 4 are the conjuncts of OqMat.characters_and_weights. Item 1 needs q^2 - 1 a non-zero-divisor in both; the failure at q = 1 and q = -1 is for k >= 2 and a nontrivial ring in both. In items 3 and 4 the states are modelled by subsets with additive weights, which the page states as an assumption. The sentences on one strand match OqMat.strandExterior_basis, which says nothing about weights, as the page says. Compiles; axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Verdict and evidence given by the reviewer, a separate read-only session, and copied here word for word by the author of the block."
+      }
+    ]
+  }
+}

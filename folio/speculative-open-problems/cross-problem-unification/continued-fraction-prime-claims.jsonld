@@ -15,7 +15,7 @@
   "title": "What two-bridge volume and Hecke transfer matrices do not detect about primes",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-two-bridge-shell-volume",
-    "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
+    "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-two-bridge-shell-volume",
   "cites": [

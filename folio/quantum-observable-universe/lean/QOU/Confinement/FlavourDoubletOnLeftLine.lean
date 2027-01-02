@@ -124,56 +124,54 @@ theorem sl2_triple_trivial_of_commR (h2 : IsUnit (2 : K)) {e f h : S}
 
 end Sl2
 
-/-! ### Field forms (each specialises the ring statement above) -/
+/-! ### Generic ring aliases (`q⁻¹` as `Ring.inverse q`, `≠ 0` as `IsUnit`) -/
 
-section FieldForms
+section RingAliases
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
-private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
-
 /-- **`u` and `d` are proportional on the `q`-line.** -/
-theorem flavours_proportional_on_Pp (hq : q ≠ 0) (hs : IsLetter q s) :
-    q⁻¹ • (s * Pp q s) = q • (flip q s * Pp q s) := by
-  simpa only [Ring.inverse_eq_inv'] using flavours_proportional_on_PpR hq.isUnit hs
+theorem flavours_proportional_on_Pp (hq : IsUnit q) (hs : IsLetter q s) :
+    Ring.inverse q • (s * Pp q s) = q • (flip q s * Pp q s) :=
+  flavours_proportional_on_PpR hq hs
 
 /-- **… and on the `(−q⁻¹)`-line.** -/
-theorem flavours_proportional_on_Pm (hq : q ≠ 0) (hs : IsLetter q s) :
-    q • (s * Pm q s) = q⁻¹ • (flip q s * Pm q s) := by
-  simpa only [Ring.inverse_eq_inv'] using flavours_proportional_on_PmR hq.isUnit hs
+theorem flavours_proportional_on_Pm (hq : IsUnit q) (hs : IsLetter q s) :
+    q • (s * Pm q s) = Ring.inverse q • (flip q s * Pm q s) :=
+  flavours_proportional_on_PmR hq hs
 
 /-- `σ = q P₊ − q⁻¹ P₋`. -/
-theorem sigma_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    s = q • Pp q s + (-q⁻¹) • Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using sigma_splitR hq.isUnit (isUnit_add_inv hq2) hs
+theorem sigma_split (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) :
+    s = q • Pp q s + (-Ring.inverse q) • Pm q s :=
+  sigma_splitR hq hq2 hs
 
 /-- `σ⁻¹ = q⁻¹ P₊ − q P₋`. -/
-theorem flip_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    flip q s = q⁻¹ • Pp q s + (-q) • Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_splitR hq.isUnit (isUnit_add_inv hq2) hs
+theorem flip_split (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) :
+    flip q s = Ring.inverse q • Pp q s + (-q) • Pm q s :=
+  flip_splitR hq hq2 hs
 
 /-- **The corner over the `q`-line is a line**: `P₊ (a + b σ) P₊ = (a + b q) P₊`. -/
-theorem corner_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b : K) :
+theorem corner_Pp (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) (a b : K) :
     Pp q s * (a • (1 : A) + b • s) * Pp q s = (a + b * q) • Pp q s :=
-  corner_PpR hq.isUnit (isUnit_add_inv hq2) hs a b
+  corner_PpR hq hq2 hs a b
 
 /-- Corner elements commute. -/
-theorem corner_comm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b c d : K) :
+theorem corner_comm (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s)
+    (a b c d : K) :
     (Pp q s * (a • (1 : A) + b • s) * Pp q s) * (Pp q s * (c • (1 : A) + d • s) * Pp q s)
       = (Pp q s * (c • (1 : A) + d • s) * Pp q s)
           * (Pp q s * (a • (1 : A) + b • s) * Pp q s) :=
-  corner_commR hq.isUnit (isUnit_add_inv hq2) hs a b c d
+  corner_commR hq hq2 hs a b c d
 
 /-- **A commuting `sl₂`-triple is zero.** -/
-theorem sl2_triple_trivial_of_comm {S : Type*} [Ring S] [Algebra K S] (h2 : (2 : K) ≠ 0)
+theorem sl2_triple_trivial_of_comm {S : Type*} [Ring S] [Algebra K S] (h2 : IsUnit (2 : K))
     {e f h : S}
     (hef : e * f - f * e = h) (hhe : h * e - e * h = (2 : K) • e)
     (hhf : h * f - f * h = (-2 : K) • f) (hcomm : e * f = f * e) :
     e = 0 ∧ f = 0 ∧ h = 0 :=
-  sl2_triple_trivial_of_commR h2.isUnit hef hhe hhf hcomm
+  sl2_triple_trivial_of_commR h2 hef hhe hhf hcomm
 
-end FieldForms
+end RingAliases
 
 end QOU.QuarkState.FlavourDoublet

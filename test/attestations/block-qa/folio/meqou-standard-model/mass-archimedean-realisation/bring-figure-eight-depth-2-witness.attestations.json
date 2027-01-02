@@ -852,6 +852,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md still retains 'the unique archimedean shadow of pentagon-coherent aether data on Bring's surface' (:57) and '*All* hyperbolic 3-manifold volumes ... are depth-2 periods' (:74-75).",
         "notes": "Cold re-review (qou-vstf Batch 13): unqualified universal/uniqueness claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "144e40fc61c2",
+          "ts": "a275b0c3fbf9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced unqualified uniqueness/universality claims ('unique archimedean shadow', '*All* hyperbolic 3-manifold volumes') and spaced em-dashes with scoped statements."
       }
     ],
     "trap-nonspeakable": [

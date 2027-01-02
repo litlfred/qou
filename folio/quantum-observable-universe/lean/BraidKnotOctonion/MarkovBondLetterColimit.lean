@@ -40,8 +40,7 @@ for whatever family at `z = 0` is supplied.
 The bond scalars `c, d` are inputs.  Which letters the production atom word uses
 is not derived here (bean `qou-qqm4`).
 
-Base ring: generic `[CommRing K]` for the general statements; the convention-D
-corollary is over a generic `[Field K]`.  No `ℝ`.
+Base ring: generic `[CommRing K]` throughout.  No `ℝ`.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [leitner2026] beans qou-5zl1 / qou-slz5 / qou-qqm4.
@@ -87,26 +86,26 @@ end General
 
 section ConventionD
 
-variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-  (hq2 : GenericParameter.NotRootOfUnity q) (hq21 : q ^ 2 + 1 ≠ 0)
-  (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1)
+variable {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+  (hq2 : GenericParameter.GenericUnits q) (hq21 : IsUnit (q ^ 2 + 1))
+  (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i))
 
 /-- The proved convention-D Ocneanu trace, as a braided-tower Markov trace on the
-colimit, over any field. -/
-noncomputable abbrev conventionDColimit : MarkovTrace K (HeckeLim K q q⁻¹) :=
-  ocneanuMarkovTraceAt (SeminormalRep.ocneanuMarkovTrace q hq0 hq2 hq21 hgen)
-    (mul_inv_cancel₀ hq0)
+colimit, over any commutative ring with `q * qi = 1`, `GenericUnits q`, `IsUnit (q² + 1)`,
+and `IsUnit (1 - (q²)^i)` for `i > 0`. -/
+noncomputable abbrev conventionDColimit : MarkovTrace K (HeckeLim K q qi) :=
+  ocneanuMarkovTraceAt (SeminormalRep.ocneanuMarkovTraceOf q qi hqi hq2 hq21 hgen) hqi
 
 /-- **The bond-letter law for the convention-D Ocneanu trace**: a letter
-`c • g_i + d • 1` on a generator used once contributes `c · q³/(q²+1) + d`. -/
-theorem tr_bond_letter_conventionD {i : ℕ} {a b : HeckeLim K q q⁻¹}
-    (ha : a ∈ avoiding (conventionDColimit q hq0 hq2 hq21 hgen) i)
-    (hb : b ∈ avoiding (conventionDColimit q hq0 hq2 hq21 hgen) i) (c d : K) :
-    (conventionDColimit q hq0 hq2 hq21 hgen).tr
-        (a * (c • gLim K q q⁻¹ i + d • (1 : HeckeLim K q q⁻¹)) * b)
-      = (c * (q ^ 3 / (q ^ 2 + 1)) + d)
-          * (conventionDColimit q hq0 hq2 hq21 hgen).tr (a * b) :=
-  tr_bond_letter (conventionDColimit q hq0 hq2 hq21 hgen) ha hb c d
+`c • g_i + d • 1` on a generator used once contributes `c · q³·(q²+1)⁻¹ + d`. -/
+theorem tr_bond_letter_conventionD {i : ℕ} {a b : HeckeLim K q qi}
+    (ha : a ∈ avoiding (conventionDColimit q qi hqi hq2 hq21 hgen) i)
+    (hb : b ∈ avoiding (conventionDColimit q qi hqi hq2 hq21 hgen) i) (c d : K) :
+    (conventionDColimit q qi hqi hq2 hq21 hgen).tr
+        (a * (c • gLim K q qi i + d • (1 : HeckeLim K q qi)) * b)
+      = (c * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) + d)
+          * (conventionDColimit q qi hqi hq2 hq21 hgen).tr (a * b) :=
+  tr_bond_letter (conventionDColimit q qi hqi hq2 hq21 hgen) ha hb c d
 
 end ConventionD
 

@@ -184,7 +184,7 @@ def _main() -> int:
     print(f"\n  allPassed: {ok}  ({sum(a['passed'] for a in assertions)}/{len(assertions)})")
 
     out = HERE / "decay-as-computational-time.witness.json"
-    atomic_write_json(out, {
+    _payload = {
         "description": "Owner proposal: read a decay rate as COMPUTATIONAL TIME. The "
                        "corpus's per-operation tick is the electron Compton time "
                        "(2026-07-11 audit). On a FIXED electron tick N_ops = tau/t_C is "
@@ -220,7 +220,10 @@ def _main() -> int:
         },
         "assertions": assertions,
         "allPassed": ok,
-    }, indent=2, ensure_ascii=True)
+    }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    atomic_write_json(out, _payload, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

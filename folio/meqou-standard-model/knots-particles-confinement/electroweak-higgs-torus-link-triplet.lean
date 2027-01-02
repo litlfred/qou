@@ -69,9 +69,7 @@ Here the raw `k - 1` / `4` is used inline so this file stays self-contained. -/
 
     The electroweak carrier sector consists of the *nontrivial, strictly
     sub-saturating* even-twist 2-component torus links: those with Seifert
-    genus `g` in the window `0 < g < 4 = g(Σ₄)`, the sub-saturating complement
-    of the genus-4-**saturating** carriers `{T(2,9), T(3,5)}` (corpus:
-    `genus-filtration-ideal`).
+    genus `g` in the window `0 < g < 4 = g(Σ₄)`.
 
     **This class now carries ONLY the physics selection postulate** — the
     claim that the electroweak sector *is* realised by this window. The

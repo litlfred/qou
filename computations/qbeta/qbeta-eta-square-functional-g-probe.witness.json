@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:52:34.885266+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
-  "durationMs": 6572,
+  "computedAt": "2027-01-02T14:57:44.265573+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
+  "durationMs": 6523,
   "computation": "qbeta-eta-square-functional-g-probe",
   "scriptFile": "qbeta_eta_square_functional_g_probe.py",
   "scriptHash": "e768bc689e80",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

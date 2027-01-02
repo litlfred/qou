@@ -1,32 +1,22 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-equivariant-braid-labellings",
-  lean: {
-    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass",
-    validation: "leanok",
-  },
-  title: "Symmetric braid labellings of Bring's surface",
-  uses: ["meqou-foundations:def:brings-surface", "meqou-foundations:def:braid-group", "prop:bring-braid-labellings-tubes"],
+export default proposition({
+  label: "prop:bring-equivariant-braid-labellings",
+  renamedFrom: ["conj:bring-equivariant-braid-labellings"],
+  lean: { ref: "qou:QOU.BringsSurface.ThirtyStrands.braid_labellings" },
+  proofs: ["prf:bring-equivariant-braid-labellings"],
+  title: "Ten and thirty strands for Bring's surface, from one fact about braids",
+  uses: ["meqou-foundations:def:brings-surface", "meqou-foundations:def:braid-group", "meqou-foundations:prop:braid-group-torsion-centre", "prop:bring-braid-labellings-tubes"],
   cites: [
     "ivanov1992",
     "birman-lubotzky-mccarthy1983",
-    "paris-rolfsen2000",
     "gonzalez-meneses-wiest2004",
     "birman-gebhardt-gonzalez-meneses2007",
   ],
-  tags: ["bring-surface", "braid-group", "equivariance", "conjectural-framing"],
+  tags: ["bring-surface", "braid-group", "equivariance"],
   authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-31",
-      body: "Order-5 group obstruction and strand-threshold arithmetic proved unconditionally in `QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.delta255_coprime_five_trivial_and_strand_thresholds`: any triple `(a, b, c)` with `b^5 = c^5 = abc = 1` in a group of exponent coprime to `5` (including `S_1..S_4`, `|S_4| = 24`) is trivial (`a = b = c = 1`), alongside `∀ n ≤ 9, n / 2 ≤ 4`, `5 * 2 = 10`, and `C(5,2) * 3 = 30`. Canonical reduction systems in `B_n/Z` and Part (b) remain open.",
-    },
-    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass`, `0` global instances, `fake_retirements = 0`) with proved consequence `equivariant_braid_pow`." },
-    {
-      kind: "status",
-      date: "2026-12-14",
-      body: "Entered as a conjecture on owner instruction 2026-12-14 (\"That seems that we should put the block in conjecturally.\"). Part (a) has a written argument (docs/audits/2026-12-14-e4-reducible-centralisers.md §2, with the abelian case in docs/audits/2026-12-14-bring-theta-abelian-images.md) whose group-theoretic steps are proved in Lean (`MathlibExt/EquivariantReducibleImages.lean`, `MathlibExt/A5OrbitBound.lean`, sorry-free), but whose braid-group inputs (canonical reduction systems, centralisers, finite subgroups of B_n/Z) are cited, not formalised. The existence statements from 10 and from 30 strands on are prop:bring-braid-labellings-tubes. Part (b) is open. Tracking bean: qou-60sp.",
-    },
+    { kind: "status", date: "2027-01-02", body: "(T) and (Z) are now proved in Lean (torsion_and_centre, from HeckeTemperleyLieb/BraidGarside.lean), so the only hypothesis left is (R), ReducesToTubes. Part (c) is ThirtyStrands.exists_commuting and has no hypothesis. Audit: docs/audits/2027-01-02-braid-torsion-and-centre.md." },
+    { kind: "status", date: "2027-01-02", body: "Was conj:bring-equivariant-braid-labellings (beans qou-7h4w, qou-60sp). The braid facts are named hypotheses (T), (Z), (R) in the statement and in Lean (TorsionAndCentre, ReducesToTubes); the rest is Lean: QOU/BringsSurface/ThirtyStrands.lean, TriangleSubgroups.lean, MathlibExt/TriangleSmallRank.lean. To remove the hypotheses, the three facts would have to be proved in Lean for the braid groups. Audit: docs/audits/2027-01-02-thirty-strands-and-instanton.md." },
+    { kind: "status", date: "2026-12-14", body: "Entered as a conjecture on owner instruction 2026-12-14 (\"That seems that we should put the block in conjecturally.\")." },
   ],
 });

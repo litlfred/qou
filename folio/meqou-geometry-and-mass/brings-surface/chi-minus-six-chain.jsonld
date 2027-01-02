@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/prop-euler-char-stability",
     "papers/meqou-foundations/blocks/thm-qu-to-qou",
     "papers/meqou-foundations/blocks/rem-kummer-tower",
-    "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler",
+    "papers/meqou-foundations/blocks/rem-motivic-perpetual-obstruction-euler",
     "papers/meqou-geometry-and-mass/blocks/rem-three-euler-characteristics"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/def-archimedean-condition",

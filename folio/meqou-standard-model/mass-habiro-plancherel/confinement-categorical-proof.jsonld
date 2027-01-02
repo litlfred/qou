@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle",
     "papers/meqou-standard-model/blocks/prop-confinement-categorical",
-    "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula"
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
   ],
   "text": "confinement-categorical-proof.md",
   "provenance": "authored"

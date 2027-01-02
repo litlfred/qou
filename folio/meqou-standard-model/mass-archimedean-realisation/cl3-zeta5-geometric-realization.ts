@@ -8,7 +8,7 @@ export default remark({
   lean: { ref: "qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization", validation: "stub" },
   uses: [
     "meqou-annexes:rem:transcendental-accounting",
-    "meqou-annexes:thm:complex-volume-finite-volume",
+    "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
   ],
   cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations"],
   tags: [

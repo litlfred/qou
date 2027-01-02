@@ -5,20 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "@id": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:higgs-pair-scale",
-  "kind": "conjecture",
-  "title": "The left--right stage begins where the Higgs self-coupling vanishes",
+  "label": "def:higgs-pair-scale",
+  "kind": "definition",
+  "title": "The Higgs pair on strand sets, with the left--right stage at its condensation energy",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-higgs-pair-on-strand-sets",
-    "papers/meqou-annexes/blocks/prop-swap-pair-flat-direction",
-    "papers/meqou-annexes/blocks/prop-colour-free-projector",
-    "papers/meqou-annexes/blocks/prop-left-right-one-coupling",
-    "papers/meqou-annexes/blocks/conj-majorana-condensate-scale",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
+    "papers/meqou-foundations/blocks/prop-swap-symmetric-quartic-flat-direction",
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-annexes/blocks/def-majorana-condensate-scale",
     "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
   ],

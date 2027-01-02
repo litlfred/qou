@@ -13,7 +13,7 @@ Mathematics only; model units.
 from __future__ import annotations
 import json, sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent)); sys.path.insert(0, str(_HERE))
 import photon_pair_chain_hadic_probe as B  # noqa: E402
@@ -69,7 +69,7 @@ def main() -> int:
         if isinstance(x, arb):
             return x.str(20, radius=False)
         raise TypeError
-    txt = json.dumps(q0_stamped(out, "proton"), indent=1, default=enc)
+    txt = json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, default=enc)
     print(txt)
     (_HERE / "q_ilp_horn_tail.witness.json").write_text(txt + "\n")
     assert out["claims"]["box_k12_m4_not_converged"]

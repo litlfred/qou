@@ -603,6 +603,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-baer-star-generic-interpretation.md:5 still reads 'Baer-* fails, Wedderburn fails, and the asymptotic-N regime activates' (pairing two synonymous failures with a regime shift in a false triple).",
         "notes": "Cold re-review (qou-vstf Batch 14): false three-item parallelism in Bullet 1 remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "921d18f7ee19",
+          "ts": "5ee8dc9b3c2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated hecke-baer-star-generic-interpretation.md:5: replaced false triple with a direct statement that semisimplicity and the Baer-* property both break down."
       }
     ],
     "trap-closing-aphorism": [
@@ -710,6 +724,20 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-baer-star-generic-interpretation.md:8-9 still asserts 'exactly traces the trajectory through the Baer-*-failure locus. The loss of Baer-* projection-generation supplies the structural mechanism...' (contradicting Bullet 2's 'may fall outside ... eventually entering').",
         "notes": "Cold re-review (qou-vstf Batch 14): 'exactly traces' / 'supplies the structural mechanism' overclaim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "921d18f7ee19",
+          "ts": "5ee8dc9b3c2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated hecke-baer-star-generic-interpretation.md:8-9: aligned failure-locus intersection summary with Bullet 2 without 'exactly traces' overclaim."
       }
     ],
     "trap-nonspeakable": [

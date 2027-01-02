@@ -12,7 +12,7 @@
   ],
   "label": "tbl:em-coupling-projection-table1-data",
   "kind": "table",
-  "title": "Bare $q[9]_q[10]_q$ inverse coupling and force-carrier Chern–Simons invariants at $q_0$",
+  "title": "Bare $q[9]_q[10]_q$ inverse coupling and Chern–Simons invariants of the genus-four pair at $q_0$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
     "papers/meqou-standard-model/blocks/prop-local-aether-q"

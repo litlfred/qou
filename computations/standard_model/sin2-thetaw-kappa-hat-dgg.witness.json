@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T19:17:16.992843+00:00",
-  "commitSha": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T19:50:16.418316+00:00",
+  "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
   "assertions": [
     {
       "name": "transcription_check_dgg_eq44",
@@ -19,14 +19,30 @@
       "passed": true,
       "tolerance": "1e-45",
       "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
+    },
+    {
+      "name": "twist_f1_ratio_equals_witness_MZ_over_MW",
+      "computed": "1.5557538194652854267860160134450310601475630421803e-61",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-45",
+      "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json; PREREGISTRATION_sin2_kappa_hat_twist_readings.md"
+    },
+    {
+      "name": "plancherel_cassini_h2",
+      "computed": "1.9446922743316067834825200168062888251844538027254e-61",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-45",
+      "source": "QOU.StandardModel.WZFibreSurfaceChoiceIndependence.plancherelTwoP_cassini"
     }
   ],
   "allPassed": true,
-  "durationMs": 229,
+  "durationMs": 395,
   "computation": "sin2-thetaw-kappa-hat-dgg",
   "scriptFile": "sin2_thetaw_kappa_hat_dgg.py",
-  "scriptHash": "d2af1f76ef81",
-  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
+  "scriptHash": "b063ce74cc06",
+  "scriptCommitSha": "1f04b6e9f15cbd04ca35f1d6cbda0b267641022a",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 50,
@@ -38,7 +54,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -50,6 +67,25 @@
   "description": "MS-bar sin^2 theta_W(M_Z) (top decoupled, PDG convention) from QOU's on-shell M_W/M_Z through the full-SM rho-hat of Degrassi-Gambino-Giardino 2015 (eq. A4 one loop + eq. 41 higher-order fit), with QOU M_t, m_H, alpha_s, m_b, alpha(0). Conditional on conj:wz-carrier-fibre-surface-mass and ident:electroweak-higgs-torus-link-triplet; s-hat^2 is a corollary of s^2_OS. External input: Delta alpha_had^(5)(M_Z^2) = 0.02783 +- 0.00006 (PDG 2024). Owner card 2026-12-18 15:49:59Z.",
   "contentBlock": "conj:wz-carrier-fibre-surface-mass",
   "data": {
+    "twist_readings": {
+      "status": "the twist bit is free, proved independent (QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent); both readings shown, f = 1 is the value shown (owner tap 2027-01-01 23:46:13Z, 'Name it free, show both')",
+      "preregistration": "computations/standard_model/PREREGISTRATION_sin2_kappa_hat_twist_readings.md",
+      "f1_shown": {
+        "MZ_over_MW": "1.1348069988057842024774481348140088197711178813951",
+        "s2_OS": "0.22347402280210603126132844742298528059289140454494",
+        "s2hat_Z_MSbar_decoupled": "0.23124408608788560654452105089253412081686494288889",
+        "trace_factor": "2P_k (StepFromHeckeTrace)"
+      },
+      "f0_leptons_bit": {
+        "MZ_over_MW": "1.0974438474984914154098301617132320065679533457682",
+        "s2_OS": "0.16969933873338054937534341572404940534048114210237",
+        "MW_GeV_at_QOU_MZ": "82.971481419610243855237574426441576394569293288037",
+        "s2hat_Z_MSbar_decoupled": "0.17927341442824198845110076669781714131902015421357",
+        "kappa_hat_Z": "1.0564178727290360353624284501385943112615409465667",
+        "trace_factor": "2P_(k-1) (the leptons' bit)",
+        "convention": "QOU M_Z fixed, M_W = M_Z / ratio; other inputs as the headline"
+      }
+    },
     "conditional_on": {
       "conjectures": [
         "conj:wz-carrier-fibre-surface-mass",
@@ -90,8 +126,8 @@
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
       "mH_pole_GeV": {
-        "value": "125.12417282012808812349153313799736967148427954154",
-        "status": "QOU 2-loop H3-mean pole (the only QOU pole-mass Higgs value)",
+        "value": "124.90337631398276713738107197739948245630371001321",
+        "status": "QOU tree (on-shell) reading of the Plancherel premise 6m = [3]_q v, as on the Higgs row (owner tap 2027-01-01 23:46:20Z, 'Yes, use the tree value')",
         "source": "computations/standard_model/higgs-quartic-plancherel-rg.witness.json"
       },
       "alpha_s_MZ": {
@@ -100,8 +136,8 @@
         "source": "computations/standard_model/strong-coupling-upward-rg-audit.witness.json"
       },
       "mb_msbar_GeV": {
-        "value": "4.0965614203228324776962953977430333425828370406497",
-        "status": "QOU m_b(m_b), Pati-Salam k = 7 threshold arm",
+        "value": "5.5478700809820610849493153129677897030866514588516",
+        "status": "QOU m_b(m_b), P2 rung (b-tau at M_U = Lambda_EWB)",
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
       "delta_alpha_had5_MZ": {
@@ -114,29 +150,29 @@
         "status": "EXTERNAL, used only to rescale the DGG eq. (43) alpha-hat fit to QOU alpha(0)"
       },
       "inv_alpha_hat_ND_MZ": {
-        "value": "128.08741925775941352382375939041381234003072430866",
+        "value": "128.08741773764711157807937834088604681342569439515",
         "status": "derived (DGG eq. 43 fit at the inputs above)"
       }
     },
     "result": {
-      "s2hat_Z_MSbar_decoupled": "0.23124971634555708123427602193892727420083722165349",
-      "s2hat_ND": "0.23145233748826320999944241430615449001286100112720",
-      "kappa_hat_Z": "1.0347946192848405260685524237209197316914523454096",
-      "kappa_hat_ND": "1.0357013069622962489114018313199210341723492905111",
-      "Y_total": "0.010274369332687427937238930666486967252387911664035",
-      "Y1": "0.012108944287405492730270585186805345951227391295586",
-      "Y1_bosonic": "0.0032241851166320589148008305716590814483857454644950",
-      "Y1_fermionic": "0.0088847591707734338154697546151462645028416458310910",
-      "Y_higher_order": "-0.0018345749547180647930316545203183786988394796315511",
-      "top_decoupling_shift": "-0.00020262114270612876516639236722721581202377947370803"
+      "s2hat_Z_MSbar_decoupled": "0.23124408608788560654452105089253412081686494288889",
+      "s2hat_ND": "0.23144671516904174167851423491821851104411243649079",
+      "kappa_hat_Z": "1.0347694250470455565948003742814158708748917394512",
+      "kappa_hat_ND": "1.0356761482474220504061778072375721140620873462222",
+      "Y_total": "0.010267128983508439042326409931427820883663516646248",
+      "Y1": "0.012101745503666475095342022926097396460493309834339",
+      "Y1_bosonic": "0.0032255345985715712430361648992750231792524142957334",
+      "Y1_fermionic": "0.0088762109050949038523058580268223732812408955386054",
+      "Y_higher_order": "-0.0018346165201580360530156129946695755768297931880906",
+      "top_decoupling_shift": "-0.00020262908115613513399318402568439022724749360190071"
     },
     "theory_error_budget_preregistered": {
-      "a_fit_accuracy": "0.0000059837360146178840535854751623769070649771974366916",
-      "b_missing_orders_10pct_Yho": "0.00014245951094552273416959348116113276286364604146005",
-      "c_alpha_alpha_s_in_decoupling": "0.0000075884953748435465560175952900829489950616404058731",
+      "a_fit_accuracy": "0.0000059795192752017828128893406214249228384157739593873",
+      "b_missing_orders_10pct_Yho": "0.00014246273860991186847567774518865825015922511723116",
+      "c_alpha_alpha_s_in_decoupling": "0.0000075887926828655634234299231929859821172761400082214",
       "d_transcription": "0.00000051560659941069308423695653039153896602277145950390",
-      "total": "0.00014278784425765914817774391520638115904120804846836",
-      "parametric_external_delta_alpha_had_1sigma": "0.00000057991234210592538756089603905582041074814915543957"
+      "total": "0.00014279090365827738273708562692395667266092280064477",
+      "parametric_external_delta_alpha_had_1sigma": "0.00000057957038296805256792279272663944639751804039052331"
     },
     "port_notes": {
       "source": "kappa_dgg.py / kappa_route.py (preregistered 2026-12-18, mpmath 30 dps)",
@@ -149,39 +185,39 @@
       "abs_diff": "0.00000051560659941069308423695653039153896602277145950390"
     },
     "sensitivities_shift_of_s2hat_Z": {
-      "delta_alpha_had_plus_1sigma_external": "0.00000057991234210592538756089603905582041074814915543957",
-      "alpha_s_qou_band_low_0p11730": "0.0000031508991031297654609611007912113308080050327221416",
-      "alpha_s_qou_band_high_0p11859": "-0.0000082086961107588327301086251837286009801640911346390",
-      "m_t_plus_1_GeV": "0.000083320824646493927253876004257874663749415178019050",
-      "m_b_4p8_pole": "-0.0000030028885878184573754623897756063870595643153097879",
-      "mu_91p1876": "0.0000074680343758191018059218435298622030899021372028604",
-      "higher_orders_dropped_pure_one_loop": "0.0013958490219550226485882032021305957952768383333689"
+      "delta_alpha_had_plus_1sigma_external": "0.00000057957038296805256792279272663944639751804039052331",
+      "alpha_s_qou_band_low_0p11730": "0.0000031509577370583181616016467530696137139123757012771",
+      "alpha_s_qou_band_high_0p11859": "-0.0000082088488680169684993228821422423522083056421550162",
+      "m_t_plus_1_GeV": "0.000083219728111780605502125184690041473603394882569995",
+      "m_b_4p8_pole": "0.0000037499045899106546013981872939093464916175981706607",
+      "mu_91p1876": "0.0000074681826210657569968864598634813269216578808151064",
+      "higher_orders_dropped_pure_one_loop": "0.0013959063958194551830455478167099138967673572660357"
     },
     "comparison_boundary": {
       "pdg_s2hat_Z": "0.23129000000000000000000000000000000000000000000000",
       "pdg_s2hat_Z_unc": "0.000040000000000000000000000000000000000000000000000000",
       "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json comparison_boundary_inputs",
-      "diff": "-0.000040283654442918765723978061072725799162778346512875",
-      "rel": "-0.00017416946017086240530925704125870465287205822349810",
-      "pull_sigma_pdg_only": "-1.0070913610729691430994515268181449790694586628219",
-      "pull_sigma_pdg_theory_parametric": "-0.27166209014054210403943213212357837141490145422575"
+      "diff": "-0.000045913912114393455478949107465879183135057111111240",
+      "rel": "-0.00019851230971677744597236848746542947440467426655385",
+      "pull_sigma_pdg_only": "-1.1478478028598363869737276866469795783764277777810",
+      "pull_sigma_pdg_theory_parametric": "-0.30962487940098076165285881618704269881750749739870"
     },
     "upstream_witness_hashes": [
       {
         "path": "weinberg-two-stage-chiral-threshold.witness.json",
-        "sha256": "e634e6ff8a040276438fa34831146c2f15ef96cc5643dc6c732baed39835c3f2",
+        "sha256": "9fd45c70f6b26a720d3545b5f079ab97445759595e4c58e68ec6ced7b3bc314d",
         "size_bytes": 306854,
-        "commitSha": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
-        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
-        "computedAt": "2026-12-29T19:17:01.634564+00:00"
+        "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
+        "scriptCommitSha": "6d8a9b7a173ac9f504e259297e0c962c60c43740",
+        "computedAt": "2026-12-29T21:05:23.795405+00:00"
       },
       {
         "path": "heavy-quark-unification-rg.witness.json",
-        "sha256": "0d8ff57b0be70ca87259ffe38d5b611c6c3b649d7f435f761f59945c34f7d9ee",
-        "size_bytes": 2027761,
-        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "sha256": "08515353c2796e6d5f63a1847a644d43ad1549758221582a3c0ba4c760cbb3b3",
+        "size_bytes": 2029446,
+        "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
         "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
-        "computedAt": "2026-12-27T13:40:21.308071+00:00"
+        "computedAt": "2027-01-02T19:49:48.151214+00:00"
       },
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
@@ -193,11 +229,11 @@
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "71667659ead0d3e5447e1e5ec86612406c61aeae140f5b699c999fdb6b73f7a1",
-        "size_bytes": 24245,
-        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
-        "scriptCommitSha": "471da20717677d7ec5c14b2e378d0180f0510ef6",
-        "computedAt": "2026-12-27T12:19:50.266967+00:00"
+        "sha256": "3c05b9cfe423fd46e516e28fb76f4cb54f49770825704b656815cc9b8299aa74",
+        "size_bytes": 30792,
+        "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
+        "scriptCommitSha": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
+        "computedAt": "2027-01-02T19:50:09.734853+00:00"
       }
     ]
   },

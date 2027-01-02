@@ -228,6 +228,21 @@
         },
         "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
         "notes": "Table entries check out. m_e is labelled a calibration input Cal_e, not derived from the electron word sigma0 sigma1 sigma0. s = q^{1/2} - q^{-1/2} matches the witness s_skein = 0.10439 at q0; [2]_q = q + q^{-1} matches two_q = 2.01090. N_v := 3v/m_e is marked open and linked to conj:n-v-leading-order-derivation. G_F = 1/(sqrt2 v^2) is the standard relation. G_F^2 m_e^5 = m_e^5/(2 v^4) = 81 m_e/(2 N_v^4) = 243(m_e/3)/(2N_v^4), as the table says. No overclaim."
+      },
+      {
+        "field_hash": {
+          "md": "5d52f243eccd",
+          "ts": "584cecfc8abc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (q-hacek^2 = q / u^2 = q) or expanded Laurent identity -(q - 2 + q^-1); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 3 cleanup."
       }
     ]
   }

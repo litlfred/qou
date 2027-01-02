@@ -615,6 +615,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c123a7fd5acb",
+          "ts": "ef38fa0b124e",
+          "lean": "48bc9b295b42",
+          "lean_statement": "d5a22fe3e36d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against spatial-realization-functor.lean :: SpatialRealizationFunctor over [Category C] [MonoidalCategory C] [BraidedCategory C]: Frobenius-Hopf object A, categorical points Spec(A), augmentation kernels, differentials Omega^1(A) with universal derivation d and Frobenius-induced contact form Theta_A, Reeb generator, and fibre functor tau.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "c9aecad026ee",
+          "ts": "ef38fa0b124e",
+          "lean": "48bc9b295b42",
+          "lean_statement": "d5a22fe3e36d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.SpatialRealizationFunctor: model of a quantum universe (C, A, tau) equipped with Frobenius-Hopf invariant integral int_A : A -> 1 inducing contact form Theta_A and Reeb derivation xi.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [

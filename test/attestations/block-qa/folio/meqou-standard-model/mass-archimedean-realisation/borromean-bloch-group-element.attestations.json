@@ -20,6 +20,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5cdefa270ec1",
+          "ts": "c40276b55866",
+          "lean": "bdee6333c2b5",
+          "lean_statement": "b8a3c8d4de6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "eb66d3305227e34ca9ae8d6dd7d9aabd9b4e9ba3",
+        "evidence": "Statement V(q^2) = 4 + h^2 - 3h^4 - h^6 (and /4 over char 0) matches QOU.MassTheory.BorromeanJonesExpansion.borromean_jones_h_expansion (CommRing, q*qi = 1) and borromean_jones_div_four (Field, CharZero). The narrative proof's steps are the Lean's: V = -u^3 + 3u^2 + u - 2 (borromean_jones_u_form), u = h^2 + 2 (u_eq_h_sq_add_two), then ring. lean-direct exit 0, axioms propext/Quot.sound (div_four adds Classical.choice).",
+        "notes": "Recorded by the authoring agent of PR #22403; an independent review should supersede it."
       }
     ],
     "proof-statement-integrity": [

@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.SpectralDualityTransfer
+import QOU.Nuclear.HeckePairTemperleyLieb
 
 /-!
 # The two-row Jimbo data on `V ⊗ V ⊗ V`
@@ -342,5 +343,70 @@ theorem T1End_sq {x y : R} (hxy : x * y = 1) :
 theorem T2End_sq {x y : R} (hxy : x * y = 1) :
     T2End x y * T2End x y = (x - y) • T2End x y + 1 := by
   rw [T2End, ← slot23_mul, braidEnd_sq hxy, slot23_add, slot23_smul, slot23_one]
+
+/-! ### The `q`-antisymmetriser vanishes: Temperley–Lieb pair on three strands
+
+Stage 2 of the owner ruling of 2026-12-31 on audit gap 2.  On `V ⊗ V ⊗ V` with `V` of rank two the
+three-strand `q`-antisymmetriser `T₁T₂T₁ - x (T₁T₂ + T₂T₁) + x² (T₁ + T₂) - x³` is zero: the sign
+representation of `H₃` does not occur, as Jimbo duality predicts.  By
+`IsHeckePairAntisymmZero.isTLPair` the elements `eᵢ = x - Tᵢ` are then a Temperley–Lieb pair with
+loop value `x + y`.  The eight basis vectors are checked one by one; `x * y = 1` is the only
+hypothesis.
+-/
+
+set_option maxHeartbeats 2000000 in
+/-- The three-strand `q`-antisymmetriser vanishes (form with `T₁T₂T₁`). -/
+theorem antisymm₁ {x y : R} (hxy : x * y = 1) :
+    T1End x y * T2End x y * T1End x y - x • (T1End x y * T2End x y + T2End x y * T1End x y)
+      + (x * x) • (T1End x y + T2End x y) - (x * x * x) • (1 : Module.End R _) = 0 := by
+  refine LinearMap.ext fun f => funext fun t => ?_
+  obtain ⟨i, j, k⟩ := t
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [T1End, T2End, braidEnd_apply] <;>
+    first
+      | ring1
+      | linear_combination (-(x * f (0, 1, 0))) * hxy
+      | linear_combination (f (1, 0, 0) * (y - x)) * hxy
+      | linear_combination (-(x * f (1, 0, 1))) * hxy
+
+set_option maxHeartbeats 2000000 in
+/-- The three-strand `q`-antisymmetriser vanishes (form with `T₂T₁T₂`). -/
+theorem antisymm₂ {x y : R} (hxy : x * y = 1) :
+    T2End x y * T1End x y * T2End x y - x • (T1End x y * T2End x y + T2End x y * T1End x y)
+      + (x * x) • (T1End x y + T2End x y) - (x * x * x) • (1 : Module.End R _) = 0 := by
+  refine LinearMap.ext fun f => funext fun t => ?_
+  obtain ⟨i, j, k⟩ := t
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [T1End, T2End, braidEnd_apply] <;>
+    first
+      | ring1
+      | linear_combination (-(x * f (0, 1, 0))) * hxy
+      | linear_combination (f (1, 0, 0) * (y - x)) * hxy
+      | linear_combination (-(x * f (1, 0, 1))) * hxy
+      | linear_combination (f (1, 1, 0) * (y - x) + x * f (1, 0, 1)) * hxy
+      | linear_combination (f (1, 1, 0) * (y - x)) * hxy
+
+/-- **The three-strand braiding is a Hecke pair on which the `q`-antisymmetriser vanishes.** -/
+theorem isHeckePairAntisymmZero {x y : R} (hxy : x * y = 1) :
+    IsHeckePairAntisymmZero x y (T1End x y) (T2End x y) where
+  unit := hxy
+  quad₁ := T1End_sq hxy
+  quad₂ := T2End_sq hxy
+  antisymm₁ := antisymm₁ hxy
+  antisymm₂ := antisymm₂ hxy
+
+/-- **Temperley–Lieb pair on three strands.**  `eᵢ = x - Tᵢ` satisfy `eᵢ² = (x + y) eᵢ`,
+`e₁e₂e₁ = e₁`, `e₂e₁e₂ = e₂` on `V ⊗ V ⊗ V`, so the cleared Jones–Wenzl and hook idempotents of
+`MathlibExt.QuantumSixJ.IsTLPair` exist there. -/
+theorem isTLPair {x y : R} (hxy : x * y = 1) :
+    MathlibExt.QuantumSixJ.IsTLPair (x + y)
+      (x • (1 : Module.End R (Fin 2 × Fin 2 × Fin 2 → R)) - T1End x y)
+      (x • (1 : Module.End R (Fin 2 × Fin 2 × Fin 2 → R)) - T2End x y) :=
+  (isHeckePairAntisymmZero hxy).isTLPair
+
+/-- The braid relation `T₁T₂T₁ = T₂T₁T₂` on three strands. -/
+theorem braid {x y : R} (hxy : x * y = 1) :
+    T1End x y * T2End x y * T1End x y = T2End x y * T1End x y * T2End x y :=
+  (isHeckePairAntisymmZero hxy).braid
 
 end QOU.Nuclear.ThreeStrand

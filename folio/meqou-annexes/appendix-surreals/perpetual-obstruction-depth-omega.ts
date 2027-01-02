@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:perpetual-obstruction-depth-omega",
   title: "The perpetual obstruction as a single surreal grade",
-  interprets: "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
+  interprets: "meqou-foundations:thm:qu-to-qou",
   uses: [
-    "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:thm:qu-to-qou",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:conway-normal-form",
     "meqou-geometry-and-mass:rem:tangent-tower-evaluation",
   ],

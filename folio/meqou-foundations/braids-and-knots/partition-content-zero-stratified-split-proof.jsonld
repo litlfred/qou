@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-partition-content-zero-stratified-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:partition-content-zero-stratified-split",
+  "kind": "proof",
+  "title": "Proof of prop:partition-content-zero-stratified-split",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split"
+  ],
+  "tags": [
+    "partition",
+    "cell-content",
+    "stratified-functional",
+    "transpose"
+  ],
+  "text": "partition-content-zero-stratified-split-proof.md",
+  "provenance": "authored"
+}

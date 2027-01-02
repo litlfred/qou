@@ -156,8 +156,9 @@ def main() -> int:
             "c3_target": fmt(c3_target),
             "c3_miss_factor_Y": fmt(c3_miss_factor_Y),
         })
-        print(f"  {name:<8}{float(qq_2):>14.6e}{float(A_2_bare):>14.6e}"
-              f"{float(Y_2):>14.6e}{float(A_2_Y):>14.6e}{float(c2_miss_factor_Y):>16.6e}")
+        from mpmath import nstr as _nstr
+        print(f"  {name:<8}{_nstr(qq_2, 7):>14s}{_nstr(A_2_bare, 7):>14s}"
+              f"{_nstr(Y_2, 7):>14s}{_nstr(A_2_Y, 7):>14s}{_nstr(c2_miss_factor_Y, 7):>16s}")
 
     print()
     print("=" * 88)
@@ -170,12 +171,13 @@ def main() -> int:
         print("  PASS (both gates) — proceed to cont. 9 Option B (5-6 session build).")
         verdict = "PASS_PARITY_AND_C2_MAGNITUDE"
     else:
-        miss_p = float(rows[0]["c2_miss_factor_Y"])
-        miss_m = float(rows[1]["c2_miss_factor_Y"])
-        ratio_p = float(1 / fabs(mpf(rows[0]["c2_miss_factor_Y"])))
+        from mpmath import nstr as _nstr
+        miss_p = mpf(rows[0]["c2_miss_factor_Y"])
+        miss_m = mpf(rows[1]["c2_miss_factor_Y"])
+        ratio_p = mpf(1) / fabs(miss_p)
         print(f"  PARITY PASS / C_2 MAGNITUDE FAIL.")
-        print(f"    A_2(Y) / c_2_target = {miss_p:.4e} (proton), {miss_m:.4e} (muon)")
-        print(f"    ⇒ A_2 is ~{ratio_p:.0f}× too small (NOT a fit-rescuable factor).")
+        print(f"    A_2(Y) / c_2_target = {_nstr(miss_p, 5)} (proton), {_nstr(miss_m, 5)} (muon)")
+        print(f"    ⇒ A_2 is ~{_nstr(ratio_p, 4)}× too small (NOT a fit-rescuable factor).")
         print(f"    The bare Composite-4 ansatz cannot produce c_2 = -1 at u^2,")
         print(f"    even with the bar-eigenvector Y_k renormalisation.")
         print(f"    cont. 9 Option B (5-6 session infra build) is NOT AUTHORISED.")

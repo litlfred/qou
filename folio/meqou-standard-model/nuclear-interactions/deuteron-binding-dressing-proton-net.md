@@ -1,4 +1,4 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](../mass-theory/borromean-quark.md).**
+**Conditional on [Quarks as Borromean-linked unknots over the exceptional divisor](../mass-theory/borromean-quark.md).**
 *Let $h = q - q^{-1}$ and let $p = L_+ - \tfrac h2\sigma_0$ and $n = L_+ - h\sigma_0 - \tfrac h2\sigma_1 + \tfrac{h^2}{2}\gamma$ be the single-wrap :refterm[proton]{#categorical-proton} $[u,u,d]$ and :refterm[neutron]{#categorical-neutron} $[u,d,d]$ in $H_3(q)$. Let $\chi_{(3)}, \chi_{(2,1)}, \chi_{(1,1,1)}$ be the characters of $H_3(q)$ and $y_\lambda$ the Markov weights at $z = q^3/(q^2+1)$. Then*
 
 $$
@@ -18,7 +18,7 @@ $$
 
 Here $\chi_{(3)}(T_w) = q^{\ell(w)}$, $\chi_{(1,1,1)}(T_w) = (-q^{-1})^{\ell(w)}$, and $\chi_{(2,1)}$ takes the values $2, h, h, -1, -1, 0$ on $\gamma, \sigma_0, \sigma_1, L_+, L_-, \sigma_0\sigma_1\sigma_0$. The proton's trivial character is $\chi_{(3)}(p) = q\,(q - \tfrac h2)$.
 
-With the decay scale fixed by the [symbolic $Q$-value](../nuclear-interactions/neutron-qvalue-symbolic.md), $\mathfrak{Q}_\beta = |\mathrm{tr}_M(n - p)|\,E_0$, the statement reads
+With the decay scale fixed by the [symbolic $Q$-value](neutron-qvalue-symbolic.md), $\mathfrak{Q}_\beta = |\mathrm{tr}_M(n - p)|\,E_0$, the statement reads
 
 $$
 \mathfrak{Q}_\beta \;=\; \frac{h}{q}\;E_0\;y_{(3)}\,\chi_{(3)}(p),

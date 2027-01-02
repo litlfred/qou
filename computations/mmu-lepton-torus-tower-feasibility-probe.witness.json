@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:00:08.844187+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T14:12:50.650133+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "assertions": [
     {
       "name": "q0_does_not_cancel_in_lepton_ratio",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 16,
   "computation": "mmu-lepton-torus-tower-feasibility-probe",
   "scriptFile": "mmu_lepton_torus_tower_feasibility_probe.py",
-  "scriptHash": "d7a511d85a00",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "8adcac0806ab",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

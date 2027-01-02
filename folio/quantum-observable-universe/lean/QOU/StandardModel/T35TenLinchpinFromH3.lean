@@ -124,18 +124,20 @@ theorem binomial_eq_qInt_ten (q : K) :
 
 end Hecke
 
-section FieldBridge
+section CanonicalBridge
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Bridge to the canonical balanced bracket** (`qou-qint`): off the singular locus
-`q - q⁻¹ = 0`, the homogeneous sum `qIntSym q q⁻¹ n` equals `QOU.QInteger.qIntBal q n`. -/
-theorem qInt_eq_canonical (n : ℕ) (q : K) (hsing : q - q⁻¹ ≠ 0) :
+/-- **Bridge to the canonical balanced bracket** (`qou-qint`): when `q - q⁻¹` is a unit,
+the homogeneous sum `qIntSym q (Ring.inverse q) n` equals `QOU.QInteger.qIntBal q n`. -/
+theorem qInt_eq_canonical (n : ℕ) (q : K) (hsing : IsUnit (q - Ring.inverse q)) :
     qIntSym q (Ring.inverse q) n = QOU.QInteger.qIntBal q n := by
-  rw [QOU.QInteger.qIntBal_def, eq_div_iff hsing, mul_comm]
-  simpa only [Ring.inverse_eq_inv'] using sub_inv_mul_qInt n q
+  unfold QOU.QInteger.qIntBal QOU.Mass.QHookDimensionBalanced.qIntBal
+  rw [← sub_inv_mul_qInt n q]
+  linear_combination (-qIntSym q (Ring.inverse q) n) *
+    Ring.mul_inverse_cancel (q - Ring.inverse q) hsing
 
-end FieldBridge
+end CanonicalBridge
 
 /-- **The `[10]_q` collapse forces the weights `(1, 0, −1)`.**  With the three
     actual characters of `(σ₁σ₂)⁵` (`q¹⁰`, `−1`, `q⁻¹⁰`), a weighted sum equals

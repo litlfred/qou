@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sagawa2007",
+  "type": "article-journal",
+  "title": "Isospin dependence of incompressibility in relativistic and nonrelativistic mean field calculations",
+  "author": [
+    {
+      "family": "Sagawa",
+      "given": "Hiroyuki"
+    },
+    {
+      "family": "Yoshida",
+      "given": "Satoshi"
+    },
+    {
+      "family": "Zeng",
+      "given": "Guo-Mo"
+    },
+    {
+      "family": "Gu",
+      "given": "Jian-Zhong"
+    },
+    {
+      "family": "Zhang",
+      "given": "Xi-Zhen"
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "76",
+  "issue": "3",
+  "page": "034327",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.76.034327",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.76.034327) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

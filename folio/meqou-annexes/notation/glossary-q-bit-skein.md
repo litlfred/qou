@@ -34,7 +34,7 @@ Every physical process in the QOU is a $q$-bit computation:
 | One Planck time | $n_R = q/(q-1)$ $q$-bits | Full Reeb circuit |
 | Jones polynomial of $c$-crossing link | $c$ $q$-bits | Full resolution tree |
 
-Beta decay consumes $10$ $q$-bits because the weak boson $T_{3,5} = (\sigma_1 \sigma_2)^5$ has $10$ crossings. Each crossing resolution is one $q$-bit.
+Beta decay consumes $10$ $q$-bits because the vertex $T_{3,5} = (\sigma_1 \sigma_2)^5$, assumed in the definition of beta decay, has $10$ crossings. Each crossing resolution is one $q$-bit.
 
 **Justification of $Q_{\mathrm{cat}}$**
 

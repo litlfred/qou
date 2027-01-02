@@ -7,8 +7,8 @@ export default proof({
   uses: [
     "prop:em-coupling-fixed-point",
     "meqou-standard-model:prop:em-coupling-projection",
-    "conj:photon-ir-zero-mode-bring",
-    "prop:bring-harmonic-area-ratio",
+    "rem:photon-ir-zero-mode-bring",
+    "meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio",
   ],
   lean: {
     ref: "qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root",

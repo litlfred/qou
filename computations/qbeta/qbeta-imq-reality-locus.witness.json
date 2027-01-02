@@ -1,6 +1,6 @@
 {
   "description": "Where can Q_beta be real with Im(q) != 0? Under BOTH complex extensions of the closed form the solution set is y=0 plus one non-real branch, and the substrate Re(q)=q_0 lies in neither branch -- so on the substrate, Im(Q_beta)=0 forces Im(q)=0. Corrects bean qou-c66b's stronger unqualified claim, and closes conj:im-q-physical-role candidate (ii) using an observable the framework already has -- and not merely at q_0: the CAL-2 Apollonius circle that candidate (ii) posits as its admissible set lies ENTIRELY in Re(q) > 1/2 (leftmost 0.909850, margin 0.410), so every non-real point of the arc is excluded and only its two real intersections survive.",
-  "engine": "sympy (exact symbolic over ZZ[x,y]) + mpmath 50 dps spot-checks; no float64",
+  "engine": "mpmath",
   "q0Anchor": "proton",
   "q0AnchorReason": "AGENTS.md 2026-08-07 owner directive: proton is the default for all new compute; this probe is neither an explicit proton-vs-muon comparison (E1) nor an ideal-CAL statement (E2)",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
@@ -119,8 +119,11 @@
     }
   ],
   "allPassed": true,
-  "computedAt": "2026-12-22T23:05:29.019310+00:00",
   "scriptFile": "qbeta_imq_reality_locus_probe.py",
-  "scriptHash": "e0b1fbd78f4f",
-  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d"
+  "scriptHash": "ed503d7f0594",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "computedAt": "2027-01-02T10:50:07.364227+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

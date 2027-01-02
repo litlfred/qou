@@ -194,6 +194,68 @@
         },
         "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
         "evidence": "q-plancherel-asymptotic-skeleton.md 'What is still open': link to the retired conj replaced by prop:molien-weight-probability; the Molien weight f^lambda q^-kappa dim_q/[n]_q! is exactly w_lambda of that proposition and equals M_{n,q^2} by the block's own identification paragraph (line 30-38); 'has not yet been restated' history dropped. Lean of the conjecture untouched by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "d21781101327",
+          "ts": "97a84b118db0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "9b6efecff511",
+          "ts": "de288a959a33",
+          "lean": "9f23b7226d7b",
+          "lean_statement": "1484a1813a38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
+        "evidence": "limit_shape gives weak convergence of shapeLaw (law of the rescaled rows or columns on the product space) to the Dirac measure at the geometric sequence, for 0 < q < 1 with rows and for q > 1 with columns. Lean counts rows from 0, the page from 1. The proof uses the same neighbourhood, the same bound 4q n/(1-q^2) and the same transposition. The fluctuation sentence and q = 1 are citations."
+      },
+      {
+        "field_hash": {
+          "md": "9b6efecff511",
+          "ts": "de288a959a33",
+          "lean": "87ef68919bff",
+          "lean_statement": "ef653fe099c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ec814d29816fcddb6202d21e240e83b96215edd",
+        "evidence": "limit_shape gives weak convergence of shapeLaw (law of the rescaled rows or columns on the product space) to the Dirac measure at the geometric sequence, for 0 < q < 1 with rows and for q > 1 with columns. Lean counts rows from 0, the page from 1. The proof uses the same neighbourhood, the same bound 4q n/(1-q^2) and the same transposition. The fluctuation sentence and q = 1 are citations."
+      },
+      {
+        "field_hash": {
+          "md": "9b6efecff511",
+          "ts": "de288a959a33",
+          "lean": "87ef68919bff",
+          "lean_statement": "ef653fe099c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bond-share-thread-review-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "acf2267fcb7198cef265b6667c679de2b4b68183",
+        "evidence": "Independent review at f97a94f8325 by a thread that did not write the page. Statement equals limit_shape: weak convergence of the law of the rescaled rows (0 < q < 1) or columns (q > 1) in the product space to the point mass at the geometric sequence, with indices from 1 on the page and from 0 in Lean. The proof is the argument of tendsto_shapeLaw with the bounds mean_sq_rows_le and mean_sq_cols_le. The q = 1 case, the fluctuations and the remarks after the theorem are cited or commentary. Source read; not compiled by the reviewer (the author reports that it compiles)."
       }
     ],
     "proof-rater-strategy-clarity": [

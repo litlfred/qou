@@ -47,7 +47,14 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
 import _path_bridge  # noqa: E402,F401
 
 import json
-import math
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 import os
 import sys
 from pathlib import Path
@@ -93,7 +100,7 @@ def main() -> int:
     sp = load_super_pairwise()
 
     # gate dimensions C(4,A) — the proved SU(4) [1^A] supermultiplet dimension
-    dim = {A: math.comb(4, A) for A in range(0, 9)}  # 1,4,6,4,1,0,0,0,0
+    dim = {A: _comb(4, A) for A in range(0, 9)}  # 1,4,6,4,1,0,0,0,0
 
     # locality-match checks
     A4 = sp.get("4He", {}).get("super_pairwise", mp.nan)

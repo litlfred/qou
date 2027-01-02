@@ -1,6 +1,6 @@
 *Within a QOU $(\mathbf{C}, A, \tau)$.* Part A below concerns the QOU's internal $q$-Navier--Stokes flow. Part B is a statement about the classical Navier--Stokes equation on $\mathbb{R}^3$. Identifying the internal flow with the classical equation is the separate open categorical-to-classical bridge and is not asserted here.
 
-The [$q$-NS well-posedness conjecture](#conj:q-ns-wellposedness) asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$.
+The [$q$-NS well-posedness conjecture](#conj:q-ns-wellposedness) asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$. Here $\nu_q$ is read as a viscosity through the identification [N75](#meqou-foundations:named-choice-n75), which this statement uses as a hypothesis.
 
 **Conjecture (regularity breakdown).**
 
@@ -28,7 +28,7 @@ The initial amplitudes $|\hat{v}_k(0)|$ are held fixed in the algebraic layer of
 
 *Viscosity vanishes.* The quantum viscosity is $\nu_q = (q - 1)/(2q)$, and $\nu_q \to 0$ as $q \to 1^+$. The formal $q \to 1$ endpoint of the $q$-family is therefore the Euler equation, not the Navier--Stokes equation with fixed viscosity. This is why Part A does not by itself say anything about Part B.
 
-*Cascade becomes continuous.* The discrete transfer rates of [the $q$-turbulence spectrum](#conj:q-turbulence-spectrum) merge into a continuous cascade at $q = 1$.
+*Cascade becomes continuous.* The depth of [the cascade](#prop:critical-exponent) is finite for $q > 1$ and grows without bound as $q \to 1$, so at $q = 1$ the cascade has no cut-off.
 
 **What $\Omega(1) = +\infty$ does and does not mean.** $\Omega(q)$ is a supremum over all $t \geq 0$. A quantity can be unbounded on $[0, \infty)$ while bounded on every $[0, T]$, so divergence of $\Omega$ is not finite-time blow-up. The analogy with a second-order phase transition, with $q$ in the role of temperature and $\Omega$ as order parameter, is a heuristic; it is not derived from the QOU axioms.
 

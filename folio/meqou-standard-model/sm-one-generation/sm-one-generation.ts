@@ -37,7 +37,22 @@ export default chapter({
         "sm-constituents-scope",
         "sm-completeness-as-qou-corollary",
         "sm-completeness-as-qou-corollary-proof",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-proof",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
         "sm-new-observations",
+      ],
+    }),
+    section({
+      title: "The neutrino",
+      label: "sec:sm-og-neutrino",
+      blocks: [
+        "sm-neutrino",
+        "sm-neutrino-self-dual",
+        "sm-neutrino-self-dual-proof",
+        "sm-no-hidden-label",
+        "sm-no-hidden-label-proof",
+        "sm-neutrino-scope",
       ],
     }),
     section({

@@ -104,10 +104,22 @@
 #              QA pages report the published results instead of "QA: not
 #              published ... was not fetched" (owner, 2026-11-28: "no QA??????").
 #              Never overwrites a committed file; a miss is said, not fatal.
+#              As the first step, it also frees disk on a GitHub-hosted runner.
 set -euo pipefail
 STEP=${1:?step}
 if [ "$STEP" = qa-fetch ]; then
   ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  # Room for the publish, on a GitHub-hosted runner only. The publisher holds
+  # three copies of a 2.7 GB site at once. With the disk full its `git add`
+  # fails, and it then reports "branch already current" and a green run that
+  # published nothing (four main runs, 2027-01-01 to 01-02). These are image
+  # toolchains that no site step uses; the runner is thrown away afterwards.
+  if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+    before=$(df -Pm / | awk 'NR==2 {print $4}')
+    sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
+      || echo "::warning::site-step qa-fetch: some image toolchains could not be removed"
+    echo "== site-step qa-fetch: free disk ${before} MB -> $(df -Pm / | awk 'NR==2 {print $4}') MB"
+  fi
   # publish-main-local.sh fetches once BEFORE it starts the QA writers beside
   # the site build, so the fetch never races the writers over test/results.
   if [ "${QOU_QA_FETCHED:-0}" = 1 ]; then echo "== site-step qa-fetch: already fetched before the QA writers started"; exit 0; fi
@@ -232,6 +244,7 @@ document)
     --index "Glossary=#sec:glossary-monoidal"
     --index "Notation register=#sec:notation-register-section"
     --index "Index of definitions=#sec:definition-index"
+    --index "How to build & verify=../../how-to-build/"
   )
   # The platform renderer resolves `:val[…]` only through a value registry the
   # content repository configures (scripts/preload-registry.ts). Without the
@@ -328,6 +341,15 @@ beans)
   set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan" \
     --blocks-out "$DIR/assets/work-items/blocks.json"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
+  python3 -I - "$DIR/en/beans/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p>Reproduce every witness, Lean 4 proof, and typeset PDF from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   exit "$rc"
   ;;
 qa)
@@ -337,6 +359,15 @@ qa)
     exit 0
   fi
   bun run "$QAPAGE" --repo . --out "$DIR/en/qa"
+  python3 -I - "$DIR/en/qa/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p class="sv-sub">Reproduce every QA check, Lean 4 proof, 80-dps witness, and typeset PDF locally (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   ;;
 lean)
   case "${QOU_LEAN_RENDERER:-store}" in
@@ -352,6 +383,16 @@ lean)
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
       rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
+      python3 -I - "$DIR/en/lean/$pkg/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    link = '  <a class="lkg-howto" href="../../../how-to-build/" style="font-size:.85rem;white-space:nowrap">How to build &amp; verify</a>\n'
+    anchor = '  <form id="search"'
+    if "how-to-build/" not in s and anchor in s:
+        p.write_text(s.replace(anchor, link + anchor, 1), encoding="utf-8")
+PY
       if [ -f "$DIR/en/lean/$pkg/data/index.json" ]; then
         n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
       else
@@ -389,7 +430,7 @@ lean)
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul>
 <p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p>
-<p>Reproduce and kernel-check every proof from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">MathlibContrib build guide</a>.</p></main></body></html>
+<p>Reproduce and kernel-check every proof from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib web build guide</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">MathlibContrib GitHub guide</a>.</p></main></body></html>
 HTML
     python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
       --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"

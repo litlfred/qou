@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-basis-for-every-coxeter-group",
+  "kind": "proposition",
+  "title": "The standard basis of the Hecke algebra of every Coxeter group",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis",
+    "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/iwahori1964",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "coxeter-group",
+    "standard-basis"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.Generic.linearIndependent_Tw",
+  "text": "hecke-basis-for-every-coxeter-group.md",
+  "provenance": "authored"
+}

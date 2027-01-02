@@ -755,6 +755,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: mass-endomorphism-tower-sketch.md:23-24 still retains escaped-markdown sweep artefacts ('(\\[definition of q-log])' and 'gives\\*')."
+      },
+      {
+        "field_hash": {
+          "md": "f45e99a9c8c0",
+          "ts": "c99494ebab0f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed escaped-markdown sweep artefacts '(\\[definition of q-log])' and 'gives\\*' in the subproof."
       }
     ]
   }

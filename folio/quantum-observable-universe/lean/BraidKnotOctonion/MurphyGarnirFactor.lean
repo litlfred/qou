@@ -115,7 +115,7 @@ open QOU.Hecke.TwBasis QOU.Hecke.SymmetricCoxeter
 namespace QOU.BraidKnot.MurphyGarnirFactor
 
 variable {μ : YoungDiagram} {n : ℕ}
-variable (K : Type*) [Field K] (q : K)
+variable (K : Type*) [CommRing K] (q : K)
 
 /-! ### 1. The factorisation bridge for the column-superstandard `d(t)`
 

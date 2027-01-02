@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
     "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
     "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
-    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth"
+    "papers/meqou-foundations/blocks/prop-ordered-field-tarski-sign-depth"
   ],
   "tags": [
     "goedel-incompleteness",

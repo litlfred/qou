@@ -129,13 +129,16 @@
     "layout_gap_pct_full_range": "-0.030373236"
   },
   "provenance": {
-    "headSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
+    "headSha": "99330bb91c20e196c9a674158b0beebea1184e13",
     "producer": "computations/qbeta/qbeta_full_range_bond_sum_probe.py",
-    "elapsed_s": 46.837
+    "elapsed_s": 18.995
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T10:07:26.310326+00:00",
   "scriptFile": "qbeta_full_range_bond_sum_probe.py",
-  "scriptHash": "f8f5e7f6b903",
-  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75"
+  "scriptHash": "3023dd5ee24f",
+  "scriptCommitSha": "99330bb91c20e196c9a674158b0beebea1184e13",
+  "commitSha": "99330bb91c20e196c9a674158b0beebea1184e13",
+  "engine": "python",
+  "computedAt": "2027-01-02T16:36:59.022672+00:00",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

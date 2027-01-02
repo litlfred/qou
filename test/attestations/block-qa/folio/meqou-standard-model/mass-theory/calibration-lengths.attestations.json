@@ -141,6 +141,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "4969d6e58c0f",
+          "ts": "1d43c29c5300",
+          "lean": "0309906ea95d",
+          "lean_statement": "875589f9dc80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/FluidDynamics/CalibrationLengths.lean :: calibration_lengths_statement: exact polynomial identities for h, z, t, f and strict lower bound f_beta(q) > 4/5 - (66/25)(q - 1) for q > 1, matching first-order coefficient in deformation variable hbar_q = 1 - q^{-1}.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "proof-substantive": [
@@ -211,6 +228,23 @@
         "reviewed_at": "2026-12-14T14:35:29.226Z",
         "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
         "notes": "Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q>1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q>1/abs only in the reading of item 2, as the proof says."
+      },
+      {
+        "field_hash": {
+          "md": "4969d6e58c0f",
+          "ts": "1d43c29c5300",
+          "lean": "0309906ea95d",
+          "lean_statement": "875589f9dc80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified CalibrationLengths.lean :: calibration_lengths_statement: exact algebraic clearing and ordered-ring positivity proof over q > 1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "da-vacuous": [

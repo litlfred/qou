@@ -99,10 +99,10 @@ def main() -> int:
 
     # ── Coulomb pp displacement energy (point pair at A=3 proton separation) ───
     #   ³He has one pp pair ³H lacks; r ≈ 1.7–2.2 fm brackets the A=3 charge radius.
-    print(f"  q₀={float(q):.5f}   E₀={float(E0):.4f} MeV")
-    print(f"  f_pp={float(f_pp):.6f}  f_nn={float(f_nn):.6f}\n")
+    print(f"  q₀={q:.5f}   E₀={E0:.4f} MeV")
+    print(f"  f_pp={f_pp:.6f}  f_nn={f_nn:.6f}\n")
     print("### Observed A=3 mirror split is COULOMB")
-    print(f"  AME  B(³H)−B(³He) = {float(split_ame):.4f} MeV")
+    print(f"  AME  B(³H)−B(³He) = {split_ame:.4f} MeV")
     print("  pp Coulomb displacement  e²/(4πε₀·r):")
     coul = {}
     for r in ("1.7", "1.9", "2.0", "2.2"):

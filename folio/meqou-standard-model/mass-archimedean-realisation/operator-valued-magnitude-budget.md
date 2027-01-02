@@ -18,6 +18,6 @@ Summing across all $35$ $(\lambda, \mu, \nu)$ blocks of the $H_6$ deuteron-inter
 | Operator-valued residual total | $3.603$ |
 | Non-scalar blocks | $19 / 35$ |
 
-The operator-valued residual magnitude exceeds the scalar approximation magnitude. Symmetric scalar :refterm[aether]{#meqou-annexes:aether} ansätze recover less than half of the structural Frobenius content of the $A^\lambda_{\mu,\nu}(I)$ family.
+The operator-valued residual Frobenius norm ($3.603$) exceeds the scalar-approximation norm ($3.517$). Under the orthogonal decomposition above, symmetric scalar :refterm[aether]{#meqou-annexes:aether} ansätze capture $3.517^2 / (3.517^2 + 3.603^2) \approx 48.8\%$ (less than half) of the total squared Frobenius norm of the $A^\lambda_{\mu,\nu}(I)$ family.
 
-This quantitative magnitude budget forces the structural conclusion. The symmetric scalar aether cannot account for the empirical Z$\leftrightarrow$N-asymmetric mass-formula residuals ($\Delta_{\text{coupling}}$ +0.796 MeV; T5 −0.325 MeV). One constructs these residuals to be operator-valued at the per-Wedderburn-block level.
+This magnitude budget shows that a scalar approximation discards more than half of the squared Frobenius content in the deuteron interface blocks and is insufficient to model the $Z \leftrightarrow N$-asymmetric mass-formula residuals ($\Delta_{\text{coupling}} = +0.796\;\mathrm{MeV}$; T5 $= -0.325\;\mathrm{MeV}$). Modelling those residuals therefore requires retaining the operator-valued terms at the per-Wedderburn-block level.

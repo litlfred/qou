@@ -3,8 +3,8 @@
   "description": "F-construction T5 (qou-bc35): the assembly. F satisfies S1-S5 of the #4035 target spec at the level the merged bricks establish (T1 dims derived, T2 module exact, T3 rho-equivariance proved, T4 q=1 weights derived, discharge path #4035/#3999). Surviving open content of the wall = two named residuals (R1 framework-tau restriction/naturality vs the brings-surface bridge; R2 loop-weight provenance, phase-4) + fibre general-q transport (not measure-relevant). Conditional; nothing asserted; nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-f-t5-assembly.md",
   "tier": "conditional assembly (condition = R1+R2, named, not derived) + one-pass exact re-verification of the merged joints",
-  "computedAt": "2026-12-20T21:33:13.022520+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T13:29:02.181392+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_f_t5_assembly_probe.py",
@@ -40,7 +40,7 @@
     "bean": "qou-bc35 (T5) closes milestone qou-a46k; T1 #4039, T2 #4040, T3 #4042, T4 #4061 merged",
     "scope_guard": "conditional on R1+R2; neither asserted nor derived; no instance fabricated; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

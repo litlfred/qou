@@ -298,6 +298,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "2a72e26a4b9c",
+          "ts": "7a72bf8c8af3",
+          "lean": "cd9ce7e98bbf",
+          "lean_statement": "6a04a899d7c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling figure-eight-branching-rule.lean :: figure_eight_branching_rule_seminormal: branching decomposition of figure-eight braid word across seminormal representations for all partitions of size >= 3 at q != 0, q^4 != 1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1364,6 +1381,23 @@
           "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2a72e26a4b9c",
+          "ts": "7a72bf8c8af3",
+          "lean": "cd9ce7e98bbf",
+          "lean_statement": "6a04a899d7c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified figure-eight-branching-rule.lean :: figure_eight_branching_rule_seminormal: exact seminormal restriction and trace identity.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

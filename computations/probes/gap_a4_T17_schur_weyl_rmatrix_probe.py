@@ -275,7 +275,7 @@ def main():
         "hecke_relation_holds_on_V_tensor_V",
         computed=fmt(mp.mpf(hecke["max_residual_entry"])),
         expected=0.0,
-        tolerance=float(TOL_50DPS),
+        tolerance="1e-40",
         source=(
             "(R − q)(R + q⁻¹) = 0 on V⊗V — the defining Hecke quotient "
             "relation for σ_i.  Verified to 50 dps."
@@ -285,7 +285,7 @@ def main():
         "direct_rmatrix_matches_schur_weyl_prediction",
         computed=fmt(mp.mpf(schur["absolute_difference"])),
         expected=0.0,
-        tolerance=float(TOL_50DPS),
+        tolerance="1e-40",
         source=(
             "tr_{V^⊗3}(β_Bor) via direct 8×8 R-matrix computation "
             "equals the Schur-Weyl prediction "
@@ -302,7 +302,7 @@ def main():
         # cancels in the float64 verdict at ~1.8e-15 and 1e-30 is unreachable.
         computed=fmt(abs(mp.mpf(classical["tr_at_q1"]) - 8)),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=(
             "At q = 1, β_Bor → identity ∈ S_3, so tr_{V^⊗3}(β_Bor) = "
             "tr_{V^⊗3}(id) = dim V^⊗3 = 2³ = 8."

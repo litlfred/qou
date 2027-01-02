@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:37:49.873139+00:00",
-  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T19:13:58.035086+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "delta_tau_M_canonical_explicit_vanish_at_one",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 6,
   "computation": "qbeta-delta-tau-m-canonical-explicit-instance",
   "scriptFile": "qbeta_delta_tau_M_canonical_explicit_instance.py",
-  "scriptHash": "3c61bee4b772",
-  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "scriptHash": "00c74006739f",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,12 +31,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -63,5 +66,9 @@
     "interpretation": "The explicit-instance Δτ_M and the surrogate Δτ_M disagree by the reported relative divergence at each anchor; both have non-zero cross-anchor swings (NEAR-MATCH diagnostic). Neither is the canonical Wenzl–Markov instance: the explicit instance uses y_3 = y_111 = z and y_21 = 1/2 - z (the simplest √q-bearing choice that satisfies the dimension-normalisation axiom), while the surrogate uses the rational dimension-shape y_λ = q^{ℓ(λ)} / ((1+q)(1+q+q²)). Identifying THE canonical instance — the open math — would close the f-map keystone for the Q_β c_k ladder."
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "q0AnchorReason": "evaluates at both q_at (proton) and q_muon_at (muon) on purpose (qou-6irj)"
 }

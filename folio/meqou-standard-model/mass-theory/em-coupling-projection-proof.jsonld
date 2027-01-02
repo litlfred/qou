@@ -12,11 +12,11 @@
   ],
   "label": "prf:em-coupling-projection",
   "kind": "proof",
-  "title": "Proof of electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
+  "title": "Proof of the bare electromagnetic coupling and the torus knots of genus $4$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
-    "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "cites": [
     "references/murasugi1996"

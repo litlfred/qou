@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:20:47.701551+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:25:32.807386+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "assertions": [
     {
       "name": "natural_reading_is_exactly_half",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 4,
   "computation": "yekutieli-natural-reading-precision-floor-check",
   "scriptFile": "yekutieli_natural_reading_precision_floor_check.py",
-  "scriptHash": "56daf79e4c43",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "2ccb0f9f46dc",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

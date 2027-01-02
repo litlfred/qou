@@ -5,7 +5,7 @@ export default algorithm({
   renamedFrom: ["alg:gb-filtration"],
   title:
     "Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\\mathcal{L}_0\\to\\mathcal{L}_4$)",
-  uses: [
+  uses: ["meqou-foundations:thm:commutative-ring-reduced-cost-decomposition", 
     "meqou-standard-model:prop:nuclear-chamber-groebner-basis",
     "meqou-standard-model:prop:tetrahedral-simplicial-network-saturation",
     "meqou-standard-model:def:iterated-confinement-layer",
@@ -20,10 +20,6 @@ export default algorithm({
     "mulliken1934",
     "parr-pearson1983",
   ],
-  lean: {
-    ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition",
-    validation: "not_checked",
-  },
   computation: {
     engine: "python+mpmath",
     script:

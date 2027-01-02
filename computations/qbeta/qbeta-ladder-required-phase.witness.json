@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T01:58:07.499979+00:00",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "computedAt": "2027-01-01T02:01:32.071840+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "c3_ratio_equals_cosine_residual_ratio",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 4,
   "computation": "qbeta-ladder-required-phase",
   "scriptFile": "qbeta_ladder_required_phase_probe.py",
-  "scriptHash": "ce8d401ea0b9",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "2b2cb821996d",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

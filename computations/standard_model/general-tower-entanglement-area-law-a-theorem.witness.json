@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-31T00:12:57.533534+00:00",
-  "commitSha": "b3f61efb389fc7b33a1c29bbf0b2ee8d10984a4f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:02.618709+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 74,
+  "durationMs": 17,
   "computation": "general-tower-entanglement-area-law-a-theorem",
   "scriptFile": "general_tower_entanglement_area_law_a_theorem_probe.py",
-  "scriptHash": "400709840b3c",
-  "scriptCommitSha": "b3f61efb389fc7b33a1c29bbf0b2ee8d10984a4f",
+  "scriptHash": "f88eb6a88b0b",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -346,5 +348,8 @@
   "honest_quarantine_verdict": {
     "exact_proved_results": "Proved holographic area-law sub-extensivity L^{d-1} < L^d (d >= 1), exact Hofman-Maldacena bounds 1/3 <= a/c <= 31/18 for all unitary free 4D CFTs, exact a_UV > a_IR across the ENTIRE asymptotically free window (0 <= 2 N_f <= 11 r_V) of every SU(r_V) (r_V >= 2), exact SM UV->IR irreversibility (a_UV = 253/90 = 2.8111 -> a_IR = 179/720..31/180, Delta a = +2.5625..+2.6389 > 0), and QOU SU(7)_dark confinement (a_UV = 3053/360 = 8.4806 -> a_IR = 0, Delta a = +8.4806 > 0), plus 135-dps D=3 sphere free energies F_scalar = 0.06380705 > 0 and F_Dirac = 0.21895948 > F_scalar.",
     "honest_quarantine": "Non-perturbative interacting RG-monotonicity proofs in D = 2, 3, 4 are imported external theorems (Zamolodchikov, Casini-Huerta, Komargodski-Schwimmer), while the general non-perturbative D = 6 a_6-theorem remains OPEN (fake_retirements = 0)."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates general-tower entanglement area-law and conformal a-theorem observables at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

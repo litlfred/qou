@@ -38,6 +38,21 @@
         },
         "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
         "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
+      },
+      {
+        "field_hash": {
+          "md": "90b4922411ae",
+          "ts": "0293de76edca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central: kernel of crossed-module feedback map delta lies in Z(H), and two surface holonomies with equal boundary holonomy differ by a central element.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

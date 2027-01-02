@@ -429,7 +429,10 @@ def main() -> int:
             "M — the claim this witness's own `verdict` makes"
         ),
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic AJ-operator construction and verification for the trefoil over generic q; no numeric q0 calibration pin enters the computation.",
+    })
     print(f"  Witness: {out}")
     return 0
 

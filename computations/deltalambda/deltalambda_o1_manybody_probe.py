@@ -43,7 +43,6 @@ import json
 import os
 import subprocess
 import sys
-from math import factorial
 
 import mpmath as mp
 # Path bridge: keeps flat-namespace imports working from this cluster
@@ -95,11 +94,18 @@ def _hooks(lam):
     return hs
 
 
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
 def dim_ordinary(lam):
     prod = 1
     for h in _hooks(lam):
         prod *= h
-    return factorial(sum(lam)) // prod
+    return _factorial(sum(lam)) // prod
 
 
 def main():

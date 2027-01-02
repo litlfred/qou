@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-31T00:16:31.492155+00:00",
-  "commitSha": "f26443da6cfe61d1ba765c5669f3c3900e1e2ced",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:25:33.910401+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "assertions": [
     {
       "name": "sympy_all_4_algebraic_lock_identities_zero_defects",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 12,
   "computation": "general-tower-grand-16-lock-overdetermination-matrix",
   "scriptFile": "general_tower_grand_16_lock_overdetermination_matrix_probe.py",
-  "scriptHash": "458e27409a17",
-  "scriptCommitSha": "f26443da6cfe61d1ba765c5669f3c3900e1e2ced",
+  "scriptHash": "a54576059a36",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 85,
@@ -60,13 +60,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

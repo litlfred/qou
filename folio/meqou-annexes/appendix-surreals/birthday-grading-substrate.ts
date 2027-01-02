@@ -5,7 +5,7 @@ export default example({
   renamedFrom: ["ex:birthday-grading-substrate"],
   title:
     "Birthday of the aether deformation parameters $c_q$, $\\hbar_q$, $d_H(q)$ at $q = 1 + \\varepsilon$",
-  interprets: "def:birthday-grading",
+  interprets: "meqou-foundations:def:surreal-birthday-grading",
   tags: [
     "surreal-numbers",
     "birthday",
@@ -13,6 +13,6 @@ export default example({
     "infinitesimal",
   ],
   uses: [
-    "def:birthday-grading",
+    "meqou-foundations:def:surreal-birthday-grading",
   ],
 });

@@ -1,13 +1,13 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:50.422630+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 938,
+  "computedAt": "2027-01-01T22:54:17.956735+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+  "durationMs": 829,
   "computation": "pentagon-reduction-li2q",
   "scriptFile": "pentagon_reduction_li2q.py",
-  "scriptHash": "45fab293d8ca",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "d0036e094007",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -101,19 +101,19 @@
     "upstream_witness_hashes": [
       {
         "path": "binding-via-interface-knot.witness.json",
-        "sha256": "10ecad07af9d7b0c6926683a43c9310ab89fcd5e0598d09726372f45686ac9fe",
-        "size_bytes": 14964,
-        "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-        "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-        "computedAt": "2026-12-16T00:55:05.572377+00:00"
+        "sha256": "3fe2363af9a8be79032de6063436fb59470602d3e0dacabb81b13c45b4955230",
+        "size_bytes": 29873,
+        "commitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+        "scriptCommitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+        "computedAt": "2026-12-24T19:03:36.035935+00:00"
       },
       {
         "path": "canonical-mass-table-extended.witness.json",
-        "sha256": "528ab12bcdcb7ff4efb97bff66f6df219c39edc234f1977711c1fe9547dc00aa",
-        "size_bytes": 77058,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:47:46.529629+00:00"
+        "sha256": "d7513f86abb9f7ca2588df372eea1569989549c1079ae7ca914581fa60a92eaf",
+        "size_bytes": 77061,
+        "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "computedAt": "2026-12-16T11:56:03.307368+00:00"
       }
     ]
   },

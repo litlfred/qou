@@ -153,24 +153,67 @@ theorem twistContent_nonneg {n k : ℕ} (hn : 4 ≤ n) (hk : 2 * k ≤ n) : 0 �
   have hk0 : (0 : ℤ) ≤ k := by positivity
   nlinarith
 
-/-- The orientation-free twist scalar on block `(n − k, k)`. -/
-def twistScalar {R : Type*} [Field R] (q : R) (n k : ℕ) : R :=
-  q ^ (2 * twistContent n k) + q ^ (-(2 * twistContent n k))
+/-- The orientation-free twist scalar on block `(n − k, k)` for a unit `q : Rˣ`. -/
+def twistScalar {R : Type*} [CommRing R] (q : Rˣ) (n k : ℕ) : R :=
+  ((q ^ (2 * twistContent n k) : Rˣ) : R) + ((q ^ (-(2 * twistContent n k)) : Rˣ) : R)
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+private theorem zpow_unit_add_inv_strictMono (q : Rˣ) (hq : 1 < (q : R)) {a b : ℤ}
+    (ha : 0 ≤ a) (hab : a < b) :
+    ((q ^ a : Rˣ) : R) + ((q ^ (-a) : Rˣ) : R) < ((q ^ b : Rˣ) : R) + ((q ^ (-b) : Rˣ) : R) := by
+  have hb0 : 0 ≤ b := ha.trans hab.le
+  lift a to ℕ using ha
+  lift b to ℕ using hb0
+  have hab' : a < b := Int.ofNat_lt.mp hab
+  have hq0 : (0 : R) < (q : R) := zero_lt_one.trans hq
+  have hqi0 : (0 : R) < ((q⁻¹ : Rˣ) : R) := by
+    by_contra hle
+    push Not at hle
+    have hmul : (q : R) * ((q⁻¹ : Rˣ) : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one] at hmul
+    exact absurd hmul (not_le.mpr zero_lt_one)
+  have hpa : ((q ^ (a : ℤ) : Rˣ) : R) = (q : R) ^ a := by simp
+  have hpb : ((q ^ (b : ℤ) : Rˣ) : R) = (q : R) ^ b := by simp
+  have hna : ((q ^ (-(a : ℤ)) : Rˣ) : R) = ((q⁻¹ : Rˣ) : R) ^ a := by
+    rw [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+  have hnb : ((q ^ (-(b : ℤ)) : Rˣ) : R) = ((q⁻¹ : Rˣ) : R) ^ b := by
+    rw [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+  rw [hpa, hpb, hna, hnb]
+  have hgt : (q : R) ^ a < (q : R) ^ b := pow_lt_pow_right₀ hq hab'
+  have hpos_sum : 0 < b + a := by omega
+  have hgt1 : 1 < (q : R) ^ (b + a) := one_lt_pow₀ hq (by omega)
+  have hinv_lt : ((q⁻¹ : Rˣ) : R) ^ (b + a) < 1 := by
+    have hprod : (q : R) ^ (b + a) * ((q⁻¹ : Rˣ) : R) ^ (b + a) = 1 := by
+      rw [← mul_pow, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_pow]
+    nlinarith [pow_pos hqi0 (b + a)]
+  have hfac : ((q : R) ^ b + ((q⁻¹ : Rˣ) : R) ^ b) - ((q : R) ^ a + ((q⁻¹ : Rˣ) : R) ^ a) =
+      ((q : R) ^ b - (q : R) ^ a) * (1 - ((q⁻¹ : Rˣ) : R) ^ (b + a)) := by
+    have hmul_b : (q : R) ^ b * ((q⁻¹ : Rˣ) : R) ^ (b + a) = ((q⁻¹ : Rˣ) : R) ^ a := by
+      rw [pow_add, ← mul_assoc, ← mul_pow, ← Units.val_mul, mul_inv_cancel, Units.val_one,
+        one_pow, one_mul]
+    have hmul_a : (q : R) ^ a * ((q⁻¹ : Rˣ) : R) ^ (b + a) = ((q⁻¹ : Rˣ) : R) ^ b := by
+      rw [add_comm b a, pow_add, ← mul_assoc, ← mul_pow, ← Units.val_mul, mul_inv_cancel,
+        Units.val_one, one_pow, one_mul]
+    linear_combination hmul_b - hmul_a
+  have hdiff : 0 < ((q : R) ^ b - (q : R) ^ a) * (1 - ((q⁻¹ : Rˣ) : R) ^ (b + a)) :=
+    mul_pos (sub_pos.mpr hgt) (sub_pos.mpr hinv_lt)
+  linarith
 
 /-- For `q > 1` and `n ≥ 4`, the twist scalar strictly falls as the second row grows, i.e. it
 strictly rises with `T`. -/
-theorem twistScalar_strictAnti (q : R) (hq : 1 < q) {n k k' : ℕ} (hn : 4 ≤ n) (hk : k < k')
+theorem twistScalar_strictAnti (q : Rˣ) (hq : 1 < (q : R)) {n k k' : ℕ} (hn : 4 ≤ n) (hk : k < k')
     (hk' : 2 * k' ≤ n) : twistScalar q n k' < twistScalar q n k :=
-  barEven_strictMono q hq (twistContent_nonneg hn hk') (twistContent_strictAnti hk hk')
+  zpow_unit_add_inv_strictMono q hq
+    (mul_nonneg (by norm_num) (twistContent_nonneg hn hk'))
+    (by have := twistContent_strictAnti hk hk'; omega)
 
 /-! ## 3. S2: the ground-state principle, as a conjecture class -/
 
 /-- **Conjecture class (no instance in the corpus).**  The two underived premises of G5.
 `energy n k` is the nucleus's energy if it sits in the block with second row `k` at `n` strands;
 `occupied n t₀` is the second row of the block it occupies when `2|T_z| = t₀`. -/
-class TwistGroundState (q : R) where
+class TwistGroundState (q : Rˣ) where
   energy : ℕ → ℕ → R
   occupied : ℕ → ℕ → ℕ
   /-- G5a: the energy rises strictly with the orientation-free twist scalar (the nuclear operator
@@ -182,7 +225,7 @@ class TwistGroundState (q : R) where
   occupied_least : ∀ n t₀ k, t₀ ≤ n → k ≤ (n - t₀) / 2 → energy n (occupied n t₀) ≤ energy n k
 
 /-- **Conditional on `TwistGroundState`:** the occupied block is the lowest one, `T = |T_z|`. -/
-theorem occupied_eq_lowest (q : R) (hq : 1 < q) [G : TwistGroundState q] {n t₀ : ℕ}
+theorem occupied_eq_lowest (q : Rˣ) (hq : 1 < (q : R)) [G : TwistGroundState q] {n t₀ : ℕ}
     (hn : 4 ≤ n) (ht : t₀ ≤ n) : G.occupied n t₀ = (n - t₀) / 2 := by
   have hadm := G.occupied_admissible n t₀ ht
   by_contra hne
@@ -196,7 +239,7 @@ theorem occupied_eq_lowest (q : R) (hq : 1 < q) [G : TwistGroundState q] {n t₀
 /-- The lowest block minimises the twist scalar over every block containing the weight, so the
 two premises of `TwistGroundState` are compatible (take `energy = twistScalar`, `occupied` =
 lowest).  This is a consistency check on the class, not an instance for nuclei. -/
-theorem lowest_minimises_twistScalar (q : R) (hq : 1 < q) :
+theorem lowest_minimises_twistScalar (q : Rˣ) (hq : 1 < (q : R)) :
     ∀ n t₀ k, 4 ≤ n → t₀ ≤ n → k ≤ (n - t₀) / 2 →
       twistScalar q n ((n - t₀) / 2) ≤ twistScalar q n k := by
   intro n t₀ k hn _ hk

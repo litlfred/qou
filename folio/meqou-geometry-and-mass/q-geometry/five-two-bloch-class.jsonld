@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/cor-five-two-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:five-two-bloch-class",
+  "kind": "corollary",
+  "title": "The tetrahedra of the $5_2$ complement have the Bloch class $3[y]$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-five-two-complement",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-criterion",
+    "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/neumann-yang1999"
+  ],
+  "tags": [
+    "bloch-group",
+    "five-two-knot",
+    "knot-complement",
+    "ideal-tetrahedron",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.Core.FiveTwoComplement.fiveTwo_blochClass",
+  "text": "five-two-bloch-class.md",
+  "provenance": "authored"
+}

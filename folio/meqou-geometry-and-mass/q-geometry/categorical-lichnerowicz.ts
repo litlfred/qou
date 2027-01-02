@@ -28,7 +28,7 @@ export default remark({
     "meqou-foundations:rem:q-laplacian-expansion",
     "meqou-foundations:def:q-hodge-star",
     "meqou-foundations:def:categorical-instanton",
-    "meqou-foundations:conj:categorical-reeb-exists",
+    "meqou-foundations:prop:categorical-reeb-exists",
     "meqou-foundations:ex:categorical-reeb-brings",
     "meqou-foundations:prop:reeb-u1-chart-swap",
   ],

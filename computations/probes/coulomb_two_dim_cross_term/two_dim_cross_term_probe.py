@@ -7,7 +7,7 @@ T2: uniform-ball Dirac exchange. mpmath end to end, proton pin. Nothing wired; A
 from __future__ import annotations
 import json, sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -92,7 +92,7 @@ def main() -> int:
                      "arms": {s: {k: n(v, 12) for k, v in d_.items()} for s, d_ in r["arms"].items()},
                      "prod_err": n(r["prod_err"], 12), "exchange_shift_over_split": n(r["ex_shift_over_split"], 12),
                      "exchange_over_self": n(r["ex_over_self_Zlo"], 12)} for r in rows]}
-    (_HERE / "two-dim-cross-term.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "two-dim-cross-term.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 if __name__ == "__main__":

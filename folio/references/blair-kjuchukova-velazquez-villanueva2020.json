@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blair-kjuchukova-velazquez-villanueva2020",
+  "type": "article-journal",
+  "title": "Wirtinger systems of generators of knot groups",
+  "author": [
+    {
+      "family": "Blair",
+      "given": "Ryan"
+    },
+    {
+      "family": "Kjuchukova",
+      "given": "Alexandra"
+    },
+    {
+      "family": "Velazquez",
+      "given": "Roman"
+    },
+    {
+      "family": "Villanueva",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Communications in Analysis and Geometry",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.4310/CAG.2020.v28.n2.a2",
+  "note": "arXiv:1705.03108",
+  "URL": "https://arxiv.org/abs/1705.03108",
+  "volume": "28",
+  "issue": "2",
+  "page": "243-262"
+}

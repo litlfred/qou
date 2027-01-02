@@ -45,14 +45,14 @@ theorem skeinPoly_pos {A : ℕ} (V : Fin (A - 1) → ℝ)
   Finset.prod_pos (fun i _ => h i)
 
 /-- A nuclear configuration: proton number `Z` and neutron number `N`. -/
-structure NuclearConfig where
+structure NuclearZNConfig where
   Z : ℕ
   N : ℕ
   deriving DecidableEq
 
 /-- The bounded set of configurations whose mass number `A = Z + N` does
     not exceed `Amax` (the physical stability window). -/
-def boundedConfigs (Amax : ℕ) : Set NuclearConfig :=
+def boundedConfigs (Amax : ℕ) : Set NuclearZNConfig :=
   { c | c.Z + c.N ≤ Amax }
 
 /-- **Finiteness of stable configurations** (manuscript claim (iii)).
@@ -61,7 +61,7 @@ def boundedConfigs (Amax : ℕ) : Set NuclearConfig :=
     `c ↦ (c.Z, c.N) : Fin (Amax+1) × Fin (Amax+1)`. -/
 theorem boundedConfigs_finite (Amax : ℕ) : (boundedConfigs Amax).Finite := by
   -- Inject into ℕ × ℕ; the image lands in the finite box [0,Amax]².
-  apply Set.Finite.of_finite_image (f := fun c : NuclearConfig => (c.Z, c.N))
+  apply Set.Finite.of_finite_image (f := fun c : NuclearZNConfig => (c.Z, c.N))
   · apply Set.Finite.subset (Set.finite_Icc (0, 0) (Amax, Amax))
     rintro ⟨z, n⟩ ⟨c, hc, heq⟩
     simp only [boundedConfigs, Set.mem_setOf_eq] at hc

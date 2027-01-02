@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bahcall1997",
+  "type": "article-journal",
+  "title": "Gallium solar neutrino experiments: Absorption cross sections, neutrino spectra, and predicted event rates",
+  "author": [
+    {
+      "family": "Bahcall",
+      "given": "John N."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "56",
+  "issue": "6",
+  "page": "3391-3409",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.56.3391",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.56.3391) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

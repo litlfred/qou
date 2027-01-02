@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-charge-form-gives-a-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:charge-form-gives-a-bloch-class",
+  "kind": "proposition",
+  "title": "A symmetric form on charged lines gives an element of the Bloch group",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-five-two-complement",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-pre-archimedean-pretzel-237-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-class-of-twist-knots"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-charge-form-gives-a-bloch-class"
+  ],
+  "cites": [
+    "references/nahm2007"
+  ],
+  "tags": [
+    "bloch-group",
+    "nahm-equation",
+    "gluing-equations",
+    "figure-eight-knot",
+    "five-two-knot",
+    "pretzel-knot"
+  ],
+  "leanRef": "qou:QOU.Archimedean.ChargeFormBloch.charge_form_bloch_statement",
+  "text": "charge-form-gives-a-bloch-class.md",
+  "provenance": "authored"
+}

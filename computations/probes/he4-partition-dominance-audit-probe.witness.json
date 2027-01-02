@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:33:09.209732+00:00",
-  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T00:48:41.036112+00:00",
+  "commitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
   "assertions": [
     {
       "name": "cache_coverage_complete",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 8,
   "computation": "he4-partition-dominance-audit-probe",
   "scriptFile": "he4_partition_dominance_audit_probe.py",
-  "scriptHash": "27937c1ee9e8",
-  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "scriptHash": "fbef1a5bb33f",
+  "scriptCommitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

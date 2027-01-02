@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T17:32:17.938840+00:00",
-  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T00:37:40.252628+00:00",
+  "commitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "assertions": [
     {
       "name": "orthogonality_holds_at_a6_with_8plus_order_separation",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 134,
+  "durationMs": 3,
   "computation": "probe-1b-li6-orthogonality",
   "scriptFile": "probe_1b_li6_orthogonality.py",
-  "scriptHash": "3f8bab3ec14e",
-  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
+  "scriptHash": "0264488b4b4f",
+  "scriptCommitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

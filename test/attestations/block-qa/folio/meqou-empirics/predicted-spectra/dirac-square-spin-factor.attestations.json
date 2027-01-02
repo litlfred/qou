@@ -1,5 +1,6 @@
 {
-  "schema": "block-qa-attestations/v1",
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
   "subject": {
     "kind": "block",
     "id": "folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor",
@@ -94,6 +95,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review PASS: prop:dirac-square-spin-factor (.md items 1-2 + inline proof) matches QOU.Observations.PauliSpinFactor.g_factor_statement (PauliSpinFactor.lean:1959-1973) 1-to-1 over [CommRing R] [Ring A] [Algebra R A] with 2*h = 1 (L and S cyclic commutators with -c plus Dirac square orbital factor 1 and spin factor 2)."
+      },
+      {
+        "field_hash": {
+          "md": "903ace3edec5",
+          "ts": "ce7d7bc26c76",
+          "lean": "108bfbdbf3f9",
+          "lean_statement": "28328ecab880"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU/Observations/PauliSpinFactor.lean :: g_factor_statement over [CommRing R] [Ring A] [Algebra R A] with 2*h = 1: (1) cyclic commutators [J_0, J_1] = -c J_2 for L and S; (2) Dirac square expansion with orbital factor 1 and spin factor 2; rescaling uniqueness remark stated over any integral domain R with torsion-free A.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ]
   }

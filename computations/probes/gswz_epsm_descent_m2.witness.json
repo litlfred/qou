@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_descent_m2_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_descent_m2_probe.py",
- "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+ "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
  "beans": [
   "qou-y3xv",
   "qou-9p9y"
@@ -40,8 +40,8 @@
  },
  "scope": "scope-(a): the CGZ Galois descent implemented completely at m = 2 for the global 5_2 Bloch class xi = 2[z1] + [z2]; the sigma-fixed certificate gates the extraction; no printed target exists \u2014 falsifiable against any independent computation; m = 3 and general m | 24 queued",
  "scriptHash": "af3069a21d31",
- "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
- "computedAt": "2026-12-30T17:44:13.837988+00:00",
+ "scriptCommitSha": "61a91ec3e810b2243fce0a9e8f59d8d25ac31075",
+ "computedAt": "2027-01-02T13:47:13.440760+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

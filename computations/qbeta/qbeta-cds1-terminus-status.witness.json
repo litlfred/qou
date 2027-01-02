@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:00:02.163086+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T15:08:19.597230+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "the_3x3_Markov_solve_is_unique",
@@ -97,11 +97,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2110,
+  "durationMs": 2355,
   "computation": "qbeta-cds1-terminus-status",
   "scriptFile": "qbeta_cds1_terminus_status_probe.py",
-  "scriptHash": "7b9a778ce153",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "f41794c4e0a5",
+  "scriptCommitSha": "cc1e7f5a9ce6a6e095b81e29301a1499d22a51da",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

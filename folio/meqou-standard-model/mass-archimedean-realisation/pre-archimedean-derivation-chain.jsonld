@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-chirality-writhe-ribbon-derivation",
     "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
-    "papers/meqou-standard-model/blocks/conj-canonical-knot-id-sdp",
     "papers/meqou-standard-model/blocks/def-archimedean-realization-functor",
     "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence"
   ],

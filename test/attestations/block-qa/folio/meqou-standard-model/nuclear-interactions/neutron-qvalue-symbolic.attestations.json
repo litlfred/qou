@@ -367,6 +367,22 @@
         },
         "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
         "evidence": "Statement now ends at the symbolic formula and trace-radical paragraph; numbers moved to rem:neutron-qvalue-comparison with approx."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose hygiene cleanup: single-wrap typed-crossing difference Delta = n - p and Markov trace Q_beta closed form over linearly ordered commutative ring match QOU.ParticleInteractions.neutron_qvalue_symbolic 1-to-1."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1146,6 +1162,22 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: neutron-qvalue-symbolic.md:2 still asserts 'derived symbolically from the categorical three-calibration inputs m_e (H^0) and q_0 (H^1). The value Q_beta(n) (H^2) is the beta-decay datum being predicted, not used as input.' (assertion-by-denial retaining superseded H^0/H^1/H^2 labels and contradicting rem:calibration-inputs)."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed superseded H^0/H^1/H^2 labels and assertion-by-denial on line 2, removed appositive negation on line 8, and corrected line 30 to state cancellation of the common leading L_+ term between the single-wrap normal forms."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -1313,6 +1345,22 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: neutron-qvalue-symbolic.md:30 still claims 'The L_+ and L_- contributions cancel exactly because both nucleons share the same Hopf content at single wrap', whereas neither the displayed proton normal form (.md:12) nor the neutron normal form (.md:17) contains any L_- term."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed superseded H^0/H^1/H^2 labels and assertion-by-denial on line 2, removed appositive negation on line 8, and corrected line 30 to state cancellation of the common leading L_+ term between the single-wrap normal forms."
       }
     ],
     "trap-nonspeakable": [

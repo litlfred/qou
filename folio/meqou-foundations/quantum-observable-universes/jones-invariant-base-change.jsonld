@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-jones-invariant-base-change",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jones-invariant-base-change",
+  "kind": "remark",
+  "title": "Evaluating the Jones polynomial commutes with computing it",
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "archimedean-agreement",
+    "base-change",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.IsJones.eq_eval",
+  "text": "jones-invariant-base-change.md",
+  "provenance": "authored"
+}

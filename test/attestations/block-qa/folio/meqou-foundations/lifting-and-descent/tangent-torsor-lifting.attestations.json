@@ -23,6 +23,22 @@
         },
         "result": "pass",
         "evidence": "Statement, proof and QOU.LiftingDescent.tower_torsor_lifting agree. Item 1: the kernel inclusion is central exactly under the stated condition, and the extension splits by the section. Item 2: a cocycle downstairs lifts through the section, so every torsor lifts. Item 3: the difference of two lifts is a twisted additive cocycle n_ik = n_ij (m_ij n_jk m_ij^-1); averaging with a partition of unity gives h_i with h_i m_ij = gamma_ij h_j, so the lift is unique up to isomorphism on a smooth manifold. The Lean class set is the quotient over all covers by refinement and gauge equivalence; its manifold hypotheses (finite-dimensional, Hausdorff, sigma-compact) match the statement. Closing remark on holomorphic functions (dimension of H^1 is the genus) is correct and outside the Lean claim. Recompiled at reviewed_sha; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "bdac12ed7374",
+          "ts": "2104348893ca",
+          "lean": "3d02a8262c38",
+          "lean_statement": "59d2799bb55a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

@@ -463,6 +463,20 @@
         "severity": "major",
         "evidence": "Full read: remark on def:observation. The block's last two sentences are 'Two observers acting on the same fermion interfere because their rotations in the colour fibre do not commute. The geometric non-commutativity of G = SU_2(R) forces this uncertainty.' The second is the first with subject and predicate swapped -- 'X because Y' followed by 'Y forces X' -- placed block-final, with 'uncertainty' relabelling 'interfere'. The only new token is the identification of the colour fibre group.",
         "notes": "NOT fixed -- structural. The sentence also carries the block's only naming of G and its only use of the word 'uncertainty' (a block tag), so deleting it is a meaning change I should not make unilaterally. Proposed: fold the group into the causal sentence and drop the restatement -- 'Two observers acting on the same fermion interfere because their rotations in the colour fibre G = SU_2(R) do not commute.' -- or rewrite so the closing sentence does new work (e.g. connect it to prop:observation-energy, which the block already uses)."
+      },
+      {
+        "field_hash": {
+          "md": "83ca620b1fd0",
+          "ts": "409e1717a0bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Merged the redundant closing restatement into the preceding causal sentence while preserving both G = SU_2(R) and 'uncertainty'."
       }
     ],
     "trap-performed-warmth": [

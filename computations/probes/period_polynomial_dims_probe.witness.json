@@ -1,5 +1,4 @@
 {
-  "scriptFile": "period_polynomial_dims_probe.py",
   "probe": "period_polynomial_dims",
   "arithmetic": "exact (sympy)",
   "rows": [
@@ -96,5 +95,13 @@
   ],
   "all_match": true,
   "q0Anchor": "independent",
-  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
+  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T09:48:07.247822+00:00",
+  "scriptFile": "period_polynomial_dims_probe.py",
+  "scriptHash": "027fed6f90ae",
+  "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+  "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

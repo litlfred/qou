@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: f64 Hoefsmit matrix cross-check against analytic shortcut
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -53,7 +53,7 @@ def chi_21_kaon_shortcut():
 
 def chi_21_full_matrix(word, q_val):
     """χ^(2,1)(word) via full Hoefsmit matrix product."""
-    q_f = float(q_val)
+    q_f = float(q_val)  # float64-ok: f64 Hoefsmit seminormal matrix parameter
     h = q_f - 1.0/q_f
     sigmas, dim, _ = build_seminormal_matrices((2,1), q=q_f)
     sigmas_d = [s.toarray() if hasattr(s, 'toarray') else np.asarray(s) for s in sigmas]
@@ -61,14 +61,14 @@ def chi_21_full_matrix(word, q_val):
     I = np.eye(dim)
     for (c, d, g) in word:
         prod = prod @ (c * sigmas_d[g] + d * I)
-    return float(np.trace(prod))
+    return float(np.trace(prod))  # float64-ok: numpy f64 matrix trace
 
 
 def main():
     set_compute_dps()
     set_compute_dps()
     q = Q_MP
-    q_f = float(q)
+    q_f = float(q)  # float64-ok: f64 shortcut cross-check parameter
 
     print("=" * 70)
     print("  Meson character shortcut — L1 verification + speedup")
@@ -80,10 +80,10 @@ def main():
     kaon_word = pion_word + [(1,0,1),(1,0,1)]
 
     chi_pi_full = chi_21_full_matrix(pion_word, q)
-    chi_pi_short = float(chi_21_pion_shortcut(q))
+    chi_pi_short = float(chi_21_pion_shortcut(q))  # float64-ok: f64 comparison vs numpy matrix trace
 
     chi_K_full = chi_21_full_matrix(kaon_word, q)
-    chi_K_short = float(chi_21_kaon_shortcut())
+    chi_K_short = float(chi_21_kaon_shortcut())  # float64-ok: f64 comparison vs numpy matrix trace
 
     delta_pi = abs(chi_pi_full - chi_pi_short)
     delta_K = abs(chi_K_full - chi_K_short)
@@ -126,9 +126,9 @@ def main():
     print()
 
     # y_λ values
-    y3 = float(y_lambda_wenzl_bridge_numeric([3], q, dps=50))
-    y21 = float(y_lambda_wenzl_bridge_numeric([2,1], q, dps=50))
-    y111 = float(y_lambda_wenzl_bridge_numeric([1,1,1], q, dps=50))
+    y3 = float(y_lambda_wenzl_bridge_numeric([3], q, dps=50))  # float64-ok: f64 Markov-trace comparison
+    y21 = float(y_lambda_wenzl_bridge_numeric([2,1], q, dps=50))  # float64-ok: f64 Markov-trace comparison
+    y111 = float(y_lambda_wenzl_bridge_numeric([1,1,1], q, dps=50))  # float64-ok: f64 Markov-trace comparison
 
     # (3) and (1,1,1) characters: 1-dim, eigenvalue powers
     # For pion (6 crossings all positive): χ^(3) = q^6, χ^(1,1,1) = (-1/q)^6 = q^{-6}
@@ -148,7 +148,7 @@ def main():
     for (c,d,g) in pion_word:
         s3 = sigmas3[g].toarray() if hasattr(sigmas3[g], 'toarray') else np.asarray(sigmas3[g])
         prod3 = prod3 @ (c * s3 + d * I3)
-    chi_3_pi_full = float(np.trace(prod3))
+    chi_3_pi_full = float(np.trace(prod3))  # float64-ok: numpy f64 matrix trace
 
     print(f"  χ^(3)(π):     full={chi_3_pi_full:.8f}, shortcut q⁶={chi_3_pi_short:.8f}, Δ={abs(chi_3_pi_full-chi_3_pi_short):.3e}")
     print(f"  χ^(2,1)(π):   shortcut -(h²+1)={chi_pi_short:.8f}")
@@ -177,7 +177,7 @@ def main():
     w.add_assertion("kaon_l1", computed=1 if delta_K < 1e-12 else 0,
                      expected=1, tolerance=0,
                      source="χ^(2,1)(K) shortcut matches full to 10⁻¹²")
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save({'q0Anchor': 'proton'})}")
 
 
 if __name__ == "__main__":

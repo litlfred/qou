@@ -257,7 +257,7 @@ def main() -> int:
         # A q_value alongside symbolic_q must be refused, not ignored: silently
         # dropping it is the class of defect this repo keeps recording.
         try:
-            chi_lambda_braid((2,), [(1, 1)], q_value=1.11, precision="symbolic_q")
+            chi_lambda_braid((2,), [(1, 1)], q_value=sp.Rational(111, 100), precision="symbolic_q")
             check("entry_point_refuses_q_value_with_symbolic", False,
                   "q_value was accepted and silently ignored")
         except ValueError:

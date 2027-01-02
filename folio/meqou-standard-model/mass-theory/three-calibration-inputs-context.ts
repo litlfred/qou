@@ -4,7 +4,7 @@ export default remark({
   label: "rem:three-calibration-inputs-context",
   title:
     "Calibration observables, allowed/forbidden substitutions, and cohomological alignment",
-  interprets: "conj:three-calibration-inputs",
+  interprets: "rem:three-calibration-inputs",
   tags: [
     "calibration",
     "mass",
@@ -14,8 +14,8 @@ export default remark({
     "substrate-parameter",
   ],
   uses: [
-    "conj:three-calibration-inputs",
-    "prop:three-parameters-wedderburn",
+    "rem:three-calibration-inputs",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
   ],
   authorNotes: [
     {

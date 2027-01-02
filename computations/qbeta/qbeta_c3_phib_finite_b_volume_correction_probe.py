@@ -134,7 +134,11 @@ def main() -> int:
     wb.add_assertion("im_V_leading_matches_S_scale",
                      computed=1.0 if both_scale_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="Im(i*t*kappa1) ~ 0.058 is within a factor ~10 of |S| at both anchors (right order, derived)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Evaluates finite-b state-integral volume correction at both proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(q_at(70), 50), "muon": mp.nstr(q_muon_at(70), 50)},
+    })
     print("\n  RESULT: 2πb²=i·t exact; Φ_b finite-b correction i·t·κ₁ derives the S scale (~0.058);")
     print("          sign-flip = open bar-odd ℚ(√−3) channel (the u(q₀) saddle).")
     return 0

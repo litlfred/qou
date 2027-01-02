@@ -951,6 +951,23 @@
         },
         "reviewed_tree": "682b51115a685c34f73a1d1a12092b37b8bf839f",
         "evidence": "Independent reading of the statement, narrative proof and MathlibExt/UqSl2SpinOne.lean (spin_one_invariants), 2026-12-23: all parts match over any commutative ring; the ideal in part 4 is the annihilator of W in both."
+      },
+      {
+        "field_hash": {
+          "md": "ead07aa7f451",
+          "ts": "9ac492dfcb2a",
+          "lean": "666c8aa6afa9",
+          "lean_statement": "0a5f3e455c19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/UqSl2SpinOne.lean :: spin_one_invariants over [CommRing R]: sl_2(R) invariants diag(a,-a) with 2a=0, q=1 adjoint identification with V_1, V_1 invariants killed when q + q^{-1} is regular, and ideal-submodule classification I V_{n/2} plus maximal-ideal simple quotients V_{n/2} / m V_{n/2} when all q^m - 1 are units.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -23,4 +23,4 @@ $$
 $$
    *as identities in $R$ after multiplying through by the stated powers of $q$; the same holds for the loop-normalised trace $\mathrm{tr}_2/(1 + q^2)^3$ whenever $1 + q^2$ is a unit.*
 
-The colour-$k$ coloured Jones polynomials for $k \ge 2$, the extreme-degree laws assumed in item (2), and the recurrence-order bounds are computed, not proved, here; they are collected in [the nucleon colour data remark](#rem:mtower-nucleon-colour-symbolic-data).
+The extreme-degree laws assumed in item (2) are proved for $k = 1, 2$, where $J_k(w)$ is the quantum trace of the closure of $w$ with every strand coloured by the $(k+1)$-dimensional representation of $U_q(\mathfrak{sl}_2)$, built from its $R$-matrix \cite{kassel1995} and corrected for the framing; at $k = 1$ this agrees with item (3). For $k \ge 3$ they remain assumed. The higher-colour polynomials and the recurrence-order bounds are computed, not proved, here; they are collected in [the nucleon colour data remark](#rem:mtower-nucleon-colour-symbolic-data).

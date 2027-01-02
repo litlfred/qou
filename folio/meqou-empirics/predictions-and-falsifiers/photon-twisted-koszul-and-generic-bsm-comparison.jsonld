@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Photon-twisted Koszul shifts, excluded fourth-generation and Pati--Salam deformations, and open sterile dark-baryon windows at 85 dps",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
-  "interprets": "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+  "interprets": "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
   "cites": [
     "references/codata2022",
     "references/lep-ewg2006",

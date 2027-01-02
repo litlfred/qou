@@ -174,7 +174,7 @@ def _main() -> int:
     use_flint = _HAS_FLINT
     f_sigs = {}
     if use_flint:
-        _flint.ctx.prec = max(280, int(dps * 3.33) + 80)
+        _flint.ctx.prec = max(280, (dps * 333) // 100 + 80)
         for l in TWO_ROW_9:
             f_sigs[l] = _prepare_flint_sigmas(l, dps)
 

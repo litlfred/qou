@@ -50,10 +50,16 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -90,7 +96,7 @@ def dim(l):
     for i, row in enumerate(l2):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def cells(l):
@@ -110,7 +116,7 @@ def hooks_mult(l):
 
 def stats(n):
     """Return exact M_1 (three ways) + Var(Σb), Var(Σc²), rho."""
-    fact = math.factorial(n)
+    fact = _factorial(n)
     Eb = Ec2 = Ebc2 = Eb2 = Ec22 = Fr(0)
     # M_1 also via the hook definition Cov(Σh, Σh²) and via 2 Cov(n_λ, Σc²)
     Enl = Enlc2 = Fr(0)
@@ -158,11 +164,11 @@ def main() -> int:
         rhos.append(rho)
         if n <= 8 or n == NMAX:
             print(f"{n:2d} | {str(M1_b):15} | {M1_b == M1_nl} | {M1_b == M1_h} | {var_c2 == c3} | "
-                  f"{float(rho):.3f} | {M1_b > 0}")
+                  f"{fmt(rho, 4)} | {M1_b > 0}")
     rho_stable = min(rhos) > 0.8   # near-perfect correlation (~0.85-0.92)
     print(f"\n reformulation M_1 = Cov(Σb,Σc²) = 2Cov(n_λ,Σc²) = Cov(Σh,Σh²) all n≤{NMAX}: {reform_ok}")
     print(f" Var(Σc²) = |C₃| exactly: {c3_ok}")
-    print(f" M_1 > 0 robustly, ρ ∈ [{float(min(rhos)):.3f},{float(max(rhos)):.3f}] non-degenerate: {pos_ok and rho_stable}")
+    print(f" M_1 > 0 robustly, ρ ∈ [{fmt(min(rhos), 4)},{fmt(max(rhos), 4)}] non-degenerate: {pos_ok and rho_stable}")
 
     # closed-form exclusion: M_1 is not poly(n) + n^a H_n
     Hn = [Fr(0)]

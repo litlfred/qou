@@ -15,7 +15,7 @@
   "title": "Alexander and reduced Alexander polynomial of the threading link $T(2,N)$",
   "uses": [
     "papers/meqou-standard-model/blocks/def-threading-link",
-    "papers/meqou-standard-model/blocks/prop-one-variable-alexander-torus-links"
+    "papers/meqou-foundations/blocks/prop-one-variable-alexander-torus"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-threading-link",
   "tags": [

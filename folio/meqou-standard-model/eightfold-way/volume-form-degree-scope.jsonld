@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "What the degree bound explains and what it assumes",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-volume-form-degree-bound",
+    "papers/meqou-foundations/blocks/prop-volume-form-noetherian-degree-bound",
     "papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-fundamental-object",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-volume-form-degree-bound",
+  "interprets": "papers/meqou-foundations/blocks/prop-volume-form-noetherian-degree-bound",
   "cites": [
     "references/gurevich-saponov2012-braided-algebras"
   ],

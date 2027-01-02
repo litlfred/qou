@@ -20,7 +20,7 @@
 # refresh so no conflict"). It uses no GitHub Actions minutes: gh api reads,
 # then one gh-pages commit of the changed files (scripts/lib/gh-pages-put.sh,
 # fast-forward only, rebuilt on the new tip if another writer got there first).
-# preview-index.yml runs the same thing after a Site publish and on PR close.
+# preview-index.yml runs the same thing after a Site publish and twice an hour.
 #
 # Cost: ~3 calls for the PR list, 2 per live preview, and one check-runs call
 # per non-draft PR (about 170 on 2026-12-27); --no-checks skips the last.
@@ -51,4 +51,4 @@ done < "$RETIRED"
 if $DRY; then
   echo "dry run: would write ${#args[@]} entries"; cp -r "$OUT" "${DRY_OUT:-/tmp/preview-index-dry}"; exit 0
 fi
-bash scripts/lib/gh-pages-put.sh -m "preview index: $(wc -l < "$RETIRED") retired${BY:+, by $BY}" "${args[@]}"
+bash scripts/lib/gh-pages-put.sh --live-root -m "preview index: $(wc -l < "$RETIRED") retired${BY:+, by $BY}" "${args[@]}"

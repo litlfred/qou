@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route30_envelope_wiring_probe.py",
   "probe": "qbeta_5two_route30_envelope_wiring",
   "bean": "qou-trns",
   "dps": 70,
@@ -97,5 +96,14 @@
     "the_payoff": "G6: per root the envelope collapses, and summing over the three roots gives Re sum_j dVdx*(i x) = 2 phi exactly -- dS/dphi.",
     "what_is_still_not_written": "S(phi) itself is not defined in Lean as sum_j Re V(x phi, y_j phi) with a differentiable root labelling, so `envelope_integrate` is not yet applied to it. That needs the IFT output (`exists_hasDerivAt_root`) threaded through, which is the next join -- and it is a join, so it will be written rather than called assembly.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route30_envelope_wiring_probe.py",
+  "scriptHash": "2dff81b44b92",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:05:14.930539+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact 5_2 knot Stokes-envelope wiring geometry; no q0 calibration pin enters the computation."
 }

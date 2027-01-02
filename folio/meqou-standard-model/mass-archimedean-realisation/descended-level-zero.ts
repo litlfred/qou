@@ -42,6 +42,6 @@ export default proposition({
         "visibly open instead of discharging it by assumption.",
     },
   ],
-  uses: ["prop:descended-counted-once", "thm:knot-cyclotomic-expansion", "rem:descended-level-zero-commutative-model", "meqou-geometry-and-mass:prop:topological-mass-archimedean-bound", "ident:mass-endomorphism-tower", "thm:markov-trace-factorization"],
+  uses: ["prop:descended-counted-once", "meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion", "rem:descended-level-zero-commutative-model", "meqou-geometry-and-mass:prop:topological-mass-archimedean-bound", "ident:mass-endomorphism-tower", "meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
   cites: ["leitner2026", "habiro2008"],
 });

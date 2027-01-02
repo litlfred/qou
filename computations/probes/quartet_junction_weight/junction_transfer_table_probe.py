@@ -19,4 +19,7 @@ tab = {f"{a},{c}": mp.nstr((T[a] + T[c] - T[a + c]) / b, 10) for a in range(1, 7
 res = {"J_over_b": tab, "max_abs_diff_vs_column_engine_M1_to_M7": mp.nstr(maxdiff, 5)}
 print(json.dumps(res, indent=1, default=_j))
 out = {"probe": "quartet_junction_weight/transfer_table", "result": res}
-json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "junction-transfer-table.witness.json"), "w"), indent=1, default=_j)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(HERE, "junction-transfer-table.witness.json"), "w"), indent=1, default=_j)

@@ -2,7 +2,7 @@ The idea is to turn the Markov axioms at level $3$ into a small system of polyno
 
 Throughout, $R$ is a field containing $\mathbb{Q}(q)$ and $q$ is
 generic: no quantum integer
-$[k]_q = (q^k - q^{-k})/(q - q^{-1})$ vanishes for $k \geq 1$. (Because $z = q^{3}/(q^{2}+1)$ is rational in $q$, nothing below requires adjoining $q^{1/2}$ or leaving
+$[k]_q = (q^k - q^{-k})/(q - q^{-1})$ vanishes for $k \geq 1$. (Because $z = q^{3}/(q^{2}+1)$ is rational in $q$, nothing below requires adjoining a square root of $q$ or leaving
 $\mathbb{Q}(q)$.) Write
 $z$ for the Markov parameter of the framework normalisation
 $\mathrm{tr}_M(\sigma_i) = z$, left undetermined

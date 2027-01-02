@@ -7,4 +7,4 @@ $$
   E(W) \;=\; \sum_{k \ge 0} w_k \bigl( c(x_k(W)) - c(1) \bigr) .
 $$
 
-For $\lambda = q - q^{-1}$ this is the mass tower $\mathcal M(W)$ of that chart. This only names two numbers. That $\lambda$ is positive, that levels are independent, and that the rule applies to each piece of a link are assumptions, :refterm[N18]{#meqou-foundations:named-choice-n18} of the [named choices](#meqou-foundations:sec:introduction-named-choices).
+For $\lambda = q - q^{-1}$ this is the binding cost $\mathcal M(W)$ of that chart. This only names two numbers. That $\lambda$ is positive, that levels are independent, and that the rule applies to each piece of a link are assumptions, :refterm[N18]{#meqou-foundations:named-choice-n18} of the [named choices](#meqou-foundations:sec:introduction-named-choices).

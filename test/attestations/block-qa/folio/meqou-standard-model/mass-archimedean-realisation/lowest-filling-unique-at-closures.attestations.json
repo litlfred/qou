@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "527ea399c932",
+          "ts": "f7399fd1d8b7",
+          "lean": "eafecec9f05a",
+          "lean_statement": "446bdf58efc6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab256742023894b6240140916cc6bec8ce76ba95",
+        "evidence": "Independent review 2027-01-02, two passes: statement (a) to (c), proof and QOU.Nuclear.LowestFilling.lowest_filling agree. The geometric paragraph is classical, marked as such, and not in Lean. Lean compiled, standard axioms."
+      }
+    ]
+  }
+}

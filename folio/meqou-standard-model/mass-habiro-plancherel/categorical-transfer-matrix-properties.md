@@ -1,6 +1,6 @@
 The [categorical transfer matrix](#def:categorical-transfer-matrix)
 $\mathcal{T}(\mathfrak{H})$ arises from a configuration-space picture
-of the constituent insertion points, a :refterm[bi-filtration]{#hq-bi-filtration} on the interaction
+of the constituent insertion points, a :refterm[bi-filtration]{#meqou-geometry-and-mass:hq-bi-filtration} on the interaction
 structure, and the two levels at which a braiding operation may act.
 The well-definedness of the equivalence class, and its categorification
 to a Lusztig canonical-basis vector, are spelled out below.
@@ -56,7 +56,7 @@ the two sources of structure in the Reeb flow:
    ([jet prolongation](#meqou-foundations:prop:jet-prolongation)) grows with each
    Planck step.  At step $k$, the configuration space lifts to
    the $k$-th jet: insertion points acquire $k$-th order Taylor data,
-   and knots with crossing number $\leq k$ become encodable.  A configuration
+   and knots with crossing number $\leq k$ become encodable.  A closed configuration
    $\mathcal{S}_0 = \sum_i (p_i, K_i)$
    at any reference point in the affine chart may contain
    arbitrarily many constituents --- including hadrons and photons

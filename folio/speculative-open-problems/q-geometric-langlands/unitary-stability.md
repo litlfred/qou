@@ -10,6 +10,6 @@ for all $X > 0$. This forces three physical outcomes:
 
 1. **No collapse:** Defects do not cluster, which would require $\mathrm{Re}(\rho) > 1/2$ for some mode.
 2. **No rarefaction:** Defects do not disperse, which would require $\mathrm{Re}(\rho) < 1/2$.
-3. **Square-root fluctuations:** The deviation from the average defect density is bounded by $O(X^{1/2})$, the minimal fluctuation consistent with the uncertainty principle.
+3. **Square-root fluctuations:** Each oscillatory mode in the explicit formula has magnitude $O(X^{1/2})$ rather than growing faster than $X^{1/2}$.
 
 The [aether](#meqou-annexes:rem:glossary-aether) therefore occupies a critical phase, balanced between order and disorder. The Reeb flow preserves the $q$-volume form.
