@@ -20,7 +20,7 @@ The dark sector $\mathrm{SU}(7)_{\mathrm{dark}}$ has no definition in the folio 
 
 - one flavour: the chapter threads of *eightfold-way* and *information-theory*, and this theorem;
 - no flavour, the same sum: `thm:koszul-uv-cutoff-and-all-six-unwanted-terms` with its proof. It makes this count at seven dark colours without dark matter and gets $+34$ and $+28$;
-- no flavour, in words ("pure Yang–Mills" or "pure SU(7)"): `three-calibration-inputs-context`, `three-calibration-discipline`, `equivariant-hodge-moduli-calibration-reading`, `color-algebra-intro`, `q-deformed-flavor-charges-intro`, `confinement-topological-interpretation`, `cmb-torsion-data`, `entropic-gravity`, `photon-ir-zero-mode-bring-mechanism`, `generic-gravity-planck-and-koszul-supertrace-comparison`, `local-aether-q-comparison`, `beyond-sm-evidence`, `smc-condensate-and-crossover`, `smc-strong-cp-and-exotic-hadrons`.
+- no flavour, in words ("pure Yang–Mills" or "pure SU(7)"): `three-calibration-inputs-context`, `three-calibration-discipline`, `equivariant-hodge-moduli-calibration-reading`, `color-algebra-intro`, `q-deformed-flavor-charges-intro`, `confinement-topological-interpretation`, `cmb-torsion-data`, `entropic-gravity`, `photon-ir-zero-mode-bring-mechanism`, `generic-gravity-planck-and-koszul-supertrace-comparison`, `local-aether-q-comparison`, `beyond-sm-evidence`.
 
 The list comes from a word search and may not be complete.
 
