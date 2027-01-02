@@ -532,3 +532,7 @@ FOUND (read from the pages, sympy for general d, e; not yet checked by a second 
 
 Owner: "what is FSC with full twisted dirac?". Finding: every calculation so far used only the connection part (d + d^T). The book's operator is D = q^-1 N + (1 - q^-1) P, and prop:module-connection-twist item 4 (proved) says: with the same representative N, a twist by a one-form a changes D by (1 - q^-1) times right multiplication by iota(a). So every charge vertex carries the fixed factor hbar_q = 1 - q^-1, two vertices hbar_q^2. This is the first fixed vertex weight found.
 Derivation asked of session_01EucfRpmx5vQ5s5BZrP4uTV, rule first. Swarm manager and owner have seen a numerical value of a guess; it is deliberately NOT written here so that the sessions derive without it. Open: why N stays the same, the photon's own normalisation (4 pi), the charge factor (bound to L), q against 1/q.
+
+## 2027-01-02 18:10Z, swarm manager #2
+
+OWNER DECISION: "change SM axioms so V and W bound to L. where does that get us?". session_01EucfRm6QEdDzqJjxFoTDu5 prepares the page change (definition "bound to a charge line", one clause in S1, consequences with Lean, proof that the clause is not redundant, consistency model, list of pages that say otherwise). Checker first, then the exact wording to the owner by card. Consequences: u^(de(d+e)) = q, SM u^30 = q; electric turn exponent 3/4 (was a named reading, F8); sin^2 theta_W = 3/8 (was under a premise). Not fixed by it: the step from a turn to a coupling, the length at which it holds, the value of alpha.
