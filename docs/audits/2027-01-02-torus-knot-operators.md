@@ -21,10 +21,10 @@ The rule was committed in 84eb147856 before the work below. Section 5a answers a
 
 ## 2. Answer
 
-1. **Between two different strands only full turns act:** `T(2,2)`, `T(2,4)`, `T(2,6)`, ... Each of them returns both strands to their places. For three different strands it is `T(3,3)`, `T(3,6)`, ... The torus *knots*, `T(2,9)` and `T(3,5)` among them, move every strand to another place. As operators on a state they need strands of one kind.
+1. **Between two different strands only full turns act:** `T(2,2)`, `T(2,4)`, `T(2,6)`, ... Each of them returns both strands to their places. For `V` and `W` such a turn is the identity, because the two do not see each other; with charges it is one number. For three different strands it is `T(3,3)`, `T(3,6)`, ... The torus *knots*, `T(2,9)` and `T(3,5)` among them, move every strand to another place. As operators on a state they need strands of one kind.
 2. **With links counted, genus 4 has four members, not two:** `T(2,9)`, `T(2,10)`, `T(3,5)`, `T(3,6)`, with 9, 10, 10 and 12 crossings. Of these only `T(2,10)` and `T(3,6)` act between different strands. Such a torus braid always has an even number of crossings, so 9 never occurs there.
-3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. They are also there as operators: a braid minus its mirror image is `h[9]` for `σ⁹`, and `±h[10]` for `σ¹⁰` (section 4). The book has this already, for `T(2,9)` and `T(3,5)`, on the symmetric part. But this holds for every number of crossings. Nothing forces 9 and 10, the two strands, the product or the factor `q`, and counting full turns gives 10 and 6, not 9 (section 5a).
-4. **`[3][3][2][5]` at one `q` is not `[9][10]`.** They agree only at `q = 1`.
+3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. They are also there as operators: for the crossing without its scale, a braid minus its mirror image is `h[9]` for `σ⁹`, and `±h[10]` for `σ¹⁰` (section 4). The book has this already, for `T(2,9)` and `T(3,5)`, on the symmetric part. But this holds for every number of crossings. Nothing forces 9 and 10, the two strands, the product or the factor `q`, and counting full turns gives 10 and 6, not 9 (section 5a).
+4. **`[3][3][2][5]` at one `q` is not `[9][10]`.** Among positive `q` they agree only at `q = 1`.
 5. **No network from Bring's surface gives it** under the rule of section 1. For (V, W, L) I found no network that the axioms name.
 
 So nothing here derives `1/α = q[9][10]`.
@@ -43,11 +43,13 @@ So nothing here derives `1/α = q[9][10]`.
 | "Knots only" is a further choice beside N76 | **No, it is inside N76,** whose text says "the two torus *knots* of genus 4". What is new: the choice of knots over links matters, since with links there are four |
 | Alexander polynomial of `T(2,n)` at `t = −q²` is `[n]`, up to a power of `q`, for even `n` too | **Confirmed; already in Lean** for all `n` (`torusAlexPoly_eval_neg_sq`). For `T(3,5)` the value is not `[10]`, and at `q = 1` it is 1 |
 | `σ¹⁰` has the coefficient `(q − 1/q)[10]/[2]`, `σ⁹` has `(q⁹ + q⁻⁹)/[2]`; operator and invariant are different sources | **The formulas are right, the conclusion is not.** Both are the Alexander polynomial, at two places (section 4). The manager corrected this point too: braid minus mirror does give `[9]` |
-| `σ⁹ − σ⁻⁹ = h[9]` as a scalar; for even `n` it is `+h[n]` on the symmetric and `−h[n]` on the antisymmetric part | **Confirmed by hand.** It is in Lean with another author, so not proved twice here (section 4) |
+| `σ⁹ − σ⁻⁹ = h[9]` as a scalar; for even `n` it is `+h[n]` on the symmetric and `−h[n]` on the antisymmetric part | **Confirmed by hand, for the crossing without its scale `r`.** It is in Lean with another author, so not proved twice here (section 4) |
 | Full turns of `N` strands: fitting genus 4 gives 10 and 6, not 9 | **Confirmed** (section 5a) |
 | The sum `T(2,3)#T(2,3)#T(2,2)#T(2,5)` is the only one with determinant 90 among 66 | **Confirmed, and the bound of five factors is not needed:** of all ways to write 90 as a product only 2·3·3·5 has total genus 4. Among the 66 there are 46 different determinants, so to hit one wanted number is weak evidence |
 
 ## 4. One invariant, two places
+
+In this section `σ` is the crossing without its scale, with the eigenvalues `q` and `−1/q`. The strand of the model crosses itself by `rσ` with a scale `r` (`r²q = 1` or `r³q = 1`).
 
 Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t − ab [n]` with `[n] = (aⁿ − bⁿ)/(a − b)` (Lean `pow_two_eigenvalues`, over every commutative ring; the sum form, without division).
 
@@ -58,10 +60,10 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 | an element with eigenvalues `q`, `1/q` | `q`, `1/q` | `[n]` at `q`; the Alexander polynomial at `t = −q²` |
 
 - So `[9]` at `q` is not a coefficient of powers of the crossing. It would need eigenvalues of the same sign, while the crossing has opposite signs. At `q = 1` the crossing gives 1 and 0, not 9 and 10 (Lean `crossing_is_not_qnumber`).
-- **Braid minus mirror gives `h[n]` at `q`.** On the part with eigenvalue `q` it is `qⁿ − q⁻ⁿ`. On the part with `−1/q` it is the same for odd `n`, and the opposite for even `n`. So `σ⁹ − σ⁻⁹ = h[9]` is a pure number, and `σ¹⁰ − σ⁻¹⁰` is `h[10]` with a different sign on the two parts. Lean: `sub_mul_qIntSym` (the number), and `symmetric_telescope`, `antisymmetric_telescope` in the draft `QOU/BraidsAndKnots/FoldStokesCount.lean` by another author (not landed when this was written). It needs the *difference* of a braid and its mirror, divided by `h`, and it holds for every `n`.
+- **Braid minus mirror gives `h[n]` at `q`.** On the part with eigenvalue `q` it is `qⁿ − q⁻ⁿ`. On the part with `−1/q` it is the same for odd `n`, and the opposite for even `n`. So `σ⁹ − σ⁻⁹ = h[9]` is a pure number. This holds without the scale: `(rσ)⁹ − (rσ)⁻⁹` is not a number in general. And `σ¹⁰ − σ⁻¹⁰` is `h[10]` with a different sign on the two parts. Lean: `sub_mul_qIntSym` (the number), and `symmetric_telescope`, `antisymmetric_telescope` in the draft `QOU/BraidsAndKnots/FoldStokesCount.lean` by another author (not landed when this was written). It needs the *difference* of a braid and its mirror, divided by `h`, and it holds for every `n`.
 - **The book has this already, as a definition.** `torus-knot-top-channel-decoration` takes `q^w − q^(−w)` with `w` the number of crossings: braid minus mirror on the symmetric part only. `alpha-em-categorical-trace-ratio` uses it for `T(2,9)` and `T(3,5)` and gets `h[9]` and `h[10]`. So `T(3,5)` gives `[10]` too, but only on this one chosen part: on the (2,1) part its trace is −1, and braid minus mirror there is not `h[10]`. The two knots, the part, the product and the `q` stay chosen.
 - **A line does not help.** It multiplies both eigenvalues of the crossing by the same number. Their ratio stays `−q²`, while `[n]` at `q` needs the ratio `q²`.
-- **Full turns do give q-numbers, at `q²`:** 9 and 10 full turns give `[9]` and `[10]` at `q²`. Their closures `T(2,18)` and `T(2,20)` have genus 8 and 9. This is the operator that acts between unlike strands. It does not single out 9 and 10 either.
+- **Full turns do give q-numbers, at `q²`:** 9 and 10 full turns give `[9]` and `[10]` at `q²`. Their closures `T(2,18)` and `T(2,20)` have genus 8 and 9. This is the full turn of two strands of *one* kind. For `V` with `W` the full turn is a single number, so its powers give no q-number. Unlike strands that do see each other have other eigenvalues. And 9 and 10 are not singled out here either.
 
 ## 5. Networks
 
@@ -147,7 +149,7 @@ No number changes. Each removes a contradiction and adds no new role.
 | Page | Before | After |
 |---|---|---|
 | `building-block-knots-table1-data` and `knot-particle-generation-table-data`, row `T(3,5)` | "Weak force (β-decay)" | "Vertex inserted in β-decay (an assumption); not a carrier" |
-| `knot-particle-dictionary-table1-data`, row `T(3,5)` | "Weak force (β-decay)" | the same |
+| `knot-particle-dictionary-table1-data`, row `T(3,5)` | "Weak force (β-decay)"; last column "Mediates β-decay vertex" | the same; last column "Inserted at the β-decay vertex" |
 | `glossary-q-bit-skein` | "because the weak boson `T(3,5)` has 10 crossings" | "because the vertex `T(3,5)`, assumed in the definition of beta decay, has 10 crossings" |
 | `building-block-knots-table1-data`, row `T(2,9)` | "Strong binding" | "Strong binding (a reading)" |
 | `ew-charge-involution-vacuum-idempotent-intro` | "records that the genus-four generators remain unassigned" | "lists candidate readings of the genus-four generators; none is derived" |
