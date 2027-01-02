@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:39:56Z
+updated_at: 2027-01-02T11:43:44Z
 parent: qou-x2v3
 ---
 
@@ -435,3 +435,5 @@ Checker on #22828 6c460e49d1: ten edges PASS; ten legs: 10 is a count without a 
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 9 (#22803, dfca13673c1): share of one pair. The book's symmetrising trace tau(sigma_w)=delta_{w,1}, tau-preserving conditional expectation H_{N+1}->H_{N-1}: E(e_{N+1}) = q^-(2N-1)/([N][N+1]) e_{N-1} (c_{N-1}/c_{N+1}, trivial Schur elements; exact N=2,3,4, general by hand). Symmetric state does not respond to the photon probe (zero at every order). Position average gives 1/N. No charge enters. Also: the book has no *-structure on U_q(su2), so a self-adjoint D fixes no factor q.
+
+_2027-01-02T11:43:44Z_ — 2027-01-02: #22845 now carries the confined-body theorem to the electric charge, read by the charge symmetry (Lean electric_from_outside, vacuum_insertion). Named assumption for a charged particle as probe: at long distance only the charge-symmetry part of the turn is left. Photon as an operator: between whole bodies it sees each as one strand; conjugation inside a body is not seen from outside. Correction in #22840: that the photon is neutral does not follow.
