@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T16:40:51Z
+updated_at: 2027-01-02T16:49:47Z
 parent: qou-x2v3
 ---
 
@@ -942,3 +942,5 @@ SU(2) AND THE TWO KNOTS, draft #22968 at 123c7f8db1, checker asked, NOT yet read
 ## 2027-01-02, about 18:55Z, swarm manager #2
 
 FOLDING AND KNOTS, draft #22969 at bff17ff58e, with the checker, NOT yet read: equal numbers only, no map found between the figure and the knots (incidences 12, 18 against 18, 20; determinant 75 against 9). On L only the number of crossings acts, so the knots play no role. One move gives a ratio or a difference, a sequence gives [19]; [9][10] needs a mirror on each side, a choice. Base q: one scale would need n^2 = 30 or k^2 = 12, impossible. 2-3 move: weights on edges refuted if old edges keep their weights; corners partly open; TETRAHEDRA not refuted, the tetrahedron index (Dimofte-Gaiotto-Gukov) sees whole charges and survives, but gives no strength and its charges are not those of L. Author's advice: drop the knots as an identification. Next: least action over pairs.
+
+_2027-01-02T16:49:47Z_ — #22966 passed its second reading (strength: two free numbers, turns per face and edge length). New draft #22969, waits for a second reader: T(2,9), T(3,5) and the folding of tetrahedra are equal numbers only, at degrees 2 and 3; no map. Under the 2-3 move, edge weights that see charge are refuted (other edges kept); tetrahedron weights are not (the tetrahedron index), but give no strength. Conjecture stays open.

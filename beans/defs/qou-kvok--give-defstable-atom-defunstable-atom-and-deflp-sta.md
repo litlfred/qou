@@ -1,5 +1,6 @@
 ---
 # qou-kvok
+$schema: bean/1.0.0
 title: Give def:stable-atom, def:unstable-atom and def:lp-stable a basis-independent form
 status: in-progress
 type: task

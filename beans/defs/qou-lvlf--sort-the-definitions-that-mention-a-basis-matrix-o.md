@@ -1,5 +1,6 @@
 ---
 # qou-lvlf
+$schema: bean/1.0.0
 title: Sort the definitions that mention a basis, matrix, order or ground vertex, and restate the faulty ones
 status: in-progress
 type: task
