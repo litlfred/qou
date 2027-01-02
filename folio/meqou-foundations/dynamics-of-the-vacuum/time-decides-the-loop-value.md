@@ -29,11 +29,11 @@ So for a strand of degree $k$ with trivial determinant, the value of the loop is
 *The axiom on antisymmetry.* Axiom W2 of a [fundamental strand](#def:fundamental-object) has several parts. One of them is an equation between the time $a$ and the scalar $c$ by which a crossing acts on the volume form: $(-c)^{k-1}\, a = 1$. Let $Y$ be a fundamental strand that satisfies the conditions of item 3, so $c = -r q^{-1}$. Then the equation is $g = 1$.
 
 - For odd $k$ it follows from the other conditions, by item 4. An example is a strand of degree three whose crossing has two eigenvalues.
-- For even $k$ only $g^2 = 1$ follows, and the axiom fixes the sign.
+- For even $k$ only $g^2 = 1$ follows, and the axiom fixes this factor, which is a sign if $R$ is a domain.
 
 The other parts of W2 are assumed here. [The notes on the axioms](#rem:qou-axioms-notes) say that the time axiom alone gives $g^k = 1$. The equation $g^2 = 1$ needs also the two eigenvalues and $T_{X^\vee} = (T_X)^\vee$.
 
-*The sign in even degree.* Suppose that every object of $\mathbf{C}$ is the sum of an even and an odd part, that there are no maps between even and odd objects except zero, that the degrees add under $\otimes$, and that $Y$ is odd. Replace $T$ by $-T$ on the odd parts. This is again a time operator that respects duals. The crossing does not change, but $a$, $d$ and $g$ change the sign. So for even $k$ the conditions of item 3 do not decide the sign. For odd $k$ and $R \ne 0$ there is no such grading, because the volume form would be a map from an odd object to an even one.
+*The sign in even degree.* Suppose that every object of $\mathbf{C}$ is the sum of an even and an odd part, that there are no maps between even and odd objects except zero, that the degrees add under $\otimes$, and that $Y$ is odd. Replace $T$ by $-T$ on the odd parts. This is again a time operator that respects duals. The crossing does not change, but $a$, $d$ and $g$ change the sign. So if $2 \ne 0$ in $R$, then for even $k$ the conditions of item 3 do not decide the sign. An example is the strand of $\mathfrak{sl}_N$ with $N$ even, graded by the number of strands modulo $2$. For odd $k$ and $R \ne 0$ there is no such grading, because the volume form would be a map from an odd object to an even one.
 
 *Examples.*
 
