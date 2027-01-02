@@ -2,11 +2,11 @@
 # qou-64kc
 $schema: bean/1.0.0
 title: Define Osterwalder–Schrader reflection positivity for the Reeb thermal circle so conj:os-reflection-positivity-from-reeb can be stated
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2027-01-02T15:23:55Z
+updated_at: 2027-01-02T15:56:06Z
 parent: b9cj
 ---
 
@@ -57,3 +57,5 @@ litlfred/qou#20835 merged. Five statements are replaced by what is proved, seven
 2027-01-02T15:09:38Z claimed: the conjecture itself, on branch claude/thermal-field-2027-01-02 (thread 'Settle the foundations and Bring conjectures').
 
 2027-01-02: Proved for any set of sites, with the condition on the product read as: the connected functions are the thermal functions. Branch claude/thermal-field-2027-01-02, audit docs/audits/2027-01-02-thermal-field-with-space.md. Waits on the owner's card. Open: a field that propagates in space. Thread 'Settle the foundations and Bring conjectures'.
+
+2027-01-02: PR #22922 is merged (2027-01-02T15:55:53Z): prop:os-reflection-positivity-from-reeb, a reflection-positive field on the thermal circle and any set of sites. Open, and without a statement of its own: a field that propagates in space. The space reflection of row N64 is not supplied. Thread 'Settle the foundations and Bring conjectures'.

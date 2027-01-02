@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-hierarchy
 created_at: 2027-01-02T15:09:38Z
-updated_at: 2027-01-02T15:23:55Z
+updated_at: 2027-01-02T15:56:06Z
 parent: qou-tcvs
 ---
 
@@ -19,3 +19,5 @@ CosimplicialGerbe, DualNumberMonad (new); CosimplicialTwistedCocycle, Cosimplici
 MathlibExt.CrossedGroupoid and MathlibExt.HopfAntipodeAntimul are shims already. Not started.
 
 2027-01-02: PR #22910 is merged, so this can start. Also a candidate once it is on main: the first half (section Core) of CompactQuantumMetrics/OqSU2ThermalField.lean, branch claude/thermal-field-2027-01-02. Thread 'Settle the foundations and Bring conjectures'.
+
+2027-01-02: PR #22922 is merged, so section Core of CompactQuantumMetrics/OqSU2ThermalField.lean is on main and can move too. Thread 'Settle the foundations and Bring conjectures'.
