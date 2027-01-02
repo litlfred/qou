@@ -43,6 +43,7 @@ General model: finitely many strands `X_i` of degree `d_i`, each charged by a li
 
 - The second product is the meeting of a second, neutral charge `2T − κY`. In physics it belongs to the Z. The rule for `1/c` has the shape of the usual `1/e² = 1/g² + 1/g'²`.
 - In terms of the line: `u = q^λ` and hypercharge `1/6` for one line give `κ = 36λ`. One scale for all letters is `λ = 1/30`, so `κ = 6/5`, `c = 3/4`. This agrees with `1/(Q,Q)`, `(Q,Q) = 4/3`, of [the gears note](2027-01-02-gears-the-line-and-the-charge-part-of-a-turn.md).
+- **The weak angle.** In the usual notation `sin²θ_W = c/2 = κ/(2 + κ)`, so a free `κ` is a free angle. In the notation of [what is missing for the weak mixing angle](../../folio/meqou-annexes/appendix-standard-model/weak-mixing-angle-what-is-missing.md) it is `κ = 2r`, and `r/(1 + r)` is the same formula. The one-scale premise is that page's *one channel* premise: one scale for all pairs among the five strands. It gives `r = 3/5` and 3/8 there and here. The page reaches the same value from two more premises, a trace action and areas. None is derived.
 - General model: each part of `Q` in a strand or a line adds the inverse of its strength to `1/c`.
 
 **Assumptions.**
@@ -99,6 +100,8 @@ Let `ρ` be the radius factor of the product of the two wavelets for one tick.
 - **What remains in every case** is a function of `ρ^N`. If `ρ` were `q^(−2)`, it would be `q^N/(h[N])`, with the single integer `[6]` in the Standard Model. That is an example, not a result.
 
 The book's own Huygens statement (stationary phase, [item 2](../../folio/meqou-geometry-and-mass/q-geometry/huygens-q-geodesic-caustic-and-belt-folding.md)) says that a path counts where the phase does not change to first order. Ticks are whole steps, so the sum over teeth takes its place here. That is my reading.
+
+**The owner's answer**, card of 2027-01-02, on what "the gears need to line up" means at real `q`: *"Only the ticks line up (Recommended)"*, with the text *"As proved today for every model. The strength of the line stays open until a rule is found. Nothing is added to the book."* So `κ` stays open. The one-scale premise is only named here, not adopted.
 
 ## What is open
 
