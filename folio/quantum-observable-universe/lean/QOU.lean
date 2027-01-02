@@ -4802,6 +4802,7 @@ import QOU.FluidDynamics.ModalEstimates
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.PlaneFieldCalculus
 import QOU.FluidDynamics.PolynomialQuantumStress
+import QOU.FluidDynamics.PressureTwoBraids
 import QOU.FluidDynamics.QIntSquareBounds
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
