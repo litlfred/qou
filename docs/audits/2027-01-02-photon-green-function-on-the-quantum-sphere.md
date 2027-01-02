@@ -72,8 +72,20 @@ operator:
   w_n (Lf)(z_n) = c_n (f_n − f_{n+1}) + c_{n−1} (f_n − f_{n−1}),   c_n = (1 − r^{n+1})/(1 − r),   c_{−1} = 0.
 
 I re-checked this identity symbolically, in q and t = rⁿ, for f = X^m with m = 1, …, 5, using the book's
-lam and subd. c_{−1} = 0 comes out by itself at n = 0. For all m it is a short computation that is not
-written out yet. On a line of places, the inverse on functions of mean 0 is a sum over the links, with
+lam and subd. c_{−1} = 0 comes out by itself at n = 0.
+
+*Proof for every m, by hand.* The book's entries are lam(m) = q[m][m+1] and
+subd(m − 1) = [m]_{q⁻²}·q·[m]_{q²} (unnormalised sums) = q[m]². Take f = ζ^m and z = z_n = −t/q with t = rⁿ.
+Then f_{n±1} = r^{±m} z^m, and L ζ^m = q[m]² ζ^{m−1} + q[m][m+1] ζ^m. Divide both sides by z^m and
+multiply by (1 − r). The left side becomes (1 − r)²(−q·q[m]² + t·q[m][m+1]). The right side becomes
+(1 − r^m) + (1 − r^{−m}) − t(r − r^{m+1} + 1 − r^{−m}). Compare the two coefficients, using
+(1 − r)² = q⁻²(q − q⁻¹)²:
+- constant: −(q − q⁻¹)²[m]² = −(q^m − q^{−m})² = 2 − r^m − r^{−m};
+- coefficient of t: q⁻¹(q^m − q^{−m})(q^{m+1} − q^{−m−1}) = q⁻¹(q^{2m+1} + q^{−2m−1} − q − q⁻¹)
+  = q^{2m} + q^{−2m−2} − 1 − q^{−2} = −(r − r^{m+1} + 1 − r^{−m}).
+Both agree, so the identity holds for every m, and by linearity for every polynomial. The inverse of
+a nearest-neighbour operator on a line, on functions of mean 0, is the standard sum over links (the
+effective-resistance formula), which gives the three values below. That step is by hand, not in Lean. On a line of places, the inverse on functions of mean 0 is a sum over the links, with
 W_j = r^{j+1} the Haar weight beyond link j:
 
 - **Opposite ends:** G(0, ζ₀) = −Σ_j W_j(1 − W_j)/c_j = −(1 − r)Σ_j r^{j+1} = −r = **−q⁻²**, exactly.
@@ -82,4 +94,4 @@ W_j = r^{j+1} the Haar weight beyond link j:
 - **Same classical point:** G(0, 0) = (1 − r) Σ_j (1 − r^{j+1}) diverges; each link adds 1 − r in the
   limit, which is the term 1 − q⁻² of §2.
 
-So −q⁻² is proved modulo writing the nearest-neighbour identity for all m. A Lean target.
+So −q⁻² is proved by hand. A Lean target: the identity above is a ring identity per m, with [m] as sums.
