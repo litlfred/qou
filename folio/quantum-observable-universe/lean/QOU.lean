@@ -3585,6 +3585,7 @@ import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge
+import QOU.BringsSurface.GenusFromTheBraidClock
 import QOU.BringsSurface.GramConeMismatch
 import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
@@ -4767,6 +4768,7 @@ import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
+import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
@@ -7179,6 +7181,7 @@ import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
+import QOU.StandardModel.NeutrinoFramingFree
 import QOU.StandardModel.NeutrinoFromStrands
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
@@ -19225,3 +19228,9 @@ import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
 import QOU.FluidDynamics.TowerPressureEveryItem
 import QOU.MassTheory.DominantBlocksEveryItem
 import QOU.MassTheory.StaircaseShellEveryItem
+
+-- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
+import QOU.StandardModel.SpinOneEmBetaNoGo
+import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
+import QOU.StandardModel.PhotonCurvatureGram
+import QOU.StandardModel.ElectronVertexCollapse
