@@ -239,3 +239,13 @@ Probe mode `--smooth` (40 digits, t = 10⁻¹⁰). Face orientation is taken fro
 - It is not excluded that F Δ⁻¹ F, or a local form, emerges at much finer levels. Those cannot be reached with the present arithmetic (§13, limits).
 
 **Verdict for lead D, updated.** On the complexes that can be computed, the response of the state to a U(1) connection is fixed by the complex, with no free number. But it is neither local nor of the F Δ⁻¹ F form, it depends on the pattern, and its size moves with the subdivision (§12). **It does not give a constant of the model at present.** The per-state response of the exterior object (§11) is separate and unaffected. No comparison with a measured value.
+
+**Check requested by the coordinator: were the face orientations applied? Yes.**
+- The corrected run assigns θ_f = s_f·φ_f, with s_f the sign of the stored triple against the outward normal (the kernel vector of L_F) and φ_f the physical flux. This was done before any number was read.
+- §12 is not affected: there the fluxes are computed as θ = Bv from the edge phases themselves, so no smooth pattern is assigned, and Σθ² does not depend on signs.
+
+**Known-answer control, from the same numbers.** For a smooth pattern of spherical-harmonic degree l, the continuum Laplacian gives θᵀΔ⁻¹θ / Σθ² ∝ 1/(l(l+1)). So the ratio of that quotient between p₁ = z (l = 1) and p₂ = xy (l = 2) should tend to 6/2 = 3. From the table:
+- level 1: (0.0250/0.0228)/(0.0964/0.1976) = 1.10/0.488 = 2.25;
+- level 2: (0.0654/0.0185)/(0.1561/0.1140) = 3.54/1.37 = 2.58.
+
+The ratio moves towards 3, as the discrete face Laplacian should for correctly oriented smooth patterns. A sign error would have turned them into alternating, high-frequency patterns, which do not behave this way. So the test passes its control, and **the §14 verdict is about the response, not about the test**.
