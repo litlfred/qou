@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:48:29Z",
- "generatedBy": "preview-index.yml run 53319819384",
+ "generatedAt": "2027-01-02T15:51:40Z",
+ "generatedBy": "preview-index.yml run 53320082262",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,15 +64,42 @@
    "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
    "stage": "draft",
    "labels": [],
-   "head": "41c6ec93591a41e221c371c17d62dc78795298bb",
+   "head": "8a8b593959c4b2437a0c98f74e653212c0ecb9a7",
    "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:45:32Z",
+   "updatedAt": "2027-01-02T15:51:17Z",
    "createdAt": "2027-01-02T15:39:12Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a319d7f38b803a14720edc48929feff639ad5719",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T15:50:26Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22929,
+   "title": "At most two strands can be bound to one line, whatever their charges are",
+   "stage": "ready",
+   "labels": [],
+   "head": "75e403be0496a7289b1544470d9cd71511793c49",
+   "branch": "claude/at-most-two-bound-2027-01-02",
+   "updatedAt": "2027-01-02T15:49:49Z",
+   "createdAt": "2027-01-02T15:49:35Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22928,
@@ -153,36 +180,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7587aab7f318130ec3a4de4bf7bf4775c2c303fe",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T15:29:12Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22903,
-   "title": "Older comparison rows count the deformation energy as the proved cost",
-   "stage": "ready",
-   "labels": [],
-   "head": "0c94211e205b8e4f531d053ea702615f16def6e5",
-   "branch": "claude/older-rows-proved-cost-2027-01-02",
-   "updatedAt": "2027-01-02T15:24:23Z",
-   "createdAt": "2027-01-02T14:53:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
   },
   {
