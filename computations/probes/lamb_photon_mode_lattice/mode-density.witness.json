@@ -1,5 +1,4 @@
 {
- "scriptFile": "mode_density_probe.py",
  "main (projector from K)": {
   "omega^0": "1",
   "omega^2": "1/8",
@@ -16,5 +15,13 @@
  "P4_relative_correction_coefficient": "1/16",
  "P4_bound_one_over_a_in_me": "250",
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy series on the Z^3 lattice; no q0"
+ "q0AnchorReason": "exact sympy series on the Z^3 lattice; no q0",
+ "scriptFile": "mode_density_probe.py",
+ "scriptHash": "1a44e5f3e625",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:50.344558+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

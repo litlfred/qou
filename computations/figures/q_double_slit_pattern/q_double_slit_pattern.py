@@ -13,6 +13,13 @@ Checked symbolically with sympy (no float):
     python3 computations/figures/q_double_slit_pattern/q_double_slit_pattern.py              # witness
     python3 computations/figures/q_double_slit_pattern/q_double_slit_pattern.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -68,7 +75,7 @@ def main():
                "illustrative": "q = 1, 6/5, 3/2 and d/a = 3 are illustrative; no measured value enters",
                "checks": {"stretch_identity_I_q(x)=I_1(x/q)": True, "heights_at_centres_independent_of_q": True},
                "ratio": str(RATIO), "panels": panels}
-    (HERE / "q-double-slit-pattern.witness.json").write_text(json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "q-double-slit-pattern.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; identities verified; heights", h0)
 
 

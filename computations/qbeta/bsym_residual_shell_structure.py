@@ -157,7 +157,8 @@ def main() -> int:
     w.add_assertion("4He_magic_under_binding_peak_H3", computed=bool(h3), expected=True,
                     source="Δ_λ^sym(⁴He) > max(³He, ⁶Li): doubly-magic shell closure "
                            "binds more than the single-knot trace")
-    out = w.save()
+    from q_parameter import Q_50_DIGIT_STR  # noqa: PLC0415
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"\n  H1 deuteron over-binds: {h1}   H2 A=3 clean: {h2}   "
           f"H3 ⁴He magic peak: {h3}")
     print(f"  Wrote {out.name} ({len(rows)} isotopes)")
