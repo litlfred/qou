@@ -1,0 +1,542 @@
+import QOU.MassTheory.DiagramBlochClass
+
+/-!
+# The Bloch class of a link diagram under the Reidemeister moves
+
+`F` is any nontrivial commutative ring. The only hypotheses on units are those of `MathlibExt.TileIntegral.Good`: the values of
+the regions, and at every crossing the four differences of neighbours and `w_l w_r - w_t w_b`, before and after the move. They
+say that all shapes `z` and all `1 - z` are units.
+
+* `two_smul_kink`: **first move.** The class of a curl is zero, up to `2`. One five-term relation is enough, at `(v, v²)` with
+  `v = (b - l) / b`.
+* `two_smul_bigon_of_good`: **second move.** The same conclusion as `two_smul_bigon`, without its hypotheses on squares.
+* `two_smul_triangle`: **third move**, for three crossings of sign `1`. The class of the three crossings is the same before and
+  after, up to `2`. Six five-term relations are enough, and every unit in them is a product of the units that are given.
+
+No element such as `2`, `3` or `1 + v²` has to be a unit, and the constant `[x] + [1 - x]` cancels. The factor `2` comes from
+`[x] + [1/x]`. Third moves with other signs follow from this one and second moves [polyak2010], if the values in between are
+units too; that step is not done here.
+
+The six relations were found by a computer search; the proof does not depend on it.
+
+-- Ref: [cho-murakami2015] Cho, Murakami, Reidemeister transformations of the potential function and the solution, arXiv:1509.02378.
+-- Ref: [polyak2010] Polyak, Minimal generating sets of Reidemeister moves, Quantum Topology 1 (2010) 399-411.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.Archimedean.DiagramBlochClass
+
+open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TriangulationBlochClass QOU.Archimedean.PreBlochSymmetry
+  MathlibExt.TileIntegral QOU.Core.RingInverse
+
+noncomputable section
+
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
+
+/-! ## Classes of fractions -/
+
+/-- The class of the fraction `a / b`. -/
+def q (a b : F) : PreBloch F := cls (a * Ring.inverse b)
+
+theorem q_eq {a b c d : F} (hb : IsUnit b) (hd : IsUnit d) (h : a * d - c * b = 0) : q a b = q c d := by
+  have eb := Ring.mul_inverse_cancel b hb
+  have ed := Ring.mul_inverse_cancel d hd
+  rw [q, q]; congr 1
+  linear_combination (Ring.inverse b * Ring.inverse d) * h - a * Ring.inverse b * ed + c * Ring.inverse d * eb
+
+omit [Nontrivial F] [DecidableEq F] in
+theorem unit_of_eq {a b c : F} (_ : IsUnit a) (hb : IsUnit b) (h : a * c - b = 0) : IsUnit c :=
+  isUnit_of_mul_isUnit_right (x := a) (by rwa [sub_eq_zero.1 h])
+
+omit [Nontrivial F] [DecidableEq F] in
+theorem frac_units {a b : F} (ha : IsUnit a) (hb : IsUnit b) (h : IsUnit (b - a)) :
+    IsUnit (a * Ring.inverse b) ∧ IsUnit (1 - a * Ring.inverse b) := by
+  have eb := Ring.mul_inverse_cancel b hb
+  refine ⟨ha.mul hb.ringInverse, ?_⟩
+  rw [show 1 - a * Ring.inverse b = (b - a) * Ring.inverse b by linear_combination -eb]
+  exact h.mul hb.ringInverse
+
+/-- The five-term relation at `(a / b, c / d)`. -/
+theorem q_five {a b c d a₁ b₁ a₂ b₂ a₃ b₃ : F} (ha : IsUnit a) (hb : IsUnit b) (hc : IsUnit c) (hd : IsUnit d)
+    (h1 : IsUnit (b - a)) (h2 : IsUnit (d - c)) (h3 : IsUnit (a * d - c * b)) (k1 : IsUnit b₁) (k2 : IsUnit b₂)
+    (k3 : IsUnit b₃) (e1 : c * b * b₁ - a₁ * (d * a) = 0) (e2 : (b - a) * d * b₂ - a₂ * (b * (d - c)) = 0)
+    (e3 : c * (b - a) * b₃ - a₃ * (a * (d - c)) = 0) : q a b + q a₁ b₁ + q a₂ b₂ = q c d + q a₃ b₃ := by
+  rw [← q_eq (hd.mul ha) k1 e1, ← q_eq (hb.mul h2) k2 e2, ← q_eq (ha.mul h2) k3 e3]
+  have eb := Ring.mul_inverse_cancel b hb
+  have ed := Ring.mul_inverse_cancel d hd
+  have e4 := Ring.mul_inverse_cancel _ (hd.mul ha)
+  have e5 := Ring.mul_inverse_cancel _ (hb.mul h2)
+  have e6 := Ring.mul_inverse_cancel _ (ha.mul h2)
+  have A : Admissible (a * Ring.inverse b) (c * Ring.inverse d) := by
+    refine ⟨(frac_units ha hb h1).1, (frac_units ha hb h1).2, (frac_units hc hd h2).1, (frac_units hc hd h2).2, ?_⟩
+    rw [show a * Ring.inverse b - c * Ring.inverse d = (a * d - c * b) * (Ring.inverse b * Ring.inverse d) by
+      linear_combination (-a * Ring.inverse b) * ed + c * Ring.inverse d * eb]
+    exact h3.mul (hb.ringInverse.mul hd.ringInverse)
+  have h := five_term A (t := c * b * Ring.inverse (d * a)) (s := (b - a) * d * Ring.inverse (b * (d - c)))
+    (hd.mul_left_cancel (by
+      linear_combination (c * d * a * Ring.inverse (d * a)) * eb + c * e4 - c * ed))
+    ((hb.mul hd).mul_left_cancel (by
+      linear_combination (-(b - a) * d * c * b * Ring.inverse (b * (d - c))) * ed + (b - a) * d * e5 + a * d * eb))
+  rw [q, q, q, q, q, h]; congr 2
+  refine ((hd.mul ha).mul (hb.mul h2)).mul_left_cancel ?_
+  linear_combination (c * b * (b - a) * d * (b * (d - c)) * Ring.inverse (b * (d - c))) * e4 + c * b * (b - a) * d * e5 -
+    d * b * c * (b - a) * e6
+
+/-- `2 ([a/b] + [b/a]) = 0`, with the help of a second fraction `c / d`. -/
+theorem q_inv {a b c d a₁ b₁ : F} (hc : IsUnit c) (hd : IsUnit d) (ha : IsUnit a) (hb : IsUnit b) (h2 : IsUnit (d - c))
+    (h1 : IsUnit (b - a)) (h3 : IsUnit (d * b - c * a)) (k : IsUnit b₁) (e : b * b₁ - a₁ * a = 0) :
+    (2 : ℕ) • (q a b + q a₁ b₁) = 0 := by
+  rw [← q_eq ha k e]
+  have ea := Ring.mul_inverse_cancel a ha
+  have eb := Ring.mul_inverse_cancel b hb
+  have ed := Ring.mul_inverse_cancel d hd
+  refine inv_two (frac_units hc hd h2).1 (frac_units hc hd h2).2 ?_ (frac_units ha hb h1).2 ?_
+  · linear_combination b * Ring.inverse b * ea + eb
+  · rw [show 1 - c * Ring.inverse d * (a * Ring.inverse b) = (d * b - c * a) * (Ring.inverse d * Ring.inverse b) by
+      linear_combination (-b * Ring.inverse b) * ed - eb]
+    exact h3.mul (hd.ringInverse.mul hb.ringInverse)
+
+/-- `[x] + [1 - x]` is the same for `a / b` and `c / d`. -/
+theorem q_refl {a b c d a₁ b₁ c₁ d₁ : F} (ha : IsUnit a) (hb : IsUnit b) (hc : IsUnit c) (hd : IsUnit d)
+    (h1 : IsUnit (b - a)) (h2 : IsUnit (d - c)) (h3 : IsUnit (a * d - c * b)) (k1 : IsUnit b₁) (k2 : IsUnit d₁)
+    (e1 : (b - a) * b₁ - a₁ * b = 0) (e2 : (d - c) * d₁ - c₁ * d = 0) : q a b + q a₁ b₁ = q c d + q c₁ d₁ := by
+  rw [← q_eq hb k1 e1, ← q_eq hd k2 e2]
+  have eb := Ring.mul_inverse_cancel b hb
+  have ed := Ring.mul_inverse_cancel d hd
+  refine refl_eq (frac_units ha hb h1).1 (frac_units ha hb h1).2 (frac_units hc hd h2).1 (frac_units hc hd h2).2 ?_
+    (by linear_combination -eb) (by linear_combination -ed)
+  rw [show a * Ring.inverse b - c * Ring.inverse d = (a * d - c * b) * (Ring.inverse b * Ring.inverse d) by
+    linear_combination (-a * Ring.inverse b) * ed + c * Ring.inverse d * eb]
+  exact h3.mul (hb.ringInverse.mul hd.ringInverse)
+
+theorem crossingClass_q {κ : Type*} (c : Crossing κ) (w : κ → F) : crossingClass c w =
+    q (w c.rgt) (w c.bot) + q (w c.lft) (w c.bot) + q (w c.top * w c.bot) (w c.lft * w c.rgt) - q (w c.top) (w c.lft) -
+      q (w c.top) (w c.rgt) := rfl
+
+/-! ## First move -/
+
+/-- **First move on the class**: a curl has class zero, up to `2`. -/
+theorem two_smul_kink {b l : F} (s : ℤˣ) (hb : IsUnit b) (hl : IsUnit l) (hg : IsUnit (2 * b - l)) (hd : IsUnit (b - l)) :
+    (2 : ℕ) • diagramClass (fun _ : Unit => (⟨0, 1, 0, 2, s⟩ : Crossing (Fin 3))) ![b, 2 * b - l, l] = 0 := by
+  have hx := hl.mul hg
+  have hd' : IsUnit (l - b) := by simpa using hd.neg
+  have f : q (b - l) b + q (b - l) b + q b (2 * b - l) = q ((b - l) ^ 2) (b ^ 2) + q (b - l) (2 * b - l) := by
+    refine q_five hd hb (hd.pow 2) (hb.pow 2) (by simpa using hl) (by convert hx using 1; ring)
+      (by convert (hd.mul hb).mul hl using 1; ring) hb hg hg ?_ ?_ ?_ <;> ring
+  have r1 : q b (2 * b - l) + q (b - l) (2 * b - l) = q l b + q (b - l) b := by
+    refine q_refl hb hg hl hb (by convert hd using 1; ring) hd (by convert hd.pow 2 using 1; ring) hg hb ?_ ?_ <;> ring
+  have r2 : q (l * (2 * b - l)) (b ^ 2) + q ((b - l) ^ 2) (b ^ 2) = q l b + q (b - l) b := by
+    refine q_refl hx (hb.pow 2) hl hb (by convert hd.pow 2 using 1; ring) hd (by convert (hl.mul hb).mul hd using 1; ring)
+      (hb.pow 2) hb ?_ ?_ <;> ring
+  have i1 : (2 : ℕ) • (q (2 * b - l) b + q b (2 * b - l)) = 0 :=
+    q_inv hl hb hg hb hd (by convert hd' using 1; ring) (by convert hd.pow 2 using 1; ring) hg (by ring)
+  have i2 : (2 : ℕ) • (q l b + q b l) = 0 :=
+    q_inv hg hb hl hb (by convert hd' using 1; ring) hd (by convert hd.pow 2 using 1; ring) hl (by ring)
+  have i3 : (2 : ℕ) • (q (l * (2 * b - l)) (b ^ 2) + q (b * b) (l * (2 * b - l))) = 0 :=
+    q_inv hb hg hx (hb.pow 2) (by convert hd using 1; ring) (by convert hd.pow 2 using 1; ring)
+      (by convert (hg.mul hb).mul hd using 1; ring) hx (by ring)
+  have key : (2 : ℕ) • crossingClass (⟨0, 1, 0, 2, s⟩ : Crossing (Fin 3)) ![b, 2 * b - l, l] = 0 := by
+    rw [crossingClass_q]
+    change (2 : ℕ) • (q (2 * b - l) b + q l b + q (b * b) (l * (2 * b - l)) - q b l - q b (2 * b - l)) = 0
+    linear_combination (norm := module) i1 - i2 + i3 - (2 : ℤ) • f - (2 : ℤ) • r1 - (2 : ℤ) • r2
+  simp only [diagramClass, Finset.univ_unique, Finset.sum_singleton]
+  rw [smul_comm, key, smul_zero]
+
+/-! ## Second move -/
+
+/-- **Second move on the class**, with no hypothesis beyond the shapes: two crossings of opposite signs, one above the other,
+have class zero, up to `2`. -/
+theorem two_smul_bigon_of_good {w : Fin 5 → Fˣ} (hg : Good (R := F) bigon w) (h : (w 0 : F) = w 4) :
+    (2 : ℕ) • diagramClass bigon (fun r => (w r : F)) = 0 := by
+  have u := fun r => (w r).isUnit
+  have h1 : IsUnit ((w 0 : F) - w 1) := hg.br 0
+  have h2 : IsUnit ((w 0 : F) - w 3) := hg.bl 0
+  have h3 : IsUnit ((w 3 : F) - w 2) := hg.lt 0
+  have h4 : IsUnit ((w 1 : F) - w 2) := hg.rt 0
+  have h5 : IsUnit ((w 3 : F) * w 1 - w 2 * w 0) := hg.x 0
+  have n2 := h2.neg
+  have n1 := h1.neg
+  have n3 := h3.neg
+  have n4 := h4.neg
+  have n5 := h5.neg
+  have k1 : (2 : ℕ) • (q (w 1 : F) (w 0) + q (w 0 : F) (w 1)) = 0 :=
+    q_inv (u 3) (u 2) (u 1) (u 0) (by simpa using n3) h1 (by simpa using n5) (u 1) (by ring)
+  have k2 : (2 : ℕ) • (q (w 3 : F) (w 0) + q (w 0 : F) (w 3)) = 0 :=
+    q_inv (u 1) (u 2) (u 3) (u 0) (by simpa using n4) h2 (by convert n5 using 1; ring) (u 3) (by ring)
+  have k3 : (2 : ℕ) • (q (w 2 : F) (w 1) + q (w 1 : F) (w 2)) = 0 :=
+    q_inv (u 0) (u 3) (u 2) (u 1) (by simpa using n2) h4 (by convert h5 using 1; ring) (u 2) (by ring)
+  have k4 : (2 : ℕ) • (q (w 2 : F) (w 3) + q (w 3 : F) (w 2)) = 0 :=
+    q_inv (u 0) (u 1) (u 2) (u 3) (by simpa using n1) h3 (by convert h5 using 1; ring) (u 2) (by ring)
+  have hs : diagramClass bigon (fun r => (w r : F)) =
+      crossingClass (bigon 0) (fun r => (w r : F)) - crossingClass (bigon 1) fun r => (w r : F) := by
+    simp only [diagramClass, Fin.sum_univ_two]
+    simp [bigon_zero, bigon_one, sub_eq_add_neg]
+  rw [hs]
+  simp only [crossingClass_q, bigon_zero, bigon_one, ← h, mul_comm (w 2 : F) (w 0)]
+  linear_combination (norm := module) k1 + k2 - k3 - k4
+
+/-! ## Third move -/
+
+section Triangle
+
+variable {L B₁ B₂ G T₁ T₂ X Y e : F}
+
+private theorem triF0 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    q B₁ B₂ + q X L + q (-(L * (B₁ - B₂))) (L * B₂ - X * B₁) = q (B₁ * X) (L * B₂) + q (-(X * (B₁ - B₂))) (L * B₂ - X * B₁) := by
+  refine q_five u1 u2 (u1.mul u6) (u0.mul u2)
+      (unit_of_eq u2 ((u8.neg).mul u2) (by ring))
+      (unit_of_eq (u0.mul u2) (u12.mul (u0.mul u2)) (by ring))
+      (unit_of_eq (u0.mul u2) ((u1.mul u10).mul (u2.mul (u0.mul u2))) (by ring)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u0
+  · exact u12
+  · exact u12
+  · ring
+  · ring
+  · ring
+
+private theorem triF1 (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u3 : IsUnit G) (u7 : IsUnit Y) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    q B₂ B₁ + q Y G + q (-(G * (L * B₂ - X * B₁))) ((B₁ - B₂) * (X * G - T₂ * B₂)) = q (B₂ * Y) (B₁ * G) + q (-(Y * (L * B₂ - X * B₁))) ((B₁ - B₂) * (X * G - T₂ * B₂)) := by
+  subst hG hY
+  refine q_five u2 u1 (u2.mul u7) (u1.mul u3)
+      (unit_of_eq u1 (u8.mul u1) (by ring))
+      (unit_of_eq ((u1.mul u3).mul u12) ((((u8.pow 2).mul u16).neg).mul (u1.mul u3)) (by linear_combination (B₁*B₂*T₂*e^2*(B₁ - B₂)^2*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq ((u1.mul u3).mul u10) (((u2.mul u8).mul u18).mul (u1.mul (u1.mul u3))) (by linear_combination (-B₁^2*B₂*e^2*(B₁ - B₂)*(T₁ - T₂)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u3
+  · exact u8.mul u16
+  · exact u8.mul u16
+  · ring
+  · linear_combination (B₁*B₂*T₂*e^2*(B₁ - B₂)^2*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+  · linear_combination (B₂^2*T₂*e^2*(B₁ - B₂)^2*(L*e - X*e + 1)*(B₁*L*T₁ - 2*B₁*T₁*X + B₁*T₂*X - B₂*L*T₂ + B₂*T₁*X)) * he
+
+private theorem triF2 (u0 : IsUnit L) (u4 : IsUnit T₁) (u5 : IsUnit T₂) (u6 : IsUnit X) (u10 : IsUnit (L - X))
+    (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    q X L + q T₁ T₂ + q (-(T₂ * (L * B₂ - X * B₁))) ((L - X) * (X * G - T₂ * B₂)) = q (T₁ * X) (L * T₂) + q (-(T₁ * (L * B₂ - X * B₁))) ((L - X) * (X * G - T₂ * B₂)) := by
+  subst hG
+  refine q_five u6 u0 (u4.mul u6) (u0.mul u5)
+      (unit_of_eq u0 (u10.mul u0) (by ring))
+      (unit_of_eq ((u0.mul u5).mul u12) ((((u10.pow 2).mul u16).neg).mul (u0.mul u5)) (by linear_combination (L*T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq (u0.mul u5) ((u6.mul u18).mul (u0.mul (u0.mul u5))) (by ring)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u5
+  · exact u10.mul u16
+  · exact u10.mul u16
+  · ring
+  · linear_combination (L*T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+  · linear_combination (T₁*X^2*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+
+private theorem triF3 (u3 : IsUnit G) (u4 : IsUnit T₁) (u5 : IsUnit T₂) (u7 : IsUnit Y) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u18 : IsUnit (T₂ - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    q T₁ T₂ + q (T₂ * Y) (G * T₁) + q (G * (L - X)) (T₂ * (B₁ - B₂)) = q Y G + q (Y * (L - X)) (T₁ * (B₁ - B₂)) := by
+  subst hG hY
+  refine q_five u4 u5 u7 u3
+      (unit_of_eq u5 (u18.mul u5) (by ring))
+      (unit_of_eq (u3.mul u10) ((u8.mul u18).mul u3) (by linear_combination (-e^2*(B₁ - B₂)*(T₁ - T₂)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq ((u3.mul u5).mul (u10.pow 2)) ((u12.mul (u18.pow 2)).mul (u5.mul u3)) (by linear_combination (-T₂*e^2*(T₁ - T₂)^2*(B₁*X - B₂*L)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u3.mul u4
+  · exact u5.mul u8
+  · exact u4.mul u8
+  · ring
+  · linear_combination (T₂*e^2*(B₁ - B₂)*(T₁ - T₂)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+  · linear_combination (T₁*e^2*(B₁ - B₂)*(T₁ - T₂)*(L*e - X*e + 1)*(B₁*L*T₁ - 2*B₁*T₁*X + B₁*T₂*X - B₂*L*T₂ + B₂*T₁*X)) * he
+
+private theorem triF4 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    q (-(B₂ * T₂)) (X * G - T₂ * B₂) + q (-((L - X) * (X * G - T₂ * B₂))) (T₂ * (L * B₂ - X * B₁)) + q (-(G * (L * B₂ - X * B₁))) ((B₁ - B₂) * (X * G - T₂ * B₂)) = q (B₂ * (L - X)) (L * B₂ - X * B₁) + q (G * (L - X)) (T₂ * (B₁ - B₂)) := by
+  subst hG
+  refine q_five ((u2.mul u5).neg) u16 (u2.mul u10) u12
+      (unit_of_eq u16 ((u3.mul u6).mul u16) (by ring))
+      (unit_of_eq u12 (((u6.mul u8).neg).mul u12) (by ring))
+      (unit_of_eq (u10.mul u16) (((u2.mul u6).mul u18).mul (u16.mul u12)) (by linear_combination (-B₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)*(B₁*L*T₂*X*e^2 - B₁*T₁*X^2*e^2 + B₂*L*T₁*X*e^2 - 2*B₂*L*T₂*X*e^2 + B₂*T₂*X^2*e^2 - B₂*T₂)) * he)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u5.mul u12
+  · exact u8.mul u16
+  · exact u5.mul u8
+  · ring
+  · ring
+  · ring
+
+private theorem triF5 (u0 : IsUnit L) (u1 : IsUnit B₁) (u4 : IsUnit T₁) (u7 : IsUnit Y) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    q (-(X * G - T₂ * B₂)) (B₁ * T₁) + q (-(T₁ * (L * B₂ - X * B₁))) ((L - X) * (X * G - T₂ * B₂)) + q (Y * (L - X)) (T₁ * (B₁ - B₂)) = q (L * B₂ - X * B₁) (B₁ * (L - X)) + q (-(Y * (L * B₂ - X * B₁))) ((B₁ - B₂) * (X * G - T₂ * B₂)) := by
+  subst hG hY
+  refine q_five (u16.neg) (u1.mul u4) u12 (u1.mul u10)
+      (unit_of_eq (u1.mul u4) ((u0.mul u7).mul (u1.mul u4)) (by linear_combination (-B₁*T₁*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he))
+      (unit_of_eq (u1.mul u10) ((u0.mul u8).mul (u1.mul u10)) (by ring))
+      (unit_of_eq ((u1.mul u4).mul (u10.pow 2)) (((u0.mul u12).mul u18).mul ((u1.mul u4).mul (u1.mul u10))) (by linear_combination (-B₁^2*T₁*X*(L - X)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact u10.mul u16
+  · exact u4.mul u8
+  · exact u8.mul u16
+  · ring
+  · linear_combination (-B₁*T₁*(B₁ - B₂)*(L - X)*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he
+  · linear_combination ((B₁ - B₂)*(B₁*T₁ - B₂*T₂)*(B₁*X - B₂*L)*(L*e - X*e + 1)*(B₁*L*T₂*X*e^2 - B₁*T₁*X^2*e^2 + B₂*L*T₁*X*e^2 - 2*B₂*L*T₂*X*e^2 + B₂*T₂*X^2*e^2 - B₂*T₂)) * he
+
+private theorem triI0 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    (2 : ℕ) • (q L X + q X L) = 0 := by
+  refine q_inv u2 u1 u0 u6
+      (unit_of_eq u1 (u8.mul u1) (by ring))
+      (unit_of_eq u6 ((u10.neg).mul u6) (by ring))
+      (unit_of_eq (u1.mul u6) ((u12.neg).mul (u1.mul u6)) (by ring)) u0 ?_
+  ring
+
+private theorem triI1 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u11 : IsUnit (B₂ - X))
+    (u15 : IsUnit (G - T₂)) (u16 : IsUnit (X * G - T₂ * B₂)) :
+    (2 : ℕ) • (q (-(B₂ * T₂)) (X * G - T₂ * B₂) + q (-(X * G - T₂ * B₂)) (B₂ * T₂)) = 0 := by
+  refine q_inv u11 u2 ((u2.mul u5).neg) u16
+      (unit_of_eq u2 (u6.mul u2) (by ring))
+      (unit_of_eq u16 ((u3.mul u6).mul u16) (by ring))
+      (unit_of_eq u16 ((u6.mul u15).mul (u2.mul u16)) (by ring)) (u2.mul u5) ?_
+  ring
+
+private theorem triI2 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u11 : IsUnit (B₂ - X))
+    (u15 : IsUnit (G - T₂)) (u16 : IsUnit (X * G - T₂ * B₂)) :
+    (2 : ℕ) • (q (G * X) (B₂ * T₂) + q (B₂ * T₂) (G * X)) = 0 := by
+  refine q_inv u2 u6 (u3.mul u6) (u2.mul u5)
+      (unit_of_eq u6 ((u11.neg).mul u6) (by ring))
+      (unit_of_eq (u2.mul u5) ((u16.neg).mul (u2.mul u5)) (by ring))
+      (unit_of_eq u5 ((u15.neg).mul (u6.mul (u2.mul u5))) (by ring)) (u3.mul u6) ?_
+  ring
+
+private theorem triI3 (u0 : IsUnit L) (u4 : IsUnit T₁) (u5 : IsUnit T₂) (u6 : IsUnit X) (u10 : IsUnit (L - X))
+    (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    (2 : ℕ) • (q T₂ T₁ + q T₁ T₂) = 0 := by
+  subst hG
+  refine q_inv u0 u6 u5 u4
+      (unit_of_eq u6 ((u10.neg).mul u6) (by ring))
+      (unit_of_eq u4 ((u18.neg).mul u4) (by ring))
+      (unit_of_eq ((u4.mul u6).mul u12) (((u10.pow 2).mul u16).mul (u6.mul u4)) (by linear_combination (-T₁*X^2*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) u5 ?_
+  ring
+
+private theorem triI4 (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u3 : IsUnit G) (u7 : IsUnit Y) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    (2 : ℕ) • (q G Y + q Y G) = 0 := by
+  subst hG hY
+  refine q_inv u1 u2 u3 u7
+      (unit_of_eq u2 ((u8.neg).mul u2) (by ring))
+      (unit_of_eq (u7.mul u10) (((u8.mul u18).neg).mul u7) (by linear_combination (e^2*(B₁ - B₂)*(T₁ - T₂)*(L*e - X*e + 1)*(B₁*L*T₁ - 2*B₁*T₁*X + B₁*T₂*X - B₂*L*T₂ + B₂*T₁*X)) * he))
+      (unit_of_eq ((u2.mul u7).mul u12) (((u8.pow 2).mul u16).mul (u2.mul u7)) (by linear_combination (-B₂^2*T₂*e^2*(B₁ - B₂)^2*(L*e - X*e + 1)*(B₁*L*T₁ - 2*B₁*T₁*X + B₁*T₂*X - B₂*L*T₂ + B₂*T₁*X)) * he)) u3 ?_
+  ring
+
+private theorem triR0 (u0 : IsUnit L) (u1 : IsUnit B₁) (u4 : IsUnit T₁) (u7 : IsUnit Y) (u9 : IsUnit (B₁ - L))
+    (u16 : IsUnit (X * G - T₂ * B₂)) (u20 : IsUnit (Y - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    q (-(X * G - T₂ * B₂)) (B₁ * T₁) + q (L * Y) (B₁ * T₁) = q (B₁ - L) B₁ + q L B₁ := by
+  subst hG hY
+  refine q_refl (u16.neg) (u1.mul u4) u9 u1
+      (unit_of_eq (u1.mul u4) ((u0.mul u7).mul (u1.mul u4)) (by linear_combination (-B₁*T₁*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he))
+      (unit_of_eq u1 (u0.mul u1) (by ring))
+      (unit_of_eq (u1.mul u4) (((u0.mul u20).neg).mul ((u1.mul u4).mul u1)) (by linear_combination (B₁^2*T₁*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he)) (u1.mul u4) u1 ?_ ?_
+  · linear_combination (-B₁*T₁*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he
+  · ring
+
+private theorem triR1 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u9 : IsUnit (B₁ - L))
+    (u11 : IsUnit (B₂ - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    q (B₁ - L) B₁ + q L B₁ = q (B₂ - X) B₂ + q X B₂ := by
+  refine q_refl u9 u1 u11 u2
+      (unit_of_eq u1 (u0.mul u1) (by ring))
+      (unit_of_eq u2 (u6.mul u2) (by ring))
+      (unit_of_eq (u1.mul u2) ((u12.neg).mul (u1.mul u2)) (by ring)) u1 u2 ?_ ?_
+  · ring
+  · ring
+
+private theorem triR2 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u11 : IsUnit (B₂ - X))
+    (u15 : IsUnit (G - T₂)) (u16 : IsUnit (X * G - T₂ * B₂)) :
+    q (B₂ - X) B₂ + q X B₂ = q (-(X * G - T₂ * B₂)) (B₂ * T₂) + q (G * X) (B₂ * T₂) := by
+  refine q_refl u11 u2 (u16.neg) (u2.mul u5)
+      (unit_of_eq u2 (u6.mul u2) (by ring))
+      (unit_of_eq (u2.mul u5) ((u3.mul u6).mul (u2.mul u5)) (by ring))
+      (unit_of_eq (u2.mul u5) ((u6.mul u15).mul (u2.mul (u2.mul u5))) (by ring)) u2 (u2.mul u5) ?_ ?_
+  · ring
+  · ring
+
+private theorem triI5 (u0 : IsUnit L) (u1 : IsUnit B₁) (u4 : IsUnit T₁) (u7 : IsUnit Y) (u9 : IsUnit (B₁ - L))
+    (u16 : IsUnit (X * G - T₂ * B₂)) (u20 : IsUnit (Y - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    (2 : ℕ) • (q (L * Y) (B₁ * T₁) + q (B₁ * T₁) (L * Y)) = 0 := by
+  subst hG hY
+  refine q_inv u1 u0 (u0.mul u7) (u1.mul u4)
+      (unit_of_eq u0 ((u9.neg).mul u0) (by ring))
+      (unit_of_eq (u1.mul u4) ((u16.neg).mul (u1.mul u4)) (by linear_combination (-B₁*T₁*(B₁*T₁ - B₂*T₂)*(L*e - X*e + 1)) * he))
+      (unit_of_eq u4 ((u20.neg).mul (u0.mul (u1.mul u4))) (by ring)) (u0.mul u7) ?_
+  ring
+
+private theorem triI6 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    (2 : ℕ) • (q (L * B₂ - X * B₁) (B₁ * (L - X)) + q (B₁ * (L - X)) (L * B₂ - X * B₁)) = 0 := by
+  refine q_inv u1 u2 u12 (u1.mul u10)
+      (unit_of_eq u2 ((u8.neg).mul u2) (by ring))
+      (unit_of_eq (u1.mul u10) ((u0.mul u8).mul (u1.mul u10)) (by ring))
+      (unit_of_eq (u2.mul u10) ((u6.mul u8).mul (u2.mul (u1.mul u10))) (by ring)) u12 ?_
+  ring
+
+private theorem triR3 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    q (B₁ * (L - X)) (L * B₂ - X * B₁) + q (-(L * (B₁ - B₂))) (L * B₂ - X * B₁) = q B₁ B₂ + q (-(B₁ - B₂)) B₂ := by
+  refine q_refl (u1.mul u10) u12 u1 u2
+      (unit_of_eq u12 (((u0.mul u8).neg).mul u12) (by ring))
+      (unit_of_eq u2 ((u8.neg).mul u2) (by ring))
+      (unit_of_eq (u2.mul u12) (((u1.mul u6).mul u8).mul (u12.mul u2)) (by ring)) u12 u2 ?_ ?_
+  · ring
+  · ring
+
+private theorem triR4 (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) :
+    q B₁ B₂ + q (-(B₁ - B₂)) B₂ = q (L * B₂ - X * B₁) (B₂ * (L - X)) + q (X * (B₁ - B₂)) (B₂ * (L - X)) := by
+  refine q_refl u1 u2 u12 (u2.mul u10)
+      (unit_of_eq u2 ((u8.neg).mul u2) (by ring))
+      (unit_of_eq (u2.mul u10) ((u6.mul u8).mul (u2.mul u10)) (by ring))
+      (unit_of_eq (u2.mul u10) ((u0.mul u8).mul (u2.mul (u2.mul u10))) (by ring)) u2 (u2.mul u10) ?_ ?_
+  · ring
+  · ring
+
+private theorem triR5 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    q (L * B₂ - X * B₁) (B₂ * (L - X)) + q (X * (B₁ - B₂)) (B₂ * (L - X)) = q (-(X * G - T₂ * B₂)) (B₂ * T₂) + q (G * X) (B₂ * T₂) := by
+  subst hG
+  refine q_refl u12 (u2.mul u10) (u16.neg) (u2.mul u5)
+      (unit_of_eq (u2.mul u10) ((u6.mul u8).mul (u2.mul u10)) (by ring))
+      (unit_of_eq (u2.mul u5) ((u3.mul u6).mul (u2.mul u5)) (by ring))
+      (unit_of_eq ((u2.mul u5).mul (u10.pow 2)) ((((u6.mul u12).mul u18).neg).mul ((u2.mul u10).mul (u2.mul u5))) (by linear_combination (B₂^2*T₂*X*(L - X)*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) (u2.mul u10) (u2.mul u5) ?_ ?_
+  · ring
+  · ring
+
+private theorem triR6 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    q (B₂ * (L - X)) (L * B₂ - X * B₁) + q (-(X * (B₁ - B₂))) (L * B₂ - X * B₁) = q (-((L - X) * (X * G - T₂ * B₂))) (T₂ * (L * B₂ - X * B₁)) + q (-(X * (T₂ - T₁))) (T₂ * (L - X)) := by
+  subst hG
+  refine q_refl (u2.mul u10) u12 ((u10.mul u16).neg) (u5.mul u12)
+      (unit_of_eq u12 (((u6.mul u8).neg).mul u12) (by ring))
+      (unit_of_eq (u5.mul u10) (((u6.mul u18).neg).mul (u5.mul u12)) (by linear_combination (T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq (u5.mul u12) (((u3.mul u6).mul u10).mul (u12.mul (u5.mul u12))) (by ring)) u12 (u5.mul u10) ?_ ?_
+  · ring
+  · linear_combination (T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+
+private theorem triR7 (u2 : IsUnit B₂) (u3 : IsUnit G) (u5 : IsUnit T₂) (u6 : IsUnit X) (u8 : IsUnit (B₁ - B₂))
+    (u10 : IsUnit (L - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁))
+    (he : (L - X) * e - 1 = 0) (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    q (-((L - X) * (X * G - T₂ * B₂))) (T₂ * (L * B₂ - X * B₁)) + q (-(X * (T₂ - T₁))) (T₂ * (L - X)) = q (-(X * G - T₂ * B₂)) (B₂ * T₂) + q (G * X) (B₂ * T₂) := by
+  subst hG
+  refine q_refl ((u10.mul u16).neg) (u5.mul u12) (u16.neg) (u2.mul u5)
+      (unit_of_eq (u5.mul u10) (((u6.mul u18).neg).mul (u5.mul u12)) (by linear_combination (T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq (u2.mul u5) ((u3.mul u6).mul (u2.mul u5)) (by ring))
+      (unit_of_eq ((u2.mul u5).mul u12) ((((u6.mul u8).mul u16).neg).mul ((u5.mul u12).mul (u2.mul u5))) (by ring)) (u5.mul u10) (u2.mul u5) ?_ ?_
+  · linear_combination (T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he
+  · ring
+
+private theorem triI7 (u0 : IsUnit L) (u4 : IsUnit T₁) (u5 : IsUnit T₂) (u6 : IsUnit X) (u10 : IsUnit (L - X))
+    (u12 : IsUnit (L * B₂ - X * B₁)) (u16 : IsUnit (X * G - T₂ * B₂)) (u18 : IsUnit (T₂ - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2) :
+    (2 : ℕ) • (q (-((L - X) * (X * G - T₂ * B₂))) (T₂ * (L * B₂ - X * B₁)) + q (-(T₂ * (L * B₂ - X * B₁))) ((L - X) * (X * G - T₂ * B₂))) = 0 := by
+  subst hG
+  refine q_inv u10 u0 ((u10.mul u16).neg) (u5.mul u12)
+      (unit_of_eq u0 (u6.mul u0) (by ring))
+      (unit_of_eq (u5.mul u10) (((u6.mul u18).neg).mul (u5.mul u12)) (by linear_combination (T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he))
+      (unit_of_eq (u0.mul u5) ((u4.mul u6).mul (u0.mul (u5.mul u12))) (by linear_combination (L*T₂*X*(L*e - X*e + 1)*(B₁*L*T₂ - B₁*T₁*X + B₂*L*T₁ - 2*B₂*L*T₂ + B₂*T₂*X)) * he)) (u10.mul u16) ?_
+  ring
+
+private theorem tri_sum (u0 : IsUnit L) (u1 : IsUnit B₁) (u2 : IsUnit B₂) (u3 : IsUnit G) (u4 : IsUnit T₁) (u5 : IsUnit T₂)
+    (u6 : IsUnit X) (u7 : IsUnit Y) (u8 : IsUnit (B₁ - B₂)) (u9 : IsUnit (B₁ - L)) (u10 : IsUnit (L - X))
+    (u11 : IsUnit (B₂ - X)) (u12 : IsUnit (L * B₂ - X * B₁)) (u14 : IsUnit (X - T₂))
+    (u15 : IsUnit (G - T₂)) (u16 : IsUnit (X * G - T₂ * B₂)) (u17 : IsUnit (L - T₁)) (u18 : IsUnit (T₂ - T₁))
+    (u19 : IsUnit (B₁ - Y)) (u20 : IsUnit (Y - T₁)) (he : (L - X) * e - 1 = 0)
+    (hG : G = (B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X) * e ^ 2)
+    (hY : Y = (B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) * e ^ 2) :
+    (2 : ℕ) • (diagramClass before (outside L B₁ B₂ G T₁ T₂ X Y) - diagramClass after (outside L B₁ B₂ G T₁ T₂ X Y)) = 0 := by
+  have b02 : q (X * B₁) (L * B₂) = q (B₁ * X) (L * B₂) := q_eq (u0.mul u2) (u0.mul u2) (by ring)
+  have b12 : q (T₂ * B₂) (X * G) = q (B₂ * T₂) (G * X) := q_eq (u6.mul u3) (u3.mul u6) (by ring)
+  have a02 : q (Y * B₂) (B₁ * G) = q (B₂ * Y) (B₁ * G) := q_eq (u1.mul u3) (u1.mul u3) (by ring)
+  have a12 : q (T₁ * B₁) (L * Y) = q (B₁ * T₁) (L * Y) := q_eq (u0.mul u7) (u0.mul u7) (by ring)
+  have a22 : q (T₂ * Y) (T₁ * G) = q (T₂ * Y) (G * T₁) := q_eq (u4.mul u3) (u3.mul u4) (by ring)
+  have F0 := triF0 u0 u1 u2 u6 u8 u10 u12
+  have F1 := triF1 u1 u2 u3 u7 u8 u10 u12 u16 u18 he hG hY
+  have F2 := triF2 u0 u4 u5 u6 u10 u12 u16 u18 he hG
+  have F3 := triF3 u3 u4 u5 u7 u8 u10 u12 u18 he hG hY
+  have F4 := triF4 u2 u3 u5 u6 u8 u10 u12 u16 u18 he hG
+  have F5 := triF5 u0 u1 u4 u7 u8 u10 u12 u16 u18 he hG hY
+  have I0 := triI0 u0 u1 u2 u6 u8 u10 u12
+  have I1 := triI1 u2 u3 u5 u6 u11 u15 u16
+  have I2 := triI2 u2 u3 u5 u6 u11 u15 u16
+  have I3 := triI3 u0 u4 u5 u6 u10 u12 u16 u18 he hG
+  have I4 := triI4 u1 u2 u3 u7 u8 u10 u12 u16 u18 he hG hY
+  have R0 := triR0 u0 u1 u4 u7 u9 u16 u20 he hG hY
+  have R1 := triR1 u0 u1 u2 u6 u9 u11 u12
+  have R2 := triR2 u2 u3 u5 u6 u11 u15 u16
+  have I5 := triI5 u0 u1 u4 u7 u9 u16 u20 he hG hY
+  have I6 := triI6 u0 u1 u2 u6 u8 u10 u12
+  have R3 := triR3 u0 u1 u2 u6 u8 u10 u12
+  have R4 := triR4 u0 u1 u2 u6 u8 u10 u12
+  have R5 := triR5 u2 u3 u5 u6 u8 u10 u12 u16 u18 he hG
+  have R6 := triR6 u2 u3 u5 u6 u8 u10 u12 u16 u18 he hG
+  have R7 := triR7 u2 u3 u5 u6 u8 u10 u12 u16 u18 he hG
+  have I7 := triI7 u0 u4 u5 u6 u10 u12 u16 u18 he hG
+  simp only [diagramClass, Fin.sum_univ_three, crossingClass_q]
+  simp [before, after, outside]
+  linear_combination (norm := module) - (2 : ℤ) • F0 + (2 : ℤ) • F1 - (2 : ℤ) • F2 - (2 : ℤ) • F3 - (2 : ℤ) • F4 - (2 : ℤ) • F5 + (1 : ℤ) • I0 + (1 : ℤ) • I1 + (1 : ℤ) • I2 + (1 : ℤ) • I3 - (1 : ℤ) • I4 + (2 : ℤ) • R0 + (2 : ℤ) • R1 + (2 : ℤ) • R2 - (1 : ℤ) • I5 - (1 : ℤ) • I6 + (2 : ℤ) • R3 + (2 : ℤ) • R4 + (2 : ℤ) • R5 - (2 : ℤ) • R6 - (2 : ℤ) • R7 + (1 : ℤ) • I7 + (2 : ℤ) • b02 + (2 : ℤ) • b12 - (2 : ℤ) • a02 - (2 : ℤ) • a12 - (2 : ℤ) • a22
+
+/-- **Third move on the class**, for three crossings of sign `1`: the class is the same before and after, up to `2`. The value
+`G` of the region on the right is given by the equation of the old triangle (`triangle_before`), and `Y` is the value of the
+new one. All values, and the differences at the six crossings, are units. -/
+theorem two_smul_triangle {w : Fin 8 → Fˣ} (hb : Good (R := F) before w) (ha : Good (R := F) after w)
+    (h : (fun r => (w r : F)) = outside L B₁ B₂ G T₁ T₂ X Y)
+    (hG : G * (L - X) ^ 2 = B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X)
+    (hY : Y * (L - X) ^ 2 = B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X) :
+    (2 : ℕ) • diagramClass before (fun r => (w r : F)) = (2 : ℕ) • diagramClass after fun r => (w r : F) := by
+  have e0 : (w 0 : F) = L := congrFun h 0
+  have e1 : (w 1 : F) = B₁ := congrFun h 1
+  have e2 : (w 2 : F) = B₂ := congrFun h 2
+  have e3 : (w 3 : F) = G := congrFun h 3
+  have e4 : (w 4 : F) = T₁ := congrFun h 4
+  have e5 : (w 5 : F) = T₂ := congrFun h 5
+  have e6 : (w 6 : F) = X := congrFun h 6
+  have e7 : (w 7 : F) = Y := congrFun h 7
+  have b0 : IsUnit ((w 1 : F) - w 2) := hb.br 0
+  have b1 : IsUnit ((w 1 : F) - w 0) := hb.bl 0
+  have b2 : IsUnit ((w 0 : F) - w 6) := hb.lt 0
+  have b3 : IsUnit ((w 2 : F) - w 6) := hb.rt 0
+  have b4 : IsUnit ((w 0 : F) * w 2 - w 6 * w 1) := hb.x 0
+  have b6 : IsUnit ((w 6 : F) - w 5) := hb.lt 1
+  have b7 : IsUnit ((w 3 : F) - w 5) := hb.rt 1
+  have b8 : IsUnit ((w 6 : F) * w 3 - w 5 * w 2) := hb.x 1
+  have b9 : IsUnit ((w 0 : F) - w 4) := hb.lt 2
+  have b10 : IsUnit ((w 5 : F) - w 4) := hb.rt 2
+  have a0 : IsUnit ((w 1 : F) - w 7) := ha.lt 0
+  have a1 : IsUnit ((w 7 : F) - w 4) := ha.rt 1
+  rw [e1, e2] at b0
+  rw [e1, e0] at b1
+  rw [e0, e6] at b2
+  rw [e2, e6] at b3
+  rw [e0, e2, e6, e1] at b4
+  rw [e6, e5] at b6
+  rw [e3, e5] at b7
+  rw [e6, e3, e5, e2] at b8
+  rw [e0, e4] at b9
+  rw [e5, e4] at b10
+  rw [e1, e7] at a0
+  rw [e7, e4] at a1
+  obtain ⟨e, he⟩ := b2.exists_right_inv
+  rw [h, ← sub_eq_zero, ← smul_sub]
+  refine tri_sum (e := e) (e0 ▸ (w 0).isUnit) (e1 ▸ (w 1).isUnit) (e2 ▸ (w 2).isUnit) (e3 ▸ (w 3).isUnit) (e4 ▸ (w 4).isUnit)
+    (e5 ▸ (w 5).isUnit) (e6 ▸ (w 6).isUnit) (e7 ▸ (w 7).isUnit) b0 b1 b2 b3 b4 b6 b7 b8 b9 b10 a0 a1 (by linear_combination he)
+    (by linear_combination e ^ 2 * hG - G * ((L - X) * e + 1) * he) (by linear_combination e ^ 2 * hY - Y * ((L - X) * e + 1) * he)
+
+end Triangle
+
+end
+
+end QOU.Archimedean.DiagramBlochClass
