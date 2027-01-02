@@ -1,14 +1,14 @@
 # Repair of two result pages, and a neutral name for the pair T(2,9), T(3,5)
 
-2027-01-02. Draft texts for the owner. **No page is changed by this file.** Every BEFORE below was checked by script to occur exactly once on main `0a848dacf9d9`.
+2027-01-02. Draft texts for the owner. **No page is changed by this file.** Every BEFORE below was checked by script to occur exactly once on main `5bef3448762b`.
 
-**Why.** The owner decided on 2027-01-02, as relayed by swarm manager #2, that T(3,5) is called the vertex of beta decay, an assumption, and not a carrier. Draft #22956 applies this to 25 pages. Three things were left, and three more were found on the way (sections 5 to 7):
+**Why.** The owner decided on 2027-01-02, as relayed by swarm manager #2, that T(3,5) is called the vertex of beta decay, an assumption, and not a carrier. #22956 applied this to 25 pages and has landed. Three things were left, and four more were found on the way (sections 5 to 8):
 
 1. Two result pages still say "mediator" and "mediated". An independent reader compared both with Lean and gave both "warn", for older faults.
 2. The name "force-carrier pair" for T(2,9), T(3,5) still calls T(3,5) a carrier.
 3. Row 1 of the table of the 26 parameters calls the same pair the carriers of a U(1).
 
-No number, formula or named choice changes in any part. #22956 does not depend on this file: what the two pages say is out of date, but it contradicts no formula or result on the 25 pages.
+No number, formula or named choice changes in any part.
 
 ## 1. `tau-leptonic-universality`
 
@@ -331,7 +331,7 @@ so the two knots are told apart
 | `th229-coupled-drift-ratios` | `` \| Bare force-carrier $\alpha `` | `` \| Bare $\alpha `` | the bare formula |
 | `electroweak-higgs-torus-link-triplet-table1-data` | `` \| Force-carrier sector \| `` | `` \| Torus knots or links used \| `` | EM column: crossing numbers. EW column: the links, which stay the carriers |
 | `electroweak-triplet-far-commuting-minimal-proof` | `` the force-carrier saturation $\{T(2,9) `` | `` the genus-four pair $\{T(2,9) `` | genus only |
-| `chern-simons-as-knot-invariant` | `` on a force-carrier knot configuration `` | `` on a configuration of torus knots `` | Chern–Simons invariants; item 3 is changed in #22956 |
+| `chern-simons-as-knot-invariant` | `` on a force-carrier knot configuration `` | `` on a configuration of torus knots `` | Chern–Simons invariants; item 3 was changed in #22956 |
 | `force-carrier-intertwining-correspondence` | `` On four strands a torus-knot force carrier does not select one Wedderburn channel `` | `` On four strands neither knot of the genus-four pair selects one Wedderburn channel `` | characters |
 | `force-carrier-intertwining-correspondence` | `` every block is met by both carriers `` | `` every block is met by both knots `` | characters |
 | `force-carrier-intertwining-correspondence` | `` singled out by the carrier's characters `` | `` singled out by the characters of the knot `` | characters |
@@ -354,7 +354,7 @@ so the two knots are told apart
 | `electroweak-higgs-torus-link-triplet-table1-data.ts` | `` between electromagnetic and electroweak–Higgs force-carrier sectors `` | `` between the electromagnetic and the electroweak–Higgs formulas `` |
 | `force-carrier-intertwining-correspondence.ts` | `` The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet `` | `` The genus-four pair $T_{2,9}$, $T_{3,5}$ on four strands meets `` |
 
-`fine-structure-data` is not in the table: #22956 already changes it to "the two torus knots of genus 4".
+`fine-structure-data` is not in the table: #22956 already changed it to "the two torus knots of genus 4".
 
 Comments and author notes in `.ts` files and the tags keep the old words; they are not printed.
 
@@ -408,7 +408,6 @@ The other two say nothing about 9 and 10. Together they do not force the denomin
 
 The sentence "The lower crossing number dominates gauge boson exchange" has no reason on the page or in its references, and the rest does not use it. It goes.
 
-The third text below is written against main. #22956 changes two other phrases of the same paragraph. The AFTER holds in either case.
 
 
 **`meqou-empirics/predicted-spectra/force-carrier-spectral-interpretation.md`**
@@ -455,7 +454,7 @@ Once these choices are made, the denominator has no adjustable number apart from
 BEFORE
 
 ```markdown
-The lower crossing number dominates gauge boson exchange. The assignment pairs $T_{2,9}$ to the strong force and $T_{3,5}$ to the weak force. This labelling does not affect the product $[9]_q \cdot [10]_q$. It identifies which torus knot mediates which sector.
+The lower crossing number dominates gauge boson exchange. The assignment pairs $T_{2,9}$ to the strong force and $T_{3,5}$ to the weak vertex. This labelling does not affect the product $[9]_q \cdot [10]_q$. It identifies which torus knot is read in which sector.
 ```
 
 AFTER
@@ -639,13 +638,43 @@ AFTER
 ```
 
 
-## 8. Later, a question for Lean
+## 8. `intro-particles-as-knots`
+
+The page says that the lifting obstructions "force g ≥ 1". Step 4 of `chi-minus-six-chain` says that they exclude only g = 1. **The chain is right.** On the unit tangent bundle the obstruction to an n-th root is `2 − 2g` modulo n. For the torus it is 0 at every n. For the sphere it is 2, which is not zero for every n ≥ 3. So the sphere is not excluded, and the torus is, which is the opposite of what the page suggests. The page also gives the Descartes condition without saying that it is a choice. Its definition contains the words "genus four".
+
+
+**`meqou-foundations/introduction/intro-particles-as-knots.md`**
+
+1. 
+
+BEFORE
+
+```markdown
+The lifting obstructions of the
+foundational chapters force $g \geq 1$; the *:refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition}*
+$\chi = -6$ fixes $g = 4$.
+```
+
+AFTER
+
+```markdown
+The axioms leave $g$ free: asking for a
+nonzero lifting obstruction excludes only $g = 1$
+([steps 4 and 5 of the chain](#meqou-geometry-and-mass:ex:chi-minus-six-derivation)).
+The *:refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition}*
+$\chi = -6$, which is a choice, fixes $g = 4$.
+```
+
+
+The similar sentence in `intro-key-results` ("proved modulo Archimedean condition") has a draft of its own in `docs/audits/2027-01-02-genus-from-the-braid-clock.md`, section 7, in #22783. The two drafts agree: the genus is free under the axioms, and choices fix it.
+
+## 9. Later, a question for Lean
 
 The theorem `muon_linkSum` in `QOU/Observations/RingMassLinkingThreeStrand.lean` still calls `(σ₁σ₂⁻¹)²` the muon. `def:lepton` has another word, and a second theorem of the same name, in `QOU/StandardModel/LeptonNumberBraidLevel.lean`, has the right one. No text is proposed here.
 
 Lean names and comments still call the pair carriers in several files, for example `f36_carrier_pair_from_genus_four`, `CarrierSurfaceZeroMode` and `AlphaEmBlochCatalanConditionalDischarge`. They are left as they are.
 
-## 9. Literature
+## 10. Literature
 
 Nothing here is a new result. The phase-space factor `f` is the textbook factor of a decay into three bodies, two of them massless, and the page already takes it as an input. No citation is added, because no source was opened for this note. The genus formula for torus knots is the one already cited on the classification page.
 
