@@ -2,7 +2,7 @@
 
 **Date:** 2027-01-02. **Beans:** qou-v0gn, qou-cojh, qou-o16c.
 **Lean:** `QOU/Nuclear/PackedHopBound.lean`, `QOU/Nuclear/PackedNoFermiLadder.lean` (any ordered commutative ring; no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`).
-No page, number, scorecard row or named choice changes. No measured value is used.
+One sentence is added to `def:pauli-ladder-fermi-spacing` (owner card tap 2027-01-02 14:28:31Z). No number, scorecard row or named choice changes. No measured value is used.
 
 ## Question
 

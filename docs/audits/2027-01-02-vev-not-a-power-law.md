@@ -2,7 +2,7 @@
 
 **Date:** 2027-01-02. **Bean:** qou-5lib.
 **Lean:** `QOU/Observations/VevNoPowerLaw.lean` (ordered commutative ring; no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`).
-No page, number, scorecard row or named choice changes. No measured value is used in the proof.
+One paragraph is added to a remark. No number, scorecard row or named choice changes. No measured value is used in the proof.
 
 ## Question
 
@@ -35,7 +35,6 @@ This is about every pair, not only 40 and 90.
 
 `depth_exists_unique` shows that every prefactor has one fitting depth, so the fit is no evidence. The length spectrum of Bring's surface does not supply 40 (bean note of 2026-12-07). The action of `S₅` on the Hecke algebra does not single out 120. Nothing here is claimed as new mathematics.
 
-## Sentences proposed for two pages (not applied)
+## Page
 
-- `rem:n-v-leading-order-derivation`: "**Not a law in $q$.** In units of the electron mass, the muon and the proton grow without bound as $q$ comes down to $1$, by the lepton relation and the proton relation, and a form $c\,q^n$ does not. If $v$ is at least the proton mass for $q$ near $1$, no prefactor and depth give $v/m_e$ for every $q$. The closed form can hold at single values of $q$ only."
-- `def:pauli-ladder-fermi-spacing`: "The gas is not a consequence of nucleons that move on the sites one to a site. If sharing a site costs at least $72$ times the hop, the energies of such nucleons cannot follow the ladder with this spacing." (from `2027-01-02-packed-sites-no-fermi-ladder.md`)
+`rem:n-v-leading-order-derivation` has a paragraph that says this (owner card tap 2027-01-02 14:28:31Z).
