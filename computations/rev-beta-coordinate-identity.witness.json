@@ -183,14 +183,21 @@
   ],
   "checks_passed": 7,
   "checks_total": 7,
-  "computedAt": "2026-12-22T19:02:01.366620+00:00",
+  "commitSha": "99330bb91c20e196c9a674158b0beebea1184e13",
+  "computedAt": "2027-01-02T16:36:39.683851+00:00",
   "dps": 50,
+  "durationMs": 0,
+  "engine": "python",
   "identity": "R_lambda = sum_i F(beta_i) - sum_{i<j} eps_(beta_i-beta_j) - F(n); H = sum_i beta_i(beta_i+1)/2 - sum_{i<j}(beta_i-beta_j); n = sum_i beta_i - l(l-1)/2",
   "pair_deficit_C_minus_A": "2.568027994359277855909882",
   "pair_deficit_pct_of_C": "41.611719",
   "probe": "rev_beta_coordinate_identity_probe",
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0_anchor": "physical_proton",
+  "scriptCommitSha": "99330bb91c20e196c9a674158b0beebea1184e13",
+  "scriptFile": "rev_beta_coordinate_identity_probe.py",
+  "scriptHash": "785eec7f5fd7",
   "staircase_scaling": [
     {
       "R_plus_Fn_over_k": "2.52641959459",
@@ -235,9 +242,5 @@
       "pair_over_k": "2.51597745504"
     }
   ],
-  "status": "identity exact and new; sharpness of the 3/4 exponent remains OPEN",
-  "engine": "python",
-  "scriptFile": "rev_beta_coordinate_identity_probe.py",
-  "scriptHash": "e3bc57d6b0b6",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "status": "identity exact and new; sharpness of the 3/4 exponent remains OPEN"
 }

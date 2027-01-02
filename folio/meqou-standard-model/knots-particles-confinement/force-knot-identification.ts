@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:force-knot-identification",
   title:
-    "Force carriers from the involutive structure and saturating generators",
+    "Forces and the weak vertex, from the involutive structure and the saturating generators",
   interprets: "meqou-geometry-and-mass:prop:torus-knot-generators",
   tags: [
     "force",
@@ -17,8 +17,9 @@ export default remark({
     "coulomb",
     "symplectic",
   ],
-  uses: ["rem:torus-knot-prime-powers", "meqou-foundations:def:reeb-time-loop"],
+  uses: ["rem:torus-knot-prime-powers", "meqou-foundations:def:reeb-time-loop", "def:beta-decay-skein", "ident:electroweak-higgs-torus-link-triplet"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager. On \"Knot T(3,5): correct the roughly 12 pages that call it the weak force or boson, so that they call it the vertex of the weak interaction (an assumption), with W, Z and Higgs as the links T(2,4), T(2,6), T(2,8)?\": \"Yes, correct them (Recommended)\". On \"Which vertex is the knot T(3,5) in the book?\": \"Beta decay (Recommended)\". The passage that gave W and Z their mass from T(3,5) is left out. Former wording: \"Unlike the massless $T_{2,9}$, $T_{3,5}$ gives nonzero mass to the weak bosons. Its hyperbolic volume is zero, but its $10$ crossings generate crossing energy via the mass formula. The $10$ crossings of $T_{3,5}$ do not cancel. This yields the massive $W$ and $Z$. This too is a model statement without derivation: the crossing energy of $T_{3,5}$ is not computed here, and no $W$ or $Z$ mass is derived from it.\". The strong-force passage now says three turns of T(2,9) over the trefoil instead of three strands, since T(2,9) has two strands. Faults listed in docs/audits/2027-01-02-torus-knot-operators.md, sections 6 and 7." },
     {
       kind: "note",
       date: "2026-11-15",

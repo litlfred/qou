@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wolf-gray1968",
+  "type": "article-journal",
+  "title": "Homogeneous spaces defined by Lie group automorphisms. I",
+  "author": [
+    {
+      "family": "Wolf",
+      "given": "Joseph A."
+    },
+    {
+      "family": "Gray",
+      "given": "Alfred"
+    }
+  ],
+  "container-title": "Journal of Differential Geometry",
+  "volume": "2",
+  "issue": "1",
+  "page": "77-114",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "DOI": "10.4310/jdg/1214501139",
+  "URL": "https://doi.org/10.4310/jdg/1214501139",
+  "note": "Title and DOI from the Project Euclid record; pages from standard bibliographies. Part II follows in the same volume, pages 115-159. Classification of the 3-symmetric spaces."
+}
