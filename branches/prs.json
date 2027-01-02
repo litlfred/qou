@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:02:12Z",
- "generatedBy": "preview-index.yml run 53314337274",
+ "generatedAt": "2027-01-02T15:05:31Z",
+ "generatedBy": "preview-index.yml run 53314595267",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,29 +60,101 @@
  },
  "prs": [
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "ready",
-   "labels": [],
-   "head": "776c6b445b7d871610408ddf89e6ba220ec4abac",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T15:01:37Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
    "number": 22908,
    "title": "Note: a Koszul bicomplex for light and matter (option K)",
    "stage": "draft",
    "labels": [],
-   "head": "1e370898593992eab3489bf5ec6ba601d7a14bee",
+   "head": "090100e9b1ca52c15f64e9a87e915d5aecd81783",
    "branch": "claude/light-matter-koszul-2027-01-02",
-   "updatedAt": "2027-01-02T15:01:26Z",
+   "updatedAt": "2027-01-02T15:04:53Z",
    "createdAt": "2027-01-02T15:01:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22911,
+   "title": "The fewest crossings make every bond neutral",
+   "stage": "ready",
+   "labels": [],
+   "head": "015e60c9975ff044f3bbf351ef321b2dda5b7a7b",
+   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
+   "updatedAt": "2027-01-02T15:04:50Z",
+   "createdAt": "2027-01-02T15:04:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22864,
+   "title": "Foundations: a probe around a whole body does not see its inside",
+   "stage": "draft",
+   "labels": [],
+   "head": "46dfea1bc0b98e8d1d76abd002cc7ba2b6c939d9",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T15:04:24Z",
+   "createdAt": "2027-01-02T12:14:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22910,
+   "title": "The cosimplicial crossed groupoid is proved for gerbes given on a cover",
+   "stage": "ready",
+   "labels": [],
+   "head": "d1f273bc86b41f4f475130c8e4da4493691f2d8f",
+   "branch": "claude/cosimplicial-gerbes-2027-01-02",
+   "updatedAt": "2027-01-02T15:03:42Z",
+   "createdAt": "2027-01-02T15:03:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22896,
+   "title": "Notes and Lean: duration of a meeting, strength at a length, Bohr's atom",
+   "stage": "draft",
+   "labels": [],
+   "head": "e289fbf5269c01aa2382e2ce5198f7f4c19999e0",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T15:03:05Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22895,
+   "title": "The port cap becomes a definition; rows that use it name it",
+   "stage": "ready",
+   "labels": [],
+   "head": "95c53207dba8c3c829a29feaead1eb11cc6ebf56",
+   "branch": "claude/port-cap-definition-2027-01-02",
+   "updatedAt": "2027-01-02T15:02:26Z",
+   "createdAt": "2027-01-02T14:40:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22906,
+   "title": "Few-body nuclei move to the speculations (eighth cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b78b61774002a12d779fca4436aa4450f00e156e",
+   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
+   "updatedAt": "2027-01-02T15:02:08Z",
+   "createdAt": "2027-01-02T15:00:59Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -114,18 +186,6 @@
    "thread": {}
   },
   {
-   "number": 22906,
-   "title": "Few-body nuclei move to the speculations (eighth cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "fe79a6f6aa8f5f105fcdeae07d5e2fe399dae4cc",
-   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
-   "updatedAt": "2027-01-02T15:00:59Z",
-   "createdAt": "2027-01-02T15:00:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22905,
    "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
    "stage": "draft",
@@ -148,36 +208,6 @@
    "createdAt": "2027-01-02T14:56:52Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22896,
-   "title": "Notes and Lean: the duration of a meeting is free; the strength at a length",
-   "stage": "draft",
-   "labels": [],
-   "head": "b84d6f05a8cde7236a20788126c6cd33d24a2132",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T14:58:05Z",
-   "createdAt": "2027-01-02T14:41:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22895,
-   "title": "The port cap becomes a definition; rows that use it name it",
-   "stage": "ready",
-   "labels": [],
-   "head": "95c53207dba8c3c829a29feaead1eb11cc6ebf56",
-   "branch": "claude/port-cap-definition-2027-01-02",
-   "updatedAt": "2027-01-02T14:58:04Z",
-   "createdAt": "2027-01-02T14:40:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
   },
   {
    "number": 22776,
@@ -246,21 +276,6 @@
    "createdAt": "2027-01-02T12:26:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22864,
-   "title": "Foundations: a probe around a whole body does not see its inside",
-   "stage": "draft",
-   "labels": [],
-   "head": "f446425fb0e0d8fabbc9d68dd8aed9152665c5a3",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T14:45:58Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22783,
