@@ -30,7 +30,6 @@ export default prose({
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
-    "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
     "meqou-foundations:prop:levi-grading-fermat-cubic",
