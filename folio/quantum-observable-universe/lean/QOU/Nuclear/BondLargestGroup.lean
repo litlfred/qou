@@ -16,7 +16,8 @@ one two-state strand for each nucleon and the lowest total spin.
 * `fcc_cliqueFree`, `fcc_triangle_extends`: in the face-centred cubic lattice at most four sites are
   all neighbours of each other, and every triangle lies in such a set of four. So in the full lattice
   the group is a tetrahedron, and never an octahedron.
-* `bond_share_fcc`: the rule on any finite or infinite set of lattice sites.
+* `bond_share_fcc`: the rule on any finite or infinite set of lattice sites. `bond_largest_group`:
+  these statements together.
 
 What is not derived: the rule itself. No measured value enters.
 -/
@@ -160,6 +161,18 @@ theorem bond_share_fcc {K : Type*} [CommRing K] (A : Set (ℤ × ℤ × ℤ)) {u
   have h5 : (fcc.induce A).CliqueFree 5 :=
     fcc_cliqueFree.comap ⟨(SimpleGraph.Embedding.induce A).toCopy⟩
   exact ⟨exists_group h5 huv, fun S s hS hs => share_of_group h5 huv hS hs⟩
+
+/-- **The rule in one statement**: the share on any set of lattice sites, at most four sites that are
+all neighbours of each other, and every triangle in a set of four. -/
+theorem bond_largest_group {K : Type*} [CommRing K] (A : Set (ℤ × ℤ × ℤ)) :
+    (∀ u v : A, (fcc.induce A).Adj u v → (∃ S, IsGroup (fcc.induce A) u v S) ∧
+      ∀ (S : Finset A) (s : K), IsGroup (fcc.induce A) u v S → IsShare S.card (S.card % 2) s →
+        ((∃ w, (fcc.induce A).Adj w u ∧ (fcc.induce A).Adj w v) → 2 * s = 1) ∧
+        ((¬ ∃ w, (fcc.induce A).Adj w u ∧ (fcc.induce A).Adj w v) → s = 1)) ∧
+      fcc.CliqueFree 5 ∧
+      ∀ v ∈ fccNN, (∃ w ∈ fccNN, w - v ∈ fccNN) ∧
+        ∀ w ∈ fccNN, w - v ∈ fccNN → ∃ x ∈ fccNN, x - v ∈ fccNN ∧ x - w ∈ fccNN :=
+  ⟨fun _ _ h => bond_share_fcc A h, fcc_cliqueFree, fcc_triangle_extends⟩
 
 end Fcc
 

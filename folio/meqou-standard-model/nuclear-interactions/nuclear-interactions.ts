@@ -297,6 +297,8 @@ export default chapter({
         "bond-factor-tree-vs-cycle-proof",
         "bond-share-closed-strands",
         "bond-share-closed-strands-proof",
+        "bond-share-largest-group",
+        "bond-share-largest-group-proof",
         "bonded-tree-trace",
         "bonded-tree-trace-proof",
         "closed-bond-cycle-negative-trace",
