@@ -1,6 +1,6 @@
 # Is 9 the top level of a finite quantum sphere?
 
-Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text, no measured value.
+Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text. The electron mass is used in one remark in section 5; otherwise no measured value.
 It continues `2027-01-02-the-loop-as-spectral-operator.md`. Idea from the swarm manager.
 
 A body of n weak strands in the symmetric state has n + 1 states, V_n. Its operators End(V_n) split into the levels 0, 1, ..., n, each once. This is a finite quantum sphere, and its top level is n. With 10 states the top level would be 9.

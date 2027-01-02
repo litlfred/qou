@@ -19,3 +19,8 @@ print('by sectors: triangle [3], tips to triangle [2][3], tip to tip 1; nine edg
 v = sp.symbols('v'); s = sp.solve(q*(1-v)-v/q, v)[0]; C = sp.cancel(3*q*(1-s)); assert sp.cancel(C-3/nb(2)) == 0
 t = sp.cancel(1/(C*(C+1))); assert sp.cancel(t-nb(2)**2/(3*(3+nb(2)))) == 0 and sp.cancel(t*nb(9)*nb(10)-1) != 0
 print('conductance 3/[2] before and 1 + 3/[2] after the tenth edge; no [9], no [10]')
+def edges(d, e): return [p for p in itertools.combinations(range(d+e), 2) if p[1] >= d]
+for d, e in ((1, 2), (2, 1), (2, 2), (1, 3), (2, 3)):
+    E = edges(d, e); deg = sorted(sum(1 for f in E if f != g and set(f) & set(g)) for g in E)
+    print(f'd={d} e={e}: {len(E)} edges, neighbours of each {deg}:', 'a line' if deg == [1, 1]+[2]*(len(E)-2) else 'not a line')
+print('three edges:', [(d, e) for d in range(9) for e in range(9) if e*(e-1)//2+d*e == 3])

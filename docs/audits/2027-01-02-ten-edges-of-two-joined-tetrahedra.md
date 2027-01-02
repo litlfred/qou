@@ -38,14 +38,14 @@ The tenth edge joins the two tips. In the letters it is V V. It carries no colou
 
 *T1.* In the book the figure is there with its move (`bipyramid-pachner-stiffening`), and the letters are there (axiom S1). I found no page that puts W on the triangle and V on the tips (text search). It would be a new identification. In the generation remark (`tetrahedral-generation-rays-scope`) the corners carry something else, the generations.
 
-*T3.* Pairs of five equal strands count as [5][4]/[2] = [7] + [3]. By sectors the nine edges count as [3]([2] + 1) and the tenth as 1. None of these is [9] or [10]. The edges are permuted by the five corners (S_5) only, and not freely among themselves. So they are not ten equal strands.
+*T3.* Pairs of five equal strands count as [5][4]/[2] = [7] + [3]. By sectors the nine edges count as [3]([2] + 1) and the tenth as 1. None of these is [9] or [10]. The edges are permuted only through the corners: by S_3 x S_2 before the move and by S_5 after it, and not freely among themselves. So they are not ten equal strands.
 
 *T4.* The book gives this move three weights, and none is 1/([9][10]):
 
 | Page | What the tenth edge does |
 |---|---|
 | `bipyramid-pachner-stiffening` | the conductance from tip to tip goes from 3/[2] to 1 + 3/[2] |
-| `quantum-six-j-identities`, item 1 | the colour x of the tenth edge is summed, with weight (-1)^x [x+1] |
+| `quantum-six-j-identities`, item 1 | the colour x of the tenth edge is summed, with weight (-1)^x [x+1] and the theta weights of its three faces |
 | `pachner-pentagon-borromean` | the move is the pentagon identity, and the value of the body **does not change** |
 
 The last row is the strongest objection. The state sum is built so that the tenth edge has no effect. A coupling that is the weight of this move would have to come from something that is not invariant, such as the conductance.

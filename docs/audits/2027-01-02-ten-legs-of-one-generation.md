@@ -22,7 +22,7 @@ The rules were committed in e880e38d42.
 ## 2. Answer
 
 **Selected. The plain number 10 follows from the axioms of the Standard Model. The q-number [10] does not.**
-E1 holds in part, E2 holds as a count. E3, E4 and E5 fail. E6 holds.
+E1 holds in part. E2 holds for the 10 legs, and not for the 90. E3, E4 and E5 fail. E6 holds.
 
 | Count | General | d = 2, e = 3 |
 |---|---|---|
@@ -35,6 +35,7 @@ So to the owner's question "can we derive it from the general model?": **the for
 
 - **E1.** The exterior algebra on the letters of W_x + V_y is axiom S1 (`def:standard-model`), one generation. In the general model it is not forced. With it, no new number enters: n = d + e.
 - **E2.** One leg maps a generation to its dual, since it changes even to odd. So an operator on one generation needs an even number of legs, and two is the least. The charge is a sum of two-leg operators (exact). All 32 states are used, leptons too. Copies of the generation change nothing. No quark is counted inside a body, so the confinement argument does not apply.
+- **The 90 is a choice.** Two different legs anticommute up to a number. So (a, b) and (b, a) give the same operator, up to sign and a number. There are 45 two-leg operators, and counting ordered pairs is a choice.
 - **E6.** Pairs of letters, n(n-1)/2, are the *states* with two letters. Legs are *operators*. The photon is an operator, so the legs are the fitting count. The two numbers agree only at n = 5 (by hand: n - 1 = 4).
 
 ## 4. What fails

@@ -81,3 +81,12 @@ ix = [B.index(v) for v in (one(3), e0, e1, e01, e10)]; G = sp.Matrix(5, 5, lambd
 P = sp.Matrix([[1, q, q, 1, 1], [0, -1, 0, -1/q, -q], [0, 0, -1, -q, -1/q], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]])
 I = (P.T*G*P).inv().applyfunc(lambda v: sp.factor(sp.cancel(v*nb(3, q)*nb(4, q))))
 print('photon basis 1, s0, s1, s0s1^-1, s1s0^-1: inverse form times [3][4] ='); [print('  ', list(I.row(i))) for i in range(5)]
+# the order of the word matters from n = 4 on
+from itertools import permutations
+for n in (4, 5):
+    Q = F(2); B = basis(n); x = solve([[(Q+1/Q)**expo(a, b) for b in B] for a in B], [1]+[0]*(len(B)-1)); u = F((-1)**(n-1))/(nb(n, Q)*nb(n+1, Q)); R = {}
+    for p in permutations(range(n-1)):
+        w = one(n)
+        for i in p: w = mul(w, gen(n, i))[0]
+        R.setdefault(x[B.index(w)]/u, []).append(p)
+    print(f'n={n}, q=2: entry for each order of the word, over the one in line order:', {str(k): v[0] for k, v in R.items()}); assert set(R[1]) == {tuple(range(n-1)), tuple(reversed(range(n-1)))}
