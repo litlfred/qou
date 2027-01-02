@@ -143,5 +143,12 @@
    "ratio_pn_np": "1",
    "symmetric": true
   }
- ]
+ ],
+ "scriptHash": "1c3c4dcbc018",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:18.446185+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

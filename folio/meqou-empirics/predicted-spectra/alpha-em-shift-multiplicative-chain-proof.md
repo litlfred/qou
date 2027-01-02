@@ -1,6 +1,6 @@
 The identity composes two named identities:
 
-1. [Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$](#meqou-standard-model:prop:em-coupling-projection) establishes the bare combinatorial form:
+1. [The bare electromagnetic coupling and the torus knots of genus $4$](#meqou-standard-model:prop:em-coupling-projection) takes the bare combinatorial form:
 
    $$
      \alpha_{EM}^{-1} \;=\; q \cdot [9]_q \cdot [10]_q.

@@ -8,6 +8,13 @@ Index convention: their sigma_1, sigma_2 = our sigma_0, sigma_1.
 A word is a tuple of (i, e) with i in {1, 2} and e = +1 or -1.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import hashlib
 import itertools
@@ -292,7 +299,7 @@ def main():
     out["scriptHash"] = hashlib.sha256(src).hexdigest()[:12]
     path = os.path.join(HERE, "chirality-psl2z.witness.json")
     with open(path, "w") as f:
-        json.dump(out, f, indent=2, default=str)
+        json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), f, indent=2, default=str)
     print(json.dumps(out, indent=1, default=str))
 
 if __name__ == "__main__":

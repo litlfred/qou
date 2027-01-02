@@ -1,13 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
 /**
  * Hypothesis behind the Conditional heavy-quark and down-sector mass entries of the
  * Standard Model ledger (rows 25 and 26). Owner rule 2026-12-04: every Conditional
  * result names a paper conjecture and a Lean class with no instance.
  */
-export default conjecture({
-  label: "conj:heavy-quark-yukawa-boundary-locks",
-  title: "Heavy-quark Yukawa boundary locks at the chiral thresholds",
+export default definition({
+  label: "def:heavy-quark-yukawa-boundary-locks",
+  renamedFrom: ["conj:heavy-quark-yukawa-boundary-locks"],
+  title: "Heavy-quark Yukawa boundary locks at the chiral thresholds (a choice of the model)",
   lean: {
     ref: "qou:QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks",
   },
@@ -19,6 +20,7 @@ export default conjecture({
   ],
   tags: ["standard-model", "quarks", "yukawa-couplings", "georgi-jarlskog"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:58:10Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM7JzzSiLBbxMncwHE6CeKjZ), option \"Yes, both, one PR each\", applying the one-rule ruling of 2027-01-01. Was conj:heavy-quark-yukawa-boundary-locks. The q-Clebsch value and its sign are already derived from the quantum-trace reading (rem:heavy-quark-q-clebsch-quantum-trace), and the q = 1 consequences are proved (prop:heavy-quark-pendleton-ross-georgi-jarlskog). What is left is chosen: the texture, the three boundaries, and the integers k_R and k (the window is a fit, F19). S0 to S2 carry no Yukawa couplings. So the block is a definition; the quark-mass rows were already Selected. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-quark-mass/ (fb9b26667c). Bean qou-8jld. No number changes." },
     {
       kind: "status",
       date: "2026-12-18",

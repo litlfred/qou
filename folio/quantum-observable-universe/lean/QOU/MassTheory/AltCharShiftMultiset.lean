@@ -99,7 +99,7 @@ open QOU.Mass.GammaGammaWordSelection
 /-- **Re-assigning generators does not move the alternating character.**
 `altChar` reads `Crossing.pos` and never `Crossing.gen`, so any relabelling
 `f : ℕ → ℕ` of the Artin indices leaves it fixed. -/
-theorem altChar_regen {R : Type*} [Field R] (q : R) (f : ℕ → ℕ) (w : Word) :
+theorem altChar_regen {R : Type*} [CommRing R] (q : R) (f : ℕ → ℕ) (w : Word) :
     altChar q (w.map fun c => ⟨f c.gen, c.pos⟩) = altChar q w := by
   simp [altChar, List.map_map, Function.comp_def]
 
@@ -357,38 +357,34 @@ the unit `2` is automatic, so the statements below are the original ones. -/
 
 section FieldForms
 
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R]
 
-theorem letterChar_uu_field (q : R) : letterChar q .uu = -q⁻¹ := by
-  simp [letterChar, Ring.inverse_eq_inv]
+theorem letterChar_uu_field (q : R) : letterChar q .uu = -Ring.inverse q := rfl
 
-theorem letterChar_ud_field (q : R) : letterChar q .ud = -(q ^ 2 + 1) / (2 * q) := by
-  simp only [letterChar, Ring.inverse_eq_inv, div_eq_mul_inv]
+theorem letterChar_ud_field (q : R) :
+    letterChar q .ud = -(q ^ 2 + 1) * Ring.inverse (2 * q) := rfl
 
-theorem letterChar_eq_shift {q : R} (hq : q ≠ 0) :
-    letterChar q .uu = -q⁻¹ + 0 ∧
-    letterChar q .ud = -q⁻¹ + -(q - q⁻¹) / 2 ∧
-    letterChar q .dd = -q⁻¹ + -(q - q⁻¹) := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-    letterChar_eq_shiftR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
+theorem letterChar_eq_shift {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    letterChar q .uu = -Ring.inverse q + 0 ∧
+    letterChar q .ud = -Ring.inverse q + -(q - Ring.inverse q) * Ring.inverse 2 ∧
+    letterChar q .dd = -Ring.inverse q + -(q - Ring.inverse q) :=
+  letterChar_eq_shiftR hq h2
 
 /-- One γγ vertex, as a pair of shifted letters: `(−q⁻¹)(−q) = 1`. -/
-theorem uu_mul_dd {q : R} (hq : q ≠ 0) :
+theorem uu_mul_dd {q : R} (hq : IsUnit q) :
     letterChar q .uu * letterChar q .dd = 1 :=
-  uu_mul_ddR (isUnit_iff_ne_zero.mpr hq)
+  uu_mul_ddR hq
 
-theorem core_char {q : R} (hq : q ≠ 0) : wordChar q core = 1 :=
-  core_charR (isUnit_iff_ne_zero.mpr hq)
+theorem core_char {q : R} (hq : IsUnit q) : wordChar q core = 1 :=
+  core_charR hq
 
-theorem protonWord_char {q : R} (hq : q ≠ 0) :
-    wordChar q protonWord = -(q ^ 2 + 1) ^ 2 / (4 * q ^ 5) := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-    protonWord_charR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
+theorem protonWord_char {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    wordChar q protonWord = -(q ^ 2 + 1) ^ 2 * Ring.inverse (4 * q ^ 5) :=
+  protonWord_charR hq h2
 
-theorem neutronWord_char {q : R} (hq : q ≠ 0) :
-    wordChar q neutronWord = -(q ^ 2 + 1) ^ 2 / (4 * q ^ 3) := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-    neutronWord_charR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
+theorem neutronWord_char {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    wordChar q neutronWord = -(q ^ 2 + 1) ^ 2 * Ring.inverse (4 * q ^ 3) :=
+  neutronWord_charR hq h2
 
 end FieldForms
 
@@ -417,16 +413,16 @@ theorem ud_mul_ne_one (hq : 0 < q) (hq1 : q ≠ 1) (l : Letter) :
   have e := mul_inv_cancel₀ hq0
   cases l
   · intro hcon
-    simp only [letterChar_ud_field, letterChar_uu_field, div_eq_mul_inv, mul_inv] at hcon
+    simp only [letterChar_ud_field, letterChar_uu_field, Ring.inverse_eq_inv', mul_inv] at hcon
     exact hs (by linear_combination (-2 * q ^ 2) * hcon + (q ^ 2 + 1) * (q * q⁻¹ + 1) * e)
   · intro hcon
-    simp only [letterChar_ud_field, div_eq_mul_inv, mul_inv] at hcon
+    simp only [letterChar_ud_field, Ring.inverse_eq_inv', mul_inv] at hcon
     have h' : (q ^ 2 - 1) ^ 2 = 0 := by
       linear_combination (4 * q ^ 2) * hcon - (q ^ 2 + 1) ^ 2 * (q * q⁻¹ + 1) * e
     have := pow_eq_zero_iff (two_ne_zero) |>.mp h'
     exact hs (by linear_combination this)
   · intro hcon
-    simp only [letterChar_ud_field, letterChar_dd, div_eq_mul_inv, mul_inv] at hcon
+    simp only [letterChar_ud_field, letterChar_dd, Ring.inverse_eq_inv', mul_inv] at hcon
     exact hs (by linear_combination 2 * hcon - (q ^ 2 + 1) * e)
 
 /-! ### Sign parity — the character's sign is `(−1)^{length}`, for EVERY word
@@ -486,9 +482,9 @@ the reason the parity below holds, and it fails the moment a letter with shift
 (`d ∈ {0, −1/2, −1}` against a threshold of `≈ 4.31` at the substrate pin). -/
 theorem letterChar_neg (hq : 0 < q) (l : Letter) : letterChar q l < 0 := by
   cases l
-  · simp only [letterChar_uu_field]
+  · simp only [letterChar_uu_field, Ring.inverse_eq_inv']
     exact neg_lt_zero.mpr (inv_pos.mpr hq)
-  · simp only [letterChar_ud_field]
+  · simp only [letterChar_ud_field, Ring.inverse_eq_inv', ← div_eq_mul_inv]
     exact div_neg_of_neg_of_pos (by nlinarith [sq_nonneg q]) (by linarith)
   · simp only [letterChar_dd]
     exact neg_lt_zero.mpr hq
@@ -631,13 +627,15 @@ theorem both_corpus_budgets_are_odd :
   constructor <;> decide
 
 theorem protonWord_char_neg (hq : 0 < q) : wordChar q protonWord < 0 := by
-  rw [protonWord_char hq.ne']
+  rw [protonWord_char hq.ne'.isUnit (two_ne_zero : (2 : ℝ) ≠ 0).isUnit,
+    Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · nlinarith [sq_nonneg (q ^ 2 + 1), sq_nonneg q]
   · positivity
 
 theorem neutronWord_char_neg (hq : 0 < q) : wordChar q neutronWord < 0 := by
-  rw [neutronWord_char hq.ne']
+  rw [neutronWord_char hq.ne'.isUnit (two_ne_zero : (2 : ℝ) ≠ 0).isUnit,
+    Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · nlinarith [sq_nonneg (q ^ 2 + 1), sq_nonneg q]
   · positivity
@@ -670,7 +668,9 @@ theorem char_difference_ne_zero (hq : 0 < q) (hq1 : q ≠ 1) :
     wordChar q neutronWord - wordChar q protonWord ≠ 0 := by
   have h0 : q ≠ 0 := hq.ne'
   have hs := sq_ne_one hq hq1
-  rw [neutronWord_char h0, protonWord_char h0]
+  rw [neutronWord_char h0.isUnit (two_ne_zero : (2 : ℝ) ≠ 0).isUnit,
+    protonWord_char h0.isUnit (two_ne_zero : (2 : ℝ) ≠ 0).isUnit,
+    Ring.inverse_eq_inv', ← div_eq_mul_inv, ← div_eq_mul_inv]
   have key : -(q ^ 2 + 1) ^ 2 / (4 * q ^ 3) - -(q ^ 2 + 1) ^ 2 / (4 * q ^ 5)
       = (q ^ 2 + 1) ^ 2 * (1 - q ^ 2) / (4 * q ^ 5) := by
     try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]

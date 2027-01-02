@@ -12,7 +12,7 @@
   ],
   "label": "rem:observation-braid",
   "kind": "remark",
-  "title": "Observation as an open map: crossing injection and input",
+  "title": "Observation as an open map: conjugation and input",
   "uses": [
     "papers/meqou-foundations/blocks/def-observation"
   ],
@@ -22,7 +22,7 @@
     "braid",
     "open-map",
     "intent",
-    "crossing",
+    "conjugation",
     "input",
     "turing-machine"
   ],

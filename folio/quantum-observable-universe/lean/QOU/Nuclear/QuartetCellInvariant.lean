@@ -4,7 +4,7 @@ import QOU.Nuclear.QuartetSingletClosure
 /-!
 # Only the empty cell and the full cell have an invariant antisymmetric state
 
-Work item `qou-bpn1`. Mathematics behind `conj:closes-only-on-zero-weight`.
+Work item `qou-bpn1`. Mathematics behind `def:closes-only-on-zero-weight`.
 
 `Ext R n` is the exterior algebra over a commutative ring `R` on `n` generators `gen i`, one for each
 one-nucleon state (`n = 4` for spin and isospin). A cell is a set `S` of distinct states; its
@@ -22,8 +22,7 @@ determinant one (`leibniz g = 1`).
 * `closesOnlyOnZeroWeight_invariant`: so for `n = 4` the class `ClosesOnlyOnZeroWeight` holds when a
   cell "closes" means that its antisymmetric state is invariant.
 
-What is not proved here: that the bond loops of a cell are such an invariant. That is the physical
-identification. No character formula is used and no measured value enters.
+That a cell "closes" when its state is invariant is a definition, and the group is a choice. No character formula is used and no measured value enters.
 -/
 
 set_option autoImplicit false
