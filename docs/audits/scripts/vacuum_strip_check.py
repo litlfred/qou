@@ -49,4 +49,28 @@ check('step from 8 to 9 sites (9 to 10 row edges): [9]/[10] - [8]/[9] = 1/([9][1
 # ground necessary (page item 6): end row sum of T is [2] - 1, inner row sums [2] - 2
 check('row sums of T: [2]-1 at the ends, [2]-2 inside; neither is 0 for q > 0, q != 1 at the ends',
       sp.simplify(sum(T(5).row(0)) - (two - 1)) == 0 and sp.simplify(sum(T(5).row(2)) - m) == 0)
+# part two: the sum of Hopf links
+def hopf(a, b): return br(a*b)   # Hopf link of colours a, b (a, b states), unnormalised: [ab] (cited)
+for n in range(1, 13):
+    check(f'n={n}: sum_(k=1..n) Hopf(2,k) = sum [2k] = [n][n+1]; telescope [2k] = [k][k+1] - [k-1][k]',
+          sp.simplify(sum(hopf(2, k) for k in range(1, n + 1)) - br(n)*br(n + 1)) == 0
+          and all(sp.simplify(br(2*k) - br(k)*br(k + 1) + (br(k - 1) if k > 1 else 0)*br(k)) == 0 for k in range(1, n + 1)))
+# splitting of a row of n states times a row of n+1 states (the page at N = 2): parts with 2n, 2n-2, ..., 2 states
+for n in range(1, 13):
+    parts = [n + (n + 1) - 1 - 2*i for i in range(n)]
+    check(f'n={n}: parts of {n} x {n+1} states have {sorted(parts)} states, each once; their values add to [n][n+1]',
+          sorted(parts) == [2*k for k in range(1, n + 1)] and sp.simplify(sum(br(p_) for p_ in parts) - br(n)*br(n + 1)) == 0)
+# other colours for the linking loop: only colour 2 gives [n][n+1] for all q
+for a_ in (1, 3, 4):
+    check(f'outer colour {a_}: sum_k Hopf({a_},k) differs from [9][10] as a function of q',
+          sp.simplify(sum(hopf(a_, k) for k in range(1, 10)) - br(9)*br(10)) != 0)
+# Kirby-colour weights [k] give another number; at q = 1 it is 570
+kir = sum(br(k)*hopf(2, k) for k in range(1, 10))
+check('weights [k] (Kirby colour): sum_k [k][2k] differs from [9][10]; at q = 1 it is 570',
+      sp.simplify(kir - br(9)*br(10)) != 0 and kir.subs(q, 1) == 570)
+# the manager's matter count 6[3][5]: equal to [9][10] only at q = 1
+check('6[3][5] equals [9][10] at q = 1 (90) but not as a function of q',
+      (6*br(3)*br(5)).subs(q, 1) == 90 and sp.simplify(6*br(3)*br(5) - br(9)*br(10)) != 0)
+# h [2k] = s^(2k) - s^(-2k) at s = q
+check('h [2k] = q^(2k) - q^(-2k), k = 1..9', all(sp.simplify((q - 1/q)*br(2*k) - (q**(2*k) - q**(-2*k))) == 0 for k in range(1, 10)))
 print(f'{sum(ok)}/{len(ok)} PASS')

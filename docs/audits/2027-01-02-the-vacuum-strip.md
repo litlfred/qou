@@ -90,8 +90,8 @@ So there are five. Two of them (1 and 2) are choices on the page, two (3 and 5) 
 
 ## 8. Files
 
-- `folio/quantum-observable-universe/lean/QOU/Electromagnetism/VacuumStrip.lean`: 3 theorems over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; axioms at most `propext`, `Quot.sound`; no `sorry`.
-- `docs/audits/scripts/vacuum_strip_check.py`: exact (sympy), 24/24.
+- `folio/quantum-observable-universe/lean/QOU/Electromagnetism/VacuumStrip.lean`: 10 theorems (3 in part one) over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; standard axioms only; no `sorry`.
+- `docs/audits/scripts/vacuum_strip_check.py`: exact (sympy), 54/54 (24 in part one).
 
 ## 9. Part two: the sum of Hopf links, rules fixed before its results
 
@@ -107,3 +107,66 @@ Tests: (a) who is the loop of colour 2; (b) does a page give all colours 1..n wi
 - **V6.** A sum, a weight or a last colour counts as given only if a page gives it. Otherwise it is marked *by hand*.
 - **V7.** "Same object" means a map on a page (a splitting, an isotopy, a functor) that carries one to the other. Equal values alone are "the same number".
 - **V8.** Lean over a commutative ring with q·q′ = 1, for every n. Rules V1–V4 still hold.
+
+## 10. Part two: results
+
+Lean (`VacuumStrip.lean`, over a commutative ring, q·q′ = 1 where needed, every n):
+- `qnum_double`: [2m] = [m](q^m + q′^m);
+- `qnum_gap`: [n+2] − [n] = q^{n+1} + q′^{n+1};
+- `hopf_step`: [2(n+1)] = [n+1][n+2] − [n][n+1], the telescoping step;
+- `hopf_sum`: [2] + [4] + … + [2n] = [n][n+1].
+
+Script (n ≤ 12):
+- the Hopf sum;
+- the splitting;
+- the other outer colours;
+- the Kirby weights;
+- 6[3][5];
+- h[2k] = q^{2k} − q^{−2k}.
+
+The last one is also `FoldStokesCount.telescope_stokes` with 2k crossings.
+
+**In short.**
+1. **The sum is on a page, as a splitting and not as Hopf links.** `products-of-two-quantum-symmetric-powers` at N = 2 splits a row of n states times a row of n + 1 states into one part for each i = 0, …, n − 1, with 2n − 2i states. So [n][n+1] = [2] + [4] + … + [2n] is the value of two unlinked vacuum loops with n and n + 1 states, read part by part. Each part comes once, so the weight is 1, and the last colour, 2n states, is fixed by the two rows.
+2. **The Hopf reading gives the same number, not the same object.** The Hopf link of colours 2 and k has value [2k] (cited), which equals the value of the part with 2k states. But a Hopf link is not an unknot, and no page carries one to the other. Among outer colours 1, 2, 3 and 4 only 2 gives [n][n+1] (script).
+3. **The sum is the cable's det₈·det₉ by a page.** det_k of the cable is [k + 1], the vacuum loop with k + 1 states (`rem:colour-tower-ladder`). So det₈·det₉ = [9][10] is the value of two separate vacuum loops with 9 and 10 states. Disjoint loops are the tensor product, and the splitting page turns it into the sum. This is the same object by a page map, not only the same number.
+4. **Nine is put in by hand again.** The rows with 9 and 10 states (or the last colour n = 9 in the Hopf reading) come from no page.
+5. **The factor q is not in the sum.** It stays the direction of #23029 §11: the share measured in the forward weight.
+
+**(a) Who is the loop of colour 2.**
+- Among the book's strands, the one with two states carrying the quantum group of 𝔰𝔩₂ is V: `suq2-kirchhoff-gyrator-right-hand-rule` has V_f of fibre rank 2 with Jimbo's braiding. The line L has one state, colour 1, and its Hopf sum Σ[k] is another number (script).
+- "The two values of a charge" and "light's two directions" are not 𝔰𝔩₂ doublets on any page I found (reading).
+- In the splitting reading no loop of colour 2 is needed at all.
+
+**(b) All colours 1..n with weight 1 and a last colour.**
+- *Splitting reading:* given by the page, once the two rows are given. The colours are then 2, 4, …, 2n states: one parity only.
+- *Hopf reading:* no page gives it.
+  - The Kirby colour of `kirby-moves-chain-surgery` has weights [k] and lives at a root of unity. Its sum Σ[k][2k] is another number, 570 at q = 1 (script).
+  - In the state sum every colour x carries the weight (−1)^x[x + 1] (`2027-01-02-cup-cap-and-the-number-eight.md` §7).
+  - The colours k = 1..n of the Hopf reading have both parities. Bound like strands give colours of one parity only: m strands of V carry m + 1, m − 1, … states. So the Hopf reading cannot come from a number of bound like strands, as the manager suspected.
+  - The strip's ends (§5) give no sum over colours either.
+
+**(c) Same object as det₈·det₉.** Yes in the splitting reading, by the page map in item 3 of "In short". In the Hopf reading, only the same number.
+
+**(d) The factor q.** Σ[2k] = [n][n+1] carries no q. The q of 1/(q[9][10]) is not explained by the sum. It remains the choice of which directed weight the share is measured in (#23029 §11 (2)).
+
+**The manager's matter count.** 6·[3][5] equals [9][10] only at q = 1, where both are 90; as functions of q they differ (script). I did not test the rest of that claim (the half steps).
+
+**The choices, part two.**
+1. The two rows with 9 and 10 states: by hand.
+2. The splitting reading against the Hopf reading: the first is on a page; the second is the same number only.
+3. The factor q: not in the sum; still the direction choice of #23029.
+No choice is made here, and nothing is compared with a measured value.
+
+| step | verdict |
+|---|---|
+| [2] + [4] + … + [2n] = [n][n+1], every n; telescoping step | proved |
+| the sum is the splitting of n × (n + 1) states, weight 1, last colour 2n | cited (`products-of-two-quantum-symmetric-powers`), script |
+| the sum is det₈·det₉ of the cable as an object | by the page maps (loop values, tensor product, splitting) |
+| Hopf links of colour 2 give the same number | cited value [ab], script; not the same object |
+| colour 2 is V | cited (rank-2 fibre with Jimbo braiding); other candidates a reading |
+| a page gives weight 1 and a last colour for the Hopf reading | no: the Kirby colour has weights [k]; the state sum (−1)^x[x+1] |
+| nine | by hand again |
+| the factor q | not in the sum |
+
+Files now: `VacuumStrip.lean` has 10 theorems (lean-direct exit 0, standard axioms, no `sorry`); the script is 54/54.
