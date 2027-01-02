@@ -51,7 +51,7 @@ With Z(n) = 1/(q^n − q^-n)², let W(x) be the sum over the states of one gener
 - For q > 1 it is finite. For q → 1 it grows like ln(1/ln q)/(4 ln² q), which is the usual logarithm of a running coupling.
 - The sum of Q² over one generation is 2^(d+e−3)(1/(d−1) + 1/e), and 16/3 in the Standard Model (note before this one).
 
-**With [n] in place of q^n − q^-n** the sum is larger by the factor (q − 1/q)². The trace of a clock gives the form without this factor. The form with [n] is not a trace of this kind for any n-independent state space: it would need the extra factor put in by hand.
+**With [n] in place of q^n − q^-n** the sum is multiplied by (q − 1/q)². The trace of a clock gives the form without this factor. The form with [n] is not a trace of this kind for any n-independent state space: it would need the extra factor put in by hand.
 
 ## 5. What the book fixes (rule R5)
 
