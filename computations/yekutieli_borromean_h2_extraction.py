@@ -173,7 +173,7 @@ def main() -> int:
     # Check if κ is a clean rational
     # Try to identify as p/q with small denominators
     # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
-    frac = mp.identify(kappa, tol=1e-25)
+    frac = mp.identify(kappa, tol=mp.mpf("1e-25"))
     print(f"  mpmath.identify(κ) = {frac}")
 
     # Also sweep q to see the full shape
@@ -257,7 +257,7 @@ def main() -> int:
         source="Yekutieli conjecture: κ = −G (Catalan) = −Vol(𝓑₃)/8",
     )
 
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print()
     print(f"Witness: {out.name}")
     return 0
