@@ -34,9 +34,8 @@ section Line
 variable {R ι : Type*} [CommRing R] [Fintype ι]
 
 /-- **No neutral line sees all pairs of letters alike.** The common weight `c` may be `0`. -/
-theorem no_line_sees_all_pairs_alike [IsDomain R] (x : ι → R) (c : R) (hN : 2 < Fintype.card ι)
+theorem no_line_sees_all_pairs_alike [IsDomain R] [DecidableEq ι] (x : ι → R) (c : R) (hN : 2 < Fintype.card ι)
     (hR : (Fintype.card ι : R) ≠ 0) (h0 : ∑ i, x i = 0) (h : ∀ i j, i ≠ j → x i * x j = c) : ∀ i, x i = 0 := by
-  classical
   by_cases hc : c = 0
   · intro k
     by_contra hk
