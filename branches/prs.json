@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:07:17Z",
- "generatedBy": "preview-index.yml run 53301466314",
+ "generatedAt": "2027-01-02T13:10:23Z",
+ "generatedBy": "preview-index.yml run 53301476414",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22875,
+   "title": "Precision Wave 90: 9 bit-exact medium-fast witness drains (+9 full WitnessBuilder provenance, 1,726 total cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b96765c7833046c715267428beca011a4a76a568",
+   "branch": "claude/precision-wave-90-2027-01-02",
+   "updatedAt": "2027-01-02T13:09:43Z",
+   "createdAt": "2027-01-02T13:09:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22870,
    "title": "Draft: bind V and W to the line L in S1",
