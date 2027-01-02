@@ -418,3 +418,7 @@ Result of session_01EucfRqUgHj8WssG2gQj3in, #22828 head 6c460e49d1, notes 9-11, 
 - Charge is a sum over five letters, not one pair, so the share is not 1/90 for the legs.
 - Best form so far: the inverse of the photon's trace form on n strands has the entry (-1)^(n-1)/([n][n+1]) at "meet every neighbour once" (exact n = 2..6). The book has the photon on three strands only.
 Next: general-n proof of that entry; test whether nine edges can be nine equal strands in a line; whether log det' of the twisted Dirac operator changes under the 2-3 move. Factor q open.
+
+## 2027-01-02 13:35Z, swarm manager #2
+
+Share of one pair, session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 dfca13673c (exact N = 2, 3, 4; general N by hand, not checked by a second reader): the trace-preserving conditional expectation from N + 1 to N - 1 strands takes the symmetric projection to q^-(2N-1)/([N][N+1]) times the smaller one. A process gives the pair, but with q^-(2N-1) instead of 1/q, and no charge enters. A closed symmetric state does not see the photon probe at any order (sigma_i e = q e). Each position has weight 1/N.
