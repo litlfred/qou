@@ -61,7 +61,6 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
-import math
 import pathlib
 import sys
 
@@ -89,6 +88,13 @@ from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 _CK: dict = {}
 
 
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
 def dim_sn(lam):
     n = sum(lam)
     den = 1
@@ -97,7 +103,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _factorial(n) // den
 
 
 def ck_array(nu, q):
@@ -174,7 +180,7 @@ def main():
     ymu = {k: mpf(str(v)) for k, v in y_lambda_at(6, QMU).items()}
     print("Reeb-flow propagator ORDER justification (integer vs +1/2 vs -1/2)")
     print("=" * 78)
-    print(f"deuteron n=6, {len(free)} blocks; q_0={float(Q0)}; B(D)/m_e={float(B_DEU_OVER_ME):.4f}")
+    print(f"deuteron n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 17)}; B(D)/m_e={B_DEU_OVER_ME:.4f}")
     print("reduction-of-order g2 (resonance-free); forced y_lambda weights; no fit\n")
 
     ORDERS = [("integer (2D-annular)", mpf(0)),

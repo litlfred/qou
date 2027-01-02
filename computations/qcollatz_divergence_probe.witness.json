@@ -60,12 +60,12 @@
     "producer": "computations/qcollatz_divergence_probe.py",
     "runtime": "seconds, exact deterministic (no RNG)",
     "scriptHash": "74a312a75826",
-    "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
+    "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9"
   },
   "scriptHash": "74a312a75826",
-  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
-  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "engine": "python",
-  "computedAt": "2026-12-30T11:52:00.061202+00:00",
+  "computedAt": "2027-01-02T14:02:19.770465+00:00",
   "durationMs": 0
 }

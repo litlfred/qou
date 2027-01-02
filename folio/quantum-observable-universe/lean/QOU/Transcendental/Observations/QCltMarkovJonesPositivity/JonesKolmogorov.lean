@@ -36,5 +36,8 @@ theorem jones_kolmogorov (hFMN : FMNCorollary30) {q : ℝ} (hq : 0 < q) {δ : �
         ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) := by
   obtain ⟨μ, hμ, hexp, -, hmom⟩ := exists_law_jones hq hδ T n
   exact ⟨μ, hμ, hexp, hmom, kolmogorov_of_moments hFMN T μ hexp hmom hn
-    (jones_variance_pos (two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))⟩
+    ((by
+        have h2δ := two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))
+        exact jones_variance_pos h2δ
+          (mul_inv_cancel₀ (ne_of_gt (by linarith)))))⟩
 end QOU.Observations.QCltMarkovJonesPositivity

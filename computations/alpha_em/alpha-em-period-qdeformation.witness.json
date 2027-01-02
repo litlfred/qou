@@ -3,8 +3,8 @@
   "description": "Bean qou-tq20 tranche 5: period-side q-deformation check via the #3934 theta machinery. Geometric heat family of the (3,1) isotypic weights spans [3,15] exactly (endpoints exact); the categorical Markov ratio covers the same range on [q15, 1]; the dictionary endpoint q15 = 2 - sqrt3 (convention D) matches NO pre-stated distinguished constant (nearest e^(-2pi/5)). Structured null: endpoint dictionaries killed; identification neither refuted nor doubly-confirmed; wall stays open, dictionary-gated. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-period-qdeformation.md",
   "tier": "symbolic-exact (Markov ratio) + 40-dps theta numerics (geometric family); pre-stated decision rules; structured null",
-  "computedAt": "2026-12-28T04:25:39.261999+00:00",
-  "commitSha": "c2ed5ce4d9a3a153338baf7e940dffa92eba183f",
+  "computedAt": "2027-01-02T13:29:17.420032+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "sympy+mpmath",
   "engineVersion": "1.14.0/1.4.1",
   "scriptFile": "alpha_em_period_qdeformation_probe.py",
@@ -55,7 +55,7 @@
     "theta_source": "per-factor 2-D lattice thetas after the #3934 front (bring_genus4_epstein_theta_factorized_probe)",
     "scope_guard": "pre-stated candidates only; no post-hoc scoring; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptCommitSha": "b2fe5a02f2ed7c52fb69c8a4e4f8cd6ad38e927c",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
