@@ -1,4 +1,4 @@
-The three Standard Model forces arise from three distinct layers of the torus knot architecture on :refterm[Bring's surface]{#meqou-foundations:brings-surface}. The saturating genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ carry the strong and weak forces. Electromagnetism is not a knot. It is the :refterm[involutive structure]{#meqou-foundations:involutive-structure} of the category itself.
+The three Standard Model forces arise from three distinct layers of the torus knot architecture on :refterm[Bring's surface]{#meqou-foundations:brings-surface}. In this reading the genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ stand for the strong force and for the weak vertex. The carriers $W$, $Z$ and Higgs are read as [the links $T(2,4)$, $T(2,6)$, $T(2,8)$](#ident:electroweak-higgs-torus-link-triplet). Electromagnetism is not a knot. It is the :refterm[involutive structure]{#meqou-foundations:involutive-structure} of the category itself.
 
 **I. Electromagnetism.**
 Electromagnetism requires no dedicated torus knot generator. It exists in the $\dagger$-structure on $\mathbf{C}$ and the crossing-sign decomposition of the Skein algebra.
@@ -45,17 +45,17 @@ The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all th
 
 This topology forces confinement. The knot $T_{2,9}$ cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting $T_{2,9}$ into an open arc. This is topologically forbidden. 
 
-At scales smaller than the color tube radius, the three strands of $T_{2,9}$ are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.
+At scales smaller than the color tube radius, the three turns of $T_{2,9}$ over the trefoil are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.
 
 **III. Weak force.**
-The knot $T_{3,5}$ carries the weak interaction. It is the cross-family generator connecting $m = 2$ (leptons) and $m = 3$ (quarks).
+In this reading the knot $T_{3,5}$ is the vertex of the weak interaction, not its carrier. That it is the vertex is an assumption of [the definition of beta decay](#def:beta-decay-skein). The knot is the cross-family generator connecting $m = 2$ (leptons) and $m = 3$ (quarks).
 
 | Property | Value | Physical implication |
 |----------|-------|---------------------|
 | Winding | $(3, 5)$ | Bridges $m = 3$ (quark) and $n = 5$ (second generation) |
 | Genus | $4$ (saturating) | Near-boundary of embeddability |
 | Crossings | $10$ | High complexity $\to$ weak coupling |
-| Hyperbolic volume | $0$ | Vacuum volume scale $0$; mass from crossings |
+| Hyperbolic volume | $0$ | Vacuum volume scale $0$ |
 | Knot group | $\langle x, y \mid x^3 = y^5 \rangle$ | Intertwines 3-color and 5-fold winding |
 
 The torus knot $T_{3,5}$ uniquely combines winding numbers from both families: $m = 3$ from the quark sector, and $n = 5$ from the $T_{2,5}$ column. This cross-link drives flavor-changing processes. The weak interaction transmutes quarks between generations and converts quarks to leptons because $T_{3,5}$ topologically connects both sectors.
@@ -82,12 +82,10 @@ Both identities hold for every $q$ with $q \neq 0$ and $q + q^{-1} \neq 0$. Whic
 
 The following is a model statement without derivation. The weak force maximizes this asymmetry because $T_{3,5}$ has the highest crossing count ($10$) among generators, and the $q$-vs-$q^{-1}$ imbalance accumulates over these crossings. No computation here relates the crossing count to the size of the asymmetry.
 
-Unlike the massless $T_{2,9}$, $T_{3,5}$ gives nonzero mass to the weak bosons. Its hyperbolic volume is zero, but its $10$ crossings generate crossing energy via the mass formula. The $10$ crossings of $T_{3,5}$ do not cancel. This yields the massive $W$ and $Z$. This too is a model statement without derivation: the crossing energy of $T_{3,5}$ is not computed here, and no $W$ or $Z$ mass is derived from it.
-
 **Summary.**
 
 | Force | Source | Knot? | Mass | Parity |
 |-------|--------|-------|------|--------|
 | **EM** | Involutive structure ($\dagger$, $J$, $\omega$) | No | Massless (no topology) | Conserved |
 | **Strong** | $T_{2,9}$: three-fold cover of trefoil | Genus $4$, vol $= 0$ | Massless (color-averaged crossings cancel) | Conserved |
-| **Weak** | $T_{3,5}$: cross-family mediator | Genus $4$, vol $= 0$ | Massive (net crossing energy $\neq 0$) | Violated ($q \neq 1$) |
+| **Weak** | $T_{3,5}$: vertex (a reading) | Genus $4$, vol $= 0$ | Not from this knot | Violated ($q \neq 1$) |

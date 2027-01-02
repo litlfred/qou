@@ -813,6 +813,23 @@
         "reviewed_tree": "e2eee2f4b7bd129687473dfc478ec5e13f2d1e1c",
         "evidence": "ConfinementPhaseStratification has both parts of the page under its hypotheses: the locus of a finite system of strict inequalities is open, and on a connected subset where dual variables and slacks are complementary and strictly complementary the active support and its size are constant. The library theorem assumes open positivity sets; ConfinementPhaseStratification_of_continuous derives them from continuity, as the page assumes. The proof on the page takes the same steps: projection of an open set, and two open sets that cover a connected set. Writing the SDP as such a system (Sylvester) is the page's model and not in Lean. Lean works on any topological parameter space, the page on q > 1.",
         "notes": "Read by a session that wrote neither page nor Lean (#22744). Statement, proof and Lean source read whole; nothing compiled. Since the last reading the page moved and only its links changed."
+      },
+      {
+        "field_hash": {
+          "md": "f9def84b455f",
+          "ts": "f8f07e040d62",
+          "lean": "cf34616e1f59"
+        },
+        "result": "pass",
+        "evidence": "AGREE, by reading, no Lean build. Item 1: isOpen_strictLocus_of_isOpen, for finitely many inequalities with open positivity sets. The page assumes continuous g_i, which implies that. Item 2: support and its size are constant on a preconnected subset of the locus, with the same complementarity (product zero) and strict complementarity (one of the two positive). Lean is more general: any ordered commutative ring and any space in place of R_{>1}. The narrative proof is the same argument. The removed sentence was a pointer only; nothing in the statement or proof used it.",
+        "notes": "Independent read at b58da01c21; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T16:50:48.000Z",
+        "reviewed_sha": "b58da01c2110cc6827fd70a38e18c1eff7c8aa1d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

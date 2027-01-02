@@ -63,7 +63,7 @@ The MAE is $4.5\%$.
 
 **$T_{3,5}$ weak vertex**
 
-The weak force is mediated by $T_{3,5}$. The vertex form factor is the canonical Markov trace of the $T_{3,5}$ braid word in $H_3(q)$, the coupling of the rate formula ([hadron half-life](#meqou-standard-model:def:hadron-half-life)), and it has a closed form:
+The weak vertex is $T_{3,5}$, an assumption of [the definition of beta decay](#meqou-standard-model:def:beta-decay-skein). The vertex form factor is the canonical Markov trace of the $T_{3,5}$ braid word in $H_3(q)$, the coupling of the rate formula ([hadron half-life](#meqou-standard-model:def:hadron-half-life)), and it has a closed form:
 
 $$
   \mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}\bigl((\sigma_1\sigma_2)^5\bigr)
