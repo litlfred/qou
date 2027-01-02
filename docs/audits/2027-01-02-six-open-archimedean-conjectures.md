@@ -10,7 +10,7 @@ changed by this note.** The page changes in the last column wait for the owner.
 | `gb-depth-period-correspondence` | the map is not defined on its source, and the statement is false in the two readings tried; a corrected form is proved, with growth at `n = 1`, and at `n = 2` by a theorem of Roy | for each `n >= 3`, one number of weight `n` outside step `n - 1` | proposition for the corrected form; the conjecture keeps only `n >= 3` |
 | `cyclotomic-dimension-synthesis-all-depths` | true for `K = 3`, `n` odd; otherwise equivalent to an independence, for even and odd `n` | first case `K = 3`, `n = 2`: `sqrt(3) L(2, chi_-3) / pi^2` is irrational | the equivalence becomes a proposition; the conjecture is stated as the independence |
 | `bridge-a-factorizable-action` | the Hecke relations are a theorem for every `n`, if the `n`-body sector is the tensor power of the fundamental object | none to prove: that the action has this sector is a choice | definition (Selected) and proposition |
-| `stokes-dt-bps-bridge` | the first equality is a published conjecture; the second is false for one Stokes constant of `5_2` if it is read as an ungraded dimension of every constant | a definition of the DT invariant of a knot, and of the BPS space with its grading, that does not use the Stokes constant | stays; the sign is stated |
+| `stokes-dt-bps-bridge` | the first equality is a published conjecture; the second is false for some Stokes constants of `5_2`, for example `-3`, if it is read as an ungraded dimension of every constant | a definition of the DT invariant of a knot, and of the BPS space with its grading, that does not use the Stokes constant | stays; the sign is stated |
 | `homological-shell-condensation` | not a precise statement; no precise reading found singles out the magic numbers | a definition of `A_n`, its grading and its cohomology, with a truth set that is not closed upward or downward | none (the owner kept it open on 2026-11-21) |
 | `kashaev-volume-conjecture` | well-known open problem | the conjecture itself | none |
 
@@ -103,8 +103,8 @@ would change.
 
 * The first equality is Conjecture 3(d) of Garoufalidis, Gu and Mariño (arXiv 2012.00062). It is open for every
   knot.
-* The second equality calls the integer a dimension. For `5_2` at `q -> 0`, `x = 1` their matrix is a product of
-  three elementary factors, and the Stokes constants are the entries `-3`, `3`, `4` of the factors. The constant `-3`
+* The second equality calls the integer a dimension. For `5_2` at `q -> 0`, `x = 1` their matrix `S^+` is a product of
+  three elementary factors, and its Stokes constants are the entries `-3`, `3`, `4` of the factors. The constant `-3`
   is not a dimension (`QOU.QBeta.StokesBridgeSign.not_dimension`). The page speaks of one constant, on the distinguished
   ray, and of a graded dimension. So it has to say which constant that is, or use the Euler characteristic of a
   graded space.

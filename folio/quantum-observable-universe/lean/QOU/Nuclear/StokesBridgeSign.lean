@@ -4,8 +4,8 @@ import QOU.Nuclear.StokesIndexCount52
 /-!
 # The Stokes constants as dimensions: the sign, and what the bridge leaves free
 
-At `q → 0` and `x = 1` the Stokes matrix of the knot `5₂` of Garoufalidis, Gu and Mariño is a product of
-three elementary factors. The Stokes constants are the off-diagonal entries of the factors: `-3`, `3` and `4`.
+At `q → 0` and `x = 1` the Stokes matrix `S⁺` of the knot `5₂` of Garoufalidis, Gu and Mariño is a product of
+three elementary factors. Its Stokes constants are the off-diagonal entries of the factors: `-3`, `3` and `4`.
 
 * `not_dimension`: the matrix is this product, and `-3` is not the dimension of a space. So the rule "every Stokes
   constant is the dimension of a space of BPS states" is false. The rule has to say which constants it is
