@@ -2,11 +2,11 @@
  "schema": "witness/v1",
  "engine": "mpmath",
  "scriptFile": "c3_w2_c1_connection_matrix.py",
- "commitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+ "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
  "description": "Bean qou-wgnx. Obtains the C1 connection matrix P = Y0^-1 Y_inf and REFUTES the 2026-08-07 degeneracy negative. That negative rested on three wrong premises: (a) the 0-side basis is degenerate \u2014 impossible, since p is real so theta_p has real coefficients and the exponents are a conjugate pair, forcing |e_t1(z)| = |e_t2(z)| exactly on the real axis (measured ratio 1.0; scale-invariant conditioning 0.59..0.72, not 1e-18); (b) the bases share no domain \u2014 but h entire in 1/z means it converges for every z != 0, so they overlap on 0 < |z| < 1 and match directly with no propagation; (c) |det|/max^2 measures conditioning \u2014 it does not, because the Casoratian obeys W(pz) = -(q-1)W(z)/(p^4z^2-1) exactly and so decays analytically while the columns stay independent. Also: P(pz) = P(z) is AUTOMATIC for any two fundamental matrices and was never evidence. RESULT: P = [[c+, c-], [conj c+, conj c-]], elliptic per entry to 1e-27..1e-59; c- has simple poles exactly at z in T p^Z. LIMIT STATED: c+ is NOT an exact constant \u2014 its z-variation is precision-independent and grows with q \u2014 so 'connection constant' is a q->1 statement, and the asymptotic law is not identified. Stokes multipliers remain OPEN.",
  "computation": {
   "script": "computations/qbeta/c3_w2_c1_connection_matrix.py",
-  "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+  "scriptCommitSha": "bc7038874957a85963ed9657644485b40d2d8bef",
   "scriptHash": "4bd93a4aaa11"
  },
  "results": {
@@ -76,9 +76,9 @@
  "verdict": "The connection matrix P = Y0^-1 Y_inf IS OBTAINED, and the 2026-08-07 'basis is degenerate' negative is REFUTED on all three of its premises. The 0-side basis was never degenerate: conjugate exponents plus real theta coefficients force |e_t1| = |e_t2| exactly, and the scale-invariant conditioning is 0.59..0.72. The bases overlap on the punctured disc, so no propagation was ever needed. P has exact conjugate structure and is elliptic per entry to 1e-27..1e-59, with c- carrying simple poles precisely on z in T p^Z. NOT CLAIMED: c+ is not an exact constant (its z-variation is real and grows with q), the asymptotic law behind that variation is not identified, and the STOKES MULTIPLIERS ARE STILL NOT EXTRACTED \u2014 obtaining the connection matrix is a prerequisite for them, not the same thing. Nothing wired to production.",
  "durationMs": 0,
  "scriptHash": "4bd93a4aaa11",
- "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
- "computedAt": "2026-12-23T16:10:29.591708+00:00",
- "engineVersion": "mpmath 1.3.0",
+ "scriptCommitSha": "bc7038874957a85963ed9657644485b40d2d8bef",
+ "computedAt": "2027-01-02T15:22:40.389572+00:00",
+ "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -71,11 +71,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route39_collision_unique_probe.py",
-  "scriptHash": "4304539b94bc",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "8dd6d84d51b2",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "python",
-  "computedAt": "2026-12-16T02:33:30.036182+00:00",
+  "computedAt": "2027-01-02T15:23:48.086906+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

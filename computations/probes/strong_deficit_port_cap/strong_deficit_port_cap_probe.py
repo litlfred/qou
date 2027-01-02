@@ -102,7 +102,11 @@ if __name__ == "__main__":
         res[f"P={P}"] = r
         print(pformat(r), flush=True)
     TB.precompute_complex_for_a = ORIG
-    atomic_write_json(os.path.join(HERE, "strong-deficit-port-cap.witness.json"), {
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {
         "description": "Strong-part deficit vs vertex port count P (diagnostic; preregistered P=3,4,6; P=4 not blind). Corpus Coulomb. AME2020 comparison only.",
-        "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": res, "elapsed_s": round(time.time() - T0, 1)})
+        "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": res, "elapsed_s": round(time.time() - T0, 1),
+    }
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
+    atomic_write_json(os.path.join(HERE, "strong-deficit-port-cap.witness.json"), _payload)
     print("done", round(time.time() - T0, 1))
