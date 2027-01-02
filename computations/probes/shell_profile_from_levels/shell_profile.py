@@ -20,6 +20,9 @@ exec(compile(text_src, str(SRC), "exec"), h)  # noqa: S102
 mp, M, L = h["mp"], h["M"], h["L"]
 from bcs_alpha_preformation_probe import twice_nilsson_centroid  # noqa: E402
 
+sys.path.insert(0, str(HERE.parent / "shell_term_from_levels"))
+from levels import S as smoothed  # noqa: E402  the same levels, Gaussian average of order 6
+
 q0 = L["q0"]
 RHO = mp.sqrt((q0 + 1 / q0) * (q0 ** 2 + 1 + q0 ** -2) / (q0 ** 3 + q0 + 1 / q0 + q0 ** -3))
 CK, DT = RHO * (q0 - 1) / 2, (q0 - 1) / (4 * q0 ** 2)
@@ -42,16 +45,23 @@ if max(max(k) for k in L["b_sph_dn_droplet"]) > 184:
 CL = (0, 2, 8, 20, 28, 50, 82, 126, 184, 258)
 
 
+def cubic(p, m):
+    """Real root of y^3 + p y = 3 m in radicals (Cardano), for m > 0 and 27 m^2 > -4 p^3 / 3."""
+    h = M(3 * m) / 2
+    u = mp.cbrt(h + mp.sqrt(h * h + M(p) ** 3 / 27))
+    return u - M(p) / (3 * u)
+
+
 def so_curve(m):
-    """Curve through 28, 50, ... at nucleon number m: solve 3 m = n^3 + 5 n."""
-    n = mp.findroot(lambda y: y ** 3 + 5 * y - 3 * m, mp.cbrt(3 * M(m)) + M(1) / 10)
+    """Curve through 28, 50, ... at nucleon number m: 3 m = n^3 + 5 n."""
+    n = cubic(5, m)
     k = n - 1
     return (k * n ** 2 * (k + 2) + 4 * n * (2 * k + 3 - DT * k * (k - 1) - 2 * CK * k)) / 4
 
 
 def ho_curve(m):
-    """Curve through 2, 8, 20, 40: solve 3 m = x^3 - x."""
-    x = mp.findroot(lambda y: y ** 3 - y - 3 * m, mp.cbrt(3 * M(m)) + 1)
+    """Curve through 2, 8, 20, 40: 3 m = x^3 - x."""
+    x = cubic(-1, m)
     return (x ** 4 - x ** 2) / 4
 
 
@@ -90,21 +100,9 @@ def arm(s, keep):
     return shell
 
 
-def smoothed(width):
-    """Depth check only: shell energy from a Gaussian average of width `width`, polynomial order 6, at float precision."""
-    import numpy as np  # float64-ok: diagnostic, feeds no arm
-    e = np.array([float(x) for x, _ in LEV]); d = np.array([x for _, x in LEV])
-    grid = np.linspace(-5.0, 11.0, 8001); st = grid[1] - grid[0]
-    y = ((grid[:, None] - e[None, :]) / width) ** 2
-    dens = (np.exp(-y) * (35 / 16 - 35 / 8 * y + 7 / 4 * y * y - y ** 3 / 6) * d).sum(1) / (width * np.sqrt(np.pi))
-    num = np.cumsum(dens) * st - dens * st / 2; en = np.cumsum(dens * grid) * st - dens * grid * st / 2
-    k = int(np.argmax(num > 230)); u = np.interp(np.arange(200), num[:k], en[:k])
-    return [u[m] - float(SUM[m]) for m in range(200)]
-
-
 if __name__ == "__main__":
     out = {"levels": {"C": mp.nstr(CK, 12), "D": mp.nstr(DT, 12), "hbar_omega_prefactor_MeV": mp.nstr(HW, 10)}, "bands": {}}
-    sm = {w: smoothed(w) for w in (1.0, 1.2, 1.5)}
+    sm = {w: smoothed(w) for w in (1.0, 1.2, 1.5)}  # depth check only, enters no arm
     for a, b in zip(CL[3:], CL[4:-1]):
         mid = (a + b) // 2
         row = {"lowest_S": mp.nstr(min(S[a:b + 1]), 6), "highest_S": mp.nstr(max(S[a:b + 1]), 6), "mid_S": mp.nstr(S[mid], 6)}

@@ -38,7 +38,7 @@
       "mid_S": "-2.70834",
       "mid_smoothed_1.0": "-2.553",
       "mid_smoothed_1.2": "-2.598",
-      "mid_smoothed_1.5": "-2.601",
+      "mid_smoothed_1.5": "-2.602",
       "mid_table_in_same_unit_at_A_2.5M": "-1.80873"
     },
     "126-184": {
@@ -46,8 +46,8 @@
       "highest_S": "0.203191",
       "mid_S": "-1.60096",
       "mid_smoothed_1.0": "-1.385",
-      "mid_smoothed_1.2": "-1.402",
-      "mid_smoothed_1.5": "-1.403",
+      "mid_smoothed_1.2": "-1.403",
+      "mid_smoothed_1.5": "-1.406",
       "mid_table_in_same_unit_at_A_2.5M": "-2.81212"
     }
   },
