@@ -6,7 +6,7 @@ export default remark({
   title: "Reading: the truncated category's simple objects as the aether's non-abelian anyons",
   uses: [
     "prop:root-of-unity-mtc-truncation",
-    "conj:hecke-anyonic-aether",
+    "rem:hecke-anyonic-aether",
   ],
   cites: [
     "kitaev2006",
