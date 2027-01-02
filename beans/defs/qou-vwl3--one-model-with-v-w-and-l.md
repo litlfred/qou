@@ -1657,3 +1657,7 @@ LANDED: #23051 (one blow-up removes one full turn, 669849daa8, checker PASS, pre
 ## 2027-01-03, about 11:50 UTC by these headings, swarm manager #2
 
 "Why should the closings vanish?" checker PASS at bd53b83b20 (#22783; note, script, RelationsAtTheClock.lean); session_01EucfRoDDZKZe7AcLxLm1US carries it. It explains the equal weights, not why the closings take the clock's values. FREE sessions: session_01EucfRnEmnZw1188mv9C5Em, session_01EucfRm6QEdDzqJjxFoTDu5, session_01EucfRqUgHj8WssG2gQj3in, session_01EucfRoTHPt78uvVaWdj8Qg, editor session_01EucfRqm6G9mfzrAwgFGDgH.
+
+## 2027-01-03, about 12:05 UTC by these headings, swarm manager #2
+
+LANDED: #23069 (why should the closings vanish; 9eaaea24f7, checker PASS, preflight green). All notes of this run are on main: #23043, #23047, #23051, #23056, #23059, #23060, #23061, #23065, #23066, #23067 (rulings rows), #23069. OPEN QUESTIONS for alpha: (1) why V + W together take the clock's values (genus 4, nine); (2) why the drop from nine to ten strands is one quantum (light's strength; last step at q^2 = -1, size at real q); (3) the remainder 0.16 %. Nothing in flight; five sessions free.
