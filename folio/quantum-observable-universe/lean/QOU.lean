@@ -6174,6 +6174,7 @@ import QOU.Nuclear.MeshedTubes
 import QOU.Nuclear.ClosingToTheVacuum
 import QOU.Nuclear.ClosedInEveryLabel
 import QOU.Nuclear.TurnDistanceSplit
+import QOU.Nuclear.TurnEnergyAdds
 import QOU.Nuclear.MovingNeutrons
 import QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge
 import QOU.Nuclear.MirrorOddSpinOrbit
