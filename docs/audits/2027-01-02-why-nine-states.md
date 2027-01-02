@@ -98,8 +98,10 @@ Take `n` strands `V`, sorted (least cost), and close them with the trace, the la
 
 > if the different letter stands at the end that is closed first, the share is (its weight)/([n][n+1]).
 
-  The same word `u…ud` closed from the left has `q^(3-2n)/([n][n+1])`. So `q` or `1/q` stays a yes/no, as in the flip note.
-- *Free: the word.* It is one of `2ⁿ`, found with the target known, and for `n > 2` the word `d…dud` has the same share. If only the end letter is read and the rest is left open, `[n][n+1]` does not appear (the manager). The whole row has to be read.
+  The same word `u…ud` closed from the left has `q^(3-2n)/([n][n+1])`.
+- *One sign is left of it, if rows nest* (the manager). Ask that a sorted row of `n` strands, with its last strand closed, is the sorted row of `n-1`. This fixes the weights once the order is given, for every `n`: with the weights exchanged, the words `u…u` and `d…d` of `n-1` letters get different factors unless `q^(2n-2) = 1`. Two mirror images remain. Read the row in the order in which it nests. Then the change at the last strand has `1/(q[n][n+1])` if the equal letters have the larger weight, and `q/([n][n+1])` if they have the smaller. So side, order and factor are *one* yes/no: which letter is the equal one.
+- *The word as an event* (the manager). Read strand by strand: after `m` letters `u` the next one is `d` with the share `q^(-(m+1))/[m+2]`. So the word is "**the first change comes at strand `n`**". The shares for `n = 2, 3, …, M` add up to `q/[2] - q^M/[M+1]`. This describes the word well. It does not pick `n`, since the change can come at every strand, and I found no page that reads a row in this way.
+- *Free: the word, or that the change comes at the last strand.* It is one of `2ⁿ`, found with the target known, and for `n > 2` the word `d…dud` has the same share. If only the end letter is read and the rest is left open, `[n][n+1]` does not appear (the manager). The whole row has to be read.
 - *Only for `V`.* For three letters the whole is `[n+1][n+2]/[2]`.
 
 **One closed diagram with the value `[n][n+1]`?** Any map on the sorted strand that respects `V` is a number (`q` generic). So its closure is this number times `[n+1]`, and the question is only where the number `[n]` comes from.
@@ -119,6 +121,25 @@ Take `n` strands `V`, sorted (least cost), and close them with the trace, the la
 - *Sorted strands are not the vacuum.* The note on main says it: nine odd strands with two letters are not the empty strand, and the symmetric state needs its own reason.
 - *Which letter?* If `d` is the neutral letter (draft #23043), the word has eight charged letters and one neutral, not one charged letter.
 - *Strength.* A share is not yet the coefficient of `ħc/r`. Section 6 of the note on main has the reasons. Nothing here changes them.
+
+## 3d. Why genus 4, so why nine
+
+The manager's answer: genus 4 is the least genus of a surface on which all permutations of five letters act, keeping the orientation. So nine is `2g+1` for five letters.
+
+*This is on the pages and on main already.* `intro-key-results` and `brings-surface-example` say: genus 4 comes from two choices, the symmetry `S₅` and the least genus that allows it. (Lean: `s5_least_genus_four`.) For other numbers of letters `2027-01-02-genus-from-the-braid-clock.md` has the table:
+
+| Letters `N` | Least genus | Power sums | `2g+1` of the least |
+|---|---|---|---|
+| 3, 4 | 0 | 0 | 1 |
+| 5 | 4 | 4 | 9 |
+| 6 | 49 | 49 | 99 |
+| 7 | 169 | 481 | 339 |
+
+(`N = 4, 5, 6` computed again here; 169 and not 136 for seven letters.)
+
+So for the strength of light, genus 4 is **not a new choice**. It is taken over from the book, with its two choices.
+
+**The decisive point stays open.** The symmetry exchanges *all five* letters. The page `brings-surface-example` speaks of the five coordinates of the curve and of a rank-2 bundle over it, not of the letters of V and W. If the letters are those of V and W, a symmetry that turns a letter of V into one of W is against what independent strands allow. With the moves inside V and W alone, each strand on its own gives a sphere, genus 0. This too is in the note on main. I found no page that allows the exchange before the vacuum is chosen. On `joined-strands-su5` the five letters belong to *one* strand, and the page treats this as another theory.
 
 ## 3b. Two pictures of the manager, tested (parts eight and nine)
 
@@ -211,13 +232,13 @@ For the loops in a row, in the order of the steps:
 
 1. Strands are a row of loops (the owner's rule).
 2. The surface is such a row, closed by discs. With 1 this gives `2g` and `2g+1`.
-3. Genus 4, from Bring's surface.
+3. Genus 4, from Bring's surface. This is the book's, with two choices of its own (section 3d).
 4. One letter is different from the rest, with the phase `q²` at each place. The ninth loop has the same phase.
 5. The answer is read at the free end, as the change from one row to the other.
 6. The factor in front, `q` or `1/q`.
 7. This number is the strength of light.
 
-**With section 3c** the comparison of two rows and the free end fall away. New are: the nine strands are `V`; they are sorted; they are closed by the trace; the whole word is read; the different letter stands at the end that is closed first; which letter it is, together with the side (this was `q` or `1/q`). Genus 4, the row, the disc and the strength stay. Cut this finely, these are **not fewer** choices. What is gained is one object instead of two.
+**With section 3c** the comparison of two rows and the free end fall away. New are: the nine strands are `V`; they are sorted; they are closed by the trace; the whole word is read; the change comes at the last strand; which letter is the equal one (this was `q` or `1/q`). The row, the disc and the strength stay. That is nine, and genus 4 comes from the book with its two choices. Cut this finely, these are **not fewer** choices than before. What is gained is one object instead of two.
 
 Seven. The page `coupling-as-chain-response` also lists seven. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops, nine places and the second length follow from 1 to 3, and no longer from "a longest chain of shortest loops" and "add one loop". What is not touched: 4 to 7.
 
@@ -227,5 +248,5 @@ Seven. The page `coupling-as-chain-response` also lists seven. The flip note has
 - The map in section 3a is linear algebra (Cauchy and Binet); the determinant itself is `chainDet_geom` in Lean. I did not search whether a page already has the places.
 - By hand: the argument on the constant step, sections 4 and 5, the cutting loops.
 - The map in section 6 uses Klein's form `xy(x¹⁰ + 11x⁵y⁵ - y¹⁰)`. It splits the forms of degree 6 into 3 + 4. That the 3 is the second one and not `Sym² V` is standard (spin 3 under the icosahedral group is `3' + 4`).
-- The note was first written before the manager's third message. Sections 2, 3a, 3b, 3c, 5a and 7 are from after it.
+- The note was first written before the manager's third message. Sections 2, 3a to 3d, 5a and 7 are from after it.
 - **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993; argument in 5a); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.

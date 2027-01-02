@@ -346,6 +346,11 @@ for n in range(1, 11):
         same = [w for w, c in share.items() if c == share[ud]]
         if n in (3, 9):
             print("n =", n, " words with the share 1/(q[n][n+1]):", ["".join("ud"[x] for x in w) for w in same])
+    if n > 1:                          # the next letter after n-1 equal ones; weights exchanged do not nest
+        assert share[ud] / before[ud[:-1]] == Q ** -n / br(n + 1)
+        wrong = [x + y * c / br(n) for x, y, c in ((Q, 1 / Q, Q ** (n - 1)), (1 / Q, Q, Q ** (1 - n)))]
+        assert wrong[0] != wrong[1]
+        assert Q + 1 / Q * Q ** (1 - n) / br(n) == 1 / Q + Q * Q ** (n - 1) / br(n) == br(n + 1) / br(n)
     before = share
 # one strand taken out and put back at each place, weight q for each crossing, on a sorted row
 for n in range(2, 10):
