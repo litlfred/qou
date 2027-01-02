@@ -5033,16 +5033,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     n9_pull = _m(n9["Q_beta_pull_sigma"])
     n9_dm = _m(n9["Delta_m_np_MeV"])
     n9_dm_rel = _m(n9["Delta_m_np_rel_err_pct"]) / HUNDRED
+    # Both lepton weightings are listed, grading by charge first: no rule picks one (owner tap 2027-01-01 18:41Z,
+    # "Use a rule if one exists, else show all").
+    n9_k = n9w["C9F_uniform_K_weight_check"]["arms"]["ruled_electron_unit"]
+    n9_k_rel = _m(n9_k["rel_err_pct"]) / HUNDRED
     beta_bench_rows.insert(1,
         f"| Free neutron, 9-strand amplitude | Release $2\\Lambda \\ln q_0$ on the connected 9-strand saddle, "
         f"$\\Lambda = m_e/(-\\ln \\tau_e)$, the electron unit, $\\tau_e = \\mathrm{{tr}}_z(\\sigma_1\\sigma_2\\sigma_1)$ | "
-        f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
-        f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the unit of `QOU.MassTheory.CalibrationUniqueness.cal1_unique`); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
-        f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); uniform $K$-weighting would give "
-        f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`; "
+        f"`{_fmt_fixed(n9_pred, 5)} MeV`<br>`{_fmt_fixed(_m(n9_k['value_MeV']), 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
+        f"`{_fmt_rel_human(n9_rel)}`<br>`{_fmt_rel_human(n9_k_rel)}` | `{_fmt_ppq(n9_rel)}`<br>`{_fmt_ppq(n9_k_rel)}` | "
+        f"`{_fmt_fixed(n9_pull, 1, signed=True)}σ`<br>`{_fmt_fixed(_m(n9_k['pull_sigma']), 1, signed=True)}σ` | "
+        f"{_st('q_beta_nine_strand')}: both weightings of the leptons are listed and none is chosen: graded by charge, then by the same $K$ as the quarks; conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the unit of `QOU.MassTheory.CalibrationUniqueness.cal1_unique`); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
+        f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); "
         f"labelled backup reading `C9-Λ` ($\\Lambda = 8G\\,m_e$, selected among corpus scales, not scored) gives `{_fmt_fixed(_m(n9w['backup_8G']['Q_beta_MeV']), 5)} MeV` (`{_fmt_rel_human(_m(n9w['backup_8G']['Q_beta_rel_err_pct']) / HUNDRED)}`), and the tower $E_0$ gives `+12.8%`; "
-        f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
+        f"the grading by charge gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
         f"scored beside the $T^3$ split, which stays scored; agreement [discrepant]({gl_rel}) |"
     )
     n9sv = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
