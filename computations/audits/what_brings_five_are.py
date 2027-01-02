@@ -12,7 +12,7 @@ for N in range(3, 8):
     g = genus(N, range(1, N - 1))
     assert 2 * g + 1 == 3 + factorial(N - 2) * ((N - 2) * (N - 1) // 2 - N)
     print("N =", N, " degrees 1 to N-2: genus", g)
-print("five values, other degrees:", {d: genus(5, d) for d in ((1, 1, 2), (1, 1, 3), (1, 2, 2), (1, 2, 3))})
+print("five values, smooth curve of degrees 1, 1, 2 and 1, 2, 3:", genus(5, (1, 1, 2)), genus(5, (1, 2, 3)))
 
 # 2. Bring's surface divided by a group H of permutations: genus from the covers with orders 2, 4, 5
 S5 = list(permutations(range(5)))

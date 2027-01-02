@@ -76,7 +76,7 @@ It does meet "neither real nor a phase", since components of a curvature can be 
 1. Why does `F` have a zero value on V and a zero value on W? In words: `F` has on each strand a state that it sends to nothing.
 2. What opens the nine joints?
 
-**Choices,** against the four of the note before: the degrees are no longer chosen. New is the opening of the joints. So still four, but each has a plainer meaning.
+**Choices,** against the five of the note before: the two conditions of degree 2 and 3 become one rule, "all closings of `F` vanish". New is the opening of the joints. So still five, but with a plainer meaning.
 
 ## 6. Checks and limits
 
