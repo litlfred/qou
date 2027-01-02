@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6b9893c9a5f6",
+          "ts": "531a1f81b3f8",
+          "lean": "ec6080e8c15b",
+          "lean_statement": "efe975c532eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vwl3-reader",
+          "version": "v1"
+        },
+        "reviewed_tree": "2408539d9b48cd74162394c153da679a3d22d888",
+        "severity": "minor",
+        "evidence": "Statement matches arrow_chains_statement (letters 0-4 in Lean are 1-5 on the page). Mod 2 argument checked by hand; 20 arrows, 2640 lists of eight, none of nine, 24 mixed lists and the 12 permutation images checked by an own script.",
+        "notes": "Lean checks cases, the page gives the reason by a quadratic form modulo 2 and leaves a finite check open in part 3. First reading had two wording points; repaired and read again."
+      }
+    ]
+  }
+}
