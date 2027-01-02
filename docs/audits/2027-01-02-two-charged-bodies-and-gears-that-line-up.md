@@ -24,8 +24,8 @@ General model: finitely many strands `X_i` of degree `d_i`, each charged by a li
 1. **The charges enter as a product.** The charge part of the full turn of two bodies is `q^(2c Q_A Q_B)`. For small `h = q − q⁻¹` the first order is `c Q_A Q_B h`. Opposite charges give the inverse.
 2. **The strength `c` is not fixed by the rules.** It is `2κ/(2 + κ)`, where `κ` is the strength of the line: two hypercharges `Y`, `Y'` cross by `q^(κ Y Y')`. The book leaves `κ` free. For `κ > 0` it can be any number between 0 and 2. Under the one-scale premise `κ = 6/5` and `c = 3/4`, so the turn is `q^(3/2 · Q_A Q_B)`.
 3. **The gears line up for every state,** and without the line they stand as before after the least common multiple of the degrees, 6 in the Standard Model.
-4. **Lining up fixes the line only up to a period, and only where the phases are roots of unity.** For real `q > 1` there is no aligned object except the empty one, so rule J says nothing there. Picking a representative is a choice.
-5. **`[n][n+1]` does occur between two bodies, but `n` is not a count of strands inside.** It is the weak label of a body that is not neutral. This is another process than the meeting of two charges, so the book's formula for α is not the strength `c`.
+4. **Lining up fixes the line only up to a period, and only where the phases are roots of unity.** For real `q > 1` and a positive line crossing `u ≠ 1` there is no aligned object except the empty one, so rule J says nothing there. Picking a representative is a choice.
+5. **`[n][n+1]` does occur between two bodies, but `n` is not a count of strands inside.** It is the weak label of a body that is not a weak singlet. This is another process than the meeting of two charges, so the book's formula for α is not the strength `c`.
 6. **The Huygens sum gives one more geometric sum,** `1/(1 − ρ^N)` with `N` the least common multiple. The book does not fix the radius factor `ρ` for a tick.
 
 ## 1. Two charged bodies
@@ -50,7 +50,7 @@ General model: finitely many strands `X_i` of degree `d_i`, each charged by a li
 1. At long distance only the part of the turn that belongs to the charge symmetry is left. The neutral part and the parts that exchange the members of a pair are dropped. The book does not derive this.
 2. `V` and the line have one strength each, the same for all bodies.
 3. The diagonal part of the crossing is the form on weights above. This is the standard form of the crossing; it is used by hand.
-4. Only for `c = 3/4`: the one-scale premise.
+4. Only for `c = 3/4`: the one-scale premise. The degrees 2 and 3 enter `c` there. So 3/4 is the page's 3/8 in another form, not a new result.
 
 **Against the tests.** Test 1 is met. Test 2 fails: `c` depends on `κ`, which is free. So `c` is a candidate for the strength only together with a rule for `κ`.
 
@@ -68,21 +68,22 @@ The line can be turned back if the degrees have no common factor in pairs and ea
 - If there is a solution, the others differ from it by the roots of unity of order dividing `n · gcd(2, n)` (`aligned_period`, for two charges without common factor).
 - For `n = 5` this is 5 solutions. Written as `u = e^(2πi ℓ/60)` the period of `ℓ` is 12. That is the book's `ℓ ≡ 1 mod 12` ([sign blindness](../../folio/meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness.md)), found again.
 - The representatives are not alike. What is left after lining up is the form `2ℓk²/5`. For `ℓ = 1` and `49` it is the one of a single strand of degree 5 at level one, which is the one-scale reading. For `ℓ = 13` and `37` it is another (by hand).
+- The fifth solution is `ℓ = 25`. There `2ℓk²/5 = 10k²` is a whole number, so what is left over does not see itself at all. Here `u` has order 12. Rule J does not exclude this case.
 - The choice of `n` is an input as well.
 
-**Rule J for real `q > 1`.** The strands then have no objects `J_i`: the objects that can be undone are the lines only (by hand, for a generic `q`). With `u > 1`, `n` lines go around a charged strand by 1 only if `n = 0` (`no_aligned_real`; for `0 < u < 1` take the inverse). If the determinant strands are trivial, they turn nothing and give no condition. So the strength is **not fixed at all** by rule J.
+**Rule J for real `q > 1` and positive `u ≠ 1`.** That `u` is positive is an assumption, `u = q^λ` with `λ` real. If `u` were a root of unity while `q` is real, a bundle of lines could do a tick by itself. At `u = 1` the lines meet nothing. The strands then have no objects `J_i`: the objects that can be undone are the lines only (by hand, for a generic `q`). With `u > 1`, `n` lines go around a charged strand by 1 only if `n = 0` (`no_aligned_real`; for `0 < u < 1` take the inverse). If the determinant strands are trivial, they turn nothing and give no condition. So among positive `u` the strength is **not fixed at all** by rule J.
 
 *What could take its place for real `q`:* "all letters of all gears cross with one scale". This fixes `u` exactly. It is the one-scale premise, and it is a reading of "the gears need to line up", not a consequence of it.
 
 ## 3. Can a strand count enter?
 
-- **In the meeting of two charges: no.** The full turn has powers of `q` as values. A whole number `[n]` comes in only when a strand is closed.
-- **With a closed strand: yes, in one place.** Carry a closed strand `V` around a body of weak spin `n` and compare with the free loop. The reading is
+- **In the meeting of two charges: no** count of strands inside a body, apart from its charge. The full turn has powers of `q` as values. A whole number `[n]` comes in only when a strand is closed.
+- **With a closed strand: yes.** Carry a closed strand `V`, without line charge, around a body of weak spin `n` and compare with the free loop. The reading is
 
       q^(2n+1) + q^(−2n−1) − [2] = h² [n][n+1]        (loop_reads_casimir)
 
   The book knows this number as the value of its `q`-Casimir ([uniqueness](../../folio/meqou-foundations/quantum-observable-universes/q-casimir-unique.md)). New here is only that it is read from outside.
-- **What `n` is:** the label of the body, half the number of `V` strands in its symmetric part. The inside of the body drops out of it, as in [#22845](https://github.com/litlfred/qou/pull/22845). `n = 9` would be a body of weak spin 9. A neutral body has `n = 0` and the reading is 0.
+- **What `n` is:** the label of the body, half the number of `V` strands in its symmetric part. The inside of the body drops out of it, as in [#22845](https://github.com/litlfred/qou/pull/22845). `n = 9` would be a body of weak spin 9. A weak singlet has `n = 0` and the reading is 0. An electrically neutral body can have another `n`. A charged strand has a further factor from the line, and a closed strand of another kind gives other numbers.
 - It is no product of two charges, has the factor `h²`, and has no extra factor `q`. So test 3 is met by this process and not by the meeting of two charges. **The book's `q[9][10]` and the strength `c` are two different things.**
 
 ## 4. Huygens: adding up the ticks
@@ -105,7 +106,7 @@ The book's own Huygens statement (stationary phase, [item 2](../../folio/meqou-g
 
 ## What is open
 
-- A rule that fixes the line strength `κ` for real `q`.
+- A rule that fixes the line strength `κ` for real `q`, or the same: the [weak mixing angle](../../folio/meqou-annexes/appendix-standard-model/weak-mixing-angle-what-is-missing.md).
 - Why the neutral and the exchanging weak parts are absent at long distance.
 - The step from the strength `c` to a coupling.
 
