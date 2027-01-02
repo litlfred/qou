@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CupCapTrace
+import BraidKnotOctonion.StrandWalks
 import Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
@@ -8,10 +8,8 @@ import Mathlib.Combinatorics.SimpleGraph.Clique
 Here the group is a largest set of nucleons around the bond that are all bonded to each other, with
 one two-state strand for each nucleon and the lowest total spin.
 
-* `walks n k`: the number of ways `n` two-state strands combine to total spin `k/2`. An odd group of
-  lowest spin has the count of the closed group with one more strand (`walks_succ_zero`).
-* `share_two`, `share_three`, `share_four`, `share_six`: the share is `1`, `1/2`, `1/2`, `2/5`, at
-  every `q`. `share_three_high`: three strands of spin `3/2` give `0`.
+* `BraidKnotOctonion/StrandWalks.lean` has the shares of a bond in a group of two, three, four and six
+  strands: `1`, `1/2`, `1/2`, `2/5`, at every `q`.
 * `share_of_group`: if at most four nucleons are all bonded to each other, a bond has share `1/2`
   when its two nucleons have a common neighbour and `1` when they have none. The answer does not
   depend on which largest set is used, and such a set exists (`exists_group`).
@@ -27,59 +25,11 @@ set_option autoImplicit false
 
 namespace QOU.Nuclear.BondLargestGroup
 
-open BraidKnotOctonion.CupCapTrace
-
-/-- The number of ways `n` two-state strands combine to total spin `k/2`: each further strand raises
-or lowers `k` by one, and `k` is never negative. -/
-def walks : ℕ → ℕ → ℕ
-  | 0, 0 => 1
-  | 0, _ + 1 => 0
-  | n + 1, 0 => walks n 1
-  | n + 1, k + 1 => walks n k + walks n (k + 2)
-
-/-- `n` strands of total spin `1/2` have the same count as `n + 1` strands closed to the vacuum. -/
-theorem walks_succ_zero (n : ℕ) : walks (n + 1) 0 = walks n 1 := rfl
-
-section Share
-
-variable {K : Type*} [CommRing K]
-
-/-- `s` is the share of one bond in a group of `n` strands of total spin `k/2`: the ratio of the
-count for the `n - 2` strands that the bond leaves free to the count for all `n`. -/
-def IsShare (n k : ℕ) (s : K) : Prop := (walks (n - 2) k : K) = s * walks n k
-
-/-- The definition is the trace of the bond: `M` is the module of the `n` strands, `M'` that of the
-strands the bond leaves free. -/
-theorem isShare_of_trace [IsDomain K] {M M' : Type*} [AddCommGroup M] [Module K M]
-    [Module.Free K M] [Module.Finite K M] [AddCommGroup M'] [Module K M'] [Module.Free K M']
-    [Module.Finite K M'] (cup : M' →ₗ[K] M) (cap : M →ₗ[K] M') {d s : K} (hd : d ≠ 0)
-    (h : cap ∘ₗ cup = d • LinearMap.id) {n k : ℕ} (hM : Module.finrank K M = walks n k)
-    (hM' : Module.finrank K M' = walks (n - 2) k)
-    (hs : LinearMap.trace K M (cup ∘ₗ cap) = s * LinearMap.trace K M (d • LinearMap.id)) :
-    IsShare n k s := by
-  have := share_eq_rank_ratio cup cap hd h hs
-  rwa [hM, hM'] at this
-
-theorem share_two {s : K} (h : IsShare 2 0 s) : s = 1 := by
-  simp [IsShare, walks] at h; exact h.symm
-
-theorem share_three {s : K} (h : IsShare 3 1 s) : 2 * s = 1 := by
-  simp [IsShare, walks] at h; linear_combination -h
-
-theorem share_three_high {s : K} (h : IsShare 3 3 s) : s = 0 := by
-  simp [IsShare, walks] at h; exact h.symm
-
-theorem share_four {s : K} (h : IsShare 4 0 s) : 2 * s = 1 := by
-  simp [IsShare, walks] at h; linear_combination -h
-
-theorem share_six {s : K} (h : IsShare 6 0 s) : 5 * s = 2 := by
-  simp [IsShare, walks] at h; linear_combination -h
-
-end Share
+open BraidKnotOctonion.CupCapTrace BraidKnotOctonion.StrandWalks
 
 section Graph
 
-variable {V : Type*} (G : SimpleGraph V)
+variable {V : Type*} [DecidableEq V] (G : SimpleGraph V)
 
 /-- A largest set around the bond `u v` in which all nucleons are bonded to each other: no further
 nucleon is bonded to all of them. -/
@@ -94,7 +44,6 @@ variable {G}
 /-- If at most four nucleons are all bonded to each other, every bond has a group. -/
 theorem exists_group (h5 : G.CliqueFree 5) {u v : V} (huv : G.Adj u v) :
     ∃ S, IsGroup G u v S := by
-  classical
   by_contra hno
   push Not at hno
   have step : ∀ n : ℕ, ∃ S : Finset V, G.IsClique S ∧ u ∈ S ∧ v ∈ S ∧ S.card = n + 2 := by
@@ -117,7 +66,6 @@ theorem exists_group (h5 : G.CliqueFree 5) {u v : V} (huv : G.Adj u v) :
 /-- A group has two members exactly when the two nucleons have no common neighbour. -/
 theorem card_eq_two_iff {u v : V} (huv : G.Adj u v) {S : Finset V} (hS : IsGroup G u v S) :
     S.card = 2 ↔ ¬ ∃ w, G.Adj w u ∧ G.Adj w v := by
-  classical
   have hsub : ({u, v} : Finset V) ⊆ S := by
     intro x hx
     rcases Finset.mem_insert.mp hx with rfl | hx
@@ -144,7 +92,6 @@ common neighbour and one when they have none. -/
 theorem share_of_group {K : Type*} [CommRing K] (h5 : G.CliqueFree 5) {u v : V} (huv : G.Adj u v)
     {S : Finset V} (hS : IsGroup G u v S) {s : K} (hs : IsShare S.card (S.card % 2) s) :
     ((∃ w, G.Adj w u ∧ G.Adj w v) → 2 * s = 1) ∧ ((¬ ∃ w, G.Adj w u ∧ G.Adj w v) → s = 1) := by
-  classical
   have hle : S.card ≤ 4 := by
     by_contra hlt
     obtain ⟨T, hT, hc⟩ := Finset.exists_subset_card_eq (show 5 ≤ S.card by omega)

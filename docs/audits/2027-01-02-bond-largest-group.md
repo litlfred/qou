@@ -1,6 +1,7 @@
 # One rule for the group a bond is read on (2027-01-02)
 
 Lean: [`QOU/Nuclear/BondLargestGroup.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/BondLargestGroup.lean)
+and [`BraidKnotOctonion/StrandWalks.lean`](../../folio/quantum-observable-universe/lean/BraidKnotOctonion/StrandWalks.lean)
 (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`). It continues
 [the note of 2027-01-01](2027-01-01-bond-choices-cut.md), after the owner's "keep deriving. formalize and close gaps"
 (2027-01-02 01:19:56Z). No page, table label or number changes. No measured value is used.
