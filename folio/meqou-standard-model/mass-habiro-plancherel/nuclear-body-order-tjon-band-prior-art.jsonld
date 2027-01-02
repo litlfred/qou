@@ -13,7 +13,7 @@
   "label": "rem:nuclear-body-order-tjon-band-prior-art",
   "kind": "remark",
   "title": "Prior art: in nuclear EFT the three-body term is not fixed by two-body data",
-  "interprets": "papers/meqou-standard-model/blocks/conj-binding-manybody-eq-jet-filtration",
+  "interprets": "papers/meqou-standard-model/blocks/rem-binding-manybody-eq-jet-filtration",
   "cites": [
     "references/klein-fewbody"
   ],

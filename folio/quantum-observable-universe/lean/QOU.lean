@@ -209,6 +209,7 @@ import MathlibExt.GradedModuleCat
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
+import MathlibExt.ModularLaw
 import MathlibExt.PartialProductSum
 import MathlibExt.TetrahedronIndex.Definition
 import MathlibExt.FibredGerbe.CentralExtensionDefinition
@@ -3343,6 +3344,7 @@ import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.BraidsAndKnots.StellarTetrahedron
 import QOU.BraidsAndKnots.StrandDeletion
 import QOU.BraidsAndKnots.StrandOrderAbsorption
+import QOU.BraidsAndKnots.SumOverJoinings
 import QOU.BraidsAndKnots.StrangeStrandOctet
 import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
@@ -4997,6 +4999,7 @@ import QOU.MassTheory.A3PrecisionOrderSeparation
 import QOU.MassTheory.A3UnitsConsistency
 import QOU.MassTheory.A4PrecisionOrderSeparation
 import QOU.MassTheory.ActiveSetDominance
+import QOU.MassTheory.ActiveSetTwoRows
 import QOU.MassTheory.AdditiveCorrectionConfinement
 import QOU.MassTheory.AdditiveSignChangingTerm
 import QOU.MassTheory.AffineCumulantSecondDifference
@@ -5069,6 +5072,7 @@ import QOU.MassTheory.BindingQBesselKernel
 import QOU.MassTheory.BindingRecurrenceSpectral
 import QOU.MassTheory.BindingResidualAmplification
 import QOU.MassTheory.BindingSaturationCapA4
+import QOU.MassTheory.BindingStokesNoMorphism
 import QOU.MassTheory.BindingTauAnchorClosure
 import QOU.MassTheory.BindingWeightMarkovPinning
 import QOU.MassTheory.BlochRigidity.Algebra
@@ -6641,6 +6645,7 @@ import QOU.QBeta.HabiroDigitExpansion
 import QOU.QBeta.LadderKernelConstraints
 import QOU.QBeta.QDifferenceLadder
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
+import QOU.QGeometricLanglands.BringTwistedAveragesVanish
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.QuantumGroup.CayleyBranchCuts
@@ -17103,6 +17108,24 @@ import QOU.Transcendental.QCalculus.LiOneOne.LogDiv
 import QOU.Transcendental.QCalculus.LiTwoNegOne
 import QOU.Transcendental.QCalculus.MTowerPrefactorReal
 import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.ModularLawObstruction
+import QOU.Transcendental.QCalculus.ModularLawObstruction.BarAndStar
+import QOU.Transcendental.QCalculus.ModularLawObstruction.ConstOfNorm
+import QOU.Transcendental.QCalculus.ModularLawObstruction.Defs
+import QOU.Transcendental.QCalculus.ModularLawObstruction.ExistsNome
+import QOU.Transcendental.QCalculus.ModularLawObstruction.LaurentAnalytic
+import QOU.Transcendental.QCalculus.ModularLawObstruction.LaurentLaw
+import QOU.Transcendental.QCalculus.ModularLawObstruction.LogRelation
+import QOU.Transcendental.QCalculus.ModularLawObstruction.NomeAddNat
+import QOU.Transcendental.QCalculus.ModularLawObstruction.NomeS
+import QOU.Transcendental.QCalculus.ModularLawObstruction.NormNome
+import QOU.Transcendental.QCalculus.ModularLawObstruction.NormNomeLtOne
+import QOU.Transcendental.QCalculus.ModularLawObstruction.TendstoNorm
+import QOU.Transcendental.QCalculus.ModularLawObstruction.TendstoS
+import QOU.Transcendental.QCalculus.ModularLawObstruction.Theta
+import QOU.Transcendental.QCalculus.ModularLawObstruction.ThetaNeZero
+import QOU.Transcendental.QCalculus.ModularLawObstruction.WeightOfLaw
+import QOU.Transcendental.QCalculus.ModularLawObstruction.ZeroOrConstant
 import QOU.Transcendental.QCalculus.PhiBFibreExtension
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.QCalculus.QDilogCoeffHasSumReal
@@ -17327,7 +17350,10 @@ import QOU.Core.WhiteheadTable
 import QOU.Core.FiveTwoShapes
 import QOU.MassTheory.FiveTwoShapeClass
 import QOU.MassTheory.FiveTwoGluingSolutions
+import QOU.MassTheory.HabiroDilogarithmNoSpecialisation
+import QOU.MassTheory.TraceAtRootsOfUnity
 import QOU.MassTheory.WhiteheadShapeClass
+import QOU.MassTheory.ZHabiroNoDilogarithm
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
 import QOU.Transcendental.SimplexGluing.TwoThreeMoveClass

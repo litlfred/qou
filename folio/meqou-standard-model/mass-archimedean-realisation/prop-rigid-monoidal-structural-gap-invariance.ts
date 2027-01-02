@@ -10,7 +10,7 @@ export default proposition({
   },
   uses: [
     "prop:spin-involution-lp-dual-invariance",
-    "conj:brane-tower-z-habiro",
+    "rem:brane-tower-level-selection-reading",
     "prop:operator-selection-lp",
   ],
   computation: {

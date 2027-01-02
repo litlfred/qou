@@ -1,36 +1,23 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:gs-spectral-decomposition-existence",
-  title:
-    "Spectral decomposition of the mass into descended trace and residue sum",
-  // This ref is CORRECT and was left unchanged (bean qou-ref10).
-  //
-  // It was listed as "absent from the whole corpus" because the corpus-wide
-  // declaration grep enumerates top-level declaration keywords only.
-  // `spectral_decomposition` is a FIELD of `class GBResidueSpectralSum` in
-  // namespace `QOU.BraidKnot` — so the projection's fully-qualified name is
-  // exactly `QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition`, and
-  // the ref also resolves by module path to
-  // `lean/QOU/BraidKnot/GBResidueSpectralSum.lean`. Nothing to fix.
-  lean: {
-    ref: "qou:QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition",
-    validation: "not_checked",
-  },
+export default remark({
+  label: "rem:gs-spectral-decomposition-existence",
+  renamedFrom: ["conj:gs-spectral-decomposition-existence"],
+  title: "Spectral decomposition of the mass into descended trace and residue sum (a reading)",
   uses: [
-    "conj:gs-residue-at-root-existence",
+    "prop:no-nonzero-habiro-dilogarithm",
     "meqou-foundations:prop:block-energy-graded-markov-trace",
     "meqou-foundations:prop:graded-trace-additive-cutoff",
   ],
   tags: [
+    "reading",
     "gs-filtration",
     "spectral-sequence",
     "mass",
     "spectral-decomposition",
-    "noncomputable-opaque",
-    "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 10:12Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-readings-2027-01-02): conjecture to remark, marked as a reading. The residue terms are not defined, because the product is not in the Habiro ring for all braids. The Lean class that carried the identity as a field is no longer cited." },
     { kind: "status", date: "2026-12-24", body: "The graded trace and the confinement level are now the block-term ones; the cutoff of the residue sum is proved (prop:graded-trace-residue-vanishing). The decomposition itself stays a conjecture (owner card 2026-12-24 01:31Z, \"Restate on block energies\", then \"Go ahead, merge on pass\"; bean qou-31mb)." },
     { kind: "status", date: "2026-12-15", body: "Residue at a root of unity defined as Habiro evaluation, with membership in the Habiro ring as the stated hypothesis; reality claimed only for bar-invariant elements. Owner card tap 17:28:04Z 2026-12-15, option \"Habiro evaluation\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     {
