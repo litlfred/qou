@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T18:08:09Z
+updated_at: 2027-01-02T19:10:20Z
 parent: qou-x2v3
 ---
 
@@ -1115,3 +1115,5 @@ OWNER passed on five hints of another swarm (#22924, #22988, #22999, all merged)
 ## 2027-01-03, about 04:35Z, swarm manager #2
 
 OWNER: "try". Exact, NOT read, target known. A: nine quarks follow ONE rule with ratio q^2 in the states where all colours (or all weak letters) are symmetric; the sector with one antisymmetric pair, shape (8,1), has dimension 8, one state per curve; V and W versions are the same representation because of coherence. B: in the symmetric state of n strands with one charge, the charge is on strand i with probability p_i(n) = q^(n+1-2i)/[n]. 1/(q[9][10]) = p_1(9) * p_10(10) = p_1(9) - p_1(10): probability on the first of nine, times probability on the added tenth. Candidate for the missing bridge: alpha is the probability that the charge passes to one more strand. Other direction gives q/([9][10]). Open: direction, why nine, normalisation of alpha, which page adds a strand. With session_01EucfRqUgHj8WssG2gQj3in.
+
+_2027-01-02T19:10:20Z_ — #22996 merged. Owner card: clock condition as a further assumption. Pages in draft PR #23012 (one-clock proposition, face weight, field of light, further assumption); with the second reader, whose agreement verdict is still needed.
