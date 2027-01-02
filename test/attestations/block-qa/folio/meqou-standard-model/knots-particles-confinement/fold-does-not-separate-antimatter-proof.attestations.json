@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/fold-does-not-separate-antimatter-proof",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/fold-does-not-separate-antimatter-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2e2a8c115808",
+          "ts": "530af489e760"
+        },
+        "result": "pass",
+        "evidence": "Against fold_matter, for H_3(q) over a commutative ring with q qi = 1 and h = q - qi. Item 1: conjuncts 1 and 2, with conjunct 3 (the second word is the inverse of the first). Item 2: conjuncts 4 to 6, the image is the inverse and the difference has the stated form. Item 3: conjunct 7, the equivalence over every commutative ring; over the reals h^2 + 2 > 0 and h = 0 only for q^2 = 1. The last sentence only reads items 1 and 3. The narrative follows the Lean steps: the braid relation and uniqueness of inverses, the expansion proton_sub_inverse, and the coordinate on ab read through the map nf to the normal-form algebra.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T16:23:32.000Z",
+        "reviewed_sha": "c6d9cd2c9bad3994de87d4317c08f5f4f28ebd24",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2e2a8c115808",
+          "ts": "530af489e760"
+        },
+        "result": "pass",
+        "evidence": "Against fold_matter, for H_3(q) over a commutative ring with q qi = 1 and h = q - qi. Item 1: conjuncts 1 and 2, with conjunct 3 (the second word is the inverse of the first). Item 2: conjuncts 4 to 6, the image is the inverse and the difference has the stated form. Item 3: conjunct 7, the equivalence over every commutative ring; over the reals h^2 + 2 > 0 and h = 0 only for q^2 = 1. The last sentence only reads items 1 and 3. The narrative follows the Lean steps: the braid relation and uniqueness of inverses, the expansion proton_sub_inverse, and the coordinate on ab read through the map nf to the normal-form algebra.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T16:23:32.000Z",
+        "reviewed_sha": "c6d9cd2c9bad3994de87d4317c08f5f4f28ebd24",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
