@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "roy1992",
+  "type": "article-journal",
+  "title": "Matrices whose coefficients are linear forms in logarithms",
+  "author": [
+    {
+      "family": "Roy",
+      "given": "Damien"
+    }
+  ],
+  "container-title": "Journal of Number Theory",
+  "volume": "41",
+  "issue": "1",
+  "page": "22-47",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1016/0022-314X(92)90081-Y",
+  "note": "Section 4, corollary 2: the strong six exponentials theorem. Statement read in M. Waldschmidt, Variations on the six exponentials theorem, Theorem 2.1; the paper itself was not available."
+}
