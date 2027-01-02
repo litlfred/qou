@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:14:52Z",
- "generatedBy": "preview-index.yml run 53315671578",
+ "generatedAt": "2027-01-02T15:17:57Z",
+ "generatedBy": "preview-index.yml run 53316180342",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,44 @@
  },
  "prs": [
   {
-   "number": 22902,
-   "title": "q-Langlands: property 1 over \u039b\u266f with Whittaker normalisation; classical limit; Tannaka\u2013Krein premises",
+   "number": 22915,
+   "title": "Cell weights and pairing-level spin\u2013orbit strength: listed as choices, with Lean",
    "stage": "ready",
    "labels": [],
-   "head": "15fe7501743fbfdb4346a4c1e1477b4f7692202a",
-   "branch": "claude/q-langlands-twist-property-2027-01-02",
-   "updatedAt": "2027-01-02T15:14:39Z",
-   "createdAt": "2027-01-02T14:51:03Z",
+   "head": "0da764012fe3ce5601d56602f8bb8787504a293a",
+   "branch": "claude/two-unsettled-choices-2027-01-02",
+   "updatedAt": "2027-01-02T15:17:35Z",
+   "createdAt": "2027-01-02T15:17:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22906,
+   "title": "Few-body nuclei move to the speculations (eighth cut)",
+   "stage": "ready",
+   "labels": [],
+   "head": "060aa7b5292efefdba9b6583d8ba9bf1f3e1e0cc",
+   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
+   "updatedAt": "2027-01-02T15:17:15Z",
+   "createdAt": "2027-01-02T15:00:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22907,
+   "title": "Pages: plane partitions in a box, two-row characters, a Hopf algebra with two traces (qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2cc4bff50d114fd202e395ad5ebfba7b17d1ff9",
+   "branch": "claude/braids-knots-kg-backfill-11-2027-01-02",
+   "updatedAt": "2027-01-02T15:15:26Z",
+   "createdAt": "2027-01-02T15:01:00Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -87,21 +117,6 @@
    }
   },
   {
-   "number": 22906,
-   "title": "Few-body nuclei move to the speculations (eighth cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "060aa7b5292efefdba9b6583d8ba9bf1f3e1e0cc",
-   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
-   "updatedAt": "2027-01-02T15:14:13Z",
-   "createdAt": "2027-01-02T15:00:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22905,
    "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
    "stage": "draft",
@@ -114,23 +129,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22913,
-   "title": "lean: Stale Lean Cleanup Train 22 (#21501 Wave 5 \u2014 22 clean modules + BohrVacuumRing fix)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7153a8d76b0d257d2f62a82a7853695a2c4fa9a6",
-   "branch": "claude/stale-lean-train-22-2027-01-02",
-   "updatedAt": "2027-01-02T15:13:46Z",
-   "createdAt": "2027-01-02T15:13:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -228,18 +226,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
-  },
-  {
-   "number": 22907,
-   "title": "Pages: plane partitions in a box, two-row characters, a Hopf algebra with two traces (qou-5dio)",
-   "stage": "ready",
-   "labels": [],
-   "head": "18051bf17699d30745f36e742093902298807ad1",
-   "branch": "claude/braids-knots-kg-backfill-11-2027-01-02",
-   "updatedAt": "2027-01-02T15:01:00Z",
-   "createdAt": "2027-01-02T15:01:00Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22776,
