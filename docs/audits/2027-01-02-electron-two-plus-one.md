@@ -56,9 +56,10 @@ owner:
 
 - **`rem:beta-decay-skein-separation` puts the electron on one strand, strand 4,** and `def:beta-decay-skein` gives it three. Both hold if the fourth strand is the lepton strand whose partner is the antineutrino. With the antineutrino leaving read as a neutrino coming in, this strand is a neutrino before and an
   electron after, as that page assumes. The electron's other two strands are then the second pair. Proposal, not applied. Before: "Put the nucleon on strands $1$ to $3$ and the electron on strand $4$." After: "Put the nucleon on strands $1$ to $3$ and, on strand $4$, the one of the electron's three strands whose
-  partner is the antineutrino; the electron's other two strands are the second pair and take no part in this coupling." That they take no part is a choice.
-- **`prop:linking-does-not-fix-charge` uses `σ₁²σ₂⁻¹` for the muon and `σ₁⁴σ₂⁻¹` for the tau.** `def:lepton` has `σ₀⁴σ₁⁻¹` and `σ₀⁶σ₁⁻¹`. With those words the linking sums are `2, 4, 6` in place of `2, 2, 4`. The conclusion, that charge is not a function of the linking sum, does not rest on item 1 alone; the Lean
-  statement behind the page has to be read before the words are changed.
+  partner is the antineutrino; the electron's other two strands are the second pair and take no part in this coupling." That they take no part is a choice. They are joined to strand 4 by the electron's own word,
+  which this coupling does not contain.
+- **`prop:linking-does-not-fix-charge` uses `σ₁²σ₂⁻¹` for the muon and `σ₁⁴σ₂⁻¹` for the tau.** `def:lepton` has `σ₀⁴σ₁⁻¹` and `σ₀⁶σ₁⁻¹`. With those words the linking sums are `2, 4, 6` in place of `2, 2, 4`. The conclusion, that charge is not a function of the linking sum, rests on item 2 and not on item 1. The Lean
+  defines `muon` and `tau` as the page's words, so a change of the words changes these two definitions, `lepton_linkSums` and the first clause of the theorem together with the page.
 
 ## 5. Does an observation cost anything if it only conjugates?
 
