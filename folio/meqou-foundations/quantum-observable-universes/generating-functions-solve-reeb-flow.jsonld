@@ -17,10 +17,9 @@
     "papers/meqou-foundations/blocks/prop-q-exponential-unique",
     "papers/meqou-foundations/blocks/def-q-dilogarithm",
     "papers/meqou-foundations/blocks/prop-five-term-not-rank-one",
-    "papers/meqou-foundations/blocks/prop-categorical-fourier-exists",
-    "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor"
+    "papers/meqou-foundations/blocks/prop-categorical-fourier-exists"
   ],
-  "interprets": "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor",
+  "interprets": "papers/meqou-foundations/blocks/prop-q-exponential-unique",
   "tags": [
     "q-exponential",
     "q-dilogarithm",

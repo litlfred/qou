@@ -20,7 +20,9 @@
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
     "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation",
     "papers/meqou-standard-model/blocks/def-antineutrino-knot",
-    "papers/meqou-standard-model/blocks/def-confined-particle"
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-standard-model/blocks/def-sm-neutrino",
+    "papers/meqou-standard-model/blocks/rem-sm-neutrino-scope"
   ],
   "tags": [
     "neutrino",

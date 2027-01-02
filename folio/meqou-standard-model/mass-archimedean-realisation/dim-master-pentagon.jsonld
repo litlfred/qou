@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
     "papers/meqou-standard-model/blocks/prop-pachner-pentagon-borromean",
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element"
+    "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element"
   ],
   "cites": [
     "references/ding-iohara1997",
