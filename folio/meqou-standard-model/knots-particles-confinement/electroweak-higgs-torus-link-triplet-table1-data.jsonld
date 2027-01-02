@@ -12,7 +12,7 @@
   ],
   "label": "tbl:electroweak-higgs-torus-link-triplet-table1-data",
   "kind": "table",
-  "title": "Structural dictionary between electromagnetic and electroweak–Higgs force-carrier sectors",
+  "title": "Structural dictionary between the electromagnetic and the electroweak–Higgs formulas",
   "uses": [
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],

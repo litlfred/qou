@@ -2,11 +2,11 @@
  "schema": "witness/v1",
  "engine": "mpmath",
  "scriptFile": "c3_w2_c1_invariant_structure.py",
- "commitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+ "commitSha": "33f63df4d35932b36468df476bd8bb3247db1763",
  "description": "Bean qou-wgnx. Off-axis structure of the connection invariant chi, plus a PRECISION WARNING for the sibling scripts. (1) At DPS=120/NG=500/NH=60 \u2014 the settings of c3_w2_c1_connection_invariant.py, ample on the real axis \u2014 an off-axis evaluation at z = 0.42i has entrywise P-ellipticity deviation ~1.1, i.e. NO signal, and reports log10|chi| = -45.8 where the converged value is -73.4468. Since P(pz) = P(z) is an algebraic identity, that deviation is a pure error meter and must be checked before believing any off-axis number. (2) REFLECTION LAW chi(conj z) = 1/conj(chi(z)), verified to 1e-167, because the real-coefficient operator makes conjugation swap the two 0-side solutions and hence P's rows. Consequently |chi| = 1 on the real axis is AUTOMATIC, not independent connection data \u2014 a correction to how the earlier result reads. (3) Off-axis, |chi| is independent of |z| to ~10 digits and log|chi| is exactly linear in arg z with slope -2 pi/(log p ln 10), i.e. chi behaves like z^(i 2 pi/log p) in a sector, then SATURATES with the bend near arg/pi = 0.447 = arg(-t2)/pi, a 0-side exponent direction. Sector-wise power behaviour switching across exponent rays is the signature of a theta quotient. NOT DETERMINED: chi's divisor, hence not its closed form. Stokes multipliers remain OPEN.",
  "computation": {
   "script": "computations/qbeta/c3_w2_c1_invariant_structure.py",
-  "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+  "scriptCommitSha": "bc7038874957a85963ed9657644485b40d2d8bef",
   "scriptHash": "f9f72bb81b5d"
  },
  "results": {
@@ -53,9 +53,9 @@
  "verdict": "Off the real axis chi behaves like z^(i 2 pi/log p) in a sector \u2014 log|chi| linear in arg z with slope matching -2 pi/(log p ln 10) exactly, and |z|-independent \u2014 then saturates, the bend sitting at arg(-t2), a 0-side exponent direction. Sector-wise power behaviour switching across exponent rays is the signature of a theta quotient, so chi is presumably a ratio of theta_p's in the exponents and T. TWO CORRECTIONS TO EARLIER READINGS: |chi| = 1 on the real axis follows from the reflection law chi(conj z) = 1/conj(chi(z)) and is not independent data; and the sibling scripts' settings, though ample on the real axis, carry NO off-axis signal \u2014 always check entrywise P-ellipticity first, since P(pz) = P(z) is an algebraic identity and therefore a pure error meter. NOT DETERMINED: chi's divisor, hence not its closed form; an elliptic function is fixed by its divisor up to a constant and the sector data constrains but does not supply it. Stokes multipliers remain OPEN.",
  "durationMs": 0,
  "scriptHash": "f9f72bb81b5d",
- "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
- "computedAt": "2026-12-23T16:12:15.336864+00:00",
- "engineVersion": "mpmath 1.3.0",
+ "scriptCommitSha": "bc7038874957a85963ed9657644485b40d2d8bef",
+ "computedAt": "2027-01-02T16:58:48.808045+00:00",
+ "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

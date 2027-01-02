@@ -101,6 +101,22 @@
         "severity": "minor",
         "evidence": "force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: for every TorusKnot K (2<=m<=n, gcd 1), IsBringSaturating K (genus = 4) iff (m,n)=(2,9) or (3,5) -- now the 'exactly' of the md, both directions; both T_{2,9} and T_{3,5} exist as torus knots; a saturating knot has 2g(K)=8, the rank of H_1(Sigma_4,Z)=Z^8. The selection rule g(K)=g(Sigma_4)=4 is a definition in both md and Lean, as the proof block says. The Seifert-homology rank 2g is encoded as the arithmetic 2*genus=8 (standard fact, not formalised as homology). 'Force-carrier sector of any QOU on Sigma_4' is the definitional naming, not a further claim. Proof block solves (m-1)(n-1)=8 as the Lean does; its crossing-number paragraph goes beyond the statement (sibling corollary force_carrier_categorical_complexity).",
         "notes": "The library olean for BraidKnotOctonion.ForceCarrierBringUniqueness is stale: importing the module does not yet expose the _statement decl (checked by compiling the source directly). Rebuild/contribute the cache so lean.ref resolves for importers. .ts still has validation: not_checked."
+      },
+      {
+        "field_hash": {
+          "md": "305c436cf74c",
+          "ts": "b17121c80b82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vwl3-reader",
+          "version": "v1"
+        },
+        "reviewed_tree": "9316a1784a9093123943d54c35d9fd9e32e1ff45",
+        "severity": "minor",
+        "evidence": "QOU.Archimedean.force_carrier_bring_uniqueness_statement (pinned package, MathlibContrib/LowDimTopology/ForceCarrierBringUniqueness.lean) proves genus 4 iff (m,n) is (2,9) or (3,5), the existence of both, and 2g = 8. The page states 2 <= m <= n and gcd 1, the fields of Lean's TorusKnot. The topology (Seifert genus, rank of H1) is standard and not in Lean; saturation is a definition on the page.",
+        "notes": "Read at 101547f270. First reading (f768e0f055) gave warn: 'smallest genus' and 'up to mirror image' were missing; repaired."
       }
     ],
     "proof-statement-integrity": [

@@ -53,6 +53,7 @@ import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import sys
 import json
 import time
+from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 
 import mpmath as mp
@@ -98,20 +99,23 @@ def main():
 
         B_D_AME = AME_B_DEUTERON_MEV_VALIDATION  # AME 2020 deuteron binding (MeV)
         B_D_pred = m_e * abs(mp.mpf(str(sum_with)))
-        err_pct = float((B_D_pred - B_D_AME) / B_D_AME * 100)
+        err_pct = (B_D_pred - B_D_AME) / B_D_AME * 100
+        err_pct_dec = Decimal(mp.nstr(err_pct, 25))
+        err_pct_4dp = str(err_pct_dec.quantize(Decimal("0.0001"), rounding=ROUND_HALF_EVEN))
+        err_pct_1dp = str(err_pct_dec.quantize(Decimal("0.1"), rounding=ROUND_HALF_EVEN))
 
-        print(f"B(D) predicted = m_e × |{sum_with}| = {float(B_D_pred):.6f} MeV")
-        print(f"B(D) AME 2020  = {float(B_D_AME):.6f} MeV")
-        print(f"Error: {err_pct:+.2f}%")
+        print(f"B(D) predicted = m_e × |{sum_with}| = {Decimal(mp.nstr(B_D_pred, 25)).quantize(Decimal('0.000001'), rounding=ROUND_HALF_EVEN)} MeV")
+        print(f"B(D) AME 2020  = {Decimal(mp.nstr(B_D_AME, 25)).quantize(Decimal('0.000001'), rounding=ROUND_HALF_EVEN)} MeV")
+        print(f"Error: {err_pct_dec.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN):+}%")
         print()
 
         # C_knot is the deficit ratio: how far the bare per-λ sum
         # undershoots AME. It is FITTED (defined as B_AME/(m_e·|sum|)),
         # not derived — see module docstring CORRECTION (2026-05-29).
         C_knot = B_D_AME / (m_e * abs(mp.mpf(str(sum_with))))
-        print(f"C_knot(D) = B_AME / (m_e × |sum|) = {float(C_knot):.6f}")
+        print(f"C_knot(D) = B_AME / (m_e × |sum|) = {Decimal(mp.nstr(C_knot, 25)).quantize(Decimal('0.000001'), rounding=ROUND_HALF_EVEN)}")
         print(f"  This is a FITTED deficit ratio (B_AME / m_e|sum|), NOT derived.")
-        print(f"  The bare per-λ formula is off by {err_pct:+.1f}% — gate still open.")
+        print(f"  The bare per-λ formula is off by {err_pct_dec.quantize(Decimal('0.1'), rounding=ROUND_HALF_EVEN):+}% — gate still open.")
         print()
 
         # Build witness
@@ -123,7 +127,7 @@ def main():
         wb.data["B_D_pred_MeV"] = fmt(B_D_pred, 12)
         wb.data["B_D_AME_MeV"] = fmt(B_D_AME, 12)
         wb.data["C_knot_deuteron"] = fmt(C_knot, 6)
-        wb.data["err_pct"] = f"{err_pct:.4f}"
+        wb.data["err_pct"] = err_pct_4dp
         wb.data["free_parameters"] = 0
         wb.data["status"] = "delta_lambda_gate_open"
         wb.data["note"] = (
@@ -142,9 +146,9 @@ def main():
 
         wb.add_assertion(
             "bare_perlambda_undershoots_deuteron",
-            computed=round(err_pct, 1),
-            expected=-82.9,
-            tolerance=0.5,
+            computed=mp.mpf(err_pct_1dp),
+            expected=mp.mpf("-82.9"),
+            tolerance=mp.mpf("0.5"),
             source="Bare per-λ B(D) = m_e·|sum| misses AME by -82.9%; "
                    "C_knot = 5.852 is the FITTED deficit ratio, not a "
                    "derived layer. Δ_λ gate remains open.",
@@ -157,7 +161,17 @@ def main():
             "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
         })
 
-        _save_silent_witness(wb)
+        _save_silent_witness(
+            wb,
+            extra={
+                "q0Anchor": "ambiguous",
+                "q0AnchorReason": (
+                    "reads precomputed sum_with_interface from "
+                    "deuteron-binding-interface-closure.witness.json "
+                    "(q0Anchor=ambiguous); no direct q0 read"
+                ),
+            },
+        )
         print(f"✓ Witness: binding-energy-categorical-deuteron.witness.json")
     else:
         print("ERROR: deuteron-binding-interface-closure.witness.json not found")

@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:31:16.955273+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T18:05:41.294958+00:00",
+  "commitSha": "ffe585b5f77e4afe2c122e12df3458f599716756",
   "assertions": [
     {
       "name": "bare_perlambda_undershoots_deuteron",
-      "computed": -82.9,
-      "expected": -82.9,
+      "computed": "-82.9000000000000000000000000000000000000000000000000000000000",
+      "expected": "-82.9000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "source": "Bare per-λ B(D) = m_e·|sum| misses AME by -82.9%; C_knot = 5.852 is the FITTED deficit ratio, not a derived layer. Δ_λ gate remains open."
     }
   ],
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "binding-energy-categorical-deuteron",
   "scriptFile": "binding_energy_categorical_deuteron.py",
-  "scriptHash": "42dc86a3400a",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "7158d7b40539",
+  "scriptCommitSha": "ffe585b5f77e4afe2c122e12df3458f599716756",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -73,5 +73,7 @@
         "computedAt": "2026-07-18T23:59:56.969530+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "ambiguous",
+  "q0AnchorReason": "reads precomputed sum_with_interface from deuteron-binding-interface-closure.witness.json (q0Anchor=ambiguous); no direct q0 read"
 }

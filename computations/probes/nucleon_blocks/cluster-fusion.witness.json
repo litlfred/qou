@@ -1,5 +1,4 @@
 {
- "scriptFile": "cluster_fusion.py",
  "schema": "qou-probe-witness",
  "probe": "cluster_fusion.py",
  "bean": "qou-brng",
@@ -23,13 +22,13 @@
   {
    "name": "F3_scale_run_A56",
    "pass": true,
-   "detail": "A = 56 in 0.067 s (full route would need lambda of dim 214487... digits 49)"
+   "detail": "A = 56 in 0.09 s (full route would need lambda of dim 214487... digits 49)"
   }
  ],
  "scale_run": [
   {
    "A": 4,
-   "seconds": "0.005",
+   "seconds": "0.006",
    "two_row_blocks": 7,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -37,7 +36,7 @@
   },
   {
    "A": 8,
-   "seconds": "0.007",
+   "seconds": "0.01",
    "two_row_blocks": 13,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -45,7 +44,7 @@
   },
   {
    "A": 16,
-   "seconds": "0.013",
+   "seconds": "0.018",
    "two_row_blocks": 25,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -53,7 +52,7 @@
   },
   {
    "A": 56,
-   "seconds": "0.067",
+   "seconds": "0.09",
    "two_row_blocks": 85,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -65,5 +64,13 @@
   "Top-level two-row characters and Markov trace only; reading-3 lower levels not computed.",
   "Cluster = nucleons 1, 2 with gamma-gamma words V(0)^3 and bond V(2); the rest free V(0)^3.",
   "Nothing fitted; AME not read."
- ]
+ ],
+ "scriptFile": "cluster_fusion.py",
+ "scriptHash": "20fa1cc741dc",
+ "scriptCommitSha": "ffe585b5f77e4afe2c122e12df3458f599716756",
+ "commitSha": "ffe585b5f77e4afe2c122e12df3458f599716756",
+ "engine": "python",
+ "computedAt": "2027-01-02T18:05:55.212377+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
