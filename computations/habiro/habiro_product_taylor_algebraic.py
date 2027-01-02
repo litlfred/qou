@@ -223,7 +223,7 @@ def main():
     print(f"  Bridge Taylor coefficients (in t = q-1):")
     for k in range(min(TAYLOR_ORDER, 6)):
         bk = bridge_poly.nth(k)
-        print(f"    b_{k} = {bk}  ≈ {float(bk):.10f}")
+        print(f"    b_{k} = {bk}  ≈ {mp.nstr(mp.mpf(bk.numerator) / bk.denominator, 12)}")
 
     print()
 
@@ -414,7 +414,7 @@ def main():
                     expected=1, tolerance=0,
                     source=f"Taylor O(t^{TAYLOR_ORDER}) matches exact bridge to <1%")
 
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0Value': Q_50_DIGIT_STR})}")
 
 
 if __name__ == "__main__":

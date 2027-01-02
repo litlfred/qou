@@ -11,4 +11,4 @@ See [Table 1](#tbl:atomic-braid-table1-data).
 
 *Clause 1 is exponential in $A$, and the atomic braid, which carries the electron shell, differs from the nuclear core $\mathcal{B}_K$ ([scope](#rem:atomic-braid-scope)).*
 
-*For hydrogen ($A = 1$): the bare $[e, \mathfrak{p}]$ braid is LP-unstable. The $\mathfrak{p}e$ crossing uses the $\mathcal{B}_3$-dressed eigenvalues $(q^5, -q^{-5})$ instead of the bare $(q^{-1}, -q)$.*
+*For hydrogen ($A = 1$) the $\mathfrak{p}e$ crossing uses the $\mathcal{B}_3$-dressed eigenvalues $(q^5, -q^{-5})$ instead of the bare $(q^{-1}, -q)$.*

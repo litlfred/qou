@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Universality of the critical exponent: dependence on $\\chi(A)$ alone",
   uses: [
-    "conj:critical-exponent",
+    "prop:critical-exponent",
     "meqou-foundations:def:blowup-yekutieli",
   ],
   tags: [

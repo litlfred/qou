@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:straight-vortex-pair",
+  "kind": "proposition",
+  "title": "A straight anti-parallel vortex pair does not collide",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-straight-vortex-pair"
+  ],
+  "tags": [
+    "vorticity",
+    "biot-savart",
+    "anti-parallel"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.StraightVortexPair.straight_vortex_pair",
+  "text": "straight-vortex-pair.md",
+  "provenance": "authored"
+}

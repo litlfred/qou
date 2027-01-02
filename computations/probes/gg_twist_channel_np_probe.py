@@ -13,6 +13,13 @@ unchanged (re-run 2026-11-20, witness byte-identical); only the "photon twist ch
 superseded. Under the ruling the photon's own fourth-term channel is V, already the nucleon letter.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import pathlib
@@ -74,7 +81,7 @@ def main():
            "q0AnchorReason": "all published results are exact over Q(q); q0 enters only the display-only *_q0 fields, evaluated at word_level_epsilon_probe.Q0 = the proton pin truncated to 16 significant digits",
            "rows": rows}
     pathlib.Path(__file__).with_name("gg-twist-channel-np.witness.json").write_text(
-        json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(res, script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

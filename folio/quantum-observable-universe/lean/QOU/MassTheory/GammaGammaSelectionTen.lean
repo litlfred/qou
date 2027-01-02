@@ -80,16 +80,18 @@ end Generic
 
 section Traces
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
-theorem trace_vtx_pow_six {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_six {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 6).trace =
       (h ^ 2) ^ 6 + 6 * (h ^ 2) ^ 5 + 9 * (h ^ 2) ^ 4 - 4 * (h ^ 2) ^ 3 - 12 * (h ^ 2) ^ 2 + 2 := by
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_six]
   ring
 
-theorem trace_vtx_pow_seven {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_seven {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 7).trace =
       -(h ^ 2) ^ 7 - 7 * (h ^ 2) ^ 6 - 14 * (h ^ 2) ^ 5 + 21 * (h ^ 2) ^ 3 + 7 * (h ^ 2) ^ 2
@@ -97,7 +99,8 @@ theorem trace_vtx_pow_seven {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = 
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_seven]
   ring
 
-theorem trace_vtx_pow_eight {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_eight {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 8).trace =
       (h ^ 2) ^ 8 + 8 * (h ^ 2) ^ 7 + 20 * (h ^ 2) ^ 6 + 8 * (h ^ 2) ^ 5 - 30 * (h ^ 2) ^ 4
@@ -105,7 +108,8 @@ theorem trace_vtx_pow_eight {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = 
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_eight]
   ring
 
-theorem trace_vtx_pow_nine {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_nine {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 9).trace =
       -(h ^ 2) ^ 9 - 9 * (h ^ 2) ^ 8 - 27 * (h ^ 2) ^ 7 - 21 * (h ^ 2) ^ 6 + 36 * (h ^ 2) ^ 5
@@ -113,7 +117,8 @@ theorem trace_vtx_pow_nine {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_nine]
   ring
 
-theorem trace_vtx_pow_ten {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_ten {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 10).trace =
       (h ^ 2) ^ 10 + 10 * (h ^ 2) ^ 9 + 35 * (h ^ 2) ^ 8 + 40 * (h ^ 2) ^ 7 - 35 * (h ^ 2) ^ 6
@@ -248,6 +253,7 @@ theorem hoefsmitVtx_traces_ten {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b
           - 35 * (hOf q ^ 2) ^ 6 - 98 * (hOf q ^ 2) ^ 5 - 15 * (hOf q ^ 2) ^ 4
           + 60 * (hOf q ^ 2) ^ 3 + 15 * (hOf q ^ 2) ^ 2 - 10 * hOf q ^ 2 - 1 := by
   obtain ⟨hqinv, hh, ha, ha', hb, hq21⟩ := hoefsmit_relations hq1 hbr
+  rw [← Ring.inverse_eq_inv'] at hqinv hh
   unfold hoefsmitVtx
   exact ⟨trace_vtx_pow_six hqinv hh ha ha' hb hq21, trace_vtx_pow_seven hqinv hh ha ha' hb hq21,
     trace_vtx_pow_eight hqinv hh ha ha' hb hq21, trace_vtx_pow_nine hqinv hh ha ha' hb hq21,
