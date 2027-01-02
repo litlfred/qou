@@ -287,9 +287,9 @@ def main() -> int:
     print("\nCALIBRATION -- log10(duality_gap / max|x*|) by declared backend:")
     for b, vals in sorted(calib.items()):
         v = sorted(vals)
-        print(f"   {b:<22} n={len(v):<4} min={float(v[0]):7.1f} "
-              f"median={float(v[len(v)//2]):7.1f} max={float(v[-1]):7.1f}")
-    print(f"   cut at {float(F64_CUT)}; ambiguous band ({float(MPFR_EDGE)}, {float(F64_CUT)})")
+        print(f"   {b:<22} n={len(v):<4} min={mp.nstr(v[0], 4):>7} "
+              f"median={mp.nstr(v[len(v)//2], 4):>7} max={mp.nstr(v[-1], 4):>7}")
+    print(f"   cut at {mp.nstr(F64_CUT, 4)}; ambiguous band ({mp.nstr(MPFR_EDGE, 4)}, {mp.nstr(F64_CUT, 4)})")
 
     print(f"\nUNDECLARED records ({declared['NO backend field']}), what can be inferred:")
     for k, n in verdicts.most_common():
@@ -300,10 +300,10 @@ def main() -> int:
     print(f"\nINFERRED f64-era: {len(inferred_f64)} "
           f"({len(dep)} deprecated, {len(live)} live)")
     for f, path, rel in live:
-        print(f"   LIVE       rel={float(rel):7.1f}  {f}{path}")
+        print(f"   LIVE       rel={mp.nstr(rel, 4):>7}  {f}{path}")
     if args.include_deprecated:
         for f, path, rel in dep:
-            print(f"   deprecated rel={float(rel):7.1f}  {f}{path}")
+            print(f"   deprecated rel={mp.nstr(rel, 4):>7}  {f}{path}")
     elif dep:
         print(f"   ({len(dep)} under _deprecated/ hidden; --include-deprecated to list)")
 

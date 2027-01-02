@@ -59,6 +59,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+from decimal import Decimal, InvalidOperation
 import argparse
 import json
 import pathlib
@@ -107,7 +108,11 @@ def _hook_weight(shape, q):
 
     Hook-length formula: d_q(λ) = [n]_q! / ∏_x [h(x)]_q.
     """
-    from math import prod
+    def prod(vals):
+        out = 1
+        for _v in vals:
+            out *= _v
+        return out
     rows = list(shape)
     if not rows or rows[0] <= 0:
         return None
@@ -212,8 +217,8 @@ def is_plancherel_not_markov(shape, value) -> bool:
 def is_c_scale(value) -> bool:
     """Above the D-residue band. See C_SCALE_FLOOR for how it was measured."""
     try:
-        return abs(float(str(value))) > C_SCALE_FLOOR
-    except (TypeError, ValueError):
+        return abs(Decimal(str(value))) > Decimal(str(C_SCALE_FLOOR))
+    except (TypeError, ValueError, InvalidOperation):
         return False
 
 
