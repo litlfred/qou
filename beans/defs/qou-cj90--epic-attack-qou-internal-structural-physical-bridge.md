@@ -113,3 +113,5 @@ Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of
 2027-01-02T01:35Z: owner approved the #22403 wording ("yes to all recommnded", via swarm manager #2). Rulings row added, main merged, marked ready; head 816c00a225, KG PASS, deletion guard OK, 4 preflights pass.
 
 2027-01-02T01:27Z: #22403 MERGED: per-braid tower and remainder bound retired, Borromean proposition V(q^2)/4 landed, citing pages repaired, Lean BacklogRCardRestatements + PerBraidMassTowerNotMass on main. Left in the lot: #22390 (audit + bridge probes, its Lean now on main), #22401 (S-splits, audit only), the trilog narrowing card, canonical-closure-torus-chain (B), gb-depth (B), stokes-dt (X).
+
+2027-01-02T02:30Z: #22390 (head b172eb2072): 45 precision gates run separately: 22 pass, 22 fail, 1 selftest fail; no failure names a file of the PR (all cite files on main). Left draft per swarm manager #2; worker paused. Not yet checked: the same gates on main; serial re-run of witness-shape-guard and provenance-drop.
