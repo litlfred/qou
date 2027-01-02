@@ -1185,3 +1185,7 @@ W-FSC's #23027 (Phase 4) is merged; #23022 too (the overall electromagnetic weig
 ## 2027-01-02, about 20:30Z, swarm manager #2
 
 #23024 PASS at 59cd94bd9e, landing when green. CORRECTION: "matter and antimatter see the same" is half true: for the curves turned round yes, for the mirror image no (q/([9][10])); no page says which is charge conjugation. Number nine of the choices: this probability, not the amplitude, is the strength. NINE choices, ten with Z. #23029 (what the circuit says) Lean PASS, corrections open: half the vacuum impedance over h/e^2 is exactly the network note's formula. An equality of the network form and the chain form would fix q; NOT pursued, ruling 2026-08-02 (nobody derives q).
+
+## 2027-01-02, about 20:45Z, swarm manager #2
+
+#23024 merged (f25c977692). #23012: reader finds no contradiction with #23022 (two routes to 3/8); two linking sentences go in. W-FSC accepted the remark that 3/8 also needs one common weight f_0 for the three forces; the owner passed on their new first sentence, folded into #23012 word for word. W-FSC keeps off sm-axioms-account.md until #23012 lands. Both swarms agree: nine strands do not follow one rule through quark curves; divider, not Hall. Open on both sides: the charge-state count and the massless state.
