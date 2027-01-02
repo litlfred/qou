@@ -136,6 +136,23 @@
           "id": "agent:exposition-order-reviewer",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f372a4eeee2",
+          "ts": "02f8592b182c",
+          "lean": "b54f7213bebd"
+        },
+        "result": "pass",
+        "evidence": "MATCH (statement and proof). framing_spinOrbit_belt_scale_package has the three items with the same hypotheses: the dressed twist ratio (A^4)^(2l+1) for l >= 1; the belt lengths of both subshells, the difference 2, the exponent identity, and both cumulative lists equal to 2, 8, 20, 28, 50, 82, 126; the scaling of the energies and of both chambers for V0 > 0, and the four bounds of the window, in product form. The changed citation is right: prop:shell-transition-knot proves these seven numbers from C_N and C_(N-1) + 2(N+1). Lean read, not compiled.",
+        "notes": "Independent read at d358c83514; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T16:08:49.000Z",
+        "reviewed_sha": "d358c83514c6439b0b10cd9596075f9986babdfa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

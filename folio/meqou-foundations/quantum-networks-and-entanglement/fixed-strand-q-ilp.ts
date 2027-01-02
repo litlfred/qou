@@ -5,7 +5,7 @@ export default definition({
   defines: ["fixed-strand-q-ilp", "inactive-pair", "bound-piece"],
   lean: { ref: "qou:QOU.StandardModel.FixedStrandQILP.cost" },
   title: "The q-ILP with a fixed number of strands",
-  uses: ["def:confinement-ilp", "meqou-standard-model:def:confined-particle", "meqou-standard-model:def:labelled-mass-trace"],
+  uses: ["def:confinement-ilp", "meqou-standard-model:def:confined-particle", "meqou-standard-model:def:labelled-mass-trace", "prop:priced-least-action"],
   tags: ["ilp", "confinement", "strand-count", "inactive-pair", "gluon", "beta-decay"],
   authorNotes: [
     {
@@ -19,6 +19,12 @@ export default definition({
       date: "2027-01-02",
       body:
         "Owner card tap 2027-01-02 15:48:20Z (\"Yes, change it and open\"): the third constraint now allows strands to be exchanged between particles in a bound piece; before, every particle had to close on its own. The new rule is a choice, as the old one was. Lean QOU/Nuclear/ExchangeQILP.lean: the cheapest states are exactly those of the old problem (`least_iff`), a state with no bound piece exchanges no strand (`separate_pieces_exchange_nothing`), and the condition on whole particles is needed (`stray_unbound`). Two nucleons still cost least side by side. Audit: docs/audits/2027-01-02-q-ilp-with-exchanges.md. Old wording: fsh-guts retired-blocks/q-ilp-exchanges-2027-01-02.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body:
+        "Owner card tap 2027-01-02 16:14:37Z (\"Yes, say it and open\"): the page now says that the order of the three costs is a choice. The order itself is unchanged. Lean QOU/Nuclear/ExchangeOrderPrice.lean (`apart_least`, `two_swaps_cheaper_iff`, `join_price`). Audit: docs/audits/2027-01-02-q-ilp-order-of-comparison.md. Old wording: fsh-guts retired-blocks/q-ilp-order-is-a-choice-2027-01-02.",
     },
   ],
 });

@@ -66,7 +66,7 @@ theorem exists_deformation (h : FinType a d) (hoff : ∀ i j, i ≠ j → a i j 
         rw [h, inf_top_eq] at h2
         exact (Submodule.mem_bot k).mp (h2 ▸ Submodule.subset_span ⟨[], rfl⟩)
       obtain ⟨W₁, _, _, σ₁, -, -, -, _, _, h₁⟩ := exists_free_specialisation h hoff q
-        (dominant_of_generic hht h.diag (fun i _ hm => qIntZ_ne_zero_all h hq' i hm) hv hE hv0)
+        (dominant_of_generic hht h.diag (fun i _ hm => (qIntZ_ne_zero_all h hq' i hm).isUnit) hv hE hv0)
       obtain ⟨W₂, _, _, _, _, σ₂, h₂⟩ := ih _ hlt (ρ.restrict hC) rfl
       exact ⟨W₁ × W₂, inferInstance, inferInstance, inferInstance, inferInstance, σ₁.prod σ₂, fun μ => by
         rw [finrank_prod_P, h₁, h₂, finrank_P_split hc hL hC, finrank_eq_genMult h hoff hq' (restrict_isHighest hv hE) h1]⟩

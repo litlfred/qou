@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:50.479577+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T16:12:58.672474+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "prefixes_not_matching_the_two-lineage_phase_structure",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 93,
+  "durationMs": 127,
   "computation": "hecke-prefix-phases",
   "scriptFile": "hecke_prefix_phases.py",
   "scriptHash": "4f1ccd348bc1",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

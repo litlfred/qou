@@ -276,7 +276,7 @@ theorem finrank_notRoot (hq : GenericParameter.NotRootOfUnity (q : L)) {V N : Ty
     (μ : Fin r → ℤ) :
     Module.finrank L (LinearMap.range (ρ.P μ)) = Module.finrank k (LinearMap.range (σ.P μ)) := by
   have hdom := dominant_of_generic htA_pos cartanA_diag
-    (fun i n hn => by rw [pow_one]; exact qIntZ_ne_zero_of_notRoot hq hn) hv.P_v hv.E_v hv0
+    (fun i n hn => by rw [pow_one]; exact (qIntZ_ne_zero_of_notRoot hq hn).isUnit) hv.P_v hv.E_v hv0
   obtain ⟨lam', rfl⟩ : ∃ lam' : Fin r → ℕ, lam = fun i => (lam' i : ℤ) :=
     ⟨fun i => (lam i).toNat, funext fun i => (Int.toNat_of_nonneg (hdom i)).symm⟩
   obtain ⟨W, _, _, _, τ, x, hx0, hx⟩ := exists_highest (tK q) lam'
@@ -301,7 +301,7 @@ theorem classification_notRoot (hq : GenericParameter.NotRootOfUnity (q : L)) :
       ∃! lam : Fin r → ℕ, ∃ v, v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v) := by
   refine ⟨fun lam => ?_, fun lam V W _ _ _ _ ρ σ v w hv hw hv0 hw0 h1 h2 =>
     iso_of_simple htA_pos hv hw hv0 hw0 h1 h2, fun V _ _ _ ρ hs =>
-    existsUnique_highest (fun _ hm => qIntZ_ne_zero_of_notRoot hq hm) ρ hs⟩
+    existsUnique_highest (fun _ hm => (qIntZ_ne_zero_of_notRoot hq hm).isUnit) ρ hs⟩
   obtain ⟨V, _, _, _, ρ, v, hv0, hv⟩ := exists_highest q lam
   obtain ⟨M, i1, i2, i3, τ, x, hx0, hx, hs, -⟩ := exists_simple_le htA_pos hv hv0
   exact ⟨M, i1, i2, i3, τ, x, hx0, hx, hs⟩

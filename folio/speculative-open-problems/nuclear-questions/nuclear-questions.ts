@@ -62,6 +62,7 @@ export default chapter({
       label: "sec:atoms-and-colour-pairs",
       blocks: [
         "atomic-lp-stability-dressing",
+        "noble-gas-stability-index",
         "color-pairing-binding",
       ],
     }),
