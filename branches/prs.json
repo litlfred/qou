@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:29:04Z",
- "generatedBy": "preview-index.yml run 53222927399",
+ "generatedAt": "2027-01-02T00:32:09Z",
+ "generatedBy": "preview-index.yml run 53223036306",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,6 +65,66 @@
  },
  "prs": [
   {
+   "number": 22704,
+   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d725b239149d646feda66ff42dd42e21e4305b6e",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-02T00:30:13Z",
+   "createdAt": "2027-01-01T23:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "23f7a7aa854a6c4398e3f2bc36f4bc26e2ce89e3",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-02T00:29:10Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+   }
+  },
+  {
+   "number": 21439,
+   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+   "stage": "draft",
+   "labels": [],
+   "head": "9a954a8c9f54c148d879511c64b71f0402ded121",
+   "branch": "claude/cup-cap-jones-2026-12-28",
+   "updatedAt": "2027-01-02T00:28:57Z",
+   "createdAt": "2026-12-28T22:26:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
+   "number": 20474,
+   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
+   "stage": "draft",
+   "labels": [],
+   "head": "4544b2327581215bb0d87d6893850f52d2c19e4d",
+   "branch": "claude/project-thread-mdeuy4",
+   "updatedAt": "2027-01-02T00:28:56Z",
+   "createdAt": "2026-12-27T05:36:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
+   }
+  },
+  {
    "number": 20445,
    "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
    "stage": "draft",
@@ -108,21 +168,6 @@
    "createdAt": "2026-12-28T04:09:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22704,
-   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d06ba1eba36ab96472c4be3f9d43c789494f3c68",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-02T00:22:26Z",
-   "createdAt": "2027-01-01T23:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
   },
   {
    "number": 21352,
@@ -337,21 +382,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "9fe7c412a6450c71b3b5f6ab0d92ac19b65bed73",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-01T22:58:16Z",
-   "createdAt": "2027-01-01T22:29:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
    }
   },
   {
@@ -1259,21 +1289,6 @@
    "thread": {}
   },
   {
-   "number": 21439,
-   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
-   "stage": "draft",
-   "labels": [],
-   "head": "9a954a8c9f54c148d879511c64b71f0402ded121",
-   "branch": "claude/cup-cap-jones-2026-12-28",
-   "updatedAt": "2026-12-28T22:48:58Z",
-   "createdAt": "2026-12-28T22:26:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
-   }
-  },
-  {
    "number": 21429,
    "title": "Ideal q-tetrahedron and the figure-eight complement",
    "stage": "draft",
@@ -1305,21 +1320,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
    },
    "preview": "claude-project-thread-dhqf0z"
-  },
-  {
-   "number": 20474,
-   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
-   "stage": "draft",
-   "labels": [],
-   "head": "4544b2327581215bb0d87d6893850f52d2c19e4d",
-   "branch": "claude/project-thread-mdeuy4",
-   "updatedAt": "2026-12-28T21:25:43Z",
-   "createdAt": "2026-12-27T05:36:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
-   }
   },
   {
    "number": 20052,
