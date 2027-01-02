@@ -1016,3 +1016,8 @@ _2027-01-02T17:08:33Z_ — #22969 and #22972 corrected after the second reading.
 
 LANDED: #22972 (least action and pairs of strands, Lean) at e78f3e7eef, merge b475bcf77f, preflight green. #22969 (torus knots and folding) at ab5853e759, checker PASS on the whole request; no preflight applies (only docs/audits and computations/probes).
 #22980 (conditions on the field of light) at ed47f2e7a2: main answer stands, three corrections: (1) electric and dual alike works only for lines and fixes alpha = 1/2 at one edge whatever q is; (2) the clock condition contradicts "no own term"; (3) for V and W the clock gives the cost only. No owner card before the corrected head.
+
+## 2027-01-02, about 22:15Z, swarm manager #2
+
+LANDED: #22982 (remark "several pieces" replaced by two sentences, owner card) at 4c672973f0.
+OWNER CARD on the field of light (#22980, PASS at 5461089423): chose "Add the clock condition" and "Add light as turning of the line", and wrote: "what is impact of the slected?  clock condition seems like cohernecey condiition on QOU itself, no? in order to hold mulitple fundametnal strands, interetewined or not...". NOT read: the owner is right; def:categorical-time has one clock Z -> Aut(id_C) for the whole category, so one number of turns for all strands is already there. New is only that the cost of a face is a tick of that clock; number and direction stay free. Separate clocks are possible only for strands that do not see each other. So it belongs to a general QOU, and the Standard Model is an instance. session_01EucfRm6QEdDzqJjxFoTDu5 drafts texts, proof and impact list; owner card on the texts before any page changes.
