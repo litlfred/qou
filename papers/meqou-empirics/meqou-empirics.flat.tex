@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3838,23 +3838,27 @@ This section uses \emph{Braids and Knots}, \emph{Nuclear Interactions and Bindin
 
 Some rows of the accuracy dashboard are conditional: the value has no fitted parameter, but its derivation passes through a hypothesis that is not proved. This section and the next three state each such hypothesis as a conjecture, so that every conditional row points to the exact statement it rests on. A proof of the conjecture discharges the row, and a refutation removes it.
 
-This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[conj:layer-spacing-law]{The layer-spacing law} is a conjecture, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Two chosen rules give rival accounts of a bond's share of its pair weight: \hyperref[def:edge-share-markov-power-uncapped]{the uncapped Markov power} and \hyperref[def:closed-edge-carries-turnback]{the turnback}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[def:coulomb-cell-fibre-steps]{the Coulomb cell}, which is a choice of the model, follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
+This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[def:layer-spacing-law]{The layer-spacing law} is a choice of the model with two free constants, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Two chosen rules give rival accounts of a bond's share of its pair weight: \hyperref[def:edge-share-markov-power-uncapped]{the uncapped Markov power} and \hyperref[def:closed-edge-carries-turnback]{the turnback}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[def:coulomb-cell-fibre-steps]{the Coulomb cell}, which is a choice of the model, follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
 
 The Coulomb part rests on one proved result, the FCC site sum and its ball limit. For two charges the lattice energy is known exactly, and \hyperref[prop:fcc-charge-pair-energy]{on the whole lattice it has no minimum}. Two readings apply it to light mirror nuclei with different lengths: \hyperref[rem:watson-fcc-thomson-blob-coulomb]{one pair with the annular blob} and \hyperref[rem:fcc-discrete-poisson-coulomb]{one rigid pair}. A closing proposition shows how \hyperref[prop:mirror-coulomb-error-cancellation]{two errors can cancel} in such a comparison.
 
-\begin{conjecture}[{Pauli-ladder spacing law over the tetrahedral fold layers}]
-  \label{conj:layer-spacing-law}
-  \blockannot[drafted]{conj:layer-spacing-law}{QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw}{meqou-empirics/observations/layer-spacing-law.md}
-Let $L(A)$ be the fold-layer index of the tetrahedral shell ordering, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of the Fermi-spacing conjecture obeys, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
+\begin{definition}[{Pauli-ladder spacing law over the tetrahedral fold layers}]
+  \label{def:layer-spacing-law}
+  \blockannot[drafted]{def:layer-spacing-law}{QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw}{meqou-empirics/observations/layer-spacing-law.md}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+Let $L(A)$ be the fold-layer index of the tetrahedral shell ordering, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of the Fermi spacing \textbf{obeys the layer-spacing law} if, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
 $\omega_n\,(n+\allowbreak{}2) =\allowbreak{} c_0 +\allowbreak{} (n+\allowbreak{}2)\,w,\qquad 12\,a(A) =\allowbreak{} c_0 +\allowbreak{} \bigl(L(A)+\allowbreak{}2\bigr)\,w,$
 where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are kept together as one family: the radius law ($w = 0$, constant coefficient $a = c_0/12$, here $a_{\mathrm{kin}} = \varepsilon_F/3$) and the fixed layer spacing ($c_0 = 0$, $a(A) = (L(A)+2)\,w/12$ with one spacing $w$ for every layer). The two meet exactly at $n = 2$ when $4w = c_0$.
 
+\textbf{What the law says, and what it leaves open.} Two closed layers fix $c_0$ and $w$, so the law says something only from the third layer on: constants $c_0, w$ exist exactly when $(n+2)\,\omega_n$, which is $12\,a$ on a closed layer, grows by the same amount from each layer to the next. This growth is $w$. In the other direction, every pair $c_0, w$ has a ladder, namely $\omega_n = w + c_0/(n+2)$. So the law does not fix its constants, and no premise of the model supplies them. The Fermi spacing forces $w = 0$. An instance with $w \ne 0$ is therefore an alternative to it, not a refinement.
+
 \textbf{Scope (the layer-averaged ladder).} The coefficient $a(A)$ belongs to the ladder averaged over the levels of each fold layer, not to the exact ladder. The fold layers are the label classes of the four spin–isospin cosets of the FCC lattice, so layer $n$ holds $4\binom{n+1}{2}$ states and closes at $4\binom{n+2}{3}$ (\href{../../quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingExactLadder.lean}{\texttt{layer\allowbreak{}Size\_\allowbreak{}eq\_\allowbreak{}four\_\allowbreak{}labels}, \texttt{fold\allowbreak{}Closure\_\allowbreak{}eq\_\allowbreak{}four\_\allowbreak{}labels}}). Moving nucleons between levels of one layer costs nothing (\texttt{within\_\allowbreak{}layer\_\allowbreak{}transfer\_\allowbreak{}free}), so on a closed layer the exact cost of an excess $D = \vert N - Z\vert $ is $\omega D/2$, linear in $D$; no quadratic $a\,D^2/A$ agrees with it at both $D = 4$ and $D = 8$ (\texttt{closed\_\allowbreak{}layer\_\allowbreak{}not\_\allowbreak{}quadratic}). The quadratic form, and with it $a(A)$, exists only after the average over each layer. A preregistered test of the layer signature in measured binding energies found no layer fine structure beyond what the shell term already carries (see the audit), which is consistent with reading the law on the averaged ladder.
 
-The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was specified prior to evaluation alongside three alternative candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not empirically distinguished: a flat coefficient of the same size performs comparably on $Q_\beta$ (see the comparison analysis). The row is Conditional on this class and never Derived.
+The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was specified prior to evaluation alongside three alternative candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not empirically distinguished: a flat coefficient of the same size performs comparably on $Q_\beta$ (see the comparison analysis). A value obtained from this instance is Selected, never Derived.
 
-\textbf{Remark (eigenline reading of $[3]_q$, Conditional, not support).} In the two-dimensional block of $H_3(q)$ the four eigenlines of the adjacent generators $\sigma_1,\sigma_2$ have cross-ratio $-[3]_q$, the same $q$-dimension that multiplies $E_0$ in the scored spacing. This gives a reading of the factor $[3]_q$ as an eigenline quantity, with the unit $E_0$ supplied by the weak sector. It does not fix the spacing: the braid relation forces the angle between any two adjacent generators in every representation of $H_N(q)$, so the same $-[3]_q$ arises in every layer and no layer index enters through it; the dependence on $A$ comes only from the fold index $L(A)$. Replacing $E_0$ by the other weak-sector unit $U_1$ scores the same within the flat-coefficient null (Q-median 49.1 \% against 53.0 \%), so the data do not choose the unit either. The cross-ratio identity holds algebraically over any commutative ring.
-\end{conjecture}
+\textbf{Remark (eigenline reading of $[3]_q$, not support).} In the two-dimensional block of $H_3(q)$ the four eigenlines of the adjacent generators $\sigma_1,\sigma_2$ have cross-ratio $-[3]_q$, the same $q$-dimension that multiplies $E_0$ in the scored spacing. This gives a reading of the factor $[3]_q$ as an eigenline quantity, with the unit $E_0$ supplied by the weak sector. It does not fix the spacing: the braid relation forces the angle between any two adjacent generators in every representation of $H_N(q)$, so the same $-[3]_q$ arises in every layer and no layer index enters through it; the dependence on $A$ comes only from the fold index $L(A)$. Replacing $E_0$ by the other weak-sector unit $U_1$ scores the same within the flat-coefficient null (Q-median 49.1 \% against 53.0 \%), so the data do not choose the unit either. The cross-ratio identity holds algebraically over any commutative ring.
+\end{definition}
 
 \phantomsection\label{rem:fold-level-ladder-how-it-fits}\begin{definition}[{Edge share as an uncapped Markov power of completed cells}]
   \label{def:edge-share-markov-power-uncapped}
@@ -4041,7 +4045,7 @@ A bond is the cup–cap $e = q - \sigma = [2]_q P_0$. In the bulk each end of a 
 
 The conjecture is that inside a complete spin–isospin quartet, where all four strands are present, the cup–caps of the six bonds close into loops. An end then sees the whole cup–cap $e$, with occupancy $\mathrm{tr}\,e = 1/[2]_q$, and the quartet bond share is
 $u_Q \;=\allowbreak{}\; \frac{2}{[2]_q} \;=\allowbreak{}\; [2]_q\, u_b,$
-the bulk share times the loop value $[2]_q$. The difference $u_Q - u_b$ is the \hyperref[def:quartet-cell-term]{quartet cell} per unit bond energy, and it is $\tfrac12$ exactly at $q = 1$ (\hyperref[prop:quartet-loop-half]{the loop bound}). Why the loops close only when all four strands are present reduces to \hyperref[conj:closes-only-on-zero-weight]{the singlet premise}: a closed loop needs a zero-weight spin–isospin state, and only a complete quartet has one (the singlet count).
+the bulk share times the loop value $[2]_q$. The difference $u_Q - u_b$ is the \hyperref[def:quartet-cell-term]{quartet cell} per unit bond energy, and it is $\tfrac12$ exactly at $q = 1$ (\hyperref[prop:quartet-loop-half]{the loop bound}). That the loops close only when all four strands are present follows from \hyperref[def:closes-only-on-zero-weight]{the chosen meaning of closing}: a closed cell needs an invariant spin–isospin state, and only a complete quartet has one (the singlet count).
 \end{conjecture}
 
 \begin{proposition}[{The closed-loop increment is at most one half, with equality only at q = 1}]
@@ -4085,14 +4089,22 @@ Let $R$ be a nontrivial commutative ring in which $2$ is regular, and let $\Lamb
 Suppose $S$ contains $e_i$ but not $e_j$. Changing the signs of $e_i$ and $e_j$ has determinant one. Exactly one factor of $e_S$ changes sign, so $e_S$ goes to $-e_S$. If $e_S$ were fixed, $2e_S$ would vanish, but $e_S$ is part of a basis and $2$ is regular. So no set strictly between the two ends gives a fixed product. The empty product is $1$, which every algebra map fixes. For the full set, expand the product of the sums $\sum_j g_{ij} e_j$: a term that repeats a generator vanishes, and the others are permutations of $e_1 \cdots e_n$ with their signs, so the product is multiplied by $\det g = 1$.
 \end{proof}
 
-\begin{conjecture}[{Bond loops close only on a spin–isospin singlet}]
-  \label{conj:closes-only-on-zero-weight}
-  \blockannot[drafted]{conj:closes-only-on-zero-weight}{QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight}{meqou-empirics/observations/closes-only-on-zero-weight.md}
+\begin{definition}[{Bond loops close only on a spin–isospin singlet}]
+  \label{def:closes-only-on-zero-weight}
+  \blockannot[drafted]{def:closes-only-on-zero-weight}{QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight}{meqou-empirics/observations/closes-only-on-zero-weight.md}
   \uses{prop:invariant-cell-empty-or-full}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 Nucleons in one cell occupy distinct spin–isospin states $p{\uparrow}, p{\downarrow}, n{\uparrow}, n{\downarrow}$, the four weights $\varepsilon_0, \dots, \varepsilon_3$ of the fundamental representation of Wigner's $SU(4)$, which satisfy the single relation $\varepsilon_0 +\allowbreak{} \varepsilon_1 +\allowbreak{} \varepsilon_2 +\allowbreak{} \varepsilon_3 =\allowbreak{} 0$. A cell $S$ then carries one antisymmetric state, of weight $\sum_{i \in S} \varepsilon_i$.
 
-The conjecture is that the cup–caps of a cell's bonds close into loops exactly when this state is invariant under $SU(4)$. Which cells have an invariant state is proved: \hyperref[prop:invariant-cell-empty-or-full]{only the empty cell and the complete quartet}, the same cells whose weight is zero. The sign changes in that proof lie in $SU(4)$, so it makes no difference whether all maps of determinant one are used or only the unitary ones. What is not derived is that the loops close when the state is invariant and only then. With it, the restriction to complete quartets that \hyperref[conj:quartet-bonds-close-loop]{the closed-loop reading} assumes follows.
-\end{conjecture}
+The bond loops of a cell \textbf{close} when this state is invariant under $SU(4)$.
+
+\textbf{What follows.} The cells that close are \hyperref[prop:invariant-cell-empty-or-full]{the empty cell and the complete quartet}, and no others. They are also the cells whose weight is zero. The sign changes in that proof lie in $SU(4)$, so it makes no difference whether all maps of determinant one are used or only the unitary ones. This gives the restriction to complete quartets that \hyperref[conj:quartet-bonds-close-loop]{the closed-loop reading} uses.
+
+\textbf{What is chosen.} The choice is the symmetry group. $SU(4)$ mixes all four states. Spin rotations alone mix $p{\uparrow}$ only with $p{\downarrow}$ and $n{\uparrow}$ only with $n{\downarrow}$. A rotation has determinant one on the two proton states, so it multiplies their antisymmetric product by one, and the pair $p{\uparrow}\,p{\downarrow}$ is already invariant. With spin alone as the group, two nucleons would close.
+
+That the cup–caps of the bonds form closed loops in such a cell is the picture behind the word. What a closed cell does to the share of its bonds is a separate statement, made in \hyperref[conj:quartet-bonds-close-loop]{the closed-loop reading}.
+\end{definition}
 
 \begin{proposition}[{The level weight q² is the KMS modular factor of the hole–particle fibre}]
   \label{prop:modular-level-weight}
@@ -4562,16 +4574,20 @@ Everything follows from two identities between the quantum integers: $h^2 = [2]^
 \emph{Item 2.} Eliminate $q$. From the axial equations, $48g_{\mathrm{num}} -\allowbreak{} 55g_{\mathrm{den}} =\allowbreak{} 80([2]^2 -\allowbreak{} 1) -\allowbreak{} 55[2]^2 =\allowbreak{} 25[2]^2 -\allowbreak{} 80 =\allowbreak{} 5(5[2]^2 -\allowbreak{} 16) =\allowbreak{} 5D$. Multiplying $D\,v_{ud} = [2]^2$ by $5$ gives $v_{ud} \cdot 5D =\allowbreak{} 5[2]^2 =\allowbreak{} 5g_{\mathrm{den}}$. Multiplying $D\,v_{us} = 4h^2$ by $5$ gives $v_{us} \cdot 5D =\allowbreak{} 20h^2 =\allowbreak{} 20([2]^2 -\allowbreak{} 4) =\allowbreak{} 20(g_{\mathrm{den}} -\allowbreak{} 4)$. The three relations no longer mention $q$: they tie the axial coupling directly to the Cabibbo weights. Where $v_{ud}$ and $g_{\mathrm{den}}$ are invertible, dividing the middle relation by $v_{ud}\,g_{\mathrm{den}}$ gives $5/v_{ud} = 48g_A - 55$ with $g_A =\allowbreak{} g_{\mathrm{num}}/g_{\mathrm{den}}$.
 \end{proof}
 
-\begin{conjecture}[{Heavy-quark Yukawa boundary locks at the chiral thresholds}]
-  \label{conj:heavy-quark-yukawa-boundary-locks}
-  \blockannot[drafted]{conj:heavy-quark-yukawa-boundary-locks}{QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks}{meqou-empirics/observations/heavy-quark-yukawa-boundary-locks.md}
+\begin{definition}[{Heavy-quark Yukawa boundary locks at the chiral thresholds (a choice of the model)}]
+  \label{def:heavy-quark-yukawa-boundary-locks}
+  \blockannot[drafted]{def:heavy-quark-yukawa-boundary-locks}{QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks}{meqou-empirics/observations/heavy-quark-yukawa-boundary-locks.md}
   \uses{meqou-annexes:prop:heavy-quark-pendleton-ross-georgi-jarlskog, meqou-annexes:rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison, meqou-foundations:def:aether-parameter}
-The model's Yukawa couplings satisfy the boundary locks with one Georgi–Jarlskog Clebsch $g$, taken as the $q$-Clebsch $g = -q^{\pm 4}[3]_q$:
+\emph{This definition records a choice of the model, not a derived statement.}
+
+\textbf{Definition.} The model's Yukawa couplings are taken to satisfy the boundary locks with one Georgi–Jarlskog Clebsch $g$, equal to the $q$-Clebsch $g = -q^{\pm 4}[3]_q$:
 $y_t =\allowbreak{} g_U,\qquad y_b =\allowbreak{} y_\tau,\qquad y_\mu =\allowbreak{} -g\,y_s,\qquad y_d =\allowbreak{} -g\,y_e,\qquad y_b^2\,y_c =\allowbreak{} g^2\,y_s^2\,y_t .$
 The top boundary is imposed at the Left–Right scale $M_R = M_Z(q^2-1)^{-k_R}$, the bottom–tau equality at the unification scale $M_U = \Lambda_{\mathrm{EWB}}$, and the Clebsch and charm locks across the quark–lepton window $M_Z(q^2-1)^{-k}$, $k \in [6, 8]$.
 
-At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu = 3y_s$, $y_d = 3y_e$, $y_b^2 y_c = 9\,y_s^2 y_t$, whose consequences are proved over any commutative ring (Pendleton–Ross and Georgi–Jarlskog identities). Under the conjecture $y_\mu y_e = y_s y_d$, and since one Clebsch enters both the boundary and the charm lock, the lock is the lepton-square lock $y_\tau^2 y_c = y_\mu^2 y_t$ wherever $g^2$ is not a zero divisor. The locks, the $q$-Clebsch, and the sign of its exponent are the hypothesis. The integers $k_R$ and $k$ are free named integers, not fixed by the conjecture; a single value shown for either is a choice made in the comparison. A proof of the locks would make $m_t$, $m_c$, $m_b$, $m_s$ and $m_d$ Derived up to the running; a counterexample would remove them.
-\end{conjecture}
+At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu = 3y_s$, $y_d = 3y_e$, $y_b^2 y_c = 9\,y_s^2 y_t$, whose consequences are proved over any commutative ring (Pendleton–Ross and Georgi–Jarlskog identities). With these locks $y_\mu y_e = y_s y_d$, and since one Clebsch enters both the boundary and the charm lock, the lock is the lepton-square lock $y_\tau^2 y_c = y_\mu^2 y_t$ wherever $g^2$ is not a zero divisor. The value of the $q$-Clebsch and the sign of its exponent follow from \hyperref[rem:heavy-quark-q-clebsch-quantum-trace]{a quantum-trace reading}, under its two structural assumptions. The integers $k_R$ and $k$ are free named integers, not fixed by the definition; a single value shown for either is a choice made in the comparison. A derivation of the locks would make $m_t$, $m_c$, $m_b$, $m_s$ and $m_d$ Derived up to the running.
+
+\textbf{Why it is a choice.} Which couplings carry the Clebsch, the three boundaries, and the integers $k_R$ and $k$ are choices of the model. The axioms of the Standard Model carry no Yukawa couplings, so none of them selects these. The window $k \in [6, 8]$ is a fit: it contains the measured crossing $y_b = y_\tau$. The accuracy rows that rest on this definition are Selected.
+\end{definition}
 
 \phantomsection\label{rem:heavy-quark-q-clebsch-quantum-trace}\begin{definition}[{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}]
   \label{def:chiral-light-quark-mass-laws}
@@ -6048,7 +6064,7 @@ Standard constant & $q$-decomposition & Source \\
 $m_e$ (electron mass) & $3m_e/3$ & Calibration input $\mathrm{Cal}_e$, not derived from the electron word $\sigma_0\sigma_1\sigma_0 \in B_3$; $m_e/3$ is only the unit in which $N_v$ is defined \\
 $s^2$ (single-crossing coupling) & $[2]_q - 2 = q - 2 + q^{-1}$ & Single-crossing decay coupling; the Skein coefficient is $q - q^{-1}$, the coefficient of $L_0$ in the Hecke relation $[L_+] - [L_-] = (q - q^{-1})[L_0]$ \\
 $[2]_q$ (vertex factor) & $q + q^{-1}$ & Categorical dim of $\mathrm{SU}_q(2)$ fund. rep. \\
-$v$ (weak scale) & $N_v \cdot m_e/3$ & Topological invariant $N_v := 3v/m_e$, open (\hyperref[conj:n-v-leading-order-derivation]{leading-order derivation}) \\
+$v$ (weak scale) & $N_v \cdot m_e/3$ & Topological invariant $N_v := 3v/m_e$, open (\hyperref[rem:n-v-leading-order-derivation]{a selected closed form}) \\
 $G_F$ (Fermi constant) & $1/(\sqrt{2}v^2)$ & Derived from weak scale \\
 $G_F^2 m_e^5$ (rate scale) & $243m_e/3/(2N_v^4)$ & $m_e$ + $N_v$ (from $v = N_v m_e/3$) \\
 \bottomrule
@@ -6163,7 +6179,7 @@ This section uses \emph{Knots, Particles, and Confinement}, \emph{Nuclear Intera
 
 The half-life formula contains a factor $(q - q^{-1})^5$ and a factor $(q + q^{-1})$. Which of the two dominates depends on $q$. This section sorts β emitters by that, asks what sets the electroweak number $N_v$ that enters the rate, and reads shell structure off individual transitions.
 
-After the last part of the error budget, \hyperref[rem:hadron-half-life-regimes]{the regimes remark} separates the three regimes of the formula. Two blocks concern $N_v$: \hyperref[def:n-v-tower-depth-ninety]{a tower depth of 90 Hecke generations}, a value selected by its residual and recorded as a choice, and the conjectured \hyperref[conj:n-v-leading-order-derivation]{leading-order form} $N_v = \vert S_5\vert \,q_0^{90}$, which rests on it.
+After the last part of the error budget, \hyperref[rem:hadron-half-life-regimes]{the regimes remark} separates the three regimes of the formula. Two blocks concern $N_v$: \hyperref[def:n-v-tower-depth-ninety]{a tower depth of 90 Hecke generations}, a value selected by its residual and recorded as a choice, and a remark on \hyperref[rem:n-v-leading-order-derivation]{the closed form} $N_v = \vert S_5\vert \,q_0^{90}$, which uses it and a second selected integer.
 
 \hyperref[ex:half-life-shell-worked]{The worked shell example} uses \hyperref[rem:skein-shell-correction]{the skein shell correction} to explain $\log ft$ values by sub-link status. A remark reads \hyperref[rem:half-life-as-q-probe]{half-lives as probes of $q$}, with sensitivity about 48. \hyperref[ex:tritium-decay-knot-equation]{Tritium decay as a knot equation} closes the section with the simplest case written out in full.
 
@@ -6190,7 +6206,7 @@ $g_A$: $5/3$ (Hecke naive) vs $1.2754$ & $30.7\%$ & $2 \times 30.7\% = 61\%$ \\
   \uses{meqou-standard-model:def:hecke-mass-element}
 \emph{This definition records a choice of the model, not a derived statement. The value is selected, not derived.}
 
-The \emph{tower depth} from $\Sigma_{m_e}$ to $\Sigma_v$ used in the electroweak closure is $L = 90$ Hecke generations. With the prefactor $\vert S_5\vert  = 120$ it gives the leading-order closure $N_v = 120\,q_0^{90}$ of \hyperref[conj:n-v-leading-order-derivation]{the $N_v$ derivation}.
+The \emph{tower depth} from $\Sigma_{m_e}$ to $\Sigma_v$ used in the electroweak closure is $L = 90$ Hecke generations. With the prefactor $\vert S_5\vert  = 120$ it gives the leading-order closure $N_v = 120\,q_0^{90}$ of \hyperref[rem:n-v-leading-order-derivation]{the remark on $N_v$}.
 
 \textbf{Why it is a choice.} The model does not yet define brane-tower depth operationally, so no statement "the depth is $90$" can be proved or refuted. The integer $90$ was chosen because it gives the smallest residual in that closure. A value picked by its residual is a selection, so the closure that uses it is Selected, not derived.
 
@@ -6199,36 +6215,7 @@ The \emph{tower depth} from $\Sigma_{m_e}$ to $\Sigma_v$ used in the electroweak
 \textbf{What would turn it into a result.} Three things: an operational definition of tower depth, a derivation of $90$ from Bring combinatorics, and a proof of the sub-leading correction.
 \end{definition}
 
-\begin{conjecture}[{Leading-order $N_v = |S_5| \cdot q_0^{90}$ ($= 120 \cdot q_0^{90}$)}]
-  \label{conj:n-v-leading-order-derivation}
-  \blockannot[spec]{conj:n-v-leading-order-derivation}{QOU.Observations.n_v_leading_order}{meqou-empirics/observations/n-v-leading-order-derivation.md}
-  \uses{meqou-standard-model:prop:trace-fixing-symmetric-group-action, def:n-v-tower-depth-ninety, ex:hadron-half-life-verification}
-\emph{The electroweak topological invariant $N_v$ admits the leading-order closed form}
-\[
-  N_v \;=\; |S_5| \cdot q_0^{90}
-        \;=\; 120 \cdot q_0^{90}.
-\]
-
-\emph{The corresponding electroweak scale prediction is $v = 244.79 \;\mathrm{GeV}$, matching $v = (\sqrt{2}\,G_F)^{-1/2}$ from the CODATA Fermi constant \cite{codata2022} to $-0.58\%$.}
-
-\textbf{Derivation sketch, conditional on two assumptions}
-
-\emph{Assume (i) the prefactor is $\vert S_5\vert  = 120$, and (ii) the depth is $90$ generations, which is the content of \href{n-v-tower-depth-ninety.md}{Brane-tower depth from m\_e to v equals 90}. Combining these yields the bridge identity $v/m_e = 40 \cdot q_0^{90}$. Substituting into $N_v = 3v/m_e$ gives $N_v = 120 \cdot q_0^{90}$.}
-
-\emph{The step from (i) and (ii) to the displayed form is arithmetic and holds as stated. \textbf{Neither assumption is established.} The section is therefore a conditional derivation, not a proof, and carries no $\square$.}
-
-\textbf{Sub-leading correction}
-
-The exact CODATA value implies $N_v = 120 \cdot q_0^{90.0558}$. The structural origin of this correction remains unresolved.
-
-\textbf{Comparison to other strategies}
-
-The parameterization is optimal among non-circular closed forms.
-
-Two separate claims about the prefactor $120$ should not be run together, because only one of them is a derivation. That it \textbf{minimizes the residual} is a statement about fit quality — selection against the measured value, and so not evidence for the framework. That it \textbf{derives from the symmetry of Bring's surface} is assumption (i), and it is open. The group $S_5$ does act on the Hecke algebra without changing the Markov trace, with $120$ as the factor of the group sum. But the same holds for the other symmetric groups, with their own orders, so this action does not select the number $120$.
-\end{conjecture}
-
-\phantomsection\label{ex:half-life-shell-worked}\begin{table}[htbp]
+\phantomsection\label{rem:n-v-leading-order-derivation}\phantomsection\label{ex:half-life-shell-worked}\begin{table}[htbp]
   \centering
   \caption{Log-$ft$ values, sub-link shell-breaking status, and half-life residuals for ${}^3\mathrm{H}$, ${}^{14}\mathrm{C}$, and ${}^{60}\mathrm{Co}$}
   \label{tbl:half-life-shell-worked-table-data}
@@ -8222,7 +8209,7 @@ Evaluating these short-distance rare modes on the Bring $(V \to W)$ chart-transi
 \phantomsection\label{prose:dense-matter-and-palatini-gravity-falsifiers}
 \subparagraph{Relativistic Nuclear Equation of State, Neutron Skins, and Tidal Deformability}
 
-Every relativistic mean-field equation of state built from the zero-fit touching-bag nuclear saturation density ($n_0 = 0.14827\;\mathrm{fm}^{-3}$) obeys \textbf{unconditional global causality} ($0 < c_s^2(n) < 1$ for all $n > 0$, approaching the conformal limit $c_s^2 \to 1/3^+$ smoothly at high density without the superluminal collapse characteristic of non-relativistic Skyrme functionals). Across the parity-violating electron-scattering campaigns PREX-2 \cite{adhikari2021-prex2}, CREX \cite{adhikari2022-crex}, and the upcoming Mainz Radius Experiment (MREX), as well as binary neutron-star inspirals \cite{abbott2018-gw170817} and next-generation gravitational-wave detectors (Einstein Telescope and Cosmic Explorer), the framework makes four commitments:
+The relativistic mean-field equations of state used here start from the nuclear saturation density $n_0 = 0.14827\;\mathrm{fm}^{-3}$ of the nucleon lattice. For three models the speed of sound $c_s$ was computed at seven densities from $n_0$ to $8\,n_0$, in units of the speed of light. It stays below $1$ at all of them: in the linear model $c_s^2$ reaches $0.89$, and in the two models with a quartic self-coupling of the vector field at most $0.38$. In the two equations used for the maximum mass of neutron stars below, computed for matter in beta equilibrium, it reaches $0.61$. A non-relativistic Skyrme functional with the incompressibility of the first quartic model exceeds $1$ from about $4.9\,n_0$. Above $8\,n_0$ nothing is claimed. Across the parity-violating electron-scattering campaigns PREX-2 \cite{adhikari2021-prex2}, CREX \cite{adhikari2022-crex}, and the upcoming Mainz Radius Experiment (MREX), as well as binary neutron-star inspirals \cite{abbott2018-gw170817} and next-generation gravitational-wave detectors (Einstein Telescope and Cosmic Explorer), the framework makes four commitments:
 
 \begin{itemize}
   \item \textbf{Neutron skin thicknesses (thermal-gluing RMF):} without the measured $\rho$ mass, the droplet formula with the surface coefficient $\kappa_s = 9/(4q_0)$ gives $\Delta R_{np}({}^{208}\mathrm{Pb}) =\allowbreak{} 0.1181\;\mathrm{fm}$ and $\Delta R_{np}({}^{48}\mathrm{Ca}) =\allowbreak{} 0.1101\;\mathrm{fm}$. If $\kappa_s$ is taken instead from the symmetry-energy slope of the equation of state, the skins are $0.1401\;\mathrm{fm}$ and $0.1238\;\mathrm{fm}$. This second pair uses the measured $\rho$ mass \cite{pdg2024}, because the $\omega$–$\rho$ coupling $\Lambda_V = 1/g_\rho^2$ takes $g_\rho$ from it through the KSRF relation, so it is not a prediction from $q_0$ alone. Both pairs agree with CREX \cite{adhikari2022-crex} and give a thinner ${}^{208}\mathrm{Pb}$ skin than the central PREX-2 value \cite{adhikari2021-prex2}, which MREX can decide.
@@ -8817,7 +8804,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (29 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (32 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
@@ -8825,6 +8812,7 @@ Every definition in the text, alphabetically (29 entries). Each term links to it
 \hangindent=1em\hyperref[def:closed-edge-carries-turnback]{A closed edge carries the turnback}\dotfill\ref{def:closed-edge-carries-turnback}, p.\,\pageref{def:closed-edge-carries-turnback}\,\folioleanhref{QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback}{$\forall$}\par
 \hangindent=1em\hyperref[def:bond-share-is-contact-count]{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}\dotfill\ref{def:bond-share-is-contact-count}, p.\,\pageref{def:bond-share-is-contact-count}\,\folioleanhref{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{$\forall$}\par
 \par\medskip{\bfseries B}\par\nopagebreak
+\hangindent=1em\hyperref[def:closes-only-on-zero-weight]{Bond loops close only on a spin–isospin singlet}\dotfill\ref{def:closes-only-on-zero-weight}, p.\,\pageref{def:closes-only-on-zero-weight}\,\folioleanhref{QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight}{$\forall$}\par
 \hangindent=1em\hyperref[def:n-v-tower-depth-ninety]{Brane-tower depth from $m_e$ to $v$: the selected value $90$}\dotfill\ref{def:n-v-tower-depth-ninety}, p.\,\pageref{def:n-v-tower-depth-ninety}\,\folioleanhref{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{$\forall$}\par
 \par\medskip{\bfseries C}\par\nopagebreak
 \hangindent=1em\hyperref[def:weyl-balanced-finite-qdilog-scale]{C9-Λ (Weyl-balanced): the nine-strand release scale (a choice of the model)}\dotfill\ref{def:weyl-balanced-finite-qdilog-scale}, p.\,\pageref{def:weyl-balanced-finite-qdilog-scale}\,\folioleanhref{QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale}{$\forall$}\par
@@ -8840,11 +8828,14 @@ Every definition in the text, alphabetically (29 entries). Each term links to it
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:em-coupling-form-b-additive]{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}\dotfill\ref{def:em-coupling-form-b-additive}, p.\,\pageref{def:em-coupling-form-b-additive}\,\folioleanhref{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:alpha-preformation-unity]{Formation probability of an α cluster, taken to be one}\dotfill\ref{def:alpha-preformation-unity}, p.\,\pageref{def:alpha-preformation-unity}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity}{$\forall$}\par
+\par\medskip{\bfseries H}\par\nopagebreak
+\hangindent=1em\hyperref[def:heavy-quark-yukawa-boundary-locks]{Heavy-quark Yukawa boundary locks at the chiral thresholds (a choice of the model)}\dotfill\ref{def:heavy-quark-yukawa-boundary-locks}, p.\,\pageref{def:heavy-quark-yukawa-boundary-locks}\,\folioleanhref{QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks}{$\forall$}\par
 \par\medskip{\bfseries L}\par\nopagebreak
 \hangindent=1em\hyperref[def:chiral-light-quark-mass-laws]{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}\dotfill\ref{def:chiral-light-quark-mass-laws}, p.\,\pageref{def:chiral-light-quark-mass-laws}\,\folioleanhref{QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws}{$\forall$}\par
 \hangindent=1em\hyperref[def:lepton-equipartition]{Lepton equipartition}\dotfill\ref{def:lepton-equipartition}, p.\,\pageref{def:lepton-equipartition}\,\folioleanhref{QOU.MassTheory.LeptonReading.KoideBalance}{$\forall$}\par
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par
 \par\medskip{\bfseries P}\par\nopagebreak
+\hangindent=1em\hyperref[def:layer-spacing-law]{Pauli-ladder spacing law over the tetrahedral fold layers}\dotfill\ref{def:layer-spacing-law}, p.\,\pageref{def:layer-spacing-law}\,\folioleanhref{QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw}{$\forall$}\par
 \hangindent=1em\hyperref[def:per-nucleon-port-budget]{Per-nucleon port budget of the binding network}\dotfill\ref{def:per-nucleon-port-budget}, p.\,\pageref{def:per-nucleon-port-budget}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget}{$\forall$}\par
 \hangindent=1em\hyperref[def:pion-length-scale-maps]{Pion length maps for scattering, polarizabilities and deconfinement}\dotfill\ref{def:pion-length-scale-maps}, p.\,\pageref{def:pion-length-scale-maps}\par
 \par\medskip{\bfseries R}\par\nopagebreak

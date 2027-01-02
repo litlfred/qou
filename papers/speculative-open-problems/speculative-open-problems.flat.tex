@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -908,19 +908,21 @@ Let $\Sigma_4$ be Bring's surface, the genus-four Riemann surface whose group of
   \item \textbf{It permutes no handles.} The quotient $\Sigma_4/S_5$ is a sphere (the Riemann–Hurwitz count). Hence $H_1(\Sigma_4; \mathbb{Q})^{S_5} =\allowbreak{} H_1(\Sigma_4/S_5; \mathbb{Q}) =\allowbreak{} 0$. A permutation action on the eight handle generators of a gluing pattern would induce a permutation representation on $H_1$, and every permutation representation has a nonzero invariant vector. So no gluing pattern carries the $S_5$ action as a permutation of its handles: the action exists, but it is not visible on a presentation.
 \end{itemize}
 
-\textbf{Conjecture.} Let $c \in S_5$ be a $5$-cycle and $\zeta_5 = e^{2\pi i/5}$. There is a linear functional $\omega \colon A_{\Sigma_4} \to\allowbreak{} \mathbb{C}(q)$ with the following three properties.
+\textbf{Conjecture.} Let $c \in S_5$ be a $5$-cycle and $\zeta_5 = e^{2\pi i/5}$. There is a family of linear functionals $\omega_k \colon A_{\Sigma_4} \to\allowbreak{} \mathbb{C}(q)$, $k \in \mathbb{Z}/5$, not all zero, with the following three properties.
 
 \begin{enumerate}
-  \item It is invariant under $S_5$.
+  \item It is twisted by the cycle: $\omega_k(c \cdot x) =\allowbreak{} \zeta_5^{k}\, \omega_k(x)$ for every $x \in A_{\Sigma_4}$ and every $k$.
   \item It is built from the categorical data alone, with no choice of handlebody filling.
-  \item For every simple closed curve $\gamma$ with Wilson loop $W_\gamma \in A_{\Sigma_4}$, the twisted averages
+  \item For every simple closed curve $\gamma$ with Wilson loop $W_\gamma \in A_{\Sigma_4}$, the values $\omega_k(W_\gamma)$ have classical limits $q \to 1$ whose ratios are the $\zeta_5$ period ratios of Bring's surface.
 \end{enumerate}
-\[
-T_k(\gamma) \;=\; \sum_{j=0}^{4} \zeta_5^{-jk}\, \omega\bigl(c^{j} \cdot W_\gamma\bigr), \qquad k \in \mathbb{Z}/5,
-\]
-have classical limits $q \to 1$ whose ratios are the $\zeta_5$ period ratios of Bring's surface.
 
-\textbf{What is not known.} No functional with these properties is known. The obvious states, from a handlebody bounding $\Sigma_4$, break the $S_5$ symmetry. Any candidate $\omega$ must be named before anything is computed. Choosing among several candidates by comparing their $T_k$ with a target ratio would be a fit, not a test.
+\textbf{Why the family is twisted.} A single functional $\omega$ that is invariant under $S_5$ cannot do this. Its twisted averages
+\[
+T_k(\gamma) \;=\; \sum_{j=0}^{4} \zeta_5^{-jk}\, \omega\bigl(c^{j} \cdot W_\gamma\bigr)
+\]
+equal $(1 +\allowbreak{} w +\allowbreak{} w^2 +\allowbreak{} w^3 +\allowbreak{} w^4)\,\omega(W_\gamma)$ with $w = \zeta_5^{-k}$. That sum is zero for $k \not\equiv 0 \pmod 5$, so every twisted average vanishes for every curve and every $q$ (Lean \texttt{twisted\_\allowbreak{}average\_\allowbreak{}eq\_\allowbreak{}zero}). Conversely, the twisted averages of any functional satisfy property 1 (\texttt{twisted\_\allowbreak{}average\_\allowbreak{}cycle}), so a functional that is not invariant under $c$ gives a family of this kind. The action of $S_5$ enters through the cycle and through property 2, not through invariance of each $\omega_k$.
+
+\textbf{What is not known.} No family with these properties is known. The obvious states, from a handlebody bounding $\Sigma_4$, break the $S_5$ symmetry. Any candidate family must be named before anything is computed. Choosing among several candidates by comparing their $T_k$ with a target ratio would be a fit, not a test.
 \end{conjecture}
 
 \section{$q$-Hecke correspondences}
@@ -1713,9 +1715,11 @@ Langlands correspondence are tied together by a single chain of
 constructions.  The mutant-Jones / Bloch-group bridge carries the
 aether side into the cyclotomic $L$-value decomposition, which
 expresses the automorphic data through Dirichlet $L$-values.  The
-modular $S$-transform then exchanges the aether deformation
-parameter with its dual, and — matched across the mirror 3d-3d
-correspondence — the quantum Langlands dual pins the resulting
+modular transform $\tau \mapsto -1/\tau$ does
+\hyperref[prop:modular-s-transform-q-q-tilde]{not act on the aether deformation parameter}:
+the dual parameter $\tilde q$ belongs to a second algebra that
+commutes with the first.  The mirror 3d-3d correspondence and the
+quantum Langlands dual are then stated as proposals for the
 spectral / automorphic interchange.
 
 \begin{proposition}[{Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary}]
@@ -1787,26 +1791,23 @@ and inserting the three cases (trivial $\chi$; non-trivial $\chi$ of matching pa
 \phantomsection\label{rem:cyclotomic-l-value-decomposition-details}\begin{conjecture}[{3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories}]
   \label{conj:mirror-3d-3d-correspondence}
   \blockannot[spec]{conj:mirror-3d-3d-correspondence}{QOU.BraidsAndKnots.Mirror3d3dCorrespondence}{speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md}
-  \uses{meqou-standard-model:rem:borromean-bloch-group-element-significance, meqou-standard-model:conj:kashaev-volume-conjecture}
-The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. Applied to the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$, the 3d–3d theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ yields a partition function whose $h^4$ coefficient matches the framework's Markov-trace coefficient $h^4 = -3/4$.
+  \uses{meqou-standard-model:rem:borromean-bloch-group-element-significance, meqou-standard-model:conj:kashaev-volume-conjecture, meqou-standard-model:prop:borromean-h4-categorical-derivation}
+The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. The conjecture is that this holds for the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$: there is a 3d $\mathcal{N}{=}2$ theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ whose $S^3_b$ partition function is the state-integral invariant of the complement.
 
 \textbf{Significance}
 
 The 3d–3d correspondence gives the framework a \textbf{gauge-theory
 realisation} of every hyperbolic-3-manifold mass formula.
-Concretely, the Borromean coefficient $h^4 = -3/4$ is expected to
-reappear as the four-loop perturbative contribution to
-$Z_{T[\mathcal{B}_3]}$, and the framework's \textbf{dimensionless} Borromean
-dressing as the value of that partition function at $q_0$:
+Concretely, the framework's \textbf{dimensionless} Borromean dressing is
+expected to be the value of that partition function at $q_0$:
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.509\linewidth}>{\raggedright\arraybackslash}p{0.434\linewidth}}
 \toprule
 Framework side & 3d gauge theory side \\
 \midrule
 $\mathcal{B}_3$ (Borromean rings complement) & $T[\mathcal{B}_3]$ — a 3d $\mathcal{N}{=}2$ theory \\
 the dimensionless Borromean dressing $F_{\mathcal{B}} =\allowbreak{} \lvert\mathrm{tr}_M(\beta_{\mathcal{B}})\rvert\,[3]_q!/q^3$ & partition function $Z_{T[\mathcal{B}_3]}(q_0)$ on $S^3_b$ \\
-$h^4 = -3/4$ Markov-trace coefficient & 4-loop perturbative contribution to $Z_{T[\mathcal{B}_3]}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1825,8 +1826,9 @@ Borromean quantity the correspondence should be tested against. $F_{\mathcal{B}}
 is the natural candidate because it is the dimensionless factor that dresses the
 muon anchor in the canonical nucleon relation, but no normalisation of
 $Z_{T[\mathcal{B}_3]}$ has been matched to it. The row above states the
-comparison the correspondence \emph{ought} to make, not one that has been made — the
-$h^4$ row remains the block's only quantitatively pinned claim.
+comparison the correspondence \emph{ought} to make, not one that has been made.
+
+\textbf{Remark (the $h^4$ coefficient belongs to the trivial flat connection).} The Markov-trace coefficient $h^4 = -3/4$ is a Taylor coefficient at $q = 1$: its factor $1/4 = [2]_q^{-2}\big\vert _{q=1}$ is an evaluation at $q = 1$ (derivation). Taylor coefficients of a quantum invariant at $q = 1$ are finite-type invariants. They form the perturbative expansion around the \textbf{trivial} flat connection, and they are rational numbers. The loop expansion of $Z_{T[\mathcal{B}_3]}$ is the expansion around the \textbf{geometric} flat connection. It begins with the exponential of the complex volume and the one-loop torsion, and its higher coefficients lie in the trace field. The trivial connection is reducible, so it is not among the vacua of the triangulation theory $T^{DGG}$, which realises only irreducible flat connections \cite[§2.3]{arxiv-1803.04009v2}. So $h^4 = -3/4$ is not a loop coefficient of $Z_{T^{DGG}[\mathcal{B}_3]}$. The comparison that fits it is with the trivial-connection series, the expansion of the same invariant at $q = 1$.
 
 This is \textbf{mirror symmetry} in the sense that the framework's mass
 formula and a quantum-field-theory partition function on a curved
@@ -1837,9 +1839,10 @@ spacetime are two computations of the same hyperbolic invariant.
 \begin{itemize}
   \item \textbf{GB filtration.} None: the duality is at the partition-function
 / observable level, not at a specific Hecke-element level.
-  \item \textbf{Jet order.} All orders: the partition function has a full $q$ /
-perturbative expansion, and the $h^4$ coefficient corresponds to a
-specific perturbative order in the gauge theory.
+  \item \textbf{Jet order.} All orders: the partition function has a full
+perturbative expansion around the geometric flat connection. The
+framework's $h$-expansion at $q = 1$ is the expansion around the trivial
+flat connection (remark above).
   \item \textbf{Bar-symmetry.} Depends on the gauge theory side; for
 $\mathcal{N}{=}2$ theories with a real-mass parameter, the
 bar-symmetry corresponds to the parity-reversal of the squashed
@@ -1859,8 +1862,9 @@ The DGG theory realises only part of the flat $SL(2,\mathbb{C})$
 connections as vacua, and the closing (Dehn-filling) operation on it is
 identified in \cite[§2.3, §4.1]{arxiv-1803.04009v2}; both are stated for a
 single torus boundary, while $\mathcal{B}_3$ has three cusps.
-  \item Cross-check the $h^4 = -3/4$ coefficient as a 4-loop contribution
-in $T[\mathcal{B}_3]$ partition function.
+  \item Find the gauge-theory sector that carries the trivial flat
+connection of $\mathbf{S}^3 \setminus \mathcal{B}_3$, against whose
+expansion the $h^4 = -3/4$ coefficient can be compared.
   \item Closing the conjecture remains distant: the QFT-side
 formalisation it would require has not been developed.
 \end{enumerate}
@@ -1876,181 +1880,107 @@ formalisation it would require has not been developed.
 \end{itemize}
 \end{conjecture}
 
-\begin{conjecture}[{Modular $S$-transform $q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)$ for Hecke parameter analytic continuation}]
-  \label{conj:modular-s-transform-q-q-tilde}
-  \blockannot[spec]{conj:modular-s-transform-q-q-tilde}{QOU.BraidsAndKnots.ModularSTransformQQTilde}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md}
-  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:hecke-normal-form, meqou-standard-model:rem:vol-as-motivic-period, meqou-geometry-and-mass:prop:descartes-elliptic-curve, meqou-standard-model:rem:borromean-bloch-group-element-significance, meqou-standard-model:conj:kashaev-volume-conjecture}
-The framework's $H_n(q)$ Hecke algebra carries a small-$q$
-$\leftrightarrow$ root-of-unity duality, and the conjecture below
-supplies its modular mechanism.
-
-\textbf{Conjecture (modular $S$-transform closure).}
-\emph{Writing the Hecke parameter as $q = e^{2\pi i \tau}$ for a complex
-parameter $\tau \in \mathbb{H}$ in the upper half-plane, the modular
-$S$-transform $\tau \mapsto -1/\tau$ induces the analytic continuation}
+\begin{proposition}[{The modular transform does not act on the Hecke parameter, and no nonconstant Hecke coefficient obeys a modular law}]
+  \label{prop:modular-s-transform-q-q-tilde}
+  \blockannot[compiled]{prop:modular-s-transform-q-q-tilde}{QOU.Transcendental.QCalculus.ModularLaw.modular_transform_of_hecke_parameter}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md}
+  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:hecke-normal-form, meqou-geometry-and-mass:prop:complexified-cartan-modular-double-hitchin, meqou-geometry-and-mass:prop:descartes-elliptic-curve}
+Let $\tau$ be a complex number with $\mathrm{Im}\,\tau > 0$, and put
 \[
-  q  \;\longmapsto\;  \tilde q \;:=\; \exp\!\bigl(-2\pi i / \tau\bigr).
+  q = e^{2\pi i \tau}, \qquad \tilde q = e^{-2\pi i/\tau}.
 \]
-
-The aether enters this picture through its bar image $q_0^{-1}$, not through $q_0$. Modular convergence requires $\mathrm{Im}\tau > 0$. Because $q_0 \approx 1.11 > 1$, the value $q_0 = e^{2\pi i\tau_0}$ has $\mathrm{Im}\tau_0 < 0$. Only $q_0^{-1} \approx 0.901 < 1$ lands in $\mathbb{H}$. The modular sector is intrinsically bar-symmetric. A proved instance of a $q \leftrightarrow \tilde q$ pairing of this kind: the Andersen--Kashaev state integral of the figure-eight knot is a bilinear combination of two $q$-hypergeometric series, each evaluated once at $q$ and once at the modular partner $\tilde q = e^{-2\pi i/\tau}$, with $\tau = b^2$ \cite[§1.3]{garoufalidis-kashaev2017}.
-
-The $S$-transform provides a structural duality. The parameter $q$ admits a bar-symmetric real parameterisation ($q \in \mathbb{R}_{>0}$) and a modular parameterisation ($q = e^{2\pi i \tau}$). The analytic continuation of every Hecke quantity to the modular parameter is well-defined. The $S$-transform $\tau \mapsto -1/\tau$ provides a categorical duality complementing the bar involution.
-
-\textbf{The structural duality}
-
-The Hecke parameter has two natural parameterisations:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.493\linewidth}l}
-\toprule
-Parameterisation & Relation \\
-\midrule
-Bar-symmetric \texttt{q} (real, framework standard) & $q \in \mathbb{R}_{>0}$, bar: $q \mapsto q^{-1}$ \\
-Modular \texttt{τ} (complex, upper half-plane) & $q = e^{2\pi i \tau}$, $S$: $\tau \mapsto -1/\tau$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-These are \textbf{distinct} parameterisations of the same Hecke
-algebra. Bar is an involution on the "real" axis of the q-plane;
-$S$ is an involution on the modular parameter $\tau$.
-
-\textbf{The conjecture}: the analytic continuation of every Hecke
-quantity to modular parameter is well-defined, and the $S$-transform
-$\tau \mapsto -1/\tau$ gives a categorical duality complementing
-bar.
-
-\textbf{Connection to TQFT / Volume Conjecture}
-
-The Kashaev–Murakami–Murakami volume conjecture
-asymptotics are governed by the limit $q \to e^{2\pi i / k}$ as
-$k \to \infty$, that is $\tau \to 0$ along rationals $1/k$ on the real
-axis. The aether does not reach this limit. Writing the bar image
-$q_0^{-1} = e^{2\pi i \tau_0}$ gives $\tau_0 \approx +0.0166\,i$, on the
-imaginary axis near the cusp $\tau = 0$, which corresponds to the radial
-limit $q \to 1$. The $S$-transform sends $\tau_0 \mapsto\allowbreak{} -1/\tau_0 \approx\allowbreak{}
-+60.2\,i$, where the nome $\tilde q \approx e^{-378}$ is close to $0$. A
-nome near $0$ is not a root of unity, so this point is not the
-root-of-unity or TQFT limit.
-
-Every Hecke quantity of $H_n(q)$ at fixed $n$ is a Laurent polynomial
-in $q$, so its continuation to $q = e^{2\pi i \tau}$ is automatic. The
-conjecture has content only for genuine $q$-series, such as Habiro-ring
-elements and state integrals, where the Garoufalidis--Kashaev pairing
-above is the established example.
-
-\textbf{Relationship to the complex-$q$ lift}
-
-The complex-$q$ extension
-(The pre-Archimedean aether is polymorphic in its base ring
-
-\begin{itemize}
-  \item Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra)
-extends the framework's aether to complex $q$ with $\vert q\vert  > 1$.
-The modular $S$-transform of this conjecture is the natural
-\textbf{continuation of bar} beyond the real axis:
-\end{itemize}
-
-\begin{itemize}
-  \item The bar involution and the Hermitian $*$ coincide on the real axis ($q \in
-\mathbb{R}$); they split for $\mathrm{Im}(q) \neq 0$.
-  \item The modular $S$-transform (this conjecture) extends the duality structure
-to the \textbf{modular upper half-plane} by treating $q = e^{2\pi i
-\tau}$ as the natural parameterisation.
-\end{itemize}
-
-Together the bar involution, the Hermitian $*$ and the modular $S$-transform
-give the framework three distinct $\mathbb{Z}/2$
-involutions on the Hecke parameter, each acting on a different
-parameter manifold:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l}
-\toprule
-Involution & Parameter manifold & Action \\
-\midrule
-bar & real positive axis & $q \mapsto q^{-1}$ \\
-Hermitian $*$ & complex with $\|q\| > 1$ & $q \mapsto \bar q^{-1}$ \\
-\textbf{modular $S$} & modular $\tau \in \mathbb{H}$ & $\tau \mapsto -1/\tau$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\textbf{Structural position}
-
-\begin{itemize}
-  \item \textbf{GB filtration level.} None: the $S$-transform is at the
-parameter level, not the Hecke-element level.
-  \item \textbf{Jet order.} All orders: the modular action acts on the entire
-$q$-expansion of every quantity.
-  \item \textbf{Bar-symmetry.} Distinct from bar. The $S$-transform composed
-with bar gives a $\mathbb{Z}/2 \times \mathbb{Z}/2$ structure on
-the modular q-parameter space.
-\end{itemize}
-
-\textbf{Open R\&D}
+Then $\tilde q$ is the value of $q$ at $-1/\tau$.
 
 \begin{enumerate}
-  \item \textbf{Analytic continuation framework}: verify every framework
-quantity (Hecke generators, Frobenius pairing, Markov trace,
-Wedderburn weights $y_\lambda$) has well-defined modular
-continuation to complex $\tau$.
-  \item \textbf{Numerical check}: at the bar image $q_0^{-1}$ (the convergent
-branch), compute the $S$-transform $\tilde q_0$ and verify the Volume
-Conjecture asymptotic on $\tilde q_0$ matches the framework's bare-volume
-evaluation.
-  \item \textbf{Do not conflate with the named elliptic curves.} The modular
-$\tau$ here is \textbf{not} the period $\tau$ of the Descartes/color curve
-$\mathcal{E}_q$ (The Descartes elliptic curve $\mathcal{E}_q$):
-the modular nome is $q_0^{-1} \approx 0.90$ (near the cusp) while
-$\mathcal{E}_q$'s period nome is $\approx 0.0029$ (deep in the
-fundamental domain) — a $\sim\!312\times$ mismatch.
-  \item \textbf{Connect to the Bloch-group route}: the modular $S$-transform on the
-$K_3(\mathbb{C})$ regulator gives a natural framework-side
-handle on the analytic structure of the Bloch-Wigner
-dilogarithm.
-  \item Closing the conjecture requires a numerical witness verifying the
-volume-conjecture asymptotic on $\tilde q_0$.
+  \item \emph{(No action on $q$.)} There is no function $f$ with $\tilde q = f(q)$ for all $\tau$. Also, $\tilde q \neq q^{-1}$ for every $\tau$.
+  \item \emph{(Hecke coefficients.)} Let $P$ and $Q$ be Laurent polynomials in one variable over $\mathbb{C}$. Let $k$ be a real number, and let $c$ be a function of $\tau$ with $\vert c(\tau)\vert  =\allowbreak{} \vert \tau\vert ^k$. If
+\end{enumerate}
+\[
+  P(\tilde q) = c(\tau)\, Q(q) \qquad \text{for all } \tau ,
+\]
+then $P = Q = 0$, or $k = 0$ and $P$ and $Q$ are constants of the same absolute value.
+
+\begin{enumerate}
+  \item \emph{(Functions meromorphic at $q = 1$.)} Let $G$ and $H$ be functions of one complex variable with values in a complex normed space, and let $c$ and $k$ be as in item 2. Suppose that $G$ is meromorphic at $1$ and that $G(\tilde q) = c(\tau)\, H(q)$ for all $\tau$. Then $H(q) = 0$ for all $0 < \vert q\vert  < 1$, or $k = 0$ and $\vert H(q)\vert $ is constant on $0 < \vert q\vert  < 1$.
+  \item \emph{(Weight.)} Let $f$ be any function of $q$, and let $k$ be a complex number. Suppose that $f(\tilde q) = (-i\tau)^k f(q)$ for all $\tau$, with the principal value of the power, and that $f(q) \neq 0$ for some $\tau$. Then $k = 4n$ for an integer $n$.
+  \item \emph{(The theta function.)} The Jacobi theta function $\vartheta(\tau) =\allowbreak{} \sum_{n \in \mathbb{Z}} e^{\pi i n^2 \tau}$ satisfies $\vartheta(-1/\tau) =\allowbreak{} (-i\tau)^{1/2}\, \vartheta(\tau)$, and it is not a function of $q$.
 \end{enumerate}
 
-\textbf{Cross-references}
+\textbf{What this says about the Hecke algebra.} In a basis, every element of $H_n(q)$ has coefficients that are Laurent polynomials in $q$ (the normal form). They continue to $q = e^{2\pi i\tau}$ by substitution. By item 2, no such coefficient obeys a modular law unless it is constant. By item 3 and the maximum principle, the same holds for a rational function of $q$ without poles in $0 < \vert q\vert  < 1$; a pole at $q = 1$ is allowed. More generally, a nonconstant holomorphic function on $0 < \vert q\vert  < 1$ that obeys such a law is not meromorphic at $q = 1$.
+
+\textbf{Real $q > 1$.} The aether has $q_0 > 1$, so its $\tau$ has $\mathrm{Im}\,\tau < 0$, and $q_0^{-1}$ lies in the disc. Items 1 and 2 hold for $\vert q\vert  > 1$ as well: the substitution $\tau \mapsto -\tau$ replaces $P(q)$ by $P(q^{-1})$. For real $q$ in $(0, 1)$ close to $1$, one choice of $\tau$ lies on the positive imaginary axis close to $0$, and for it $\tilde q$ is real and close to $0$. The choices $\tau + n$ with an integer $n \neq 0$ give the same $q$, and for them $\tilde q$ is close to the root of unity $e^{-2\pi i/n}$. The variable $\tau$ of this page is not the period of the Descartes curve.
+
+\textbf{Bar and the modular transform.} The bar involution $q \mapsto q^{-1}$ is $\tau \mapsto -\tau$, and the Hermitian star $q \mapsto 1/\bar q$ is $\tau \mapsto \bar\tau$. Both are functions of $q$, and both exchange $0 < \vert q\vert  < 1$ with $\vert q\vert  > 1$. The modular transform keeps $0 < \vert q\vert  < 1$ and is not a function of $q$, because $\tau$ and $\tau + 1$ give the same $q$ and different $\tilde q$. So it does not extend the bar involution. On nonreal $\tau$ the three maps are commuting involutions, and only the modular one does not descend to $q$.
+
+\textbf{Where $\tilde q$ does occur.}
 
 \begin{itemize}
-  \item The complex-$q$ lift: The pre-Archimedean aether is polymorphic in its base ring +
-Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra
-  \item Volume Conjecture: Kashaev–Murakami–Murakami volume conjecture
-  \item The Bloch-group class of the Borromean complement: The Borromean complement as a Bloch-group class (cited facts)
+  \item \emph{As the parameter of a commuting algebra.} Two Weyl algebras, with parameters $q$ and $\tilde q$, commute with each other, and a swap exchanges them. This is the modular double. It is defined over every commutative ring, for any two invertible half-twist parameters with squares $q$ and $\tilde q$; there $\tilde q$ need not be the modular transform of $q$ (item 3 there).
+  \item \emph{In a pairing.} A product $f(q) f(\tilde q)$ is unchanged by the modular transform for every function $f$, so invariance alone says nothing about $f$. The state integral of the figure-eight knot says more. For $\mathrm{Im}\,\tau > 0$ it is a bilinear combination of two $q$-series at $q$ and at $\tilde q$, with elementary coefficients in $\tau$ \cite[§1.3]{garoufalidis-kashaev2017}. The combination continues analytically to all $\tau$ outside $(-\infty, 0]$. Garoufalidis and Wheeler prove the corresponding extension for the cocycle of the $q$-difference module of the knot \cite[Theorem 1.7]{garoufalidis-wheeler-modular}.
 \end{itemize}
 
-\textbf{Archimedean specialisation.} Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.
-\end{conjecture}
+For holomorphic modular forms, item 4 is the classical fact that the sign of the law is fixed by the weight. Here $f$ need not be continuous.
+\end{proposition}
+
+\begin{proof}[{Proof that the modular transform does not act on the Hecke parameter}]
+  \label{prf:modular-s-transform-q-q-tilde}
+  \blockannot[drafted]{prf:modular-s-transform-q-q-tilde}{}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde-proof.md}
+Write $e(\tau) = e^{2\pi i\tau}$. Then $\vert e(\tau)\vert  =\allowbreak{} e^{-2\pi\,\mathrm{Im}\,\tau}$ and $e(\tau + 1) = e(\tau)$.
+
+\emph{Item 1.} The points $\tau = i$ and $\tau = i + 1$ have the same $q$. Their transforms are $i$ and $(-1+i)/2$, with imaginary parts $1$ and $1/2$, so $\vert \tilde q\vert $ differs. This excludes $f$. For the second claim, $\mathrm{Im}(-1/\tau) =\allowbreak{} \mathrm{Im}\,\tau/\vert \tau\vert ^2 >\allowbreak{} 0$, so $\vert \tilde q\vert  <\allowbreak{} 1 <\allowbreak{} \vert q^{-1}\vert $.
+
+\emph{Item 3.} Put $g(w) = G(e(w))$, which is meromorphic at $w = 0$. Apply the law at $\tau + n$ for natural numbers $n$. The right side contains the same $H(q)$ each time, so
+\[
+  \Bigl|g\Bigl(\frac{-1}{\tau + n}\Bigr)\Bigr| = |\tau + n|^k\, |H(q)| .
+\]
+If $g$ vanishes near $0$ outside $0$, this gives $H(q) = 0$ for every $\tau$. Otherwise $g(w) = w^m u(w)$ near $0$, for $w \neq 0$, with $m$ an integer, $u$ analytic and $u(0) \neq 0$. Then
+\[
+  |\tau + n|^{k + m}\, |H(q)| \to |u(0)| \neq 0 \qquad (n \to \infty).
+\]
+If $H$ is not zero at some $\tau$, this forces $k + m = 0$, and then $\vert H(q)\vert  = \vert u(0)\vert $ for every $\tau$. Insert this in the law at $-1/w$. For $\mathrm{Im}\,w > 0$ it gives $\vert g(w)\vert  =\allowbreak{} \vert w\vert ^{-k}\, \vert u(0)\vert $. The left side has period $1$. At $w = i$ and $w = i + 1$ the right side is $\vert u(0)\vert $ and $2^{-k/2}\,\vert u(0)\vert $, so $k = 0$.
+
+\emph{Item 2.} A Laurent polynomial is analytic at $1$, so item 3 applies with $G = P$ and $H = Q$. Either $Q$ vanishes on the punctured disc, which is an infinite set, and $Q = 0$. Or $k = 0$ and $\vert Q\vert $ is constant there, and by the maximum principle $Q$ is constant. The law at $-1/\tau$ reads $P(q) = c(-1/\tau)\, Q(\tilde q)$. So $\vert P\vert $ is constant as well, with the same value, and $P$ is constant by the same argument.
+
+\emph{Item 4.} Put $\sigma =\allowbreak{} \tau/(\tau +\allowbreak{} 1) =\allowbreak{} -1/(\tau +\allowbreak{} 1) +\allowbreak{} 1$. Since $-1/\sigma = -1/\tau - 1$, the values of $f$ at $-1/\sigma$ and at $-1/\tau$ agree. Use the law at $\sigma$, at $\tau + 1$ and at $\tau$, and divide by $f(q) \neq 0$:
+\[
+  (-i\sigma)^k\, (-i(\tau + 1))^k = (-i\tau)^k .
+\]
+The three numbers $-i\sigma$, $-i(\tau+1)$, $-i\tau$ have positive real part, and the product of the first two is $-i \cdot (-i\tau)$. Comparing arguments gives
+\[
+  \log(-i\sigma) + \log(-i(\tau + 1)) = \log(-i\tau) - \frac{\pi i}{2}
+\]
+for the principal logarithm. Hence $e^{-\pi i k/2} = 1$, so $k$ is a multiple of $4$.
+
+\emph{Item 5.} The law is Poisson summation. Also $\vartheta(i) \neq 0$, because $\vert \vartheta(i) -\allowbreak{} 1\vert  \le\allowbreak{} 2e^{-\pi}/(1 -\allowbreak{} e^{-\pi}) <\allowbreak{} 1$. If $\vartheta$ were a function of $q$, item 4 with $k = 1/2$ would make $1/2$ a multiple of $4$.
+\end{proof}
 
 \phantomsection\label{sec:mutant-jones-bloch-group-preamble}
 The Jones polynomial is blind to knot mutation: the Kinoshita–Terasaka and Conway knots form a mutant pair that its closure trace cannot separate, and any invariant read off that trace alone inherits the same blindness. The pair is therefore a sharp falsifiability test for the aether construction, whose Hecke-level, knot-indexed convolutions track more refined data than the closure trace alone: they either separate the mutants or they do not. The blocks gathered here pose that test and identify the Bloch-group closure as the categorical residue that would resolve the mutant ambiguity, tying the knot-theoretic question back to the q-geometric-Langlands machinery.
 
-\begin{conjecture}[{Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\!A_{n-1}$)}]
-  \label{conj:quantum-langlands-dual}
-  \blockannot[drafted]{conj:quantum-langlands-dual}{QOU.Core.QuantumLanglandsDual}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md}
+\begin{proposition}[{Quantum Langlands duality on Hecke algebras: $H_n(q)$ ↔ $H_n(q^{-1})$ and the exchange of root lengths}]
+  \label{prop:quantum-langlands-dual}
+  \blockannot[drafted]{prop:quantum-langlands-dual}{QOU.Conjectures.quantumLanglandsDualItem1Statement_holds}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md}
   \uses{meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup, meqou-geometry-and-mass:prop:reverse-crystal-bar-image}
-The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, by analogy with the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) \simeq\allowbreak{} W_{t,q}(\mathfrak{g})$, which holds for simply-laced $\mathfrak{g}$, where ${}^L\mathfrak{g} = \mathfrak{g}$; for non-simply-laced $\mathfrak{g}$, $W_{q,t}(\mathfrak{g})$ is not isomorphic to $W_{t,q}({}^L\mathfrak{g})$ \cite[§1, §4.1]{frenkel-reshetikhin1998}. Under Cartan-folding, we conjecture that a duality of this kind satisfies:
+\emph{Let $R$ be a commutative ring and $q \in R$ a unit. Present the Iwahori--Hecke algebra $H_n(q)$ by generators $T_1, \dots, T_{n-1}$ with $(T_i - q)(T_i + 1) = 0$, the braid relations and far commutation. Inverting the parameter is a duality with the following three properties.}
 
 \begin{enumerate}
-  \item It is distinct from the bar involution $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
-  \item For $q \notin \{0, \pm 1\}$, parameter inversion $q \mapsto q^{-1}$ interchanges the small-$q$ regime $\vert q\vert  < 1$ with the large-$q$ regime $\vert q\vert  > 1$ ($q \to \infty$).
-  \item Under Cartan folding to non-simply-laced types, exchanging long and short root parameters relates the unequal-parameter Hecke algebra to that of the Langlands-dual root system.
+  \item \emph{(Type $A_{n-1}$, distinct from the bar involution.) The assignments $T_i \mapsto -q^{-1} T_i$ and $T_i \mapsto T_i^{-1}$ extend to $R$-linear algebra isomorphisms $H_n(q^{-1}) \xrightarrow{\sim} H_n(q)$ for every $n$. Their composite is the involution $\theta(T_i) = (q - 1) - T_i$ of $H_n(q)$, which exchanges the index character $T_i \mapsto q$ with the sign character $T_i \mapsto -1$; for $n \geq 2$ and $q + 1 \neq 0$ it is not the identity. If $q \neq q^{-1}$, no $R$-linear endomorphism sends $q \cdot 1$ to $q^{-1} \cdot 1$, so the duality is not the bar involution.}
+  \item \emph{(Regimes.) In a normed division ring, for $q \neq 0$: $\vert q\vert  < 1$ if and only if $\vert q^{-1}\vert  > 1$, and $\vert q\vert  = 1$ if and only if $\vert q^{-1}\vert  = 1$. Inversion exchanges the small-$q$ and large-$q$ regimes and fixes the unit circle.}
+  \item \emph{(Folding and root lengths.) Let $\Phi$ be a finite root system with Cartan matrix $A$ and Langlands dual $\Phi^\vee$, whose Cartan matrix is the transpose $A^{\mathsf T}$. Then $\Phi$ and $\Phi^\vee$ have the same Coxeter matrix, and the duality exchanges long and short simple roots. Hence the Iwahori--Hecke algebra of $\Phi$ with parameter $q_L$ on long and $q_S$ on short simple reflections is the Iwahori--Hecke algebra of $\Phi^\vee$ with parameters $q_S$ and $q_L$ exchanged.}
 \end{enumerate}
 
-For Type $A_{n-1}$, the root system is self-dual, and parameter inversion $q \mapsto q^{-1}$ induces a non-trivial $\mathbb{Z}/2$ involution exchanging the symmetric and antisymmetric one-dimensional characters.
+The motivating analogy is the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) \simeq\allowbreak{} W_{t,q}(\mathfrak{g})$, which holds for simply-laced $\mathfrak{g}$, where ${}^L\mathfrak{g} = \mathfrak{g}$; for non-simply-laced $\mathfrak{g}$, $W_{q,t}(\mathfrak{g})$ is not isomorphic to $W_{t,q}({}^L\mathfrak{g})$ \cite[§1, §4.1]{frenkel-reshetikhin1998}. Item 3 shows what the finite Hecke algebras see of this: for $B_n$ and $C_n$, and for the self-dual $F_4$ and $G_2$, the duality exchanges the two parameters and produces no new algebra. A genuinely new dual appears only for affine Hecke algebras, whose lattices of translations differ between $\Phi$ and $\Phi^\vee$ \cite{lusztig1989}. In the balanced normalisation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ the type-$A$ duality is $\sigma_i \mapsto -\sigma_i$.
+\end{proposition}
 
-\textbf{What is proved for Type $A_{n-1}$, for every $n$.} Present $H_n(q)$ over a commutative ring in which $q$ is a unit by generators $T_1, \dots, T_{n-1}$ with $(T_i - q)(T_i + 1) = 0$, the braid relations and far commutation. Two algebra isomorphisms $H_n(q^{-1}) \xrightarrow{\sim} H_n(q)$, both linear over the ground ring, exist for every $n$:
-\[
-  T_i \mapsto -q^{-1} T_i
-  \qquad\text{and}\qquad
-  T_i \mapsto T_i^{-1}.
-\]
+\begin{proof}[{Proof of the three properties of quantum Langlands duality on Hecke algebras}]
+  \label{prf:quantum-langlands-dual}
+  \blockannot[drafted]{prf:quantum-langlands-dual}{QOU.Conjectures.quantumLanglandsDualItem1Statement_holds}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual-proof.md}
+  \uses{prop:quantum-langlands-dual}
+\emph{Item 1.} An algebra map out of $H_n(q^{-1})$ is fixed by choosing images of the generators that satisfy its defining relations, by the universal property of the presentation. For $T_i \mapsto -q^{-1} T_i$: from $(T_i - q)(T_i + 1) = 0$ one gets $(-q^{-1}T_i -\allowbreak{} q^{-1})(-q^{-1}T_i +\allowbreak{} 1) =\allowbreak{} q^{-2}(T_i +\allowbreak{} 1)(T_i -\allowbreak{} q) =\allowbreak{} 0$, the quadratic relation at parameter $q^{-1}$, and rescaling every generator by the same unit keeps the braid and commutation relations. For $T_i \mapsto T_i^{-1}$: the inverse satisfies the quadratic relation with $q$ replaced by $q^{-1}$ (divide the relation by $-q T_i^2$), and inverting both sides of a braid relation gives a braid relation. Each map has an inverse of the same kind, so both are isomorphisms. Composing one with the inverse of the other sends $T_i$ to $-q\,T_i^{-1}$, and since $T_i^{-1} = q^{-1}(T_i - (q-1))$ this is $(q - 1) - T_i$. Applying it twice returns $T_i$, so $\theta$ is an involution; it sends the character $T_i \mapsto q$ to $T_i \mapsto -1$, and these differ when $q + 1 \neq 0$, so $\theta$ is not the identity once there is a generator. Finally an $R$-linear map fixes every scalar multiple of $1$, so it cannot send $q \cdot 1$ to $q^{-1} \cdot 1$ unless $q = q^{-1}$; the bar involution, which does exactly this, is therefore not $R$-linear and not one of these maps.
 
-Their composite is the automorphism $\theta(T_i) = (q - 1) - T_i$ of $H_n(q)$, which is an involution. It exchanges the index character $T_i \mapsto q$ with the sign character $T_i \mapsto -1$, so for $n \ge 2$ and $q \neq -1$ it is not the identity: this is the non-trivial $\mathbb{Z}/2$ of the statement above. The bar involution sends $q$ to $q^{-1}$ on scalars, and no map linear over the ground ring can do that unless $q = q^{-1}$, which separates it from the duality (item 1). In the balanced normalisation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ the same duality is $\sigma_i \mapsto -\sigma_i$. Items 2 and 3 remain open.
-\end{conjecture}
+\emph{Item 2.} The norm is multiplicative, so $\vert q^{-1}\vert  =\allowbreak{} \vert q\vert ^{-1}$, and for a positive real number $x$, $x < 1$ exactly when $x^{-1} > 1$, and $x = 1$ exactly when $x^{-1} = 1$.
+
+\emph{Item 3.} The Coxeter number $m_{st}$ of two simple reflections is read off from the product $a_{st}a_{ts}$ of the two Cartan entries: it is $2, 3, 4, 6$ for the products $0, 1, 2, 3$. Transposing $A$ swaps $a_{st}$ and $a_{ts}$, which leaves their product unchanged, so $\Phi$ and $\Phi^\vee$ have the same Coxeter matrix and the same Weyl group. The dual exchanges the long simple roots with the short ones, because a coroot $\alpha^\vee =\allowbreak{} 2\alpha/(\alpha, \alpha)$ is short exactly when $\alpha$ is long. The unequal-parameter Iwahori--Hecke algebra is presented by the Coxeter matrix together with the parameter attached to each simple reflection, and that parameter is $q_L$ or $q_S$ according to the length of the root. Assigning $q_S$ to the long roots of $\Phi^\vee$, which are the short roots of $\Phi$, and $q_L$ to its short roots gives the same parameter on every simple reflection, so the two presentations, and the two algebras, coincide.
+\end{proof}
 
 \phantomsection\label{rem:higher-rank-ptolemy-and-quantum-teichmuller-gluing}\phantomsection\label{prose:outro-q-geometric-langlands}
 This chapter proposes a single functorial picture in which the
@@ -2084,25 +2014,7 @@ This section uses the chapters \emph{Braids and Knots} and \emph{Quantum Observa
 
 In the monograph, every module map between strands is a linear combination of tangles. It does not say where a crossing takes place. The conjecture below places it on the exceptional divisor of a brane point. A small model then shows how much of this can be written down now, and what is missing.
 
-\begin{conjecture}[{Vertex operators factor through the exceptional divisor}]
-  \label{conj:vertex-is-exceptional-divisor}
-  \blockannot[drafted]{conj:vertex-is-exceptional-divisor}{QOU.vertex_is_exceptional_divisor}{speculative-open-problems/exceptional-divisor-framing/vertex-is-exceptional-divisor.md}
-  \uses{meqou-foundations:def:reeb-bundle, meqou-foundations:prop:braid-action-tensor}
-Let $\mathcal{S}$ be the state bundle of a QOU, and let
-\[
-  \mathcal{S}_p = \pi^{-1}(p) \cong \mathbb{P}^1(\mathbb{C})
-\]
-be the exceptional divisor at a brane point $p$, with $\mathcal{R}_p$ the Reeb bundle over $\mathcal{S}_p$.
-
-\begin{enumerate}
-  \item \textbf{Localisation.} Every Hecke generator $\sigma_i \in H_n(R, q)$ acting on $V^{\otimes n}$ factors through the fibre functor restricted to $\mathcal{S}_p$. The vertex operator $\sigma_i \colon V^{\otimes n} \to\allowbreak{} V^{\otimes n}$ is supported entirely on $\mathcal{S}_p$ and acts as the identity on the base algebra $A_0$.
-  \item \textbf{Confinement.} Every Skein resolution is evaluated within the Reeb bundle $\mathcal{R}_p$. The braid word $\beta \in B_n$ evaluates as a Markov trace over $\mathcal{R}_p$, projecting to $A_0$ via the blow-down map.
-\end{enumerate}
-
-\textbf{Why this is open.} The term "supported on $\mathcal{S}_p$" has no precise definition yet. The intended argument uses the braiding $\sigma_i = \tau_i \circ R_{i,i+1}$ (R-matrix braiding). Suppose that, under the fibre functor, $V$ is a module over $\mathcal{O}(G_q)$, read as the structure sheaf of $\mathcal{S}_p$. Then the $R$-matrix acts fibrewise and $\sigma_i$ never meets $A_0$, which is item 1. The Skein relation is the image of the Hecke relation under the Markov trace. If that trace is computed over $\mathcal{R}_p$, every Skein resolution stays in $\mathcal{R}_p$, which is item 2. Neither assumption is established.
-\end{conjecture}
-
-\phantomsection\label{rem:vertex-localisation-model-scope}%
+\phantomsection\label{rem:vertex-is-exceptional-divisor}\phantomsection\label{rem:vertex-localisation-model-scope}%
  \clearpage
 \chapter{Yang--Mills Mass Gap Framing (Rung 3a)}
 \label{chap:yang-mills-framing}
@@ -2381,7 +2293,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \phantomsection\label{sec:nuclear-questions-intro}
 This chapter uses the chapter \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
 
-It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
+It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. Then come \hyperref[rem:atomic-lp-stability-dressing]{a test for the stability of atoms} that turns out to say nothing, and a reading of \hyperref[rem:color-pairing-binding]{pairs of colours} as binding. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
 
 \begin{definition}[{Algebraic primality of a strand count}]
   \label{def:algebraic-primality}
@@ -2516,7 +2428,7 @@ The point is that a rational function has only finitely many zeros, while $\cos\
 Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$. The conjecture is that the model supplies an operator $M_\beta$ for $\beta$ decay, defined without reference to $\alpha$, whose restriction to the two-dimensional representation $V_{(2,1)}$ of $H_3(q)$ has eigenvalues $e^{+i\alpha(q)}$ and $e^{-i\alpha(q)}$ for every $q > 0$. By \hyperref[prop:q-beta-cos-resummation]{the cosine resummation} half its trace there would then be $\cos\alpha$. By \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{the Hecke obstruction}, $M_\beta$ cannot be an element of $H_3(q)$ whose coefficients are rational functions of $q$, and in particular it cannot be a braid word or a $\mathbb{Z}[q, q^{-1}]$-combination of braid words. Indeed, by the same result its matrix entries on $V_{(2,1)}$ cannot all be rational functions of $q$.
 \end{conjecture}
 
-\phantomsection\label{sec:dipole-resonances-and-neutron-stars}\phantomsection\label{rem:giant-dipole-resonances}\phantomsection\label{rem:neutron-stars-five-equations} \clearpage
+\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\phantomsection\label{sec:dipole-resonances-and-neutron-stars}\phantomsection\label{rem:giant-dipole-resonances}\phantomsection\label{rem:neutron-stars-five-equations} \clearpage
 \chapter{Bring's Surface and the Curve $y^2 = x^5 - 1$}
 \label{chap:genus-two-quintic}
 
@@ -2634,6 +2546,21 @@ with $v_3 \approx 1.01494$ and $v_8 \approx 3.66386$ the volumes of the regular 
 1.7107 \;\lesssim\; \frac{\overline{\mathcal{V}}(N)}{\dfrac{\varphi(N)}{N}\,\log N} \;\lesssim\; 6.1756,
 \]
 the constants being $2 v_3 \cdot \frac{12 \log 2}{\pi^2}$ and $2 v_8 \cdot \frac{12 \log 2}{\pi^2}$. The factor $\varphi(N)/N$ comes only from averaging over all $q < N$ rather than over the coprime ones. The conjecture asks whether the ratio converges, which needs the distribution of individual volumes over a shell rather than the two bounds.
+
+\textbf{Literature}
+
+No average or limit law for the volumes over a shell is known to us. There are limit laws for other invariants of two-bridge knots, among them the signature, the braid index and the crosscap number. Marché gives a closed formula for the volume, as the Bloch invariant, through Fox derivatives \cite{marche2024-two-bridge-volume}. It is a maximum over the roots of a polynomial of a sum of dilogarithms, and it shows no locality in the continued fraction.
+
+\textbf{A reduction (not proved)}
+
+The limit would follow from two inputs.
+
+\begin{enumerate}
+  \item \emph{Quasi-locality of the volume.} For every $k$ there is a function $f_k$ of $2k + 1$ consecutive partial quotients with $\mathrm{Vol}(b(N, q)) =\allowbreak{} \sum_i f_k(a_{i-k}, \dots, a_{i+k}) +\allowbreak{} \varepsilon_k\, n +\allowbreak{} O_k(1)$, where $\varepsilon_k \to 0$. The angles of the canonical layered triangulation are the unique maximum of a strictly concave volume functional on its angle structures \cite{gueritaud2006}. So this input asks how far a change of one letter moves the maximising angles. That is the open geometric step.
+  \item \emph{Pattern frequencies at a fixed denominator.} Averaged over $q$ coprime to $N$, the frequency of each finite pattern of partial quotients of $q/N$ tends to its Gauss-measure value, with the mean length given by Porter's theorem. This is a number-theoretic input.
+\end{enumerate}
+
+Given both inputs, $c_{\mathrm{SB}}$ exists and is the Gauss-measure mean of $f_k$ in the limit $k \to \infty$, times $12 \log 2 / \pi^2$.
 \end{conjecture}
 
 \phantomsection\label{rem:continued-fraction-prime-claims}%
@@ -2806,6 +2733,11 @@ Stavros Garoufalidis and Rinat~M. Kashaev.
 \newblock {From State Integrals to q-Series}.
 \newblock {\em Mathematical Research Letters}, 24(3):781--801, 2017.
 
+\bibitem{garoufalidis-wheeler-modular}
+Stavros Garoufalidis and Campbell Wheeler.
+\newblock {Modular q-holonomic modules}.
+\newblock 2022.
+
 \bibitem{geckpfeiffer2000}
 Meinolf Geck and G{\"o}tz Pfeiffer.
 \newblock {\em {Characters of Finite Coxeter Groups and Iwahori-Hecke
@@ -2885,6 +2817,18 @@ Frederick Leitner.
 Leonard Lewin.
 \newblock {\em {Polylogarithms and Associated Functions}}.
 \newblock North Holland, 1981.
+
+\bibitem{lusztig1989}
+George Lusztig.
+\newblock {Modular representations and quantum groups}.
+\newblock In {\em Classical Groups and Related Topics (Beijing, 1987)},
+  number~82 in Contemporary Mathematics, pages 59--77. American Mathematical
+  Society, 1989.
+
+\bibitem{marche2024-two-bridge-volume}
+Julien March{\'{e}}.
+\newblock {A formula for the volume of two-bridge knots}.
+\newblock 2024.
 
 \bibitem{morishita2002}
 Masanori Morishita.

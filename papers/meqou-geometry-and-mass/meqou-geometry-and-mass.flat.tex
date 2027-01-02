@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1240,6 +1240,47 @@ which is $X_+\Omega x$ exactly when $b(n+2)-q^{n+2}c_{n+2}=b(n)$. For $X_-$, app
 For item 3, set $\psi=-\varphi$, so item 1 leaves the diagonal. On $y\in F_{m-1}$, $u^2X_-\allowbreak{}X_+\allowbreak{}y=\allowbreak{}u^2q^{1-m}(\Omega y-\allowbreak{}b(m-\allowbreak{}1)y)$. On $x\in F_{m+1}$ the relation gives $X_+X_-x=q^2(X_-X_+x+c_{m+1}x)$, and $u^2q^2X_-\allowbreak{}X_+\allowbreak{}x=\allowbreak{}u^2q^{1-m}(\Omega x-\allowbreak{}b(m+\allowbreak{}1)x)$. The recursion $b(m+1)=b(m-1)+q^{m+1}c_{m+1}$ cancels the $c_{m+1}$ term, so both entries equal $u^2q^{1-m}\Omega+\allowbreak{}\varphi^2-\allowbreak{}u^2q^{1-m}b(m-\allowbreak{}1)$. The coefficients are matched using only $q^{1-m}q^{m+1}=q^2$ and $q^{1-m}q^{m-1}=1$. No inverse other than that of $q$ is used, and $X_+$, $X_-$ and $D$ are never assumed to commute.
 \end{proof}
 
+\begin{proposition}[{On quantum $SU(2)$ a left-linear Laplacian in the Weitzenböck formula has no horizontal part}]
+  \label{prop:suq2-left-laplacian}
+  \blockannot[drafted]{prop:suq2-left-laplacian}{QOU.QuantumGroup.SUq2LeftLaplacian.no_left_laplacian}{meqou-geometry-and-mass/q-geometry/suq2-left-laplacian.md}
+  \uses{prop:podles-spinor-curvature-trace}
+Let $R$ be a commutative ring and $q \in R$ a unit. Let $X_+$ and $X_-$ be the raising and lowering fields on $\mathcal{O}_q(SU(2))$, as in \hyperref[prop:podles-spinor-curvature-trace]{the Podleś spinor curvature}, and let $F_0$ be the functions of weight $0$. Let $E$ be an $R$-algebra, the constant endomorphisms of a free spinor module, and let $c_+, c_- \in E$ be the Clifford elements of the two horizontal one-forms, with $c_+^2 = 0$. Let $g_1, g_2 \in R$ and put $\kappa = g_1 + q^2 g_2$.
+
+Suppose that on $F_0$ the second-order part of the squared Dirac operator minus that of the Laplacian has order zero: there is an element $C$ of $D = \mathcal{O}_q(SU(2)) \otimes E$ with
+\[
+  X_-X_+x \otimes c_-c_+ + X_+X_-x \otimes c_+c_- - (g_1\, X_-X_+ + g_2\, X_+X_-)\,x \otimes 1 = (x \otimes 1)\, C
+  \qquad (x \in F_0).
+\]
+Then
+\[
+  (q^2 - 1)\,\kappa^2 = 0 \quad \text{in } E .
+\]
+
+So if $E$ is non-zero and torsion-free over a domain $R$ and $q^2 \ne 1$, then $\kappa = 0$, and the Laplacian has no horizontal part on $F_0$.
+
+\textbf{Remark (not part of the statement).} The two terms with $g_1$ and $g_2$ are the horizontal second-order part of a Laplacian that contracts two derivatives with a metric that is linear over functions on the left, in a left-invariant frame. The condition $c_+^2 = 0$ says that the form dual to $X_+$ has length zero, as invariance under the weight circle requires. The result does not concern a contraction that involves the braiding or is linear on the right. The Laplacian on the Podleś sphere \cite{mesland-rennie2024} and the \hyperref[prop:suq2-weitzenbock]{Casimir} are not of the excluded form.
+\end{proposition}
+
+\begin{proof}[{Proof that no left-linear Laplacian works}]
+  \label{prf:suq2-left-laplacian}
+  \blockannot[drafted]{prf:suq2-left-laplacian}{}{meqou-geometry-and-mass/q-geometry/suq2-left-laplacian-proof.md}
+  \uses{prop:suq2-left-laplacian, prop:podles-spinor-curvature-trace, prop:suq2-weitzenbock}
+On functions of weight $0$ the two orders of the fields are proportional, $X_+X_- = q^2\, X_-X_+$. A Laplacian that contracts on the left treats all spinor components alike, while the Clifford elements put the two orders on different components. The factor $q^2$ makes these two demands incompatible.
+
+\emph{Step 1: $C = 0$.} Put $x = 1$. The fields kill constants, so the left side is zero and $C = 0$.
+
+\emph{Step 2: a Clifford relation.} On functions of a fixed weight the operator $q^{-2} X_+X_- - X_-X_+$ is multiplication by a constant, and for weight $0$ the constant is $0$ (\hyperref[prop:suq2-weitzenbock]{quantum $SU(2)$ Weitzenböck formula}). So $X_+X_- = q^2\, X_-X_+$ on $F_0$. So the hypothesis becomes
+\[
+  X_-X_+x \otimes \bigl( c_-c_+ + q^2 c_+c_- - \kappa \bigr) = 0 \qquad (x \in F_0).
+\]
+To cancel the first factor take $x = \beta\gamma$. Since $X_+\beta = \alpha$ and $X_+\gamma = 0$, one finds $X_+\allowbreak{}(\beta\gamma) =\allowbreak{} q^{-1}\alpha\gamma$, and then $X_-\allowbreak{}X_+\allowbreak{}(\beta\gamma) =\allowbreak{} q^{-2}\beta\gamma +\allowbreak{} q^{-1}\alpha\delta$. Its counit is $q^{-1}$, a unit. Applying the counit to the first factor gives
+\[
+  c_-c_+ + q^2\, c_+c_- = \kappa .
+\]
+
+\emph{Step 3: the relation is too strong.} Multiply it by $c_+$ on the left. Since $c_+^2 = 0$, this gives $c_+c_-c_+ = \kappa\, c_+$. Multiply by $c_+$ on the right instead, and it gives $q^2\, c_+c_-c_+ = \kappa\, c_+$. Subtracting, $(q^2 - 1)\,\kappa\, c_+ = 0$. Finally multiply the relation by $(q^2-1)\,\kappa$. Each term on its left side contains $(q^2-1)\,\kappa\,c_+$, so it vanishes, and $(q^2-1)\,\kappa^2 = 0$.
+\end{proof}
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/podles-surviving-axis.pdf}
@@ -1323,7 +1364,7 @@ Each $c_a c_b$ is the third unit, with square $-1$. The three contributions are 
 \phantomsection\label{rem:categorical-lichnerowicz-reduction}\begin{conjecture}[{Categorical Lichnerowicz conjecture: $\Delta_\nabla^q = (\mathfrak{D}^{c}_\nabla)^2 - c(R^q_\nabla)$}]
   \label{conj:categorical-lichnerowicz}
   \blockannot[spec]{conj:categorical-lichnerowicz}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass}{meqou-geometry-and-mass/q-geometry/categorical-lichnerowicz-conjecture.md}
-  \uses{meqou-foundations:prop:module-connection-twist, meqou-empirics:prop:dirac-square-spin-factor, meqou-foundations:def:categorical-dirac-operator, prop:podles-spinor-curvature-trace, prop:reeb-clifford-weitzenbock, meqou-foundations:def:categorical-module-connection}
+  \uses{meqou-foundations:prop:module-connection-twist, meqou-empirics:prop:dirac-square-spin-factor, meqou-foundations:def:categorical-dirac-operator, prop:podles-spinor-curvature-trace, prop:reeb-clifford-weitzenbock, meqou-foundations:def:categorical-module-connection, prop:suq2-left-laplacian}
 Let $S$ be a spinor module over $A$: a module with a module connection $\nabla$ and a Clifford action $c$ of the one-forms. Let $\varTheta_A$ be the contact form and $\xi$ the Reeb direction, and put
 \[
   \mathfrak{D}^{c}_\nabla  =  q^{-1}\, c \circ \nabla  +  (1 - q^{-1})\, c(\varTheta_A)\, \nabla_\xi .
@@ -1334,7 +1375,7 @@ Let $\Delta_\nabla^q$ be the connection Laplacian and $R^q_\nabla$ the curvature
 \]
 where $c(R^q_\nabla)$ is the Clifford image of the curvature, a zeroth-order endomorphism of $S$, with $c(R^q_\nabla) \to\allowbreak{} \tfrac14 R\,\mathrm{Id}$ as $q \to 1$ for the classical scalar curvature $R$.
 
-Two cases are proved. In the first, the connection coefficients in a frame commute with the Clifford elements (\hyperref[prop:reeb-clifford-weitzenbock]{proposition}); this covers every spin manifold with a contact metric, in a local orthonormal frame, for every $q$. The second is the Podleś sphere, where the functions themselves do not commute \cite{mesland-rennie2024} (\hyperref[prop:podles-spinor-curvature-trace]{Podleś spinor curvature}). The open case is a noncommutative algebra with a Reeb direction, such as $\mathcal{O}_q(\mathrm{SU}(2))$ with its three-dimensional calculus. There the two legs of a two-tensor are exchanged by a braiding, and the sum over pairs in the classical proof has to be replaced by the braiding.
+Two cases are proved. In the first, the connection coefficients in a frame commute with the Clifford elements (\hyperref[prop:reeb-clifford-weitzenbock]{proposition}); this covers every spin manifold with a contact metric, in a local orthonormal frame, for every $q$. The second is the Podleś sphere, where the functions themselves do not commute \cite{mesland-rennie2024} (\hyperref[prop:podles-spinor-curvature-trace]{Podleś spinor curvature}). The open case is a noncommutative algebra with a Reeb direction, such as $\mathcal{O}_q(\mathrm{SU}(2))$ with its three-dimensional calculus. There the two legs of a two-tensor are exchanged by a braiding, and the sum over pairs in the classical proof has to be replaced by the braiding. In that case the contraction is part of the conjecture: the claim is that there is a metric contraction, given by the braiding, for which the identity holds. A metric contraction that is linear over functions on the left does not work there: with constant Clifford elements in a left-invariant frame, the one dual to $X_+$ having square zero, \hyperref[prop:suq2-left-laplacian]{it forces the Laplacian to have no horizontal part} for $q^2 \neq 1$.
 
 The Clifford factor $c(\varTheta_A)$ in the Reeb term cannot be dropped. With the Reeb term $\nabla_\xi$ alone the identity fails for $q \neq 1$ already on flat spinors (\hyperref[prop:reeb-clifford-weitzenbock]{item 3}). On the Podleś sphere the question does not arise, because $\xi$ kills the functions there.
 
@@ -16381,7 +16422,7 @@ This section uses \emph{Lifting and Descent} and \emph{Braids and Knots}.
 
 The topological decomposition splits the mass by where its contributions sit on the surface. This section seeks the same splitting inside the Hecke algebra, by filtering the Hochschild complex of $H_n(R, q)$ by Coxeter length and asking what survives to the limit page. The main result is \hyperref[prop:gb-spectral-sequence]{the length-filtration spectral sequence}: its first page is the Hochschild cohomology of the nil-Coxeter algebra, weight by weight, and over any commutative ring the filtration is finite in each cochain degree, so the sequence converges, with exact computations for $n = 2, 3, 4$. \hyperref[tbl:gb-spectral-sequence-table-data]{A table} proposes which pages carry which of the six mass terms, the last of which is open.
 
-Semisimplicity then decides the limit. When $H_n$ is semisimple and separable, Hochschild cohomology vanishes in positive degree, so \hyperref[prop:spectral-sequence-collapse]{the limit page is the centre} in total degree zero; in characteristic zero with $[k]_q \ne 0$ this gives \hyperref[cor:hecke-length-limit-page-vanishing]{vanishing above the diagonal} for every $n$. A different, conjectural statement about the Białynicki-Birula filtration of the jet algebras, predicting vanishing only at selected levels, is stated in Volume II. The section ends with \hyperref[conj:qou-motivic-galois-instance]{a conjectural motivic Galois instance}, in which the Frobenius element (the Galois element attached to a prime) at $p$ is the \refterm{habiro-ring}{Habiro} expansion of a Markov trace evaluated at $\zeta_{2p}$, together with \hyperref[rem:qou-motivic-galois-instance-verification]{its finite-place checks} and \hyperref[ex:qou-motivic-galois-instance-per-cell]{per-cell data}.
+Semisimplicity then decides the limit. When $H_n$ is semisimple and separable, Hochschild cohomology vanishes in positive degree, so \hyperref[prop:spectral-sequence-collapse]{the limit page is the centre} in total degree zero; in characteristic zero with $[k]_q \ne 0$ this gives \hyperref[cor:hecke-length-limit-page-vanishing]{vanishing above the diagonal} for every $n$. A different, conjectural statement about the Białynicki-Birula filtration of the jet algebras, predicting vanishing only at selected levels, is stated in Volume II. The section ends with \hyperref[prop:markov-trace-at-roots-of-unity]{the values of the Markov trace at the roots of unity $\zeta_{2p}$}, which exist for odd $p$ and not for $p = 2$, and with \hyperref[rem:qou-motivic-galois-instance]{a reading of these values} as Frobenius elements (the Galois elements attached to the primes), together with \hyperref[rem:qou-motivic-galois-instance-verification]{its finite-place checks} and \hyperref[ex:qou-motivic-galois-instance-per-cell]{per-cell data}.
 
 \begin{proposition}[{Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$}]
   \label{prop:gb-spectral-sequence}
@@ -16516,44 +16557,26 @@ $E_\infty^{\ell \geq 3, *}$ & higher-stratum prefix corrections & jet-level pref
 \emph{At $n = 3$ the exact computation gives $E_\infty$ in cochain degree $0$ only, at filtration degrees $0, -2, -3$; those classes have $q' = -p \ge 0$ and $p \le 0$, consistent with the corollary.}
 \end{corollary}
 
-\begin{conjecture}[{QOU $\mathrm{MotivicGaloisCharacter}$ instance via Habiro $\to \mathrm{Frob}_p$}]
-  \label{conj:qou-motivic-galois-instance}
-  \blockannot[drafted]{conj:qou-motivic-galois-instance}{}{meqou-geometry-and-mass/mass-endomorphism/qou-motivic-galois-instance.md}
-  \uses{meqou-foundations:def:motivic-galois-character}
-\textbf{QOU MotivicGaloisCharacter instance via Habiro evaluation}
+\begin{proposition}[{The values of the Markov trace at the roots of unity of order $2p$}]
+  \label{prop:markov-trace-at-roots-of-unity}
+  \blockannot[compiled]{prop:markov-trace-at-roots-of-unity}{QOU.MassTheory.TraceAtRootsOfUnity.value_at_root}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-at-roots-of-unity.md}
+  \uses{prop:markov-trace-hecke-functional}
+Let $q = u^2$, so that the parameter $z = q^3/(q^2+1)$ of the Markov trace satisfies $(u^4+1)\,z = u^6$.
 
-The QOU brane-tower aether carries a concrete instance of Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether constructed by the Habiro evaluation map:
-\[
-  \mathrm{Frob}_p \;=\; f(u) \big|_{u = \zeta_{2p}}
-  \;\in\; \mathbb{Z}[\zeta_{2p}].
-\]
+\begin{enumerate}
+  \item \emph{Let $p > 1$ be odd, $L$ an integral domain and $\zeta \in L$ a primitive $2p$-th root of unity, for example $L = \mathbb{Z}[\zeta_{2p}]$. Then $\zeta^4 + 1$ is a unit of $L$, and $(\zeta^4+1)\,z' = \zeta^6$ has exactly one solution $z' \in L$.}
+  \item \emph{Let $K$ be a commutative ring with a unit $u$ and $z \in K$ as above, $x$ a combination of products of the $\sigma_i$ with coefficients in $\mathbb{Z}[q - q^{-1}]$, in particular the image of a braid, and $\varphi \colon K \to L$ a ring homomorphism with $\varphi(u) = \zeta$. Then $\varphi(\mathrm{tr}_M(x))$ is the Markov trace over $L$, with parameter $z'$, of the image of $x$.}
+  \item \emph{For $p = 2$ and $u = i$ no $z \in \mathbb{Z}[i]$ satisfies $(u^4+1)\,z = u^6$.}
+\end{enumerate}
 
-Here $f(u) =\allowbreak{} \sum_{m \geq 0} a_m(u) (u; u)_m$ represents the Habiro cyclotomic expansion of the atomic Markov trace $\mathrm{tr}_M(T_w, q)$ with unit $u$ satisfying $u^2 = q$. The cyclotomic Pochhammer $(u; u)_m$ vanishes for $m \geq 2p$. This forces the sum to terminate after a finite number of terms.
+\emph{So for all odd primes $p$ the values of the trace at $u = \zeta_{2p}$ are the images of the one element $\mathrm{tr}_M(x) \in \mathbb{Z}[u^{\pm1}, (u^4+\allowbreak{}1)^{-1}]$, and at $p = 2$ there is no Markov trace over $\mathbb{Z}[i]$ with this parameter.}
 
-The finite-place compatibility checks, the
-downstream consumers, and cross-prime coherence are recorded in
-\hyperref[rem:qou-motivic-galois-instance-verification]{the follow-on remark};
-the per-cell $\mathrm{Frob}_p$ data appears in
-\hyperref[ex:qou-motivic-galois-instance-per-cell]{the accompanying example}.
+\emph{Proof.} (1) $\eta = \zeta^4$ has odd order $p$, so $\eta = (\eta^2)^{(p+1)/2}$ and $\eta - 1$ is a multiple of $\eta^2 - 1 = (\eta - 1)(\eta + 1)$. Cancelling $\eta - 1 \ne 0$ shows that $\eta + 1$ is a unit. (2) Both sides are the Markov trace with the same parameter on the image of $x$, and that trace is unique. (3) The equation reads $2z = -1$. $\square$
 
-\textbf{Conjectural status.} The formula above
-specifies $\mathrm{Frob}_p$ in $\mathbb{Z}[\zeta_{2p}]$, one prime at a
-time. What Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether
-asks for is a single $\mathrm{frobenius\_at} \colon \mathrm{Primes} \to\allowbreak{}
-\widehat{M}$, so the content of the claim is that these per-prime
-evaluations \emph{cohere} into one $\widehat{M}$-valued function. The
-follow-on remark argues that coherence structurally from the Habiro
-theorem; it is not proved. Calling this a definition
-would assert the construction was already in hand.
+\textbf{The Habiro expansion.} The trace does not take its values in the Habiro ring: $\mathrm{tr}_M(\sigma_1) = z$ is not in it. For $x$ on $n$ strands the product $u^{e}(u^4+\allowbreak{}1)^{n-1}\,\mathrm{tr}_M(x)$, with $e$ large enough, is a polynomial in $u$ and has a finite expansion $\sum_m a_m(u)\,(u;u)_m$ (residue sum and Habiro expansion).
+\end{proposition}
 
-\textbf{Status.} No construction of this instance is available. The
-derivation of the perpetual obstruction from the prime-ideal collapse
-($C = a_0(-1) + 2 a_1(-1)$) proves statements about the perpetual
-obstruction and constructs no motivic Galois character; it is a
-different result.
-\end{conjecture}
-
-\phantomsection\label{rem:qou-motivic-galois-instance-verification}\phantomsection\label{ex:qou-motivic-galois-instance-per-cell}\begin{theorem}[{Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and $q$-Serre obstructions, and cubic-braid spectral quantization}]
+\phantomsection\label{rem:qou-motivic-galois-instance}\phantomsection\label{rem:qou-motivic-galois-instance-verification}\phantomsection\label{ex:qou-motivic-galois-instance-per-cell}\begin{theorem}[{Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and $q$-Serre obstructions, and cubic-braid spectral quantization}]
   \label{thm:anick-koszul-homological-and-cubic-braid-unification}
   \blockannot[compiled]{thm:anick-koszul-homological-and-cubic-braid-unification}{QOU.GrobnerShirshov.AnickKoszulUnification.anick_koszul_homological_and_cubic_braid_package}{meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification.md}
   \uses{prop:gb-spectral-sequence, meqou-foundations:def:hecke-normal-form, meqou-foundations:def:aether-parameter, meqou-foundations:def:brings-surface}
@@ -24696,17 +24719,46 @@ C-10 & $T_{g_{ijk}}T_{g_{jkl}} =\allowbreak{} T_{a_{ij}}T_{g_{ikl}}T_{a_{kl}}^{-
 \end{adjustbox}
 \end{table}
 
+\begin{proposition}[{The braid part of the vertex-algebra presentation acts on tensor powers}]
+  \label{prop:vertex-algebra-braid-action}
+  \blockannot[drafted]{prop:vertex-algebra-braid-action}{QOU.SchurWeyl.JimboActionKernel.ker_jimbo_eq_traceRadicalIdeal}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-braid-action.md}
+  \uses{rem:vertex-algebra-relations-catalogue, prop:vertex-algebra-relations}
+\emph{Let $L$ be an ordered field and $q \in L$ nonzero and not a root of unity. Let $V_0 = L^2$ carry Jimbo's $R$-matrix $\check R$ and the cup and cap of \hyperref[rem:vertex-algebra-relations-catalogue]{the catalogue}, and let $K = \mathrm{diag}(1, q^2)$. Then the braid, cup, cap and trace generators satisfy their relations on every tensor power of $V_0$:}
+
+\begin{enumerate}
+  \item \emph{(QU-1a to QU-1c) sending $\sigma_i$ to $\check R$ on strands $i$ and $i+1$ defines an algebra map $\rho_n \colon H_n(L, q) \to\allowbreak{} \mathrm{End}(V_0^{\otimes n})$ for every $n$, so the Hecke, braid and far-commutativity relations hold on $V_0^{\otimes n}$;}
+  \item \emph{(QU-1d) the cup and cap satisfy both snake identities, and the cap of the cup is $-(q + q^{-1})$; this holds over any commutative ring in which $q$ is a unit;}
+  \item \emph{(QU-3a, QU-3b, J-3c) the functionals $\mathrm{tr}_n(x) =\allowbreak{} \mathrm{Tr}\bigl(K^{\otimes n} \rho_n(x)\bigr)/(1 +\allowbreak{} q^2)^n$ are cyclic, agree along the inclusions $H_n \subset H_{n+1}$, take the value $1$ at $1$, and satisfy $\mathrm{tr}_{n+1}(x \sigma_n) =\allowbreak{} z\,\mathrm{tr}_n(x)$ with $z = q^3/(q^2 + 1)$;}
+  \item \emph{(kernel) the kernel of $\rho_n$ is the radical of the trace form $(x, y) \mapsto \mathrm{tr}_n(xy)$, as a two-sided ideal.}
+\end{enumerate}
+
+\emph{So the quotient of $H_n(L, q)$ by that radical acts faithfully on $V_0^{\otimes n}$. For $n \geq 3$ the radical is not zero: it contains the $q$-antisymmetriser on three strands, and the quotient is the Temperley--Lieb algebra.}
+\end{proposition}
+
+\begin{proof}[{Proof that the braid part acts on tensor powers with kernel the trace radical}]
+  \label{prf:vertex-algebra-braid-action}
+  \blockannot[drafted]{prf:vertex-algebra-braid-action}{QOU.SchurWeyl.JimboActionKernel.ker_jimbo_eq_traceRadicalIdeal}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-braid-action-proof.md}
+  \uses{prop:vertex-algebra-braid-action}
+The four parts rest on three properties of the matrix $\check R$: it satisfies the Hecke and braid relations, it is symmetric, and its partial trace against $K$ is a scalar.
+
+\emph{The action.} $\check R$ on $V_0 \otimes V_0$ has eigenvalue $q$ on the symmetric tensors and $-q^{-1}$ on the antisymmetric one, so $(\check R -\allowbreak{} q)(\check R +\allowbreak{} q^{-1}) =\allowbreak{} 0$, which is the Hecke relation. A direct check on $V_0^{\otimes 3}$ gives the braid relation, and copies of $\check R$ on strands that do not meet commute because they act on different tensor factors. The Hecke algebra is presented by exactly these three families of relations, so its universal property turns the assignment $\sigma_i \mapsto \check R_{i,i+1}$ into an algebra map $\rho_n$, for every $n$ at once. The snake identities are a short computation with the cup and cap on $V_0$, and it uses only that $q$ is a unit.
+
+\emph{The trace.} Cyclicity holds because the ordinary matrix trace is cyclic and $K^{\otimes n}$ commutes with the image of $\rho_n$. For the Markov property, the key fact is the partial-trace identity $\sum_x K_x \check R_{(u,x),(v,x)} =\allowbreak{} q^3 \delta_{uv}$: tracing out the last strand of $\check R$ against $K$ returns $q^3$ times the identity. Applied to $x \sigma_n$ it gives $q^3$ times the trace of $x$ on one strand fewer, and dividing by $(1 + q^2)$, the trace of $K$ on one strand, gives $z = q^3/(q^2+1)$. The same division makes $\mathrm{tr}_n(1) = 1$ and makes the traces agree along the inclusions.
+
+\emph{The kernel.} Every element that acts by zero lies in the radical, since the trace is computed through $\rho_n$. The converse is the substantive step. Because $\check R$ is a symmetric matrix, the image of $\rho_n$ is closed under transposition, so for $x \in H_n$ there is a $y$ with $\rho_n(y) = \rho_n(x)^{\mathsf T}$. If $x$ lies in the radical, then $\mathrm{Tr}\bigl(K^{\otimes n} \rho_n(x) \rho_n(x)^{\mathsf T}\bigr) =\allowbreak{} 0$. Over an ordered field this is a sum of squares weighted by the positive diagonal entries of $K^{\otimes n}$, so every entry of $\rho_n(x)$ vanishes. Hence the kernel and the radical coincide. The antisymmetriser on three strands acts by zero because $V_0$ has rank $2$, so for $n \geq 3$ the radical is nonzero, and the quotient is the Temperley--Lieb algebra by the trace-radical quotient.
+\end{proof}
+
 \begin{conjecture}[{Presentation of the QOU vertex algebra by Hecke relations}]
   \label{conj:vertex-algebra-presentation}
   \blockannot[spec]{conj:vertex-algebra-presentation}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraPresentationClass}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-presentation.md}
-  \uses{rem:vertex-algebra-relations-catalogue, prop:vertex-algebra-relations}
-\emph{The vertex operator algebra $(V, Y, v_{\mathrm{vac}})$ of a quantum observable universe is \textbf{defined} as the quotient $\mathcal{P}$ of the free algebra on $\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}$ by the 25 relations of \hyperref[rem:vertex-algebra-relations-catalogue]{the catalogue} (13 structural, \hyperref[tbl:vertex-algebra-relations-table2-data]{Table 2}; 12 cohomological, \hyperref[tbl:vertex-algebra-relations-table3-data]{Table 3}), together with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. By this definition every relation among the generators follows from the list. The name follows the corpus: $\mathcal{P}$ is an associative algebra with no fields $Y(a, z)$, not a vertex operator algebra in the standard sense.}
+  \uses{prop:vertex-algebra-braid-action, rem:vertex-algebra-relations-catalogue, prop:vertex-algebra-relations}
+\emph{The vertex operator algebra $(V, Y, v_{\mathrm{vac}})$ of a quantum observable universe is \textbf{defined} as the quotient $\mathcal{P}$ of the free algebra on $\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}$ by the sixteen equational relations of \hyperref[rem:vertex-algebra-relations-catalogue]{the catalogue}: QU-1a to QU-1d, QU-2b, QU-2d, QU-3a, QU-3b, QU-4a, QUO-3b, QUO-4, C-1, C-2, C-7, C-7a and C-10, together with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. The name follows the corpus: $\mathcal{P}$ is an associative algebra with no fields $Y(a, z)$, not a vertex operator algebra in the standard sense.}
 
-\emph{Conjecture. The generators, acting on the tensor powers $V_0^{\otimes n}$ of the fundamental object as the catalogue describes, satisfy the 25 relations, so $\mathcal{P}$ acts on $\bigoplus_n V_0^{\otimes n}$; and the kernel of this action is the radical of the trace form (QUO-1), so that the quotient of $\mathcal{P}$ by that radical acts faithfully.}
+\emph{Conjecture. The operations $\mu$, $\Delta$, $S$, $\varepsilon$, $L_{-1}$, $d$, $d_q$ and $\star$ extend the action of the braid, cup, cap and trace generators on $\bigoplus_n V_0^{\otimes n}$ of \hyperref[prop:vertex-algebra-braid-action]{the braid part} so that the sixteen relations hold, and the kernel of the extended action is the radical of the trace form.}
 
-The action is not faithful as presented. The fundamental object has rank $2$, and among the $\sigma_i$ the catalogue imposes only the Hecke, Yang--Baxter and far-commutativity relations (QU-1a to QU-1c), which present the Hecke algebra $H_n(R, q)$. For $n \geq 3$ the $q$-antisymmetriser on three strands is a non-zero element of $H_n(R, q)$ that acts as zero on $V_0^{\otimes n}$. It lies in the radical of the trace form, so on $H_n(R, q)$ with $n \geq 3$ that form is degenerate for every $q$. For generic $q$, that is when $[k]_q \neq 0$ for $2 \leq k \leq n + 1$, the radical is the two-sided ideal generated by this antisymmetriser, and the quotient is the Temperley--Lieb algebra $\mathrm{TL}_n(q + q^{-1})$, on which the trace form is non-degenerate and which acts faithfully \cite{jimbo1986, jones1983}. When $[k]_q = 0$ for some $2 \leq k \leq n + 1$ the trace form of $\mathrm{TL}_n$ is itself degenerate and the radical is larger.
+The braid part is proved: on every tensor power the relations QU-1a to QU-1d, QU-3a and QU-3b hold and the kernel of the braid action is the radical of the trace form (\hyperref[prop:vertex-algebra-braid-action]{the braid part}). For $n \geq 3$ that radical contains the $q$-antisymmetriser on three strands, so the action of $\mathcal{P}$ itself is not faithful; only its quotient by the radical can be. What is open is the extension. The catalogue defines $\mu$, $\Delta$, $S$ and $\varepsilon$ on braid closures, and the modes $a_m =\allowbreak{} \mathrm{tr}_M(\check R_{(a)} z^m)$ on which $L_{-1}$ acts are scalars, so it gives none of these operations on $V_0^{\otimes n}$; the conjecture asks for such an action.
 
-Two of the relations, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), are proved in the Hecke algebra $H_n(R, q)$ in \hyperref[prop:vertex-algebra-relations]{the proposition}. Open are the remaining relations on the tensor powers and the identification of the kernel with the radical beyond the braid generators.
+The other nine entries of the catalogue are not relations among the generators. QUO-1, QUO-2, C-3, C-4a, C-5, C-6, C-8 and C-9 state properties of the algebra, its trace or its cohomology (a nonzero determinant, a description of the centre, trace values on a basis, Euler characteristics, a question left open, Betti numbers, a criterion for harmonic braids, a rank), and QUO-2 is proved in \hyperref[prop:vertex-algebra-relations]{the proposition}. C-4b, $\mathrm{tr}_M(\mathrm{id}) = -6$, fixes a normalisation: the trace of the braid part has $\mathrm{tr}_n(1) = 1$, and $-6$ times it is again a Markov trace.
 \end{conjecture}
 
 \begin{proposition}[{Descent idempotence and observability on the jet bundle}]
@@ -24807,14 +24859,16 @@ JC-9 & $\mathrm{tr}_M^{(\infty)}(w_\infty) =\allowbreak{} \mathrm{tr}_M^{(0)}(w^
 \begin{conjecture}[{Presentation of the QOU vertex algebra on the jet bundle}]
   \label{conj:vertex-algebra-jet-presentation}
   \blockannot[spec]{conj:vertex-algebra-jet-presentation}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraJetPresentationClass}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-jet-presentation.md}
-  \uses{conj:vertex-algebra-presentation, rem:vertex-algebra-jet-relations-catalogue, prop:vertex-algebra-jet-relations, meqou-foundations:def:recursive-brane-tower}
-\emph{The level-$n$ vertex algebra $\mathcal{P}_n$ is \textbf{defined} as the quotient of the free algebra on the level-$n$ Hecke generators $\sigma_i^{(n)}$, the Markov trace $\mathrm{tr}_M^{(n)}$ and the descent projection $\hat{\tau}_n$ by the 24 relations of \hyperref[rem:vertex-algebra-jet-relations-catalogue]{the jet catalogue} (11 structural, \hyperref[tbl:vertex-algebra-jet-relations-table1-data]{Table 1}; 4 descent, \hyperref[tbl:vertex-algebra-jet-relations-table2-data]{Table 2}; 9 cohomological, \hyperref[tbl:vertex-algebra-jet-relations-table3-data]{Table 3}), on the jet bundle $J^n(A) = A_n$ of the brane tower (recursive brane tower). By this definition every relation among these generators follows from the list.}
+  \uses{prop:vertex-algebra-braid-action, conj:vertex-algebra-presentation, rem:vertex-algebra-jet-relations-catalogue, prop:vertex-algebra-jet-relations, meqou-foundations:def:recursive-brane-tower}
+\emph{The level-$n$ vertex algebra $\mathcal{P}_n$ is \textbf{defined} as the quotient of the free algebra on the level-$n$ Hecke generators $\sigma_i^{(n)}$, the Markov trace $\mathrm{tr}_M^{(n)}$ and the descent projection $\hat{\tau}_n$ by the eighteen equational relations of \hyperref[rem:vertex-algebra-jet-relations-catalogue]{the jet catalogue}: J-1a to J-1c, J-2a, J-2b, J-3a to J-3c, J-4a, J-6, D-1 to D-3, JC-1, JC-2, JC-6, JC-8 and JC-9, on the jet bundle $J^n(A) = A_n$ of the brane tower (recursive brane tower).}
 
-\emph{Conjecture. The relations of the \hyperref[conj:vertex-algebra-presentation]{plain presentation} lift to level $n$; the generators, acting on the tensor powers of the level-$n$ fundamental object as the catalogue describes, satisfy the 24 relations, so $\mathcal{P}_n$ acts on them; and the kernel of this action is the radical of the trace form at level $n$, so that the quotient by that radical acts faithfully.}
+\emph{Conjecture. The operations of the \hyperref[conj:vertex-algebra-presentation]{plain presentation} and a linear idempotent $\hat{\tau}_n$ on the level-$(n+1)$ Hecke algebra extend the braid action at each level so that the eighteen relations hold, and the kernel of the extended action at level $n$ is the radical of the trace form at level $n$.}
 
-As for the \hyperref[conj:vertex-algebra-presentation]{plain presentation}, the action itself is not faithful: the level-$n$ Hecke generators act on tensor powers of a rank-$2$ object, where the $q$-antisymmetriser on three strands acts as zero and lies in the radical.
+At each level the braid part is proved by \hyperref[prop:vertex-algebra-braid-action]{the braid part}: J-1a to J-1c, J-3a and J-3b hold on every tensor power, the traces agree along the inclusions (J-3c), the kernel of the braid action is the radical, and J-2b, $S_n(\sigma_i^{(n)}) =\allowbreak{} \sigma_i^{(n)} -\allowbreak{} (q -\allowbreak{} q^{-1}) =\allowbreak{} (\sigma_i^{(n)})^{-1}$, is the Hecke relation. As in the plain case the action itself is not faithful, because the $q$-antisymmetriser on three strands lies in the radical.
 
-Two of the relations, the idempotence of $\hat{\tau}_n$ and observability at each level (J-5), are proved in the level-$n$ Hecke algebras in \hyperref[prop:vertex-algebra-jet-relations]{the proposition}. Open are the remaining relations on the tensor powers and the identification of the kernel.
+The descent map has to be linear and not multiplicative. The descent projection is defined on $\mathrm{End}(A_n)$, and D-2 asks it to send a new Hecke generator, which is a unit, to $0$. A map that preserves products and sends $1$ to $1$ cannot kill a unit, and a conditional expectation for a Markov trace with parameter $z \neq 0$ sends the last generator to $z$. So the conjecture asks for a linear idempotent with D-1 to D-3, and the catalogue does not yet say which one.
+
+The other five entries are not relations among the generators: J-5 describes the centre and is proved in \hyperref[prop:vertex-algebra-jet-relations]{the proposition}; D-4 sorts elements into two kinds; JC-4 defines $\kappa_n$; JC-5 and JC-7 state how Betti numbers and harmonic braids split between levels. JC-3, $\mathrm{tr}_M^{(n)}(\mathrm{id}) =\allowbreak{} -6$, fixes a normalisation, as C-4b does.
 \end{conjecture}
 
 \phantomsection\label{prose:outro-climax-volume-mass}
@@ -27420,7 +27474,7 @@ Item 2: by the structural properties of a QOU, item 3, $\xi$ has an $n$-th root 
 
 Item 3: $\Sigma$ has dimension $1$, so $H^2(\Sigma, M) = 0$ for every coefficient group $M$ (Godement II.5.12).
 
-\emph{Scope of the curve restriction.} Item 2 holds for the global class on $\mathcal{S}$ ($\kappa_0 \bmod 2\kappa$ for $\kappa \geq 4$), whereas on $\mathcal{S}$ the jet corrections $\delta_n$ lie in the image of $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) =\allowbreak{} 0$ and on any one-dimensional locus $\Sigma \subset \mathcal{S}$ the restriction $e(\xi)\vert _\Sigma$ vanishes identically by item 3. Moreover, the \hyperref[prop:core-levi-form]{core-Levi form} yields a single Levi scalar $\xi\cdot\mathrm{curl}\,\xi$, and an explicit Beltrami solution refutes the implication from non-degenerate Levi data to finite-time blow-up (branch (A) of the \hyperref[conj:levi-degeneracy]{Levi degeneracy conjecture}). Conditional blow-up criteria via vorticity lower bounds and \hyperref[conj:q-bkm]{BKM divergence} require a non-vanishing cohomological obstruction on $\Sigma$, which does not exist when $\dim \Sigma = 1$. Whether the Reeb field vanishes dynamically along $\Sigma$ is a separate PDE question outside the scope of this theorem.
+\emph{Scope of the curve restriction.} Item 2 holds for the global class on $\mathcal{S}$ ($\kappa_0 \bmod 2\kappa$ for $\kappa \geq 4$), whereas on $\mathcal{S}$ the jet corrections $\delta_n$ lie in the image of $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) =\allowbreak{} 0$ and on any one-dimensional locus $\Sigma \subset \mathcal{S}$ the restriction $e(\xi)\vert _\Sigma$ vanishes identically by item 3. Moreover, the \hyperref[prop:core-levi-form]{core-Levi form} yields a single Levi scalar $\xi\cdot\mathrm{curl}\,\xi$, and an explicit Beltrami solution refutes the implication from non-degenerate Levi data to finite-time blow-up (branch (A) of the \hyperref[conj:levi-degeneracy]{Levi degeneracy conjecture}). Conditional blow-up criteria via vorticity lower bounds and \hyperref[prop:q-bkm]{BKM divergence} require a non-vanishing cohomological obstruction on $\Sigma$, which does not exist when $\dim \Sigma = 1$. Whether the Reeb field vanishes dynamically along $\Sigma$ is a separate PDE question outside the scope of this theorem.
 \end{theorem}
 
 \begin{conjecture}[{Kummer specialisation: the NS obstruction survives $q = 1$ for $\gcd(\chi(A), n) \neq n$}]
@@ -27611,7 +27665,7 @@ In dimension three $\delta d(z^\flat) =\allowbreak{} \star d \star d(z^\flat) =\
 \phantomsection\label{rem:reeb-beltrami-regular-flow-scope}\phantomsection\label{sec:q-ns-regularity-intro}
 The $q$-deformed hydrodynamics constructed in previous sections yields a closed evolution equation on $\Omega^1(A)$. Using the spectral theory of the $q$-Laplacian and the quantum Peter--Weyl decomposition of the brane, this section states, conditionally, that this evolution remains globally regular for any $q > 1$. Existence, uniqueness and smoothness enter the formal statement as hypotheses, and only the energy inequality is derived from them; a concrete $q$-NS evolution on $\mathcal{O}_q(\mathrm{SU}_2)$ is not yet defined.
 
-The main statement is the \hyperref[conj:q-ns-wellposedness]{well-posedness conjecture}: for every $q > 1$, smooth finite-energy initial data extend uniquely to a smooth solution for all time. \hyperref[rem:q-ns-proof-strategy]{A remark} outlines the intended argument through three inputs, UV damping, an enstrophy bound and uniqueness. For the first input, discrete spectrum and Sobolev embedding are proved in the \hyperref[def:q-fourier-model]{$q$-Fourier model} (\hyperref[prop:q-fourier-model-spectral-sobolev]{Proposition}), using \hyperref[prop:q-integer-square-bounds]{bounds on squared $q$-integers}. This model is not equivalent to $\Omega^1(A)$ for $\mathrm{SU}_q(2)$ with a left-covariant Laplacian, because \hyperref[prop:covariant-laplacian-multiplicity]{the multiplicities there are unbounded}. The \hyperref[prop:quantum-peter-weyl]{quantum Peter--Weyl theorem} proves completeness of the $\mathrm{SU}_q(2)$ eigenbasis. The nonlinear step is \hyperref[conj:q-ns-nonlinear-uniqueness]{conjectural}, with the estimates sketched in \hyperref[rem:q-ns-proof-details]{a remark}. The $q$-deformed \hyperref[conj:q-bkm]{Beale--Kato--Majda criterion} restates regularity as finiteness of a vorticity integral; if well-posedness holds, the integral is finite for every $q > 1$, and the criterion has content only as $q \to 1$. The subsequent section, \textbf{The \refterm{ns-obstruction}{NS obstruction}}, interprets this conditional regularity as the $q > 1$ side of the categorical degeneration and examines the remainder at $q = 1$.
+The main statement is the \hyperref[conj:q-ns-wellposedness]{well-posedness conjecture}: for every $q > 1$, smooth finite-energy initial data extend uniquely to a smooth solution for all time. \hyperref[rem:q-ns-proof-strategy]{A remark} outlines the intended argument through three inputs, UV damping, an enstrophy bound and uniqueness. For the first input, discrete spectrum and Sobolev embedding are proved in the \hyperref[def:q-fourier-model]{$q$-Fourier model} (\hyperref[prop:q-fourier-model-spectral-sobolev]{Proposition}), using \hyperref[prop:q-integer-square-bounds]{bounds on squared $q$-integers}. This model is not equivalent to $\Omega^1(A)$ for $\mathrm{SU}_q(2)$ with a left-covariant Laplacian, because \hyperref[prop:covariant-laplacian-multiplicity]{the multiplicities there are unbounded}. The \hyperref[prop:quantum-peter-weyl]{quantum Peter--Weyl theorem} proves completeness of the $\mathrm{SU}_q(2)$ eigenbasis. For the other two inputs, \hyperref[prop:q-ns-nonlinear-uniqueness]{an enstrophy bound for all time and uniqueness} are proved for flows of finitely many modes whose advection does no work, with a bound that does not depend on the number of modes. The bound needs the Sobolev norm of the velocity; \hyperref[prop:modal-plain-norm-bounds-fail]{the energy alone is not enough}. Existence for infinitely many modes stays open. The \hyperref[prop:q-bkm]{Beale--Kato--Majda criterion} is proved at finite rank, and for the full system it would follow from well-posedness. The subsequent section, \textbf{The \refterm{ns-obstruction}{NS obstruction}}, interprets this conditional regularity as the $q > 1$ side of the categorical degeneration and examines the remainder at $q = 1$.
 
 \begin{conjecture}[{Global regularity of the $q$-deformed Navier--Stokes equation}]
   \label{conj:q-ns-wellposedness}
@@ -27975,41 +28029,157 @@ A form in $\Omega_u$ is a sum $x = \sum_m w_m(x^{(m)})$ with one family $x^{(m)}
 Now $T(w_m(c)) =\allowbreak{} w_m(\Phi c) =\allowbreak{} \mu\, w_m(c)$ for all $n$ values of $m$. These forms are linearly independent: if $\sum_m r_m w_m(c) = 0$, then $r_m c_{kj} = 0$ for all $m, k, j$, again by the independence of the $u_{mk}$. Some $c_{kj}$ is not zero and $R$ has no zero divisors, so every $r_m$ is $0$.
 \end{proof}
 
-\phantomsection\label{rem:quantum-peter-weyl-interpretation}\begin{conjecture}[{Nonlinear estimates and uniqueness for the $q$-Navier--Stokes system}]
-  \label{conj:q-ns-nonlinear-uniqueness}
-  \blockannot[drafted]{conj:q-ns-nonlinear-uniqueness}{QOU.FluidDynamics.p1_nonlinear_uniqueness}{meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.md}
-  \uses{prop:q-fourier-model-spectral-sobolev, conj:q-ns-wellposedness}
-Let $(\mathbf{C}, A, \tau)$ define a QOU anchored at aether deformation parameter $q > 1$. Let $v$ represent a divergence-free solution to the \hyperref[def:q-navier-stokes]{q-NS system} spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q =\allowbreak{} (1 +\allowbreak{} 2\sum_{k \geq 1}(1+\allowbreak{}[k]_q^2)^{-1})^{1/2}$ be the categorical \hyperref[prop:q-fourier-model-spectral-sobolev]{Sobolev constant}. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
-
-\emph{(a) $q$-Ladyzhenskaya inequality.} The advection operator $B(v) =\allowbreak{} \mu \circ (v \otimes \nabla_q v)$ obeys
+\phantomsection\label{rem:quantum-peter-weyl-interpretation}\begin{proposition}[{The advection is not bounded by the energy and the enstrophy alone}]
+  \label{prop:modal-plain-norm-bounds-fail}
+  \blockannot[drafted]{prop:modal-plain-norm-bounds-fail}{QOU.FluidDynamics.ModalAdvection.stated_bounds_fail}{meqou-geometry-and-mass/mechanics-of-the-aether/modal-plain-norm-bounds-fail.md}
+  \uses{def:q-fourier-model}
+Let $q \ge 1$. For a velocity $v = \sum_k \hat v_k z^k$ with finitely many modes in the \hyperref[def:q-fourier-model]{$q$-Fourier model}, write $\lVert v \rVert^2 =\allowbreak{} \sum_k \hat v_k^2$ for the energy, $\Omega = \sum_k [k]_q^2 \hat v_k^2$ for the enstrophy, and
 \[
-  \lVert B(v) \rVert_A
-   \leq 
-  C_q\lVert v \rVert_A\lVert d_q v \rVert_A.
+  \widehat{B(v)}_m = \sum_{k + \ell = m} [k]_q\, \hat v_k\, \hat v_\ell
+\]
+for the advection. Let $\nu > 0$.
+
+\begin{enumerate}
+  \item For every constant $C$ there is such a $v$ with
+\end{enumerate}
+\[
+  \lVert B(v) \rVert^2 > C\, \lVert v \rVert^2\, \Omega .
 \]
 
-\emph{(b) Enstrophy bound.} The enstrophy $\Omega(t) =\allowbreak{} \lVert d_q v(t) \rVert_A^2$ satisfies
+\begin{enumerate}
+  \item For every constant $C$ there is such a $v$ at which the flow $\partial_t \hat v_m =\allowbreak{} -\widehat{B(v)}_m -\allowbreak{} \nu [m]_q^2 \hat v_m$ has
+\end{enumerate}
 \[
-  \frac{d\Omega}{dt}
-   \leq 
-  \Lambda_q\Omega,
-  \qquad
-  \Lambda_q = \frac{C_q^2E_0}{\nu_q} - \nu_q  <  \infty.
+  \frac{d\Omega}{dt} > \Bigl( \frac{C \lVert v \rVert^2}{\nu} - \nu \Bigr) \Omega .
 \]
 
-In particular, $\Omega(t) \leq\allowbreak{} \Omega(0)e^{\Lambda_q t}$ unconditionally for all $t \geq 0$, so the enstrophy remains finite at every finite time.
+In both items $v$ can be taken with modes $k \ge 0$ only.
+\end{proposition}
 
-\emph{(c) Uniqueness.} If $v_1, v_2$ represent two exact solutions with $v_1(0) = v_2(0)$, then $v_1(t) = v_2(t)$ uniformly for all $t \geq 0$.
-\end{conjecture}
+\begin{proof}[{Proof that the plain-norm bounds fail}]
+  \label{prf:modal-plain-norm-bounds-fail}
+  \blockannot[drafted]{prf:modal-plain-norm-bounds-fail}{}{meqou-geometry-and-mass/mechanics-of-the-aether/modal-plain-norm-bounds-fail-proof.md}
+  \uses{prop:modal-plain-norm-bounds-fail, def:q-fourier-model}
+The idea is to put equal amounts of velocity into many neighbouring modes. The energy then counts the modes once, while each mode of the advection collects a contribution from all of them, so its square grows faster.
 
-\phantomsection\label{rem:q-ns-proof-details}\begin{conjecture}[{$q$-deformed Beale--Kato--Majda criterion}]
-  \label{conj:q-bkm}
-  \blockannot[spec]{conj:q-bkm}{QOU.FluidDynamics.q_bkm_criterion}{meqou-geometry-and-mass/mechanics-of-the-aether/q-bkm-criterion.md}
-  \uses{conj:q-ns-nonlinear-uniqueness}
-Let $v$ be the solution of the q-NS system with $q > 1$ on $[0, T)$ and let $\omega_q = d_q v$ be the $q$-vorticity. Then $v$ extends smoothly beyond $T$ if and only if $\int_0^T \lVert \omega_q(t) \rVert_{L^\infty}dt <\allowbreak{} \infty$.
+Only three properties of $w_k = [k]_q$ are used: $w$ is increasing in $k \ge 0$, $w_0 = 0$, and $w_1 = 1$. Monotonicity follows from $[k+\allowbreak{}1]_q =\allowbreak{} q\,[k]_q +\allowbreak{} q^{-k} \ge\allowbreak{} [k]_q$ for $q \ge 1$.
 
-If the \hyperref[conj:q-ns-wellposedness]{well-posedness conjecture} holds, solutions are global for $q > 1$, so the integral is always finite when $q > 1$. The criterion becomes non-trivial only in the $q \to 1$ limit.
-\end{conjecture}
+Fix $n \ge 1$ and put $a = w_{2n}$, $b = w_{3n}$. Define the velocity in three blocks:
+\[
+  \hat v_k = 1 \ (0 \le k < 2n), \qquad
+  \hat v_k = \frac{a}{w_k} \ (2n \le k < 3n), \qquad
+  \hat v_k = \frac{ab}{w_k^2} \ (3n \le k < 4n).
+\]
+The blocks are chosen so that no single mode is large in any of the three norms. Since $w$ is increasing, $0 \le \hat v_k \le 1$, $w_k \hat v_k \le a$ and $w_k^2 \hat v_k \le ab$ for every $k$. There are $4n$ modes, so
+\[
+  \lVert v \rVert^2 \le 4n, \qquad \Omega \le 4n\,a^2, \qquad \sum_k (w_k^2 \hat v_k)^2 \le 4n\,a^2b^2 .
+\]
+
+Now let $3n \le m < 4n$. In the sum for $\widehat{B(v)}_m$ keep only the terms with $2n \le k < 3n$. Then $m - k < 2n$, so $\hat v_{m-k} = 1$, and $w_k \hat v_k = a$. There are $n$ such terms and every other term is non-negative, hence $\widehat{B(v)}_m \ge n a$. For the same $m$ one has $w_m^2 \hat v_m = ab$. Therefore the pairing of the advection with the Laplacian satisfies
+\[
+  \sum_m w_m^2 \hat v_m \widehat{B(v)}_m \ge n \cdot ab \cdot na = n^2 a^2 b .
+\]
+
+\emph{Item 1.} By Cauchy--Schwarz, $n^4 a^4 b^2 \le\allowbreak{} \lVert B(v) \rVert^2 \cdot 4n\,a^2 b^2$, so $\lVert B(v) \rVert^2 \ge\allowbreak{} \tfrac14 n^3 a^2$. On the other side $C \lVert v \rVert^2 \Omega \le\allowbreak{} 16\, C n^2 a^2$. The left side is larger as soon as $n > 64\,C$.
+
+\emph{Item 2.} The cubic stretching term has a sign, and the blocks make it positive for $-v$. Along the flow,
+\[
+  \frac{d\Omega}{dt} = -2 \sum_m w_m^2 \hat v_m \widehat{B(v)}_m - 2\nu \sum_m (w_m^2 \hat v_m)^2 .
+\]
+Take the velocity $-s v$ with $s > 0$. The first term becomes $2 s^3 \sum_m w_m^2 \hat v_m \widehat{B(v)}_m \ge\allowbreak{} 2 s^3 n^2 a^2 b$, and the viscous term is at most $8 \nu s^2 n\, a^2 b^2$ in size. The claimed upper bound is at most $16\, C s^4 n^2 a^2/\nu$. The scale $s$ is free, and $s$ proportional to $\nu b/(C+1)$ balances the stretching term against the claimed bound. With $s = \nu b / (16 (C+1))$ the stretching term exceeds $16\, C s^4 n^2 a^2 / \nu$ by at least $s^3 n^2 a^2 b$. This is larger than the viscous term once $n > 128\,(C+1)$.
+\end{proof}
+
+\begin{proposition}[{Enstrophy bound for all time, and uniqueness, for flows of finitely many modes}]
+  \label{prop:q-ns-nonlinear-uniqueness}
+  \blockannot[drafted]{prop:q-ns-nonlinear-uniqueness}{QOU.FluidDynamics.ModalFlow.modal_flow}{meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.md}
+  \uses{def:q-fourier-model, prop:q-fourier-model-spectral-sobolev}
+Let $F$ be a finite set of modes in a commutative group, let $w_k$ be real weights, and let
+\[
+  B(u, v)_m = \sum_{k \in F} c_{m,k}\, u_k\, v_{m-k}, \qquad |c_{m,k}| \le |w_k| .
+\]
+For a real velocity $v$ with modes in $F$ put $E = \sum_k v_k^2$, $\Omega = \sum_k w_k^2 v_k^2$ and $S_F =\allowbreak{} \sum_{k \in F} (1 +\allowbreak{} w_k^2)^{-1}$. In the \hyperref[def:q-fourier-model]{$q$-Fourier model}, where $w_k = [k]_q$, one has $S_F \le C_q^2$ for every $F$, with $C_q$ the \hyperref[prop:q-fourier-model-spectral-sobolev]{Sobolev constant}.
+
+\begin{enumerate}
+  \item \emph{(Advection bound.)} $\displaystyle \sum_{m \in F} B(v,v)_m^2 \le\allowbreak{} S_F\,(E +\allowbreak{} \Omega)\,\Omega$.
+  \item \emph{(Bound for all time.)} Let $\nu > 0$ and let $v(t)$, $t \ge 0$, solve $v_m' = -B(v,v)_m - \nu w_m^2 v_m$ for $m \in F$. Suppose that the advection does no work, $\sum_m v_m B(v,v)_m = 0$ at every time. Then for every $S \ge S_F$ and every $t \ge 0$
+\end{enumerate}
+\[
+  \Omega(t) \le \max\Bigl( \Omega(0), \frac{E(0)}{2\nu} \Bigr)
+  \exp\Bigl( \frac{S\,E(0)}{2\nu} + \frac{S\,E(0)}{4\nu^2} \Bigr).
+\]
+
+\begin{enumerate}
+  \item \emph{(Uniqueness.)} Two such solutions with the same initial value are equal for all $t \ge 0$.
+\end{enumerate}
+
+With $S = C_q^2$ the bound in item 2 does not depend on the number of modes. Item 1 has the Sobolev norm $E + \Omega$ where the energy $E$ alone \hyperref[prop:modal-plain-norm-bounds-fail]{is not enough}.
+\end{proposition}
+
+\begin{proof}[{Proof of the enstrophy bound and of uniqueness}]
+  \label{prf:q-ns-nonlinear-uniqueness}
+  \blockannot[drafted]{prf:q-ns-nonlinear-uniqueness}{}{meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness-proof.md}
+  \uses{prop:q-ns-nonlinear-uniqueness, def:q-fourier-model, prop:q-fourier-model-spectral-sobolev}
+The advection is a convolution, so its size is controlled by the sum of the absolute values of the modes of $v$. That sum is where the Sobolev norm enters. After that, the energy inequality supplies an integrable bound on the enstrophy, and Gronwall's inequality does the rest.
+
+\emph{Item 1.} Since $\vert c_{m,k}\vert  \le\allowbreak{} \vert w_k\vert $, the mode $B(v,v)_m$ is at most $\sum_k \vert w_k v_k\vert \,\vert v_{m-k}\vert $. Young's inequality for convolutions gives
+\[
+  \sum_m B(v,v)_m^2 \le \Bigl( \sum_k |v_k| \Bigr)^2 \Omega .
+\]
+Write $\vert v_k\vert  =\allowbreak{} (1 +\allowbreak{} w_k^2)^{-1/2} \cdot (1 +\allowbreak{} w_k^2)^{1/2} \vert v_k\vert $ and apply Cauchy--Schwarz: $\bigl( \sum_k \vert v_k\vert  \bigr)^2 \le\allowbreak{} S_F\,(E +\allowbreak{} \Omega)$.
+
+\emph{Item 2.} Differentiate the energy. The advection does no work, so $E' = -2\nu\,\Omega$. In particular $E$ decreases, and the integral of $\Omega$ over any time interval is at most $E(0)/2\nu$.
+
+Differentiate the enstrophy: $\Omega' =\allowbreak{} -2 \sum_m w_m^2 v_m B(v,v)_m -\allowbreak{} 2\nu \sum_m (w_m^2 v_m)^2$. The elementary inequality $2\vert xy\vert  \le\allowbreak{} 2\nu x^2 +\allowbreak{} y^2/2\nu$ absorbs the factor $w_m^2 v_m$ into the viscous term and leaves $\tfrac{1}{2\nu} \sum_m B(v,v)_m^2$. By item 1,
+\[
+  \Omega' \le \frac{S}{2\nu}\,(E + \Omega)\,\Omega .
+\]
+This is a linear inequality for $\Omega$ whose coefficient has a known integral. The function $g(t) =\allowbreak{} \frac{S E(0)}{2\nu}\, t -\allowbreak{} \frac{S}{4\nu^2}\, E(t)$ has $g' \ge \frac{S}{2\nu}(E + \Omega)$, because $-E' = 2\nu\,\Omega$. So $\Omega\, e^{-g}$ decreases, and over a time $t$
+\[
+  \Omega(t) \le \Omega(0) \exp\Bigl( \frac{S E(0)\,t}{2\nu} + \frac{S E(0)}{4\nu^2} \Bigr).
+\]
+This bound still grows with $t$. To remove the growth, restart the clock. For $t \ge 1$ consider the window $[t-1, t]$. The energy falls by at most $E(0)$ there, so by the mean value theorem there is a time $r$ in the window with $2\nu\,\Omega(r) \le E(0)$. Apply the last bound from $r$ to $t$, a time at most $1$. For $t \le 1$ start at $0$. Both cases give the stated bound.
+
+\emph{Item 3.} Let $z = u - v$ and $Z = \sum_k z_k^2$. Since $B$ is bilinear, $B(u,u) - B(v,v) = B(u,z) + B(z,v)$. The first term is bounded as in item 1 by $S_F\,\Omega_u\,(Z + \Omega_z)$ and the second by $S_F\,(E_v + \Omega_v)\,\Omega_z$, where the subscript names the velocity. Pair both with $2z$ and absorb each factor $\Omega_z$ into the viscous term $2\nu\,\Omega_z$. What is left is
+\[
+  Z' \le \Bigl( \nu + \frac{S_F}{\nu}\,(\Omega_u + E_v + \Omega_v) \Bigr) Z .
+\]
+The energy $E_v$ decreases, so by item 2 the bracket is bounded by a constant $K$ for all time. So $Z(t) \le Z(0)\,e^{Kt} = 0$.
+\end{proof}
+
+\begin{proposition}[{The Beale--Kato--Majda criterion at finite rank}]
+  \label{prop:q-bkm}
+  \blockannot[drafted]{prop:q-bkm}{QOU.FluidDynamics.FiniteRankFlow.bkm_criterion}{meqou-geometry-and-mass/mechanics-of-the-aether/q-bkm-criterion.md}
+  \uses{def:q-navier-stokes}
+Let $E$ be a finite-dimensional real inner product space of velocities, $D$ a linear map from $E$ to a normed space (the vorticity map), $\beta(\omega, v) \in E$ a bounded bilinear map, and $L$ a linear operator on $E$ with $\langle Lx, x\rangle \ge 0$. Let $\nu \ge 0$ and $T > 0$, and let $v$ solve
+\[
+  v' = \beta(Dv, v) - \nu L v
+\]
+on $[0, T)$. Then $v$ extends to a solution on $[0, T']$ for some $T' > T$ if and only if
+\[
+  \int_0^T \lVert D v(t) \rVert\, dt < \infty .
+\]
+
+This is the finite-rank form of the Beale--Kato--Majda criterion for the \hyperref[def:q-navier-stokes]{$q$-Navier--Stokes system}, with $Dv$ in the place of the $q$-vorticity $d_q v$.
+
+\textbf{Remark (not part of the statement).} For the full system with $q > 1$ the criterion follows from the \hyperref[conj:q-ns-wellposedness]{well-posedness conjecture}: solutions are then global and smooth, so both sides hold for every $T$. It is not a separate open question.
+\end{proposition}
+
+\begin{proof}[{Proof of the finite-rank Beale--Kato--Majda criterion}]
+  \label{prf:q-bkm}
+  \blockannot[drafted]{prf:q-bkm}{}{meqou-geometry-and-mass/mechanics-of-the-aether/q-bkm-criterion-proof.md}
+  \uses{prop:q-bkm}
+In finite dimension a solution can only stop by becoming unbounded. The vorticity integral controls the growth of the energy, so if it is finite the solution stays bounded and can be continued.
+
+\emph{If $v$ extends,} then $t \mapsto \lVert Dv(t) \rVert$ is continuous on the compact interval $[0, T]$, so its integral is finite.
+
+\emph{If the integral $I$ is finite,} take the inner product of the equation with $v$. The term $-\nu \langle Lv, v\rangle$ is at most zero, and $\langle \beta(Dv, v), v\rangle \le\allowbreak{} \lVert\beta\rVert\, \lVert Dv\rVert\, \lVert v\rVert^2$. Hence
+\[
+  \frac{d}{dt} \lVert v \rVert^2 \le 2 \lVert\beta\rVert\, \lVert Dv \rVert\, \lVert v \rVert^2 .
+\]
+This inequality is linear in $\lVert v\rVert^2$, with a coefficient whose integral is at most $2\lVert\beta\rVert I$. Gronwall's inequality gives $\lVert v(t)\rVert^2 \le\allowbreak{} e^{2\lVert\beta\rVert I}\,\lVert v(0)\rVert^2$ on $[0, T)$. So $v$ stays in a fixed ball.
+
+The right side of the equation is a polynomial in $v$, so it is smooth and bounded on that ball. By the local existence theorem there is a time $\delta \in (0, T]$ such that a solution starting anywhere in the ball exists for at least the time $\delta$. Start at $T - \delta/2$ from the value of $v$. By uniqueness the new solution agrees with $v$ before $T$, and it exists beyond $T$.
+\end{proof}
 
 \phantomsection\label{rem:q-bkm-criterion-interpretation}\section{The Reeb clock}
 \label{sec:aether-reeb-clock}
@@ -29680,7 +29850,7 @@ This vanishes for every smooth $v$ if and only if the continuous function $2\kap
 \phantomsection\label{rem:general-tower-riemann-weyl-lovelock-exhaustion-comparison}\phantomsection\label{rem:acoustic-gravitational-emergence}\phantomsection\label{rem:acoustic-horizon-conditions}\phantomsection\label{rem:acoustic-horizon-thermodynamics}\begin{definition}[{Big bang state (degree-$0$ trivial configuration)}]
   \label{def:big-bang-state}
   \blockannot[compiled]{def:big-bang-state}{QOU.BigBangState}{meqou-geometry-and-mass/mechanics-of-the-aether/big-bang-state.md}
-Let $U \subset M_0$ be an affine chart carrying a bundle initial condition $\mathcal{S}_0 = \sum_i (p_i, K_i)$. Then $\mathcal{S}_0$ is a \textbf{\defterm{big-bang-state}{big bang state}} if its degree-$0$ algebra is trivial:
+Let $U \subset M_0$ be an affine chart carrying a bundle initial condition $\mathcal{S}_0 = \sum_i (p_i, X_i)$. Then $\mathcal{S}_0$ is a \textbf{\defterm{big-bang-state}{big bang state}} if its degree-$0$ algebra is trivial:
 \[
   \Gamma\!\bigl(U, A_0|_{\mathcal{S}_0}\bigr) = 0.
 \]
@@ -29692,7 +29862,7 @@ Let $U \subset M_0$ be an affine chart carrying a bundle initial condition $\mat
 \phantomsection\label{prose:intro-gravity-spacetime-lqg-comparison}
 Loop quantum gravity, the ADM canonical decomposition and Ashtekar's connection variables are the established programmes nearest to the QOU construction on the spacetime side, so the framework's claims about gravity are best stated against them. The central item is the \hyperref[rem:lqg-adm-ashtekar-comparison]{dictionary with ADM, Ashtekar and loop quantum gravity}, which matches the contact affine chart to the spatial slice and the Reeb flow to lapse and shift. It is a structural comparison, not a theorem.
 
-Two prior-art remarks support single steps of that dictionary from outside the paper: $U_q(\mathfrak{su}(2))$ spin networks carry hyperbolic angle observables, and the $q$-Ward identities have separate unit-circle and real-$q$ solutions. Both are parallels only, and each remark states what it does not support. The dictionary's entry for horizon entropy is then made precise as a conjecture: the loop-quantum-gravity state count becomes the pole of a $q$-dimension partition function. A scope remark follows, because the spin-two summand of $\mathrm{Sym}^2$ of the gauge adjoint looks like a graviton: it is a representation of the gauge group, and no result of the paper maps that group to the Lorentz group.
+Two prior-art remarks support single steps of that dictionary from outside the paper: $U_q(\mathfrak{su}(2))$ spin networks carry hyperbolic angle observables, and the $q$-Ward identities have separate unit-circle and real-$q$ solutions. Both are parallels only, and each remark states what it does not support. The dictionary's entry for horizon entropy is then made precise as a proposition: the loop-quantum-gravity state count becomes the pole of a $q$-dimension partition function. A scope remark follows, because the spin-two summand of $\mathrm{Sym}^2$ of the gauge adjoint looks like a graviton: it is a representation of the gauge group, and no result of the paper maps that group to the Lorentz group.
 
 The section ends with the one proved kinematic statement, \hyperref[prose:cr-structure-lorentzian-lift]{the Lorentzian lift}: Fefferman's circle-bundle metric over a strictly pseudoconvex CR three-manifold has Lorentzian signature. The next section builds its open dynamical problem on this metric.
 
@@ -31409,54 +31579,28 @@ This section uses \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the
 
 The discrete intensity levels of \hyperref[sec:vortex-spectrum]{the previous section} raise the question of how a tangle of filaments carries energy across scales. The acoustic side of this question, with the Kelvin dispersion law and the acoustic metric, is in \hyperref[sec:aether-q-navier-stokes]{$q$-Navier--Stokes and vortices} and \hyperref[sec:aether-gravity]{Gravity and horizons} of \emph{Mechanics of the Aether}; this section keeps the cascade and its phase.
 
-The central statement is \hyperref[conj:q-turbulence-spectrum]{the $q$-Kolmogorov conjecture}: in the inertial range below the cutoff set by the \hyperref[rem:planck-reynolds]{Planck–Reynolds number}, the energy spectrum is the Kolmogorov law with $k$ replaced by the $q$-integer $[k]_q$ and a correction for the non-uniform spacing of $q$-integers. It reduces to $k^{-5/3}$ as $q \to 1$. \hyperref[rem:q-turbulence-prediction]{The prediction remark} names where a deviation would be visible, in high-wavenumber spectra of BEC vortex tangles. \hyperref[rem:berry-vortex-moduli]{The Berry-phase remark} computes the geometric phase of filaments transported on their moduli space, which makes them anyonic for generic $q$ and fixes their statistics at roots of unity. All three blocks are conjectural or interpretive.
+The central statement is \hyperref[conj:q-turbulence-spectrum]{the $q$-Kolmogorov conjecture}: in the inertial range below the cutoff set by the \hyperref[rem:planck-reynolds]{Planck–Reynolds number}, the energy spectrum is the Kolmogorov law with $k$ replaced by the $q$-integer $[k]_q$ and a correction for the non-uniform spacing of $q$-integers. It reduces to $k^{-5/3}$ as $q \to 1$. \hyperref[prop:critical-exponent]{The cascade proposition}, in a later section, proves what this formula implies for the enstrophy. \hyperref[rem:q-turbulence-prediction]{The prediction remark} names where a deviation would be visible, in high-wavenumber spectra of BEC vortex tangles. \hyperref[rem:berry-vortex-moduli]{The Berry-phase remark} computes the geometric phase of filaments transported on their moduli space, which makes them anyonic for generic $q$ and fixes their statistics at roots of unity. All three blocks are conjectural or interpretive.
 
 \begin{conjecture}[{$q$-deformed energy cascade and modified Kolmogorov spectrum}]
   \label{conj:q-turbulence-spectrum}
   \blockannot[drafted]{conj:q-turbulence-spectrum}{QOU.FluidDynamics.q_turbulence_spectrum}{meqou-geometry-and-mass/fluid-dynamics/q-turbulence-spectrum.md}
   \uses{rem:planck-reynolds, prop:vortex-filament-q-laplacian}
-In the brane fluid defined by aether deformation parameter $q > 1$ and a flow spanning $N \geq 1$ grains, with \hyperref[rem:planck-reynolds]{Planck--Reynolds number} $\mathrm{Re}(N) = 2N$, the energy spectrum of a turbulent vortex tangle obeys a $q$-deformed Kolmogorov law.
+Consider the brane fluid at aether deformation parameter $q > 1$, and a statistically steady turbulent vortex tangle that spans $N \ge 2$ grains, with \hyperref[rem:planck-reynolds]{Planck--Reynolds number} $\mathrm{Re}(N) = 2N$.
 
-\begin{enumerate}
-  \item \textbf{$q$-deformed energy spectrum.} Let $E(k)$ denote the energy per unit wavenumber. In the inertial range $1 \ll k \ll k_{\max}$, where $k_{\max}$ denotes the viscous cutoff imposed by $\mathrm{Re}(N)$, the spectrum evaluates to
+\textbf{Conjecture.} In the inertial range, that is for the modes $k \ge 1$ with $q^k \le \mathrm{Re}(N)^{3/4}$, the time-averaged energy per unit wavenumber is
 \[
-  E_q(k)
-  = 
-  C_q\varepsilon^{2/3}
-  \frac{[k]_q^{-5/3}}{[k]_q / k},
+  E_q(k) = C_q\, \varepsilon^{2/3}\, [k]_q^{-5/3}\, \frac{k}{[k]_q},
 \]
-where $\varepsilon$ represents the energy dissipation rate, $C_q$ acts as a $q$-dependent Kolmogorov constant, and the ratio $[k]_q / k$ corrects for the non-uniform spacing of $q$-integers. As $q \to 1$, $[k]_q \to k$ and the spectrum converges to the classical Kolmogorov law $E(k) = C_K\varepsilon^{2/3}k^{-5/3}$.
-  \item \textbf{Discrete cascade.} Classical turbulence cascades energy continuously from large to small scales. The $q$-deformed cascade operates \textbf{discretely}: energy transfers sequentially between modes indexed by $q$-integers $[k]_q$, executing at the transfer rate
-\[
-  T_{k \to k+1}
-  = 
-  \varepsilon
-  \frac{[k+1]_q^{2/3} - [k]_q^{2/3}}
-       {[k+1]_q - [k]_q}.
-\]
-For large $k$, the denominator scales as $[k+\allowbreak{}1]_q -\allowbreak{} [k]_q \sim\allowbreak{} q^k \cdot q/(q+\allowbreak{}1)$. The transfer rate thus drops exponentially at high wavenumbers, enforcing a strict structural UV cutoff.
-  \item \textbf{Finite cascade depth.} The number of active modes participating in the cascade is bounded by
-\[
-  N_{\mathrm{modes}}
-   \leq 
-  \bigl\lfloor \log_q(\mathrm{Re}(N)^{3/4}) \bigr\rfloor
-  = 
-  \biggl\lfloor
-    \frac{3}{4}
-    \frac{\ln(2N)}{\ln q}
-  \biggr\rfloor.
-\]
-The bound is the logarithmic form of the dissipation-scale cutoff $q^{N_{\mathrm{modes}}} \leq\allowbreak{} \mathrm{Re}(N)^{3/4}$ (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. The Reynolds number depends on the flow scale $N$ and not on $q$; the aether deformation parameter enters the depth only through $\log_q$, so the depth grows like $1/\ln q$ as $q \to 1$ at a fixed scale.
-  \item \textbf{Spectral gap.} Below the fundamental mode $k = 1$, a \textbf{spectral gap} isolates the ground state (laminar flow) from the first excited mode:
-\[
-  \Delta E_{\mathrm{gap}}
-  = 
-  C_q\varepsilon^{2/3}
-  \bigl([1]_q^{-5/3} - [2]_q^{-5/3}\bigr)
-   >  0.
-\]
-This gap halts the spontaneous onset of turbulence below a rigid threshold energy injection rate. The brane fluid remains structurally stable against infinitesimal perturbations, unlike classical Navier--Stokes where $\mathrm{Re} \to \infty$ guarantees instability.
-\end{enumerate}
+where $\varepsilon$ is the mean rate at which energy passes through the inertial range and $C_q$ is a constant that depends on $q$ only. The factor $k/[k]_q$ accounts for the unequal spacing of the $q$-integers.
+
+\textbf{What follows from the formula.} \hyperref[prop:critical-exponent]{The cascade proposition} proves these consequences.
+
+\begin{itemize}
+  \item At $q = 1$ the formula is the Kolmogorov law $E(k) =\allowbreak{} C_1\, \varepsilon^{2/3} k^{-5/3}$.
+  \item The cascade has finite depth. Its number of modes is at most $\tfrac34 \ln(2N)/\ln q$, which has order $(q-1)^{-1}$ as $q \to 1$ for fixed $N$.
+  \item The difference quotient $\bigl([k+\allowbreak{}1]_q^{2/3} -\allowbreak{} [k]_q^{2/3}\bigr)/\bigl([k+\allowbreak{}1]_q -\allowbreak{} [k]_q\bigr)$ is at most $[k+1]_q^{-1/3}$, so it falls exponentially at high modes. It is not the energy flux, which is $\varepsilon$ at every mode of the inertial range.
+  \item The spectrum falls strictly from the first mode to the second, by a positive amount at every $q \ge 1$. This is a property of the spectrum and does not show that a laminar flow is stable.
+\end{itemize}
 
 \textbf{Historical note.} The classical law is also called the Kolmogorov–Obukhov spectrum: Obukhov worked out the energy spectrum independently in 1941 \cite{obukhov1941}.
 \end{conjecture}
@@ -31751,7 +31895,7 @@ This section uses \emph{Lifting and Descent} and \hyperref[chap:mechanics-of-the
 
 The modular categories of \hyperref[sec:observable-mtc-root-of-unity-braiding]{the previous section} approach $q = 1$ through roots of unity; this section approaches it along real $q > 1$ and states what should happen there. The $q$-Navier--Stokes system is expected, but not proved, to be well-posed for $q > 1$ (\hyperref[conj:q-ns-wellposedness]{conditional global regularity}). The unit layers, shell-tail collapse and Leray profiles named in the title are developed in \hyperref[sec:aether-q-navier-stokes]{$q$-Navier--Stokes and vortices}.
 
-The central statement is \hyperref[conj:regularity-breakdown]{the regularity-breakdown conjecture}. Its Part A concerns the internal flow: the enstrophy supremum diverges as $q \to 1^+$. Its Part B is a discretely self-similar blowup scenario for the classical equation, and identifying the internal flow with the classical one is a separate open bridge. A table sets the conjecture beside the language of critical phenomena. \hyperref[conj:critical-exponent]{The critical-exponent conjecture} sharpens Part A to a power law $(q-1)^{-\alpha}$, deriving the asymptotics of the enstrophy growth rate from the energy estimate, and a surreal-rate remark compares cascade growth with the viscous gap in that limit. Three elementary propositions then say what a divergence can look like: \hyperref[prop:enstrophy-band-and-tail]{if the energy stays bounded, it sits in the tail of the mode sum}, \hyperref[prop:enstrophy-near-one-finite-or-infinite]{conditions on the amplitudes make the enstrophy finite or infinite close to $q = 1$}, and \hyperref[prop:enstrophy-step-bounds]{step inequalities bound its growth in time}. Conditional on the exponent, \hyperref[conj:universality]{the universality conjecture} asserts that $\alpha$ depends only on $\chi(A)$; an argument from Euler-characteristic stability along the brane tower supports it, and a final remark reads $\alpha$ as a topological invariant. Apart from those three propositions, which are about given amplitudes and sequences and do not show that a solution satisfies their hypotheses, every statement of the section is conjectural.
+The central statement is \hyperref[conj:regularity-breakdown]{the regularity-breakdown conjecture}. Its Part A concerns the internal flow: the enstrophy supremum diverges as $q \to 1^+$. Its Part B is a discretely self-similar blowup scenario for the classical equation, and identifying the internal flow with the classical one is a separate open bridge. A table sets the conjecture beside the language of critical phenomena. \hyperref[prop:critical-exponent]{The cascade proposition} computes the exponent $4/3$ of the enstrophy under the assumption of a deformed Kolmogorov spectrum, and a surreal-rate remark compares cascade growth with the viscous gap in that limit. Three elementary propositions then say what a divergence can look like: \hyperref[prop:enstrophy-band-and-tail]{if the energy stays bounded, it sits in the tail of the mode sum}, \hyperref[prop:enstrophy-near-one-finite-or-infinite]{conditions on the amplitudes make the enstrophy finite or infinite close to $q = 1$}, and \hyperref[prop:enstrophy-step-bounds]{step inequalities bound its growth in time}. Conditional on the exponent, \hyperref[conj:universality]{the universality conjecture} asserts that $\alpha$ depends only on $\chi(A)$; an argument from Euler-characteristic stability along the brane tower supports it, and a final remark reads $\alpha$ as a topological invariant. Apart from those three propositions and the cascade proposition, which are about given amplitudes, sequences and spectra and do not show that a solution satisfies their hypotheses, every statement of the section is conjectural.
 
 \begin{conjecture}[{Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario}]
   \label{conj:regularity-breakdown}
@@ -31788,7 +31932,7 @@ The initial amplitudes $\vert \hat{v}_k(0)\vert $ are held fixed in the algebrai
 
 \emph{Viscosity vanishes.} The quantum viscosity is $\nu_q = (q - 1)/(2q)$, and $\nu_q \to 0$ as $q \to 1^+$. The formal $q \to 1$ endpoint of the $q$-family is therefore the Euler equation, not the Navier--Stokes equation with fixed viscosity. This is why Part A does not by itself say anything about Part B.
 
-\emph{Cascade becomes continuous.} The discrete transfer rates of \hyperref[conj:q-turbulence-spectrum]{the $q$-turbulence spectrum} merge into a continuous cascade at $q = 1$.
+\emph{Cascade becomes continuous.} The depth of \hyperref[prop:critical-exponent]{the cascade} is finite for $q > 1$ and grows without bound as $q \to 1$, so at $q = 1$ the cascade has no cut-off.
 
 \textbf{What $\Omega(1) = +\infty$ does and does not mean.} $\Omega(q)$ is a supremum over all $t \geq 0$. A quantity can be unbounded on $[0, \infty)$ while bounded on every $[0, T]$, so divergence of $\Omega$ is not finite-time blow-up. The analogy with a second-order phase transition, with $q$ in the role of temperature and $\Omega$ as order parameter, is a heuristic; it is not derived from the QOU axioms.
 
@@ -31816,59 +31960,49 @@ Critical exponents & $\alpha$, to be computed from $q$-integer asymptotics \\
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Critical exponent of the enstrophy divergence at $q = 1$}]
-  \label{conj:critical-exponent}
-  \blockannot[spec]{conj:critical-exponent}{QOU.FluidDynamics.CriticalExponent}{meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.md}
-  \uses{conj:q-ns-nonlinear-uniqueness, conj:regularity-breakdown}
-The regularity breakdown conjecture predicts that maximum enstrophy diverges as $\Omega_{\max}(q) \sim\allowbreak{} (q-\allowbreak{}1)^{-\alpha}$ for some $\alpha > 0$.
-
-From the enstrophy evolution, $\frac{d\Omega}{dt} \leq\allowbreak{} \Lambda_q\Omega$, where $\Lambda_q =\allowbreak{} \frac{(C_q')^2E_0}{\nu_q} -\allowbreak{} \nu_q$. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
-
-\textbf{Computation of $\Lambda_q$ asymptotics.}
-Set $\varepsilon = q - 1 \to 0^+$.
-
-\begin{itemize}
-  \item Viscosity: $\nu_q =\allowbreak{} \varepsilon/(2(1+\allowbreak{}\varepsilon)) =\allowbreak{} \varepsilon/2 -\allowbreak{} \varepsilon^2/(2(1+\allowbreak{}\varepsilon))$.
-  \item Sobolev constant: $C_q'^2 \approx\allowbreak{} \pi^2/6 +\allowbreak{} O(\varepsilon^2)$.
-  \item Growth rate: $\Lambda_q \approx\allowbreak{} \pi^2 E_0/(3\varepsilon) +\allowbreak{} O(1)$.
-So $\Lambda_q \sim (q-1)^{-1}$ as $q \to 1^+$. The Gronwall bound gives exponential growth, which is too crude.
-\end{itemize}
-
-\textbf{Refined estimate via cascade depth.}
-The $q$-turbulence spectrum gives the cascade depth $N_{\mathrm{eff}} =\allowbreak{} \lfloor \log_q (\mathrm{Re}(N)^{3/4})\rfloor$ for a flow spanning $N$ grains, with $\mathrm{Re}(N) = 2N$ independent of $q$. At $q = 1 + \varepsilon$ and fixed $N$:
+\begin{proposition}[{The enstrophy of the $q$-deformed cascade has exponent $4/3$}]
+  \label{prop:critical-exponent}
+  \blockannot[compiled]{prop:critical-exponent}{QOU.FluidDynamics.CascadeClosure.cascade_enstrophy}{meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.md}
+  \uses{conj:q-turbulence-spectrum}
+Let $q > 1$ and let $R \ge 2$ be a number that does not depend on $q$. Let $N$ be the largest integer with $q^N \le R$. Let
 \[
-  \mathrm{Re}(N) = 2N,
-  \qquad
-  N_{\mathrm{eff}}
-  \approx \frac{3}{4}\frac{\ln(2N)}{\varepsilon}.
+  S = \sum_{k=1}^{N} [k]_q^2\, E_q(k), \qquad E_q(k) = [k]_q^{-5/3}\, \frac{k}{[k]_q},
 \]
+be the enstrophy of the \hyperref[conj:q-turbulence-spectrum]{deformed Kolmogorov spectrum}, with its constant factor left out and cut off at $N$ modes.
 
-The maximum enstrophy of the truncated system with $N$ modes is bounded by the Kolmogorov enstrophy sum $\Omega_{\max} \leq\allowbreak{} \sum_{k=1}^N k^2E(k)$. With $E(k) \sim k^{-5/3}$, the sum is bounded by $N^{4/3}$. Exponential damping ensures higher modes contribute negligibly. The effective enstrophy is dominated by the first $N_{\mathrm{eff}}$ modes:
-\[
-  \Omega_{\max}(\varepsilon)
-  \lesssim
-  N_{\mathrm{eff}}^{4/3}
-   \sim 
-  \left(\frac{\ln(1/\varepsilon)}{\varepsilon}\right)^{4/3}.
-\]
+\begin{enumerate}
+  \item $N^4 \le 16\,R^2\,S^3$ and $S^3 \le N^4$.
+  \item $1 < 2(N+1)(q-1)$ and $N(q-1) \le R - 1$.
+  \item For neighbouring modes, $\dfrac{[k+1]_q^{2/3} - [k]_q^{2/3}}{[k+1]_q - [k]_q} \le\allowbreak{} [k+\allowbreak{}1]_q^{-1/3}$.
+  \item $[2]_q^{-5/3} < [1]_q^{-5/3}$. Since $2 \le [2]_q$, also $E_q(2) < E_q(1)$.
+  \item At $q = 1$ one has $[k]_1 = k$, so $E_1(k) = k^{-5/3}$.
+\end{enumerate}
 
-\textbf{Result (closure-dependent — two heuristic values, neither rigorous).}
-The exponent depends on which turbulence closure is imposed on the enstrophy budget:
+So as $q \to 1$ with $R$ fixed, $S$ lies between two positive multiples of $(q-1)^{-4/3}$, and no logarithm of $q - 1$ occurs. The statement is about the spectrum. That a flow has this spectrum is an assumption of the cascade model and is not proved here.
 
-\begin{itemize}
-  \item \textbf{Dissipation closure.} Imposing $\varepsilon = \nu_q\,\Omega$ (mean dissipation $=$ viscosity $\times$ enstrophy) with $\varepsilon$ bounded away from $0$ gives $\Omega_{\max} \sim\allowbreak{} \varepsilon/\nu_q \sim\allowbreak{} (q-\allowbreak{}1)^{-1}$, i.e. $\alpha = 1$. This is the exact algebraic consequence of the closure, and is the same leading order as the crude Gronwall rate $\Lambda_q \sim (q-1)^{-1}$ above.
-  \item \textbf{Kolmogorov-cascade closure.} Imposing $E(k) \sim k^{-5/3}$ truncated at $N_{\mathrm{eff}}$ gives $\Omega_{\max} \lesssim N_{\mathrm{eff}}^{4/3} \sim\allowbreak{} (q-\allowbreak{}1)^{-4/3}\bigl(\ln 2N\bigr)^{4/3}$, i.e. $\alpha = 4/3$, with a prefactor set by the flow scale and no logarithm in $q - 1$.
-\end{itemize}
-\[
-  \Omega_{\max}(q) \sim (q-1)^{-\alpha},
-  \qquad
-  \alpha = 1 \ \text{(dissipation closure)}
-  \quad\text{vs.}\quad
-  \alpha = \tfrac{4}{3} \ \text{(Kolmogorov closure, up to logs)}.
-\]
+\textbf{Remark (not part of the statement).} For a flow that spans $n \ge 2$ grains the cascade model takes $R = (2n)^{3/4}$, which does not depend on $q$. If instead one assumes that the mean dissipation $\nu_q\,\Omega$ stays bounded away from zero and from infinity, then $\Omega$ has order $\nu_q^{-1}$, that is $(q-1)^{-1}$. The two assumptions give different exponents, $4/3$ and $1$. Which exponent a $q$-Navier--Stokes flow has, and whether its enstrophy diverges at all, is \hyperref[conj:regularity-breakdown]{Part A of the regularity-breakdown conjecture}.
+\end{proposition}
 
-Neither closure is rigorous; the true $\alpha$ is fixed by the actual $q$-Navier--Stokes enstrophy spectrum (the turbulence-closure problem) and is open. The two values bracket it under their respective hypotheses.
-\end{conjecture}
+\begin{proof}[{Proof of the cascade exponent}]
+  \label{prf:critical-exponent}
+  \blockannot[drafted]{prf:critical-exponent}{}{meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent-proof.md}
+  \uses{prop:critical-exponent}
+Below the cut-off the deformed integers differ from the ordinary ones by at most the factor $R$. So the deformed sum has the same order as the classical sum $\sum_k k^{1/3}$, which is of order $N^{4/3}$.
+
+\emph{Comparison of $[k]_q$ with $k$.} Write $[k]_q =\allowbreak{} \sum_{j=0}^{k-1} q^{k-1-j} q^{-j}$. Pairing the term $j$ with the term $k-1-j$ gives two positive numbers with product $1$, whose sum is at least $2$. Hence $[k]_q \ge k$. For $k \le N$ each term is at most $q^N \le R$, so $[k]_q \le R\,k$.
+
+\emph{Item 1.} The summand is $t_k = k\,[k]_q^{-2/3}$, so $t_k^3 = k^3/[k]_q^2$. The comparison gives $k/R^2 \le t_k^3 \le k$. For the upper bound, every $t_k$ is at most $N^{1/3}$, so $S \le N \cdot N^{1/3}$. For the lower bound, keep only the modes with $2k \ge N$. There are at least $N/2$ of them, and each has $t_k^3 \ge N/2R^2$. So $S^3 \ge\allowbreak{} (N/2)^3 \cdot N/2R^2 =\allowbreak{} N^4/16R^2$.
+
+\emph{Item 2.} Bernoulli's inequality gives $1 + N(q-1) \le q^N \le R$. For the other bound suppose $2(N+1)(q-1) \le 1$. Induction on $m \le N+1$ shows $q^m\,(1 - m(q-1)) \le 1$, so $q^{N+1} \le 2 \le R$. This contradicts the choice of $N$.
+
+\emph{Item 3.} Put $x^3 = [k+1]_q$ and $y^3 = [k]_q$, so $0 \le y \le x$. The claim is $x\,(x^2 - y^2) \le x^3 - y^3$, that is $y^2 (x - y) \ge 0$.
+
+\emph{Item 4.} Here $[1]_q = 1$ and $[2]_q = q + q^{-1} \ge 2$, so $[2]_q^{-5/3} < 1$. The other factor of $E_q(2)$ is $2/[2]_q \le 1$, and $E_q(1) = 1$.
+
+\emph{Item 5.} At $q = 1$ every one of the $k$ terms of $[k]_q$ is $1$.
+
+By item 2, $N$ lies between two positive multiples of $(q-1)^{-1}$ once $q$ is close to $1$, and item 1 then gives the order of $S$.
+\end{proof}
 
 \phantomsection\label{rem:ns-surreal-bound}\begin{proposition}[{The enstrophy of a finite mode system: a fixed band and a tail}]
   \label{prop:enstrophy-band-and-tail}
@@ -31966,8 +32100,8 @@ These are the discrete forms of the standard estimates for $\dot\Omega \le\allow
 \begin{conjecture}[{Universality of the critical exponent: dependence on $\chi(A)$ alone}]
   \label{conj:universality}
   \blockannot[drafted]{conj:universality}{QOU.FluidDynamics.UniversalityZeroDatum.zero_datum_not_divergent}{meqou-geometry-and-mass/fluid-dynamics/p4-universality.md}
-  \uses{conj:critical-exponent, meqou-foundations:def:blowup-yekutieli}
-Conditional on \hyperref[conj:critical-exponent]{the critical-exponent conjecture}, consider initial data $v_0$ for which the internal $q$-NS enstrophy supremum diverges as $q \to 1^+$, and for such data let $\alpha$ denote the exponent of a conjectured power-law divergence $\Omega_{\max}(q) \sim\allowbreak{} (q-\allowbreak{}1)^{-\alpha}$ (such as the Kolmogorov-closure value $\alpha = 4/3$). The restriction is needed: the zero datum is a stationary solution whose enstrophy vanishes for every $q$, so no exponent is attached to it. This conjecture asserts that $\alpha$ depends only on:
+  \uses{prop:critical-exponent, meqou-foundations:def:blowup-yekutieli}
+Conditional on \hyperref[conj:regularity-breakdown]{Part A of the regularity-breakdown conjecture}, consider initial data $v_0$ for which the internal $q$-NS enstrophy supremum diverges as $q \to 1^+$, and for such data let $\alpha$ denote the exponent of a conjectured power-law divergence $\Omega_{\max}(q) \sim\allowbreak{} (q-\allowbreak{}1)^{-\alpha}$ (such as \hyperref[prop:critical-exponent]{the Kolmogorov-closure value} $\alpha = 4/3$). The restriction is needed: the zero datum is a stationary solution whose enstrophy vanishes for every $q$, so no exponent is attached to it. This conjecture asserts that $\alpha$ depends only on:
 
 \begin{enumerate}
   \item The Euler characteristic $\chi(A)$ of the Frobenius--Hopf object.
@@ -31986,43 +32120,97 @@ This section uses \hyperref[chap:brings-surface]{\emph{Bring's Surface}} and \hy
 
 \hyperref[conj:regularity-breakdown]{The regularity-breakdown conjecture} of the previous section needs a concrete candidate for loss of smoothness, and the anti-parallel vortex pair is the standard one. Even where \hyperref[prop:qns-shell-tail-collapse]{shell-tail collapse} controls high wavenumbers at fixed $q > 1$, reaching $q \to 1^+$ needs compactness and lower bounds on colliding filaments. This section states these as conjectures and analyses the collision geometry.
 
-The scenario is \hyperref[conj:ns-counterexample]{the anti-parallel collision conjecture}. It needs \hyperref[conj:q-aubin-lions]{$q$-Aubin–Lions compactness}, whose limit is an Euler solution because $\nu_q \to 0$, and, conditional on it, \hyperref[conj:vorticity-lower-bound]{the vorticity lower bound}, supported by a Biot–Savart argument. \hyperref[prop:root-of-unity-truncation]{The truncation at roots of unity} is proved, and \hyperref[rem:root-of-unity-truncation-fluid-reading]{its fluid reading} collects these hypotheses and locates the remaining gap in uniform control of the core aspect ratio; a remark separates it from the state sums of Turaev–Viro type (sums over labellings of a triangulation) and of string-net type, which apply only at roots of unity. The algebraic reason is that \hyperref[prop:quantum-integers-vanish-only-at-roots-of-unity]{a quantum integer vanishes at a root of unity and never at real $q > 1$}.
+Two propositions first limit what can be expected. \hyperref[prop:straight-vortex-pair]{An exactly straight pair keeps its distance for all time}, so a collision needs a disturbance along the vortices. \hyperref[prop:rough-shear-flow]{A shear flow with a jump} is a limit of viscous flows and is singular on a surface, so weak limits need not be smooth off a small set.
+
+The scenario is \hyperref[conj:ns-counterexample]{the anti-parallel collision conjecture}. It needs \hyperref[conj:q-aubin-lions]{$q$-Aubin–Lions compactness}, whose limit should be an Euler solution because $\nu_q \to 0$, and, conditional on it, \hyperref[conj:vorticity-lower-bound]{the vorticity lower bound}, supported by a Biot–Savart argument. \hyperref[prop:root-of-unity-truncation]{The truncation at roots of unity} is proved, and \hyperref[rem:root-of-unity-truncation-fluid-reading]{its fluid reading} collects these hypotheses and locates the remaining gap in uniform control of the core aspect ratio; a remark separates it from the state sums of Turaev–Viro type (sums over labellings of a triangulation) and of string-net type, which apply only at roots of unity. The algebraic reason is that \hyperref[prop:quantum-integers-vanish-only-at-roots-of-unity]{a quantum integer vanishes at a root of unity and never at real $q > 1$}.
 
 The core geometry is then computed in remarks and two propositions, all within a planar model: hyperbolic-overlap strain locks the squared aspect ratio at a positive value, \hyperref[prop:pair-approach-riccati-law]{the approach phase is an exact Riccati flow} that ends when the cores overlap, \hyperref[prop:viscous-core-overlap-before-collision]{viscosity alone makes them overlap before they collide}, and Crow amplification during the approach is a bounded power law. A research-programme remark lists the open problems. The last two remarks read the deformation as a Cardona–Miranda–Peralta-Salas–Presas contact metric change and rescale the Reeb–Hodge metric to unit volume, which reconciles tetrahedral cometric isotropy with the deformed stress.
+
+\begin{proposition}[{A straight anti-parallel vortex pair does not collide}]
+  \label{prop:straight-vortex-pair}
+  \blockannot[drafted]{prop:straight-vortex-pair}{QOU.FluidDynamics.StraightVortexPair.straight_vortex_pair}{meqou-geometry-and-mass/fluid-dynamics/straight-vortex-pair.md}
+Two straight parallel vortices with circulations $-\Gamma$ and $\Gamma$ meet a transverse plane in the points $x(t)$ and $y(t)$. Each moves with the velocity that the other induces, which is perpendicular to the line joining them and depends on the distance through an arbitrary profile $f$; for a line vortex $f(r^2) = 1/(2\pi r^2)$. Let $T > 0$.
+
+\begin{enumerate}
+  \item On $[0, T)$ the separation vector $x(t) - y(t)$ is constant.
+  \item So the distance $d(t)$, if positive, does not satisfy $d(t) \le c\,\sqrt{T - t}$ on $[0, T)$ for any $c$.
+  \item Independently of items 1 and 2, if a measurable function $\omega$ satisfies $\omega(t) \ge c/(T - t)$ on $[0, T)$ with $c > 0$, then $\int_0^T \omega\, dt = \infty$.
+\end{enumerate}
+
+In this model a collision of an anti-parallel pair therefore needs a disturbance that is not constant along the vortices.
+\end{proposition}
+
+\begin{proof}[{Proof for the straight vortex pair}]
+  \label{prf:straight-vortex-pair}
+  \blockannot[drafted]{prf:straight-vortex-pair}{}{meqou-geometry-and-mass/fluid-dynamics/straight-vortex-pair-proof.md}
+  \uses{prop:straight-vortex-pair}
+The velocity that a vortex at $y$ with circulation $\Gamma$ induces at $x$ is $\Gamma f(\vert x-\allowbreak{}y\vert ^2)\, J(x -\allowbreak{} y)$, where $J$ is the rotation by a right angle. It is odd in $x - y$ and odd in $\Gamma$.
+
+\emph{Item 1.} Exchange the two points and change the sign of the circulation. The two signs cancel, so each vortex gives the other the same velocity. Hence $(x - y)' = 0$, and $x - y$ is constant. The pair moves as a whole.
+
+\emph{Item 2.} A bound $d(t) \le c\sqrt{T-t}$ would force $d(t) \to 0$ as $t \to T$. A constant positive distance does not do this.
+
+\emph{Item 3.} If $\omega$ were integrable on $[0, T)$, then so would be the smaller non-negative function $c/(T-t)$. Its integral over $[0, s]$ is $c \log \frac{T}{T-s}$, which has no bound as $s \to T$.
+\end{proof}
 
 \begin{conjecture}[{Conjectural anti-parallel vortex-collision singularity in the $q \to 1^+$ limit}]
   \label{conj:ns-counterexample}
   \blockannot[spec]{conj:ns-counterexample}{QOU.FluidDynamics.NSCounterexample}{meqou-geometry-and-mass/fluid-dynamics/p5-counterexample.md}
-  \uses{conj:universality, rem:acoustic-horizon-conditions}
+  \uses{conj:universality, rem:acoustic-horizon-conditions, prop:straight-vortex-pair}
 Consider the $q \to 1^+$ degeneration of solutions to the $q$-NS model, proposing an anti-parallel vortex-pair scenario in which the limiting flow loses smoothness at a finite time $T^*$.
 
 \textbf{The initial data.}
-Configure an anti-parallel vortex pair: two counter-rotating vortex tubes approaching each other by mutual induction. In the $q$-deformed setting, the circulation is quantised at $\Gamma_q = [j]_q[j+1]_q$ with $j = 1/2$, and separation $d$ is measured in units of the aether grain $\hbar_q = 1 - q^{-1} = (q-1)/q$.
+Configure an anti-parallel vortex pair: two counter-rotating vortex tubes, with a disturbance that varies along the tubes. An \hyperref[prop:straight-vortex-pair]{exactly straight pair} keeps its distance, so the approach needs the disturbance. In the $q$-deformed setting, the circulation is quantised at $\Gamma_q = [j]_q[j+1]_q$ with $j = 1/2$, and separation $d$ is measured in units of the aether grain $\hbar_q = 1 - q^{-1} = (q-1)/q$.
 
 \textbf{Phase 1: conjectured $q$-deformed evolution ($q > 1$).}
 Conditional on $q$-NS well-posedness for $q > 1$, each deformed trajectory remains globally smooth, with filament interaction governed by the Hecke channel algebra and short-range core overlap opposed by \refterm{quantum-pressure}{quantum pressure} $Q_q$ at scale $d_{\min} \sim \hbar_q > 0$.
 
 \textbf{Phase 2: the $q \to 1^+$ degeneration.}
-As $q \to 1^+$, the grain scale $\hbar_q \to 0$ and quantum pressure $Q_q \to 0$ vanish alongside the unrescaled viscosity $\nu_q = (q-1)/(2q) \to 0$ (landing in the inviscid Euler limit unless rescaled to the physical unit layer). The conjecture posits that without quantum pressure to arrest mutual induction, the limiting cores collide at a finite time $T^*$.
+As $q \to 1^+$, the grain scale $\hbar_q \to 0$ and quantum pressure $Q_q \to 0$ vanish alongside the unrescaled viscosity $\nu_q = (q-1)/(2q) \to 0$ (landing in the inviscid Euler limit unless rescaled to the physical unit layer). The conjecture posits that without quantum pressure to arrest the approach, the limiting cores of suitable disturbed data collide at a finite time $T^*$.
 
 \textbf{Phase 3: conjectured singular-set structure.}
 At the posited collision time $T^*$, the conjecture proposes that vorticity concentrates along a one-dimensional collision segment $\Sigma$:
 
 \begin{enumerate}
   \item \textbf{Hausdorff dimension.} $d_H(\Sigma) = 1$, modelling mutual-induction approach along a one-dimensional intersection curve.
-  \item \textbf{Sobolev stratum.} $n^* = 2$: a limiting velocity field with bounded $L^2$ norm and unbounded vorticity would fail to extend in $H^s$ for $s \geq 2$.
+  \item \textbf{Sobolev stratum.} A limiting velocity field with bounded $L^2$ norm and unbounded vorticity does not extend in $H^s$ for any $s > 5/2$, because in dimension three a velocity in such an $H^s$ has bounded vorticity.
   \item \textbf{Cohomological scope.} Because $\dim \Sigma = 1$, direct sheaf cohomology $H^2(\Sigma, \mathcal{B})$ vanishes identically, so a non-zero restriction class in $H^2(\Sigma, \mathcal{B})$ does not exist; any topological witness of jet-prolongation discontinuity across $\Sigma$ must instead be formulated in relative cohomology $H^2_\Sigma(\mathcal{S}, \mathcal{B})$ or local cohomology.
-  \item \textbf{Local-cohomology fibre.} At a collision point $p \in \Sigma$ where each filament carries the fundamental representation $V_{1/2}$, the local-cohomology fibre is modelled by $H^1_{\mathfrak{m}_p}(A) \cong\allowbreak{} V_{1/2} \oplus\allowbreak{} V_{1/2}$. Whether this algebraic fibre corresponds to a genuine finite-time singularity of a classical three-dimensional viscous flow remains open.
+  \item \textbf{Local-cohomology fibre.} At a collision point $p \in \Sigma$ where each filament carries the fundamental representation $V_{1/2}$, the conjecture posits a local model algebra $A$ whose local-cohomology fibre is $H^1_{\mathfrak{m}_p}(A) \cong\allowbreak{} V_{1/2} \oplus\allowbreak{} V_{1/2}$. Such an $A$ is not constructed here. A commutative $A$ of this kind is not Artinian and has depth at most one, so it is not the coordinate ring of a smooth three-dimensional space. Whether this algebraic fibre corresponds to a genuine finite-time singularity of a classical three-dimensional viscous flow remains open.
 \end{enumerate}
 \end{conjecture}
+
+\begin{proposition}[{A shear flow with a jump is singular on a surface and survives the limit of zero viscosity}]
+  \label{prop:rough-shear-flow}
+  \blockannot[drafted]{prop:rough-shear-flow}{QOU.FluidDynamics.RoughShear.rough_shear_flow}{meqou-geometry-and-mass/fluid-dynamics/rough-shear-flow.md}
+\begin{enumerate}
+  \item Let a velocity field on $\mathbb{R}^3$ have finitely many Fourier modes $a_k e$ with $a_k \in \mathbb{C}$, all in one direction $e$, with $e$ orthogonal to every wave vector $k$ that occurs. Then its advection is zero in every mode whose wave vector is orthogonal to $e$.
+  \item The velocity field equal to $(1,0,0)$ where $x_2 > 0$ and to $0$ elsewhere is discontinuous on a set of Hausdorff dimension at least $2$.
+  \item For real $w$, $t$ and $a$, the viscous mode $e^{-\nu w^2 t} a$ tends to $a$ as $\nu \to 0$.
+\end{enumerate}
+
+\textbf{Remark (not part of the statement).} The field in item 2 does not depend on $x_1$, so it is divergence-free and a steady weak solution of the Euler equation. The Navier--Stokes solution with this initial value is the heat flow of its profile, and it converges to it in the mean square on bounded sets as the viscosity vanishes, because the heat flow is continuous at time zero. Item 3 is this convergence for one mode. So a limit of viscous flows with initial data of finite energy per unit volume need not be smooth off a set of dimension one.
+\end{proposition}
+
+\begin{proof}[{Proof for the rough shear flow}]
+  \label{prf:rough-shear-flow}
+  \blockannot[drafted]{prf:rough-shear-flow}{}{meqou-geometry-and-mass/fluid-dynamics/rough-shear-flow-proof.md}
+  \uses{prop:rough-shear-flow}
+\emph{Item 1.} The mode $m$ of the advection is a sum of terms with the factor $a_k\, e \cdot (m - k)$. Both $e \cdot m$ and $e \cdot k$ are zero, so every term vanishes. In words, a shear flow moves along surfaces on which its velocity is constant, so it does not transport itself.
+
+\emph{Item 2.} At a point with $x_2 = 0$ the velocity is $0$, while at the points just above it the first component is $1$. So the field is discontinuous on the whole plane $x_2 = 0$. The projection of that plane to the coordinates $(x_1, x_3)$ does not increase distances and is onto $\mathbb{R}^2$. Such a map does not raise the Hausdorff dimension, so the plane has dimension at least $2$.
+
+\emph{Item 3.} The exponential is continuous, and the exponent tends to $0$.
+\end{proof}
 
 \begin{conjecture}[{q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$}]
   \label{conj:q-aubin-lions}
   \blockannot[spec]{conj:q-aubin-lions}{QOU.FluidDynamics.QAubinLions}{meqou-geometry-and-mass/fluid-dynamics/q-aubin-lions.md}
-  \uses{prop:quantum-peter-weyl, prop:quantum-peter-weyl-casimir, conj:ns-counterexample}
+  \uses{prop:quantum-peter-weyl, prop:quantum-peter-weyl-casimir, conj:ns-counterexample, prop:rough-shear-flow}
 \begin{quote}
-\textbf{Summary.} A $q$-deformed Aubin–Lions compactness conjecture: the family $\{v_q\}_{q>1}$ of $q$-NS solutions admits a subsequence converging strongly in $L^2(0,T; \mathcal{H})$ to a distributional solution of the Euler equation as $q \to 1$. Because the viscosity $\nu_q$ tends to zero, the limit of the $q$-NS family itself is inviscid; a Navier--Stokes limit requires a modified family with a separate fixed viscosity (Step 6).
+\textbf{Summary.} A $q$-deformed Aubin–Lions compactness conjecture: the family $\{v_q\}_{q>1}$ of $q$-NS solutions admits a subsequence converging weakly in $L^2(0,T; \mathcal{H})$ to a distributional solution of the Euler equation as $q \to 1$. Because the viscosity $\nu_q$ tends to zero, the limit of the $q$-NS family itself is inviscid; a Navier--Stokes limit requires a modified family with a separate fixed viscosity (Step 6).
 \end{quote}
+
+\textbf{Setting.} Fix a time $T > 0$ and smooth divergence-free initial data $v_0$ of finite energy, the same for every $q$. For $q > 1$ let $v_q$ be a solution of the \hyperref[def:q-navier-stokes]{$q$-Navier--Stokes system} on $[0, T]$ that starts from $v_0$ and satisfies the energy inequality.
 
 \textbf{Step 1: Uniform embedding.}
 Introduce the $q$-independent space $\mathcal{H} =\allowbreak{} L^2(\mathcal{S}; T\mathcal{S})$. For each $q > 1$, the fibre functor embeds $L^2_q(A) \hookrightarrow \mathcal{H}$ with uniformly bounded embeddings. The fibre functor preserves inner products up to a factor controlled by the aether deformation parameter.
@@ -32031,13 +32219,13 @@ Introduce the $q$-independent space $\mathcal{H} =\allowbreak{} L^2(\mathcal{S};
 The energy inequality gives $\sup_{t \geq 0} \lVert v_q(t) \rVert_{L^2_q}^2 \leq\allowbreak{} 2\lVert v_0 \rVert_{\mathcal{H}}^2$ for $q$ close to $1$. The bound is uniform in $q$.
 
 \textbf{Step 3: Uniform dissipation bound.}
-The standard $H^1$ bound diverges as $q \to 1$. A uniform $H^s$ bound for $s < 1$ follows by interpolation. For $s = 1/2$, it diverges. Truncation is necessary. The finite cascade depth means only $N_{\mathrm{eff}}(q)$ modes are active. The truncated family lives in a finite-dimensional subspace. For any fixed $N$, the family is precompact.
+The energy inequality bounds $\nu_q \int_0^T \lVert \nabla v_q \rVert^2\,dt$ uniformly. Since $\nu_q \to 0$, this bounds no Sobolev norm of positive order uniformly in $q$: interpolation with the energy gives an $H^s$ bound that grows at most like $\nu_q^{-s/2}$. Truncation is necessary. The finite cascade depth means only $N_{\mathrm{eff}}(q)$ modes are active. The truncated family lives in a finite-dimensional subspace. For any fixed $N$, the family is precompact.
 
 \textbf{Step 4: Diagonal extraction.}
 Extract a diagonal subsequence $q_n \to 1$ such that for every fixed $N$, the truncated solution converges. The limit is constructed mode by mode.
 
-\textbf{Step 5: The limit is a distributional solution.}
-Taking $q = q_n \to 1$ along the diagonal, the viscous term vanishes. The $q$-Laplacian becomes the classical Laplacian. In the limit, the sequence satisfies the truncated Euler equation. Taking $N \to \infty$, the limit satisfies the inviscid Euler equation distributionally. This is consistent with the quantum viscosity vanishing at $q = 1$.
+\textbf{Step 5: The goal, a distributional solution.}
+Taking $q = q_n \to 1$ along the diagonal, the viscous term vanishes. The $q$-Laplacian becomes the classical Laplacian. The limit of the truncated solutions satisfies the truncated Euler equation. One then wants to take $N \to \infty$ and conclude that the limit satisfies the inviscid Euler equation distributionally. This last step is not proved and is the content of the conjecture. The goal is consistent with the quantum viscosity vanishing at $q = 1$.
 
 \textbf{Step 6: A modified family with fixed viscosity.}
 The $q$-NS family itself does not converge to Navier--Stokes. To obtain a Navier--Stokes limit one must change the family, adding an independent classical viscosity $\nu > 0$ that does not vanish with $q - 1$. For that modified family the same compactness argument would give a weak Navier--Stokes solution with viscosity $\nu$; the modified family is a separate object, not the brane $q$-NS of this chapter.
@@ -32046,23 +32234,27 @@ The $q$-NS family itself does not converge to Navier--Stokes. To obtain a Navier
 Under the anti-parallel vortex-pair collision scenario of \hyperref[conj:ns-counterexample]{the vortex-collision conjecture}, the filaments are posited to approach at rate $d(t) \sim \sqrt{T^* - t}$ with diverging vorticity as $t \to T^{*-}$: for $q > 1$, \refterm{quantum-pressure}{quantum pressure} opposes core overlap, whereas in the $q \to 1^+$ limit $Q_q \to 0$.
 
 \textbf{Conjecture (q-Aubin--Lions).}
-Under the hypotheses above, there exists a subsequence $q_n \to 1$ such that $v_{q_n} \to v^*$ weakly in $L^2$. $v^*$ is a weak solution of the Euler equation (of the Navier--Stokes equation with viscosity $\nu$ for the modified family of Step 6), satisfies the energy inequality, and is smooth off a singular set of Hausdorff dimension $\leq 1$.
+In the setting above, there exists a subsequence $q_n \to 1$ such that $v_{q_n} \to v^*$ weakly in $L^2$. $v^*$ is a weak solution of the Euler equation (of the Navier--Stokes equation with viscosity $\nu$ for the modified family of Step 6) and satisfies the energy inequality.
+
+\textbf{What is known.} The energy bound of Step 2 already gives a subsequence that converges weakly in $L^2$, because bounded sets in a Hilbert space are weakly sequentially compact. The open part is that the limit solves the equation: weak convergence does not pass through the quadratic advection term. No bound on the size of the singular set is claimed. \hyperref[prop:rough-shear-flow]{A shear flow with a jump} has finite energy per unit volume, is a limit of viscous flows, and is discontinuous on a surface.
 \end{conjecture}
 
 \begin{conjecture}[{Vorticity lower bound for anti-parallel filament collision as $q \to 1$}]
   \label{conj:vorticity-lower-bound}
   \blockannot[spec]{conj:vorticity-lower-bound}{QOU.FluidDynamics.vorticity_lower_bound_conditional}{meqou-geometry-and-mass/fluid-dynamics/vorticity-lower-bound.md}
-  \uses{conj:q-bkm, conj:q-aubin-lions}
-\textbf{Conditional on \hyperref[conj:q-aubin-lions]{q-Aubin--Lions}.} Let $v^*$ be the weak limit as $q \to 1$ of the q-NS solution for anti-parallel vortex pair initial data. Let $\omega^* = \nabla \times v^*$ and let $d(t)$ be the separation between the two filament cores. There exist constants $c_1, c_2 > 0$ such that for all $t < T^*$:
+  \uses{prop:q-bkm, conj:q-aubin-lions, prop:straight-vortex-pair}
+\textbf{Conditional on \hyperref[conj:q-aubin-lions]{q-Aubin--Lions}.} Take as initial data two anti-parallel vortex tubes with smooth bounded vorticity and a disturbance that varies along the tubes. Let $v^*$ be a weak limit, along a sequence $q_n \to 1$, of the $q$-NS solutions with these data, and let $\omega^* = \nabla \times v^*$. While $v^*$ is smooth, let $d(t)$ be the least distance between the two vortex lines, carried by the flow, that pass at time $0$ through a chosen point of maximal vorticity in each tube. For suitable data of this kind there exist a time $T^* > 0$ and constants $c_1, c_2, c_3 > 0$ such that $v^*$ is smooth on $[0, T^*)$ and, for all $t < T^*$:
 \[
   c_1\sqrt{T^* - t} \leq d(t) \leq c_2\sqrt{T^* - t},
   \qquad
-  \lVert \omega^*(t) \rVert_{L^\infty} \geq \frac{c_1}{T^* - t},
+  \lVert \omega^*(t) \rVert_{L^\infty} \geq \frac{c_3}{T^* - t},
   \qquad
   \int_0^{T^*} \lVert \omega^*(t) \rVert_{L^\infty}\,dt = +\infty.
 \]
 
 These give, respectively, (a) separation decay, (b) a vorticity lower bound, and (c) BKM divergence. In particular, the limit solution $v^*$ loses regularity at $T^*$.
+
+The disturbance is needed: \hyperref[prop:straight-vortex-pair]{an exactly straight pair} keeps its distance for all time. By item 3 of that proposition, (c) follows from (b).
 \end{conjecture}
 
 \phantomsection\label{rem:vorticity-lower-bound-argument}\begin{proposition}[{Truncation of the representation category at roots of unity}]
