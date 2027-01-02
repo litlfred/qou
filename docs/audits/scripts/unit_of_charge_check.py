@@ -16,13 +16,21 @@ for d in range(2, 5):
             if n > 2: assert sum(x*x for _, x in states(Q, ev)) == F(2)**(n-3)*N
 print('F-a: tr Q^2 = 2^(n-2) (Q,Q) on the exterior object, 2^(n-3) (Q,Q) on each half, (Q,Q) = 1/(d-1) + 1/e')
 Q = charges(2, 3); print('     Standard Model: (Q,Q) =', sum(x*x for x in Q), '; one generation', sum(x*x for _, x in states(Q, True)), '; three', 3*sum(x*x for _, x in states(Q, True)))
+def qgen(d, e, sgn, even=None):
+    Q = charges(d, e); k = [q**(sgn*w) for m in (d, e) for w in range(m-1, -m, -2)]
+    return sp.simplify(sum(sp.prod([k[i] for i in S])*sp.Rational(x.numerator, x.denominator)**2 for S, x in states(Q, even)))
+for d in range(2, 5):
+    for e in range(1, 5):
+        assert sp.simplify(qgen(d, e, 1)-qgen(d, e, -1)) == 0
+        if d+e > 2: assert (sp.simplify(qgen(d, e, 1, True)-qgen(d, e, -1, True)) == 0) == ((d+e) % 2 == 0)
+print('F-b: all states, both sides of the trace:', sp.factor(qgen(2, 3, 1)))
 def qtr(sgn):
     """Trace with the weights q^(+-1) on V and q^(2, 0, -2) on W, the neutral line counting 1; sgn is the side of the trace."""
     k = [q**sgn, q**-sgn, q**(2*sgn), sp.Integer(1), q**(-2*sgn)]
     return sp.simplify(sum(sp.prod([k[i] for i in S])*sp.Rational(x.numerator, x.denominator)**2 for S, x in states(Q, True)))
 left, right = qtr(1), qtr(-1)
 assert left.subs(q, 1) == right.subs(q, 1) == sp.Rational(16, 3) and sp.simplify(left-right) != 0
-print('F-b: one generation, category trace, one side:', sp.factor(left)); print('     the other side:', sp.factor(right), '; they differ, because Q is not a process of the category')
+print('F-b: one generation, category trace, one side:', sp.factor(left)); print('     the other side:', sp.factor(right), '; they differ because n = 5 is odd')
 a, b = sp.symbols('a b'); print('F-c: exponent of a full turn, charge part, under the one-scale premise: 2ab/(Q,Q) =', sp.Rational(3, 2)*a*b)
 for g in range(1, 7):
     assert sp.simplify(sum(q**(2*k) for k in range(g)) - q**(g-1)*(q**g-q**-g)/(q-1/q)) == 0
