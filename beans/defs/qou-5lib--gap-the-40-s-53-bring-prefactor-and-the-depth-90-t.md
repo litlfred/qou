@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T21:48:29Z
-updated_at: 2027-01-02T11:30:00Z
+updated_at: 2027-01-02T14:49:52Z
 parent: qou-frv1
 targets:
     - 'conj:n-v-bring-action'
@@ -104,3 +104,8 @@ The S5 orbit sizes of the shortest closed geodesics on Bring are 20, 30, 10, 60 
 
 The owner tapped "Yes, all three" (09:58Z). `rem:n-v-leading-order-derivation` now says that 120 and 90 are both selected. Lean `depth_exists_unique`: every prefactor has one fitting depth, so the fit of the pair is no evidence for it. The measured bound 6/1000 is no longer in the Lean.
 The derivation of 40 and 90, items (i) to (iv), is still open, so this bean stays open.
+
+## 2027-01-02 no form c q^n is a law for v/m_e (litlfred/qou#22892 merged 14:49Z)
+
+Lean `QOU/Observations/VevNoPowerLaw.lean` (`no_power_law`), note `docs/audits/2027-01-02-vev-not-a-power-law.md`. Given the lepton and proton relations, and v at least the proton mass near q = 1, no prefactor and depth give v/m_e for every q. So a tower whose every step multiplies the scale by q (items (i), (ii), (iv)) is excluded beside those relations.
+Still open: a reason special to q0 that ties 40 and 90 to it. None is known.
