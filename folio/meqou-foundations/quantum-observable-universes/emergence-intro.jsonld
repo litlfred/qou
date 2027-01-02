@@ -13,7 +13,7 @@
   "label": "sec:emergence-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "text": "emergence-intro.md",
   "provenance": "authored"

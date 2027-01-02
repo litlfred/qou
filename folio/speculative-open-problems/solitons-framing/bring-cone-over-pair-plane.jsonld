@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-bring-cone-over-pair-plane",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-cone-over-pair-plane",
+  "kind": "remark",
+  "title": "The cone as a covering of the plane of pair coordinates",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-bring-cone-colour-roots",
+    "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/prop-bring-cone-colour-roots",
+  "tags": [
+    "brings-surface",
+    "blow-up",
+    "covering",
+    "interpretation"
+  ],
+  "text": "bring-cone-over-pair-plane.md",
+  "provenance": "authored"
+}
