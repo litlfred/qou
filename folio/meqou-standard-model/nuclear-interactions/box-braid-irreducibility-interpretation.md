@@ -2,10 +2,10 @@
 Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. The braid $(\sigma_0\sigma_1)^5$ has $10$ crossings, and no diagram of $T_{3,5}$ has fewer ([box-braid minimality](#meqou-foundations:prop:positive-full-twist-braid-minimality)). The reading would then give:
 
 1. The process cannot occur before Planck step $10$.
-2. No simpler vertex exists.
+2. No simpler weak vertex exists.
 3. The box is the minimum-crossing topology for any $\gamma$–$\nu$ interaction.
 
-These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible vertices, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. That $T_{3,5}$ is the weak vertex is an assumption of [beta decay](#def:beta-decay-skein); the [unmapped torus knots](#rem:unmapped-torus-knots) remark names the $gg \to c\bar{c}$ vertex as a rejected alternative.
+These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible weak vertices, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. That $T_{3,5}$ is the weak vertex is an assumption of [beta decay](#def:beta-decay-skein); the [unmapped torus knots](#rem:unmapped-torus-knots) remark names the $gg \to c\bar{c}$ vertex as a rejected alternative.
 
 **The box braid: crossing-by-crossing.**
 

@@ -7,7 +7,7 @@
 
 **Chern-Simons correction: :refterm[descent]{#meqou-foundations:descent} decomposition of the coupling.**
 
-The bare coupling $q \cdot [9]_q \cdot [10]_q = 136.823$ captures the base holonomy of the electromagnetic endomorphism. The Chern-Simons invariants of the force-carrier torus knots provide the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction:
+The bare coupling $q \cdot [9]_q \cdot [10]_q = 136.823$ captures the base holonomy of the electromagnetic endomorphism. The Chern-Simons invariants of the two torus knots of genus $4$ provide the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction:
 
 | Torus knot         | CS invariant           | Value    |
 | ------------------ | ---------------------- | -------- |
@@ -28,7 +28,7 @@ $$
 
 where $\delta_{\mathrm{CS}} = (\mathrm{CS}(T_{2,9}) + \mathrm{CS}(T_{3,5})) \cdot ([2]_q/2) \cdot \hbar_q^2 / \alpha^{-1}_{\mathrm{bare}} \approx 0.0015506$, with $[2]_q/2 = \cosh\ln q$ the normalised trace of the pivotal element on $V_1$, whose use as a scale is the choice named in the [electroweak tree](#meqou-standard-model:ident:electroweak-higgs-torus-link-triplet), and $\kappa = \det G^{\mathrm{cl}}_{\mathrm{CS}} / \det G^{q}_{\mathrm{CS}} \approx 1.7216$ is the ratio of the classical to the $q$-deformed Gram determinant **of the Chern--Simons pairing** ([Gram-determinant ratio](#def:cs-gram-determinant-ratio)). The structural closure of $\kappa$ is an open problem; the identification is unproved ([EM coupling Chern-Simons](#rem:em-coupling-chern-simons), [open problems](#rem:alpha-em-derivation-open-problems)).
 
-**Distinction between the Chern–Simons pairing matrix $G_{\mathrm{CS}}$ and the Hecke Markov Gram matrix $G$.** To distinguish the Chern–Simons intersection pairing from the $6 \times 6$ Hecke Markov Gram matrix $G$ on $H_3(q)$, the Chern–Simons matrix is denoted throughout by $G_{\mathrm{CS}}$. $G_{\mathrm{CS}}$ is the $2 \times 2$ Chern--Simons pairing Gram of the force-carrier pair $(T_{2,9}, T_{3,5})$ on :refterm[Bring's surface]{#meqou-foundations:brings-surface} --- diagonal $\mathrm{CS}_i + \pi^2 s_i^2 / c_i^2$, off-diagonal $\pi^2 \ell^2 / (c_1 c_2)$, with the $q$-deformation replacing $m, n$ by $[m]_q, [n]_q$. It is **not** the $6 \times 6$ Markov--Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis ([Frobenius Gram matrix](#meqou-geometry-and-mass:prop:frobenius-gram-matrix)). At $q_0$:
+**Distinction between the Chern–Simons pairing matrix $G_{\mathrm{CS}}$ and the Hecke Markov Gram matrix $G$.** To distinguish the Chern–Simons intersection pairing from the $6 \times 6$ Hecke Markov Gram matrix $G$ on $H_3(q)$, the Chern–Simons matrix is denoted throughout by $G_{\mathrm{CS}}$. $G_{\mathrm{CS}}$ is the $2 \times 2$ Chern--Simons pairing Gram of the two torus knots of genus $4$, $(T_{2,9}, T_{3,5})$, on :refterm[Bring's surface]{#meqou-foundations:brings-surface} --- diagonal $\mathrm{CS}_i + \pi^2 s_i^2 / c_i^2$, off-diagonal $\pi^2 \ell^2 / (c_1 c_2)$, with the $q$-deformation replacing $m, n$ by $[m]_q, [n]_q$. It is **not** the $6 \times 6$ Markov--Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis ([Frobenius Gram matrix](#meqou-geometry-and-mass:prop:frobenius-gram-matrix)). At $q_0$:
 
 | matrix | $\det$ at $q_0$ | carries the Markov parameter $z$? |
 | ------ | --------------- | --------------------------------- |

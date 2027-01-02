@@ -9,4 +9,4 @@ Actual scattering processes require more structure. Consider $\gamma\gamma \to \
 3. The weak vertex $T_{3,5}$ (an assumption) has crossing number $10$. It first becomes resolvable at step 10.
 4. The full box topology requires step $\sim 10$–$11$.
 
-A scattering process involving a vertex or a force mediator with crossing number $c_{\text{med}}$ cannot occur before step $c_{\text{med}}$, regardless of when the external particles become encodable.
+On this picture a scattering process involving a vertex or a force mediator with crossing number $c_{\text{med}}$ cannot occur before step $c_{\text{med}}$, regardless of when the external particles become encodable.

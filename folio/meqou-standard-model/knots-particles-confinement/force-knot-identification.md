@@ -1,4 +1,4 @@
-The three Standard Model forces arise from three distinct layers of the torus knot architecture on :refterm[Bring's surface]{#meqou-foundations:brings-surface}. In this reading the genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ stand for the strong force and for the weak vertex. The carriers $W$, $Z$ and Higgs are [the links $T(2,4)$, $T(2,6)$, $T(2,8)$](#ident:electroweak-higgs-torus-link-triplet). Electromagnetism is not a knot. It is the :refterm[involutive structure]{#meqou-foundations:involutive-structure} of the category itself.
+The three Standard Model forces arise from three distinct layers of the torus knot architecture on :refterm[Bring's surface]{#meqou-foundations:brings-surface}. In this reading the genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ stand for the strong force and for the weak vertex. The carriers $W$, $Z$ and Higgs are read as [the links $T(2,4)$, $T(2,6)$, $T(2,8)$](#ident:electroweak-higgs-torus-link-triplet). Electromagnetism is not a knot. It is the :refterm[involutive structure]{#meqou-foundations:involutive-structure} of the category itself.
 
 **I. Electromagnetism.**
 Electromagnetism requires no dedicated torus knot generator. It exists in the $\dagger$-structure on $\mathbf{C}$ and the crossing-sign decomposition of the Skein algebra.
@@ -48,7 +48,7 @@ This topology forces confinement. The knot $T_{2,9}$ cannot continuously deform 
 At scales smaller than the color tube radius, the three turns of $T_{2,9}$ over the trefoil are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.
 
 **III. Weak force.**
-In this reading the knot $T_{3,5}$ is the vertex of the weak interaction, not its carrier. That it is the vertex is an assumption of [the definition of beta decay](#def:beta-decay-skein). It is the cross-family generator connecting $m = 2$ (leptons) and $m = 3$ (quarks).
+In this reading the knot $T_{3,5}$ is the vertex of the weak interaction, not its carrier. That it is the vertex is an assumption of [the definition of beta decay](#def:beta-decay-skein). The knot is the cross-family generator connecting $m = 2$ (leptons) and $m = 3$ (quarks).
 
 | Property | Value | Physical implication |
 |----------|-------|---------------------|
