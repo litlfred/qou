@@ -89,6 +89,14 @@ So no n ≤ 29 occurs.
 reducible and infinite modulo Z the outer braid is trivial by the same argument, and a non-trivial component needs k ≥ 2. An orbit of s ≥ 5 blocks would need
 n ≥ 10, so s = 1, and induction on n applies.
 
+**What of this is in Lean.** `MathlibExt/EquivariantNormaliser.lean` proves, for any group B with an exponent sum that satisfies (F1):
+b_δ is unique modulo C(G), and Δ acts accordingly (`exists_hom`); case (B) with m = 1 (`triangle_commute`) and with m ≥ 2
+(`realise_commutes_of_zpowers`); the first item of (C5) and of (C6) (`torus_commute`, `sphere_commute`); and their last item, two
+exchanged tubes (`torus_commute_exchange`, `sphere_commute_exchange`). `MathlibExt/TriangleSmallRank.lean` proves that an equivariant
+commutative image of rank at most three is trivial (`triangle_small_rank`). This takes the place of (F4) and uses only that K has finite
+index in Δ. It also proves that Δ has no subgroup of index 2, 3 or 4 (`triangle_index`). By hand remain: (F1) to (F3), the two
+presentations from Riemann–Hurwitz, the splitting of a reducible braid into outer and inner parts, and the induction that joins the cases.
+
 **Sharpness.** For n = 30 a non-commutative image exists (Lean `BringBraidLabellings.exists_nonabelian`). ∎
 
 The orbit size s = 10 or 12 gives k ≤ 2. At n = 30 the cases (s, k) = (5, 6), (6, 5) and (10, 3) are not
