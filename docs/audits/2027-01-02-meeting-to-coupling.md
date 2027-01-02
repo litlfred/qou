@@ -68,7 +68,7 @@ Lean: `QOU/BraidsAndKnots/ChargeStrandStokes.lean` (lean-direct, `-DautoImplicit
   [0123] ∪ [0124] glued on [012] (and of the three tetrahedra after the 2-3 move), have oriented turn sum 0,
   for edge transports in any additive commutative group.
 - `tie_forces_balance`: if a rule sets every face turn equal to κ times the net number of charge strands
-  piercing the face, over a field with κ ≠ 0, then the oriented piercing numbers of the closed surface sum
+  piercing the face, over a commutative ring with κ a unit, then the oriented piercing numbers of the closed surface sum
   to 0. Strands must leave as often as they enter. A charge enclosed with no strand leaving cannot be seen
   by such a rule.
 - **Reading.** A connection built from edge transports cannot put net flux through a closed surface. So
