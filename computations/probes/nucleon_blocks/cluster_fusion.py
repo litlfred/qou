@@ -206,9 +206,20 @@ def qa_check():
           f"breaks them (A = 2: {viol[2]}), so the relations detect non-nucleus content")
 
 
+def _int_comb(n, k):
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
+
 def len_two_row_dim(n, k):
-    from math import comb
-    return comb(n, k) - (comb(n, k - 1) if k else 0)
+    return _int_comb(n, k) - (_int_comb(n, k - 1) if k else 0)
 
 
 def main():
@@ -222,6 +233,8 @@ def main():
                      "Top-level two-row characters and Markov trace only; reading-3 lower levels not computed.",
                      "Cluster = nucleons 1, 2 with gamma-gamma words V(0)^3 and bond V(2); the rest free V(0)^3.",
                      "Nothing fitted; AME not read."]}
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=None)
     (HERE / "cluster-fusion.witness.json").write_text(json.dumps(f64_repr_strings(wit), indent=1, default=str) + "\n", encoding="utf-8")
     return 0 if all(c["pass"] for c in CHECKS) else 1
 
