@@ -74,13 +74,11 @@ theorem act_mul {ρ : V →ₗ[R] V ⊗[R] A} (h : IsCoaction q ρ) (φ ψ : A �
         (TensorProduct.assoc R V A A (TensorProduct.map ρ LinearMap.id t))) := by
     intro t
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul v a =>
       simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, map_smul, act,
         LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.map_tmul, LinearMap.id_apply]
       induction ρ v with
-      | zero => simp
       | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, smul_add, hx, hy]
       | tmul w b => simp [smul_smul]
   refine LinearMap.ext fun v => ?_
@@ -89,7 +87,6 @@ theorem act_mul {ρ : V →ₗ[R] V ⊗[R] A} (h : IsCoaction q ρ) (φ ψ : A �
   change _ = TensorProduct.rid R V (LinearMap.lTensor V (φ ∘ₗ leftInvOp q ψ) (ρ v))
   congr 1
   induction ρ v with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul w b => simp [leftInvOp]
 
@@ -99,7 +96,6 @@ theorem counit_field (φ : A →ₗ[R] R) : (counit q).toLinearMap ∘ₗ leftIn
       φ (TensorProduct.lid R A (TensorProduct.map (counit q).toLinearMap LinearMap.id t)) := by
     intro t
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => simp [mul_comm]
   refine LinearMap.ext fun x => (h1 (coprod q x)).trans ?_
@@ -143,7 +139,8 @@ theorem comm {ρ : V →ₗ[R] V ⊗[R] A} (h : IsCoaction q ρ) :
   congr 1; ext x
   have := congrArg (counit q) (comm_rel q x)
   rw [commD_apply, map_smul, map_sub, map_sub, map_smul] at this
-  simpa only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.sub_apply, field_k] using this
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.sub_apply, field_k]
+  exact this
 
 /-- **Every comodule carries the calculus and the third relation.** -/
 theorem comodule_calculus
