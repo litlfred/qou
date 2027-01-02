@@ -17,9 +17,10 @@ Known beforehand: the manager wrote that a number exists for one guess and did n
 
 **To "what is FSC with full twisted dirac?"** The full twisted Dirac operator gives *how* a charge couples, and not *how strongly*.
 
-- It adds the charge times the potential to the energy, with the same weight h for both. So h is not a strength of the charge. Together with the weight q⁻¹ it is the speed of light of the book, c = 1/(q − 1).
-- With the full operator, **alpha = (q − 1) · v**. Here v is the potential of one unit of charge at one unit of distance. v is not fixed by D.
-- So h must not be multiplied with the strength c of a full turn to make a smaller number. Whether that product has a meaning depends on how v is obtained from a turn, and the book has no rule for that.
+- It adds the charge times the potential to the energy, with the same weight h for both. So for a **given** potential h drops out. Together with the weight q⁻¹ it is the speed of light of the book, c = 1/(q − 1).
+- With the full operator, **alpha = (q − 1) · v**. Here v is the potential of one unit of charge at one unit of distance. v is not fixed by D. This needs two readings that the book does not state: P is the energy, and N is the momentum, measured in the same unit of length as r.
+- Whether h returns through the **source** of the potential depends on the missing photon term k. If k does not contain h, then v = h/k and alpha = q h²/k. If k is proportional to h², h drops out.
+- The product of h with the strength c of a full turn is no double counting. Whether it is a coupling depends on how v is obtained from a turn, and the book has no rule for that.
 
 **To the sum.** 1/alpha = bare part + part from matter. The bare part is free or needs two premises. The part from matter is a rule with premises. The length at which the bare part is to be read is missing. So no number is set against a measurement.
 
@@ -46,14 +47,14 @@ alpha = v / c_q = (q − 1) v.
 | Convention | Constant | Status |
 |---|---|---|
 | The potential v is given, D is read as it stands | h v in D, and alpha = (q − 1) v | derived from D, up to v |
-| The field is made by the same vertex, with the coefficient k of the photon's own term | h²/k in D | k is missing in the book's action |
+| The field is made by the same vertex, with the coefficient k of the photon's own term | h²/k in D, and alpha = (q − 1) h/k = q h²/k | k is missing in the book's action; h drops out only if k is proportional to h² |
 | Equal parts along N and P | 1 in place of h | a choice of the field |
 
 ## 4. May c and h be multiplied? (rule S3)
 
 - The full turn of A around B is q^(2c Q_A Q_B). As a holonomy this is the sum of the connection along the loop: 2c ln q · Q_A Q_B. It is a property of the connection a alone.
 - D contains this connection with the weight h. So h and c do not describe the same step: c belongs to a, and h is the weight with which D reads a. The product h·c then occurs **once** inside D. That is no double counting.
-- **But it is no coupling either.** The energy P has the same weight h, and it drops out of the ratio. To keep h in the strength, and not in the energy, would be the mistake.
+- **But it is not yet a coupling.** In the response to a given potential the energy P has the same weight h, and h drops out of the ratio. A second h can come from the source, and that depends on k (section 3).
 - **A second gap.** A full turn is a loop around B. It gives a phase. A potential at rest is the part along the clock. The turn fixes the first kind and says nothing about v, unless there is a rule that connects the two.
 
 ## 5. The bare part
@@ -70,7 +71,7 @@ With a rule of the form alpha = c ln q / ν one would have 1/alpha = ν/(c ln q)
 
 ν depends on how one counts a turn: 1, 2, π, 2π and 4π all occur in known theories for different definitions. At the book's q, c ln q is 0.078. So 1/alpha = 12.8 ν, and the values of ν just named spread it from 13 to 161. **A number obtained in this way says nothing until ν is derived.** This replaces the manager's rough estimate of 40, which is the case ν = π.
 
-**The behaviour for q → 1.** Every strength that comes from a turn goes to 0 there, because the crossing becomes a plain exchange and a full turn becomes trivial. So 1/alpha from a turn grows without bound. In the book's formula 1/alpha tends to 90. So the book's formula does not come from a turn, for any ν and any fixed c > 0. (If c were free as a function of q, it could be chosen to match, and that would be a fit.) The part from matter fails in the same way (`2027-01-02-a-coupling-induced-by-matter.md`).
+**The behaviour for q → 1.** Every strength that comes from a turn goes to 0 there, because the crossing becomes a plain exchange and a full turn becomes trivial. So 1/alpha from a turn grows without bound. In the book's formula 1/alpha tends to 90. So the book's formula does not come from a turn, for any fixed ν and any fixed c > 0. (If ν or c were free as a function of q, it could be chosen to match, and that would be a fit.) The part from matter fails in the same way (`2027-01-02-a-coupling-induced-by-matter.md`).
 
 ## 6. The part from matter, and the length
 
@@ -86,7 +87,7 @@ With a rule of the form alpha = c ln q / ν one would have 1/alpha = ν/(c ln q)
 | Piece of 1/alpha | Status |
 |---|---|
 | How a charge couples (energy plus charge times potential) | **derived** from the full twisted Dirac operator |
-| alpha = (q − 1) v | **derived** from D, with the potential of one charge written as v/r |
+| alpha = (q − 1) v | **derived** from D under two readings: P is the energy, N is the momentum in the unit of length of r; the potential of one charge is written as v/r |
 | v, or the coefficient of the photon's own term | **missing** |
 | Shape 1/r | not from D; it needs a field equation in three dimensions |
 | c = 2κ/(2 + κ) | **derived** |
@@ -104,6 +105,6 @@ By rule S5 there is no comparison with a measured value: two of the constants, v
 ## 8. Checks
 
 - Sections 3 to 5 are short algebra, by hand, from the cited pages. c_q = 1/(q − 1) and ħ_q = 1 − q⁻¹ are the book's own constants.
-- In section 3 one reading is mine: P is the energy. The pages call it the Reeb term, along the clock.
+- In section 3 two readings are mine. P is the energy; the pages call it the Reeb term, along the clock. N is the momentum in the unit of length of r; the book does not fix the unit of N.
 - Lean for the remark on matter: `QOU/Electromagnetism/MatterTermNotIntegerFormula.lean`. No new Lean for the rest.
 - Written without reading the parallel derivation of the exchange in another session.

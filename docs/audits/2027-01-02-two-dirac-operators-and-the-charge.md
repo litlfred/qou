@@ -70,7 +70,7 @@ Let the bodies meet f · c_q/r times per unit of the Reeb clock, with f a pure n
 
 These rows are examples. The book chooses none of them. I make no choice, and none may be made by looking at the result.
 
-**Premises of this section:** energy is exponent per Reeb time; two bodies at rest meet at all; they meet at a rate f c_q/r; each meeting is a full turn.
+**Premises of this section:** energy is exponent per Reeb time; N is the momentum in the unit of length of r, so that c_q is the speed; two bodies at rest meet at all; they meet at a rate f c_q/r; each meeting is a full turn.
 
 ## 6. Behaviour for q → 1
 
@@ -93,7 +93,7 @@ These rows are examples. The book chooses none of them. I make no choice, and no
 | c = 3/4 in the Standard Model | **premise** (one scale) |
 | D turns a potential into an energy, with the speed 1/(q − 1) | **derived** |
 | The charge of a line as a second symbol of 𝒟 | **my extension**; agrees with the axioms |
-| alpha = 2 f c ln q | **derived from the four premises of section 5** |
+| alpha = 2 f c ln q | **derived from the five premises of section 5** |
 | f | **missing** |
 
 By rule D5 and because f is missing there is no comparison with a measured value.
