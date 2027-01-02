@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_global_symbols_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_global_symbols_probe.py",
- "commitSha": "ac7d5d5cd1e33069b29b69ddcd6fdf543b465d66",
+ "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
  "beans": [
   "qou-y3xv",
   "qou-9p9y"
@@ -106,5 +106,11 @@
   }
  },
  "structural_finding": "chi_m kills mu_624 in every constructed field (624m | 5^d-1 => (5^d-1)/m = 0 mod 624): the all-zero classes are Kummer-field collapse, NOT eps-triviality. The eps-invariant is the BASE-field class of the descended a (CGZ P(xi) = a*b^m); the Galois norm/transfer descent to Q_25(zeta_m) is the next increment (bean qou-y3xv).",
- "scope": "scope-(a): global-symbol machinery built and law-verified in unramified fields to degree 96; the F-level class question is answered (structural collapse); the base-descent extraction of eps_m(xi) remains open and is precisely defined"
+ "scope": "scope-(a): global-symbol machinery built and law-verified in unramified fields to degree 96; the F-level class question is answered (structural collapse); the base-descent extraction of eps_m(xi) remains open and is precisely defined",
+ "scriptHash": "08d45c979121",
+ "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
+ "computedAt": "2027-01-02T13:23:24.416944+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "Exact symbolic GSWZ eps_m global-symbol check over Q(q); no numeric q0 calibration pin enters the computation."
 }
