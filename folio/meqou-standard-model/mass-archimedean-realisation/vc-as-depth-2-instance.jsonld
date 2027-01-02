@@ -12,9 +12,9 @@
   ],
   "label": "rem:vc-as-depth-2-instance",
   "kind": "remark",
-  "title": "Volume Conjecture as the depth-2 instance of GS $\\leftrightarrow$ period correspondence",
+  "title": "The volume conjecture is about values of step two",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence"
+    "papers/meqou-standard-model/blocks/def-depth-dictionary"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
   "cites": [

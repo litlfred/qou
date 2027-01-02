@@ -1,9 +1,9 @@
 """S1/S2 of PREREGISTRATION_STRUCTURE.md. Diagnostic only."""
 from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
-import sys, os, json, math, itertools
+import sys, os, json, itertools
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
-import numpy as np
+import _path_bridge  # noqa: E402, F401
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
@@ -37,9 +37,9 @@ allc = [mp.mpf(v[s][0]) for v in core for s in "NZ"]
 res["S1_flat_spread_pct"] = fx(100*(max(allc)-min(allc))/(sum(allc)/len(allc)), 1)
 res["S1_NZ_diff_pct"] = [fx(100*abs(mp.mpf(v["N"][0])-mp.mpf(v["Z"][0]))/((mp.mpf(v["N"][0])+mp.mpf(v["Z"][0]))/2), 1) for v in core]
 # S2 candidate integers
-pts13 = [np.array(v) for v in itertools.product([-1,0,1], repeat=3) if (sum(abs(t) for t in v) == 2)]  # 12 FCC neighbours (units of a/2... use (±1,±1,0))
-nb = [np.array(v) for v in itertools.product([-1,0,1], repeat=3) if sorted(map(abs, v)) == [0,1,1]]
-cl = [np.zeros(3)] + nb; d2 = lambda a, b: round(float(np.sum((a-b)**2)), 6)
+nb = [v for v in itertools.product([-1, 0, 1], repeat=3) if sorted(map(abs, v)) == [0, 1, 1]]
+cl = [(0, 0, 0)] + nb
+d2 = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b))
 edges = [(i, j) for i, j in itertools.combinations(range(13), 2) if d2(cl[i], cl[j]) == 2]
 tri = [t for t in itertools.combinations(range(13), 3) if all(d2(cl[a], cl[b]) == 2 for a, b in itertools.combinations(t, 2))]
 tet = [t for t in itertools.combinations(range(13), 4) if all(d2(cl[a], cl[b]) == 2 for a, b in itertools.combinations(t, 2))]

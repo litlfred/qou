@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:32:28.059927+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T16:11:35.492387+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "cos(2π/5) = (√5−1)/4 — ζ₅'s irrationality is √5",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "h2s-bring-zeta5-chiral-residue",
   "scriptFile": "h2s_bring_zeta5_chiral_residue.py",
   "scriptHash": "2e96b8b1873e",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

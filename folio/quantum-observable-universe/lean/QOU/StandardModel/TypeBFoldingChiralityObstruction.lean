@@ -11,27 +11,13 @@ Bean `qou-wqto` (V11), under epic `qou-qia8`.  Continues
 
 ## Why this file exists
 
-V10 constructed the chirality grading and left one thing open: the involution
-`ι` on the physical state space is *assumed*, not derived.  Both the bean and
-`AGENTS.md` §7b name the same next step —
-
-> Type-B folding (AGENTS.md §7b) remains untried — it would be the route to
-> DERIVING the involution rather than taking it as given.
-
-Before building that route, the corpus was grepped for it (per the
-"before declaring open" checklist).  It is **not** untried: the conjecture
-[`type-b-folding-cpt`](../../nuclear-interactions/type-b-folding-cpt.md)
-already states the folding, with the involution `ι : αᵢ ↔ α_{n-i}` on the
-`𝔰𝔩ₙ` Cartan datum, and adds the reading that matters here:
-
-> *Stable matter = fixed points of the folded crystal; antimatter = the
-> `ι`-orbit complement.*
-
-That reading collides with V10's existence criterion, and the collision is a
-theorem rather than a matter of taste.  V10 proved
-`free_of_reeb_odd_grading`: a **globally** `ι`-odd grading forces `ι` to have
-**no fixed point**.  The folding conjecture places stable matter exactly *at*
-the fixed points.  The two cannot both hold of one involution.
+`ChiralityGradingConstruction` constructs the chirality grading from an involution `ι` on the
+physical state space that is assumed, not derived. A natural candidate for `ι` is the diagram
+fold, read as follows: the elements it fixes are stable matter, and the elements it moves are
+antimatter. That reading contradicts `free_of_reeb_odd_grading`, by which a globally `ι`-odd
+grading forces `ι` to have no fixed point. The reading also fails on the particle words
+themselves (`QOU.BraidsAndKnots.FoldMatter.fold_matter`): the fold fixes the electron and the
+positron words and moves the proton word.
 
 ## What is proved here
 
@@ -45,23 +31,21 @@ Three statements, in increasing specificity:
   bites, because the proposed route is exactly such a map.
 * `folding_inducing_gen1_chirality_is_free` — instantiated at the corpus's own
   eight-state sector: any folding that induces `flipChirality` is itself
-  fixed-point free, hence has **no stable matter in the conjecture's sense**.
+  fixed-point free, hence has **no stable matter in that sense**.
 
 ## Scope — this is scope-(a), and deliberately so
 
 Per the "before declaring refuted" discipline, the honest reading is the
 scope-limited one:
 
-**What is excluded.**  The Type-B folding involution, *read as the conjecture
-reads it* (fixed points = stable matter), cannot itself be the chirality
+**What is excluded.**  The Type-B folding involution, *read as above*
+(fixed points = stable matter), cannot itself be the chirality
 involution.  That exclusion is backed by a proved invariant — a fixed-point /
 parity obstruction — so on the (a)/(b) rubric it is genuinely structural *for
 that identification*.
 
 **What is NOT excluded, and must not be read as excluded.**  Type-B folding
-retains every other role the conjecture gives it: the bar-involution
-invariance of GS normal forms, the C/P/T decomposition, and the crystal
-structure.  Folding may still *contain* the chirality datum — via an orbit
+may still *contain* the chirality datum — via an orbit
 map, a sub-crystal, or a second involution on the folded object — just not by
 its own fixed-point involution serving directly as `ι`.  Nothing here says the
 route is dead; it says one identification inside the route is.
@@ -76,7 +60,7 @@ namespace QOU.StandardModel.Chirality
 /-- **The dilemma.**  One involution cannot both fix a state and admit a
 globally odd grading.
 
-Read against the folding conjecture: "stable matter = fixed points" and "there
+Read against the matter reading of the fold: "stable matter = fixed points" and "there
 is a chirality grading odd under this involution" are inconsistent as claims
 about a single `ι`. -/
 theorem stable_matter_and_global_chirality_incompatible
@@ -105,7 +89,7 @@ theorem no_state_chirality_of_folding_fixed_point
   exact free_of_reeb_odd_grading stateι chir hodd (π c) hs
 
 /-- **Contrapositive, as the usable form.**  A global grading forces the
-involution free, i.e. forbids stable matter in the folding conjecture's
+involution free, i.e. forbids stable matter in the matter reading's
 fixed-point sense. -/
 theorem global_chirality_forces_no_fixed_matter
     {State : Type*} (ι : State → State) (chir : State → Bool)
@@ -119,11 +103,11 @@ theorem global_chirality_forces_no_fixed_matter
 `flipChirality` on `Gen1Quark` is free (V10, `flipChirality_free`, by
 inspection of the eight states).  So *any* folding involution that induces it
 is free as well — it has no fixed point at all, hence no stable matter in the
-sense the folding conjecture assigns to fixed points.
+sense that reading assigns to fixed points.
 
 This is the sharp form of the finding: the separation is not hypothetical.
 The corpus already carries a chirality involution with a *proved* fixed-point
-structure, and it is the opposite of the folding conjecture's. -/
+structure, and it is the opposite of that reading's. -/
 theorem folding_inducing_gen1_chirality_is_free
     {Crystal : Type*} (foldι : Crystal → Crystal) (π : Crystal → Gen1Quark)
     (hnat : ∀ c, π (foldι c) = flipChirality (π c)) :

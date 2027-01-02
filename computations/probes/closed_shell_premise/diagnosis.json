@@ -1,0 +1,412 @@
+{
+  "scores": {
+    "now": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.67761",
+        "signed_MeV": "2.6791"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "28.726",
+        "signed_MeV": "-0.88638"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "19.847",
+        "signed_MeV": "-0.23088"
+      },
+      "deformed": 123,
+      "half_life_median": "6.86291342281"
+    },
+    "now + mean part": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.86808",
+        "signed_MeV": "-3.7592"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "28.391",
+        "signed_MeV": "-1.1011"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "20.356",
+        "signed_MeV": "-0.22607"
+      },
+      "deformed": 631,
+      "half_life_median": "6.72756109422"
+    },
+    "now + shape part": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.71999",
+        "signed_MeV": "2.146"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "30.764",
+        "signed_MeV": "-0.58265"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "24.772",
+        "signed_MeV": "-0.13524"
+      },
+      "deformed": 261,
+      "half_life_median": "2.21701118597"
+    },
+    "P": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.84214",
+        "signed_MeV": "-3.1308"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "28.352",
+        "signed_MeV": "-0.95038"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "25.295",
+        "signed_MeV": "-0.19418"
+      },
+      "deformed": 713,
+      "half_life_median": "2.52024478583"
+    }
+  },
+  "spherical": {
+    "now": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.6493",
+        "signed_MeV": "2.6791"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "29.959",
+        "signed_MeV": "-0.80561"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "19.91",
+        "signed_MeV": "-0.24608"
+      },
+      "deformed": 0
+    },
+    "now + mean part": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.86732",
+        "signed_MeV": "-4.1937"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "31.37",
+        "signed_MeV": "-0.93369"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "20.896",
+        "signed_MeV": "-0.31499"
+      },
+      "deformed": 0
+    },
+    "now + shape part": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.68263",
+        "signed_MeV": "2.1364"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "36.948",
+        "signed_MeV": "-0.36392"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "25.721",
+        "signed_MeV": "-0.19599"
+      },
+      "deformed": 0
+    },
+    "P": {
+      "binding": {
+        "n": 2542,
+        "abs_pct": "0.85714",
+        "signed_MeV": "-3.9054"
+      },
+      "alpha": {
+        "n": 1051,
+        "abs_pct": "38.871",
+        "signed_MeV": "-0.56322"
+      },
+      "beta": {
+        "n": 1009,
+        "abs_pct": "26.421",
+        "signed_MeV": "-0.25774"
+      },
+      "deformed": 0
+    }
+  },
+  "beta_split": {
+    "now": {
+      "N 126-184": {
+        "n": 127,
+        "abs_pct": "30.705",
+        "signed_MeV": "-0.23502"
+      },
+      "N 28-50": {
+        "n": 168,
+        "abs_pct": "20.036",
+        "signed_MeV": "-0.083948"
+      },
+      "N 50-82": {
+        "n": 291,
+        "abs_pct": "18.804",
+        "signed_MeV": "-0.226"
+      },
+      "N 82-126": {
+        "n": 260,
+        "abs_pct": "18.377",
+        "signed_MeV": "-0.11549"
+      },
+      "N up to 28": {
+        "n": 163,
+        "abs_pct": "19.793",
+        "signed_MeV": "-0.7776"
+      },
+      "at a closure": {
+        "n": 189,
+        "abs_pct": "18.159",
+        "signed_MeV": "-0.030633"
+      },
+      "inside bands": {
+        "n": 820,
+        "abs_pct": "20.198",
+        "signed_MeV": "-0.24457"
+      },
+      "bindings": {
+        "N 126-184": {
+          "n": 333,
+          "abs_pct": "0.91428",
+          "signed_MeV": "16.017"
+        },
+        "N 28-50": {
+          "n": 368,
+          "abs_pct": "0.68081",
+          "signed_MeV": "-1.3338"
+        },
+        "N 50-82": {
+          "n": 640,
+          "abs_pct": "0.50545",
+          "signed_MeV": "-2.5812"
+        },
+        "N 82-126": {
+          "n": 852,
+          "abs_pct": "0.49202",
+          "signed_MeV": "4.3198"
+        },
+        "N up to 28": {
+          "n": 349,
+          "abs_pct": "1.3148",
+          "signed_MeV": "2.4584"
+        }
+      }
+    },
+    "now + mean part": {
+      "N 126-184": {
+        "n": 127,
+        "abs_pct": "39.512",
+        "signed_MeV": "-0.38174"
+      },
+      "N 28-50": {
+        "n": 168,
+        "abs_pct": "17.692",
+        "signed_MeV": "0.07544"
+      },
+      "N 50-82": {
+        "n": 291,
+        "abs_pct": "18.748",
+        "signed_MeV": "-0.22375"
+      },
+      "N 82-126": {
+        "n": 260,
+        "abs_pct": "18.09",
+        "signed_MeV": "-0.084772"
+      },
+      "N up to 28": {
+        "n": 163,
+        "abs_pct": "22.477",
+        "signed_MeV": "-1.0588"
+      },
+      "at a closure": {
+        "n": 189,
+        "abs_pct": "18.778",
+        "signed_MeV": "-0.12904"
+      },
+      "inside bands": {
+        "n": 820,
+        "abs_pct": "20.714",
+        "signed_MeV": "-0.24035"
+      },
+      "bindings": {
+        "N 126-184": {
+          "n": 333,
+          "abs_pct": "0.86822",
+          "signed_MeV": "15.16"
+        },
+        "N 28-50": {
+          "n": 368,
+          "abs_pct": "1.0223",
+          "signed_MeV": "-4.1844"
+        },
+        "N 50-82": {
+          "n": 640,
+          "abs_pct": "0.93715",
+          "signed_MeV": "-8.2314"
+        },
+        "N 82-126": {
+          "n": 852,
+          "abs_pct": "0.64636",
+          "signed_MeV": "-0.92101"
+        },
+        "N up to 28": {
+          "n": 349,
+          "abs_pct": "3.2355",
+          "signed_MeV": "-7.974"
+        }
+      }
+    },
+    "now + shape part": {
+      "N 126-184": {
+        "n": 127,
+        "abs_pct": "33.723",
+        "signed_MeV": "-0.29552"
+      },
+      "N 28-50": {
+        "n": 168,
+        "abs_pct": "26.19",
+        "signed_MeV": "-0.31858"
+      },
+      "N 50-82": {
+        "n": 291,
+        "abs_pct": "22.298",
+        "signed_MeV": "-0.29707"
+      },
+      "N 82-126": {
+        "n": 260,
+        "abs_pct": "19.127",
+        "signed_MeV": "0.20497"
+      },
+      "N up to 28": {
+        "n": 163,
+        "abs_pct": "28.092",
+        "signed_MeV": "-0.46228"
+      },
+      "at a closure": {
+        "n": 189,
+        "abs_pct": "28.545",
+        "signed_MeV": "-0.13142"
+      },
+      "inside bands": {
+        "n": 820,
+        "abs_pct": "24.243",
+        "signed_MeV": "-0.13902"
+      },
+      "bindings": {
+        "N 126-184": {
+          "n": 333,
+          "abs_pct": "0.89319",
+          "signed_MeV": "15.478"
+        },
+        "N 28-50": {
+          "n": 368,
+          "abs_pct": "0.68007",
+          "signed_MeV": "0.1204"
+        },
+        "N 50-82": {
+          "n": 640,
+          "abs_pct": "0.5103",
+          "signed_MeV": "-2.3008"
+        },
+        "N 82-126": {
+          "n": 852,
+          "abs_pct": "0.66923",
+          "signed_MeV": "3.5237"
+        },
+        "N up to 28": {
+          "n": 349,
+          "abs_pct": "1.4705",
+          "signed_MeV": "1.053"
+        }
+      }
+    },
+    "P": {
+      "N 126-184": {
+        "n": 127,
+        "abs_pct": "37.222",
+        "signed_MeV": "-0.41783"
+      },
+      "N 28-50": {
+        "n": 168,
+        "abs_pct": "25.11",
+        "signed_MeV": "-0.071585"
+      },
+      "N 50-82": {
+        "n": 291,
+        "abs_pct": "23.785",
+        "signed_MeV": "-0.25445"
+      },
+      "N 82-126": {
+        "n": 260,
+        "abs_pct": "16.926",
+        "signed_MeV": "0.098457"
+      },
+      "N up to 28": {
+        "n": 163,
+        "abs_pct": "28.618",
+        "signed_MeV": "-0.56917"
+      },
+      "at a closure": {
+        "n": 189,
+        "abs_pct": "28.618",
+        "signed_MeV": "-0.13986"
+      },
+      "inside bands": {
+        "n": 820,
+        "abs_pct": "23.753",
+        "signed_MeV": "-0.20895"
+      },
+      "bindings": {
+        "N 126-184": {
+          "n": 333,
+          "abs_pct": "0.82396",
+          "signed_MeV": "14.392"
+        },
+        "N 28-50": {
+          "n": 368,
+          "abs_pct": "0.9542",
+          "signed_MeV": "-2.2757"
+        },
+        "N 50-82": {
+          "n": 640,
+          "abs_pct": "0.91292",
+          "signed_MeV": "-8.0653"
+        },
+        "N 82-126": {
+          "n": 852,
+          "abs_pct": "0.64337",
+          "signed_MeV": "-0.78753"
+        },
+        "N up to 28": {
+          "n": 349,
+          "abs_pct": "3.5863",
+          "signed_MeV": "-8.865"
+        }
+      }
+    }
+  }
+}

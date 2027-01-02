@@ -383,6 +383,8 @@ def _main() -> int:
                        "producer": "computations/qbeta/qbeta_full_range_bond_sum_probe.py",
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
     out = HERE / "qbeta-full-range-bond-sum.witness.json"
     atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")

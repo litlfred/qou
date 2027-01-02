@@ -4,7 +4,6 @@ export default prose({
   label: "tm-inductive-construction",
   title: "Inductive construction ($A \\to A+1$)",
   uses: [
-    "meqou-standard-model:prop:shell-closure-stability",
     "meqou-foundations:prop:ordered-hecke-word-transfer-factorisation",
     "meqou-standard-model:prop:shell-closure-normal-form",
     "meqou-standard-model:def:transfer-matrix-operator",

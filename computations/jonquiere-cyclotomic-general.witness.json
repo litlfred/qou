@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T22:17:30.396930+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T16:13:14.296155+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "theorem_e_tate_rationality_jonquiere_inversion",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 294,
+  "durationMs": 437,
   "computation": "jonquiere-cyclotomic-general",
   "scriptFile": "jonquiere_cyclotomic_general.py",
   "scriptHash": "fdd424833d5c",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,7 +51,7 @@
     "reproduce": "python3 -u computations/jonquiere_cyclotomic_general.py"
   },
   "description": "Numerical verification at 50 dps of two general theorems subsuming PR #635 rounds A and B from `n = 3` to all depths n >= 2: (E) Tate-rationality of the 'wrong-parity' part of Li_n(zeta_K) via Jonquière inversion (Im for n odd, Re for n even); closed form involves Bernoulli polynomial B_n(1/K). (F) Orbit-sum sum_{k=1..N-1} Cl_n(2 pi k/N) reduces to (N^{1-n} - 1) zeta(n) for n odd, vanishes for n even. Verified at n in [2, 3, 4, 5], K in [3, 4, 5, 6, 7]; max residual below 1e-45 in both theorems.",
-  "timestamp": "2026-12-30T22:17:30.371238+00:00",
+  "timestamp": "2027-01-02T16:13:13.772249+00:00",
   "precision_decimal_digits": 70,
   "tested_depths": [
     2,
