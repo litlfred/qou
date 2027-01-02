@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-quantum-gives-five-tiles",
+  "kind": "proposition",
+  "title": "One kind of exchanged quantum gives a phase times five tiles",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-one-quantum-gives-five-tiles"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990"
+  ],
+  "tags": [
+    "braiding",
+    "quantum-dilogarithm",
+    "r-matrix",
+    "hexagon"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.split_of_one_quantum",
+  "text": "one-quantum-gives-five-tiles.md",
+  "provenance": "authored"
+}
