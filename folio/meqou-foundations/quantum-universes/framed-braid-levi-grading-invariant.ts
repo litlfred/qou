@@ -1,13 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:framed-braid-levi-grading-invariant",
-  renamedFrom: ["conj:sm-hypercharge-invariant"],
-  title: "Writhe-independent balanced Levi-grading invariant on the state-action groupoid",
-  lean: {
-    ref: "qou:QOU.StandardModel.HyperchargeInvariant",
-    validation: "not_checked",
-  },
+export default proposition({
+  label: "prop:framed-braid-levi-grading-invariant",
+  renamedFrom: ["conj:sm-hypercharge-invariant", "conj:framed-braid-levi-grading-invariant"],
+  lean: { ref: "qou:QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff" },
+  title: "A second charge beside the writhe exists exactly when two orbits share a writhe",
+  proofs: ["prf:framed-braid-levi-grading-invariant"],
   uses: [
     "def:gauge-action-groupoid",
     "def:writhe-character",
@@ -23,8 +21,9 @@ export default conjecture({
     status: "verified",
     requires: ["mpmath", "sympy"],
   },
-  tags: ["levi-grading", "writhe-character", "framing", "open-problem"],
+  tags: ["levi-grading", "writhe-character", "framing", "proved"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Proved; was conj:framed-braid-levi-grading-invariant (bean qou-q377). The old statement assumed condition 2 and asked for condition 1; the equivalence is QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff. The open part, a charge with I_3 fixed independently and the observed spectrum, is in the text and is not claimed." },
     {
       kind: "status",
       date: "2026-12-31",

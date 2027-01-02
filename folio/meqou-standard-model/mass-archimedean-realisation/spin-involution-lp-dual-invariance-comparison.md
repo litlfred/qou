@@ -31,7 +31,7 @@ Hecke-algebra structure of the shell sub-braid; the Markov trace does.
 $\sigma_{pp}$ and $\sigma_{nn}$ lie in the active set exactly at magic-shell
 atoms: $Z = 2$ activates $\sigma_{pp}$, $N = 2$ activates $\sigma_{nn}$, and the
 doubly magic ${}^{4}\mathrm{He}$ activates both (see
-[the brane tower in $z$-Habiro](#conj:brane-tower-z-habiro)). This is the
+[the level-selection reading](#rem:brane-tower-level-selection-reading)). This is the
 operator-level signature of $Z = 2$ and $N = 2$ closed-shell structure in the
 :refterm[aether]{#meqou-annexes:aether} algebra, and the pair-knot corollary gives the
 structural symmetry behind it.

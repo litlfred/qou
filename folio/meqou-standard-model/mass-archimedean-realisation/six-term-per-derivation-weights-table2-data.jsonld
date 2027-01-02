@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Predicted atomic masses versus AME2020 values under per-derivation six-term weights (light isotopes)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-six-term-per-derivation-weights"
+    "papers/meqou-standard-model/blocks/def-six-term-per-derivation-weights"
   ],
   "tags": [
     "extracted-table"

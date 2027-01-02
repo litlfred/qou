@@ -16,11 +16,11 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-adelic-base-ring",
     "papers/meqou-foundations/blocks/thm-motivic-perpetual-obstruction",
-    "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler"
+    "papers/meqou-foundations/blocks/rem-motivic-perpetual-obstruction-euler"
   ],
   "foreshadows": [
     "papers/meqou-foundations/blocks/thm-motivic-perpetual-obstruction",
-    "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler"
+    "papers/meqou-foundations/blocks/rem-motivic-perpetual-obstruction-euler"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-characteristic-classes",
   "tags": [

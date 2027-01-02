@@ -14,11 +14,14 @@
   "kind": "definition",
   "title": "Bundle initial conditions",
   "uses": [
-    "papers/meqou-foundations/blocks/def-localized-knot"
+    "papers/meqou-foundations/blocks/def-localized-knot",
+    "papers/meqou-foundations/blocks/def-categorical-point",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model"
   ],
   "tags": [
     "bundle",
     "initial-conditions",
+    "open-strand",
     "knot",
     "categorical",
     "configuration-space"

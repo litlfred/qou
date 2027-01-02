@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-finite-colour-has-the-same-region-equations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:finite-colour-has-the-same-region-equations",
+  "kind": "proposition",
+  "title": "A highest state does not change the region equations",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-finite-colour-has-the-same-region-equations"
+  ],
+  "tags": [
+    "link-diagram",
+    "nahm-equation",
+    "finite-colour"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.peak_walls_iff_regions",
+  "text": "finite-colour-has-the-same-region-equations.md",
+  "provenance": "authored"
+}

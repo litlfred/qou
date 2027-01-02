@@ -112,9 +112,12 @@
   "all_passed": true,
   "scope": "a",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-22T18:38:35.969762+00:00",
   "scriptFile": "extensive_carrier_scale_inversion_probe.py",
-  "scriptHash": "8668cc413760",
-  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
+  "scriptHash": "d742f1a376b9",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:33:58.812892+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }
