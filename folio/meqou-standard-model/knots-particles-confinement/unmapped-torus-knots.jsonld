@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "Unmapped genus-$4$ torus knot generators",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [

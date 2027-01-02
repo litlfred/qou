@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nearly-kahler-pairs-of-dimension-six",
+  "kind": "proposition",
+  "title": "Nearly Kähler pairs of dimension six",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nearly-kahler-pairs-of-dimension-six"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/butruille2005",
+    "references/wolf-gray1968",
+    "references/gray1976"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2"
+  ],
+  "leanRef": "qou:MathlibExt.ThreeSymmetric.IsNearlyKahlerPair.classification",
+  "text": "nearly-kahler-pairs-of-dimension-six.md",
+  "provenance": "authored"
+}

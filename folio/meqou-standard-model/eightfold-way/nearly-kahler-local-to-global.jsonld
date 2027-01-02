@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nearly-kahler-local-to-global",
+  "kind": "proposition",
+  "title": "From infinitesimal automorphisms to a finite covering",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global"
+  ],
+  "cites": [
+    "references/singer1960",
+    "references/butruille2010"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2",
+    "covering-space"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra",
+  "text": "nearly-kahler-local-to-global.md",
+  "provenance": "authored"
+}
