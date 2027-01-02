@@ -49,7 +49,6 @@ import time
 from pathlib import Path
 from datetime import datetime, timezone
 
-import numpy as np
 import sympy as sp
 import mpmath as mp
 
@@ -151,7 +150,7 @@ def schur_weyl_weight_numerical(shape, q_val):
     s_expr = schur_at_two_vars(shape, q_sym)
     if s_expr == 0:
         return mp.mpc(0)
-    s_val = mp.mpc(complex(s_expr.subs(q_sym, complex(q_val))))
+    s_val = mp.mpc(complex(s_expr.subs(q_sym, complex(q_val))))  # float64-ok: frozen witness f64 sympy root evaluation
     q = mp.mpc(q_val)
     hooks = young_hooks(shape)
     H_val = mp.mpc(1)
@@ -215,8 +214,8 @@ def recover_polynomial_from_samples(u_samples, p_samples, deg_min, deg_max,
         c_real = mp.re(c)
         rounded = int(mp.nint(c_real))
         err = abs(c - rounded)
-        if float(err) > max_round_err:
-            max_round_err = float(err)
+        if err > max_round_err:
+            max_round_err = float(err)  # float64-ok: frozen witness JSON float diagnostic
         c_int[j] = rounded
     return c_int, max_round_err
 
