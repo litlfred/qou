@@ -1,4 +1,4 @@
-*The molecular $\mathrm{H}_2$ force-carrier Wedderburn channels $\lambda^{(T_{3,5})} = (3, 1)$ and $\lambda^{(T_{2,9})} = (2, 1, 1)$ are transpose partitions of each other:*
+*The partitions $(3, 1)$ and $(2, 1, 1)$ of $4$, read here as the channels of molecular $\mathrm{H}_2$, do not belong to $T_{3,5}$ and $T_{2,9}$ one by one, because [both knots meet every block](#rem:force-carrier-channels-generic-q). They are transposes of each other:*
 
 $$
   (3, 1)^{T} \;=\; (2, 1, 1).
