@@ -272,3 +272,23 @@ The ratio moves towards 3, as the discrete face Laplacian should for correctly o
 - (c) a gauge-covariant 3-cell map with a fixed rule for the transport path.
 
 **Consequence for lead D.** On complexes with 3-cells the response is not determined by the book's data, because a transport choice enters. On surfaces it is determined, but it is non-local and depends on the subdivision (§12–§14). No comparison with a measured value.
+
+## 16. Pairs of photon zero modes on a closed surface. Rule and structural points (committed before any number)
+
+Coordinator, relaying the owner's *"keep pushinf on FSC"*: the new lead is to take the **second-order response to flat twists by harmonic one-forms** on a closed surface of genus g, as a quadratic form on H¹. The questions:
+1. Does it factor through the degree-2 Koszul map Sym² H⁰(K) → H⁰(2K), which at g = 4 is 10 → 9 with one relation (the quadric)?
+2. What is its rank?
+3. Does a q-grading turn 10 and 9 into [10] and [9]?
+
+**Structural points, before computing.**
+- **(a) Symmetric pairs.** Any second-order response is a symmetric bilinear form, so "a form on symmetric pairs" holds automatically and is no evidence.
+- **(b) Real, not holomorphic.** On a triangulated surface the response is a **real** form on H¹(Σ; ℝ) ≅ ℝ^{2g}. The space of such forms has dimension g(2g + 1), which is 36 at g = 4. To ask whether it kills the quadric one needs a complex structure, to split off its part on Sym²(H^{1,0}) (dimension g(g + 1)/2, which is 10 at g = 4). A combinatorial surface with unit weights has no canonical complex structure. Bring's surface has one from its geometry, and a discrete version (discrete period matrix) would be a further construction.
+- **(c) No q.** The U(1)-twisted Hodge–Dirac operator of a cell complex contains no q. So it cannot produce [10] and [9]. A q-grading would need the book's 𝒟_∇ = q⁻¹∇ + ħ_q ι_ξ∇, which is not the operator of lead C/D (§4). **For this operator, the answer to question 3 is no.**
+- **(d) Flat twists lift zero modes.** A flat twist has zero curvature, so the face fluxes of §8–§14 vanish. The response instead comes from the zero modes, which lift with the holonomy as on the torus of §5. So the second-order response has two parts:
+  - the quadratic form of the lifted eigenvalues, λ_i ≈ θᵀM_iθ;
+  - the form of W with those modes removed.
+  Both are reported. A log θ term from the lifted modes is reported as such, not expanded.
+
+**Method test before genus 2–4.** On the 3 × 3 torus (g = 1) the harmonic 1-cochains are known exactly: constant winding along the two cycles. For g = 1, Sym² H⁰(K) and H⁰(2K) both have dimension 1 and there is no relation, so the torus tests the method only.
+
+No comparison with a measured value.
