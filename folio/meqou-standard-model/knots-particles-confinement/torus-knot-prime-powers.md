@@ -44,7 +44,7 @@ By item 3 above, the trefoil is the only knot in both the $m = 2$ (leptonic) and
 | Family | Generators from trefoil seed |
 |--------|----------------------------|
 | $m = 2$: $T_{2,3} \to T_{2,5} \to T_{2,7} \to T_{2,9}$ | backup $e^-$; $\mu, \tau$ (words not ruled); **strong force** |
-| $m = 3$: $T_{3,2}, T_{3,4}, T_{3,5}$ | $u,$ **color binding,** **weak force** |
+| $m = 3$: $T_{3,2}, T_{3,4}, T_{3,5}$ | $u,$ **color binding,** **weak vertex** |
 
 The trefoil is the root node of both generation chains.
 
@@ -79,12 +79,12 @@ The power tower $T_{3,2^k}$ establishes a physical pattern:
 
 The mass ratio $m_t / m_u \approx 7.5 \times 10^4$ spans four orders of magnitude across the single step $k = 1 \to k = 2$. Exponential genus growth ($2^k - 1$) separates the levels. The Hodge decomposition places $T_{3,4}$ in the $H^{0,1}$ force carrier sector rather than the $H^{1,0}$ matter sector.
 
-The knot $T_{3,5}$ is structurally distinguished from both matter generations. Its prime winding ($n = 5$, not a power of 2) and saturating genus (4) separate it from any power tower. This supports its force carrier interpretation.
+The knot $T_{3,5}$ is structurally distinguished from both matter generations. Its prime winding ($n = 5$, not a power of 2) and saturating genus (4) separate it from any power tower. This supports reading it outside the matter generations, as the weak vertex.
 
 **Remark on $T_{2,9}$.**
 The knot $T_{2,9}$ has $n = 9 = 3^2$, a prime power in the $m = 2$ family. Its genus is $(9 - 1)/2 = 4$ (saturating). 
 
-| Family | Genus below $4$ | Genus $4$ (force?) |
+| Family | Genus below $4$ | Genus $4$ (force or vertex?) |
 |--------|---------------------|------------------------|
 | $m = 2$ | $T_{2,3}, T_{2,5}, T_{2,7}$ | $T_{2,9}$ ($n = 3^2$) |
 | $m = 3$ | $T_{3,2}, T_{3,4}$ ($n = 2^k$) | $T_{3,5}$ ($n = 5$) |

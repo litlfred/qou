@@ -3596,6 +3596,7 @@ import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge
+import QOU.BringsSurface.GenusFromTheBraidClock
 import QOU.BringsSurface.GramConeMismatch
 import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
@@ -5861,6 +5862,7 @@ import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
 import QOU.Nuclear.SmallestMissingPremises
+import QOU.Nuclear.OneNucleonOperatorCandidates
 import QOU.Nuclear.StarHomogenisationPairChoice
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
@@ -7190,16 +7192,19 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DualNetworks
 import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
+import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
 import QOU.Electromagnetism.NetworkScale
 import QOU.Electromagnetism.VacuumLoop
+import QOU.Electromagnetism.PairsOfLetters
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -16431,6 +16436,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
+import QOU.Transcendental.Observations.StarPlaquetteResistance
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral
@@ -19470,3 +19476,12 @@ import QOU.MathlibExt.LiouvilleThirdLattice
 import QOU.Observations.QCltMarkovJonesVariance
 
 -- Stale Lean Cleanup Train 22 (#21501 Wave 5)
+import QOU.StandardModel.NeutrinoOctantSign
+
+-- Stale Lean Cleanup Train 23 (#21501 Wave 6 — 20 clean non-Transcendental modules)
+
+-- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
+import QOU.StandardModel.SpinOneEmBetaNoGo
+import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
+import QOU.StandardModel.PhotonCurvatureGram
+import QOU.StandardModel.ElectronVertexCollapse

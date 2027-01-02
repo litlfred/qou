@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring, $\check{q} \in R$ and $q = \check{q}^2$, such that $q$ and $1 - q^m$ are units for every $m \ne 0$. (In a field: $q \ne 0$ is not a root of unity.) Let $\sigma_i$ be the symmetric Hecke generators with Markov parameter $z = q^{3}/(q^{2}+1) = \check{q}^{6}/(\check{q}^{4}+1)$, and let $y_\lambda$ be the [Jones–Markov coefficients](#prop:y-lambda-closed-form-wenzl-bridge). Then for every $n \ge 1$ and every $\lambda \vdash n$:
+Let $R$ be a commutative ring, $\check{q} \in R$ and $q = \check{q}^2$, such that $q$ and $1 - q^m$ are units for every $m \ne 0$. (In a field: $q \ne 0$ is not a root of unity.) Let $\sigma_i$ be the symmetric Hecke generators with Markov parameter $z = q^{3}/(q^{2}+1) = \check{q}^{6}/(\check{q}^{4}+1)$, and let $y_\lambda$ be the [Jones–Markov coefficients](#meqou-foundations:prop:wenzl-markov-trace-weights). Then for every $n \ge 1$ and every $\lambda \vdash n$:
 
 $$
   y_\lambda \;=\; \frac{P_\lambda(\check{q})}{\Phi_8(\check{q})^{n}}, \qquad \Phi_8 = X^4 + 1, \qquad P_\lambda \in \mathbb{Z}[X].

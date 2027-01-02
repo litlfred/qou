@@ -4,7 +4,7 @@ The mechanism proceeds as follows:
 
 1. The trace of the coupling endomorphism $P_{\mathrm{anti}}$ on a force-carrier knot configuration defines a Gram pairing at the $J^2$ jet layer.
 2. For hyperbolic knots, the Gram entry is the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ of the knot complement.
-3. For non-hyperbolic torus knots $T_{m,n}$, including the strong ($T_{2,9}$) and weak ($T_{3,5}$) force carriers, the hyperbolic volume vanishes. The classical Chern--Simons functional replaces it:
+3. For non-hyperbolic torus knots $T_{m,n}$, including $T_{2,9}$ (read as strong binding) and $T_{3,5}$ (read as the weak vertex), the hyperbolic volume vanishes. The classical Chern--Simons functional replaces it:
 
    $$
      \mathrm{CS}(T_{m,n})
