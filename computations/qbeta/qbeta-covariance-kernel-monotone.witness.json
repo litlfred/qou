@@ -224,13 +224,15 @@
     }
   },
   "provenance": {
-    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "headSha": "b00d610ca52049300170f43fd4baca403721b28c",
     "producer": "computations/qbeta/qbeta_covariance_kernel_monotone_probe.py",
-    "elapsed_s": "0.310"
+    "elapsed_s": "0.263"
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T19:00:58.909816+00:00",
   "scriptFile": "qbeta_covariance_kernel_monotone_probe.py",
-  "scriptHash": "3db4468704c0",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "97d79afb6c96",
+  "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:33:26.020943+00:00",
+  "durationMs": 0
 }

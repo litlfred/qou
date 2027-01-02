@@ -74,5 +74,12 @@
  ],
  "checks": {
   "prediction_constructive_and_mirror_same_magnitude": true
- }
+ },
+ "scriptHash": "4c64bbb1d26a",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:10.457174+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

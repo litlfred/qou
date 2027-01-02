@@ -471,22 +471,6 @@ export default chapter({
       ],
     }),
 
-    // ── §5. Composite atomic braid and Wedderburn binding ────────
-    section({
-      title: "Composite Atomic Braid and Wedderburn Binding Foundations",
-      label: "sec:atomic-braid-mass-foundations",
-      blocks: [
-        "atomic-braid-mass-intro",
-        "atomic-lp-stability",
-        "atomic-lp-stability-proof",
-        "atomic-lp-stability-dressing",
-        "gram-matrix-h3-symbolic",
-        "gram-matrix-h3-symbolic-proof",
-        "color-pairing-binding",
-        "atomic-nf-witness",
-      ],
-    }),
-
     section({
       title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
@@ -807,23 +791,13 @@ export default chapter({
     }),
 
     section({
-      title: "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality",
-      label: "sec:varying-euler-mirror",
+      title: "Quantum Gluing of a Tetrahedron",
+      label: "sec:tetrahedron-quantum-gluing",
       blocks: [
-        "varying-euler-intro",
-        "hyperelliptic-z5-classification-interpretation",
-        "bring-z5-descent",
-        "x5-bring-prym-jacobian",
-        "u1-phase-tube",
-        "branch-phase-mass-tower-witness",
-        "commutative-crossing-energy-table2-data",
-        "weight-identification-consequences",
-        "e-minus-one",
-        "q-zero-stokes-region-identification",
+        "tetrahedron-quantum-gluing-intro",
         "tetrahedron-edge-q-weyl-bridge",
         "tetrahedron-edge-q-weyl-bridge-proof",
         "tetrahedron-compact-vs-noncompact-duality",
-        "outro-particle-interactions",
       ],
     }),
   ],

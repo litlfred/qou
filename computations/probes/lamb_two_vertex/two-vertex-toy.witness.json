@@ -1,9 +1,16 @@
 {
- "scriptFile": "two_vertex_toy.py",
  "preregistration": "computations/probes/lamb_two_vertex/PREREGISTRATION.md",
  "odd_coefficients_zero_t1_t3_t5": true,
  "t2_equals_G0_V_G1_V_G0": true,
  "t4_nonzero": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy toy resolvent over Q; no q0"
+ "q0AnchorReason": "exact sympy toy resolvent over Q; no q0",
+ "scriptFile": "two_vertex_toy.py",
+ "scriptHash": "a1590c6e98c6",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:41.713921+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }
