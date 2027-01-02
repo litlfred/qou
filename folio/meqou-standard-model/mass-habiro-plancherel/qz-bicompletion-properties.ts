@@ -18,7 +18,7 @@ export default remark({
     "meqou-geometry-and-mass:def:habiro-ring",
     "def:z-habiro-ring",
     "def:hecke-mass-element",
-    "conj:brane-tower-z-habiro",
+    "prop:quantum-dilogarithm-not-z-habiro",
     "meqou-foundations:def:motivic-base-ring",
   ],
 });

@@ -21,10 +21,7 @@ $\lvert g_k\rvert$ once $\lvert g_k\rvert$ is small, so the series
 $\sum_k \log(1 + g_k)$ converges. The product is the exponential of its
 sum, and an exponential is never $0$. $\square$
 
-*This is the **convergence half** of the claim of
-[brane tower in $z$-Habiro](#conj:brane-tower-z-habiro). It
-establishes that $\Phi_q$ is an analytic object on $\lvert z\rvert
-< q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
-target.*
+So $\Phi_q$ is an analytic object on $\lvert z\rvert < q$. It is
+[not an element of the $z$-Habiro ring](#prop:quantum-dilogarithm-not-z-habiro).
 
 The proposition establishes convergence and non-vanishing, not a uniform bound on the values as $\lvert z\rvert \to 1$.
