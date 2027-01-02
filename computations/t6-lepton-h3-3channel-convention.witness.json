@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:09.528066+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 133,
+  "computedAt": "2027-01-02T00:40:56.099455+00:00",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "durationMs": 143,
   "computation": "t6-lepton-h3-3channel-convention",
   "scriptFile": "t6_lepton_h3_3channel_convention.py",
-  "scriptHash": "1194a893b0cc",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "583955ae0dee",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -84,7 +84,7 @@
       "relative_error_percent": "-99.94103719929699492322726349356056318627830530299679881741620482807235"
     }
   },
-  "timestamp": "2026-12-16T06:44:09+00:00",
+  "timestamp": "2027-01-02T00:40:56+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
