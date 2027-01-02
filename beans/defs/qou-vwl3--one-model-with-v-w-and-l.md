@@ -1373,3 +1373,8 @@ CORRECTION of mine: for six letters the sheet surface has genus 10 with FIVE she
 
 Corrected heads, back with the checker: #23040 at a6e45d017a; heights note (#22783) at 6336b5e569.
 BLOW-UP, from session_01EucfRnEmnZw1188mv9C5Em (Lean, NOT read): on the divisor before the last the orders for T(t, 2t-1) are t(2t-3) and (t-1)(2t-1), neighbours for every t, and the larger is the number of crossings of the braid. So n, n+1 is general. OBJECTION: an order is the rate of one radial step, it gives q^9 and not [9]; the divisor and the product are still chosen. That the nine heights equal the order 9 is chance (t = 3 only).
+
+## 2027-01-02, about 21:10 UTC, swarm manager #2
+
+FLIP NOTE section 10 (#23039, session_01EucfRm6QEdDzqJjxFoTDu5, with the checker, NOT read): two vacuum loops of n-1 and n strands side by side divide into shares [x+1]/([n][n+1]) by their joint colour x, all shares together 1 (Lean, general). For x = one V the letter with weight q^-1 has the share q^-1/([n][n+1]), the whole form of the bare formula. One V on the third edge FORCES neighbours (Lean). Five choices in this reading: two loops side by side; one V joins them; 8 strands; the letter with q^-1; the share is the strength. Against the last: the network that allows the flip has light of strength zero. Why 8: open. Not a derivation: letter, x = 1 and n = 9 are read from the formula.
+Collecting request for the finished notes and three rulings rows: #23041 (session_01EucfRoDDZKZe7AcLxLm1US).
