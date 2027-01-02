@@ -18,7 +18,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:gs-residue-at-root-existence",
+    "prop:no-nonzero-habiro-dilogarithm",
     "meqou-foundations:prop:block-energy-graded-markov-trace",
     "meqou-foundations:prop:graded-trace-additive-cutoff",
   ],

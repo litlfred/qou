@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "A level-selection rule $n_\\star$ for the brane tower (a reading)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+    "papers/meqou-standard-model/blocks/prop-quantum-dilogarithm-not-z-habiro",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+  "interprets": "papers/meqou-standard-model/blocks/prop-quantum-dilogarithm-not-z-habiro",
   "cites": [
     "references/ame2020",
     "references/ame2020tables"

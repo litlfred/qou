@@ -55,7 +55,7 @@ export default conjecture({
     "Canonical knot identification for ${}^2$H, ${}^3$H, ${}^3$He from the confinement SDP",
   uses: [
     "prop:delta-max-uniform-bound",
-    "conj:brane-tower-z-habiro",
+    "rem:brane-tower-level-selection-reading",
   ],
   tags: [
     "tier:E",
