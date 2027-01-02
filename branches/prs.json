@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:02:44Z",
- "generatedBy": "preview-index.yml run 53294250128",
+ "generatedAt": "2027-01-02T12:05:43Z",
+ "generatedBy": "preview-index.yml run 53294688159",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,33 +60,46 @@
  },
  "prs": [
   {
-   "number": 22859,
-   "title": "Witness Provenance Stale-SHA Refresh Wave P1: 12 bit-exact stale-SHA witness refreshes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3fd43e7b9c1cbfb82c71bfc026e7b9d813b13d19",
-   "branch": "claude/witness-provenance-refresh-p1-2027-01-02",
-   "updatedAt": "2027-01-02T12:02:33Z",
-   "createdAt": "2027-01-02T12:02:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "1214855ad5a344a03aa2340ed25564be59bea878",
+   "head": "d0a40c0b284264c5a93977d74689136bb9672cb8",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:01:59Z",
+   "updatedAt": "2027-01-02T12:04:29Z",
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22809,
+   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "stage": "ready",
+   "labels": [],
+   "head": "1684635944e6ac181f3414a4ca3e9b610803c084",
+   "branch": "claude/observation-spectra-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T12:03:03Z",
+   "createdAt": "2027-01-02T10:25:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+   }
+  },
+  {
+   "number": 22858,
+   "title": "Notes: the size of a unit of charge, and the two-gear sum",
+   "stage": "draft",
+   "labels": [],
+   "head": "f9796ca13c45843a9997e4ddaea6bce16864d5b3",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T12:02:52Z",
+   "createdAt": "2027-01-02T11:58:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
   },
   {
    "number": 22857,
@@ -117,18 +130,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 22858,
-   "title": "Note: the size of a unit of charge is not supplied by the action",
-   "stage": "draft",
-   "labels": [],
-   "head": "edc0320158fba72f8a9488effbbc7cffd9ab5f4c",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T11:58:39Z",
-   "createdAt": "2027-01-02T11:58:39Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22853,
@@ -212,21 +213,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
-   "stage": "ready",
-   "labels": [],
-   "head": "a006bb41c9fb7035cb7b88719452cc44af2e24c2",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T11:03:21Z",
-   "createdAt": "2027-01-02T10:25:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
    }
   },
   {
