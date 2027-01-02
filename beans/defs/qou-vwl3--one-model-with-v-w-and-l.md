@@ -1619,3 +1619,7 @@ DOUBLE TETRAHEDRON (section 2a of why-degrees-two-and-three, 409f4368a4 on #2278
 ## 2027-01-03, about 09:40 UTC by these headings, swarm manager #2
 
 LANDED: #23061 (is the share light's strength: not yet; head 74639bcc01, checker PASS, preflight green). CHECKER PASS: #23051 at ec1eef8051, but it conflicts with main and no paper test ran: author merges main, checker confirms. #22783 at 409f4368a4: three notes (nine, five, degrees two and three) with ValuesOfTwoStrands.lean: carried together by session_01EucfRoDDZKZe7AcLxLm1US. NOT YET: #23059 (one sentence), #23060 (four small corrections; D^6 depends on the first corner, recomputed by the checker). Option 2 ("the action stays") confirmed to the checker from quartic-canonical-action-proposal.md line 202.
+
+## 2027-01-03, about 09:50 UTC by these headings, swarm manager #2
+
+CARRY: #23065 open (cbc1c3c98c, two notes); asked to add the third from 409f4368a4. NEXT: session_01EucfRnEmnZw1188mv9C5Em, why the closings vanish (lead: observed = joints closed, unobserved = open; one number or two for the determinants through L). session_01EucfRm6QEdDzqJjxFoTDu5, why the step nine to ten is one quantum (lead: the tenth strand is the first that does not fit a surface of genus 4; parity of the discs speaks against it).
