@@ -1011,3 +1011,8 @@ CONDITIONS ON THE FIELD OF LIGHT: draft #22980 at ed47f2e7a2 (session_01EucfRm6Q
 Corrected heads for the last difference: #22969 ab5853e759, #22972 e78f3e7eef. #22982 (remark, owner card) at 4c672973f0 with the second reader, draft until PASS.
 
 _2027-01-02T17:08:33Z_ — #22969 and #22972 corrected after the second reading. New draft #22980, waits for a second reader: which natural condition on the field is missing. None follows from S0-S2; the closest to 'bound' is a clock condition (a face that carries X costs f inverse turns of X, one f for all strands); two conditions are needed, strength and length. def:photon is not tied to a line; the phase operator of a line is, and says nothing about the strength. Nothing adopted. Conjecture stays open.
+
+## 2027-01-02, about 21:55Z, swarm manager #2
+
+LANDED: #22972 (least action and pairs of strands, Lean) at e78f3e7eef, merge b475bcf77f, preflight green. #22969 (torus knots and folding) at ab5853e759, checker PASS on the whole request; no preflight applies (only docs/audits and computations/probes).
+#22980 (conditions on the field of light) at ed47f2e7a2: main answer stands, three corrections: (1) electric and dual alike works only for lines and fixes alpha = 1/2 at one edge whatever q is; (2) the clock condition contradicts "no own term"; (3) for V and W the clock gives the cost only. No owner card before the corrected head.
