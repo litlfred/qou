@@ -744,3 +744,8 @@ QUESTIONS A to G answered (#22905 head c6feb844d8, second reader reads): the ord
 ## 2027-01-02, about 19:45Z, swarm manager #2
 
 LANDED: #22919 (three notes on averages of a crossing, from #22783) at d12c027abe; PASS by checker and second reader; the older flavour audit stays in draft #22783. #22905 (lengths, network): second reader NOT YET at c6feb844d8, five sentences; main ones: "no network law fixes the scale" claims more than the Lean proves (duality is an exception), and one functional of the book needs contact dimension 5, where the coefficient does carry a length. Cut 10 is #22920 (head b90b680b64), with the second reader.
+
+## 2027-01-02, about 19:55Z, swarm manager #2
+
+OWNER: "what torus knot opeartors are active...". Answer in chat, NOT independently read: fibre genus <= 4 gives six knots and eight links; genus 4 has T(2,9), T(2,10), T(3,5), T(3,6) with 9, 10, 10, 12 crossings. Full turns T(n,nk) are scalars per irreducible and act between unlike strands; the knots need identical strands; on L every one is a power of u. So 9 and 10 need "knots only" beside N76. Pages disagree on the role of T(3,5). Check, note and Lean: session_01EucfRnEmnZw1188mv9C5Em.
+Cut 10 (#22920 at b90b680b64): second reader NOT YET, small text repairs. For the open question on the dark sector: more pages give it no matter, and koszul-uv-cutoff-and-all-six-unwanted-terms counts that way and gets +28 or +34, not 0.
