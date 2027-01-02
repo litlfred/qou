@@ -803,3 +803,7 @@ Cut 9 (theorem twisted-koszul-and-parametric-width-pullback, options split / mov
 
 TORUS KNOT OPERATORS: note, Lean and script in draft #22783 at a319d7f38b, with the second reader; then a request of its own (three files and one import line). Result: nothing derives q[9][10]. Four members of genus 4 (Lean). [9], [10] need the chosen place t = -q^2; the crossing's own place is q^2. Symmetric weights on the graphs of Bring's surface are excluded (tree number divisible by 4, Lean). My claim "cannot act between unlike bodies" was too strong: sigma^9 maps X tensor Y to Y tensor X. The 66 sums have 46 determinants, so 90 is weak evidence. Pages disagree on T(3,5) (section 6, draft corrections in section 7). AFTER the reading: one owner card, (a) the draft corrections, (b) T(3,5) as vertex of beta decay or of gg to c cbar.
 #22929 (at most two strands) at 75e403be04, with the checker.
+
+## 2027-01-02, about 22:05Z, swarm manager #2
+
+LANDED: #22905 (where a length enters; network with edge lengths; NetworkScale.lean) at 3b47c42272, second reader PASS, preflight green. #22926 (surface): NOT YET; p_1 from S1, p_2 and p_3 chosen, two free parameters and determinant 1 all confirmed; correction: on Bring's surface the loops of the line meet 6 times, not once, so in whole loops the start is 4.5 or 9.2 and the bound at most about 28, still excluded; the unit of charge is a premise; one direction can be large on a thin surface.
