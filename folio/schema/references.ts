@@ -5287,6 +5287,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "migdal1959" },
   { id: "miller-nefkens-slaus1990" },
   { id: "milnor1962-duality-torsion" },
+  { id: "e-lei-li2013" },
   { id: "maccormick-audi2014" },
   { id: "lattimer1991" },
   { id: "lep-ewg2006" },

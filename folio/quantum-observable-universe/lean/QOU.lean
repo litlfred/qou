@@ -2126,6 +2126,10 @@ import QOU.Transcendental.Bridges.Periods.Rogers
 import QOU.Transcendental.Bridges.Periods.Rogers.FiveTerm
 import QOU.Transcendental.Bridges.Periods.Rogers.Reflection
 import QOU.Transcendental.Bridges.Periods.Rogers.ZetaTwo
+import QOU.Transcendental.DehnSurgery.FramedLink
+import QOU.Transcendental.DehnSurgery.Regluing
+import QOU.Transcendental.DehnSurgery.Twist
+import QOU.Transcendental.DehnSurgery.TwistModel
 import QOU.Transcendental.MathlibExt.KillingRigidity.EqZeroOfNormFderivLe
 import QOU.Transcendental.MathlibExt.KillingRigidity.ExistsLowerBound
 import QOU.Transcendental.MathlibExt.KillingRigidity.NormLeOfSymm
