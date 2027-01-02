@@ -57,7 +57,7 @@ S holds the masses. It needs the mass ratios, so it is an input here. Light quar
 
 1/alpha(λ_e) = (2/(3π)) (8 ln Λ − S).
 - Premise: the leading logarithm is enough. A constant beside it is a question of what l₀ means exactly, and it moves Λ by a factor.
-- *In variant S it is excluded.* The photon is a mixture, and the weak part starts at 0 too. Above the weak scale it changes by −19/(12π) per unit of ln(length), since W carries weak charge itself. So it would become negative (Lean, `no_own_term_excluded`, for the sign). K = 0 is possible only if W does not act on itself, or for the hypercharge part alone.
+- *In variant S it is excluded.* The photon is a mixture, and the weak part starts at 0 too. Above the weak scale it changes by −19/(12π) per unit of ln(length), since W carries weak charge itself. So it would become negative (Lean, `no_own_term_excluded`, for the sign). K = 0 is possible only if W does not act on itself, or for the hypercharge part alone. This holds at leading order and for a start above the weak scale.
 
 **(iii) A fixed point of the running.**
 - At leading order the change of alpha is −b alpha² with b > 0. Only alpha = 0 is fixed. b = 0 would need matter in which the parts cancel. The matter of the Standard Model does not do that: 16/(3π) in variant F and 11/(6π) in variant S.
@@ -108,7 +108,7 @@ Measured: 1/alpha = 137.036 at long distance. S = 48.3 with the light quark mass
 | f = 1 at every length | **refuted** by the running itself, as long as charged matter still contributes |
 | f = 1 at long distance | **refuted** by the measured value |
 | f = 1 at the short end | open, needs an added premise **and** Λ. Every 1/alpha below the one at the short end is out of reach, every 1/alpha above it can be fitted |
-| K = 0 at the short end | excluded with the full Standard Model; open for charged fermions alone, needs Λ |
+| K = 0 at the short end | excluded with the full Standard Model (leading order, start above the weak scale); open for charged fermions alone, needs Λ |
 | A fixed point | gives alpha = 0 only, to the orders treated |
 
 **Option R does not give alpha.** It exchanges one missing number, f, for another, Λ. It becomes a prediction only if the book gets a page that fixes the spacing of its lattice in units of the electron's length.

@@ -42,7 +42,7 @@ With a = n − 1 this gives exactly
 r_n = a₀ 𝒟² = a₀ (1 + 2k), where T = q^k on level n
 
 (Lean, `radius_is_clock_square`). One unit of k adds 2a₀ to the radius.
-- The identity is exact algebra. That the label of the clock is the level of the atom is item 2, and that is open.
+- The identity is exact algebra. As a statement about the atom it holds under items 1 and 2, both open: without item 1 there is no balance and so no radius. Item 2 names the full-twist exponent 4C + 1 and not the clock; it becomes the clock's square through K = 4C on the same label a = n − 1.
 - k = (n² − 1)/2 is a whole number only for odd n. For n = 2 it is 3/2, so "length per tick" needs half steps.
 - a₀ is a common factor and drops out of every ratio r_n/r_1. So **the clock cannot say anything about alpha here.**
 - The radii 1, 4, 9, … are not a geometric sequence (Lean, `radii_not_geometric`). So the orbits do not lie on one spiral with equal turns between them. The spiral is in T and not in r.
@@ -66,9 +66,9 @@ As P names no length, it also meets the obstacle of the note before: as long as 
 
 | Question | Answer |
 |---|---|
-| Can the idea be seen in Bohr's atom? | **yes**: alpha is the electron's speed in units of light, and n² is the square of the clock generator, under item 2 |
+| Can the idea be seen in Bohr's atom? | **yes**: alpha is the electron's speed in units of light, and n² is the square of the clock generator, under item 2. For the radii n² a₀, items 1 and 2 are needed; both are open |
 | Does Bohr's atom fix alpha? | **no**, it holds for every alpha |
-| Is there a q-spiral in the radii? | **no** |
+| Is there a q-spiral in the radii? (radii under items 1 and 2) | **no** |
 | Does a page give the time of one turn? | **no** |
 
 **What would help:** a page that gives the Bohr radius, or the time of one meeting, without using alpha.
