@@ -27,19 +27,19 @@ Known or expected before the checks: the manager's order 18 in homology; by hand
 
 **Selected, not derived. But nine strands now have a place in the geometry of Bring's surface.**
 
-Bring's surface has 20 shortest closed curves. Two of them that meet span a torus with one hole. The book already uses this torus (`rem:bring-systole-torus-skein`). Its braid group has **three** strands, as the photon of the book. The longest chain of shortest curves has **eight** curves, and its braid group has **nine** strands. No chain has nine curves. So "three in a chart, nine on the whole" comes from one rule, and no hole has to be put in:
+Bring's surface has 20 shortest closed curves. Two of them that meet span a torus with one hole. The book already uses this torus (`rem:bring-systole-torus-skein`). Its braid group has **three** strands, as the photon of the book. The longest chain of shortest curves has **eight** curves, and its braid group has **nine** strands. No chain has nine curves. So nine is the largest number of strands that shortest curves give, and no hole has to be put in:
 
 > n = 1 + the number of curves in a longest chain of shortest curves of the piece.
 
-*Honest label:* I found this rule after the rules of section 1, and after nine was known as the target. It is a rule that fits, and not a prediction.
+*Honest label:* I found this rule after the rules of section 1, and after nine was known as the target. It is a rule that fits, and not a prediction. For the chart it says almost nothing: the chart is *defined* as the piece of two curves that meet. Pieces with k curves and k + 1 strands exist for every k from 2 to 8. So the content is only that **nine is the largest** (second reader).
 
-It is not a derivation of the coupling. The twists of the surface do not carry the free parameter q, the chain is not symmetric under S_5, and the factor q and the choice of the entry remain.
+It is not a derivation of the coupling. On the homology of the surface the twists have q² = −1, and a free q needs an added datum, the chain is not symmetric under S_5, and the factor q and the choice of the entry remain.
 
 | Rule | Result |
 |---|---|
 | E1, a page ties them | holds for the chart, as a reading of the book that it calls a choice; fails for nine strands |
-| E2, one rule gives 3 and 9 | holds, for one hole and for shortest curves |
-| E3, the photon's relation with q free | **fails** in homology: q² = −1 |
+| E2, one rule gives 3 and 9 | holds for the whole; for the chart by its definition |
+| E3, the photon's relation with q free | fails on the homology of the surface, q² = −1; holds on the disc with nine points, with an added datum |
 | E4, true in genus 1 and in genus 4 | **fails** |
 | E5, one rule gives both surfaces | holds as part and whole; fails for the formula g_N |
 | E6, trace, entry and q from one source | fails |
@@ -48,7 +48,7 @@ It is not a derivation of the coupling. The twists of the surface do not carry t
 
 ## 3. The curves (E2)
 
-Exact, script `computations/probes/ribbon_genus_four/systole_chain.py`. The number 20 and the length are known in the corpus (`computations/probes/bring_length_spectrum`). That shortest curves are simple and that two of them meet at most once is cited (Farb and Margalit, *A Primer on Mapping Class Groups*, from memory). With it the intersection numbers follow from homology.
+Exact, script `computations/probes/ribbon_genus_four/systole_chain.py`. The number 20 and the length are known in the corpus (`computations/probes/bring_length_spectrum`). That shortest curves are simple and that two of them meet at most once is cited (Farb and Margalit, *A Primer on Mapping Class Groups*, from memory). With it the intersection numbers follow from homology. The second reader recounted all numbers below without homology and without the citation, from the crossings of the axes in the hyperbolic plane (decimal numbers), and found the same. So for these curves "at most once" is checked.
 
 - **No metric is needed to name them.** They are the zigzag walks of the tiling {5,4}: turn left and right in turn, six edges (Petrie polygons). There are two for each pair of the five letters of S_5. Two curves meet only if their pairs share exactly one letter, and then each curve of one pair meets exactly one of the other. "Shortest" is a statement over the real numbers, "zigzag" is not. That the two agree is exact (same group elements).
 - Each shortest curve meets six others, once each. S_5 moves any one to any other.
@@ -79,6 +79,8 @@ Exact, script `computations/probes/ribbon_genus_four/systole_chain.py`. The numb
 
 *E3, the parameter q.* A twist acts on homology as 1 + n with n² = 0. If a multiple of it satisfies the photon's relation (s − q)(s + 1/q) = 0, then q² = −1 (**Lean** `twist_forces_root`). There [4] = 0 and [10] = 0 (`four_vanishes`, `ten_vanishes`), and 1/([3][4]) and 1/([9][10]) have no value. So the surface gives the braid group of nine strands but not its parameter. To put the photon's q on it is a choice, in genus 1 as well.
 
+*Where q is free* (second reader, from memory, standard). Divide the piece by the involution of its double cover. What is left is a disc with nine marked points. Give each point a phase t: a loop round it multiplies by t. The homology with this coefficient is the Burau representation. Its letters have the two eigenvalues 1 and −t, so the photon's relation holds up to a scale, with q² = t and **q free**. The homology of the surface is the case t = −1, which explains q² = −1. So q would be the phase round a branch point. This phase is an added datum. And it is one representation of the nine strands, not their whole algebra.
+
 *E4, the symmetries.* In genus 1 the two twists of the chain generate all symmetries of the torus with one hole (cited). In genus 4 the eight twists do not: modulo 2 they give a group of 9! = 362880 elements, and all symmetries give 47377612800. All 20 shortest curves together give more than the chain. They keep one quadratic form modulo 2, with 136 zeros. The set of 20 is symmetric under S_5, but its algebra is not the one of nine strands, and the entry 1/([n][n+1]) is not defined for it.
 
 *The double cover.* Nine strands are the branch points of a double cover, with the hole as the tenth. Its involution commutes with all twists of the chain. It is not in S_5, since it acts as −1 on homology, and in S_5 only the identity commutes with everything (**Lean** `five_letters_no_center`). So it is a cover of the bare surface and not of Bring's curve. The price: each of the 1320 chains breaks S_5 completely.
@@ -96,17 +98,18 @@ Every exponent is a multiple of 4, and a winding of −6 multiplies it by a whol
 
 ## 6. Choices that remain
 
-1. The surface has genus 4. (The other session.)
+1. The surface is Bring's surface with its tiling {5,4} (or its metric), and not only "genus 4". Another surface of genus 4 has other shortest curves. (The genus: the other session.)
 2. The photon's strands come from the shortest curves (the zigzags).
 3. One takes a longest chain of them.
-4. The coupling is read on the whole and not in the chart. In the chart it would be 1/([3][4]).
-5. The photon's q is put on the twists. Homology has q² = −1.
+4. The coupling is read on the largest piece and not on the smallest, the chart. In the chart it would be 1/([3][4]).
+5. The photon's q is put on the twists, for example as the phase round a branch point. The homology of the surface has q² = −1.
 6. The loop trace and the basis of diagrams.
 7. The entry between "nothing" and "each neighbour once".
 8. The factor q.
 9. The result is the coupling.
+10. `def:photon` lives on three strands, with its weights. Which element is the photon on nine strands is open. The entry does not need it. But then it is an entry of the trace form on nine strands, and not of the photon.
 
-Before there were ten. What is no longer needed: a knot with the genus of the surface, positive braids, strand number equal to degree, and a separate reason for the *product*. [9][10] is now one entry. Three are new: 2, 3 and 4. So the count is nine against ten. Which chain one takes is a further choice for the operator, but not for the number.
+Before there were ten. What is no longer needed: a knot with the genus of the surface, positive braids, strand number equal to degree, and a separate reason for the *product*. [9][10] is now one entry. Four are new: 2, 3, 4 and 10. So the count is ten, as before. What has changed is their kind, and not their number. Which chain one takes is a further choice for the operator, but not for the number.
 
 *For general strands:* g_N and n = 2g_N + 1 give [2g+1][2g+2]. That is the product of the two crossing numbers of section 3 in the note before, for every datum with degrees 2 and 3. Whether the shortest curves give a chain of 2g curves for other N is not checked.
 
