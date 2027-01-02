@@ -272,6 +272,8 @@ def main():
         "assertions": [{"name": n, "passed": bool(p)} for n, p in checks],
         "allPassed": all(p for _, p in checks),
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor="proton")
     out = Path(__file__).with_name("he4-bond-both-nucleons.witness.json")
     atomic_write_json(out, w, indent=1, ensure_ascii=True)
     print(f"  witness -> {out}")

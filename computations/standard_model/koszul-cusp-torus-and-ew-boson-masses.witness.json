@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T17:44:11.858369+00:00",
-  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "computedAt": "2027-01-02T15:45:37.625356+00:00",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 20,
   "computation": "koszul-cusp-torus-and-ew-boson-masses",
   "scriptFile": "koszul_cusp_torus_and_ew_boson_masses_probe.py",
   "scriptHash": "d21361434ee4",
-  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "scriptCommitSha": "61a91ec3e810b2243fce0a9e8f59d8d25ac31075",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,

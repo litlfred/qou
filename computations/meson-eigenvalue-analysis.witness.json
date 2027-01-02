@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T22:17:31.351320+00:00",
-  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "computedAt": "2027-01-02T16:04:26.307729+00:00",
+  "commitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
   "assertions": [
     {
       "name": "trace_ratio_computed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 9,
   "computation": "meson-eigenvalue-analysis",
   "scriptFile": "meson_eigenvalue_analysis.py",
   "scriptHash": "f9e686217a46",
-  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
