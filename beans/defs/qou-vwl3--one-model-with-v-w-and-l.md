@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:20:47Z
+updated_at: 2027-01-02T12:39:42Z
 parent: qou-x2v3
 ---
 
@@ -591,3 +591,5 @@ Owner: "keep pushing.  lean prove all you can and merge when green and ready". L
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 16 (#22803, 49d117025b0). Coupling note corrected: no long-range exchange from the full twisted Dirac (contact term; gauge invariance needs B = 0, else a photon mass), so no FSC from it; only the twist weight cancels. Clock note §5: Lean ExteriorChargeTrace B = 2^(N-2)(sum c^2 + (sum c)^2); the ratio de/(d+e) is arithmetic only, its premises open. The force gap is located (phase-or-force, strand-forces-scope, sm-qed-exchange). A tie of the L-holonomy to the meeting scalar needs Wick and gives a Chern-Simons-type level, no 1/r; the curvature coefficient stays free.
+
+_2027-01-02T12:39:42Z_ — 2027-01-02: draft #22870 binds V and W to the line L in S1 (owner decision relayed by the swarm manager). Lean QOU/StandardModel/BoundToLine.lean: bound_scales, three_bound, bound_of_one_scale, exists_bound_model. Waits for the checker and the owner's wording card. List of pages that must follow is in the PR body. The work item stays open.
