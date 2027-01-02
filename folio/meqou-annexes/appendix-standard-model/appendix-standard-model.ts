@@ -42,6 +42,8 @@ export default chapter({
       blocks: [
         "sm-truncation-intro",
         "sm-colour-stabilizer-action",
+        "sm-colour-stabilizer-action-proof",
+        "sm-colour-strand-module",
         "sm-colour-triplet-identification",
         "su5-hypercharge-n3-gate",
         "neutral-lepton-fixes-charges",

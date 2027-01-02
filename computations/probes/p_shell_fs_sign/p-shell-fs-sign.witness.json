@@ -50,9 +50,12 @@
   "comparison_data": "NIST ASD (SRD 78) C I and O I 2p ground-term levels; comparison only",
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: exact symbolic rational spin-orbit matrix elements on p^n shells",
-  "engine": "python",
-  "computedAt": "2027-01-01T23:58:43.329121+00:00",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T10:10:36.121810+00:00",
   "scriptFile": "p_shell_fs_sign_probe.py",
-  "scriptHash": "9bda14910ee9",
-  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+  "scriptHash": "1a0bba0f906b",
+  "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+  "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

@@ -38,6 +38,7 @@
     "water-latent-heat",
     "empirical-comparison"
   ],
+  "leanRef": "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
   "text": "core-valence-koszul-hybridization-and-bond-angles-comparison.md",
   "provenance": "authored"
 }
