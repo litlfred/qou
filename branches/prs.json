@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:13:39Z",
- "generatedBy": "preview-index.yml run 53221166883",
+ "generatedAt": "2027-01-02T00:20:16Z",
+ "generatedBy": "preview-index.yml run 53221941737",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,6 +65,32 @@
  },
  "prs": [
   {
+   "number": 22711,
+   "title": "W/Z twist reading free, both readings shown (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "25cee12f7a0c1a67570949b932df56acecbb78c2",
+   "branch": "claude/wz-reading-free-show-both-2027-01-01",
+   "updatedAt": "2027-01-02T00:18:07Z",
+   "createdAt": "2027-01-02T00:10:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20580,
+   "title": "Pieri photon shift as a spin \u00b11/2 rule",
+   "stage": "ready",
+   "labels": [],
+   "head": "11405f1a8bc4f1c64a6a37ddc9868a9600d105a6",
+   "branch": "claude/pieri-spin-rule-20261227",
+   "updatedAt": "2027-01-02T00:16:27Z",
+   "createdAt": "2026-12-27T11:14:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
    "stage": "ready",
@@ -107,24 +133,6 @@
    }
   },
   {
-   "number": 20580,
-   "title": "Pieri photon shift as a spin \u00b11/2 rule",
-   "stage": "ready",
-   "labels": [],
-   "head": "6573731c92b45214657c670d68b594fbdb075055",
-   "branch": "claude/pieri-spin-rule-20261227",
-   "updatedAt": "2027-01-02T00:11:50Z",
-   "createdAt": "2026-12-27T11:14:14Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20351,
    "title": "Nucleon colour tower: colour-k Jones in Lean, degree laws for k = 1, 2",
    "stage": "ready",
@@ -159,20 +167,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
-  },
-  {
-   "number": 22711,
-   "title": "W/Z twist reading free, both readings shown (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "c1e04f00c23a358a61a921ad90839ffedbcca92a",
-   "branch": "claude/wz-reading-free-show-both-2027-01-01",
-   "updatedAt": "2027-01-02T00:10:47Z",
-   "createdAt": "2027-01-02T00:10:41Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 19480,
@@ -1621,27 +1615,6 @@
    "createdAt": "2026-12-26T14:36:53Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19863,
-   "title": "Audit: the permutation factor of F_Bor is not forced",
-   "stage": "ready",
-   "labels": [],
-   "head": "684155bd5d9f1ba1abd758c574616d246a0da860",
-   "branch": "claude/proton-permutation-factor",
-   "updatedAt": "2026-12-26T12:34:35Z",
-   "createdAt": "2026-12-26T12:34:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
