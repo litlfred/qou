@@ -25,3 +25,50 @@ complement, and the closure of the electron word σ₀σ₁σ₀ (a Hopf-link cl
 Whitehead: one regular ideal octahedron, N = 6, and its cusp cells are squares, not triangles.
 Borromean: two regular ideal octahedra, N = 12. 5₂: three tetrahedra, N = 12. The electron closure has no
 hyperbolic structure, so the rule gives nothing for it.
+
+## 2. Results (computed after §1 was committed in 445de92164d)
+
+Computed with SnapPy 3.3.2 (canonize, canonical_retriangulation, cusp_areas); the numbers are data and
+enter no proof.
+
+| manifold | canonical cells | N (cusp cells) | cusp cells are | maximal cusp area / (√3/4) | rule C gives |
+|---|---|---|---|---|---|
+| 4₁ | 2 regular ideal tetrahedra | 8 | triangles | 8 exactly (area 2√3) | [9][10] |
+| 5₂ | 4 ideal tetrahedra | 16 | triangles | 9.115 | [17][18] |
+| Whitehead link | 1 regular ideal octahedron | 6 | squares | 13.86 (2 cusps; maximal cusps not unique) | [7][8] |
+| Borromean rings | 2 regular ideal octahedra | 12 | squares | 27.71 (3 cusps; not unique) | [13][14] |
+| electron closure σ₀σ₁σ₀ | not hyperbolic | — | — | — | nothing |
+
+My prediction for 5₂ (3 tetrahedra) was wrong: its canonical decomposition has 4.
+
+## 3. The five objections
+
+1. **Invariance.** The count 8 is attached to the canonical decomposition, which is an invariant of M
+   (Epstein–Penner), so "8" is well defined; for 4₁ it also equals the maximal cusp area over √3/4. But it is
+   an invariant of the cell structure, not of the Stokes integral, whose value does not depend on any
+   decomposition. The area variant C′ is an integer only for 4₁ in the table, so it is not a rule that
+   extends. Neither follows from a rule in the model: the model has no step that picks the canonical
+   decomposition.
+2. **One V per cell, symmetrised.** The cusp torus of 4₁ has 8 triangles, 12 edges and 4 vertices. Putting a
+   strand on each 2-cell gives 8; on each edge 12 ([13][14]); on each vertex 4 ([5][6]). Choosing 2-cells is a
+   free choice. Symmetrising (the degree-8 part of Vac(V), dimension 9, q-dimension [9]) rather than taking
+   V^{⊗8} (dimension 256) is a second free choice. With both, [9] = q-dim Sym⁸V and [10] = q-dim Sym⁹V is
+   correct representation theory.
+3. **Universality.** The rule gives a different answer for every manifold (table) and nothing for the
+   electron, whose closure is not hyperbolic. A coupling that is the same for every charged particle would
+   need the figure-eight complement to be singled out for all of them; in the book it enters through the
+   muon mass. That is a selection.
+4. **Numerator.** The cusp holonomy of 4₁ is geometric: meridian and longitude translations with cusp shape
+   2√3 i. It gives no power of q without a further choice of representation and framing; the ribbon twist of
+   Sym⁸V is a power of q, but which object and which framing to use is not fixed by the rule. Not derived.
+5. **Control.** Stated above: the same rule gives [7][8] for the Whitehead link, [13][14] for the
+   Borromean rings and [17][18] for 5₂, and its cusp cells there are squares or different in number.
+
+## 4. Verdict
+
+**Selected, not derived.** Rule C singles out 8 for the figure-eight complement, invariantly (canonical
+decomposition; maximal cusp area 2√3 = 8 · √3/4). Getting [9] and [10] from that 8 needs two free choices
+(strands on 2-cells; the symmetric power), and applying it to the fine-structure constant needs the
+figure-eight complement to be chosen for every charged particle. The numerator is not produced. Nothing
+here is a Lean theorem: the counts are SnapPy data and standard facts about the canonical decompositions
+(Thurston's notes for the octahedral examples).
