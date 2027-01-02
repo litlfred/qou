@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:37:39Z",
- "generatedBy": "preview-index.yml run 53279299668",
+ "generatedAt": "2027-01-02T09:40:33Z",
+ "generatedBy": "preview-index.yml run 53279418721",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,70 @@
  },
  "prs": [
   {
+   "number": 22780,
+   "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "6f5a3f81cdeef13eb4c5d8042c6fbb399cce30b9",
+   "branch": "claude/bond-largest-group-page-2027-01-02",
+   "updatedAt": "2027-01-02T09:40:17Z",
+   "createdAt": "2027-01-02T09:40:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e64725e45dc89aec9615765da3fcef33dfdc688b",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T09:40:17Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22772,
    "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
    "stage": "draft",
    "labels": [],
-   "head": "d1e6f800ee7d04f54f2fe3df7734012b3a084aba",
+   "head": "ad9118e6c42ca111a1fcd062e2a8006db99ca835",
    "branch": "claude/move-primality-and-decay-phase-2027-01-02",
-   "updatedAt": "2027-01-02T09:36:54Z",
+   "updatedAt": "2027-01-02T09:40:03Z",
    "createdAt": "2027-01-02T09:21:08Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
+  },
+  {
+   "number": 22779,
+   "title": "Audit: a nucleon's colour Hamiltonian is central (row 19)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e7c784f431f4b8155c8e0481699eb6f4bbe98354",
+   "branch": "claude/nucleon-colour-central-2027-01-02",
+   "updatedAt": "2027-01-02T09:39:52Z",
+   "createdAt": "2027-01-02T09:39:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22778,
+   "title": "Six paper pages: skeins of the annulus, the oriented skein category, the Ariki\u2013Koike algebra",
+   "stage": "ready",
+   "labels": [],
+   "head": "8e3e6fe58b8ad7d9e3a66db079588034f4382c24",
+   "branch": "claude/braids-knots-kg-backfill-2-2027-01-02",
+   "updatedAt": "2027-01-02T09:37:34Z",
+   "createdAt": "2027-01-02T09:37:34Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22759,
@@ -102,18 +153,6 @@
    "thread": {}
   },
   {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring does not give [9]_q and [10]_q (no-go, Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "eb1475d5cfa5fbdb5807ae741ee03d0e265de0b7",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:34:51Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22775,
    "title": "Nuclear: three choices become definitions, three rows Selected",
    "stage": "ready",
@@ -127,18 +166,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 22769,
-   "title": "Quartet cell: its size follows once a complete quartet is read closed",
-   "stage": "ready",
-   "labels": [],
-   "head": "ff808986979e6da937393cabfeb3eddf3ebdfec5",
-   "branch": "claude/quartet-cell-page-2027-01-02",
-   "updatedAt": "2027-01-02T09:33:54Z",
-   "createdAt": "2027-01-02T09:20:28Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22766,
