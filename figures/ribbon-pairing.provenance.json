@@ -23,22 +23,9 @@
   "title": "The Frobenius pairing is a cap",
   "generator": {
     "kind": "simulator",
-    "ref": "sim:tetra-ribbons",
-    "title": "Braids as ribbons on tetrahedra",
-    "path": "simulators/tetra_ribbons.html",
-    "commit": "324e283f18b7f6370901742076227cc0edde8d35",
-    "uncommittedChanges": [],
-    "files": {
-      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
-      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
-      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
-      "simulators/lib/qou-theme.js": "3ab81199c69f7cdd07f635935a3af22bcec0e2c8c35a3ae22543c043fb8fbedc",
-      "simulators/lib/qou-ui.css": "aaae92999b01f75e77599991e3d658436b82b278ce154255417548bf73f516c9",
-      "simulators/lib/tetra-ribbons-cards.js": "7c109b85fca7b208fea2cd76dff5e4705a455ccbea483ce30c399ff73c871467",
-      "simulators/lib/tetra-ribbons.js": "c2691c32f182e006ebf0657eab7dd4ac5b004d6dbb37dbf2e2426fea39391b6e",
-      "simulators/tetra_ribbons.html": "ae83efca98de76f561fb2dd317860a2c191c6166d39f7fdc7b9072b914ca58ef"
-    },
-    "engine": "JavaScript in the page (words and signs exact, coordinates floating point)"
+    "ref": "sim:braid-ribbons",
+    "title": "Braids as woven ribbons",
+    "path": "simulators/braid_ribbons.html"
   },
   "view": "pairing",
   "params": {
@@ -55,12 +42,6 @@
   "empiricalInputs": false,
   "output": {
     "path": "figures/ribbon-pairing.svg",
-    "mime": "image/svg+xml",
-    "pdf": "figures/ribbon-pairing.pdf",
-    "sha256": "e477c1cc84e81bd822c72769abb1eb2c5c52daf99fcb7032ab3a7740182c46fd"
-  },
-  "sceneUrl": "simulators/tetra_ribbons.html?card=pairing",
-  "generatedAt": "2027-01-01T22:56:14Z",
-  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
-  "generatedWith": "Generated with: Braids as ribbons on tetrahedra (sim:tetra-ribbons), view pairing, card = pairing; simulators/tetra_ribbons.html at 324e283 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 e477c1cc84e8; 2027-01-01."
+    "mime": "image/svg+xml"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "convention": "word left to right = bottom to top; in sigma_i the strand from lower left to upper right is in front (as figures/braid-closures)",
-  "fold_rule": "slot and orientation of a tetrahedron give the letter (QOU.BraidsAndKnots.QTetFoldRibbon.ruleQ_letter); neighbours share an edge in space exactly when signs differ",
+  "lines": "light lines along a ribbon = degree of its strand: V 2, W 3, L 1, quark 3 + 2",
   "figures": {
     "crossing": {
       "block": "meqou-foundations:def:braid-group",
@@ -31,6 +31,42 @@
           2,
           1,
           2
+        ]
+      ]
+    },
+    "hexagon": {
+      "block": "meqou-foundations:def:rigid-monoidal-category",
+      "source": "folio/meqou-foundations/quantum-universes/rigid-monoidal-category.ts",
+      "words": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    "full-twist": {
+      "block": "meqou-foundations:lem:full-turn-reversal",
+      "source": "folio/meqou-foundations/quantum-observable-universes/full-turn-reversal.ts",
+      "words": [
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
         ]
       ]
     },
@@ -80,26 +116,6 @@
       "block": "meqou-geometry-and-mass:prop:discrete-energy-circulation",
       "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-energy-circulation.ts",
       "words": []
-    },
-    "stokes-crossings": {
-      "block": "meqou-foundations:rem:yekutieli-stokes",
-      "source": "folio/meqou-foundations/quantum-observable-universes/yekutieli-stokes-remark.ts",
-      "words": [
-        [
-          1,
-          2,
-          2,
-          1
-        ],
-        [
-          1,
-          2,
-          2,
-          -1,
-          1,
-          1
-        ]
-      ]
     },
     "dirac-braiding": {
       "block": "meqou-foundations:prop:braiding-dirac-twist-defect",

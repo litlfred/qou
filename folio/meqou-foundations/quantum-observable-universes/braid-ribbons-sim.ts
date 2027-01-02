@@ -1,15 +1,14 @@
 import { simulator } from "../../schema/builders";
 
 /**
- * The braids, operators and particles of the book drawn one way: a crossing is
- * one regular tetrahedron and its ribbons are the middle thirds of the faces;
- * no crossing, no tetrahedron. One named view for each figure fig:ribbon-*.
- * Checker: computations/figures/tetra_ribbons/check.mjs. Bean qou-brv1.
+ * The braids, operators and particles of the book drawn one way: woven ribbons whose
+ * light lines count the degree of the strand. One named view for each figure fig:ribbon-*.
+ * Checker: computations/figures/braid_ribbons/check.mjs. Bean qou-brv1.
  */
 export default simulator({
-  label: "sim:tetra-ribbons",
-  title: "Braids as ribbons on tetrahedra",
-  html: "simulators/tetra_ribbons.html",
+  label: "sim:braid-ribbons",
+  title: "Braids as woven ribbons",
+  html: "simulators/braid_ribbons.html",
   uses: ["def:braid-group"],
   tags: ["braid-group", "ribbon", "tetrahedron", "simulation"],
   defaultView: { name: "default", title: "A crossing and its inverse", params: { card: "crossing" } },
@@ -17,13 +16,14 @@ export default simulator({
     { name: "crossing", title: "A crossing and its inverse", params: { card: "crossing" } },
     { name: "braid-relation", title: "The braid relation", params: { card: "braid-relation" } },
     { name: "hecke-relation", title: "The Hecke relation", params: { card: "hecke-relation" } },
+    { name: "hexagon", title: "The hexagon axioms", params: { card: "hexagon" } },
+    { name: "full-twist", title: "The full twist of three strands", params: { card: "full-twist" } },
     { name: "time-of-a-pair", title: "The turn of a pair", params: { card: "time-of-a-pair" } },
     { name: "snake", title: "The snake identities", params: { card: "snake" } },
     { name: "cap-and-cup", title: "Cap and cup between strands", params: { card: "cap-and-cup" } },
     { name: "pairing", title: "The Frobenius pairing is a cap", params: { card: "pairing" } },
     { name: "time-by-parts", title: "Stokes for the time difference", params: { card: "time-by-parts" } },
     { name: "discrete-stokes", title: "Stokes: the difference crosses the pairing as its transpose", params: { card: "discrete-stokes" } },
-    { name: "stokes-crossings", title: "Once round two lines is round each in turn", params: { card: "stokes-crossings" } },
     { name: "dirac-braiding", title: "The Dirac operator of a crossing, and its square", params: { card: "dirac-braiding" } },
     { name: "dirac-connection", title: "The Dirac operator of a connection", params: { card: "dirac-connection" } },
     { name: "dirac-twisted", title: "The twist of a connection by a one-form", params: { card: "dirac-twisted" } },
