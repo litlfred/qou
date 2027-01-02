@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:10:17Z",
- "generatedBy": "preview-index.yml run 53220857266",
+ "generatedAt": "2027-01-02T00:13:39Z",
+ "generatedBy": "preview-index.yml run 53221166883",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,21 +65,114 @@
  },
  "prs": [
   {
-   "number": 22710,
-   "title": "Stale Lean Cleanup Train 8: salvage #20351, #20580, #21352, #21393 (KOY \u03b3 = \u03a6 types A\u2013G + 3 Lean modules)",
-   "stage": "merge",
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4e215aca28080ce1e761f935d5c5f04c59b83b4e",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2027-01-02T00:11:52Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "ready",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "ca4637d408e3ed577ca3ee429b13349d6bf119de",
-   "branch": "claude/stale-lean-rescue-train-8-2027-01-01",
-   "updatedAt": "2027-01-02T00:09:18Z",
-   "createdAt": "2027-01-02T00:09:15Z",
+   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2027-01-02T00:11:51Z",
+   "createdAt": "2026-12-28T17:25:17Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   },
+   "preview": "claude-project-thread-5nyo59",
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "ok",
+    "anyFail": false
    }
+  },
+  {
+   "number": 20580,
+   "title": "Pieri photon shift as a spin \u00b11/2 rule",
+   "stage": "ready",
+   "labels": [],
+   "head": "6573731c92b45214657c670d68b594fbdb075055",
+   "branch": "claude/pieri-spin-rule-20261227",
+   "updatedAt": "2027-01-02T00:11:50Z",
+   "createdAt": "2026-12-27T11:14:14Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20351,
+   "title": "Nucleon colour tower: colour-k Jones in Lean, degree laws for k = 1, 2",
+   "stage": "ready",
+   "labels": [],
+   "head": "4d1a1b75d420f8baf29549f38b8a1483f62a3860",
+   "branch": "claude/fill-lean-W17-2026-12-27",
+   "updatedAt": "2027-01-02T00:11:49Z",
+   "createdAt": "2026-12-27T02:27:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22704,
+   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c48afc3747ead58daf40ea118bb520713d540701",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-02T00:11:11Z",
+   "createdAt": "2027-01-01T23:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22711,
+   "title": "W/Z twist reading free, both readings shown (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "c1e04f00c23a358a61a921ad90839ffedbcca92a",
+   "branch": "claude/wz-reading-free-show-both-2027-01-01",
+   "updatedAt": "2027-01-02T00:10:47Z",
+   "createdAt": "2027-01-02T00:10:41Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 19480,
@@ -106,21 +199,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMX2bNnmQy92rXSxYShk2P21"
-   }
-  },
-  {
-   "number": 22704,
-   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9a17bc2eb663d52a3692ceef680874336495ec65",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-02T00:00:59Z",
-   "createdAt": "2027-01-01T23:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
   },
   {
@@ -992,24 +1070,6 @@
    }
   },
   {
-   "number": 21168,
-   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4e215aca28080ce1e761f935d5c5f04c59b83b4e",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-29T09:59:58Z",
-   "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20480,
    "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
    "stage": "ready",
@@ -1330,30 +1390,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2026-12-28T20:52:09Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   },
-   "preview": "claude-project-thread-5nyo59",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -1388,26 +1424,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 21393,
-   "title": "\u03b3 = \u03a6 (Kuniba\u2013Okado\u2013Yamada, Theorem 5) for all types A to G, over a commutative ring",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f7cdcbd60baa5f63dc48ecea0e64d21af1f475c0",
-   "branch": "claude/kuniba-okado-yamada-g2",
-   "updatedAt": "2026-12-28T20:06:06Z",
-   "createdAt": "2026-12-28T20:01:31Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 21390,
@@ -1529,24 +1545,6 @@
    }
   },
   {
-   "number": 20580,
-   "title": "Pieri photon shift as a spin \u00b11/2 rule",
-   "stage": "ready",
-   "labels": [],
-   "head": "6573731c92b45214657c670d68b594fbdb075055",
-   "branch": "claude/pieri-spin-rule-20261227",
-   "updatedAt": "2026-12-27T11:17:16Z",
-   "createdAt": "2026-12-27T11:14:14Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20549,
    "title": "Saddle audit: classify 18 non-saddle hits, clear the red paper gate",
    "stage": "ready",
@@ -1593,27 +1591,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
    },
    "preview": "claude-project-thread-rordpb"
-  },
-  {
-   "number": 20351,
-   "title": "Nucleon colour tower: colour-k Jones in Lean, degree laws for k = 1, 2",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d1a1b75d420f8baf29549f38b8a1483f62a3860",
-   "branch": "claude/fill-lean-W17-2026-12-27",
-   "updatedAt": "2026-12-27T02:27:27Z",
-   "createdAt": "2026-12-27T02:27:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20017,
