@@ -31,13 +31,13 @@
       "value": "1.79175946922805500081247735838070227272299069218300470585537"
     }
   },
-  "commitSha": "ac2c1cd4b4882b1145671a41e9dde3c23cb1c6b8",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "compute": "ew_couplings_substrate_derivation_probe",
-  "computedAt": "2026-12-13T05:54:12.114504+00:00",
+  "computedAt": "2027-01-02T13:45:37.765609+00:00",
   "description": "Systematic candidate-formula search for SM EW parameters (g, g', g/g', v_ratio, scalar/gauge) from substrate (q_0, h_0, \u210f_q, Vol(B_3), Catalan, \u03c0, e, \u03c6). Identifies cleanest empirical matches; generates hypotheses for categorical investigation. NOT a derivation.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "interpretation": "These empirical matches are HYPOTHESES \u2014 clean numerical relations between substrate quantities and SM EW parameters that suggest possible categorical derivations. NONE of these constitute a proof; they generate candidate categorical structures for future investigation. Be cautious of numerology \u2014 many 'clean' matches at the few-% level are coincidental given the small number of substrate quantities and the many ways to combine them.",
   "parameters": {
     "GOLDEN_PHI": "1.61803398874989484820458683436563811772030917980576286213544862270526",
@@ -385,7 +385,7 @@
       }
     ]
   },
-  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
+  "scriptCommitSha": "02dda1456d0af684a4b99d4b2ef1f9df5d578147",
   "scriptFile": "ew_couplings_substrate_derivation_probe.py",
   "scriptHash": "5e3226f789f6",
   "status": "exploratory",

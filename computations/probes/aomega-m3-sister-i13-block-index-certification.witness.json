@@ -4,7 +4,7 @@
   "computation": "aomega-m3-sister-i13-block-index-certification",
   "engine": "python",
   "scriptFile": "aomega_m3_sister_i13_block_index_certification_probe.py",
-  "computedAt": "2026-12-30T11:52:15.317816+00:00",
+  "computedAt": "2027-01-02T13:43:43.982486+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "q0Anchor": "independent",
@@ -85,6 +85,6 @@
     }
   ],
   "scriptHash": "b57073c2dcb1",
-  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
-  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
+  "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd"
 }
