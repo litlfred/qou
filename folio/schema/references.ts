@@ -2380,6 +2380,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
+  { id: "waldhausen1968" },
+  { id: "aschenbrenner-friedl-wilton2015" },
   { id: "gruen2022-symmetric-r-matrix" },
   { id: "garoufalidis-le2011-nahm" },
 
