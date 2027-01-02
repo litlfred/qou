@@ -21,3 +21,18 @@ If A1 or A2 fails the factor is not [rN], and the lead is **refuted as a derivat
 Lead B, Furey's r^2 bilinears of the ladder operators, is **derived** only if the axioms give the q-integer [r^2] and a reason for [r^2 + 1].
 
 No result is compared with the measured coupling.
+
+Two more leads of the owner the same day, rules added before their checks: "phtoon interacting as cap/cup ... is like a lens on the strnads... hence the tangent.... its how we are cmoing in on the
+tetraheda", and "generations = holonomies count?,   degree = | character |?"
+
+Lead C, direction functions: the pair [l][l+1] as the cost of a function of degree l of the direction, with l = 9 the first function that changes sign under all mirrors of a tetrahedron with its mirror image.
+It is **derived** only if:
+
+- **C1.** The axioms or definitions of the book give this figure and no other.
+- **C2.** They give this sign behaviour and no other, in particular for the photon.
+- **C3.** The choice of l holds at generic q and not only at q = 1.
+
+Lead D, generations as holonomies: it is **derived** only if:
+
+- **D1.** An operation of the axioms has order N on the generation object and is seen by leptons too.
+- **D2.** Its step is q^(2r), so that the second factor is [N]_(q^r) and not the number N.
