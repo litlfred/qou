@@ -2,7 +2,7 @@
 
 Bean `qou-flv1`. Owner, 2027-01-02, on two statements about averages inside a confined body: "formalized and in paper?"
 
-**Status.** Both statements are proved in Lean. Text 1 was approved on the owner's card of 2027-01-02 11:06Z ("Yes, add it (Recommended)", with the letter $T$ changed to $f$, since $T$ is the time) and is now the page `prop:averages-inside-a-body`. Text 2 is a proposal; it is not on a page.
+**Status.** Both statements are proved in Lean. Text 1 was approved on the owner's card of 2027-01-02 11:06Z ("Yes, add it (Recommended)", with the letter $T$ changed to $f$, since $T$ is the time) and is now the page `prop:averages-inside-a-body`. Text 2 was approved on the card of 11:16Z ("Yes, add it (Recommended)") and is now the page `rem:averages-of-a-nucleon`.
 
 ## What is new and what the book has
 
