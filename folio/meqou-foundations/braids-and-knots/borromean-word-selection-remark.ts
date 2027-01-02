@@ -6,10 +6,12 @@ export default remark({
   interprets: "thm:borromean-character-fibre",
   uses: [
     "thm:borromean-word-minimal",
+    "prop:neutral-braids-from-borromean",
     "thm:borromean-core-least-action",
     "meqou-standard-model:thm:photon-vertex-least-action",
     "def:f-bor-borromean-observable",
   ],
+  cites: ["kassel2008", "bogopolski-sviridov2008"],
   tags: ["borromean", "selection-rule", "crossing-energy"],
   authorNotes: [
     {

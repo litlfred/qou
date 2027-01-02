@@ -15,7 +15,8 @@
   "title": "Phase and force",
   "uses": [
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
-    "papers/meqou-standard-model/blocks/rem-sm-axioms-account"
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line"
   ],
   "text": "pieces-phase-force.md",
   "provenance": "authored"

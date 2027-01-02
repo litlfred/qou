@@ -67,7 +67,7 @@ theorem wtrace_eq_qtr (x : Hecke K q q⁻¹ m) :
   have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit
     (sq_add_one_ne_zero q hq2).isUnit ν.1
   simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
-  rw [hbr, wenzlWeight, h2, add_comm (q ^ 2) 1]
+  rw [hbr, wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv, h2, add_comm (q ^ 2) 1]
 
 /-- The `ν`-component of the Markov trace, `W_ν · χ_ν(x)`. -/
 noncomputable def wtraceSummand (ν : {ν : YoungDiagram // ν.cells.card = m + 1})

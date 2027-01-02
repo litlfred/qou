@@ -7,7 +7,6 @@ AME2020 is a comparison target only; nothing is chosen or wired."""
 from __future__ import annotations
 
 import json
-import statistics as st
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -16,7 +15,19 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import nuclear_cell_terms as N  # noqa: E402
 import mpmath as mp  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _mean(xs):
+    vals = list(xs)
+    return mp.fsum(vals) / len(vals)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
 
 
 def joint(rule, caps):
@@ -55,10 +66,10 @@ def measured_summary(rows, rules, est, bands):
            "n_unbound_excluded": sum(r["ame"] <= 0 for r in rows)}
     for rule in rules:
         rel = [(r[rule] - r["ame"]) / r["ame"] for r in keep]
-        d = {"median_abs_%": 100 * st.median(abs(x) for x in rel)}
+        d = {"median_abs_%": 100 * _median(abs(x) for x in rel)}
         for lo, hi in bands:
             br = [(r[rule] - r["ame"]) / r["ame"] for r in keep if lo <= r["A"] <= hi]
-            d[f"A{lo}-{hi}_median"] = 100 * st.median(br)
+            d[f"A{lo}-{hi}_median"] = 100 * _median(br)
         out[rule] = d
     return out
 
@@ -79,36 +90,36 @@ def main() -> int:
         for idx in (pp[:z] if z <= len(pp) else pp + npf[: z - len(pp)]):
             is_p[idx] = True
         coul = out["coul_beta_MeV"]
-        rec = {"Z": z, "N": n, "A": a, "ame": float(b), "geo": float(out["b_pred_beta_MeV"])}
+        rec = {"Z": z, "N": n, "A": a, "ame": mp.mpf(b), "geo": mp.mpf(out["b_pred_beta_MeV"])}
         for rule in ("prod", "min"):
-            rec[rule] = float(strong(ev, comp, is_p, rule) - coul)
+            rec[rule] = strong(ev, comp, is_p, rule) - coul
         rows.append(rec)
     bands = [(2, 16), (17, 56), (57, 150), (151, 400)]
     lines = [f"{len(rows)} nuclides (AME2020, A ≥ 2). Relative error = (model − AME)/AME."]
     summ = {}
     for rule in ("geo", "prod", "min"):
         rel = [(r[rule] - r["ame"]) / r["ame"] for r in rows if r["ame"] > 0]
-        s = {"mean_abs_%": 100 * st.mean(abs(x) for x in rel), "median_abs_%": 100 * st.median(abs(x) for x in rel)}
+        s = {"mean_abs_%": 100 * _mean(abs(x) for x in rel), "median_abs_%": 100 * _median(abs(x) for x in rel)}
         for lo, hi in bands:
             br = [(r[rule] - r["ame"]) / r["ame"] for r in rows if lo <= r["A"] <= hi and r["ame"] > 0]
-            s[f"signed_mean_%_A{lo}-{hi}"] = 100 * st.mean(br)
+            s[f"signed_mean_%_A{lo}-{hi}"] = 100 * _mean(br)
         summ[rule] = s
-        lines.append(f"- {rule:4s}: mean |err| {s['mean_abs_%']:.2f} %, median {s['median_abs_%']:.2f} %; "
-                     + "; ".join(f"A {lo}–{hi}: {s[f'signed_mean_%_A{lo}-{hi}']:+.2f} %" for lo, hi in bands))
+        lines.append(f"- {rule:4s}: mean |err| {mp.nstr(s['mean_abs_%'], 4)} %, median {mp.nstr(s['median_abs_%'], 4)} %; "
+                     + "; ".join(f"A {lo}–{hi}: {mp.nstr(s[f'signed_mean_%_A{lo}-{hi}'], 4)} %" for lo, hi in bands))
     for nuc in [(1, 1), (1, 2), (2, 2), (6, 6), (8, 8), (20, 20), (82, 126)]:
         r = next((x for x in rows if (x["Z"], x["N"]) == nuc), None)
         if r:
-            lines.append(f"  Z={nuc[0]} N={nuc[1]}: AME {r['ame']:.3f}, geo {r['geo']:.3f}, prod {r['prod']:.3f}, min {r['min']:.3f} MeV")
+            lines.append(f"  Z={nuc[0]} N={nuc[1]}: AME {mp.nstr(r['ame'], 6)}, geo {mp.nstr(r['geo'], 6)}, prod {mp.nstr(r['prod'], 6)}, min {mp.nstr(r['min'], 6)} MeV")
     meas = measured_summary(rows, ("geo", "prod", "min"), N.ame_estimated(), bands)
     summ["measured_only"] = meas
     lines.append(f"Measured entries only ({meas['n_measured']}; {meas['n_estimated_excluded']} estimated and "
                  f"{meas['n_unbound_excluded']} unbound excluded), median signed error by band:")
     for rule in ("geo", "prod", "min"):
         d = meas[rule]
-        lines.append(f"- {rule:8s}: median |err| {d['median_abs_%']:.2f} %; "
-                     + "; ".join(f"A {lo}–{hi}: {d[f'A{lo}-{hi}_median']:+.2f} %" for lo, hi in bands))
+        lines.append(f"- {rule:8s}: median |err| {mp.nstr(d['median_abs_%'], 4)} %; "
+                     + "; ".join(f"A {lo}–{hi}: {mp.nstr(d[f'A{lo}-{hi}_median'], 4)} %" for lo, hi in bands))
     (_HERE / "bond_rule_readings.out.md").write_text("\n".join(lines) + "\n")
-    (_HERE / "bond_rule_readings.out.json").write_text(json.dumps({"summary": summ, "rows": rows}, indent=0, default=_mpf_strict_json_default))
+    atomic_write_json(_HERE / "bond_rule_readings.out.json", {"summary": summ, "rows": rows}, indent=0, ensure_ascii=True, default=_mpf_strict_json_default)
     print("\n".join(lines))
     return 0
 

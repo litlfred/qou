@@ -317,6 +317,7 @@ def main() -> int:
 
     wb.save(extra={
         "q0Anchor": "comparison",
+        "q0Values": {"proton": mp.nstr(qp, 50), "muon": mp.nstr(qm, 50)},
         "q0AnchorReason": "cross-anchor test comparing c3 brane-tower level ell at both q_proton (q_at) and q_muon (q_muon_at)",
     })
     print()

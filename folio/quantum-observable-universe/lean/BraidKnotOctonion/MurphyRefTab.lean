@@ -68,7 +68,7 @@ open QOU.BraidKnot.HeckeMurphyYoung (antiAutTw youngSubgroup)
 open QOU.BraidKnot.HeckeMurphy (murphySum)
 
 variable {μ : YoungDiagram} {n : ℕ}
-variable (K : Type*) [Field K] (q : K)
+variable (K : Type*) [CommRing K] (q : K)
 
 /-! ### 1. The reference as a parameter -/
 

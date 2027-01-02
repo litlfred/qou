@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T00:19:04.550505+00:00",
-  "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "computedAt": "2027-01-02T19:13:58.035086+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "delta_tau_M_canonical_explicit_vanish_at_one",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "qbeta-delta-tau-m-canonical-explicit-instance",
   "scriptFile": "qbeta_delta_tau_M_canonical_explicit_instance.py",
-  "scriptHash": "bf36b246ef2a",
-  "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "scriptHash": "00c74006739f",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,5 +66,9 @@
     "interpretation": "The explicit-instance Δτ_M and the surrogate Δτ_M disagree by the reported relative divergence at each anchor; both have non-zero cross-anchor swings (NEAR-MATCH diagnostic). Neither is the canonical Wenzl–Markov instance: the explicit instance uses y_3 = y_111 = z and y_21 = 1/2 - z (the simplest √q-bearing choice that satisfies the dimension-normalisation axiom), while the surrogate uses the rational dimension-shape y_λ = q^{ℓ(λ)} / ((1+q)(1+q+q²)). Identifying THE canonical instance — the open math — would close the f-map keystone for the Q_β c_k ladder."
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "q0AnchorReason": "evaluates at both q_at (proton) and q_muon_at (muon) on purpose (qou-6irj)"
 }

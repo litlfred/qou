@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dehornoy2004",
+  "type": "article-journal",
+  "title": "The group of fractions of a torsion free lcm monoid is torsion free",
+  "author": [
+    {
+      "family": "Dehornoy",
+      "given": "Patrick"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "281",
+  "page": "303-305",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0311327",
+  "note": "[unreviewed] by agent (claude-opus-5-6) 2027-01-02. Read in arXiv v2; journal data from the arXiv record."
+}
