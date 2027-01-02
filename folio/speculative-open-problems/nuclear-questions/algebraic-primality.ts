@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:algebraic-primality",
+  renamedFrom: ["meqou-standard-model:def:algebraic-primality"],
   defines: ["algebraic-primality"],
   title: "Algebraic primality of a strand count",
   lean: {
