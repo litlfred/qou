@@ -1,13 +1,20 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:fibre-polynomial-growth",
+export default proposition({
+  label: "prop:fibre-polynomial-growth",
+  renamedFrom: ["conj:fibre-polynomial-growth", "conj:fibre-preserves-fpdim"],
+  proofs: ["prf:fibre-polynomial-growth"],
   title: "Polynomial growth of the fibre",
-  lean: { ref: "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_five_way_equivalence", validation: "leanok" },
-  uses: ["def:quantum-observable-universe"],
-  cites: ["bichon2003", "bichon-derijdt-vaes2006", "woronowicz1987", "walton-wang2016", "chirvasitu-walton-wang2019", "zhang1998"],
-  tags: ["fibre-functor", "growth", "conditional"],
+  lean: { ref: "qou:QOU.BraidsAndKnots.FibreCoamenability.fibreRanks_growth_dichotomy", validation: "leanok" },
+  uses: ["def:quantum-observable-universe", "prop:fibre-functors-from-forms"],
+  cites: ["zhang1998", "kauffman1987", "goodman-delaharpe-jones1989", "kyed2008", "banicavergnioux2009"],
+  tags: ["fibre-functor", "growth", "coamenability"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Conjecture made a proposition, with conj:fibre-preserves-fpdim folded in (owner card, 2027-01-01). Items 1 to 3 are `fibreRanks_growth_dichotomy` for every sequence with the rank recurrence and every n >= 2; non-negativity is derived, not assumed. Two inputs are cited and not in Lean: the recurrence from the fibre functor is `fibreRanks_of_clebschGordan` for abstract rank data, and the count m_k = C_k is the literature's.",
+    },
     {
       kind: "status",
       date: "2026-12-31",

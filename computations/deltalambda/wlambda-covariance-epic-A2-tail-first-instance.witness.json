@@ -171,13 +171,13 @@
    "nonneg": true
   }
  ],
- "runtime_s": "0.159",
+ "runtime_s": "0.122",
  "scriptFile": "wlambda_covariance_epic_A2_tail_first_instance_probe.py",
- "scriptHash": "3b37eec88770",
- "scriptCommitSha": "unknown",
- "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+ "scriptHash": "47ad8e099be6",
+ "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+ "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
  "engine": "python",
- "computedAt": "2026-12-22T18:49:15.329767+00:00",
+ "computedAt": "2027-01-02T01:05:45.800330+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

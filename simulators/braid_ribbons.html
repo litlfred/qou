@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="qu">
+<head>
+<meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braids as woven ribbons</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/braid-ribbons.js"></script>
+<script src="lib/braid-ribbons-cards.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* Every drawing of the paper's braids, operators and particles in one style: woven ribbons whose
+   light lines count the degree of the strand. The cards are data (lib/braid-ribbons-cards.js);
+   computations/figures/braid_ribbons/check.mjs checks each against the block it illustrates.
+   The paper's still figures are this page at ?card=<id>. */
+body{margin:0;background:#fff;color:#26303c;font-family:var(--qf-serif);padding:16px;max-width:1120px}
+h1{font-size:1.35rem;font-weight:normal;margin:0 0 6px}h2{font-size:1.1rem;font-weight:600;margin:0}
+p{max-width:68ch;line-height:1.45;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav button,.ctl button{font:inherit;font-size:.95rem;min-height:44px;padding:6px 14px;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:#26303c;color:#fff;border-color:#26303c}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}
+.ctl label{display:inline-flex;gap:8px;align-items:center;min-height:44px}.ctl input{width:200px}
+#fig{display:block;max-width:100%;height:auto;font-family:var(--qf-serif)}
+.qou-embed body{padding:0}
+</style>
+</head>
+<body>
+<div data-qou-chrome>
+<h1>Braids as woven ribbons</h1>
+<p>Read from bottom to top. In σ the strand from lower left to upper right is in front; in σ⁻¹ it is behind. The light lines along a strand count its degree: two for V, three for W, one for L. A quark strand has five: three on its red half, which is W, and two on its isospin half, yellow for up and green for down. Dual strands are pale.</p>
+<nav id="nav" aria-label="Drawings"></nav>
+<h2 id="name"></h2>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title><g id="draw"></g></svg>
+<script>
+(function () {
+  "use strict";
+  const R = window.BraidRibbons, C = window.BraidRibbonCards, P = (window.QouSim && QouSim.params) || {}, $ = (i) => document.getElementById(i);
+  const st = { card: Object.hasOwn(C, P.card || "") ? P.card : "crossing" };
+  function draw() {
+    const c = C[st.card], d = R.drawCard(c), g = $("fig");
+    // a still is at least 640 wide, so that the lettering has about one size in the paper
+    const w = window.QouSim && QouSim.embed ? Math.max(640, d.w) : d.w;
+    g.setAttribute("viewBox", `${(d.w - w) / 2} 0 ${w} ${d.h}`); g.setAttribute("width", w); g.setAttribute("height", d.h);
+    $("draw").innerHTML = d.svg; $("fig-alt").textContent = c.title; $("name").textContent = c.title;
+    document.querySelectorAll("#nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === st.card));
+  }
+  for (const [id, c] of Object.entries(C)) { const b = document.createElement("button"); b.type = "button"; b.textContent = c.title; b.dataset.c = id; b.onclick = () => { st.card = id; draw(); }; $("nav").append(b); }
+  draw();
+  if (window.QouSim) {
+    QouSim.register({ ref: "sim:braid-ribbons", title: "Braids as woven ribbons", figure: "#fig", engine: "JavaScript in the page (words and signs exact, coordinates floating point)",
+      getParams: () => ({ card: st.card }),
+      getData: () => ({ card: st.card, block: C[st.card].def, words: C[st.card].words }),
+      mirrors: ["computations/figures/braid_ribbons/check.mjs"], lean: [], uses: [C[st.card].def], empiricalInputs: false });
+    QouSim.ready();
+  }
+})();
+</script>
+</body>
+</html>

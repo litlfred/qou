@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:21:44.572698+00:00",
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T23:58:24.738135+00:00",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "assertions": [
     {
       "name": "golden_bound_is_h_below_one",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 147,
+  "durationMs": 22,
   "computation": "metallic-ladder-regime-test",
   "scriptFile": "metallic_ladder_regime_test_probe.py",
-  "scriptHash": "a80578b295e1",
-  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "scriptHash": "3f684e9afead",
+  "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -50,12 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

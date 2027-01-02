@@ -15,7 +15,7 @@
   "title": "The decay scale compares the split with the electron's rewrite channel, not its whole mass",
   "uses": [
     "papers/meqou-standard-model/blocks/def-decay-energy-scale",
-    "papers/meqou-standard-model/blocks/def-mass-identity"
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-decay-scale-channel-wise"

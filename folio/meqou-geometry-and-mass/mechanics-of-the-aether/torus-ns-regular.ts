@@ -4,7 +4,7 @@ export default example({
   label: "ex:torus-ns-regular",
   title: "The torus quantum universe: $\\chi(A) = 0$ and NS regularity",
   uses: [
-    "meqou-foundations:thm:channel-ranks", "meqou-foundations:conj:fibre-polynomial-growth",
+    "meqou-foundations:thm:channel-ranks", "meqou-foundations:prop:fibre-polynomial-growth",
     "def:ns-obstruction",
     "thm:ns-singularity-descartes",
   ],

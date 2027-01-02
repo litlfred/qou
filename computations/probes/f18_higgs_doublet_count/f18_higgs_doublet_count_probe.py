@@ -5,7 +5,11 @@ Exact integer arithmetic only. No measured value. Prints each check and writes a
 """
 import itertools
 import json
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 import os
 from collections import Counter
 
@@ -25,7 +29,7 @@ def check(name, got, expected):
 
 def two_genus(p, k):
     # fibre of x^p - y^k: chi = p + k - pk, gcd(p,k) boundary components
-    return p * k - p - k + 2 - math.gcd(p, k)
+    return p * k - p - k + 2 - _gcd(p, k)
 
 
 # P1: torus links T(p,k), 2 <= p <= k <= 40, with 1 <= g <= 3
@@ -37,8 +41,8 @@ check("P1 window torus links", window,
 third = [(p, k) for (p, k) in window if two_genus(p, k) // 2 == 6 - 1 - 2]
 check("P2 genus-3 third carriers", third, [(2, 7), (2, 8), (3, 4), (4, 4)])
 # doublet carriers: component count gcd = 2N, N >= 1, one component per weight of V
-doublet = {f"T({p},{k})": math.gcd(p, k) // 2 for (p, k) in third
-           if math.gcd(p, k) >= 2 and math.gcd(p, k) % 2 == 0}
+doublet = {f"T({p},{k})": _gcd(p, k) // 2 for (p, k) in third
+           if _gcd(p, k) >= 2 and _gcd(p, k) % 2 == 0}
 check("P2 doublet carriers and N", doublet, {"T(2,8)": 1, "T(4,4)": 2})
 
 # P3: multisets of two-component carriers containing W, Z, H, total genus 6

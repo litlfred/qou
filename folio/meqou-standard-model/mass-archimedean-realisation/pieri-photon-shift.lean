@@ -2,6 +2,7 @@ import Mathlib.Data.Finset.Basic
 import QOU.StandardModel.Photon
 import BraidKnotOctonion.PieriSupport
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
+import BraidKnotOctonion.PieriSpinShift
 
 
 /-!
@@ -25,6 +26,8 @@ its vertex term `σ₀σ₁⁻¹`.
   that contain `λ`, over any commutative ring in which the seminormal form exists.
 * `tensor_support`: on `V^{⊗(n+1)}`, `V = ℂ²`, only those with at most two rows are left.
 * `pieri_photon_shift`: the proposition, for the photon itself.
+* `pieri_photon_spin_shift`: the same on `V^{⊗(m+2)}` in spin language: from a spin-`j` state
+  (`λ` two-row, `2j = λ₁ − λ₂`) the photon reaches only spin `j ± 1/2`.
 
 LaTeX label: `prop:pieri-photon-shift`
 
@@ -108,6 +111,23 @@ theorem pieri_photon_shift {q : ℂ} (hq0 : q ≠ 0) (hq2 : NotRootOfUnity q) (m
   ⟨fun _ _ => supportedOn_mul_left _ _ m lam y hy _, fun _ _ =>
     ⟨fun μ hN h => exists_corner_of_pieri_ne_zero _ _ m lam y hy _ μ hN h,
       fun v μ k h => tensor_support hq0 hq2 m lam y hy _ v μ k h⟩⟩
+
+/-- **The Pieri shift as a spin selection rule.** With `λ` a shape of spin `j`
+(`twiceSpin λ = λ₁ − λ₂ = 2j`) and `γ` a photon reaching one strand past `y`, every isotypic
+component of `γ y` on `V^{⊗(m+2)}`, `V = ℂ²`, has spin `j + 1/2` or `j − 1/2`. -/
+theorem pieri_photon_spin_shift {q : ℂ} (hq0 : q ≠ 0) (hq2 : NotRootOfUnity q) (m : ℕ)
+    (lam : YoungDiagram) (y : Hecke ℂ q q⁻¹ m)
+    (hy : SupportedOn (mul_inv_cancel₀ hq0) (notRootOfUnity_iff_genericUnits.1 hq2) m lam y)
+    (φ : Colour ℂ) (a b : Fin (m + 1)) (v : QuantumGL.TensorSpace ℂ 2 (m + 1))
+    (μ : Nat.Partition (m + 2)) (k : StandardYoungTableau (partitionShape μ))
+    (h : (QuantumGL.isotypicDecomp 2 q hq0 hq2 (m + 1)).symm
+      (QuantumGL.rho 2 q hq0 (m + 1) (photon (Hecke.σ ℂ q q⁻¹ (m + 1) a)
+        (Hecke.σUnit ℂ q q⁻¹ (m + 1) (mul_inv_cancel₀ hq0) b) φ * heckeIncl ℂ q q⁻¹ m y) v) μ k
+        ≠ 0) :
+    twiceSpin (partitionShape μ) = twiceSpin lam + 1 ∨
+      twiceSpin (partitionShape μ) = twiceSpin lam - 1 := by
+  obtain ⟨⟨c, hc, he⟩, hrow⟩ := tensor_support hq0 hq2 m lam y hy _ v μ k h
+  exact twiceSpin_of_eraseCorner hrow hc he
 
 /-- **Step 1 for the four-term photon.** If `e` commutes with `σ₀` and with the
     unit `σ₁`, it commutes with every photon `γ(φ)`, the vertex term `σ₀σ₁⁻¹`
