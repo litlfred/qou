@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T19:58:44Z",
- "generatedBy": "preview-index.yml run 53349987065",
+ "generatedAt": "2027-01-02T20:18:26Z",
+ "generatedBy": "preview-index.yml run 53352378958",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,25 +55,40 @@
  },
  "prs": [
   {
-   "number": 23033,
-   "title": "The vacuum strip: the leak fixes a ratio, not the impedance; nine by hand",
+   "number": 23040,
+   "title": "Research note and Lean: the first common tick of strands bound to a line, tested",
    "stage": "draft",
    "labels": [],
-   "head": "f6467360f988c452ac785725beee8c6fc85d5dfb",
-   "branch": "claude/vacuum-strip-2027-01-02",
-   "updatedAt": "2027-01-02T19:57:32Z",
-   "createdAt": "2027-01-02T19:50:44Z",
+   "head": "36df799261c92517cd05ca792260992c8be81c82",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T20:17:57Z",
+   "createdAt": "2027-01-02T20:17:57Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 23039,
+   "title": "Note: the tetrahedral flip and light",
+   "stage": "draft",
+   "labels": [],
+   "head": "a6f6ee28aca5a6491b5b5c3c9282fb18dbc395ca",
+   "branch": "claude/flip-and-light-2027-01-02",
+   "updatedAt": "2027-01-02T20:17:42Z",
+   "createdAt": "2027-01-02T20:14:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
   },
   {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "4f5ee80264dfd07525e9dbdc830810798da72f45",
+   "head": "fcddb19cdc9844ddffd9138c38c2423afd88e0e3",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T19:57:31Z",
+   "updatedAt": "2027-01-02T20:17:01Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
@@ -82,16 +97,19 @@
    }
   },
   {
-   "number": 23029,
-   "title": "What the circuit says: \u03b1 as Z\u2080/2 over h/e\u00b2 in the network of the line; parallel wires, Hall sheet, forms",
+   "number": 23037,
+   "title": "Charm\u2013bottom window retired: rows use the P2 arm, all five rungs shown (owner tap)",
    "stage": "ready",
    "labels": [],
-   "head": "552654a42991d8cd612247380d774f70757f626d",
-   "branch": "claude/electric-circuit-2027-01-02",
-   "updatedAt": "2027-01-02T19:57:02Z",
-   "createdAt": "2027-01-02T19:32:37Z",
+   "head": "515fabde456a68292e08a708f9ea2eb2d5d84ece",
+   "branch": "claude/charm-bottom-window-2027-01-02",
+   "updatedAt": "2027-01-02T20:08:37Z",
+   "createdAt": "2027-01-02T20:08:24Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
   },
   {
    "number": 23031,
