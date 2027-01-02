@@ -1,4 +1,4 @@
-*The cost.* One crossing exchanges two strands, so it joins two loops into one or splits one into two. Starting from no crossings, when every strand is its own loop, each crossing lowers the number of loops by at most one. An exchange with $c$ loops on its $m$ moved strands therefore needs at least $m - c$ crossings. One loop of $k$ strands is reached with $k - 1$ crossings by placing its strands side by side, so the bound is attained.
+*The cost.* One crossing exchanges two strands, so it joins two loops into one or splits one into two. Starting from no crossings, when every strand is its own loop, each crossing lowers the number of loops by at most one. An exchange with $c$ loops on its $m$ moved strands therefore needs at least $m - c$ crossings. One loop of $k$ strands is reached with $k - 1$ crossings by placing its strands side by side, so the bound is attained when the order of the strands is free.
 
 *Item 1.* A loop of moved strands has at least two strands, so $2c \le m$ and $m - c \ge m/2$. Equality means that the lengths of the loops add up to exactly $2c$. Each length is at least two, so each is two.
 
@@ -6,4 +6,4 @@
 
 *Item 3.* On the circle each bond is used in one direction only. A swap between two nucleons would use its bond both ways, so every loop has at least three strands. Then $3c \le 21$, and the cost is at least $21 - 7 = 14$. A swap of two strands has one crossing, so ten of them cost $10$.
 
-*Item 4.* For $k \ge 3$ write $z^{k-1} = z \cdot z^{k-2}$. The second factor is below $1$ when $z < 1$ and above $1$ when $z > 1$. Since $q^2 + 1 > 0$, the inequality $z < 1$ for $(q^2+1)z = q^3$ is $q^3 < q^2 + 1$. $\square$
+*Item 4.* Let $m$ be even. By item 1 an exchange made of swaps has $m - c = m/2$, and every other exchange that moves $m$ strands has a larger exponent. Powers of $z$ decrease strictly with the exponent when $0 < z < 1$ and increase strictly when $z > 1$. Since $q^2 + 1 > 0$, the inequality $z < 1$ for $(q^2+1)z = q^3$ is $q^3 < q^2 + 1$. $\square$
