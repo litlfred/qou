@@ -80,3 +80,8 @@ worse in Q; (d) no bulk nucleus gains binding, and the largest loss is 4.72 MeV.
 **Reading.** With the cost sign, 2,043 bulk nuclei take the spherical value of the floor. The placement fixes β₂ without looking at the energy,
 and for these nuclei the deformed shape it gives costs more than it gains. So the plus sign in production hides a disagreement between the
 placement and the arm's own energy. These numbers do not decide the sign; prop:quadrupole-axisymmetric-jet-shape-factors does.
+
+**After the run.** The owner switched production to QH on 2027-01-02. The hexadecapole cost is now proved as well (prop:hexadecapole-axisymmetric-jet-shape-factors),
+with the same cited Coulomb decomposition. thm:droplet-isobaric-and-davies-nix-slope-laws, item 3, gives a plus sign in another setting: a
+shape that balances the stiffness against a linear driving term gains C β². That does not apply here, because β₂ and β₄ come from the placement
+and not from such a balance.

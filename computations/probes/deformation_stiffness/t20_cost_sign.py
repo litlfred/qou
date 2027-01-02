@@ -1,6 +1,7 @@
 """T20 (PREREGISTRATION.md Addendum 2): today's arm_4 with the proved deformation cost in its binding table.
 
 Runs the production source read-only, with arm_4 repeated for K0, Q and QH. The producer's witness is never written.
+It needs the production source from before the switch of 2027-01-02 (commit 20b53583b8); arm QH is production since then.
 """
 import sys
 from pathlib import Path
