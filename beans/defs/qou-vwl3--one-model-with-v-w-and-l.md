@@ -495,3 +495,10 @@ _2027-01-02T11:55:53Z_ — 2027-01-02: #22857 (draft), two charged bodies and ge
 - #22845 landed on the owner's card: a confined body seen from outside (Lean ConfinedFromOutside, electric charge included, assumption on the probe named). Draft of a proposition for the book asked.
 - Photon exchange with the true zonal values (session_01EucfRpmx5vQ5s5BZrP4uTV, #22803, note photon-green-function-on-the-quantum-sphere): one charge at the classical point, one at the largest: exactly -q^-2 to 5e-33, not proved; same classical point diverges. Levels 1 to 3 dominate, level 9 contributes -8e-17 (q = 3/2). LEVEL 9 HAS NO REASON in this picture. Open: the normalisation of a charge at a vertex.
 - Checker: star structure and factor q PASS; still a choice: the scale of E and K or K^-1 in the coproduct. 2-3 move PASS.
+
+## 2027-01-02 16:20Z, swarm manager #2
+
+- SIZE, session_01EucfRqUgHj8WssG2gQj3in, #22858 head edc0320158 (draft, checker not yet): with the book's own action alpha is an INPUT. The canonical action has no term quadratic in the curvature; with tr D^4 added its coefficient c4 is a new free number. Traces of charges over the matter (SM 4/3 per set of letters, 16/3 per generation) fix ratios only.
+- Weak angle: the one-scale premise of #22857 is the SAME premise as on the page weak-mixing-angle-what-is-missing (kappa = 2r, r = 3/5, 3/8); no second confirmation. What is open there (a rule for kappa) is the open point of that page.
+- Correction: -q^-2 for the photon between the two poles is fixed only up to a constant; it is not yet "the exchange". The checker has a proof of the value.
+- Route left: induced coefficient (c4 = 0, the quadratic term from matter circling the line; Li_3 if the matter turns in two planes) and the self-consistent strength. All choices to be committed before any number.
