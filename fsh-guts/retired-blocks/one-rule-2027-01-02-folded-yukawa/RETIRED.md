@@ -1,0 +1,19 @@
+# Retired to the Recycle Bin: retired-blocks/one-rule-2027-01-02-folded-yukawa
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-02 | `folio/meqou-empirics/observations/bond-fall-off-along-a-line.md` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/bond-fall-off-along-a-line.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/bond-layer-and-point-response.md` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/bond-layer-and-point-response.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/conditional-hypotheses-intro.md` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/folded-yukawa-shell-term.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/folded-yukawa-well-volume-and-matching.md` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/folded-yukawa-well-volume-and-matching.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/shell-average-order-width-free-proof.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/shell-average-order-width-free.md` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/shell-average-order-width-free.ts` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
+| 2027-01-02 | `folio/meqou-foundations/foreshadows.json` | 91ad3ecbaa7 | conj:folded-yukawa-shell-term becomes def:folded-yukawa-shell-term under the one-rule ruling (owner card 2027-01-02 22:05Z, Yes, a definition) | Yes, a definition | kept |
