@@ -33,11 +33,11 @@ The $S_3 \subset S_5$ permutation symmetry of the color coordinates ensures this
 The $q$-deformed Skein relation at a crossing
 
 $$
-  q  L_+ -  q^{-1} L_-
-  =  (\check{q} - \check{q}^{-1}) L_0, \qquad \check{q}^2 = q
+  L_+ - L_-
+  =  (q - q^{-1}) L_0,
 $$
 
-acts as a transmutation operation. Resolving or introducing crossings in a linked configuration converts torus topologies into hyperbolic ones. The figure-eight knot $4_1$ (muon) is not a generator. It arises from a crossing change on a linked trefoil pair:
+with $L_+ = \sigma_i$ and $L_- = \sigma_i^{-1}$, acts as a transmutation operation. Resolving or introducing crossings in a linked configuration converts torus topologies into hyperbolic ones. The figure-eight knot $4_1$ (muon) is not a generator. It arises from a crossing change on a linked trefoil pair:
 
 $$
   T_{2,3} \mathbin{\cup_{\mathrm{Hopf}}} T_{2,3}
