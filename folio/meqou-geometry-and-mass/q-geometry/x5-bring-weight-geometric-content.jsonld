@@ -17,6 +17,9 @@
     "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+  "cites": [
+    "references/riera-rodriguez-1992"
+  ],
   "text": "x5-bring-weight-geometric-content.md",
   "provenance": "authored"
 }
