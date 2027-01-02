@@ -1157,6 +1157,7 @@ import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
 import MathlibExt.CentralKill
+import MathlibExt.SplittingOrder
 import MathlibExt.SemilinearActionCenter
 import MathlibExt.CentralKillSemidirect
 import MathlibExt.ChainNaturality
