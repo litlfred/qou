@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T19:17:47Z",
- "generatedBy": "preview-index.yml run 53345132182",
+ "generatedAt": "2027-01-02T19:29:08Z",
+ "generatedBy": "preview-index.yml run 53346500857",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -26,11 +26,6 @@
    "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
    "builtAt": "2026-12-28T22:54:06Z",
    "newPages": 211
-  },
-  "claude-project-thread-l02lr3": {
-   "commit": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
-   "builtAt": "2026-12-28T22:34:17Z",
-   "newPages": 84
   },
   "claude-project-thread-5nyo59": {
    "commit": "a12c08f1c556328354061bea31ddebfdad540a53",
@@ -60,16 +55,50 @@
  },
  "prs": [
   {
-   "number": 23017,
-   "title": "Joined, then bound: no halfway; at x = 0 coherent and bound; meaning and lengths (note, check, Lean)",
-   "stage": "ready",
+   "number": 23025,
+   "title": "precision(io): Centennial Wave 100 \u2014 port 12 #20017 scripts to atomic_write_json (87/92 landed, 36\u21920 float64 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7a0f9ebd88aa35d79b39bce69e40b20e477e80c3",
+   "branch": "claude/precision-wave-100-2027-01-02",
+   "updatedAt": "2027-01-02T19:28:45Z",
+   "createdAt": "2027-01-02T19:28:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 23024,
+   "title": "Research notes: curves as states of one generation, and one charge on a row of strands",
+   "stage": "draft",
    "labels": [],
-   "head": "4d3ded5156405573ae7d00d393b2d928e5bdf4f3",
-   "branch": "claude/joined-then-bound-2027-01-02",
-   "updatedAt": "2027-01-02T19:17:16Z",
-   "createdAt": "2027-01-02T19:10:27Z",
+   "head": "919223ce1ac96538f8f50c86dafdc331faa57c00",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T19:24:30Z",
+   "createdAt": "2027-01-02T19:24:30Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 23012,
+   "title": "One clock for bound strands, the field of light, and the clock condition as a further assumption",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "98e3d6a516318793400874491a5fc2ceadd86e44",
+   "branch": "claude/one-clock-pages-2027-01-02",
+   "updatedAt": "2027-01-02T19:24:26Z",
+   "createdAt": "2027-01-02T19:08:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
   },
   {
    "number": 23020,
@@ -84,116 +113,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
-  },
-  {
-   "number": 23019,
-   "title": "On states that exclusion allows, a braid is seen only through its signed number of crossings",
-   "stage": "ready",
-   "labels": [],
-   "head": "ef07288286637553a6365e5284090403756ad40d",
-   "branch": "claude/whole-nucleon-exclusion-2027-01-02",
-   "updatedAt": "2027-01-02T19:14:25Z",
-   "createdAt": "2027-01-02T19:14:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 23018,
-   "title": "Webs span the maps between colour strands",
-   "stage": "ready",
-   "labels": [],
-   "head": "2a0839e3019909eb9b326db6ba1e16af2bc82d14",
-   "branch": "claude/webs-span-colour-maps-2027-01-02",
-   "updatedAt": "2027-01-02T19:13:30Z",
-   "createdAt": "2027-01-02T19:13:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23015,
-   "title": "Spin of a quark as the second label of the aether, and spin in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "f53dd242e11f4ab1359d96493b725723916b9b02",
-   "branch": "claude/spin-pages-2027-01-02",
-   "updatedAt": "2027-01-02T19:09:24Z",
-   "createdAt": "2027-01-02T19:09:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 23014,
-   "title": "The Jones polynomial of every torus link",
-   "stage": "ready",
-   "labels": [],
-   "head": "07942639659256e390fe6b060100015be989de13",
-   "branch": "claude/torus-link-rosso-jones-2027-01-02",
-   "updatedAt": "2027-01-02T19:09:17Z",
-   "createdAt": "2027-01-02T19:09:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23013,
-   "title": "N71's reason: which quark pairs get one exchange factor, and no symmetric braided version (Lean, audit, page)",
-   "stage": "ready",
-   "labels": [],
-   "head": "03673d3266f8d53e7b5b1abf20cd730c64eee958",
-   "branch": "claude/one-factor-exchange-2027-01-02",
-   "updatedAt": "2027-01-02T19:08:51Z",
-   "createdAt": "2027-01-02T19:08:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23012,
-   "title": "One clock for bound strands, the field of light, and the clock condition as a further assumption",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b881ec4a2e625c44c0c63161e47d3223350b5688",
-   "branch": "claude/one-clock-pages-2027-01-02",
-   "updatedAt": "2027-01-02T19:08:33Z",
-   "createdAt": "2027-01-02T19:08:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23011,
-   "title": "Show every version of the quark-mixing framing, seesaw exponent and kaon-pion pair",
-   "stage": "ready",
-   "labels": [],
-   "head": "91ac3d5afcb7870dd1effa1a4839260f86c8e8a2",
-   "branch": "claude/show-every-version-2027-01-02",
-   "updatedAt": "2027-01-02T19:08:17Z",
-   "createdAt": "2027-01-02T19:08:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 23009,
-   "title": "Braid groups have no torsion; ten and thirty strands from one fact",
-   "stage": "ready",
-   "labels": [],
-   "head": "a548490ed17ce8910cae8e172b6a05702793a28a",
-   "branch": "claude/braid-facts-garside-2027-01-02",
-   "updatedAt": "2027-01-02T19:05:58Z",
-   "createdAt": "2027-01-02T19:05:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
   },
   {
@@ -292,24 +211,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 20052,
-   "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "5894f9aa36e28f8038e1ebd6d26f3efb12a2df51",
-   "branch": "claude/project-thread-l02lr3",
-   "updatedAt": "2027-01-02T17:36:22Z",
-   "createdAt": "2026-12-26T16:29:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
-   },
-   "preview": "claude-project-thread-l02lr3"
   },
   {
    "number": 21350,
@@ -478,21 +379,6 @@
    "createdAt": "2026-12-28T22:28:05Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20474,
-   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
-   "stage": "draft",
-   "labels": [],
-   "head": "11b70256df7b325bcea8f2a0c7c0288ba5e22657",
-   "branch": "claude/project-thread-mdeuy4",
-   "updatedAt": "2027-01-02T16:17:24Z",
-   "createdAt": "2026-12-27T05:36:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
-   }
   },
   {
    "number": 22776,

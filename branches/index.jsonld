@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-02T19:17:47Z",
+  "prov:generatedAtTime": "2027-01-02T19:29:08Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -86,23 +86,6 @@
       "newPages": 211,
       "pr": 21364,
       "title": "Two particles: interaction, the nucleon bond and the cost of joining"
-    },
-    {
-      "@id": "./claude-project-thread-l02lr3/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-l02lr3/_build-record.json"
-      },
-      "slug": "claude-project-thread-l02lr3",
-      "branch": "claude/project-thread-l02lr3",
-      "commit": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
-      "builtAt": "2026-12-28T22:34:17Z",
-      "newPages": 84,
-      "pr": 20052,
-      "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation"
     },
     {
       "@id": "./claude-project-thread-5nyo59/",
