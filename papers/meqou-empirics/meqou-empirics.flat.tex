@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 \end{center}
 
 \vspace{0.8em}
@@ -762,14 +762,15 @@ This section uses \emph{Braids and Knots}, \emph{$q$-Geometry}, \emph{Knots, Par
 
 The bare projection $q[9]_q[10]_q$ leaves a small infrared residual against the measured inverse coupling. This section asks where that residual could come from on Bring's surface, and how it could feed back into the coupling.
 
-There are two conjectural sources and one proved structure. The \hyperref[conj:em-coupling-bring-zero-mode]{additive zero-mode form} and the \hyperref[conj:photon-ir-zero-mode-bring]{photon infrared zero-mode} take the shift $2g/(4\pi(g-1)) = 2/(3\pi)$ from the harmonic 1-forms on the genus-4 curve. A \hyperref[rem:photon-ir-zero-mode-bring-mechanism]{mechanism remark} gives the Hodge reasoning, and the \hyperref[rem:alpha-em-derivation-open-problems]{open-problems remark} says what is still not derived. The proved part is the \hyperref[prop:em-coupling-fixed-point]{fixed-point cubic}: if the shift is dressed self-consistently, $\alpha_{\mathrm{EM}}$ is a root of an explicit cubic. The last proposition (Specht exclusion) shows that no irreducible hook module produces $[9]_q[10]_q$, which places the bare factor in a parabolic coset character. It also proves monotonicity on $[110/100, 112/100]$, and a closing comparison reads that sensitivity at the pin.
+There are two conjectural sources and one proved structure. The \hyperref[def:em-coupling-bring-zero-mode]{additive zero-mode form} and the \hyperref[rem:photon-ir-zero-mode-bring]{photon infrared zero-mode} take the shift $2g/(4\pi(g-1)) = 2/(3\pi)$ from the harmonic 1-forms on the genus-4 curve. A \hyperref[rem:photon-ir-zero-mode-bring-mechanism]{mechanism remark} gives the Hodge reasoning, and the \hyperref[rem:alpha-em-derivation-open-problems]{open-problems remark} says what is still not derived. The proved part is the \hyperref[prop:em-coupling-fixed-point]{fixed-point cubic}: if the shift is dressed self-consistently, $\alpha_{\mathrm{EM}}$ is a root of an explicit cubic. The last proposition (Specht exclusion) shows that no irreducible hook module produces $[9]_q[10]_q$, which places the bare factor in a parabolic coset character. It also proves monotonicity on $[110/100, 112/100]$, and a closing comparison reads that sensitivity at the pin.
 
-\begin{conjecture}[{Additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)}]
-  \label{conj:em-coupling-bring-zero-mode}
-  \blockannot[drafted]{conj:em-coupling-bring-zero-mode}{QOU.Archimedean.bring_zero_mode_additive_form}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md}
+\begin{definition}[{Leading order of Form B: the additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$}]
+  \label{def:em-coupling-bring-zero-mode}
+  \blockannot[drafted]{def:em-coupling-bring-zero-mode}{QOU.Electromagnetism.ZeroModeReadingFree.zero_mode_reading_free}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md}
   \uses{meqou-standard-model:prop:exterior-square-borromean, meqou-standard-model:prop:em-coupling-projection, meqou-geometry-and-mass:prop:torus-knot-generators}
-\textbf{Conditional on the additive self-consistency postulate and the $[10]_q$ tree coefficient.}
-\emph{Let $g = 4$ denote the genus of Bring's surface. This is a surface of genus $4$, the smallest genus in which Seifert surfaces of $T_{2,9}$ and $T_{3,5}$ embed (list). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then}
+\emph{This definition records a choice of the model, not a derived statement. It is the leading-order clause of \hyperref[def:em-coupling-form-b-additive]{Form B}.}
+
+\textbf{Definition (leading order of Form B).} \emph{Let $g = 4$ be the genus of Bring's surface, the smallest genus in which Seifert surfaces of $T_{2,9}$ and $T_{3,5}$ embed (list). At leading order the model's inverse coupling is the tree term plus the zero-mode density of Bring's surface:}
 \[
   \frac{1}{\alpha_{EM}}
   \;=\;
@@ -782,17 +783,13 @@ There are two conjectural sources and one proved structure. The \hyperref[conj:e
   q\cdot[9]_q\cdot[10]_q + \frac{2}{3\pi} + \mathcal{O}(\alpha).
 \]
 
-\emph{The constant $2/(3\pi) = 8/(12\pi)$ admits two independent geometric identifications on Bring's surface}:
+\emph{The $\mathcal{O}(\alpha)$ terms are those of \hyperref[def:em-coupling-form-b-additive]{Form B}.}
 
-\begin{enumerate}
-  \item \textbf{Hodge / Gauss-Bonnet ratio:}
-$\frac{2g}{4\pi(g-1)} \;=\allowbreak{}\; \frac{\dim H^1(M_{\text{Bring}};\,\mathbb{R})}{\mathrm{Area}(M_{\text{Bring}})}.$
-\emph{The area evaluates under constant negative curvature $-1$ by the hyperbolic Gauss–Bonnet theorem (hyperbolic triangle area equal to angle defect $\pi - \alpha - \beta - \gamma$ summed over the $240$ triangles of the $(2,4,5)$ tiling \cite{riera-rodriguez-1992}, \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}) as $\mathrm{Area} =\allowbreak{} -2\pi\chi =\allowbreak{} 4\pi(g-\allowbreak{}1) =\allowbreak{} 12\pi$.}
-  \item \textbf{Sphere-volume ratio:}
-$\frac{2}{3\pi} \;=\allowbreak{}\; \frac{\mathrm{Vol}(S^2)}{3\cdot\mathrm{Vol}(S^3)} \;=\allowbreak{}\; \frac{4\pi}{3\cdot 2\pi^2}.$
-\end{enumerate}
+\textbf{What is chosen.} Two choices make up this clause. (i) \emph{The zero-mode reading}: the term added to $1/\alpha_{EM}$ is the density of harmonic $1$-forms, $b_1/\mathrm{Area}$ (\hyperref[rem:photon-ir-zero-mode-bring]{the reading}). The surface offers six canonical zero-mode counts, including none at all, and they give six different couplings, so the tree formula does not fix the added term; every added constant gives exactly one coupling (Lean \texttt{zero\_\allowbreak{}mode\_\allowbreak{}reading\_\allowbreak{}free}, \texttt{coupling\_\allowbreak{}exists\allowbreak{}Unique} in \texttt{QOU.\allowbreak{}Electromagnetism.\allowbreak{}Zero\allowbreak{}Mode\allowbreak{}Reading\allowbreak{}Free}). (ii) \emph{The tree coefficient} $[10]_q$ of $T_{3,5}$: it holds exactly for the character weights $(1, 0, -1)$ (\texttt{t35\_\allowbreak{}weighted\_\allowbreak{}trace\_\allowbreak{}eq\_\allowbreak{}binomial\_\allowbreak{}iff}). The tree term also rests on N76 and on the numerator of the electromagnetic coupling projection.
 
-\textbf{Numerical match}
+\textbf{What is proved.} The constant is exact: $b_1 = 2g = 8$ and $\mathrm{Area} =\allowbreak{} -2\pi\chi =\allowbreak{} 4\pi(g-\allowbreak{}1) =\allowbreak{} 12\pi$, so $b_1/\mathrm{Area} = 2/(3\pi)$ (the area-ratio proposition). The area also follows from the $240$ triangles of the $(2,4,5)$ tiling, each of angle defect $\pi/20$ \cite{riera-rodriguez-1992}, \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}. The same number is $\mathrm{Vol}(S^2)/(3\cdot\mathrm{Vol}(S^3)) =\allowbreak{} 4\pi/(3\cdot 2\pi^2)$.
+
+\textbf{Comparison with measurement}
 
 Evaluation at $q_0 = 1.109978582751381\ldots$ (proton pin) using 60 dps precision yields:
 
@@ -812,14 +809,6 @@ CODATA-2022 \cite{codata2022} $1/\alpha$ & $137.035999177(21)$ \\
 
 The second additive term $\alpha/(4\pi) \approx\allowbreak{} 5.81 \times 10^{-4}$ brings the relative residual to $-2.2 \times 10^{-8}$, still far above the CODATA standard deviation $\sigma_\alpha \approx\allowbreak{} 1.5 \times 10^{-10}$.
 
-\textbf{Conjectural physical interpretation}
-
-In the additive decomposition above, the $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ is taken from the only two torus knots of genus $4$, $T_{2,9}$ and $T_{3,5}$ (list); that they set the coupling is an assumption (N76). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
-
-\begin{quote}
-\textbf{Conditional theorem.} The constant $2/(3\pi) = b_1/\mathrm{Area}$ is proved at $g = 4$ without further hypotheses. What is assumed is the following. (i) The additive postulate itself: that the zero-mode density is added to $1/\alpha_{EM}$. (ii) The $[10]_q$ tree coefficient of $T_{3,5}$, which holds only for one choice of character weights. (iii) The normalisation $[2]_q/(8\pi)$ of the one-loop term. (iv) The coefficient $c$ of the next-order term $\alpha\,[2]_q/(8\pi)\,(1 -\allowbreak{} c\,h^2\alpha)$, $h = q - q^{-1}$. The archimedean dilogarithm limit holds on $[0,1)$, which covers every argument used here. Bloch-Suslin pentagon uniqueness holds only for the zero functor on the reals and carries no content. A Bloch-group class realising $2/(3\pi)$ is not needed. At $q = 1$ the additive form keeps $2/(3\pi) + \alpha/(4\pi)$, while the \hyperref[rem:em-coupling-chern-simons]{Chern-Simons correction form} reduces to the tree term. Neither is a truncation of the other.
-\end{quote}
-
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.241\linewidth}>{\raggedright\arraybackslash}p{0.241\linewidth}l>{\raggedright\arraybackslash}p{0.241\linewidth}}
 \toprule
@@ -827,85 +816,13 @@ Form & Type & Residual at $q_0$ & Structural status \\
 \midrule
 Bare $q[9]_q[10]_q$ & multiplicative tree & $-1.55\times 10^{-3}$ & Rests on assumptions, among them N76 \\
 \hyperref[rem:em-coupling-chern-simons]{Conjectured Chern-Simons correction form} & multiplicative + Gram-det $\kappa$ & $-4\times 10^{-7}$ & $\kappa$ unproved \\
-\textbf{This conjecture (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & One Bring genus-4 quantity in each term; conditional on (i)--(iv) and on N76 \\
+\textbf{This definition (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & One Bring genus-4 quantity in each term; rests on choices (i) and (ii) above and on N76 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\end{conjecture}
+\end{definition}
 
-\begin{proof}[{Proof (sketch) of the additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)}]
-  \label{prf:em-coupling-bring-zero-mode-sketch}
-  \blockannot[drafted]{prf:em-coupling-bring-zero-mode-sketch}{QOU.Archimedean.bring_zero_mode_additive_form}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode-proof.md}
-  \uses{conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:em-coupling-projection, meqou-foundations:def:brings-surface}
-The conjecture is conditional, and the argument has a clear division of labour. The two assumptions supply the shape of the formula: an additive split of $1/\alpha_{EM}$ into a tree term and a zero-mode term, with $[10]_q$ as the coefficient of $T_{3,5}$. What the proof supplies is the value of each term. The tree term comes from the electromagnetic coupling projection, and the zero-mode term is a ratio of two invariants of Bring's surface, one topological and one metric, evaluated in closed form. Neither assumption is derived here.
-
-\emph{The tree term.} By the electromagnetic coupling projection, the bare coupling satisfies $[9]_q[10]_q\,\alpha = q^{-1}$, where $9$ and $10$ are the crossing numbers of $T_{2,9}$ and $T_{3,5}$ and the $[10]_q$ coefficient is the second assumption. Multiplying by $q/\alpha$ gives the bare inverse coupling $q\,[9]_q[10]_q$.
-
-\emph{The numerator of the zero-mode term is the first Betti number.} The surface $M_{\text{Bring}}$ is closed, orientable and of genus $g = 4$ (Bring's surface). A closed orientable genus-$g$ surface has a cell structure with one vertex, $2g$ edges and one face whose boundary word $\prod_i a_i b_i a_i^{-1} b_i^{-1}$ has zero total exponent in each edge. All cellular boundary maps vanish, so $H^1(M;\mathbb{R}) \cong\allowbreak{} \mathbb{R}^{2g}$ and $b_1 = 2g = 8$. By Hodge's theorem $H^1$ is the space of harmonic $1$-forms, which is why $b_1$ counts the zero modes.
-
-\emph{The denominator is the area, fixed by Gauss–Bonnet.} Bring's surface carries a hyperbolic metric of constant curvature $-1$, inherited from the $(2,4,5)$ triangle tiling of the hyperbolic plane \cite{riera-rodriguez-1992}. Gauss–Bonnet, $\int_M K\,dA = 2\pi\chi(M)$ with $K = -1$ and $\chi = 2 - 2g$, gives
-\[
-  \mathrm{Area}(M_{\text{Bring}}) \;=\; -2\pi\chi \;=\; 4\pi(g-1) \;=\; 12\pi .
-\]
-
-The tiling confirms this count directly. A hyperbolic triangle has area equal to its angle defect \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}, which for angles $\pi/2, \pi/4, \pi/5$ is $\pi -\allowbreak{} \pi/2 -\allowbreak{} \pi/4 -\allowbreak{} \pi/5 =\allowbreak{} \pi/20$, and the $240$ triangles of the tiling give $240 \cdot \pi/20 = 12\pi$.
-
-\emph{The ratio.} Dividing,
-\[
-  \frac{b_1}{\mathrm{Area}} \;=\; \frac{2g}{4\pi(g-1)} \;=\; \frac{8}{12\pi} \;=\; \frac{2}{3\pi}.
-\]
-
-The genus enters twice: as $2g$ in the count of harmonic forms and as $g - 1 = 3$ in the area. The second identification expresses the same number through the sphere volumes $\mathrm{Vol}(S^2) = 4\pi$ and $\mathrm{Vol}(S^3) = 2\pi^2$, and it holds by direct arithmetic: $4\pi/(3 \cdot 2\pi^2) = 2/(3\pi)$.
-
-\emph{Assembly.} The first assumption states that the zero-mode density $b_1/\mathrm{Area}$ of Bring's surface is added to the tree term, with corrections of order $\alpha$. Substituting the two values computed above gives
-\[
-  \frac{1}{\alpha_{EM}} \;=\; q\,[9]_q[10]_q + \frac{2}{3\pi} + \mathcal{O}(\alpha).
-\]
-
-The argument controls the two displayed terms exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts.
-\end{proof}
-
-\begin{conjecture}[{Photon IR zero-mode on Bring's surface: $\delta(1/\alpha_{EM})_{\mathrm{IR}} = b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
-  \label{conj:photon-ir-zero-mode-bring}
-  \blockannot[drafted]{conj:photon-ir-zero-mode-bring}{}{meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring.md}
-  \uses{meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio, conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:force-carrier-bring-uniqueness, meqou-geometry-and-mass:prop:jet-sw-tau-decomposition, meqou-foundations:prop:alpha-em-habiro-bar-involution}
-\emph{The topological arithmetic is classical: $b_1 = 2g$ by Hodge theory and $\mathrm{Area} = 4\pi(g-1)$ by Gauss–Bonnet. What is conjectured is that their ratio is the photon infrared zero-mode contribution to $1/\alpha_{EM}$; that identification also rests on the upstream conditional uniqueness of $\tau_{\mathrm{arch}}$.}
-
-\textbf{Conjecture (photon infrared zero-mode on Bring's surface).} \emph{Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$. The photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area:}
-\[
-  \delta\!\left(\tfrac{1}{\alpha_{EM}}\right)_{\mathrm{IR}}
-  \;=\; \frac{\dim H^1(M_g)}{\mathrm{Area}(M_g)}
-  \;=\; \frac{b_1(M_g)}{4\pi(g-1)}
-  \;=\; \frac{2g}{4\pi(g-1)}.
-\]
-
-\emph{Here $b_1 = 2g$ and $\mathrm{Area} =\allowbreak{} -2\pi\chi =\allowbreak{} 4\pi(g-\allowbreak{}1)$. At the Bring genus $g=4$, this evaluates to $\tfrac{8}{12\pi} = \tfrac{2}{3\pi}$. Granted the conjecture, this is the additive correction of \hyperref[conj:em-coupling-bring-zero-mode]{additive Bring zero-mode form of $1/\alpha_{EM}$}.}
-\end{conjecture}
-
-\begin{proof}[{Proof (sketch) of the photon IR zero-mode on Bring's surface: $\delta(1/\alpha_{EM})_{\mathrm{IR}} = b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
-  \label{prf:photon-ir-zero-mode-bring-sketch}
-  \blockannot[drafted]{prf:photon-ir-zero-mode-bring-sketch}{}{meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring-proof.md}
-  \uses{conj:photon-ir-zero-mode-bring, meqou-foundations:def:brings-surface, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio, meqou-standard-model:prop:archimedean-functor-uniqueness}
-The idea is that at zero external momentum the photon on a closed surface has nowhere to propagate, so the part of the field that survives is the part the Maxwell operator annihilates. Those modes are the harmonic $1$-forms, Hodge theory counts them by the first Betti number, and spreading that count over the surface gives a density whose denominator is the area. Three steps make this precise, and a fourth evaluates it at genus $4$.
-
-\emph{Zero modes are harmonic $1$-forms.} The photon field is a $1$-form $A$ with curvature $F = dA$. In Lorenz gauge $d^{*}A = 0$, the field equation becomes $\Delta_1 A = (dd^{*} + d^{*}d)A = 0$. On a closed Riemannian surface, integrating by parts gives
-\[
-  \langle \Delta_1 A, A \rangle \;=\; \lVert dA \rVert^2 + \lVert d^{*}A \rVert^2 ,
-\]
-so $\Delta_1 A = 0$ holds exactly when $dA = 0$ and $d^{*}A = 0$. By Hodge's theorem the space of such forms is isomorphic to $H^1(M_g;\mathbb{R})$. For a closed orientable genus-$g$ surface, the cell structure with one vertex, $2g$ edges and one face has vanishing boundary maps, so this space has dimension $b_1 = 2g$.
-
-\emph{The zero modes contribute $b_1$ per unit area.} The heat kernel of $\Delta_1$ has trace $\mathrm{Tr}\, e^{-t\Delta_1} =\allowbreak{} \sum_k e^{-t\lambda_k}$ over the eigenvalues. Every nonzero eigenvalue is positive, so as $t \to \infty$ the trace tends to $\dim \ker \Delta_1 = b_1$: at long distances the zero modes are what remains. Distributed over the surface, they contribute $b_1/\mathrm{Area}$ per unit area. Reading this density as the infrared shift of $1/\alpha_{EM}$ is the standard heat-kernel zero-mode identification. That the archimedean evaluation of the aether state sum lands on this Hodge datum is the content of archimedean functor uniqueness, which is a conjecture, so the identification of the shift is conditional on it. The two invariants themselves are unconditional.
-
-\emph{The area comes from Gauss–Bonnet.} With constant curvature $K = -1$, Gauss–Bonnet $\int_{M_g} K\, dA = 2\pi\chi(M_g)$ and $\chi = 2 - 2g$ give $\mathrm{Area}(M_g) =\allowbreak{} -2\pi\chi =\allowbreak{} 4\pi(g-\allowbreak{}1)$.
-
-\emph{Evaluation.} Combining the two invariants,
-\[
-  \frac{b_1(M_g)}{\mathrm{Area}(M_g)} \;=\; \frac{2g}{4\pi(g-1)} ,
-\]
-and at the genus $g = 4$ of Bring's surface this is $8/(12\pi) = 2/(3\pi)$. The genus appears in the numerator through the doubling $b_1 = 2g$ of the $g$ holomorphic differentials into real harmonic forms, and in the denominator through $g - 1 = 3$.
-\end{proof}
-
-\phantomsection\label{rem:photon-ir-zero-mode-bring-mechanism}\phantomsection\label{rem:alpha-em-derivation-open-problems}\begin{table}[htbp]
+\phantomsection\label{rem:photon-ir-zero-mode-bring}\phantomsection\label{rem:photon-ir-zero-mode-bring-mechanism}\phantomsection\label{rem:alpha-em-derivation-open-problems}\begin{table}[htbp]
   \centering
   \caption{Bare $q[9]_q[10]_q$ inverse coupling and force-carrier Chern–Simons invariants at $q_0$}
   \label{tbl:em-coupling-projection-table1-data}
@@ -941,7 +858,7 @@ truncation order to choose.
 \phantomsection\label{rem:em-coupling-projection-discussion}\begin{proposition}[{$\alpha_{EM}$ as the root of the self-consistent fixed-point cubic $-h^2H\alpha^3 + H\alpha^2 + T\alpha - 1 = 0$ (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization)}]
   \label{prop:em-coupling-fixed-point}
   \blockannot[compiled]{prop:em-coupling-fixed-point}{QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root}{meqou-empirics/predicted-spectra/em-coupling-fixed-point.md}
-  \uses{meqou-standard-model:prop:em-coupling-projection, conj:em-coupling-bring-zero-mode, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
+  \uses{meqou-standard-model:prop:em-coupling-projection, def:em-coupling-bring-zero-mode, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
 \textbf{Theorem (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization class).}
 \emph{Let $q$ be the aether deformation parameter and write}
 \[
@@ -971,14 +888,14 @@ truncation order to choose.
 \begin{proof}[{Proof that $\alpha_{EM}$ is a root of the self-consistent fixed-point cubic (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization)}]
   \label{prf:em-coupling-fixed-point}
   \blockannot[drafted]{prf:em-coupling-fixed-point}{QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root}{meqou-empirics/predicted-spectra/em-coupling-fixed-point-proof.md}
-  \uses{prop:em-coupling-fixed-point, meqou-standard-model:prop:em-coupling-projection, conj:photon-ir-zero-mode-bring, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
+  \uses{prop:em-coupling-fixed-point, meqou-standard-model:prop:em-coupling-projection, rem:photon-ir-zero-mode-bring, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
 A fixed-point equation of the form $1/\alpha =\allowbreak{} (\text{polynomial in } \alpha)$ has the unknown on both sides, which makes it hard to read off its solutions. Multiplying through by $\alpha$ removes the reciprocal and turns it into a single polynomial equation, whose roots can then be studied by the usual algebraic means. The proof is this one step, together with a check that nothing is lost or gained in taking it.
 
 The hypothesis of the theorem is the normalization hypothesis: at $(q, \alpha)$ the coupling is positive and satisfies
 \[
   \frac{1}{\alpha} \;=\; T + \alpha H \bigl(1 - h^2 \alpha\bigr),
 \]
-where the constant term $T = q\,[9]_q[10]_q + 2/(3\pi)$ is the tree inverse coupling of the electromagnetic coupling projection plus the \hyperref[conj:photon-ir-zero-mode-bring]{photon zero-mode shift} of Bring's surface, and $H\,(1 - h^2\alpha)$ with $H = [2]_q/(8\pi)$ is the self-energy normalization. That this normalization is exact at order $\alpha^2$, as the archimedean image of a class in $B_3(\mathbb{C})$, is an open hypothesis; the theorem assumes it and does not derive it.
+where the constant term $T = q\,[9]_q[10]_q + 2/(3\pi)$ is the tree inverse coupling of the electromagnetic coupling projection plus the \hyperref[rem:photon-ir-zero-mode-bring]{photon zero-mode shift} of Bring's surface, and $H\,(1 - h^2\alpha)$ with $H = [2]_q/(8\pi)$ is the self-energy normalization. That this normalization is exact at order $\alpha^2$, as the archimedean image of a class in $B_3(\mathbb{C})$, is an open hypothesis; the theorem assumes it and does not derive it.
 
 Because $\alpha > 0$, multiplying both sides by $\alpha$ is reversible. It gives $1 =\allowbreak{} T\alpha +\allowbreak{} H\alpha^2 -\allowbreak{} h^2 H \alpha^3$, and moving every term to one side,
 \[
@@ -4482,21 +4399,54 @@ Item 3, with $\pi_0 = \pi$, compares charge shapes. For a unit charge of root-me
 \phantomsection\label{prose:conditional-hypotheses-ew-nine-strand-intro}
 The second group of conditional hypotheses moves from nuclear geometry to the electroweak couplings and to the energy released in neutron decay.
 
-Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[def:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
+Two fixed-point equations carry the couplings. \hyperref[def:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[def:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
 
 The remaining statements concern the nine-strand core of neutron decay. \hyperref[def:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[def:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[def:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
 
-\begin{conjecture}[{Two-loop Bloch–Schwinger fixed point for the fine-structure constant}]
-  \label{conj:alpha-em-two-loop-bloch-schwinger}
-  \blockannot[drafted]{conj:alpha-em-two-loop-bloch-schwinger}{QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow}{meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md}
-At $q > 1$ the electromagnetic coupling $\alpha > 0$ with $T\alpha \le 1$, where $T = q[9]_q[10]_q + 2g/\mathrm{Area}$, satisfies the two-loop Bring–Schwinger fixed-point equation
+\begin{definition}[{Form C: the two-loop Bloch–Schwinger fixed point for the fine-structure constant}]
+  \label{def:alpha-em-two-loop-bloch-schwinger}
+  \blockannot[drafted]{def:alpha-em-two-loop-bloch-schwinger}{QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow}{meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md}
+  \uses{def:em-coupling-bring-zero-mode}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+\textbf{Form C.} At $q > 1$, Form C defines the electromagnetic coupling as the $\alpha > 0$ with $T\alpha \le 1$, where $T = q[9]_q[10]_q + 2g/\mathrm{Area}$, that satisfies the two-loop Bring–Schwinger fixed-point equation
 $\frac1\alpha =\allowbreak{} q[9]_q[10]_q +\allowbreak{} \frac{2g}{\mathrm{Area}} +\allowbreak{} \alpha H_q\bigl(1 -\allowbreak{} h^2\alpha\bigr) +\allowbreak{} c_2\,\alpha^2,\qquad c_2 =\allowbreak{} \frac{(q+q^{-1})\,\Delta_{B_3}(q)}{64\pi^2},$
-on the Bring surface of genus $g = 4$, with $h = q - q^{-1}$, $H_q$ the Habiro norm, and $\Delta_{B_3}(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2}) \ge\allowbreak{} 0$ the weight-three Bloch defect.
+on the Bring surface of genus $g = 4$, with $h = q - q^{-1}$, $H_q$ the Habiro norm, and $\Delta_{B_3}(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2}) \ge\allowbreak{} 0$ the weight-three Bloch defect. The window $T\alpha \le 1$ makes the coupling unique for every $q > 1$.
 
-Under the conjecture $\alpha$ is a root of the two-loop Bring cubic. The tree term, the zero mode $2/(3\pi)$ and the one-loop factor are the pieces used by the Form B row; the hypothesis added here is that the two-loop term is this Bloch defect with this tiling measure.
+\textbf{What is chosen.} The tree term, the zero mode $2/(3\pi)$ (\hyperref[def:em-coupling-bring-zero-mode]{leading order}) and the one-loop factor are the pieces that \hyperref[def:em-coupling-form-b-additive]{Form B} uses. Form C adds one choice: the value $c_2$ of the $\alpha^2$ term, the Bloch defect with this tiling measure. The other terms do not decide $c_2$, and without a value of $c_2$ the equation does not fix $\alpha$ (\hyperref[prop:two-loop-coefficient-free]{the two-loop coefficient is free}). Form B is the same equation with $c_2 = 0$.
 
-The agreement with experiment holds at the proton-pinned $q_0$ only. Evaluated at the muon-pinned $q_0$ the one-loop form gives $\alpha^{-1} \approx 137.0360100$, about $+79\,\mathrm{ppb}$ from the measured value. The conjecture also rests on chosen data: the index $9$ and the prefactor $q$ (the same parabolic family that gives the meson index $3$, with neither index derived), the zero-mode $2/(3\pi)$, the Habiro normalisation $H_q$, and the integer $12$ in the $q_0$ calibration (proton assembly).
-\end{conjecture}
+The agreement with experiment holds at the proton-pinned $q_0$ only. Evaluated at the muon-pinned $q_0$ the one-loop form gives $\alpha^{-1} \approx 137.0360100$, about $+79\,\mathrm{ppb}$ from the measured value. Form C also rests on other chosen data: the index $9$ and the prefactor $q$ (the same parabolic family that gives the meson index $3$, with neither index derived), the zero-mode $2/(3\pi)$, the Habiro normalisation $H_q$, and the integer $12$ in the $q_0$ calibration (proton assembly).
+\end{definition}
+
+\begin{proposition}[{The two-loop coefficient of the fine-structure fixed point is free}]
+  \label{prop:two-loop-coefficient-free}
+  \blockannot[drafted]{prop:two-loop-coefficient-free}{QOU.Archimedean.FormCTwoLoopIndependence.two_loop_coefficient_free}{meqou-empirics/observations/two-loop-coefficient-free.md}
+  \uses{def:alpha-em-two-loop-bloch-schwinger, def:em-coupling-form-b-additive}
+Let $q > 1$, and write $T = q[9]_q[10]_q + 2/(3\pi)$, $H = H_q = (q + 1/q)/(8\pi)$ (the Habiro norm) and $h = q - q^{-1}$. Consider the fixed-point equation
+$\frac{1}{\alpha} =\allowbreak{} T +\allowbreak{} \alpha H\bigl(1 -\allowbreak{} h^2\alpha\bigr) +\allowbreak{} c\,\alpha^2$
+with a coefficient $c \ge 0$ left open, for a coupling $0 < \alpha$ with $T\alpha \le 1$.
+
+\begin{enumerate}
+  \item For every $c \ge 0$ there is exactly one such $\alpha$, and different values of $c$ give different $\alpha$.
+  \item Hence the tree term, the zero mode, the one-loop factor and $c \ge 0$ do not decide $c$: at each $q > 1$ the equation has a solution with the value $c_2$ of \hyperref[def:alpha-em-two-loop-bloch-schwinger]{Form C} and a solution with another value.
+  \item Let $R$ be any commutative ring and let $T$, $H$, $h$ be any elements of $R$. Then every coupling $\alpha$ that is a unit of $R$ solves the cleared equation $\alpha\,(T +\allowbreak{} \alpha H(1 -\allowbreak{} h^2\alpha) +\allowbreak{} c\alpha^2) =\allowbreak{} 1$ for exactly one $c \in R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof that the two-loop coefficient is free}]
+  \label{prf:two-loop-coefficient-free}
+  \blockannot[drafted]{prf:two-loop-coefficient-free}{QOU.Archimedean.FormCTwoLoopIndependence.two_loop_coefficient_free}{meqou-empirics/observations/two-loop-coefficient-free-proof.md}
+  \uses{prop:two-loop-coefficient-free}
+The point is that $c$ enters the equation in exactly one place, multiplied by $\alpha^2$, so the equation is one linear condition on $c$ once $\alpha$ is known, and one condition on $\alpha$ once $c$ is known. Nothing else in the equation refers to $c$, so nothing else can fix it.
+
+\emph{Part 3, the algebra.} Here $T$, $H$ and $h$ are any elements of a commutative ring $R$, not the real numbers of Parts 1 and 2, and $\alpha$ is a unit of $R$. Multiply the equation by $\alpha$ to clear the fraction: $\alpha T +\allowbreak{} \alpha^2 H -\allowbreak{} \alpha^3 H h^2 +\allowbreak{} c\,\alpha^3 =\allowbreak{} 1$. If $\alpha$ is a unit, so is $\alpha^3$, and the equation says exactly $c =\allowbreak{} (1 -\allowbreak{} \alpha T -\allowbreak{} \alpha^2 H +\allowbreak{} \alpha^3 H h^2)\,\alpha^{-3}$. This value solves the equation, and any two solutions $c, c'$ give $\alpha^3 (c - c') = 0$, hence $c = c'$. So each coupling carries exactly one coefficient (Lean \texttt{two\allowbreak{}Loop\_\allowbreak{}coeff\_\allowbreak{}exists\allowbreak{}Unique}, \texttt{two\allowbreak{}Loop\_\allowbreak{}coeff\_\allowbreak{}unique} in \texttt{QOU.\allowbreak{}Electromagnetism.\allowbreak{}Zero\allowbreak{}Mode\allowbreak{}Reading\allowbreak{}Free}). The equation does not constrain $\alpha$ by itself: it only ties $\alpha$ to $c$.
+
+\emph{Part 1, existence and uniqueness in the window.} Over the reals, move everything to one side: $\alpha$ is a root of the cubic $P_c(\alpha) =\allowbreak{} (c -\allowbreak{} Hh^2)\alpha^3 +\allowbreak{} H\alpha^2 +\allowbreak{} T\alpha -\allowbreak{} 1$. At $\alpha = 0$ the cubic is $-1 < 0$. At the end of the window, $\alpha = 1/T$, the terms $T\alpha - 1$ cancel and what is left is $c/T^3 + (H/T^2)(1 - h^2/T)$, which is positive for $c \ge 0$ because $H > 0$ and $h^2 < T$ for $q > 1$ (Lean \texttt{cubic\_\allowbreak{}end\_\allowbreak{}pos}). By the intermediate value theorem there is a root in $(0, 1/T]$. It is the only root in the window. Suppose $\beta < \alpha$ are two roots in $(0, 1/T]$. Subtracting, $0 =\allowbreak{} P_c(\alpha) -\allowbreak{} P_c(\beta) =\allowbreak{} (\alpha -\allowbreak{} \beta)\,F$ with $F =\allowbreak{} T +\allowbreak{} H(\alpha +\allowbreak{} \beta) +\allowbreak{} (c -\allowbreak{} Hh^2)(\alpha^2 +\allowbreak{} \alpha\beta +\allowbreak{} \beta^2)$. For $q > 1$ one has $h^2 + 3 \le T$ and $H < T^2$ (Lean \texttt{tree\allowbreak{}Zero\_\allowbreak{}bounds}, \texttt{habiro\allowbreak{}Norm\_\allowbreak{}lt}), so on the window $h^2\alpha \le 1$, $h^2\beta \le 1$ and $H\alpha < T$. The first two give $Hh^2\alpha^2 \le H\alpha$, $Hh^2\beta^2 \le H\beta$ and $Hh^2\alpha\beta \le H\alpha$, so with $c \ge 0$ we get $F \ge\allowbreak{} T +\allowbreak{} H(\alpha +\allowbreak{} \beta) -\allowbreak{} H(\alpha +\allowbreak{} \beta) -\allowbreak{} H\alpha =\allowbreak{} T -\allowbreak{} H\alpha >\allowbreak{} 0$. A product of the nonzero $\alpha - \beta$ and the positive $F$ cannot be zero, so there is only one root (Lean \texttt{root\_\allowbreak{}unique}). Different $c$ give different roots, because at a common root Part 3 gives $c = c'$ ($\alpha > 0$ is a unit). Lean: \texttt{exists\allowbreak{}Unique\_\allowbreak{}window}, \texttt{coeff\_\allowbreak{}injective}.
+
+\emph{Part 2, independence.} Take the value $c_2 = H\Delta/(8\pi)$ of Form C, which is $\ge 0$ because the Bloch defect $\Delta =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2})$ is positive, and take $c_2 + 1$. By Part 1 each has its own coupling in the window. The first satisfies the Form C equation. The second does not, because a coupling fixes its coefficient and $c_2 + 1 \neq c_2$. Both satisfy the tree term, the zero mode, the one-loop factor and $c \ge 0$, so these statements cannot imply Form C or its negation (Lean \texttt{independent}). The same argument with $c = 0$ is why \hyperref[def:em-coupling-form-b-additive]{Form B} is a separate choice and not a truncation that follows from Form C.
+
+The three parts are stated together as one Lean theorem, \texttt{two\_\allowbreak{}loop\_\allowbreak{}coefficient\_\allowbreak{}free} in \texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Form\allowbreak{}CTwo\allowbreak{}Loop\allowbreak{}Independence}: its clauses are \texttt{exists\allowbreak{}Unique\_\allowbreak{}window} and \texttt{coeff\_\allowbreak{}injective} (Part 1), \texttt{independent} (Part 2) and \texttt{two\allowbreak{}Loop\_\allowbreak{}coeff\_\allowbreak{}exists\allowbreak{}Unique} (Part 3).
+\end{proof}
 
 \begin{identification}[{The electroweak scale is the Bring–Schwinger fixed point}]
   \label{ident:electroweak-vev-fixed-point}
@@ -4513,8 +4463,8 @@ The experimental uncertainty on the scale is $256\,\mathrm{ppb}$, and the record
 \phantomsection\label{rem:electroweak-vev-tree-factor-pointer}\begin{identification}[{Nearest-neighbor $3 \times 3$ skew-Cayley CKM generator hierarchy, correlated $(\mathcal{F}t^\star, \tau_n^\star)$ weak rates, and projective two-coupling Weinberg running}]
   \label{ident:electroweak-unitarity-triangle-and-weinberg-rg}
   \blockannot[drafted]{ident:electroweak-unitarity-triangle-and-weinberg-rg}{QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.ElectroweakTriangleAndWeinbergRGClass}{meqou-empirics/observations/electroweak-unitarity-triangle-conjecture.md}
-  \uses{meqou-standard-model:thm:electroweak-unitarity-triangle-and-weinberg-rg, conj:alpha-em-two-loop-bloch-schwinger, ident:electroweak-vev-fixed-point}
-Under the pre-fibre commutative-ring identities of the $3 \times 3$ skew-Cayley and projective Georgi--Quinn--Weinberg theorem, anchored to \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{the two-loop electromagnetic fixed point} and \hyperref[ident:electroweak-vev-fixed-point]{the Bring--Schwinger electroweak vacuum scale}:
+  \uses{meqou-standard-model:thm:electroweak-unitarity-triangle-and-weinberg-rg, def:alpha-em-two-loop-bloch-schwinger, ident:electroweak-vev-fixed-point}
+Under the pre-fibre commutative-ring identities of the $3 \times 3$ skew-Cayley and projective Georgi--Quinn--Weinberg theorem, anchored to \hyperref[def:alpha-em-two-loop-bloch-schwinger]{the two-loop electromagnetic fixed point} and \hyperref[ident:electroweak-vev-fixed-point]{the Bring--Schwinger electroweak vacuum scale}:
 
 \begin{enumerate}
   \item \emph{Nearest-neighbor $3 \times 3$ skew-Cayley CKM hierarchy:} The real-magnitude CKM mixing matrix \cite{kobayashi-maskawa1973} is parameterized by the tridiagonal skew-Cayley generator $(a^\star(q), b^\star =\allowbreak{} 0, c^\star(q))$ with $a^\star(q) =\allowbreak{} h[4]_q(R_{K/\pi}(q) +\allowbreak{} 1)^2 / \bigl(\dim_q(\mathbf{8}_q)(R_{K/\pi}(q) +\allowbreak{} 1)^2 -\allowbreak{} (R_{K/\pi}(q) -\allowbreak{} 1)^2\bigr)$ and $c^\star(q) = 2(h/[2]_q)^2$, satisfying cleared three-generation first-row unitarity $N_{ud}^2 +\allowbreak{} N_{us}^2 +\allowbreak{} N_{ub}^2 =\allowbreak{} D^2$.
@@ -4910,30 +4860,32 @@ The two-leg premise itself rests on a flat classical limit of the weak fibre: th
 \begin{definition}[{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}]
   \label{def:em-coupling-form-b-additive}
   \blockannot[drafted]{def:em-coupling-form-b-additive}{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{meqou-empirics/observations/em-coupling-form-b-additive.md}
-  \uses{conj:alpha-em-two-loop-bloch-schwinger}
+  \uses{def:alpha-em-two-loop-bloch-schwinger, def:em-coupling-bring-zero-mode, rem:photon-ir-zero-mode-bring}
 \emph{This definition records a choice of the model, not a derived statement.}
 
-\textbf{Form B.} Form B is the \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point} with the $\alpha^2$ term set to zero, that is, with $c_2 = 0$:
+\textbf{Form B.} Form B is the \hyperref[def:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point (Form C)} with the $\alpha^2$ term set to zero, that is, with $c_2 = 0$:
 $1/\alpha =\allowbreak{} q[9]_q[10]_q +\allowbreak{} b_1(\mathrm{Bring})/\mathrm{Area}(\mathrm{Bring}) +\allowbreak{} c_0\alpha +\allowbreak{} c_1\alpha^2,$
 with the Form-B ladder coefficients $c_0, c_1$ and the one-loop measure fixed by the period share $2\mu_1 = a_0$, $a_0 = 1/(4\pi)$.
 
-\textbf{Why it is a choice.} The two-loop conjecture and Form B differ in exactly one premise, the $\alpha^2$ term. Form B sets it to zero; the conjecture sets it to the Bloch defect coefficient $c_2$. Nothing on main selects $c_2 = 0$, and the coefficient $c_2$ is independent of the other terms (Lean \texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Form\allowbreak{}CTwo\allowbreak{}Loop\allowbreak{}Independence}), so the truncation is a named choice.
+\textbf{Leading order.} At order $\alpha^0$ Form B is the \hyperref[def:em-coupling-bring-zero-mode]{additive Bring zero-mode form}, $1/\alpha =\allowbreak{} q[9]_q[10]_q +\allowbreak{} 2/(3\pi) +\allowbreak{} \mathcal{O}(\alpha)$. The zero-mode reading is part of this choice: the added term is the density of harmonic $1$-forms on Bring's surface, one of six canonical zero-mode readings that give six different couplings (\hyperref[rem:photon-ir-zero-mode-bring]{the reading}).
 
-\textbf{What is proved about it.} The zero-mode term $2/(3\pi)$ is proved from the Bring tiling and Gauss–Bonnet, and the vertex-pair scalar $-h^2$ from the four-topology fermion loop. The one-loop measure $\mu_1$, the index $9$ and the additive assembly are part of the choice. \hyperref[prop:form-b-two-loop-exclusive]{Form B and the two-loop conjecture have no common solution} for $q > 1$. The two-loop conjecture is the canonical form; Form B is stated beside it as the zero-defect truncation. The Rydberg row computed with this $\alpha$ is not an independent test.
+\textbf{Why it is a choice.} Form C and Form B differ in exactly one premise, the $\alpha^2$ term. Form B sets it to zero; Form C sets it to the Bloch defect coefficient $c_2$. Nothing on main selects $c_2 = 0$, and the coefficient is independent of the other terms (\hyperref[prop:two-loop-coefficient-free]{the two-loop coefficient is free}), so the truncation is a named choice.
+
+\textbf{What is proved about it.} The zero-mode term $2/(3\pi)$ is proved from the Bring tiling and Gauss–Bonnet, and the vertex-pair scalar $-h^2$ from the four-topology fermion loop. The one-loop measure $\mu_1$, the index $9$, the zero-mode reading and the additive assembly are part of the choice. \hyperref[prop:form-b-two-loop-exclusive]{Form B and Form C have no common solution} for $q > 1$. Form C is the canonical form; Form B is stated beside it as the zero-defect truncation. The Rydberg row computed with this $\alpha$ is not an independent test.
 \end{definition}
 
-\begin{proposition}[{Form B and the two-loop fine-structure conjecture have no common solution}]
+\begin{proposition}[{Form B and Form C, the two-loop fine-structure fixed point, have no common solution}]
   \label{prop:form-b-two-loop-exclusive}
   \blockannot[drafted]{prop:form-b-two-loop-exclusive}{QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive.formB_formC_exclusive}{meqou-empirics/observations/form-b-two-loop-exclusive.md}
-  \uses{def:em-coupling-form-b-additive, conj:alpha-em-two-loop-bloch-schwinger}
-Let $q > 1$ and $\alpha > 0$. There is no pair $(q, \alpha)$ that satisfies both \hyperref[def:em-coupling-form-b-additive]{Form B} and the pinned \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point}.
+  \uses{def:em-coupling-form-b-additive, def:alpha-em-two-loop-bloch-schwinger}
+Let $q > 1$ and $\alpha > 0$. There is no pair $(q, \alpha)$ that satisfies both \hyperref[def:em-coupling-form-b-additive]{Form B} and the pinned \hyperref[def:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point}.
 \end{proposition}
 
 \begin{proof}[{Proof that Form B and the two-loop conjecture exclude each other}]
   \label{prf:form-b-two-loop-exclusive}
   \blockannot[drafted]{prf:form-b-two-loop-exclusive}{}{meqou-empirics/observations/form-b-two-loop-exclusive-proof.md}
   \uses{prop:form-b-two-loop-exclusive}
-First, Form B with its period share $2\mu_1 = a_0$ and heat-kernel coefficient $a_0 = 1/(4\pi)$ can be rewritten as the two-loop fixed point with the added term $c_2 = 0$. After that, both statements are fixed-point equations for $1/\alpha$ with the same tree term, the same Bring zero-mode term and the same one-loop ladder terms. They differ only in the added two-loop term $c_2\alpha^2$: Form B puts $c_2 = 0$, and the two-loop conjecture puts $H(q)\,\Delta(q)/(\pi\, b_1)$, where $H(q)$ is the Habiro norm, $\Delta(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2})$ is the Bloch defect and $b_1 = 8$ is the first Betti number of the Bring surface (genus $4$).
+First, Form B with its period share $2\mu_1 = a_0$ and heat-kernel coefficient $a_0 = 1/(4\pi)$ can be rewritten as the two-loop fixed point with the added term $c_2 = 0$. After that, both statements are fixed-point equations for $1/\alpha$ with the same tree term, the same Bring zero-mode term and the same one-loop ladder terms. They differ only in the added two-loop term $c_2\alpha^2$: Form B puts $c_2 = 0$, and Form C puts $H(q)\,\Delta(q)/(\pi\, b_1)$, where $H(q)$ is the Habiro norm, $\Delta(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2})$ is the Bloch defect and $b_1 = 8$ is the first Betti number of the Bring surface (genus $4$).
 
 Suppose one $(q, \alpha)$ satisfied both. Subtracting the two equations leaves the difference of the two values of $c_2$ times $\alpha^2$. Since $\alpha \neq 0$, the two coefficients must be equal, so $0 = H(q)\,\Delta(q)/(\pi\, b_1)$.
 
@@ -8863,7 +8815,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (34 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (36 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
@@ -8886,10 +8838,12 @@ Every definition in the text, alphabetically (34 entries). Each term links to it
 \hangindent=1em\hyperref[def:edge-share-markov-power-uncapped]{Edge share as an uncapped Markov power of completed cells}\dotfill\ref{def:edge-share-markov-power-uncapped}, p.\,\pageref{def:edge-share-markov-power-uncapped}\,\folioleanhref{QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:em-coupling-form-b-additive]{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}\dotfill\ref{def:em-coupling-form-b-additive}, p.\,\pageref{def:em-coupling-form-b-additive}\,\folioleanhref{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{$\forall$}\par
+\hangindent=1em\hyperref[def:alpha-em-two-loop-bloch-schwinger]{Form C: the two-loop Bloch–Schwinger fixed point for the fine-structure constant}\dotfill\ref{def:alpha-em-two-loop-bloch-schwinger}, p.\,\pageref{def:alpha-em-two-loop-bloch-schwinger}\,\folioleanhref{QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow}{$\forall$}\par
 \hangindent=1em\hyperref[def:alpha-preformation-unity]{Formation probability of an α cluster, taken to be one}\dotfill\ref{def:alpha-preformation-unity}, p.\,\pageref{def:alpha-preformation-unity}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity}{$\forall$}\par
 \par\medskip{\bfseries H}\par\nopagebreak
 \hangindent=1em\hyperref[def:heavy-quark-yukawa-boundary-locks]{Heavy-quark Yukawa boundary locks at the chiral thresholds (a choice of the model)}\dotfill\ref{def:heavy-quark-yukawa-boundary-locks}, p.\,\pageref{def:heavy-quark-yukawa-boundary-locks}\,\folioleanhref{QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks}{$\forall$}\par
 \par\medskip{\bfseries L}\par\nopagebreak
+\hangindent=1em\hyperref[def:em-coupling-bring-zero-mode]{Leading order of Form B: the additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$}\dotfill\ref{def:em-coupling-bring-zero-mode}, p.\,\pageref{def:em-coupling-bring-zero-mode}\,\folioleanhref{QOU.Electromagnetism.ZeroModeReadingFree.zero_mode_reading_free}{$\forall$}\par
 \hangindent=1em\hyperref[def:chiral-light-quark-mass-laws]{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}\dotfill\ref{def:chiral-light-quark-mass-laws}, p.\,\pageref{def:chiral-light-quark-mass-laws}\,\folioleanhref{QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws}{$\forall$}\par
 \hangindent=1em\hyperref[def:lepton-equipartition]{Lepton equipartition}\dotfill\ref{def:lepton-equipartition}, p.\,\pageref{def:lepton-equipartition}\,\folioleanhref{QOU.MassTheory.LeptonReading.KoideBalance}{$\forall$}\par
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par

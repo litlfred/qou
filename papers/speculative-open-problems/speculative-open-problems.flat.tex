@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 \end{center}
 
 \vspace{0.8em}
@@ -945,7 +945,86 @@ equal $(1 +\allowbreak{} w +\allowbreak{} w^2 +\allowbreak{} w^3 +\allowbreak{} 
 \textbf{What is not known.} No family with these properties is known. The obvious states, from a handlebody bounding $\Sigma_4$, break the $S_5$ symmetry. Any candidate family must be named before anything is computed. Choosing among several candidates by comparing their $T_k$ with a target ratio would be a fit, not a test.
 \end{conjecture}
 
-\section{$q$-Hecke correspondences}
+\section{$\mathcal{D}_q$-modules on $\mathrm{Bun}_G$}
+\label{sec:dq-modules-bun-g}
+\sectionannot{sec:dq-modules-bun-g}
+\phantomsection\label{sec:dq-modules-intro}
+The \hyperref[conj:q-geometric-langlands]{conjecture} speaks of $\mathcal{D}_q$-modules on a stack $\mathrm{Bun}_{G_q}(X)$. The paper does not define a stack of bundles for a quantum group. In the known quantum versions of the correspondence on $\mathrm{Bun}_G(X)$, the group $G$ and the stack $\mathrm{Bun}_G(X)$ stay classical, and $q$ is a twist of the sheaves. This section takes that \hyperref[def:dq-module-bun-g]{definition} over from the literature, for every connected reductive group and every curve, and states it over every commutative ring, for every unit $q$. The \hyperref[prop:dq-module-support]{next result} says where such a sheaf can be different from zero. It gives back the known case of a torus and the classical case $q = 1$, and it computes all $\mathcal{D}_q$-modules for every such group on the projective line when the level is non-degenerate and $q$ is generic. The section ends with \hyperref[rem:dq-module-consequences]{what the definition changes} in the conjecture.
+
+\begin{definition}[{$\mathcal{D}_q$-modules on $\mathrm{Bun}_G$}]
+  \label{def:dq-module-bun-g}
+  \blockannot[compiled]{def:dq-module-bun-g}{QOU.DqModuleBunG}{speculative-open-problems/q-geometric-langlands/dq-module-bun-g.md}
+Let $X$ be a smooth projective curve over $\mathbb{C}$ and $G$ a connected reductive group with maximal torus $T$ and cocharacter lattice $\Lambda$. Let $\mathrm{Bun}_G(X)$ be the stack of $G$-bundles on $X$.
+
+\textbf{Level.} Let $\mathcal{L}$ be a line bundle on $\mathrm{Bun}_G(X)$ and $\kappa$ a symmetric bilinear form on $\Lambda$ with integer values. The line bundle has \emph{level} $\kappa$ if the following holds for all $\lambda, \mu \in \Lambda$. Let $P$ be a $G$-bundle induced from a $T$-bundle of degree $\lambda$. Then $\mu$ gives automorphisms $\mathbb{G}_m \to \mathrm{Aut}(P)$, and they act on the fibre $\mathcal{L}_P$ with weight $\kappa(\lambda, \mu)$. For example, the determinant of the cohomology $R\Gamma(X, \mathfrak{g}_P)$ of the adjoint bundle has the level $\kappa(\lambda, \mu) =\allowbreak{} \mathrm{tr}(\mathrm{ad}\,\lambda \circ \mathrm{ad}\,\mu)$, the trace on the Lie algebra $\mathfrak{g}$, and the dual line bundle has the negative of this level.
+
+Let $\mathcal{L}^\times \to\allowbreak{} \mathrm{Bun}_G(X)$ be the complement of the zero section. Its fibres are copies of $\mathbb{C}^\times$, and each has the loop that goes once around zero.
+
+\textbf{Definition.} Let $R$ be a commutative ring and $q \in R$ a unit. A \textbf{\defterm{dq-module-bun-g}{$\mathcal{D}_q$-module on $\mathrm{Bun}_G(X)$}} at level $\mathcal{L}$ is a sheaf of $R$-modules on $\mathcal{L}^\times$ with two properties.
+
+\begin{enumerate}
+  \item \emph{Twist.} It is locally constant along the fibres of $\mathcal{L}^\times \to\allowbreak{} \mathrm{Bun}_G(X)$, and the loop around zero acts on its stalks as multiplication by $q$.
+  \item \emph{Nilpotence.} Its singular support is nilpotent, that is, it lies over the cone of nilpotent Higgs fields in $T^*\mathrm{Bun}_G(X)$.
+\end{enumerate}
+
+A map of $\mathcal{D}_q$-modules is a map of sheaves. The category is written $\mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_G(X))$. The definition is the one of Ben-Zvi and Nadler \cite[§4.10]{benzvi-nadler2016-betti}, with three changes. They take $R = \mathbb{C}$, the determinant line bundle and the derived category. Here $R$ is any commutative ring, $\mathcal{L}$ is any line bundle with a level, and the category is the ordinary one.
+
+\textbf{Why these are called $\mathcal{D}$-modules.} Over $R = \mathbb{C}$ take a number $c$ with $q = \exp(2\pi i c)$. The $\mathcal{D}$-modules on $\mathrm{Bun}_G(X)$ twisted by the power $\mathcal{L}^c$ correspond, on the regular holonomic side, to the sheaves that satisfy the twist condition. Another choice of $c$ differs by an integer $n$, and the tensor product with $\mathcal{L}^n$ identifies the two kinds of twisted $\mathcal{D}$-modules. So only $q$ matters. The sheaf form needs no exponential, and it makes sense over every commutative ring.
+
+\textbf{In terms of paths.} A sheaf that is locally constant on the strata of a stratification is a functor on the category of exit paths: a point goes to the stalk, and a path that leaves a stratum for a larger one goes to the map between the stalks. The loop around zero is an automorphism $\zeta_x$ of every point $x$ of $\mathcal{L}^\times$, and it commutes with every path. So the twist condition reads as follows. For a category $\mathcal{C}$ with an automorphism $\zeta$ of its identity functor, a \emph{$\mathcal{D}_q$-module on $(\mathcal{C}, \zeta)$} is a functor $F$ from $\mathcal{C}$ to $R$-modules such that $F(\zeta_x)$ is multiplication by $q$ for every object $x$.
+\end{definition}
+
+\begin{proposition}[{Where a $\mathcal{D}_q$-module lives}]
+  \label{prop:dq-module-support}
+  \blockannot[compiled]{prop:dq-module-support}{QOU.QGeometricLanglands.DqModule.dqModule_main}{speculative-open-problems/q-geometric-langlands/dq-module-support.md}
+  \uses{def:dq-module-bun-g}
+Let $\mathcal{C}$ be a small category with an automorphism $\zeta$ of its identity functor, $R$ a commutative ring and $q \in R$ a unit. A \hyperref[def:dq-module-bun-g]{$\mathcal{D}_q$-module} on $(\mathcal{C}, \zeta)$ is a functor $F$ from $\mathcal{C}$ to $R$-modules such that every $F(\zeta_x)$ is multiplication by $q$.
+
+\begin{enumerate}
+  \item \emph{(Loops of finite order.) Let $x$ be an object with $\zeta_x^n = 1$ for an integer $n$. Then $q^n$ acts as $1$ on $F(x)$ for every $\mathcal{D}_q$-module $F$. If $q^n - 1$ is a unit, then $F(x) = 0$.}
+  \item \emph{(One open point.) Let $o$ be an object with these properties: the endomorphisms of $o$ are the powers of $\zeta_o$, and these are all different; every object that receives a map from $o$ is isomorphic to $o$; every object $y$ that is not isomorphic to $o$ has an integer $n$ with $\zeta_y^n = 1$ and $q^n - 1$ a unit. Then $F \mapsto F(o)$ is an equivalence from the $\mathcal{D}_q$-modules to the $R$-modules.}
+  \item \emph{(The value at $q = 1$.) Let $\bar{\mathcal{C}}$ be the category $\mathcal{C}$ with every $\zeta_x$ made equal to $1$. For $q = 1$, composition with $\mathcal{C} \to \bar{\mathcal{C}}$ is an equivalence from the functors $\bar{\mathcal{C}} \to\allowbreak{} R\text{-}\mathrm{mod}$ to the $\mathcal{D}_q$-modules on $(\mathcal{C}, \zeta)$.}
+\end{enumerate}
+
+\textbf{Application to bundles.} Items 1 to 3 are checked in Lean. The passage from bundles to categories is not, and is argued in the proof. Let $\mathcal{L}$ be a line bundle of level $\kappa$ on $\mathrm{Bun}_G(X)$.
+
+\begin{itemize}
+  \item \emph{Where a $\mathcal{D}_q$-module vanishes.} Let $\mathbb{G}_m$ act on a bundle $P$ by automorphisms, with weight $n$ on the fibre $\mathcal{L}_P$. Then the $n$-th power of the loop around zero can be contracted in $\mathcal{L}^\times$ over the point $P$. By item 1 every $\mathcal{D}_q$-module has stalk zero at $P$ if $q^n - 1$ is a unit. In particular this holds for a bundle induced from a $T$-bundle of degree $\lambda$ as soon as $q^{\kappa(\lambda, \mu)} - 1$ is a unit for some $\mu$.
+  \item \emph{Tori.} Let $G = T$ and let $\kappa$ be even. Every component of $\mathrm{Bun}_T(X)$ is, up to homotopy, a torus times $BT$. Assume that the Chern class of $\mathcal{L}$ on this torus is, for every component and up to sign, the form $\omega$ of the \hyperref[thm:q-gl-betti-torus]{correspondence for a torus}, the tensor product of the intersection form with $\kappa$. The level alone does not give this: it says nothing about the directions of the Jacobian. Every bundle of degree $\lambda$ has the automorphisms $T$, and nilpotence says that the sheaf is locally constant. So the category of $\mathcal{D}_q$-modules is equivalent to the automorphic side of that correspondence.
+  \item \emph{The classical case.} For $q = 1$ a $\mathcal{D}_q$-module is a sheaf on $\mathrm{Bun}_G(X)$ with nilpotent singular support. This is the ordinary category that belongs to the automorphic side of the classical correspondence in its topological form \cite{benzvi-nadler2016-betti}.
+  \item \emph{The projective line.} Let $X = \mathbb{P}^1$, let $\kappa$ be non-degenerate, and let $q^n - 1$ be a unit for every $n \geq 1$, for example $q$ not a root of unity in a field. Then for every connected reductive $G$ the stalk at the trivial bundle is an equivalence
+\end{itemize}
+\[
+  \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_G(\mathbb{P}^1)) \xrightarrow{\ \sim\ } R\text{-}\mathrm{mod} .
+\]
+This is a statement about ordinary categories. The derived category of these sheaves is not the derived category of $R$-modules, because the trivial bundle has the automorphism group $G$ and the classifying space $BG$ has cohomology. At $q = 1$ all bundles contribute, and there are infinitely many if $G$ is not trivial.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of where a $\mathcal{D}_q$-module lives}]
+  \label{prf:dq-module-support}
+  \blockannot[drafted]{prf:dq-module-support}{}{speculative-open-problems/q-geometric-langlands/dq-module-support-proof.md}
+The loop acts in two ways at once: as the number $q$, because of the twist, and with finite order at objects with many automorphisms. Both together leave room only for zero. What remains is a statement about extending functors by zero.
+
+\textbf{Item 1.} The functor $F$ respects composition, so $F(\zeta_x^n)$ is multiplication by $q^n$. If $\zeta_x^n = 1$, this is the identity, and $(q^n - 1)\,m = 0$ for every $m \in F(x)$. If $q^n - 1$ is a unit, then $m = 0$.
+
+\textbf{Item 2.} By item 1 every $\mathcal{D}_q$-module is zero at all objects that are not isomorphic to $o$.
+
+\emph{Maps.} A map $F \to F'$ of $\mathcal{D}_q$-modules is determined by its value at $o$, because it is zero where $F$ is zero. Conversely let $g \colon F(o) \to F'(o)$ be linear. It commutes with the endomorphisms of $o$, because these act as powers of $q$. So $g$ can be moved along isomorphisms to all objects isomorphic to $o$, and the result does not depend on the isomorphism. At all other objects take the map zero. This is natural for a map $x \to y$ of $\mathcal{C}$. If $x$ is not isomorphic to $o$, then $F(x) = 0$ and there is nothing to check. If $x$ is isomorphic to $o$, then so is $y$ by the second property of $o$, and naturality is the statement that $g$ commutes with the endomorphisms of $o$.
+
+\emph{Objects.} Let $M$ be an $R$-module. The powers of $\zeta_o$ are all different, so letting $\zeta_o^n$ act as $q^n$ defines a functor on the full subcategory with the one object $o$. Its left Kan extension $F$ to $\mathcal{C}$ has $F(o) = M$. At an object $y$ that is not isomorphic to $o$ there is no map from $o$ to $y$, so $F(y)$ is a colimit over the empty category, which is zero. So $F$ is the extension by zero, and $F(\zeta_x)$ is multiplication by $q$ at every object.
+
+\textbf{Item 3.} For $q = 1$ the condition says $F(\zeta_x) = 1$ for all $x$. These are the functors that factor through $\bar{\mathcal{C}}$, in exactly one way, and the natural transformations are the same.
+
+\textbf{The application.} \emph{Weights.} The automorphisms $\mathbb{G}_m$ of $P$ act on the fibre $\mathcal{L}_P^\times =\allowbreak{} \mathbb{C}^\times$ through $t \mapsto t^n$. In the quotient of $\mathcal{L}_P^\times$ by this action an orbit becomes a point up to automorphisms, so the image of the circle in $\mathbb{G}_m$ becomes contractible. This image goes $n$ times around zero.
+
+\emph{Tori.} For a torus all Higgs fields that are nilpotent are zero, so nilpotence means locally constant. In degree $\lambda$ the stack is, up to homotopy, a torus with fundamental group $L =\allowbreak{} H_1(X, \mathbb{Z}) \otimes \Lambda$ times $BT$. The complement of the zero section over the torus has as its fundamental group a central extension of $L$ by $\mathbb{Z}$, and its commutator is the Chern class of $\mathcal{L}$ restricted to the torus. By assumption this is $\omega$ or $-\omega$. Central extensions of a free abelian group are determined by their commutator, and $v \mapsto -v$ on half of a symplectic basis of $H_1(X, \mathbb{Z})$ changes the sign. So the extension is the group $E$ of the \hyperref[thm:q-gl-betti-torus]{torus case}, with the same central loop. The automorphisms $T$ make the powers $\kappa(\lambda, \mu)$ of the loop trivial. A representation of this group in which the loop acts as $q$ is a representation of $E$ with the same property on which every $q^{\kappa(\lambda, \mu)}$ acts as $1$. This is the description given there.
+
+\emph{The case $q = 1$.} The fibres of $\mathcal{L}^\times \to\allowbreak{} \mathrm{Bun}_G(X)$ are connected. So a sheaf that is constant along them comes from exactly one sheaf on $\mathrm{Bun}_G(X)$.
+
+\emph{The projective line.} Every $G$-bundle on $\mathbb{P}^1$ is induced from a $T$-bundle. Its degree $\lambda$ is unique up to the Weyl group. If $\lambda \neq 0$, there is a $\mu$ with $n = \kappa(\lambda, \mu) \neq 0$, and $q^n - 1$ is a unit: for negative $n$ it is $-q^n(q^{-n} - 1)$. So all stalks vanish except at the trivial bundle. The trivial bundle is an open point, because $H^1(\mathbb{P}^1, \mathfrak{g} \otimes \mathcal{O}) =\allowbreak{} 0$, and its automorphism group is $G$. The group $G$ acts on the fibre of $\mathcal{L}$ there through a character. This character has weight $\kappa(0, \mu) = 0$ on every $\mu$, so it is trivial. Hence $\mathcal{L}^\times$ over this point is $\mathbb{C}^\times \times BG$. Since $G$ is connected, a sheaf on it with monodromy $q$ is an $R$-module. A sheaf whose stalks vanish outside an open set is the extension by zero of its restriction to that set. So the stalk at the trivial bundle is an equivalence, as in item 2. Nilpotence is no condition here: the characteristic coefficients of a Higgs field are sections of powers of the canonical bundle of positive degree, and on $\mathbb{P}^1$ these are zero.
+\end{proof}
+
+\phantomsection\label{rem:dq-module-consequences}\section{$q$-Hecke correspondences}
 \label{sec:q-hecke-correspondences}
 \sectionannot{sec:q-hecke-correspondences}
 \phantomsection\label{sec:q-hecke-correspondences-intro}
@@ -2313,7 +2392,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \phantomsection\label{sec:nuclear-questions-intro}
 This chapter uses the chapter \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
 
-It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. Then come \hyperref[rem:atomic-lp-stability-dressing]{a test for the stability of atoms} that turns out to say nothing, and a reading of \hyperref[rem:color-pairing-binding]{pairs of colours} as binding. \hyperref[conj:c-from-color-flavor-swap]{A conjecture} says how the force between nucleons behaves when every quark becomes an antiquark, and \hyperref[rem:isovector-chiral-residue]{a remark} tests a constant that would tell mirror nuclei apart. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
+It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. The third reads \hyperref[rem:gram-weighted-qvalue]{the energy of a beta decay as a loss of length}. Then come \hyperref[rem:atomic-lp-stability-dressing]{a test for the stability of atoms} that turns out to say nothing, and a reading of \hyperref[rem:color-pairing-binding]{pairs of colours} as binding. \hyperref[conj:c-from-color-flavor-swap]{A conjecture} says how the force between nucleons behaves when every quark becomes an antiquark, and \hyperref[rem:isovector-chiral-residue]{a remark} tests a constant that would tell mirror nuclei apart. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
 
 \begin{definition}[{Algebraic primality of a strand count}]
   \label{def:algebraic-primality}
@@ -2496,7 +2575,7 @@ Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$ for real $q >
 The choice is the angle. Three strands supply a turn for every angle, and none of the relations of $H_3(q)$ prefers $\alpha$. The coefficients of $M_\beta$ are real functions of $q$, and \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{they cannot all be rational}. The transfer matrices of $\beta$ decay, whose entries are rational in $q$, therefore do not give $M_\beta$. A derivation of $\alpha$ would have to come from a further principle that fixes how far the strands turn.
 \end{definition}
 
-\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
+\phantomsection\label{sec:beta-decay-length}\phantomsection\label{rem:gram-weighted-qvalue}\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
 \label{sec:antiquarks-and-mirror-nuclei}
 \sectionannot{sec:antiquarks-and-mirror-nuclei}
 \begin{conjecture}[{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$}]
@@ -3044,10 +3123,12 @@ Don Zagier.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (11 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (12 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:algebraic-primality]{Algebraic primality of a strand count}\dotfill\ref{def:algebraic-primality}, p.\,\pageref{def:algebraic-primality}\,\folioleanhref{QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{$\forall$}\par
+\par\medskip{\bfseries D}\par\nopagebreak
+\hangindent=1em\hyperref[def:dq-module-bun-g]{$\mathcal{D}_q$-modules on $\mathrm{Bun}_G$}\dotfill\ref{def:dq-module-bun-g}, p.\,\pageref{def:dq-module-bun-g}\,\folioleanhref{QOU.DqModuleBunG}{$\forall$}\par
 \par\medskip{\bfseries O}\par\nopagebreak
 \hangindent=1em\hyperref[def:collatz-contact-boundary]{Orbit $[2]_q$-contact average and heuristic contact locus}\dotfill\ref{def:collatz-contact-boundary}, p.\,\pageref{def:collatz-contact-boundary}\,\folioleanhref{QOU.Core.collatz_contact_boundary}{$\forall$}\par
 \par\medskip{\bfseries Q}\par\nopagebreak

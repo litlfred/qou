@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f92641648e71c0e518afca9ffc37adc88ae6263f}{\texttt{f92641648}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
 \end{center}
 
 \vspace{0.8em}
@@ -34377,7 +34377,7 @@ The chapter's problem is to compute nuclear binding and decay energies from brai
 
 Binding between nucleons is then settled at the smallest scale. \hyperref[sec:nn-isospin-interface]{The two-nucleon section} proves the isospin singlet always binds more and that the binding functional must be logarithmic; \hyperref[sec:isospin-interface-wigner-crystal]{the interface section} separates channel selection from bond strength and reaches Wigner $\mathrm{SU}(4)$; \hyperref[sec:wigner-cusp-monopole-electroweak]{the Jucys–Murphy section} derives the symmetry-energy cusp; and \hyperref[sec:kirchhoff-port-few-body-bbn]{the Kirchhoff–Tellegen section} treats few-body nuclei as port networks. With these, \hyperref[sec:nuclear-binding]{binding regimes and magic numbers} chart the $(Z, N)$ plane and \hyperref[sec:derived-atoms]{derived light atoms} check the regimes on explicit normal forms.
 
-Decay needs a transition operator on those normal forms. The \hyperref[sec:garside-gram]{typed Garside element} supplies it, \hyperref[sec:transfer-beta-decay]{transfer matrices} give symbolic neutron $Q$-values, and three further sections treat the \hyperref[sec:qbeta-spectral-bridge-silver-null]{deeper brane-tower terms}, \hyperref[sec:gamow-teller-typeb-radiative-splits]{Gamow–Teller selection} and \hyperref[sec:cabibbo-shape-cottingham-mec]{shape factors}. Adding electron strands gives the \hyperref[def:atomic-braid]{atomic braid}.
+Decay needs a transition operator on those normal forms. \hyperref[sec:transfer-beta-decay]{Transfer matrices} supply it and give symbolic neutron $Q$-values, and three further sections treat the \hyperref[sec:qbeta-spectral-bridge-silver-null]{deeper brane-tower terms}, \hyperref[sec:gamow-teller-typeb-radiative-splits]{Gamow–Teller selection} and \hyperref[sec:cabibbo-shape-cottingham-mec]{shape factors}. Adding electron strands gives the \hyperref[def:atomic-braid]{atomic braid}.
 
 Individual decay endpoints need the active nucleon separated from spectators, which \hyperref[sec:branching-qvalue]{the branching section} does; \hyperref[sec:frobenius-positivity-seniority-qalpha]{$\alpha$ preformation} and \hyperref[sec:alpha-halo-simplicial-droplet-slopes]{halo geometry} extend it to $\alpha$ decay and to the light-to-bulk splice. The chapter closes with \hyperref[sec:pair-production-anyon]{pair production}, the \hyperref[sec:beta-stability-closure]{binding Lagrangian} whose isobaric minima give the stability line, and \hyperref[sec:color-tube-bstarstar-isobaric-rearrangement]{colour-tube and $B^{**}$ laws}.
 
@@ -37916,7 +37916,7 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 
 The operator regimes of \hyperref[sec:nuclear-binding]{the previous section} are statements about recorded LP runs; this section checks them on explicit braid words. It is computational: four worked examples, with tables, give the Gröbner–Shirshov normal forms of four light atoms, the first two derived from photon pair production.
 
-\hyperref[ex:hydrogen-derived-nf]{Hydrogen} is the base case: one nucleon and one electron, with tables of its normal-form coefficients and of the volume and crossing contributions to its mass. \hyperref[ex:helium4-derived-nf]{Helium-4} is the first doubly magic closure. \hyperref[ex:li6-derived-nf]{Lithium-6} is the lightest bound nucleus past it and shows, step by step in a table, the transition between operator regimes during assembly. \hyperref[ex:o16-derived-nf]{Oxygen-16} is the next doubly magic closure at $Z = N = 8$. The recurring staircase of typed crossings in these normal forms is what \hyperref[sec:garside-gram]{the next section} formalises.
+\hyperref[ex:hydrogen-derived-nf]{Hydrogen} is the base case: one nucleon and one electron, with tables of its normal-form coefficients and of the volume and crossing contributions to its mass. \hyperref[ex:helium4-derived-nf]{Helium-4} is the first doubly magic closure. \hyperref[ex:li6-derived-nf]{Lithium-6} is the lightest bound nucleus past it and shows, step by step in a table, the transition between operator regimes during assembly. \hyperref[ex:o16-derived-nf]{Oxygen-16} is the next doubly magic closure at $Z = N = 8$.
 
 \phantomsection\label{ex:hydrogen-derived-nf}\begin{table}[htbp]
   \centering
@@ -37978,73 +37978,7 @@ $pppnn \to pppnnn$ & $A = 6$ & $C_{pn}$ (bare crossing) & \textbf{III} & $0.000$
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{ex:o16-derived-nf}\section{Typed Garside Element and Gram-Weighted $\mathcal{Q}_q$-Value}
-\label{sec:garside-gram}
-\sectionannot{sec:garside-gram}
-\phantomsection\label{sec:garside-gram-intro}
-The light-atom normal forms of \hyperref[sec:derived-atoms]{the previous section} repeat a staircase of typed \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} crossings. A decay converts one strand of that staircase, so a theory of $\beta$-decay energies needs the staircase as an object. This short section supplies it.
-
-\hyperref[def:typed-garside-element]{The typed Garside element} $\Delta_{Z,N}$ of a nucleus in a given nucleon ordering is the definition; a remark compares it with the construction that uses adjacent crossings only. \hyperref[rem:gram-weighted-qvalue]{The Gram-weighted $\mathcal{Q}_q$-value remark} then writes the $\beta^-$ $\mathcal{Q}_q$-value as a Frobenius norm (a length measured with the trace pairing) over conversion channels weighted by the inverse Gram matrix on the subspace spanned by parent and daughters. Three auxiliary properties it uses, positivity of the channel terms, the preference of the Gram weights for boundary neutrons and indefiniteness of $G$, are stated as open hypotheses. A last remark relates the Gram weights to the eigenstructure of $G$ and the adjoint character. \hyperref[sec:transfer-beta-decay]{The next section} turns the conversion into a transfer-matrix insertion.
-
-\begin{definition}[{Typed Garside element of the nuclear braid}]
-  \label{def:typed-garside-element}
-  \blockannot[compiled]{def:typed-garside-element}{QOU.Archimedean.TypedGarsideElement}{meqou-standard-model/nuclear-interactions/typed-garside-element.md}
-  \uses{def:typed-crossing-operator, meqou-foundations:prop:braiding-induced-ordering, prop:nuclear-groebner-reduction}
-\emph{Let $\mathcal{A}(Z, N)$ be a \refterm{stable-nucleus}{nucleus} with $A = Z + N$ nucleons in ordering $(t_0, \ldots, t_{A-1})$ where $t_i \in \{p, n\}$. The \textbf{\defterm{typed-garside-element}{typed Garside element}} is the element $\mathcal{G}(t_0, \ldots, t_{A-1}) \in H_A(q)$ built by the Garside staircase with typed crossings.}
-
-\textbf{Construction.}
-The Garside staircase has $A - 1$ levels. At level $\ell$, strand $\ell + 1$ crosses all earlier strands from right to left. Each crossing is typed by the nucleon pair $(t_j, t_{\ell+1})$:
-
-\begin{equation}\label{eq:typed-garside}
-  \mathcal{G}(t_0, \ldots, t_{A-1})
-  \;=\;
-  \prod_{\ell=0}^{A-2}
-  \;\prod_{j=\ell}^{0}
-  C(t_j,\, t_{\ell+1};\, \sigma_j),
-\end{equation}
-where $C(f_i, f_j; \sigma_k) =\allowbreak{} \sigma_k +\allowbreak{} d(f_i, f_j)$ is the \refterm{typed-crossing-operator}{typed crossing operator} with coefficients:
-\[
-  d(p, p) = 0, \qquad
-  d(n, n) = -(q - q^{-1}), \qquad
-  d(p, n) = d(n, p) = -\tfrac{1}{2}(q - q^{-1}).
-\]
-
-The product defines an intrinsic element of the Hecke algebra $H_A(q)$, independent of any rewriting system or reduction path.
-\end{definition}
-
-\phantomsection\label{rem:typed-garside-element-adjacent-comparison}\phantomsection\label{rem:gram-weighted-qvalue}\phantomsection\label{rem:gram-weight-eigenstructure}\begin{definition}[{$\mathcal{Q}_q$-value of $\tau$ decay, with $W^{*}$ as a virtual subword}]
-  \label{def:tau-decay-q-value}
-  \blockannot[compiled]{def:tau-decay-q-value}{QOU.TauDecay.qValue}{meqou-standard-model/nuclear-interactions/tau-decay-q-value.md}
-  \uses{def:Q-value-transition, meqou-foundations:def:virtual-subword, meqou-foundations:def:categorical-action}
-Let $\tau$, $\ell$, $\nu_\tau$ and $\bar\nu_\ell$ be the words of the leptonic decay
-$\tau^-\allowbreak{} \to \nu_\tau +\allowbreak{} \ell^-\allowbreak{} + \bar\nu_\ell$, and let $\mathfrak{S}_q$ be the categorical
-action (categorical action), taken as an observable: a class
-function, $\mathfrak{S}_q(xy) =\allowbreak{} \mathfrak{S}_q(yx)$. The \defterm{tau-decay-q-value}{$\tau$-decay $\mathcal{Q}_q$-value} is
-\[
-  \mathcal{Q}_q(\tau)
-  =
-  \mathfrak{S}_q(\tau) - \mathfrak{S}_q(\ell) - \mathfrak{S}_q(\nu_\tau) - \mathfrak{S}_q(\bar\nu_\ell),
-\]
-by the same rule as the $\beta$-decay value (\hyperref[def:Q-value-transition]{$\mathcal{Q}_q$-value}).
-Classical energy conservation is not assumed; it is the $q = 1$ limit.
-
-\textbf{The intermediate $W^{-*}$.} No word is assigned to $W^{-*}$. It enters only as a
-virtual subword: a loop $y\,\tau\,y^{-1}$ around the parent. Since
-$\mathfrak{S}_q$ is a class function, $\mathfrak{S}_q(y\,\tau\,y^{-1}) =\allowbreak{} \mathfrak{S}_q(\tau)$, so
-the loop does not change $\mathcal{Q}_q(\tau)$. It carries no propagator and no energy of its own.
-
-\textbf{Neutrinos.} The neutrinos are unknots with $\mathfrak{S}_q = 0$, so
-$\mathcal{Q}_q(\tau) =\allowbreak{} \mathfrak{S}_q(\tau) -\allowbreak{} \mathfrak{S}_q(\ell)$.
-
-\textbf{Gröbner–Shirshov reading.} A virtual pair is zero added in a particular way. In $H_n(q)$
-the rewriting rules are $\sigma^{-1} \to \sigma - h$ and $\sigma\sigma \to 1 + h\sigma$, with
-$h = q - q^{-1}$. Insert $\sigma\sigma^{-1}$ between $u$ and $v$. The first rule gives
-$u\sigma\sigma v - h\,u\sigma v$, and the second gives $uv + h\,u\sigma v$. The pieces
-$+h\,u\sigma v$ and $-h\,u\sigma v$ sit in two different terms of the reduction and cancel,
-leaving the normal form $uv$.
-\end{definition}
-
-\section{$q$-Hydrodynamic models of nuclear matter}
+\phantomsection\label{ex:o16-derived-nf}\section{$q$-Hydrodynamic models of nuclear matter}
 \label{sec:q-hydrodynamics-nuclear-matter}
 \sectionannot{sec:q-hydrodynamics-nuclear-matter}
 \begin{theorem}[{Equatorial polar kinetic splitting, glued simplicial Hodge-$2$ trace, one-cell edge share excess, and Garland--Oppenheim link localization}]
@@ -38513,7 +38447,7 @@ sum unchanged.
 \phantomsection\label{sec:transfer-beta-decay-intro}
 This section uses \emph{Braids and Knots}, \hyperref[chap:particles-defined]{\emph{Particles}}, \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}} and \hyperref[chap:mass-theory]{\emph{Mass Analysis}}.
 
-With \hyperref[def:typed-garside-element]{the typed Garside element} in hand, converting a neutron strand to a proton strand is a single insertion into a product of $2 \times 2$ transfer matrices along the braid word. This section computes the free-neutron case symbolically and separates what is algebraic from what depends on the archimedean realisation.
+Converting a neutron strand to a proton strand is a single insertion into a product of $2 \times 2$ transfer matrices along the braid word. This section computes the free-neutron case symbolically and separates what is algebraic from what depends on the archimedean realisation.
 
 A table records how nucleon-ordering ansatzes behave under $\Phi_q$; for $A \ge 4$ the interleaved tail-packed ansatz does not in general minimise it. A remark sets the candidate energy scale $E_0$ against the Planck time. The main computation is \hyperref[prop:neutron-qvalue-symbolic]{the symbolic neutron $Q$-value}, conditional on the Borromean quark conjecture, which derives $\mathfrak{Q}_\beta(n)$ from $m_e$ and $q_0$ without using it as input; \hyperref[prop:deuteron-binding-dressing-proton-net]{a companion proposition}, under the same condition, identifies the deuteron binding dressing $(1 - h/2)$ with the proton normal-form net coefficient.
 
@@ -39014,6 +38948,8 @@ The neutron $Q$-value of \hyperref[sec:transfer-beta-decay]{the previous section
 
 No bound on the remainder of a depth-$N$ truncation of $\mathfrak{Q}_\beta$ is available, because no truncated or exact value is defined; a table gives the symbolic depth-$1$ forms.
 
+The definition of the \hyperref[def:Q-value-transition]{energy of a decay} follows, with its version for the \hyperref[def:tau-decay-q-value]{decay of the tau lepton}.
+
 The remaining remarks interpret. They discuss $\beta$-decay universality with the tritium and double-$\beta$ examples, the observability structure of the six-term nucleon normal form, the passage from dimensionless coefficient debt to MeV through an energy scale, and negative coefficient debt as a quantitative signature of confinement.
 
 \begin{table}[htbp]
@@ -39062,6 +38998,38 @@ with $\mathfrak{S}_q(\bar{\nu}_e) = 0$ since the antineutrino is the unknot. Thi
   M(Z, N) = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e - B(Z, N),
 \]
 where $B(Z,N) = -\Delta H_{\mathrm{can}}$ is the positive binding-energy release at Hecke level $k$ under the Bethe--Weizsäcker emergence conjecture (\href{../mass-archimedean-realisation/q-integer-mass-formula.md}{Seven-term atomic mass formula with $q$-integer coefficients}). Expanding the atomic masses gives $Q =\allowbreak{} m_{\mathfrak{n}} -\allowbreak{} m_{\mathfrak{p}} -\allowbreak{} m_e -\allowbreak{} \bigl(B(Z,N) -\allowbreak{} B(Z{+}1,N{-}1)\bigr)$. This is the form in which $Q$ is compared with measured values; it is a chart realisation of $-\Delta H_{\mathrm{can}}$, not a second definition, and its numerical content is conditional on the conjecture that supplies $B$.
+\end{definition}
+
+\begin{definition}[{$\mathcal{Q}_q$-value of $\tau$ decay, with $W^{*}$ as a virtual subword}]
+  \label{def:tau-decay-q-value}
+  \blockannot[compiled]{def:tau-decay-q-value}{QOU.TauDecay.qValue}{meqou-standard-model/nuclear-interactions/tau-decay-q-value.md}
+  \uses{def:Q-value-transition, meqou-foundations:def:virtual-subword, meqou-foundations:def:categorical-action}
+Let $\tau$, $\ell$, $\nu_\tau$ and $\bar\nu_\ell$ be the words of the leptonic decay
+$\tau^-\allowbreak{} \to \nu_\tau +\allowbreak{} \ell^-\allowbreak{} + \bar\nu_\ell$, and let $\mathfrak{S}_q$ be the categorical
+action (categorical action), taken as an observable: a class
+function, $\mathfrak{S}_q(xy) =\allowbreak{} \mathfrak{S}_q(yx)$. The \defterm{tau-decay-q-value}{$\tau$-decay $\mathcal{Q}_q$-value} is
+\[
+  \mathcal{Q}_q(\tau)
+  =
+  \mathfrak{S}_q(\tau) - \mathfrak{S}_q(\ell) - \mathfrak{S}_q(\nu_\tau) - \mathfrak{S}_q(\bar\nu_\ell),
+\]
+by the same rule as the $\beta$-decay value (\hyperref[def:Q-value-transition]{$\mathcal{Q}_q$-value}).
+Classical energy conservation is not assumed; it is the $q = 1$ limit.
+
+\textbf{The intermediate $W^{-*}$.} No word is assigned to $W^{-*}$. It enters only as a
+virtual subword: a loop $y\,\tau\,y^{-1}$ around the parent. Since
+$\mathfrak{S}_q$ is a class function, $\mathfrak{S}_q(y\,\tau\,y^{-1}) =\allowbreak{} \mathfrak{S}_q(\tau)$, so
+the loop does not change $\mathcal{Q}_q(\tau)$. It carries no propagator and no energy of its own.
+
+\textbf{Neutrinos.} The neutrinos are unknots with $\mathfrak{S}_q = 0$, so
+$\mathcal{Q}_q(\tau) =\allowbreak{} \mathfrak{S}_q(\tau) -\allowbreak{} \mathfrak{S}_q(\ell)$.
+
+\textbf{Gröbner–Shirshov reading.} A virtual pair is zero added in a particular way. In $H_n(q)$
+the rewriting rules are $\sigma^{-1} \to \sigma - h$ and $\sigma\sigma \to 1 + h\sigma$, with
+$h = q - q^{-1}$. Insert $\sigma\sigma^{-1}$ between $u$ and $v$. The first rule gives
+$u\sigma\sigma v - h\,u\sigma v$, and the second gives $uv + h\,u\sigma v$. The pieces
+$+h\,u\sigma v$ and $-h\,u\sigma v$ sit in two different terms of the reduction and cancel,
+leaving the normal form $uv$.
 \end{definition}
 
 \phantomsection\label{rem:beta-decay-interpretation}\phantomsection\label{rem:nucleon-nf-observability}\phantomsection\label{rem:beta-decay-energy-scale}\phantomsection\label{rem:negative-debt-confinement}\section{Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts}
@@ -40169,7 +40137,7 @@ Pairing sharpens the even–odd distinction. \hyperref[lem:quasi-spin-seniority-
   \label{def:per-nucleon-channel-decomposition}
   \blockannot[compiled]{def:per-nucleon-channel-decomposition}{QOU.ParticleInteractions.PerNucleonChannelDecomposition}{meqou-standard-model/nuclear-interactions/per-nucleon-channel-decomposition.md}
   \uses{def:typed-crossing-operator, meqou-foundations:thm:markov-trace-ring-level}
-\emph{The \defterm{per-nucleon-channel-decomposition}{per-nucleon channel decomposition} of the \refterm{typed-garside-element}{typed Garside element} for a \refterm{stable-nucleus}{nucleus} of mass number $A$ is the factorization}
+\emph{The \defterm{per-nucleon-channel-decomposition}{per-nucleon channel decomposition} of the product of the \hyperref[def:typed-crossing-operator]{typed crossings} of all pairs of nucleons, in the order of the half twist and with the proton in the place of the up quark and the neutron in the place of the down quark, for a \refterm{stable-nucleus}{nucleus} of mass number $A$ is the factorization}
 \[
   G(c_1, \ldots, c_A)
   = \prod_{m=1}^{A} G_{n_m}(c_m),
@@ -50815,7 +50783,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (208 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (207 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -51033,7 +51001,6 @@ Every definition in the text, alphabetically (208 entries). Each term links to i
 \hangindent=1em\hyperref[def:two-row-projection]{Two-row projection $\pi_{\mathrm{2-row}}$ onto the two-row Wedderburn subalgebra}\dotfill\ref{def:two-row-projection}, p.\,\pageref{def:two-row-projection}\,\folioleanhref{QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection}{$\forall$}\par
 \hangindent=1em\hyperref[def:two-row-stratum]{Two-row Wedderburn stratum $\Lambda^2(n) := \{\lambda \vdash n : \ell(\lambda) \le 2\}$}\dotfill\ref{def:two-row-stratum}, p.\,\pageref{def:two-row-stratum}\,\folioleanhref{QOU.BraidKnot.TwoRowStratum.TwoRowStratum}{$\forall$}\par
 \hangindent=1em\hyperref[def:typed-crossing-operator]{Typed crossing operator}\dotfill\ref{def:typed-crossing-operator}, p.\,\pageref{def:typed-crossing-operator}\,\folioleanhref{TypedCrossingOperator}{$\forall$}\par
-\hangindent=1em\hyperref[def:typed-garside-element]{Typed Garside element of the nuclear braid}\dotfill\ref{def:typed-garside-element}, p.\,\pageref{def:typed-garside-element}\,\folioleanhref{QOU.Archimedean.TypedGarsideElement}{$\forall$}\par
 \par\medskip{\bfseries U}\par\nopagebreak
 \hangindent=1em\hyperref[def:uniform-sphere-fcc-charge]{Uniform-sphere charge on the FCC cell volume}\dotfill\ref{def:uniform-sphere-fcc-charge}, p.\,\pageref{def:uniform-sphere-fcc-charge}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge}{$\forall$}\par
 \hangindent=1em\hyperref[def:composite-beta-fns-and-3d-benchmark-qbeta]{Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling}\dotfill\ref{def:composite-beta-fns-and-3d-benchmark-qbeta}, p.\,\pageref{def:composite-beta-fns-and-3d-benchmark-qbeta}\,\folioleanhref{QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass}{$\forall$}\par
