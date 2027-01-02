@@ -1323,3 +1323,29 @@ _2027-01-02T20:18:05Z_ — #23039 (draft, head a6f6ee28aca5), NOT yet read by th
 CORRECTION of my blow-up entry: "no page found that joins sphere and Bring" was wrong. brings-surface/bring-and-exceptional-divisor.md does: degree-3 cover Bring -> P(V) and ten pair projections of degree 6; it leaves "the sphere of the state bundle is one of these" as not adopted. Pointed out by W-FSC (owner's relay). Missing: that adoption, and a blow-up inside the braided category itself.
 NEW, by hand, NOT read: the degree-3 cover has 12 branch points; the closed braid (s1 s2)^5 uses 10 and its closing at infinity 2. So Bring's surface over a disc with ten of them should be the genus-four fibre with boundary T(3,5), up to smooth deformation; this would remove the objection about the symmetry of order 15. Bring has no degree-2 map, so T(2,9) does not come from Bring this way.
 W-FSC's numbers: 15 = 5+9+1, 18 = 8+9+1 right; "(3,2) at the last divisor" and "6 = -e" are only equal numbers.
+
+## 2027-01-02 — part 23 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Merged: #23029 (what the circuit says; `QOU/Electromagnetism/CircuitShares.lean`, 15 theorems).
+- In the network of light, Z0 = 2 sqrt(a_t a_s), independent of edge length and tick, so (Z0/2)/(h/e^2) = sqrt(a_t a_s)/2pi is exactly the network's alpha (for the costs as they enter).
+- The chain's end response is 1 - p1(n+1), a parallel-wire share. The chain is a reciprocal ladder after rescaling, so the Hall element plays no part in 1/(q[9][10]); only the transfers need a gyrator. The share's q is the direction sqrt(a/b).
+- The Landauer reading of all ways over one way is refuted both with a mirror unit (T <= 1) and with the heaviest unit (at most 9 quanta out of 9 places), unless there are 90 separate channels.
+- Equating the network form with the chain form would be an extra condition on q, not used.
+
+## 2027-01-02 — part 24 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Merged: #23033 (the vacuum strip; `VacuumStrip.lean`, 10 theorems).
+- The strip of prop:colour-ladder-massive-kenyon-chain fixes only the ratio of its two weights (the speed). The product, which carries alpha as Z0/2, stays free, so the leak gives no vacuum admittance.
+- The strip's step is 1/(a[9][10]), a resistance in units of one row edge, with no direction factor.
+- [2]+...+[2n] = [n][n+1] (hopf_sum). The sum is the product of two loops with 9 and 10 states (splitting page); that product is only the same number as det8 det9 of the cable.
+- Nine is put in by hand.
+
+## 2027-01-02 — part 25 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Merged: #23038 (linked loops, general model; `LinkedLoops.lean`, 10 theorems).
+- {m}{2} sum_{k<=n}[mk] = {mn}{m(n+1)} for all m, n.
+- For n >= 2, only m = 2 gives a product of two loop values.
+- The last colour comes from the Pieri splitting for every degree N.
+- A charge line with its opposite cannot be the two-state loop at generic q; only a degree-2 strand can.
+- CoulombChargeVacuum's [9][10] = u2 + ... + u18 in the vacuum ring (vacuum_sum). That is a natural reading; the premise stays open and 9, 10 are by hand.
+Still open: no step derives alpha.
