@@ -115,8 +115,9 @@ structure BetaMinusDecay where
   m_e : ℝ
   /-- Electron mass is positive. -/
   m_e_pos : 0 < m_e
-  /-- The Skein relation: q[parent] - q⁻¹[daughter] = (q^½ - q^⁻½)[L₀]. -/
-  skein_coefficient : ℝ  -- = q^½ - q^⁻½
+  /-- The Skein coefficient: the coefficient of [L₀] in the Hecke Skein
+      relation [L₊] - [L₋] = (q - q⁻¹)[L₀]. -/
+  skein_coefficient : ℝ  -- = q - q⁻¹
 
 /-- The 𝒬_q-value: categorical action difference (NOT classical energy conservation).
     𝒬_q = S_q(parent) - S_q(daughter) - S_q(electron).
@@ -240,7 +241,10 @@ noncomputable def crossingEnergyAtQ : ℝ := 1.110 - 1 / 1.110
 theorem crossingEnergy_pos : 0 < crossingEnergyAtQ := by
   unfold crossingEnergyAtQ; norm_num
 
-/-- The Skein amplitude s = q^½ - q^{-½} at q = 1.110.
+/-- The half-power difference s = √q - 1/√q at q = 1.110. Its square is
+    the single-crossing coupling s² = [2]_q - 2 = q - 2 + q⁻¹. It is not the
+    Skein coefficient, which in the Hecke relation [L₊] - [L₋] = (q - q⁻¹)[L₀]
+    is q - q⁻¹ (`crossingEnergyAtQ`).
     Witness: 0.10440737953277479. -/
 -- Ref: [leitner2026] beta-decay-matrix.witness.json
 noncomputable def skeinAmplitudeAtQ : ℝ := Real.sqrt 1.110 - 1 / Real.sqrt 1.110
