@@ -55,7 +55,7 @@ counterpart.  Two consequences, neither of them closed here:
 
 ## Base ring (§7c)
 
-Generic `[Field F]` — division only, nothing archimedean.
+Generic `[CommRing F]` — `Ring.inverse` with explicit `IsUnit` hypotheses, nothing archimedean.
 
 LaTeX label: `lem:y-lambda-recipe-normaliser`
 -/
@@ -64,7 +64,7 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **The recipe's `Z_n`, in closed form.**
 
@@ -74,38 +74,37 @@ Step 4 of `prop:y-lambda-recipe-from-partition` sums over every partition of `n`
 to build its normaliser; on the Wenzl lattice that sum is `[r]_Q ^ n`.
 
 This is `sum_dim_wenzlWeight_eq_one` with the normalisation cleared: the weight
-divides by `[r]_Q ^ |μ|` per diagram, and every diagram in the sum has `|μ| = n`,
+multiplies by `([r]_Q ^ |μ|)⁻¹` per diagram, and every diagram in the sum has `|μ| = n`,
 so the whole sum scales by the single factor `[r]_Q ^ n`. -/
-theorem sum_dim_schurPrincipal (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1)
+theorem sum_dim_schurPrincipal (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} (hbr : IsUnit (levelBracket r Q))
     (n : ℕ) :
     (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
         (numStandardYoungTableaux ν.1 : F) * QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1)
       = levelBracket r Q ^ n := by
-  have hone := sum_dim_wenzlWeight_eq_one Q hQ0 hgen (r := r) hbr hQ1 n
+  have hone := sum_dim_wenzlWeight_eq_one Q hQ0 hgen (r := r) hbr n
   have hrw : ∀ ν : {ν : YoungDiagram // ν.cells.card = n},
       (numStandardYoungTableaux ν.1 : F) * wenzlWeight r Q ν.1
         = ((numStandardYoungTableaux ν.1 : F)
-            * QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1) / levelBracket r Q ^ n := by
+            * QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1)
+          * Ring.inverse (levelBracket r Q ^ n) := by
     intro ν
     rw [wenzlWeight, ν.2]
     ring
-  rw [Finset.sum_congr rfl fun ν _ => hrw ν, ← Finset.sum_div, div_eq_one_iff_eq] at hone
-  · exact hone
-  · exact pow_ne_zero _ hbr
+  rw [Finset.sum_congr rfl fun ν _ => hrw ν, ← Finset.sum_mul] at hone
+  have hmul := congrArg (fun x : F => x * levelBracket r Q ^ n) hone
+  beta_reduce at hmul
+  rw [one_mul, mul_assoc, Ring.inverse_mul_cancel _ (hbr.pow n), mul_one] at hmul
+  exact hmul
 
 /-- **The recipe's output is `wenzlWeight`.**
 
-`y_λ = s_λ / Z_n` — step 4 of the recipe — is `wenzlWeight r Q λ`, once `Z_n` is
-the closed form above.  So the `y_lambda` field of `QOU.Hecke.WedderburnDecomp`,
-whose docstring gives precisely this recipe, has a proved closed form on the
-Wenzl lattice rather than only a prose one.
-
-Stated per-diagram; `hν` is what ties the recipe's `n` to the diagram. -/
-theorem wenzlWeight_eq_recipe (Q : F) {r n : ℕ} (hbr : levelBracket r Q ≠ 0)
+`y_λ = s_λ · Z_n⁻¹` — step 4 of the recipe — is `wenzlWeight r Q λ`, once `Z_n` is
+the closed form above.  Stated per-diagram; `hν` is what ties the recipe's `n` to the diagram. -/
+theorem wenzlWeight_eq_recipe (Q : F) {r n : ℕ}
     {ν : YoungDiagram} (hν : ν.cells.card = n) :
     wenzlWeight r Q ν
-      = QOU.QBeta.WenzlWeight.schurPrincipal r Q ν / levelBracket r Q ^ n := by
+      = QOU.QBeta.WenzlWeight.schurPrincipal r Q ν * Ring.inverse (levelBracket r Q ^ n) := by
   rw [wenzlWeight, hν]
 
 end QOU.SchurWeyl

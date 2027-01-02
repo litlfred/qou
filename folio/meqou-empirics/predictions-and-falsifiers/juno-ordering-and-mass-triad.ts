@@ -34,5 +34,10 @@ export default prose({
       date: "2027-01-02",
       body: "Owner card tap by Carl 2027-01-02 16:52:48Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSF6em6eRMW7FkMma5dnnDX), verbatim option \"PR: Lean, note, and show all 12\": the charged-lepton framing and the multiple of the second step are free (Lean QOU.StandardModel.NeutrinoFramingFree), so the page shows all twelve versions with |k| <= 1 and no longer two picked by the reactor angle. Table from computations/standard_model/neutrino-framing-versions.witness.json. Audit docs/audits/2027-01-02-neutrino-framing-choice.md.",
     },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "The seesaw exponent 14 is named as one of eight versions. Table: computations/standard_model/every-version-quark-seesaw-kaon.witness.json. Note: docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md.",
+    },
   ],
 });

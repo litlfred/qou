@@ -267,7 +267,21 @@ def _main():
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
+    witness["q0Values"] = {
+        "proton": mp.nstr(Q0_PROTON, 50),
+        "muon": mp.nstr(Q0_MUON, 50),
+    }
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="python",
+        q0_anchor="comparison",
+        q0_anchor_reason=(
+            "deliberately evaluates the canonical mass chain at BOTH proton "
+            "and muon q0 pins to map the 11.5 ppb mu-p pin sensitivity "
+            "S(O) = d(log O)/d(log q0)"
+        ),
+    )
     witness["scriptFile"] = _os.path.basename(__file__)
     atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwrote {out.name}  (scriptHash {script_hash}, sha {sha[:12]})")

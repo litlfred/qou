@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bogopolski-sviridov2008",
+  "type": "article-journal",
+  "title": "A Magnus theorem for some one-relator groups",
+  "author": [
+    {
+      "family": "Bogopolski",
+      "given": "Oleg"
+    },
+    {
+      "family": "Sviridov",
+      "given": "Konstantin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "container-title": "Geometry & Topology Monographs",
+  "volume": "14",
+  "page": "63-73",
+  "DOI": "10.2140/gtm.2008.14.63",
+  "URL": "https://arxiv.org/abs/0904.1143"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/webs-span-the-maps-between-colour-strands-proof",
+    "path": "folio/meqou-foundations/quantum-observable-universes/webs-span-the-maps-between-colour-strands-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5fe122584428",
+          "ts": "3dfb2eb6a7c4",
+          "lean": "53a0195beb27",
+          "lean_statement": "424b0061d145"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6ff6a1d470ae70f7ce59eaa5b7e103dd35ceb73",
+        "evidence": "Independent review agent checked the reduction to residue fields, Du's Theorem 3.6 and its conventions, the commutant argument with projective modules and the three-strand basis by hand, and the relations and ranks by its own script. The gaps it named (Du's conventions, the case n <= N, the source for the splitting, the vertices without [2] a unit) were closed in the text and not reviewed again. The Lean proof does not use Du's theorem; the note says so."
+      }
+    ]
+  }
+}

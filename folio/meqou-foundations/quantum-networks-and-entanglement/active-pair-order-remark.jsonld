@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp",
     "papers/meqou-standard-model/blocks/def-gluon",
+    "papers/meqou-standard-model/blocks/def-quark-spin",
     "papers/meqou-foundations/blocks/prop-pair-activation",
     "papers/meqou-foundations/blocks/prop-active-pair-crossings",
     "papers/meqou-foundations/blocks/prop-active-pair-emission-test",
