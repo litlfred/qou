@@ -11949,6 +11949,7 @@ import QOU.Transcendental.MassTheory.RootHalfTurn.ConvexNear
 import QOU.Transcendental.MassTheory.RootHalfTurn.Equivariance
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsArrow
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsGeneric
+import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsLoop
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsFaithful
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsPerm
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsVal
@@ -11972,6 +11973,7 @@ import QOU.Transcendental.MassTheory.RootHalfTurn.RootCover
 import QOU.Transcendental.MassTheory.RootHalfTurn.RootLift
 import QOU.Transcendental.MassTheory.RootHalfTurn.RootPath
 import QOU.Transcendental.MassTheory.RootHalfTurn.Segments
+import QOU.Transcendental.MassTheory.RootHalfTurn.TranspCast
 import QOU.Transcendental.MassTheory.RootHalfTurn.TranspHomotopic
 import QOU.Transcendental.MassTheory.RootHalfTurn.TranspPerm
 import QOU.Transcendental.MassTheory.RootHalfTurn.TranspQComp

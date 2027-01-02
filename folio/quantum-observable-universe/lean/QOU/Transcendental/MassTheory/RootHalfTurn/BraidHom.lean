@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsFaithful
+import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsLoop
 
 /-!
 # The braid of a loop of the parameter
@@ -33,12 +34,6 @@ def IsBraidOfRoots {z : Base} {x : confSet 3} (α : Path (bp 1) x)
         (ρ : Equiv.Perm (Fin 3) →* A) (κ c : ℂ),
         permU ρ π * transp ρ κ c Γ = transp ρ κ c α *
           kzBraidRep ρ κ c (β (FundamentalGroup.fromPath ⟦γ⟧)) * (transp ρ κ c α)⁻¹
-
-/-- Every element of the fundamental group is the class of a loop. -/
-lemma exists_loop {z : Base} (p : FundamentalGroup Base z) :
-    ∃ γ : Path z z, FundamentalGroup.fromPath ⟦γ⟧ = p := by
-  obtain ⟨γ, h⟩ := Quotient.exists_rep (s := Path.Homotopic.setoid z z) p.asHom
-  exact ⟨γ, congrArg FundamentalGroup.fromPath h⟩
 
 /-- **The braid of the roots is a homomorphism** `π₁(ℂ ∖ {Δ = 0}, z) → B₃`. -/
 theorem exists_braid_hom {z : Base} {x : confSet 3} (hx : IsRoots x z) (α : Path (bp 1) x) :

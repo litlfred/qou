@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.RootHalfTurn.BraidHom
 import QOU.Transcendental.MassTheory.RootHalfTurn.ValLoop
 import QOU.Transcendental.MassTheory.RootHalfTurn.Monodromy
+import QOU.Transcendental.MassTheory.RootHalfTurn.TranspCast
 
 /-!
 # The braid of a loop around a branch point
@@ -18,12 +19,6 @@ namespace QOU.Mass.RootHalfTurn
 open QOU.Mass.BraidPullback QOU.MathlibExt.Braid
 open QOU.HeckeTemperleyLieb.BraidedStrandAction (braidPerm)
 open QOU.Mass.ColourCubicRoots QOU.Brings.ColourCubicMorse _root_.KZHolonomy _root_.MathlibExt
-
-/-- The transport does not see a change of the names of the end points. -/
-lemma transp_cast {A : Type} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-    (ρ : Equiv.Perm (Fin 3) →* A) (κ c : ℂ) {x y x' y' : confSet 3} (γ : Path x y) (h : x' = x)
-    (h' : y' = y) : transp ρ κ c (γ.cast h h') = transp ρ κ c γ := by
-  subst h; subst h'; rfl
 
 /-- **A loop around a branch point gives a half twist.** -/
 theorem braid_loop {z e : Base} {x : confSet 3} {α : Path (bp 1) x}
