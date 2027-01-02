@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -27477,7 +27477,7 @@ This section uses \emph{Braids and Knots}, \emph{The Mass Endomorphism}, \hyperr
 
 The charged leptons are the first test of the mass tower: their braids are short and the representation theory is that of $H_3(q)$. \hyperref[prop:koide-fibre-generation-weight]{The Koide proposition} proves that the module trace fixes Koide's quotient at $2/3$ exactly when the singlet and doublet blocks are equipartitioned. The \hyperref[ident:lepton-mass-tower-canonical]{canonical lepton-mass-tower formula}, its \hyperref[ident:lepton-bring-surface-h3-3channel]{three-channel Bring-surface representation} and the \hyperref[ident:lepton-tower-h-n-plus-1-branching]{generation factor} $\xi_m = [2m-1]_q[m]_q/[2m]_q$ are identifications, not theorems. What is proved beneath them is the \hyperref[prop:h3-character-sum-of-sigma-power]{$H_3$ character formula for $\sigma_1^n$} and the \hyperref[prop:three-halves-structural-factor]{$q$-bracket identities}, such as $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$, that produce the tower's structural factors. Two results on nuclear Hecke words, a \hyperref[prop:atom-braid-word-commutative]{proposition on commuting generators} that replaces an exterior-algebra shape, and a proof that \hyperref[prop:psd-trace-orthogonality]{no block of a nuclear braid is both trace-dominant and PSD-dominant}, sit alongside, and two remarks separate the \hyperref[rem:im-q-vs-p-skew]{imaginary part of $q$ from the electromagnetic projection} and list its \hyperref[rem:im-q-physical-role]{candidate roles}.
 
-The second half concerns the constants of the volume-conjecture asymptotics. \hyperref[prop:one-loop-prefactor-provenance]{The one-loop prefactor proposition} proves that the exponent of the prefactor law is normalisation-invariant and, conditional on two saddle-point formulas, that the saddle condition forces its constant. \hyperref[prop:two-bridge-one-loop-torsion]{The two-bridge proposition} proves that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion, over every commutative ring. For the figure-eight knot the two sides meet: \hyperref[prop:figure-eight-one-loop-asymptotics]{the leading constant of the Kashaev invariant is $(2\vert \tau\vert )^{-1/2}$}, with $\tau$ the $1$-loop invariant of any triangulation that moves reach from the one by two tetrahedra. The Stokes matrix of a hyperbolic knot is conjectured to be, up to invertible factors on the left and on the right, \hyperref[conj:stokes-dt-bps-bridge]{the matrix of its rotated 3D indices}. For the figure-eight knot the constant $3$ comes from two index coefficients, and the $5_2$ Stokes pair \hyperref[prop:dt-spectrum-bar-eigenspace]{splits as a bar-eigenspace decomposition}.
+The second half concerns the constants of the volume-conjecture asymptotics. \hyperref[prop:one-loop-prefactor-provenance]{The one-loop prefactor proposition} proves that the exponent of the prefactor law is normalisation-invariant and, conditional on two saddle-point formulas, that the saddle condition forces its constant. \hyperref[prop:two-bridge-one-loop-torsion]{The two-bridge proposition} proves that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion, over every commutative ring. For the figure-eight knot the two sides meet: \hyperref[prop:figure-eight-one-loop-asymptotics]{the leading constant of the Kashaev invariant is $(2\vert \tau\vert )^{-1/2}$}, with $\tau$ the $1$-loop invariant of any triangulation that moves reach from the one by two tetrahedra. The Stokes matrix of a hyperbolic knot is conjectured to be, up to invertible factors on the left and on the right, \hyperref[conj:stokes-dt-bps-bridge]{the matrix of its rotated 3D indices}. For the figure-eight knot the constant $3$ comes from two index coefficients. At $q = 0$ the mirror image of $5_2$ changes the signs of the Stokes constants.
 
 \begin{proposition}[{The post-transcription module trace fixes the Koide quotient at two thirds}]
   \label{prop:koide-fibre-generation-weight}
@@ -28002,56 +28002,6 @@ triangulation. A space of BPS states that depends on the knot alone is not const
 \textbf{A different count.} The coloured HOMFLY-PT homology of a knot is related to open BPS states \cite{gukov-stosic2012}, and it gives other numbers. By the conjectural correspondence between knots and quivers \cite{kucharski-reineke-stosic-sulkowski2017} each generator of the homology is a node of a quiver. The quiver of $4_1$ has
 five nodes \cite{singh-physrevd108106023}, and $5 = \det(4_1)$. So this count is $5$ and not $3$.
 \end{conjecture}
-
-\begin{proposition}[{The DT-spectrum split is the bar-eigenspace decomposition of the $q\to0$ Stokes constants}]
-  \label{prop:dt-spectrum-bar-eigenspace}
-  \blockannot[compiled]{prop:dt-spectrum-bar-eigenspace}{QOU.MassTheory.Backing.DtSpectrumBarEigenspace.dt_spectrum_bar_eigenspace}{meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace.md}
-\emph{Let $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$ be the ordered
-pair of certified $q\to0$ Stokes constants of the chiral knot
-$5_2$ (the $(96)$/$(97)$ factorization constants of $S^+(0)$, $S^-(0)$; both
-integer \textbackslash\{\}cite[§3.2, eqs.(96)--(98)]\{garoufalidis-gu-marino2023peacock\}; see also \textbackslash\{\}cite[§5.3, eqs.(100a)--(100b)]\{garoufalidis-gu-marino2021\}). Under the chirality involution $\tau$, given by the $q\mapsto q^{-1}$
-mirror swap $(\mathfrak{d}^+\allowbreak{},\mathfrak{d}^-\allowbreak{})\mapsto\allowbreak{}(\mathfrak{d}^-\allowbreak{},\mathfrak{d}^+\allowbreak{})$,
-the pair carries a faithful $\mathbb{Z}/2$ grading into a bar-even and a bar-odd
-part,}
-\[
-  \mathrm{even} = \mathfrak{d}^+ + \mathfrak{d}^- = 7 \quad(\tau\text{-fixed}),
-  \qquad
-  \mathrm{odd} = \mathfrak{d}^+ - \mathfrak{d}^- = 1 \quad(\tau\text{-negated}),
-\]
-
-\emph{with faithful reconstruction $2\mathfrak{d}^\pm\allowbreak{} = \mathrm{even} \pm\allowbreak{}
-\mathrm{odd}$. The bar-odd part is nonzero, so no $\tau$-symmetric scalar recovers
-the ordered datum; for the amphichiral $4_1$ the bar-odd part vanishes and the
-spectrum degenerates to a single constant.}
-
-\textbf{Reading.} No number that is symmetric in the two constants, such as their sum, determines the ordered pair. A symmetric number takes the same value on $(4,3)$ and on $(3,4)$, so it does not see the sign of the odd part. The odd part is $1$ for the pair of $5_2$. For $4_1$ both members of the pair are the same constant $3$, and the odd part is $0$.
-
-\textbf{What this does not say.} The constants $4$ and $3$ are taken from the source and not derived here. That they are Donaldson--Thomas invariants is \hyperref[conj:stokes-dt-bps-bridge]{a conjecture of the source}, and the proposition does not use it. No space of BPS states and no
-quiver with potential is constructed, and no statement about dimensions of such spaces is made.
-\end{proposition}
-
-\begin{proof}[{Proof (cited) that the $5_2$ DT-spectrum split is a bar-eigenspace decomposition}]
-  \label{prf:dt-spectrum-bar-eigenspace}
-  \blockannot[drafted]{prf:dt-spectrum-bar-eigenspace}{}{meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace-proof.md}
-  \uses{prop:dt-spectrum-bar-eigenspace, meqou-foundations:def:bar-involution}
-\textbf{Scope.} The proof establishes the italicised statement: the $\mathbb{Z}/2$ grading of the ordered pair, its values $(7, 1)$, the faithful reconstruction, the failure of every $\tau$-symmetric scalar, and the degeneration at $4_1$. The input values $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$ are the $(0,1)$ entry of $S^+(0)$ and the $(0,2)$ entry of $S^-(0)$ in the $q \to 0$ factorisations of \cite[§3.2, eqs.~(96)--(98)]{garoufalidis-gu-marino2023peacock}; they are taken from there and not recomputed here. That these constants are Donaldson–Thomas invariants is \hyperref[conj:stokes-dt-bps-bridge]{a conjecture of the source} and is not used.
-
-\textbf{Idea.} Any involution on a module over a ring where $2$ is not a zero divisor splits it into a $(+1)$- and a $(-1)$-eigenpart, and the splitting loses nothing once one multiplies by $2$. Here the module is $\mathbb{Z}^2$, the involution is the swap of the two chirality constants, and the eigenparts are the sum and the difference. Chirality of $5_2$ is then exactly the statement that the difference is nonzero.
-
-\textbf{Step 1 — the involution.} On ordered pairs $p = (a, b) \in \mathbb{Z}^2$ let $\tau(a, b) = (b, a)$. This is the action of the bar-involution $q \mapsto q^{-1}$ on the pair of factorisation constants: mirroring exchanges the roles of $S^+$ and $S^-$, hence of their constants. Clearly $\tau^2 = \mathrm{id}$.
-
-\textbf{Step 2 — the eigenparts.} Put $\mathrm{even}(a, b) = a + b$ and $\mathrm{odd}(a, b) = a - b$. Then $\mathrm{even}(\tau p) =\allowbreak{} b +\allowbreak{} a =\allowbreak{} \mathrm{even}(p)$ and $\mathrm{odd}(\tau p) =\allowbreak{} b -\allowbreak{} a =\allowbreak{} -\mathrm{odd}(p)$, so $\mathrm{even}$ is $\tau$-fixed and $\mathrm{odd}$ is $\tau$-negated: they are the coordinates of $p$ in the $(+1)$ and $(-1)$ eigenspaces. Faithfulness is the pair of identities
-\[
-\mathrm{even}(p) + \mathrm{odd}(p) = 2a, \qquad \mathrm{even}(p) - \mathrm{odd}(p) = 2b,
-\]
-so, since $\mathbb{Z}$ has no $2$-torsion, $(a, b)$ is recovered from $(\mathrm{even}, \mathrm{odd})$. Nothing is lost by passing to the graded datum; that is the sense in which the spectrum \emph{is} its bar-graded object.
-
-\textbf{Step 3 — the values for $5_2$.} For $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$: $\mathrm{even} = 7$ and $\mathrm{odd} = 1$, and indeed $7 + 1 = 8 = 2 \cdot 4$, $7 - 1 = 6 = 2 \cdot 3$. Since $\mathrm{odd} \neq 0$, $\tau(4, 3) = (3, 4) \neq (4, 3)$: the datum is moved by the involution, i.e. it is chiral. The four integers $7, 4, 3, 1$ — sum, the two members, difference — are pairwise distinct, so no single one of them is a stand-in for the others.
-
-\textbf{Step 4 — symmetric scalars are blind to the sign of the odd part.} Let $g : \mathbb{Z} \times \mathbb{Z} \to\allowbreak{} \mathbb{Z}$ be any $\tau$-symmetric reading, $g(a, b) = g(b, a)$. Then $g(4, 3) = g(3, 4)$, so $g$ takes the same value on the datum and on its mirror; but these are different ordered pairs because their odd parts are $1$ and $-1$. Hence no $\tau$-symmetric scalar determines the ordered datum. Conversely, any reading that separates $(4,3)$ from $(3,4)$ must depend on the odd part. "No scalar serves the datum" is therefore equivalent to "the odd part is nonzero".
-
-\textbf{Step 5 — the amphichiral case.} For $4_1$ the $q \to 0$ Stokes matrix carries a single off-diagonal constant, $3$, and amphichirality identifies the $S^+$ and $S^-$ constants, so the pair is $(3, 3)$. Then $\mathrm{odd} = 3 - 3 = 0$, the pair is $\tau$-fixed, and the whole datum is the single constant $\mathrm{even}/2 = 3$: the spectrum degenerates to one number, and a symmetric scalar does recover it.
-\end{proof}
 
 \section{Schur–Weyl Mass Positivity and Cyclotomic Residue Sums}
 \label{sec:phi-q-schur-weyl-positivity}

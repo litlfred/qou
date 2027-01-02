@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6825,6 +6825,68 @@ Indeed, for $2j \le r$ this is $\sum_{m=j}^{r-j} q^{2m-r}$, which has $r + 1 - 2
 For $e = 1$ the exponents are $A_k = r(r-1) - 2k(r - k + 1)$, and they do not change under $k \mapsto r + 1 - k$. The term with $k > (r+1)/2$ is then the term with $k' = r + 1 - k$, where $1 \le k' \le r/2$, with the coefficient $-\binom{r}{k'-1}$ in place of $\binom{r}{k'}$. For $2k = r + 1$ the term is $0$. This gives the sum for the full twists. For $r = 2$ it is $[3]\,q^{2f} + q^{-2f}$, and for $r = 3$ it is $[4]\,q^{6f} + 2\,[2]$. For $r = 4$, $d = 2$ we have $A_0 = 6$, $A_1 = 0$ and $A_2 = 2$.
 \end{proof}
 
+\begin{proposition}[{The torus links T(r, s) and T(s, r) by Markov moves}]
+  \label{prop:torus-links-by-markov-moves}
+  \blockannot[drafted]{prop:torus-links-by-markov-moves}{QOU.Mass.QuantumSl2.Alg.torusBraid_markov}{meqou-geometry-and-mass/q-geometry/torus-links-by-markov-moves.md}
+  \uses{prop:torus-link-jones-polynomial, meqou-foundations:prop:markov-theorem}
+The torus link $T(r, s)$ winds $r$ times around a torus in one direction and $s$ times in the other. If we exchange the two directions, we get $T(s, r)$. So the two links are the same. As closed braids they look different, because one has $r$ strands and the other has $s$. Here we connect the two braids by algebra alone.
+
+\emph{Notation.} Let $B_m$ be the braid group on $m \ge 1$ strands, with generators $\sigma_1, \dots, \sigma_{m-1}$. Let $\gamma_m =\allowbreak{} \sigma_1 \sigma_2 \cdots \sigma_{m-1}$, which is $1$ for $m = 1$. For $r, s \ge 1$ the closure of $\gamma_r^{\,s}$ is $T(r, s)$. The \emph{Markov moves} are the conjugations in one $B_m$, and the stabilisations $\beta \leftrightarrow \beta\,\sigma_m^{\pm 1}$ between $B_m$ and $B_{m+1}$.
+
+\emph{Let $r, s \ge 1$. Then the braid $\gamma_r^{\,s}$ on $r$ strands and the braid $\gamma_s^{\,r}$ on $s$ strands are connected by Markov moves.}
+
+So every function of braids that the Markov moves do not change has the same value at both braids. By the easy half of Markov's theorem the closures are the same link.
+
+\emph{The number of moves.} Let $r \le s$. The proof starts with $\gamma_s^{\,r}$. It removes $s - r$ strands by $s - r$ inverse stabilisations, all with the sign $+$. The other moves are conjugations. So for a functional that is only multiplied by a constant at a stabilisation, we can follow the constant. Take a tower of algebras with elements $\sigma_1, \sigma_2, \dots$ that satisfy the braid relations, and write a braid also for its image. Let $\mathrm{tr}$ be a linear functional on the tower with $\mathrm{tr}(xy) = \mathrm{tr}(yx)$, and with $\mathrm{tr}(x\,\sigma_m) =\allowbreak{} \kappa\,\mathrm{tr}(x)$ for $x$ on $m$ strands. Then
+\[
+  \mathrm{tr}(\gamma_s^{\,r}) = \kappa^{\,s - r}\; \mathrm{tr}(\gamma_r^{\,s}) .
+\]
+For the trace of the Jones polynomial $\kappa = q^3/(q^2 + 1) = q^2/[2]$. So the sum in \hyperref[prop:torus-link-jones-polynomial]{the formula for torus links} satisfies $[2]^{\,s}\,\mathrm{tr}(\gamma_s^{\,r}) =\allowbreak{} q^{2(s - r)}\, [2]^{\,r}\,\mathrm{tr}(\gamma_r^{\,s})$.
+
+\emph{Example.} Let $r = 2$ and $s = 3$. In $B_3$ we have $\gamma_3^{\,2} =\allowbreak{} \sigma_1 \sigma_2 \sigma_1 \sigma_2 =\allowbreak{} \sigma_1 \sigma_1 \sigma_2 \sigma_1$, which is conjugate to $\sigma_1^3\,\sigma_2$. One inverse stabilisation leads to $\sigma_1^3 = \gamma_2^{\,3}$. This is the trefoil.
+
+\textbf{Earlier work.} The equality $T(r, s) = T(s, r)$ is classical. Birman and Kofman extend it to all Lorenz links \cite[Corollary 4]{birman-kofman2009}. They use the symmetry of the Lorenz template. Their Lemma 1 goes from a Lorenz braid on $r + s$ strands to a torus braid, by moves that each remove one strand. With the symmetry this already connects the two torus braids by Markov moves. The chain in our proof never has more than $\max(r, s)$ strands. We did not find it in this form in the literature, but each of its steps is standard.
+\end{proposition}
+
+\begin{proof}[{Proof: The torus links T(r, s) and T(s, r) by Markov moves}]
+  \label{prf:torus-links-by-markov-moves}
+  \blockannot[drafted]{prf:torus-links-by-markov-moves}{QOU.Mass.QuantumSl2.Alg.torusBraid_markov}{meqou-geometry-and-mass/q-geometry/torus-links-by-markov-moves-proof.md}
+  \uses{prop:torus-links-by-markov-moves}
+Let $\omega_m =\allowbreak{} \sigma_{m-1} \cdots \sigma_2\, \sigma_1$. For $r \le m$ let $\omega_r$ also be the element $\sigma_{r-1} \cdots \sigma_1$ of $B_m$. Let $r \le s$; the other case follows by symmetry.
+
+\textbf{Three facts.}
+
+(a) For $1 \le i < m - 1$ we have $\gamma_m\, \sigma_i =\allowbreak{} \sigma_{i+1}\, \gamma_m$ in $B_m$. Indeed, $\sigma_i$ commutes with $\sigma_{i+2}, \dots, \sigma_{m-1}$, then $\sigma_i \sigma_{i+1} \sigma_i =\allowbreak{} \sigma_{i+1} \sigma_i \sigma_{i+1}$, and $\sigma_{i+1}$ commutes with $\sigma_1, \dots, \sigma_{i-1}$.
+
+(b) The element $\gamma_m^{\,m}$ is the full twist. It is central in $B_m$.
+
+(c) The half twist $h \in B_m$ satisfies $h\, \sigma_i = \sigma_{m-i}\, h$. So $h^{-1} \gamma_m h = \omega_m$.
+
+From (b) and (c) we get $\omega_m^{\,m} =\allowbreak{} h^{-1} \gamma_m^{\,m} h =\allowbreak{} \gamma_m^{\,m}$.
+
+\textbf{A power on one more strand.} Let $1 \le r \le m$. Then in $B_{m+1}$
+\[
+  \gamma_{m+1}^{\,r} = \gamma_m^{\,r}\; \sigma_m\, \sigma_{m-1} \cdots \sigma_{m-r+1} . \tag{1}
+\]
+For $r = 1$ this is $\gamma_{m+1} = \gamma_m\, \sigma_m$. If it holds for some $r < m$, then we multiply by $\gamma_{m+1}$ on the right. By (a), in $B_{m+1}$, $\sigma_m \cdots \sigma_{m-r+1}\, \gamma_{m+1} =\allowbreak{} \gamma_{m+1}\, \sigma_{m-1} \cdots \sigma_{m-r} =\allowbreak{} \gamma_m\, \sigma_m\, \sigma_{m-1} \cdots \sigma_{m-r}$. This is (1) for $r + 1$.
+
+\textbf{One strand less.} Let $1 \le r \le m$ and $j \ge 0$. We show that
+\[
+  \omega_r^{\,j}\, \gamma_{m+1}^{\,r} \in B_{m+1} \qquad \text{and} \qquad \omega_r^{\,j+1}\, \gamma_m^{\,r} \in B_m \tag{2}
+\]
+are connected by one stabilisation with the sign $+$ and by conjugations. Let $v =\allowbreak{} \sigma_{m-1} \cdots \sigma_{m-r+1}$, a product of $r - 1$ generators of $B_m$. By (1) the first braid is $\omega_r^{\,j}\, \gamma_m^{\,r}\, \sigma_m\, v$. It is conjugate to $v\, \omega_r^{\,j}\, \gamma_m^{\,r}\, \sigma_m$, and there $\sigma_m$ occurs only once. An inverse stabilisation removes it, and $v\, \omega_r^{\,j}\, \gamma_m^{\,r} \in B_m$ is conjugate to $\omega_r^{\,j}\, \gamma_m^{\,r}\, v$.
+
+Let $a = m - r$. By (a), used $a$ times, $\gamma_m^{\,a}\, \sigma_i =\allowbreak{} \sigma_{i+a}\, \gamma_m^{\,a}$ for $1 \le i \le r - 1$. So $v =\allowbreak{} \gamma_m^{\,a}\, \omega_r\, \gamma_m^{-a}$. With (b) we get
+\[
+  \gamma_m^{\,r}\, v = \gamma_m^{\,m}\, \omega_r\, \gamma_m^{-a} = \omega_r\, \gamma_m^{\,m - a} = \omega_r\, \gamma_m^{\,r} .
+\]
+This is (2).
+
+\textbf{The end.} We start with $\gamma_s^{\,r} \in B_s$ and use (2) for $m = s - 1, \dots, r$. After $s - r$ steps we have $\omega_r^{\,s-r}\, \gamma_r^{\,r} \in B_r$. This is $\omega_r^{\,s-r}\, \omega_r^{\,r} =\allowbreak{} \omega_r^{\,s} =\allowbreak{} h^{-1} \gamma_r^{\,s}\, h$ with the half twist $h$ of $B_r$. It is conjugate to $\gamma_r^{\,s}$.
+
+\textbf{The constant.} A conjugation does not change $\mathrm{tr}$. At each of the $s - r$ steps the trace before the step is $\kappa$ times the trace after it.
+\end{proof}
+
 \begin{theorem}[{The $N$-dimensional Jones polynomial of the Borromean rings}]
   \label{thm:borromean-n-dim-jones}
   \blockannot[compiled]{thm:borromean-n-dim-jones}{QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean}{meqou-geometry-and-mass/q-geometry/borromean-n-dim-jones.md}
@@ -7170,7 +7232,7 @@ The proposition demarcates what the skein filtration proves unconditionally (sup
 \label{chap:knot-stokes-data}
 
 \chapterannot{meqou-geometry-and-mass/knot-stokes-data}{chap:knot-stokes-data}
-\section{Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum}
+\section{Exact $5_2$ trace-field, saddle sum rule, and the bar-odd channel}
 \label{sec:fivetwo-habiro-identities}
 \sectionannot{sec:fivetwo-habiro-identities}
 \phantomsection\label{prose:intro-fivetwo-habiro-identities}
@@ -7178,7 +7240,7 @@ This section uses \hyperref[chap:q-geometry]{\emph{$q$-Geometry}}.
 
 The hyperbolic periods behind the mass algorithms are simplest on the figure-eight knot $4_1$, whose invariant trace field $\mathbb{Q}(\sqrt{-3})$ is quadratic. Because $4_1$ is amphichiral, every quantity odd under the bar involution $q \mapsto q^{-1}$ vanishes on it, so $4_1$ cannot show whether such a bar-odd channel carries information. The twist knot $5_2$ is the simplest chiral hyperbolic knot. This section fixes its arithmetic and proves the exact identities on which that question can be posed.
 
-The \hyperref[prop:habiro-tail-star-identity]{Habiro-tail star identity} rewrites the Masbaum cyclotomic coefficients of $5_2$ as a bar-inverted $q$-Borel sum whose quadratic exponent collapses to a linear one. The \hyperref[prop:fivetwo-trace-field]{saddle cubic} $X^3 - 2X^2 + 3X - 1$ is irreducible with discriminant $-23$, and the \hyperref[rem:fivetwo-trace-field-arithmetic]{arithmetic remark} reads this, through cited classical results, as a cubic field with one real place and one complex pair. On those three roots the \hyperref[prop:fivetwo-saddle-sum-rule]{saddle sum rule} evaluates the dilogarithm potential in closed form. Since the bar exchanges the complex pair and fixes the real root, a bar-odd datum with rational coefficients is \hyperref[rem:fivetwo-bar-odd-arithmetic-home]{confined to $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$, where $\xi_3$ is the real root}. The \hyperref[prop:fivetwo-dt-spectrum-split]{DT spectrum split} then shows that the two leading Stokes constants of $5_2$ differ, so no chirality-symmetric scalar recovers their order.
+The \hyperref[prop:habiro-tail-star-identity]{Habiro-tail star identity} rewrites the Masbaum cyclotomic coefficients of $5_2$ as a bar-inverted $q$-Borel sum whose quadratic exponent collapses to a linear one. The \hyperref[prop:fivetwo-trace-field]{saddle cubic} $X^3 - 2X^2 + 3X - 1$ is irreducible with discriminant $-23$, and the \hyperref[rem:fivetwo-trace-field-arithmetic]{arithmetic remark} reads this, through cited classical results, as a cubic field with one real place and one complex pair. On those three roots the \hyperref[prop:fivetwo-saddle-sum-rule]{saddle sum rule} evaluates the dilogarithm potential in closed form. Since the bar exchanges the complex pair and fixes the real root, a bar-odd datum with rational coefficients is \hyperref[rem:fivetwo-bar-odd-arithmetic-home]{confined to $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$, where $\xi_3$ is the real root}.
 
 The discriminant identity holds over any commutative ring, and the star identity over any field.
 
@@ -7656,118 +7718,15 @@ The three integrals run over the same interval, so the sum can be taken under th
 \emph{Integrate.} Taking the real part commutes with the integral, and by assumption each of the three integrals converges, so their sum is the integral of the sum. Dividing the last identity by $s$ and integrating over $[0,1]$ gives the statement.
 \end{proof}
 
-\phantomsection\label{rem:fivetwo-bar-odd-arithmetic-home}\begin{proposition}[{The $5_2$ DT spectrum $\{3,4\}$ splits across chirality, and no $\tau$-symmetric scalar can recover the ordered datum}]
-  \label{prop:fivetwo-dt-spectrum-split}
-  \blockannot[drafted]{prop:fivetwo-dt-spectrum-split}{QOU.QBeta.FiveTwoDTSpectrumSplit.fiveTwo_dt_spectrum_split}{meqou-geometry-and-mass/knot-stokes-data/fivetwo-dt-spectrum-split.md}
-  \uses{prop:fivetwo-trace-field, rem:fivetwo-bar-odd-arithmetic-home}
-\emph{Let $\tau$ denote the chirality involution — the mirror /
-$q \mapsto q^{-1}$ swap — acting on the ordered pair of leading Stokes constants
-$(\mathrm{dt}^{+}, \mathrm{dt}^{-})$ of the $5_2$ knot. Then for every
-$\tau$-symmetric integer reading $g$, that is every $g$ with
-$g(a,b) = g(b,a)$,}
-\[
-g(\mathrm{dt}^{+}, \mathrm{dt}^{-}) = g(\mathrm{dt}^{-}, \mathrm{dt}^{+}),
-\qquad\text{while}\qquad
-\mathrm{dt}^{+} - \mathrm{dt}^{-} \neq 0 .
-\]
-
-\emph{Hence no $\tau$-symmetric scalar recovers the ordered datum.}
-
-For $5_2$ the leading Stokes matrices are $3 \times 3$ and carry
-\[
-\mathrm{dt}^{+} = S^{+}(0)_{01} = 4, \qquad
-\mathrm{dt}^{-} = S^{-}(0)_{02} = 3 ,
-\]
-so the DT spectrum $\{3,4\}$ is \textbf{split across chirality}: the $4$ lives in
-$S^{+}$, the $3$ in $S^{-}$, and the bar-odd part of the pair is $1 \neq 0$.
-
-\textbf{Failure of $4_1$ to show this}
-
-For the figure-eight the Stokes block is $2 \times 2$, with $q \to 0$ form
-\[
-S^{+}(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
-\]
-carrying the single off-diagonal integer $3$. Because $4_1$ is amphichiral, $S^{+}$ and
-$S^{-}$ are related by the amphichiral involution, and the scalar $3$ is
-simultaneously the off-diagonal entry, the symmetry constant, and the whole
-spectrum. There is nothing to separate.
-
-Chirality is exactly what breaks that degeneracy. For $5_2$ the four natural
-readings of the leading Stokes data are \textbf{four different integers}:
-
-the $\tau$-even sum $\mathrm{dt}^{+} +\allowbreak{} \mathrm{dt}^{-} =\allowbreak{} 7$, the two spectrum
-members $\mathrm{dt}^{+} = 4$ and $\mathrm{dt}^{-} = 3$, and the $\tau$-odd
-difference $\mathrm{dt}^{+} -\allowbreak{} \mathrm{dt}^{-} =\allowbreak{} 1$. These are pairwise
-distinct, so the amphichiral collapse, in which the two members agree and the
-odd difference vanishes (for $4_1$ the readings are $3, 3, 6, 0$), does not occur.
-
-\begin{quote}
-\textbf{The $7$ here is the $\tau$-even sum $4+3$ and nothing more.} It is not
-identified with $\det(5_2) = 7$, and no such identification is claimed or
-implied. The two sevens arise from unrelated constructions; reading one off
-the other is the conflation that produced a retracted claim elsewhere in this
-lane.
-\end{quote}
-
-\textbf{Value of the exclusion}
-
-The statement is universally quantified over $g$, so it is a \textbf{structural
-exclusion}, not a failed search: it is not that no symmetric scalar has been
-found, but that none can exist. Any construction whose output is symmetric
-under exchanging the two Stokes blocks is blind to the datum, however
-elaborate.
-
-The same fact says the DT count is a \textbf{bar-graded} object.
-The involution $\tau$ induces a faithful $\mathbb{Z}/2$ grading into bar-even
-and bar-odd parts; the $5_2$ pair has nonzero bar-odd part, and that part is
-precisely what a symmetric reading discards. "No scalar serves the datum" and
-"the bar-odd part is nonzero" are the same statement.
-
-\textbf{Scope}
-
-The matrices above are the $q \to 0$ coefficient matrices, so every assertion
-here is a finite decidable identity about concrete integer matrices — there is
-no analysis in it. What is \emph{not} established is any statement about the full
-$q$-series beyond leading order, and no bar-odd action value follows: the
-grading locates the datum, it does not evaluate it.
-\end{proposition}
-
-\begin{proof}[{Proof (cited) that no $\tau$-symmetric scalar recovers the ordered $5_2$ DT pair}]
-  \label{prf:fivetwo-dt-spectrum-split}
-  \blockannot[drafted]{prf:fivetwo-dt-spectrum-split}{}{meqou-geometry-and-mass/knot-stokes-data/fivetwo-dt-spectrum-split-proof.md}
-  \uses{prop:fivetwo-dt-spectrum-split, rem:fivetwo-bar-odd-arithmetic-home}
-A $\tau$-symmetric reading cannot tell a pair from its swap, by definition. So it can recover the ordered pair only if the swap does nothing, that is only if the two entries are equal. The proof therefore reduces to one inequality between two integers, and the bar grading restates that inequality as the nonvanishing of an odd part.
-
-\textbf{The input.} The two integers are read off the leading ($q \to 0$) Stokes matrices of the $5_2$ Stokes sandwich of Garoufalidis, Gu and Mariño \cite{garoufalidis-gu-marino2023peacock},
-\[
-S^{+}(0) = \begin{pmatrix} 1 & 4 & 0 \\ 0 & 1 & 0 \\ -3 & -9 & 1 \end{pmatrix},
-\qquad
-S^{-}(0) = \begin{pmatrix} 1 & 0 & 3 \\ -4 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix},
-\]
-so $\mathrm{dt}^{+} = S^{+}(0)_{01} = 4$ and $\mathrm{dt}^{-} = S^{-}(0)_{02} = 3$. These two matrices are taken as given, and every step below is a finite statement about integers.
-
-\textbf{Step 1: a symmetric reading takes the same value on the pair and its swap.} The involution acts by $\tau(a, b) = (b, a)$, and applying it twice returns the pair. If $g(a,b) = g(b,a)$ for all integers $a, b$, then in particular $g(\mathrm{dt}^{+}, \mathrm{dt}^{-}) =\allowbreak{} g(\mathrm{dt}^{-}, \mathrm{dt}^{+})$. This is the first half of the statement, and it is the hypothesis on $g$ evaluated at one point.
-
-\textbf{Step 2: the swap moves the $5_2$ pair.} The difference is $\mathrm{dt}^{+} -\allowbreak{} \mathrm{dt}^{-} =\allowbreak{} 4 -\allowbreak{} 3 =\allowbreak{} 1 \neq\allowbreak{} 0$, so $(4, 3) \neq (3, 4)$. This is the second half of the statement.
-
-\textbf{Step 3: together they rule out recovery.} Suppose some function $h$ recovered the ordered pair from the scalar, $h\bigl(g(p)\bigr) = p$ for every pair $p$. Applying $h$ to the equality of Step 1 gives $p = \tau p$ for $p = (4, 3)$, which Step 2 forbids. So no $\tau$-symmetric $g$, however it is built, determines which of the two constants sits in $S^{+}$ and which in $S^{-}$. The argument quantifies over all $g$; it uses nothing about $g$ except its symmetry.
-
-\textbf{Step 4: the same fact as a bar grading.} Split a pair into its even and odd parts, $e = a + b$ and $o = a - b$. The involution fixes $e$ and negates $o$, and the pair is recovered from the two parts by $2a = e + o$ and $2b = e - o$, so the grading loses no information. A pair and its swap share $e$ and have opposite $o$; a symmetric reading sees only what the two have in common, and so it discards exactly the sign of $o$. For $5_2$ the grading is $(e, o) = (7, 1)$. "No symmetric scalar serves the datum" and "the odd part is nonzero" are therefore the same condition, which is the sense in which the DT count is a bar-graded object (compare \hyperref[rem:fivetwo-bar-odd-arithmetic-home]{the bar-odd arithmetic home}).
-
-\textbf{Step 5: the four readings are distinct, and the contrast with $4_1$.} The even sum, the two members and the odd difference are $7$, $4$, $3$ and $1$, which are pairwise different integers. For the figure-eight knot the leading Stokes block carries the single constant $3$ in both chiral positions, so its pair is $(3,3)$, its odd part is $0$, the swap fixes it, and a symmetric scalar loses nothing. Chirality is what separates the readings for $5_2$.
-\end{proof}
-
-The argument is exact integer arithmetic on the two leading matrices. It does not use the higher-order coefficients of $S^{\pm}(q)$, and the identification of these matrices with the Stokes data of the resummed $5_2$ series rests on the cited source.
-
-\section{Unimodular Stokes matrices, level-seven transport, and Borel resurgence}
+\phantomsection\label{rem:fivetwo-bar-odd-arithmetic-home}\section{Unimodular Stokes matrices, level-seven transport, and Borel resurgence}
 \label{sec:fivetwo-stokes-and-collision-sdp}
 \sectionannot{sec:fivetwo-stokes-and-collision-sdp}
 \phantomsection\label{prose:intro-fivetwo-stokes-and-collision-sdp}
 This section uses \hyperref[chap:q-geometry]{\emph{$q$-Geometry}} and \emph{Computational and Dual-Certificate Algorithms}.
 
-The \hyperref[prop:fivetwo-dt-spectrum-split]{DT spectrum split} reads two entries of the leading Stokes matrices of $5_2$. This section proves the structure of those matrices and then carries the saddle data of the \hyperref[sec:fivetwo-habiro-identities]{preceding section} to a cyclotomic field and along the unit circle.
+This section proves the structure of the Stokes matrices of $5_2$ and then carries the saddle data of the \hyperref[sec:fivetwo-habiro-identities]{preceding section} to a cyclotomic field and along the unit circle.
 
-The \hyperref[prop:fivetwo-stokes-unimodular]{unimodularity proposition} shows that the leading $5_2$ Stokes matrices have determinant one and are mutually inverse under transposition, as transition data between asymptotic sectors must be; the \hyperref[prop:figure-eight-stokes-leading]{figure-eight analogue} gives the amphichiral comparison.
+The \hyperref[prop:fivetwo-stokes-unimodular]{unimodularity proposition} shows that the leading $5_2$ Stokes matrices have determinant one and are mutually inverse under transposition, as transition data between asymptotic sectors must be; the \hyperref[prop:figure-eight-stokes-leading]{figure-eight analogue} gives the amphichiral comparison. \hyperref[prop:fivetwo-mirror-stokes]{The mirror image of $5_2$} changes the sign of every Stokes constant at $q = 0$. It does not exchange the constants $4$ and $3$, and no change of normalisation of the three series turns $S^{+}$ into the upper Stokes matrix of the mirror image.
 
 The first key result on $4_1$ is the \hyperref[thm:figure-eight-borel-singularity]{theorem on its Borel transform}. The state integral of $4_1$ has a divergent asymptotic series. Its Borel transform is holomorphic up to the point $\mathrm{Vol}(4_1)/\pi$, and there it reproduces itself with the factor $3$. The $3$ is a sum: two copies of the state integral come from the two sides of the real axis, and one from the $q$-difference equation of the knot. A \hyperref[thm:figure-eight-borel-all-singularities]{second theorem} finds all the other singularities. They lie in two vertical towers with spacing $2\pi$, and their constants are the integers $-8, -73, -638, \ldots$ and $9, 75, 642, \ldots$, the coefficients of two quotients of the $q$-series of $4_1$.
 
@@ -7780,7 +7739,6 @@ The closing algorithm concerns a different collision, the matrix-test collision 
 \begin{proposition}[{The $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition, and $\det W_m(q) = 2$}]
   \label{prop:fivetwo-stokes-unimodular}
   \blockannot[drafted]{prop:fivetwo-stokes-unimodular}{QCalculus.FiveTwoStokesQSeries.fiveTwo_stokes_all_orders}{meqou-geometry-and-mass/knot-stokes-data/fivetwo-stokes-unimodular.md}
-  \uses{prop:fivetwo-dt-spectrum-split}
 \emph{Work over a commutative ring in which $12$ is invertible. For $n \ge 0$ and
 $l \ge 1$ put $E_l^{(n)}(q) =\allowbreak{} \sum_{s \ge 1} s^{l-1} q^{s(n+1)}/(1-\allowbreak{}q^s)$ and
 $E_2(q) = 1 - 24\,E_2^{(0)}(q)$. For $m \ge -1$ let $H^{+}_{0,m}, H^{+}_{1,m},
@@ -7851,11 +7809,9 @@ sectors: they change the basis, and they do not change the volume. The
 condition $\det S^{\pm}(q) = 1$ is the algebraic form of this fact.
 
 \textbf{The inversion relation.} $(S^{+})^{\mathsf T} S^{-} = I$ says that the two
-chirality blocks are not independent: one is determined by the other,
-transposed. Transposition is not the chirality involution. It relates the
-blocks while leaving the ordered pair of off-diagonal constants $(4, 3)$
-genuinely ordered, which is why the split recorded in
-\hyperref[prop:fivetwo-dt-spectrum-split]{The $5_2$ DT spectrum $\{3,4\}$ splits across chirality} survives.
+matrices are not independent: one is determined by the other. The mirror image
+of the knot gives a second relation between them,
+\hyperref[prop:fivetwo-mirror-stokes]{with the exchange of two branches}.
 
 \textbf{Integrality.} The formulas for the $H^{\pm}$ contain the fractions $\tfrac12$,
 $\tfrac16$ and $\tfrac1{12}$, and the matrices $W_m$ are not integral. The
@@ -7869,7 +7825,7 @@ in the source. With the columns in the order $2, 1, 0$ the determinant is $-2$.
 \textbf{Non-claims}
 
 That these $q$-series are the Stokes matrices of the resummed perturbative
-series of $5_2$ is an analytic statement, a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}, for which Fantini and Wheeler give a proof \cite{fantini-wheeler2024}.
+series of $5_2$ is an analytic statement, a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}. Fantini and Wheeler prove Borel summability for $4_1$ and $5_2$ and compute the Stokes matrices of $4_1$ \cite{fantini-wheeler2024}.
 The proposition does not contain it. Two analytic statements are proved elsewhere in this chapter: $S^{+}$ is the
 \hyperref[thm:fivetwo-stokes-connection]{matrix that connects the state integral of $5_2$ with that of its mirror image}, and
 quotients of the entries of $S^{\pm}$ are the
@@ -8107,6 +8063,123 @@ S^{+}(q)^{\mathsf T} S^{-}(q) = -\begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix}^{
 \textbf{Why the determinants are $1$.} Taking determinants of the factorisation, $\det\bigl(2S^{+}(0)\bigr) =\allowbreak{} \det\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \cdot \bigl(\det W_{-1}(0)\bigr)^{2} \cdot \det J \cdot \det\begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix} = (-1) \cdot 4 \cdot (-1) \cdot 1 =\allowbreak{} 4$. A $2 \times 2$ matrix scaled by $2$ has its determinant scaled by $4$, so $\det S^{+}(0) = 1$, and the same count gives $\det S^{-}(0) = 1$. The factor $2$ on the left of the definition exactly compensates $\det W_{-1}(0) = 2$. The same bookkeeping shows why the left factor printed in the source, $\begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$, cannot be right: its determinant is $+1$, which would give $\det S^{+}(0) = -1$; with it the first row of the product becomes $(-2, -6)$.
 
 \textbf{What is not claimed.} The proof concerns explicitly defined $q$-series. That these series are the Stokes matrices of the Borel-resummed perturbative series of $4_1$ is a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}.
+\end{proof}
+
+\begin{proposition}[{At $q = 0$ the mirror image of $5_2$ changes the signs of the Stokes constants and does not exchange them}]
+  \label{prop:fivetwo-mirror-stokes}
+  \blockannot[drafted]{prop:fivetwo-mirror-stokes}{QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes}{meqou-geometry-and-mass/knot-stokes-data/fivetwo-mirror-stokes.md}
+  \uses{prop:fivetwo-stokes-unimodular, prop:figure-eight-stokes-leading}
+\emph{Let $S^{\pm}(q)$ be the \hyperref[prop:fivetwo-stokes-unimodular]{Stokes matrices of $5_2$}, with entries in $\mathbb{Z}[[q]]$. For an integer $c$ put}
+\[
+P = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+E(c) = \begin{pmatrix} 1 & c & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+U = S^{+} E(-4), \qquad L = P\, U^{\mathsf T} P .
+\]
+
+\begin{enumerate}
+  \item \emph{(Factors.) To all orders in $q$,}
+\end{enumerate}
+\[
+  S^{+} = U\, E(4), \quad S^{-} = L\, E(-4)^{\mathsf T}, \qquad
+  P S^{-} P = U^{\mathsf T} E(-4), \quad P S^{+} P = (P U P)\, E(4)^{\mathsf T}, \qquad (P U)^2 = I .
+\]
+
+\begin{enumerate}
+  \item \emph{(Constants at $q = 0$.) The matrices $U(0) - I$, $L(0) - I$, $E(4) - I$ and $E(-4)^{\mathsf T} - I$ have disjoint supports, and their sum is}
+\end{enumerate}
+\[
+  C = \begin{pmatrix} 0 & 4 & 3 \\ -4 & 0 & -3 \\ -3 & 3 & 0 \end{pmatrix} .
+\]
+\emph{For the factors of $P S^{-} P$ and $P S^{+} P$ in (1) the same sum is $-C$.}
+
+\begin{enumerate}
+  \item \emph{(The two are different.) The product of the entries $(1,2)$ and $(2,1)$ is $-48\,q + O(q^2)$ for $S^{+}$ and $-60\,q + O(q^2)$ for $P S^{-} P$. Hence no diagonal matrix $D$ with non-zero entries in $\mathbb{Z}[[q]]$ satisfies $D\, S^{+} = (P S^{-} P)\, D$.}
+  \item \emph{(Contrast with $4_1$.) Let $S^{\pm}$ be the \hyperref[prop:figure-eight-stokes-leading]{Stokes matrices of $4_1$}, and let $P$ and $E(c)$ be the matrices of size two of the same form. Put $U = S^{+} E(-3)$ and $D = \operatorname{diag}(1, -1)$. Then $P S^{-} P = U^{\mathsf T} E(-3)$, and}
+\end{enumerate}
+\[
+  D U D = U^{\mathsf T}, \qquad D\, E(3)\, D = E(-3), \qquad D\, S^{+} D = P S^{-} P .
+\]
+
+\textbf{Why $P S^{-} P$ belongs to the mirror image}
+
+The index $1$ stands for the geometric branch, $2$ for the complex conjugate branch and $3$ for the real one. The perturbative series of the mirror image are those of the knot at $-\tau$, up to constant factors. So the plane of the Borel transform turns by half a turn, and the upper and the lower half plane change places. A half turn keeps the direction in which a ray crosses the singularities, so no inverse is needed. The variable $q$ becomes $q^{-1}$, and the source writes $S^{-}$ as a series in the inverse variable, so that $S^{-}(q)$ appears with the same $q$. The geometric branch of the mirror image is the conjugate branch of the knot, which gives the exchange $P$. If the $q$-series are the Stokes matrices of the perturbative series, as the source conjectures \cite{garoufalidis-gu-marino2023peacock}, then $P S^{-} P$ is the upper Stokes matrix of the mirror image and $P S^{+} P$ the lower one. The proposition itself is about the $q$-series and does not use this.
+
+\textbf{What it says about the constants}
+
+The factor $E(4)$ belongs to the positive real axis and $U$ to the open upper half plane. The entries of $C$ are the Stokes constants at $q = 0$, one for each ordered pair of different branches \cite[eqs.~(96)--(98)]{garoufalidis-gu-marino2023peacock}. In the mirror image each of them changes its sign. None changes its absolute value, and none moves to another pair. In particular $4$ belongs to the pair $(1,2)$ and $3$ to the pair $(1,3)$, both for the knot and for its mirror image, and the mirror image does not exchange them.
+
+The sign of one constant has no meaning by itself, because the sign of each perturbative series is a choice. This is why (3) is needed. The product of the entries $(1,2)$ and $(2,1)$ does not depend on any normalisation of the series. With the identification above it separates $5_2$ from its mirror image. For $4_1$, which is equal to its mirror image, the change of sign of one series is enough, as it must be.
+
+Beyond $q = 0$ the statement about absolute values fails at a fixed power of $q$: the matrix $U^{\mathsf T}$ has the coefficients of $U$ at the transposed places. The source observes two symmetries in its computed series \cite[eqs.~(100), (101)]{garoufalidis-gu-marino2023peacock}. Together they say, for different branches, that the constant of the mirror image at a singularity is minus the constant of the knot at the complex conjugate point.
+
+\textbf{Related results}
+
+\hyperref[thm:fivetwo-stokes-connection]{The connection theorem} has the mirror image in another way: there $S^{+}$ expresses the state integral of the mirror image through that of the knot.
+\end{proposition}
+
+\begin{proof}[{Proof: At $q = 0$ the mirror image of $5_2$ changes the signs of the Stokes constants and does not exchange them}]
+  \label{prf:fivetwo-mirror-stokes}
+  \blockannot[drafted]{prf:fivetwo-mirror-stokes}{QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes}{meqou-geometry-and-mass/knot-stokes-data/fivetwo-mirror-stokes-proof.md}
+  \uses{prop:fivetwo-mirror-stokes, prop:fivetwo-stokes-unimodular}
+The matrices $S^{+}$ and $S^{-}$ are built from the same product of $q$-series, once as it stands and once transposed, with different constant matrices on the two sides. The constant matrices of $S^{-}$ are, up to the exchange $P$ and the factor $E(-4)$, the transposes of those of $S^{+}$. This gives (1), and the rest is read off from it.
+
+\textbf{Step 1: the two matrices from one product.} Put $Z =\allowbreak{} \tfrac12 W_{-1}(q^{-1})\, J\, W_{-1}(q)^{\mathsf T}$ in the notation of \hyperref[prop:fivetwo-stokes-unimodular]{the definition}. Since $J$ is symmetric,
+\[
+S^{+} = L_{+} Z R_{+}, \qquad S^{-} = L_{-} Z^{\mathsf T} R_{-},
+\]
+where
+\[
+L_{+} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 1 & 1 \\ -1 & 0 & 0 \end{pmatrix}, \quad
+R_{+} = \begin{pmatrix} 0 & 0 & -1 \\ 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix}, \quad
+L_{-} = \begin{pmatrix} 0 & 3 & -1 \\ 0 & -1 & 0 \\ 1 & 0 & 0 \end{pmatrix}, \quad
+R_{-} = \begin{pmatrix} 0 & 0 & 1 \\ 3 & -1 & 0 \\ -1 & 0 & 0 \end{pmatrix} .
+\]
+Multiplying out,
+\[
+P L_{-} = - E(-4)^{\mathsf T} R_{+}^{\mathsf T}, \qquad R_{-} P = - L_{+}^{\mathsf T} E(-4) .
+\]
+
+\textbf{Step 2: the factors of $P S^{-} P$ and $S^{-}$.} By Step 1,
+\[
+P S^{-} P = E(-4)^{\mathsf T}\, R_{+}^{\mathsf T} Z^{\mathsf T} L_{+}^{\mathsf T}\, E(-4)
+= \bigl( S^{+} E(-4) \bigr)^{\mathsf T} E(-4) = U^{\mathsf T} E(-4) .
+\]
+Since $P^2 = I$ and $E(c) P = P\, E(c)^{\mathsf T}$, multiplying by $P$ on both sides gives $S^{-} =\allowbreak{} P U^{\mathsf T} P\, E(-4)^{\mathsf T} =\allowbreak{} L\, E(-4)^{\mathsf T}$. The formula $S^{+} = U\, E(4)$ is the definition of $U$, because $E(-4) E(4) = I$. Conjugating it with $P$ gives $P S^{+} P =\allowbreak{} (P U P)\, E(4)^{\mathsf T}$.
+
+\textbf{Step 3: the square.} Insert $S^{+} = U E(4)$ and $S^{-} = P U^{\mathsf T} E(-4) P$ in the relation $(S^{+})^{\mathsf T} S^{-} = I$. Moving the constant factors to the other side,
+\[
+U^{\mathsf T} P\, U^{\mathsf T} = E(-4)^{\mathsf T}\, P\, E(4) = P .
+\]
+The transpose is $U P U = P$, and so $(P U)^2 = I$. This proves (1).
+
+\textbf{Step 4: the constants.} From the constant terms of $S^{+}$,
+\[
+U(0) = \begin{pmatrix} 1 & 4 & 0 \\ 0 & 1 & 0 \\ -3 & -9 & 1 \end{pmatrix} E(-4)
+= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 3 & 1 \end{pmatrix}, \qquad
+L(0) = P\, U(0)^{\mathsf T} P = \begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix} .
+\]
+Together with $4$ in the place $(1,2)$ and $-4$ in the place $(2,1)$ this is $C$. For $P S^{-} P$ and $P S^{+} P$ the factors are $U(0)^{\mathsf T}$, $P U(0) P$, $E(-4)$ and $E(4)^{\mathsf T}$. The first has the entries $-3$ and $3$ in the places $(1,3)$ and $(2,3)$, the second has $3$ and $-3$ in the places $(3,1)$ and $(3,2)$. This is $-C$, and (2) is proved.
+
+\textbf{Step 5: the product of two entries.} One more coefficient of the $q$-series gives
+\[
+S^{+}_{11} = 1 - 12 q + O(q^2), \qquad S^{+}_{12} = 4 - 33 q + O(q^2), \qquad S^{+}_{21} = -12 q + O(q^2) .
+\]
+So $S^{+}_{12} S^{+}_{21} =\allowbreak{} -48 q +\allowbreak{} O(q^2)$. By (1), the entries of $M = P S^{-} P$ are
+\[
+M_{12} = U_{21} - 4 U_{11} = S^{+}_{21} - 4 S^{+}_{11} = -4 + 36 q + O(q^2), \qquad
+M_{21} = U_{12} = S^{+}_{12} - 4 S^{+}_{11} = 15 q + O(q^2),
+\]
+and $M_{12} M_{21} = -60 q + O(q^2)$.
+
+Let $D =\allowbreak{} \operatorname{diag}(d_1, d_2, d_3)$ with $D S^{+} = M D$. The entries $(1,2)$ and $(2,1)$ say $d_1 S^{+}_{12} = M_{12} d_2$ and $d_2 S^{+}_{21} = M_{21} d_1$. Multiplying them, $d_1 d_2 \bigl( S^{+}_{12} S^{+}_{21} -\allowbreak{} M_{12} M_{21} \bigr) =\allowbreak{} 0$. The bracket is $12 q + O(q^2)$, which is not zero, and $\mathbb{Z}[[q]]$ has no zero divisors. So $d_1 = 0$ or $d_2 = 0$, and (3) is proved. Entries in Laurent series give nothing new, because a common power of $q$ can be taken out of $D$.
+
+\textbf{Step 6: the knot $4_1$.} Here $\tfrac12 W_{-1} J W_{-1}^{\mathsf T}$ is a symmetric matrix $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$, and the definition of $S^{\pm}$ gives
+\[
+S^{+} = \begin{pmatrix} d & 2d - b \\ b + d & b + 2d - a \end{pmatrix}, \qquad
+S^{-} = \begin{pmatrix} b + 2d - a & -b - d \\ b - 2d & d \end{pmatrix}, \qquad
+U = S^{+} E(-3) = \begin{pmatrix} d & -b - d \\ b + d & -a - 2b - d \end{pmatrix} .
+\]
+So $U_{21} = -U_{12}$, which is $D U D = U^{\mathsf T}$. The other formulas of (4) follow by multiplying out. For $5_2$, (3) shows that no diagonal $D$ does this.
 \end{proof}
 
 \begin{theorem}[{The Borel transform of the $4_1$ state integral has its first singularity at $\mathrm{Vol}(4_1)/\pi$, with Stokes constant $3$}]
@@ -33765,6 +33838,11 @@ Norman Biggs.
 \newblock {\em {Algebraic Graph Theory}}.
 \newblock Cambridge Mathematical Library. Cambridge University Press, 2nd
   edition, 1993.
+
+\bibitem{birman-kofman2009}
+Joan Birman and Ilya Kofman.
+\newblock {A new twist on Lorenz links}.
+\newblock {\em Journal of Topology}, 2:227--248, 2009.
 
 \bibitem{birman-gebhardt-gonzalez-meneses2007}
 Joan~S. Birman, Volker Gebhardt, and Juan Gonz{\'{a}}lez-Meneses.

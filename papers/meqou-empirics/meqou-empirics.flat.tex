@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/987cd704f4874c24058256c0e2540ffc6b27173f}{\texttt{987cd704f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4524,11 +4524,11 @@ Everything follows from two identities between the quantum integers: $h^2 = [2]^
 
 \textbf{Definition.} The model's Yukawa couplings are taken to satisfy the boundary locks with one Georgi–Jarlskog Clebsch $g$, equal to the $q$-Clebsch $g = -q^{\pm 4}[3]_q$:
 $y_t =\allowbreak{} g_U,\qquad y_b =\allowbreak{} y_\tau,\qquad y_\mu =\allowbreak{} -g\,y_s,\qquad y_d =\allowbreak{} -g\,y_e,\qquad y_b^2\,y_c =\allowbreak{} g^2\,y_s^2\,y_t .$
-The top boundary is imposed at the Left–Right scale $M_R = M_Z(q^2-1)^{-k_R}$, the bottom–tau equality at the unification scale $M_U = \Lambda_{\mathrm{EWB}}$, and the Clebsch and charm locks across the quark–lepton window $M_Z(q^2-1)^{-k}$, $k \in [6, 8]$.
+The top boundary is imposed at the Left–Right scale $M_R = M_Z(q^2-1)^{-k_R}$, and the bottom–tau equality, the Clebsch and the charm locks at the unification scale $M_U = \Lambda_{\mathrm{EWB}}$, as premise P2 of the comparison states.
 
-At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu = 3y_s$, $y_d = 3y_e$, $y_b^2 y_c = 9\,y_s^2 y_t$, whose consequences are proved over any commutative ring (Pendleton–Ross and Georgi–Jarlskog identities). With these locks $y_\mu y_e = y_s y_d$, and since one Clebsch enters both the boundary and the charm lock, the lock is the lepton-square lock $y_\tau^2 y_c = y_\mu^2 y_t$ wherever $g^2$ is not a zero divisor. The value of the $q$-Clebsch and the sign of its exponent follow from \hyperref[rem:heavy-quark-q-clebsch-quantum-trace]{a quantum-trace reading}, under its two structural assumptions. The integers $k_R$ and $k$ are free named integers, not fixed by the definition; a single value shown for either is a choice made in the comparison. A derivation of the locks would make $m_t$, $m_c$, $m_b$, $m_s$ and $m_d$ Derived up to the running.
+At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu = 3y_s$, $y_d = 3y_e$, $y_b^2 y_c = 9\,y_s^2 y_t$, whose consequences are proved over any commutative ring (Pendleton–Ross and Georgi–Jarlskog identities). With these locks $y_\mu y_e = y_s y_d$, and since one Clebsch enters both the boundary and the charm lock, the lock is the lepton-square lock $y_\tau^2 y_c = y_\mu^2 y_t$ wherever $g^2$ is not a zero divisor. The value of the $q$-Clebsch and the sign of its exponent follow from \hyperref[rem:heavy-quark-q-clebsch-quantum-trace]{a quantum-trace reading}, under its two structural assumptions. The integer $k_R$ is a free named integer, not fixed by the definition; a single value shown for it is a choice made in the comparison. A derivation of the locks would make $m_t$, $m_c$, $m_b$, $m_s$ and $m_d$ Derived up to the running.
 
-\textbf{Why it is a choice.} Which couplings carry the Clebsch, the three boundaries, and the integers $k_R$ and $k$ are choices of the model. The axioms of the Standard Model carry no Yukawa couplings, so none of them selects these: over one model of the axioms, the same Clebsch carried by the quark couplings instead of the lepton couplings, or the same lock imposed at another rung, gives a different readout, as is proved in Lean. The window $k \in [6, 8]$ is a fit: it contains the measured crossing $y_b = y_\tau$. The accuracy rows that rest on this definition are Selected.
+\textbf{Why it is a choice.} Which couplings carry the Clebsch, the boundaries, and the integer $k_R$ are choices of the model. The axioms of the Standard Model carry no Yukawa couplings, so none of them selects these: over one model of the axioms, the same Clebsch carried by the quark couplings instead of the lepton couplings, or the same lock imposed at another rung, gives a different readout, as is proved in Lean. The window $k \in [6, 8]$ is no longer used. It was a selection by miss: of the five computed boundary rungs ($k = 6, 7, 8$, $M_R$ and $M_U$), it kept the three whose readouts lay near the measured $m_b$, $m_c$ and $m_s$, and its lower end is the measured crossing $y_b = y_\tau$. It is free over a model of S0–S2, as is proved in Lean (\texttt{Charm\allowbreak{}Bottom\allowbreak{}Window\allowbreak{}Over\allowbreak{}SMModel.\allowbreak{}window\_\allowbreak{}free\_\allowbreak{}over\_\allowbreak{}model}). The accuracy rows that rest on this definition now read the rung that P2 gives, $M_U$, list all five rungs, and are Selected.
 \end{definition}
 
 \phantomsection\label{rem:heavy-quark-q-clebsch-quantum-trace}\begin{definition}[{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}]
@@ -8215,7 +8215,7 @@ Two-stage left–right gauge unification has two unknown scales, and the meeting
 
 The lifetimes use measured inputs, so they are not predictions from $q_0$ alone. The width takes the measured proton and neutral-pion masses, a lattice value $0.131\;\mathrm{GeV}^2$ for the hadronic matrix element \cite{aoki2017-proton-decay} and a renormalisation factor $A_R = 1.247 \times 2.2$ from the literature. The columns headed "measured" also take the three couplings at $M_Z$ from \cite{pdg2024}: $\alpha^{-1} = 127.951$, $\sin^2\theta_W = 0.23129$ and $\alpha_s = 0.1180$.
 
-The columns headed "derived" replace those three couplings by the values obtained in this work: $\alpha^{-1}(M_Z) = 128.505$, $\sin^2\theta_W(M_Z) = 0.23125$ (conditional on the $W$–$Z$ surface-mass conjecture), and $\alpha_s(M_Z) = 0.1171$ at two loops or $0.1182$ at four loops. Both values of $\alpha_s$ are shown and neither is selected. The lifetime grows as $M_U^4$, so the small difference in $\alpha_s$ moves it by almost a factor of two.
+The columns headed "derived" replace those three couplings by the values obtained in this work: $\alpha^{-1}(M_Z) = 128.505$, $\sin^2\theta_W(M_Z) = 0.23124$ (conditional on the $W$–$Z$ surface-mass conjecture), and $\alpha_s(M_Z) = 0.1163$ at two loops or $0.1175$ at four loops. Both values of $\alpha_s$ are shown and neither is selected. The lifetime grows as $M_U^4$, so the small difference in $\alpha_s$ moves it by almost a factor of two.
 
 These columns run the couplings from $M_Z$ to $M_U$ at one loop. The column headed "two-loop running" repeats the calculation with the two-loop gauge terms and no Yukawa couplings. It gives the range over both values of $\alpha_s$ and over all values of $\alpha^{-1}(M_Z)$ used in this work, from $127.86$ to $128.81$. The two-loop terms lower $M_U$ and shorten the lifetimes of these cells by a factor of about $40$ to $65$, more than any change of the inputs does. The two-loop term is evaluated with one-loop couplings, which overestimates these lifetimes by a few per cent.
 
@@ -8224,9 +8224,9 @@ These columns run the couplings from $M_Z$ to $M_U$ at one loop. The column head
 \toprule
 Higgs cell $(N_H, N_\Phi, N_\chi, N_\Delta)$ & $\log_{10}(M_U/\mathrm{GeV})$, measured & $\alpha_U^{-1}$, measured & $\tau$, measured & $\tau$, derived, $\alpha_s$ at two loops & $\tau$, derived, $\alpha_s$ at four loops & $\tau$, derived, two-loop running & Status \\
 \midrule
-Two-doublet triplet $(2,1,0,1)$ & $15.529$ & $43.285$ & $2.33$ / $1.43$ & $3.43$ / $2.11$ & $5.11$ / $3.15$ & $0.017$ to $0.10$ / $0.011$ to $0.063$ & \textbf{Excluded} by Super-Kamiokande in the $\mathrm{SO}(10)$ norm, and in both norms with two-loop running \\
-Custodial minimal triplet $(1,1,0,1)$ & $15.762$ & $43.881$ & $20.4$ / $12.5$ & $30.4$ / $18.7$ & $44.9$ / $27.6$ & $0.17$ to $0.98$ / $0.10$ to $0.60$ & Allowed with one-loop running, but \textbf{excluded} in both norms with two-loop running \\
-Custodial minimal doublet $(1,1,1,0)$ & $16.486$ & $45.739$ & $17440$ / $10740$ & $25550$ / $15740$ & $41740$ / $25700$ & $67$ to $520$ / $42$ to $320$ & Allowed at both orders; beyond the Hyper-Kamiokande reach \\
+Two-doublet triplet $(2,1,0,1)$ & $15.529$ & $43.285$ & $2.33$ / $1.43$ & $2.61$ / $1.61$ & $3.95$ / $2.43$ & $0.017$ to $0.10$ / $0.011$ to $0.063$ & \textbf{Excluded} by Super-Kamiokande in the $\mathrm{SO}(10)$ norm, and in both norms with two-loop running \\
+Custodial minimal triplet $(1,1,0,1)$ & $15.762$ & $43.881$ & $20.4$ / $12.5$ & $23.4$ / $14.4$ & $35.0$ / $21.5$ & $0.17$ to $0.98$ / $0.10$ to $0.60$ & Allowed with one-loop running, but \textbf{excluded} in both norms with two-loop running \\
+Custodial minimal doublet $(1,1,1,0)$ & $16.486$ & $45.739$ & $17440$ / $10740$ & $18330$ / $11290$ & $30420$ / $18730$ & $67$ to $520$ / $42$ to $320$ & Allowed at both orders; beyond the Hyper-Kamiokande reach \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
