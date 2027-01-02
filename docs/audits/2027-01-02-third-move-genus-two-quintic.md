@@ -1,0 +1,77 @@
+# The third move: the curve of genus 2, and the end of the nuclear chapter
+
+Draft, 2027-01-02. Nothing is merged before the owner has seen it.
+
+## What moves
+
+The last section of *Nuclear Interactions and Binding*, "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality", is dissolved. I read each of its 14 pages in full. None of them is a conjecture, so no work item is needed.
+
+| Page | Where it goes | What happens to the text |
+|---|---|---|
+| `rem:hyperelliptic-z5-classification-interpretation` | speculations | one error corrected, one unrelated paragraph to the Recycle Bin |
+| `rem:bring-z5-descent` | speculations | **its claim was false**; it now says the opposite, with the reason |
+| `rem:x5-bring-prym-jacobian` | speculations | **two statements were false**; corrected |
+| `rem:weight-identification-consequences` | speculations | three sentences claimed more than the proposition they read; weakened |
+| `rem:branch-phase-mass-tower-witness` | speculations | takes over the two rows of its table; the rest unchanged |
+| `rem:e-minus-one`, `rem:q-zero-stokes-region-identification` | speculations | no word changed |
+| `rem:u1-phase-tube` | stays in the main volumes, beside the one proof that uses it, in *Fluid Dynamics of the Brane* | shortened, 232 words to about 75 |
+| `prop:tetrahedron-edge-q-weyl-bridge` with its proof, and `rem:tetrahedron-compact-vs-noncompact-duality` | stay for now | no word changed; the proposition is planned for MathlibContrib, and the remark explains it |
+| section opening, table, chapter closing | Recycle Bin | |
+
+The new chapter in the speculations is "Bring's Surface and the Curve $y^2 = x^5 - 1$". The old text of every changed or removed page is in the Recycle Bin, `retired-blocks/2027-01-02-varying-euler`.
+
+## What was wrong
+
+The paper proves, in Lean too, the genus of every quotient of Bring's surface by a group of its symmetries (`prop:bring-quotient-genus`). Three pages contradict it.
+
+1. **`rem:bring-z5-descent`** said:
+
+   > Picking one such $5$-cycle $\tau$, the quotient $\mathcal{B}_{\mathrm{Br}} / \langle \tau \rangle$ is a hyperelliptic curve of genus $2$ [...]. Up to isomorphism this genus-$2$ quotient is $\mathcal{X}_5 \colon y^2 = x^5 - 1$.
+
+   The quotient has genus $0$. The page now says:
+
+   > One could hope that $\mathcal{X}_5$ is the quotient of $\mathcal{B}_{\mathrm{Br}}$ by a $5$-cycle $\tau$ of $S_5$. It is not. A $5$-cycle has four fixed points on $\mathcal{B}_{\mathrm{Br}}$, and the quotient has genus $0$.
+
+   It adds why no other map leads from Bring's surface to $\mathcal{X}_5$.
+
+2. **`rem:x5-bring-prym-jacobian`** said that each character of $\mathbb{Z}_5$ occurs once in the cohomology of Bring's surface, with a "remaining weight-$0$ summand". Each occurs twice, and weight $0$ does not occur. It also said that Bring's surface has no Galois quotient of genus $2$. It has two, up to conjugation.
+
+3. **`rem:x5-bring-weight-geometric-content`**, in *$q$-Geometry*, which stays, said:
+
+   > Furthermore, $\mathcal{B}_{\mathrm{Br}}$ has no genus-$2$ Galois quotient because $S_5$ has no subgroups of index $2$ or $3$ with the requisite ramification.
+
+   Now:
+
+   > There is none $\mathcal{B}_{\mathrm{Br}} \to \mathcal{X}_5$ either: the Jacobian of $\mathcal{B}_{\mathrm{Br}}$ is isogenous to $E^4$ for an elliptic curve $E$, while that of $\mathcal{X}_5$ is simple, because the field $\mathbb{Q}(\zeta_5)$ acts on it and contains no imaginary quadratic field.
+
+Smaller: the genera of hyperelliptic curves with such a symmetry are $2, 4, 5, 7, \ldots$, not every number from $4$; and Bring's curve is not near them, because it is not hyperelliptic.
+
+I checked the fixed points by computer: four for a 5-cycle; two for a product of two transpositions.
+
+## What the main volumes say now
+
+- The last section of the nuclear chapter is "Quantum Gluing of a Tetrahedron", with this opening:
+
+  > An ideal tetrahedron has three pairs of opposite edges, and each pair carries a cross-ratio. The proposition replaces the three cross-ratios by operators that commute up to powers of $q$, and says when the operators of glued edges commute. No other result of this chapter uses it. A remark compares these operators with those of the compact quantum tetrahedron.
+
+- The page on the single phase tube:
+
+  > Under the $\mathrm{U}(1)$-equivariant reduction observables depend on a single phase $\varphi \in S^1$. The three colour tubes of Bring's surface are then pictured as one $\mathrm{U}(1)$ phase tube; no proof of this is given. In this limit, $q = 1$, the braiding is symmetric, and an exchange of particles acts through the symmetric group $S_n$. The next proposition treats the case where the braiding is not symmetric.
+
+- The chapter opening no longer announces "other Euler characteristics".
+- In `symmetry-preserving-leptons` the last sentence goes. It said that the electron and the muon "fit into the $\mathbb{Z}_5$-graded structure" of $\mathcal{X}_5$, and pointed to a page that leaves. No page shows such a fit.
+
+## What the reader should know about the Recycle Bin
+
+- **The chapter closing** has a second paragraph on giant dipole resonances and on neutron stars. No other page describes this work. Its Lean files and computations stay where they are; only the paragraph goes.
+- **The unrelated paragraph** is on the weak mixing angle, hyperbolic volumes of leptons and a Stokes multiplier. *Observations* discusses these.
+
+## Literature
+
+Riera and Rodríguez (1992) and Braden and Northover (2012) for the Jacobian of Bring's surface, both already cited. That a Jacobian with an action of $\mathbb{Q}(\zeta_5)$ in genus $2$ is simple is classical (Shimura and Taniyama); the reason is given on the page. No claim is new here.
+
+## Before it can merge
+
+- The owner's yes to this cut.
+- A fresh reading of the corrected pages, and of `bn-mtc-action`, where one link in the proof changed.
+- No Lean file changes. No Lean build was run.

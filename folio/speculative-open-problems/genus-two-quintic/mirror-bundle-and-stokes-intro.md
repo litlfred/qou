@@ -1,0 +1,1 @@
+Two ideas are recorded here without a proof. The first is [a mirror image](#rem:e-minus-one) of the bundle that describes matter. The second is [a route](#rem:q-zero-stokes-region-identification) to the value $q_0$ that does not start from the mass of the proton. Its central notion is not yet defined.
