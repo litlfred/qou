@@ -40,9 +40,9 @@ $$
 **(iii) Drip lines from Layer-2 binomial dissociation.**
 *Microscopic braid reduction ([Unique nuclear normal form via Gröbner reduction in $H_n(q)$](#prop:nuclear-groebner-reduction)) terminates with a finite normal form for every braid word. The proton and neutron drip lines arise instead in the macroscopic toric layer ([Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck](#prop:nuclear-chamber-groebner-basis)): crossing the drip wall flips the binomial orientation $x_{(Z, N \pm 1)} \to x_{(Z, N)} x_{p/n}$, so the normal form ceases to be a connected degree-$1$ nuclide monomial ([LP-confined element of $H_3(q)$](#def:lp-confined)) and reduces to a disconnected product $x_{\mathrm{core}} x_{p/n}^k$ (or exceeds the finite hole capacity $u_s + w_s = C_s$ of the active Mayer--Jensen shells).*
 
-**Inductive verification**
+**How to test it**
 
-This conjecture is verified computationally by inductive Gröbner--Shirshov reduction ([derived atom](#def:derived-atom)). For each $A$:
+The conjecture can be tested by inductive Gröbner--Shirshov reduction ([derived atom](#def:derived-atom)). For each $A$:
 
 1. Compute $\mathcal{A}^{\mathrm{der}}(Z, A - Z)$ for all $0 \leq Z \leq A$.
 2. Evaluate $|\mathrm{dem}|$ for each.
@@ -59,4 +59,6 @@ The inductive reduction ensures polynomial scaling. Each new nucleon multiplies 
 | $3$ | $(2, 1)$ | ${}^3\mathrm{He}$ | $0.000$ |
 | $4$ | $(2, 2)$ | ${}^4\mathrm{He}$ | $0.098$ |
 
-He-3 achieves exact demand closure ($|\mathrm{dem}| = 0$). He-4 has nonzero demand but minimal Markov trace. The doubly magic stability of He-4 arises from action minimization, not demand closure.
+These values do not support the conjecture yet. Those for $A = 1$ and $A = 4$ come from normal forms in $H_3(q)$, where all nucleons and electrons share three strands. By its definition the derived atom has $3A + Z$ strands, which is $4$ for hydrogen and $14$ for helium-4. The values for $A = 2$ and $A = 3$ have not been traced to a computation.
+
+In these values He-3 achieves exact demand closure ($|\mathrm{dem}| = 0$). He-4 has nonzero demand but minimal Markov trace. The doubly magic stability of He-4 arises from action minimization, not demand closure.
