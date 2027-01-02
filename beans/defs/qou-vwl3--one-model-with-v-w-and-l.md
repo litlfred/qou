@@ -679,3 +679,7 @@ CARD on the theorem twisted-koszul-and-parametric-width-pullback (split / move /
 ## 2027-01-02, about 16:30Z, swarm manager #2
 
 OWNER: "is it a propertly of L, the conductance?". Swarm manager's reading, unchecked: two conductances. From the braiding of L (meeting exponent 2kxy): a property of L alone, without length, like a Hall conductance (the book's gyrator). The ordinary one (K, permittivity): of the line's connection together with the vacuum's metric; two QOUs with the same L can differ in it. With K = 1/(8 pi f c ln q), f is their ratio. Question F to session_01EucfRm6QEdDzqJjxFoTDu5: does a page tie the two, and if equality were an added axiom, which f follows (formula first). #22869 corrected to f5530b5089, #22904 to ba6f956c2e, #22896 to 38bbd2eabf: with the checker for the difference.
+
+## 2027-01-02, about 16:35Z, swarm manager #2
+
+OWNER: "if no conductance classical, all collapses?". Swarm manager's reading, unchecked, literature from memory: with K = 0 only the braiding of L remains: no wave, no 1/r, no atoms. Matter can induce K, but only for a ratio of lengths of 10^38 with charged fermions alone (option R), excluded with the full Standard Model. Integer charges make the group compact, so light exists only above a smallest conductance (confinement below); Dirac's ground level needs alpha < 1. So existence of light and atoms gives inequalities, not a value. Question G to session_01EucfRm6QEdDzqJjxFoTDu5.
