@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-one-clock-pages-2027-01-02",
+  "branch": "claude/one-clock-pages-2027-01-02",
+  "pr": 23012,
+  "prClosedAt": "2027-01-02T19:44:46Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2027-01-02T21:38:35Z",
+    "commit": "e424f867ebd7a5262433e9aa9af6ba549a066831",
+    "base": "95fecc09dbbf3c4bdbeee11be7be00c81a99100c",
+    "builder": "agent"
+  }
+}
