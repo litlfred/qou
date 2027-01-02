@@ -8,8 +8,9 @@ Companion of `docs/audits/2027-01-02-dual-networks-lean.md`, item 6.
 
 Uses `QOU.Electromagnetism.DualNetworks.div_static_smul`: the field equation is linear.
 
-`star_plaquette_resistance`: give every link of the four-dimensional star lattice the conductance
-`κ`, with `κ r = 1`. The field of a unit charge at rest along `p₀` then solves `κ · div = source`,
+`star_plaquette_resistance`: give every face of the plaquette action on the four-dimensional star
+lattice the weight `κ`, with `κ r = 1`. For a charge at rest the face spanned by `p₀` and `p_b` acts as
+the space link along `p_b`, and `κ` is the conductance of that link. The field of a unit charge at rest along `p₀` then solves `κ · div = source`,
 and far away it equals `r/(4π|x|)` up to `C |v|⁻³`. So the strength of the `1/|x|` tail is the edge
 resistance `r` divided by `4π`, with `|x|` the position in space in the units of the projected
 lattice (the body-centred cubic neighbours `(±1, ±1, ±1)`).
