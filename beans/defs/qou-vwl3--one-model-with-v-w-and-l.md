@@ -824,3 +824,7 @@ _2027-01-02T15:59:52Z_ — Correction to the option T note (#22926): on Bring's 
 ## 2027-01-02, about 22:40Z, swarm manager #2
 
 LANDED: #22925 at 2400461d55, checker PASS for the whole request. On the pages now: text A (the axioms give the law of the electric force and leave one number f; q[9][10] is a choice of it), text B (term of light, strength K an input), N64 names rows 1, 2, 3, 33; plus the start-value note with StartValue.lean. All three by owner card.
+
+## 2027-01-02, about 22:55Z, swarm manager #2
+
+LANDED: #22927 (pressure with two braids) at 4e3ad46c8c, checker PASS. #22933 (fold) and the torus-knot files of #22783 (b7010a8a6b): Lean PASS, results right, notes need text corrections. Corrections that matter: the product over the closed surface is 1 for curved edge transports too; Euler walks are proved to exist only for e = 3; the full turn of V with W is a single number, so it gives no [n]; sigma^9 minus its mirror = h[9] only for the crossing without its scale r. Draft for conj:confinement-phase-boundaries: remove item 4, all three parts fail (third one not yet confirmed); card after the second reader.
