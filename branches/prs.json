@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:53:50Z",
- "generatedBy": "preview-index.yml run 53313175321",
+ "generatedAt": "2027-01-02T14:57:05Z",
+ "generatedBy": "preview-index.yml run 53313729275",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,18 @@
  },
  "prs": [
   {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1e62edde362d3f8273da2bafe31218faf20972bc",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T14:56:01Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22903,
    "title": "Older comparison rows count the deformation energy as the proved cost",
    "stage": "ready",
@@ -72,36 +84,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22873,
-   "title": "Production counts the deformation energy as the proved cost (quadrupole and hexadecapole)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a89038bb6c08547576cdb5b0de292cd4830143c",
-   "branch": "claude/deformation-cost-sign-2027-01-02",
-   "updatedAt": "2027-01-02T14:52:55Z",
-   "createdAt": "2027-01-02T12:44:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22889,
-   "title": "Peter\u2013Weyl corrected and proved; the Hecke question reduced to one block",
-   "stage": "ready",
-   "labels": [],
-   "head": "a70fd632c99ba8c0b3b666e3b936c1645ed5f0ab",
-   "branch": "claude/foundations-open-parts-2027-01-02",
-   "updatedAt": "2027-01-02T14:52:47Z",
-   "createdAt": "2027-01-02T14:34:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
   },
   {
@@ -298,18 +280,6 @@
    "branch": "claude/knot-wording-audit-2027-01-02",
    "updatedAt": "2027-01-02T11:02:39Z",
    "createdAt": "2027-01-02T10:19:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1e62edde362d3f8273da2bafe31218faf20972bc",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T10:19:45Z",
-   "createdAt": "2027-01-02T09:34:51Z",
    "author": "litlfred",
    "thread": {}
   },
