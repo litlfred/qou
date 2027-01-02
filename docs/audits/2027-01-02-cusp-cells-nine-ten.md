@@ -73,7 +73,7 @@ figure-eight complement to be chosen for every charged particle. The numerator i
 here is a Lean theorem: the counts are SnapPy data and standard facts about the canonical decompositions
 (Thurston's notes for the octahedral examples).
 
-## 5. Braiding in non-abelian Stokes, and the double crossing (added 2026-01-02, after the owner's "braiding for NA-stokes")
+## 5. Braiding in non-abelian Stokes, and the double crossing (added 2027-01-02, after the owner's "braiding for NA-stokes")
 
 - **Braiding.** Non-abelian Stokes writes the boundary holonomy as an ordered product of face terms, each carried to a base point along its own path. Swapping two neighbours is the Hurwitz move `(a, b) ↦ (a b a⁻¹, a)`. This is a braid-group action that leaves the ordered product unchanged. So the braiding is already part of Stokes, and `n` faces give `n` strands. This is consistent with §2 but adds no reason to pick 2-cells over edges.
 - **Double crossing of `V` round `V_n`** (scale `r² q = 1`). It acts as `q^n` on `V_{n+1}` and as `q^-(n+2)` on `V_{n-1}`. Three facts are proved for every `n` in [`DoubleCrossingChannels.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DoubleCrossingChannels.lean) (lean-direct exit 0; axioms `propext` and `Quot.sound` only):
