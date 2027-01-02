@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T20:04:43.472619+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T14:19:24.184325+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "u_is_quadratic_in_q_minus_1_scalar_route_singular",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 298,
+  "durationMs": 165,
   "computation": "qbeta-ck-scalar-route-singularity-probe",
   "scriptFile": "qbeta_ck_scalar_route_singularity_probe.py",
   "scriptHash": "e69f3db713cb",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

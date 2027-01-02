@@ -30,6 +30,13 @@ export default chapter({
       ],
     }),
     section({
+      title: "A length for beta decay",
+      label: "sec:beta-decay-length",
+      blocks: [
+        "gram-weighted-qvalue",
+      ],
+    }),
+    section({
       title: "Atoms and colour pairs",
       label: "sec:atoms-and-colour-pairs",
       blocks: [

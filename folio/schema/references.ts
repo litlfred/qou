@@ -1200,6 +1200,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "bowman-enyang-goodman2018" },
   { id: "lambropoulou1994" },
   { id: "lehrer-zhang2015" },
   { id: "hu-xiao2010" },
@@ -2361,6 +2362,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
+  { id: "cho2014-existence" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },

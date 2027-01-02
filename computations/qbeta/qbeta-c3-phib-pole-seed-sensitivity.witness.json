@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:52:20.351435+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T14:19:32.219733+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "p1_fates_anchor_identical",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1141,
+  "durationMs": 977,
   "computation": "qbeta-c3-phib-pole-seed-sensitivity",
   "scriptFile": "qbeta_c3_phib_pole_seed_sensitivity_probe.py",
   "scriptHash": "3cccdd238edf",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

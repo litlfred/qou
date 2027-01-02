@@ -25,7 +25,7 @@ export default introduction({
     "meqou-annexes:prop:quark-top-row-from-weight-symmetry",
     "prop:transcription-fibre-rank-two",
     "meqou-standard-model:def:photon",
-    "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
+    "meqou-empirics:def:alpha-em-two-loop-bloch-schwinger",
     "meqou-empirics:def:lepton-equipartition",
     "meqou-empirics:def:muon-lepton-relation",
     "meqou-empirics:def:cottingham-np-split",
