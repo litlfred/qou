@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-trace-radical-and-zero-divisors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:trace-radical-and-zero-divisors",
+  "kind": "proof",
+  "title": "Proof: When the radical of the Markov trace is the Temperley--Lieb ideal",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-trace-radical-and-zero-divisors",
+    "papers/meqou-geometry-and-mass/blocks/thm-hecke-radical-is-tl-kernel",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-gram-determinant",
+    "papers/meqou-standard-model/blocks/prop-photons-cannot-hear-tl-kernel"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MarkovRadicalSharp.radical_iff_ideal",
+  "text": "trace-radical-and-zero-divisors-proof.md",
+  "provenance": "authored"
+}

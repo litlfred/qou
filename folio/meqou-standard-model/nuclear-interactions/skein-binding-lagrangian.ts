@@ -21,7 +21,7 @@ export default definition({
     "meqou-foundations:def:categorical-hamiltonian",
     "meqou-foundations:prop:qou-canonical-action",
     "meqou-foundations:def:writhe-character",
-    "conj:weinberg-angle-categorical",
+    "rem:weinberg-angle-categorical",
     "rem:skein-crossing-asymmetry",
   ],
   authorNotes: [

@@ -21,11 +21,12 @@ export default proposition({
   uses: ["meqou-foundations:prop:a2-from-three-strands"],
   cites: ["fulton-harris1991"],
   // Lean backs the splitting (idempotents, any linear category over a
-  // commutative ring), rank ker e = 8, and irreducibility for SL(V) over a
-  // commutative ring, SU(3) over C, and U_q(sl_3) over a commutative ring. The weight table
+  // commutative ring), rank ker e = n^2 - 1, and irreducibility for SL(V) over a
+  // commutative ring, SU(n) over C, and U_q(sl_n) over a commutative ring. The weight table
   // is narrative.
   lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_decomposition" },
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Stated for every rank n, with the octet as n = 3 (owner card tap 2027-01-01 21:40:14Z, \"Yes, both steps\"). `meson_octet_decomposition` is restated for every n in the same way; the real case uses `qInt_succ_ne_zero_real`. Axioms propext, Classical.choice, Quot.sound." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Flavour hypercharge Y renamed Y_s." },
     { kind: "note", date: "2026-12-23", body: "Item 3 is stronger than before: `meson_octet` (`MathlibExt/QuantumVectorModule.lean`, `MathlibExt/QuantumAdjointModule.lean`) classifies all submodules of $V \\otimes V^*$ under $U_q(\\mathfrak{sl}_n)$ over a commutative ring in which $q$ and $[n]_q$ are units, with no condition on the order of $q$ (issue #18273, owner card, DR-1856). `quantum_octet` stays as the version for the adjoint action on $\\operatorname{End} V$." },
     { kind: "note", date: "2026-12-23", body: "Irreducibility of the octet is proved in Lean: `special_stable_iff` and `finrank_ker_trace` (`MathlibExt/AdjointUnits.lean`, any finite free module over a commutative ring whose rank is a unit), `special_unitary_irreducible` (`MathlibExt/AdjointUnitary.lean`, any finite-dimensional complex inner product space), `quantum_stable_iff`, `quantum_irreducible` and `finrank_ker_qtr` (`MathlibExt/AdjointQuantum.lean`, every $n$). `meson_octet_decomposition` bundles them at $n = 3$ with the idempotent splitting, now over a commutative ring. The adjoint action is written with the generators in the vector representation; that these operators satisfy the relations of $U_q(\\mathfrak{sl}_3)$ is `QOU.EightfoldWay.UqSl3FundamentalGenerators`. This supersedes the older notes below that call irreducibility cited." },

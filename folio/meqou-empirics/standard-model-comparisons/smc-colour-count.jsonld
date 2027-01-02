@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-colour-count",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-colour-count",
+  "kind": "prose",
+  "title": "Counting the colours",
+  "text": "smc-colour-count.md",
+  "provenance": "authored"
+}

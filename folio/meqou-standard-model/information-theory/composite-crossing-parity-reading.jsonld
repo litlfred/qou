@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-composite-crossing-parity-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:composite-crossing-parity-reading",
+  "kind": "remark",
+  "title": "Reading: sublimation from shell-filling representation theory",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-borromean-quark",
+    "papers/meqou-standard-model/blocks/rem-noble-gas-characterization"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "sublimation",
+    "shell-structure",
+    "young-diagram",
+    "hecke-representation",
+    "phase-transition",
+    "magic-numbers",
+    "reading"
+  ],
+  "text": "composite-crossing-parity-reading.md",
+  "provenance": "authored"
+}

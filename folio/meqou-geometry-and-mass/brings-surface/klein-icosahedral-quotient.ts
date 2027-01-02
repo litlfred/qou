@@ -11,7 +11,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Klein (1884), proved here in full (bean qou-kle5). Lean: lean/MathlibExt/KleinIcosahedral/ (Words, Group, Forms, Axes, Separation, Line, Action, Quotient, Stabilisers, Theorem). Takes the known part out of conj:klein-bring-icosahedral-bridge, as the conjecture audit of 2026-11-28 asked.",
+      body: "Klein (1884), proved here in full (bean qou-kle5). Lean: lean/MathlibExt/KleinIcosahedral/ (Words, Group, Forms, Axes, Separation, Line, Action, Quotient, Stabilisers, Theorem). Takes the known part out of prop:klein-bring-icosahedral-bridge, as the conjecture audit of 2026-11-28 asked.",
       see: "docs/audits/2026-11-28-conjecture-audit-P0.md",
     },
   ],

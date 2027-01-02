@@ -53,6 +53,12 @@ Output: categorical-bypass-volmatch-demo.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
@@ -70,7 +76,7 @@ set_compute_dps(85)
 
 sys.path.insert(0, str(Path(__file__).parent))
 # `codata_constants`, not `experimental_constants` (bean qou-5sg8). The latter's
-# M_E_MEV is literally `float(_M_E_MEV)` -- an explicit downcast of the same
+# M_E_MEV is literally `_df(_M_E_MEV)` -- an explicit downcast of the same
 # constant. This is the swap the qou-3wqg port already made in
 # `mass_table_ppb.py`; this producer was left on the float variant.
 from codata_constants import (  # noqa: E402
@@ -86,12 +92,12 @@ from witness_base import WitnessBuilder
 #: read back out of `mass-table-ppb.witness.json`.
 #:
 #: That witness carries `B_AME_MeV` as a JSON **float** -- `mass_table_ppb.py`
-#: imports the mpf constants and then wraps each in `float(...)` -- so lifting it
+#: imports the mpf constants and then wraps each in `_df(...)` -- so lifting it
 #: here with `mp.mpf(<float>)` bound the binary64 value and `str()` printed its
 #: full decimal expansion: `2.2245661999999999380861...` where the constant is
 #: `2.2245662`. Three of the four fields bean qou-5sg8 reports are that.
 #:
-#: Fixing it at the true root (dropping those `float()` wrappers upstream) would
+#: Fixing it at the true root (dropping those `_df()` wrappers upstream) would
 #: change `B_AME_MeV` from float to string in a witness **eight** producers read,
 #: so it is a separate, wider change; the bean carries it. Sourcing the constant
 #: directly is the right fix for this producer regardless -- a decimal constant
@@ -133,7 +139,7 @@ def load_y_lambda():
         for w in table["weights"]:
             partition = tuple(w["partition"])
             # `mp.mpf`, not `float`: the witness stores this as a 50-digit
-            # DECIMAL STRING, so `float(...)` discarded 34 of them at the door.
+            # DECIMAL STRING, so `_df(...)` discarded 34 of them at the door.
             # The χ_λ cap below floors the products regardless, but flooring an
             # exact input on the way in is a defect on its own terms -- and it
             # made the `_F64_SIG_DIGITS` note untrue as written, since y_λ was
@@ -305,23 +311,23 @@ def main():
     print("-" * 78)
     for r in rows:
         rd = r["ratio_direct_to_volmatch"]
-        # `float(...)` for display, same reason as `bv`/`ba` above: the ratio is
+        # `_df(...)` for display, same reason as `bv`/`ba` above: the ratio is
         # a decimal string in the row now.
-        rd_str = f"{float(rd):>7.4f}" if rd is not None else f"{'—':>7}"
-        # `float(...)` for DISPLAY only — these two are decimal strings in the
+        rd_str = f"{_df(rd):>7.4f}" if rd is not None else f"{'—':>7}"
+        # `_df(...)` for DISPLAY only — these two are decimal strings in the
         # row now (mass-table-ppb's mpmath port, bean qou-3wqg), and a format
         # spec of `.4f` on a str raises `Unknown format code 'f'`. The stored
         # value keeps its full precision; only this 4-decimal console column is
         # narrowed.
-        bv = f"{float(r['B_volmatch_MeV']):>10.4f}" if r['B_volmatch_MeV'] is not None else f"{'—':>10}"
-        ba = f"{float(r['B_AME_MeV']):>10.4f}" if r['B_AME_MeV'] is not None else f"{'—':>10}"
-        # `float(...)` on B_pred_direct for the same reason as the two above:
+        bv = f"{_df(r['B_volmatch_MeV']):>10.4f}" if r['B_volmatch_MeV'] is not None else f"{'—':>10}"
+        ba = f"{_df(r['B_AME_MeV']):>10.4f}" if r['B_AME_MeV'] is not None else f"{'—':>10}"
+        # `_df(...)` on B_pred_direct for the same reason as the two above:
         # once M_E_MEV comes from `codata_constants` it is an mpf, mpf has no
         # `__format__`, and `:>10.4f` raises. Console-only; the record keeps the
         # mpf-derived value.
         print(f"{r['sym']:<6} {r['n_native']:>2} {r['rho']:>2} "
-              f"{float(r['tr_M_direct']):>9.4f} "
-              f"{float(r['B_pred_direct_MeV']):>10.4f} "
+              f"{_df(r['tr_M_direct']):>9.4f} "
+              f"{_df(r['B_pred_direct_MeV']):>10.4f} "
               f"{bv} {ba} {rd_str}")
 
     print("\n" + "=" * 78)

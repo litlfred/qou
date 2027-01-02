@@ -15,7 +15,7 @@
   "title": "The icosahedral symmetry of Bring's curve at $q = e^{\\pi i/30}$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-kirillov-ostrik-ade-bring",
-    "papers/meqou-geometry-and-mass/blocks/conj-klein-bring-icosahedral-bridge"
+    "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-kirillov-ostrik-ade-bring",
   "tags": [

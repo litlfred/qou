@@ -230,8 +230,6 @@ export default chapter({
         "hecke-one-dimensional-exchange-channels-proof",
         "hecke-braid-inversion-markov-trace-law",
         "hecke-braid-inversion-markov-trace-law-proof",
-        "positive-full-twist-braid-minimality",
-        "positive-full-twist-braid-minimality-proof",
         "hecke-jucys-murphy-central-spectrum",
         "hecke-jucys-murphy-central-spectrum-proof",
         "jucys-murphy-c2-specht-regular-trace",

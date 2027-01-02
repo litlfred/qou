@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Generation completeness: all embeddable knots are reachable",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "proofs": [

@@ -8,11 +8,11 @@ import Mathlib.Tactic.LinearCombination
 Target: Step 2 of `prf:flavor-split-aether`
 (`mass-theory/flavor-split-substrate-proof.md`), which sets
 
-    (μ_d − μ_u) / μ_avg  ≈  h² · ħ_q / √q,      h = q − q⁻¹,  ħ_q = (q − 1)/q,
+    (μ_d − μ_u) / μ_avg  ≈  h² · ħ_q · t⁻¹,      h = q − q⁻¹,  ħ_q = (q − 1)/q,
 
-as a fitted ansatz (selection against the target). This file asks whether the
-corpus already derives that quantity. It does **not**; the file records why, in
-three exact statements. No measured number appears.
+with `t` a unit and `t² = q`, as a fitted ansatz (selection against the target).
+This file asks whether the corpus already derives that quantity. It does **not**;
+the file records why, in three exact statements. No measured number appears.
 
 Setting (all on main):
 
@@ -31,8 +31,8 @@ Setting (all on main):
    `m_p = ρ · m_n`, then `(μ_d − μ_u)/μ_avg = 6(1 − ρ)/(1 + ρ)` exactly.
    With the pivot ratio `ρ = q^{±2}` this is `∓6 (q² − 1)/(q² + 1)`.
 2. `pivotSplit_bar_odd` — that split is **exactly** bar-odd, `g(q⁻¹) = −g(q)`.
-   `ansatz_bar` — the ansatz is not: `f(q⁻¹) = −q² f(q)` (in `t = √q`:
-   `f(t⁻¹) = −t⁴ f(t)`). This settles condition (a) of Step 2 in Lean.
+   `ansatz_bar` — the ansatz is not: with `f` as in 3 and `t` a unit with `t² = q`,
+   `f(t⁻¹) = −t⁴ f(t)`. This settles condition (a) of Step 2 in Lean.
 3. `ansatz_ne_pivotSplit` — **no pivot power gives the ansatz.** For every
    `c ≠ 0` and every `m ≥ 1`, the rational functions `c (t^m − 1)/(t^m + 1)`
    and `f(t) = (t⁴ − 1)²(t² − 1)/t⁷` differ. Reason: the ansatz has a triple
@@ -104,7 +104,7 @@ theorem pivotSplit_bar_oddR (q : K) (hq : IsUnit q) (hq2 : IsUnit (1 + q ^ 2)) :
   rw [hw]
   linear_combination (-6 * ri (1 + q ^ 2) * (q * ri q + 1)) * e
 
-/-- The Step-2 ansatz in `t = √q`: `h² ħ_q /√q = (t⁴ − 1)²(t² − 1)/t⁷`, with the
+/-- The Step-2 ansatz in `t`, a unit with `t² = q`: `h² ħ_q t⁻¹ = (t⁴ − 1)²(t² − 1)/t⁷`, with the
 division read as `Ring.inverse`. -/
 noncomputable def ansatz (t : K) : K :=
   (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) * ri (t ^ 7)

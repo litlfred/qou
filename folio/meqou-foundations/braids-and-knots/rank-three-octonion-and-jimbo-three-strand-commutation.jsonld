@@ -12,7 +12,7 @@
   ],
   "label": "prop:rank-three-octonion-and-jimbo-three-strand-commutation",
   "kind": "proposition",
-  "title": "Jimbo U_q(𝔰𝔩₃) coproducts and the octonionic 𝔰𝔲(3) derivation action commute with three-strand crossings",
+  "title": "Jimbo $U_q(\\mathfrak{sl}_3)$ coproducts and the octonionic $\\mathfrak{su}(3)$ derivation action commute with three-strand crossings",
   "uses": [
     "papers/meqou-foundations/blocks/prop-skew-primitive-coproduct-braid-commutation"
   ],

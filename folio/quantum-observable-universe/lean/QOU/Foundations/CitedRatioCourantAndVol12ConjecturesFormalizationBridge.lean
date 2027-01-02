@@ -52,9 +52,11 @@ with zero division-ring assumptions and zero custom axioms) formalization closin
    `fake_retirements = 0`) + Proved Algebraic Consequences for ALL `7` Unformalized Vol 2
    (`meqou-geometry-and-mass`) Conjectures:**
    - `BringEquivariantBraidLabellingsClass`, `ColorEllipticMonodromyClass`,
-     `TetraplecticAskeyLocalisationClass`, `TetraplecticSWLocalisationBridgeClass`,
      `VertexAlgebraJetPresentationClass`, `VertexAlgebraPresentationClass`,
      `CategoricalLichnerowiczClass`.
+   - The tetraplectic Askey and Seiberg–Witten carriers were removed on 2027-01-01 (owner card
+     "A Yes, one rule (Recommended)"): their fields were free variables, and both blocks are now
+     remarks. A copy of the file before the removal is in the Recycle Bin.
 
 -- Ref: [martelli2016] B. Martelli, An Introduction to Geometric Topology (2016), Props. 6.1.4, 6.1.6, 6.2.13.
 -- Ref: [courant-hilbert1953] R. Courant & D. Hilbert, Methods of Mathematical Physics, Vol. I (1953).
@@ -324,6 +326,32 @@ class DilogPentagonIsAssociatorClass {R : Type*} [CommRing R] (f : R → R) : Pr
     (1 - x * y) * v = y * (1 - x) →
     f y + f x = f (x * y) + f u + f v
 
+/-- **The carrier `DilogPentagonIsAssociatorClass` degenerates.**  At `x = y = 1` both cleared
+hypotheses read `0 = 0`, so the five-term relation holds for every `u`, `v`:
+`f 1 + f 1 = f 1 + f u + f v`.  Hence `f 1 = 0` and `2 • f u = 0` for every `u`, over every
+commutative ring. -/
+theorem DilogPentagonIsAssociatorClass.two_nsmul_eq_zero {R : Type*} [CommRing R]
+    {f : R → R} [h : DilogPentagonIsAssociatorClass f] : f 1 = 0 ∧ ∀ u, 2 • f u = 0 := by
+  have key : ∀ u v : R, f 1 + f 1 = f (1 * 1) + f u + f v := fun u v =>
+    h.five_term 1 1 u v (by ring) (by ring)
+  have h1 : f 1 = 0 := by
+    have := key 1 1
+    rw [mul_one] at this
+    linear_combination -this
+  refine ⟨h1, fun u => ?_⟩
+  have := key u u
+  rw [mul_one, h1] at this
+  rw [two_nsmul]; linear_combination -this
+
+/-- **The carrier forces `f = 0`** when the ring has no additive torsion (for instance over `ℝ` or
+`ℂ`).  So the class is not satisfied by the dilogarithm, and it is not a statement of the five-term
+relation: the cleared hypotheses need `1 - x * y` to be a unit. -/
+theorem DilogPentagonIsAssociatorClass.eq_zero {R : Type*} [CommRing R] [IsAddTorsionFree R]
+    {f : R → R} [DilogPentagonIsAssociatorClass f] : f = 0 := by
+  funext u
+  have h2 := (DilogPentagonIsAssociatorClass.two_nsmul_eq_zero (f := f)).2 u
+  simpa using (nsmul_eq_zero_iff_right (two_ne_zero)).mp h2
+
 /-- **Exact cleared algebraic pentagon-argument identities (`[CommRing R]`):**
 for `(1 - x y) u = x (1 - y)` and `(1 - x y) v = y (1 - x)`,
 `(1 - x y) (u + v) = x + y - 2 x y` and
@@ -415,35 +443,11 @@ theorem color_elliptic_braid_word_one {G : Type*} [Group G] {H1 H2 : G}
     H1 * H2 * H1 * (H2 * H1 * H2)⁻¹ = 1 := by
   rw [h.braid_rel, mul_inv_cancel]
 
-/-- **Vol 2 (3/7) — `conj:tetraplectic-askey-localisation`:**
-`S₅`-isotypic local profiles near singularities of the Bring cone `C(B)` obey the 3-term Askey
-orthogonal-polynomial recurrence (`0` global instances). -/
-class TetraplecticAskeyLocalisationClass {R : Type*} [CommRing R]
-    (x : R) (p a b c : ℕ → R) : Prop where
-  askey_three_term : ∀ n : ℕ, x * p (n + 1) = a (n + 1) * p (n + 2) + b (n + 1) * p (n + 1) + c (n + 1) * p n
-
 /-- **Exact `S₅` Wedderburn dimension sum (`1² + 4² + 5² + 6² + 5² + 4² + 1² = 120 = 5!`):**
 exact sum of squares of the 7 irreducible `S₅`-isotypic dimensions on the Bring cone. -/
 theorem s5_wedderburn_dimension_sum_120 :
     1 ^ 2 + 4 ^ 2 + 5 ^ 2 + 6 ^ 2 + 5 ^ 2 + 4 ^ 2 + 1 ^ 2 = 120 := by
   norm_num
-
-/-- **Vol 2 (4/7) — `conj:tetraplectic-sw-localisation-bridge`:**
-Seiberg–Witten BPS central-charge mass proportionality `M_BPS = c * |Z|` localized over `S₅`
-fixed-point tuples (`0` global instances). -/
-class TetraplecticSWLocalisationBridgeClass {R : Type*} [CommRing R] [LinearOrder R]
-    (c Z mBPS : R) : Prop where
-  scale_pos : 0 < c
-  central_charge_nonzero : Z ≠ 0
-  bps_mass_eq : mBPS = c * |Z|
-
-/-- Under `TetraplecticSWLocalisationBridgeClass`, every non-trivial BPS state has strictly
-positive mass. -/
-theorem bps_central_charge_mass_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {c Z mBPS : R} [h : TetraplecticSWLocalisationBridgeClass c Z mBPS] :
-    0 < mBPS := by
-  rw [h.bps_mass_eq]
-  exact mul_pos h.scale_pos (abs_pos.mpr h.central_charge_nonzero)
 
 /-- **Vol 2 (5/7) — `conj:vertex-algebra-jet-presentation`:**
 faithfulness of the level-`n` jet-bundle action `ρ_n` of the 24-relation presentation `P_n`

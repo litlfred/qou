@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/fig-figure-eight-regions",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:figure-eight-regions",
+  "kind": "diagram",
+  "title": "The six regions of the figure-eight knot",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-links-from-braid-words"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "figure-eight",
+    "nahm-equation"
+  ],
+  "meta": {
+    "file": "figures/link-regions/fig-figure-eight-regions.pdf",
+    "altFile": "figures/link-regions/fig-figure-eight-regions.svg",
+    "generator": "computations/figures/link_regions/draw_regions.py",
+    "witness": "computations/figures/link_regions/link-regions.json"
+  },
+  "provenance": "authored"
+}

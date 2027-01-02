@@ -32,12 +32,25 @@ isotopes with no p(3A) partition wall.
 Output: chirality-topology-binding.witness.json
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 
 import json
 import sys
-from math import comb, sqrt
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 import mpmath as mp
@@ -123,14 +136,14 @@ def _rms_mp(model) -> mp.mpf:
 
 
 def _rms(model):
-    return float(_rms_mp(model))
+    return _df(_rms_mp(model))
 
 
 def main() -> int:
-    print(f"\n  CHIRALITY × TOPOLOGY binding probe   α = E₀ = {float(E0):.6f} MeV   "
-          f"q₀ = {float(Q0):.10f}")
+    print(f"\n  CHIRALITY × TOPOLOGY binding probe   α = E₀ = {_df(E0):.6f} MeV   "
+          f"q₀ = {_df(Q0):.10f}")
     print("  per-bond channel f at q₀:  " + "  ".join(
-        f"{b}[std={float(CHVALS[b]['std']):.3f} alt={float(CHVALS[b]['alt']):.3f}]"
+        f"{b}[std={_df(CHVALS[b]['std']):.3f} alt={_df(CHVALS[b]['alt']):.3f}]"
         for b in ("pp", "pn", "nn")))
     print("  Pauli assignment = {pp→alt(unbound), nn→alt(unbound), pn→std(bound)}; "
           "no fit, no rewire.\n")
@@ -150,11 +163,11 @@ def main() -> int:
     print("|" + "---|" * (3 + len(models)))
     computed = {k: {} for k in models}
     for nm, (Z, N) in NUC.items():
-        row = [f"| {nm} | {Z+N} | {float(AME_B[nm]):.2f} "]
+        row = [f"| {nm} | {Z+N} | {_df(AME_B[nm]):.2f} "]
         for k, (topo, asg) in models.items():
             b = binding(Z, N, topo, asg)
             computed[k][nm] = b
-            row.append(f"| {float(b):.2f} ")
+            row.append(f"| {_df(b):.2f} ")
         print("".join(row) + "|")
 
     print("\n### Accuracy ratio AME_B / B_model  (1.00 = perfect; >1 under-binds)")
@@ -164,7 +177,7 @@ def main() -> int:
         row = [f"| {nm} "]
         for k in models:
             b = computed[k][nm]
-            row.append(f"| {float(AME_B[nm]/b):.2f} " if b > 0 else "| ∞ ")
+            row.append(f"| {_df(AME_B[nm]/b):.2f} " if b > 0 else "| ∞ ")
         print("".join(row) + "|")
 
     print("\n### RMS error vs AME (MeV, lower = better)")
@@ -174,7 +187,7 @@ def main() -> int:
     # ⁴He residual under the best physical model = the α-cluster 4-body term
     best = "Pauli·complete"
     he4_resid_mp = AME_B["4He"] - computed[best]["4He"]
-    he4_resid = float(he4_resid_mp)
+    he4_resid = _df(he4_resid_mp)
     print(f"\n  ⁴He residual under {best}: {he4_resid:+.2f} MeV "
           f"(= the irreducible 4-body α-cluster term, cf. PR #2343 §α-unit)")
 

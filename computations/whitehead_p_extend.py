@@ -22,7 +22,10 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
-import math
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
 import sys
 import time
 from datetime import datetime, timezone
@@ -81,8 +84,8 @@ def write(vals, note):
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=False)
     atomic_write_json(OUT, w, indent=2, ensure_ascii=True)
-    p_s = f"{float(p):.4f}" if p is not None else "nan"
-    c0_s = f"{float(c0):.4f}" if c0 is not None else "nan"
+    p_s = f"{_df(p):.4f}" if p is not None else "nan"
+    c0_s = f"{_df(c0):.4f}" if c0 is not None else "nan"
     print(f"    [{note}] N={sorted(vals)} p_free={p_s} c0={c0_s}", flush=True)
 
 
@@ -94,7 +97,7 @@ def main() -> int:
         t = time.monotonic()
         print(f"  computing exact N={N} …", flush=True)
         vals[N] = whitehead_exact(N)
-        print(f"    N={N}: |J_red|={float(vals[N]):.8e} ({time.monotonic()-t:.0f}s)", flush=True)
+        print(f"    N={N}: |J_red|={_df(vals[N]):.8e} ({time.monotonic()-t:.0f}s)", flush=True)
         write(vals, f"through N={N}")
     print("  DONE", flush=True)
     return 0

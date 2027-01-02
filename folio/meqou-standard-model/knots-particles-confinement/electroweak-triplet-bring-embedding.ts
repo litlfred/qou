@@ -14,7 +14,7 @@ export default proposition({
   },
   uses: [
     "meqou-foundations:def:brings-surface",
-    "meqou-geometry-and-mass:prop:torus-embeddable-complete",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-foundations:prop:positive-braid-genus",
     "meqou-foundations:thm:hoefsmit-ew-cell-content",
   ],

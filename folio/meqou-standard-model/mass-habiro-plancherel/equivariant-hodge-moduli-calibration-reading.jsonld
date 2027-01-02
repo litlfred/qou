@@ -15,7 +15,7 @@
   "title": "The three-parameter count and the calibrations",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-equivariant-hodge-moduli-three-parameters",
-    "papers/meqou-standard-model/blocks/conj-calibration-cohomology-alignment"
+    "papers/meqou-standard-model/blocks/rem-calibration-cohomology-alignment"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-equivariant-hodge-moduli-three-parameters",
   "text": "equivariant-hodge-moduli-calibration-reading.md",

@@ -19,7 +19,17 @@ E0(g_a + g_b - g_0 - g_ab) for THREE combiners over the H_9 joint trace
 If the chiral c3 > 0 (attractive) and ~ +1.5 MeV (empirical b3), the chirality
 involution is the missing ingredient. If still <0, that route is closed too.
 """
-import math
+def _iprod(it):
+    r = 1
+    for v in it:
+        r *= v
+    return r
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys
 from pathlib import Path
 
@@ -50,7 +60,7 @@ from codata_constants import (
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
 
-q0 = mp.mpf(str(Q0)); q0f = float(Q0)
+q0 = mp.mpf(str(Q0)); q0f = float(Q0)  # float64-ok: pyhecke seminormal float64 q0
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 AME = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
@@ -68,11 +78,11 @@ def conjugate(lam):
 
 def sgn_w0_conj(lam):
     """sgn(w_0^{S_{lambda'}}) = prod_j (-1)^{C(lambda'_j, 2)} = (-1)^{n(lambda)}."""
-    return math.prod((-1) ** (p * (p - 1) // 2) for p in conjugate(lam))
+    return _iprod((-1) ** (p * (p - 1) // 2) for p in conjugate(lam))
 
 
 def perblock(word, mode):
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke seminormal float64 factors
     cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
     tot = mp.mpf(0)
     for s, chi in cp:
@@ -96,7 +106,7 @@ def word_with(full, free, iface_gens):
 
 
 def main():
-    print(f"E_0 = {float(E0):.4f} MeV   q0 = {float(q0):.6f}")
+    print(f"E_0 = {_df(E0):.4f} MeV   q0 = {_df(q0):.6f}")
     print("connected 3-body cluster c3 = joint - pair_sum, three combiners:\n")
     import json
     rows = []
@@ -105,7 +115,7 @@ def main():
         free = [x for x in full if x[2] % 3 != 2]
         gens = sorted({x[2] for x in full if x[2] % 3 == 2})
         a, b = gens[0], gens[1]
-        print(f"--- {name}  (b3_empirical = +{float(AME[name]-3*mp.mpf('2.224566')):.3f} MeV) ---")
+        print(f"--- {name}  (b3_empirical = +{_df(AME[name]-3*mp.mpf('2.224566')):.3f} MeV) ---")
         atom = {"atom": name}
         for mode in ("abs", "signed", "chiral"):
             g0 = perblock(free, mode)
@@ -116,7 +126,7 @@ def main():
             joint = E0 * (g0 - gab)
             c3 = joint - pair_sum
             sign = "+" if c3 > 0 else "-"
-            print(f"    {mode:7s}: c3 = {float(c3):+.4f} MeV  (sign {sign})")
+            print(f"    {mode:7s}: c3 = {_df(c3):+.4f} MeV  (sign {sign})")
             atom[mode + "_c3_MeV"] = mp.nstr(c3, 8)
         b3 = AME[name] - 3 * AME_B_DEUTERON_MEV_VALIDATION
         atom["b3_empirical_MeV"] = mp.nstr(b3, 8)

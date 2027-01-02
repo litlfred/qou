@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
     "papers/meqou-foundations/blocks/def-aether-parameter",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical"
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-weinberg-rg-and-strange-meson-channel"

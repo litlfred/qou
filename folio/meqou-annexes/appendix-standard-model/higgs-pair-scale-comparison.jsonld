@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Comparison: the mixing angle if the self-coupling fixes the left--right stage",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/def-higgs-pair-scale",
     "papers/meqou-annexes/blocks/rem-left-right-one-coupling-comparison",
     "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
     "papers/meqou-annexes/blocks/rem-higgs-pair-fermion-masses"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "cites": [
     "references/pdg2024",
     "references/hall-harigaya2018",

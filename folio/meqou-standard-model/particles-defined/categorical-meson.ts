@@ -13,7 +13,6 @@ export default definition({
     "def:quark", "def:labelled-mass-trace", "prop:meson-octet-decomposition",
     // The closure of the mass word is a hadron with two constituents.
     "def:hadron",
-    "def:quark-antiquark-production",
     // Establishes L_+ / L_-, which the crossing-pair table uses unexplained.
     "meqou-foundations:sec:knot-notation-convention",
     "meqou-foundations:sec:introduction-named-choices", "def:antiparticle"],

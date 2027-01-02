@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales",
     "papers/meqou-foundations/blocks/def-aether-parameter",
-    "papers/meqou-standard-model/blocks/conj-shared-spin-isospin-element"
+    "papers/meqou-standard-model/blocks/def-shared-spin-isospin-element"
   ],
   "cites": [
     "references/miyazawa1951",

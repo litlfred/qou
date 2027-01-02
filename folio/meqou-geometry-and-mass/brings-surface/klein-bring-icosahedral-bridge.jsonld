@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-klein-bring-icosahedral-bridge",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:klein-bring-icosahedral-bridge",
-  "kind": "conjecture",
-  "title": "Klein icosahedral–quintic bridge: the $(2,3,5)$ force symmetries assemble the Bring ED into the icosahedral $\\mathbb{P}^1$ with quotient $S^2(2,3,5)$",
+  "label": "prop:klein-bring-icosahedral-bridge",
+  "kind": "proposition",
+  "title": "The icosahedral action on $\\mathbb{P}(V)$, its quotient $S^2(2,3,5)$, and the parity of Bring's coordinate symmetries",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-klein-icosahedral-quotient",
     "papers/meqou-foundations/blocks/def-brings-surface",
@@ -21,6 +21,9 @@
     "papers/meqou-geometry-and-mass/blocks/rem-fivefold-symmetry",
     "papers/meqou-geometry-and-mass/blocks/def-hyperelliptic-quintic",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-klein-bring-icosahedral-bridge"
   ],
   "cites": [
     "references/bring1786",
@@ -36,7 +39,7 @@
     "s5-so3-keystone",
     "poincare-sphere"
   ],
-  "leanRef": "qou:QOU.KleinBringBridge.KleinBringIcosahedralBridge",
+  "leanRef": "qou:QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.klein_bring_S5_parity_and_A5_closure",
   "text": "klein-bring-icosahedral-bridge.md",
   "leanSource": "klein-bring-icosahedral-bridge.lean",
   "provenance": "authored"

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:force-knot-identification",
   title:
     "Force carriers from the involutive structure and saturating generators",
-  interprets: "meqou-geometry-and-mass:prop:torus-embeddable-complete",
+  interprets: "meqou-geometry-and-mass:prop:torus-knot-generators",
   tags: [
     "force",
     "electromagnetic",

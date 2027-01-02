@@ -6,8 +6,9 @@ export default definition({
   tags: ["quark", "isospin", "flavour", "named-choice"],
   defines: ["flavour-weight", "nuclear-isospin"],
   lean: { ref: "qou:QOU.StandardModel.Particles.NuclearIsospin.LightQuark", validation: "not_checked" },
-  uses: ["meqou-foundations:prop:transcription-fibre-rank-two", "meqou-foundations:sec:introduction-named-choices"],
+  uses: ["meqou-foundations:def:coherent-strands", "meqou-foundations:prop:transcription-fibre-rank-two", "meqou-foundations:sec:introduction-named-choices"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Paragraph \"How F crosses\" added; the sentence that left the direction of F open is gone. N71 takes F to be coherent with W. Owner card tap by Carl 2027-01-01 21:58:55Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMH8qZg5sPqmdCJJ4a5SBvsu), option \"Yes, both in one PR\" on \"Use coherence to shrink N71 and drop the roots of q from matter?\"." },
     { kind: "status", date: "2027-01-01", body: "\"What is chosen\" now says what axiom S1 supplies. Approved by the owner on a card in the swarm manager's session, 2027-01-01 (relayed), verbatim option \"A Approve all (Recommended)\". Bean qou-flv1. Lean for the operators: MathlibExt.Flip, MathlibExt.FillEmpty." },
     { kind: "status", date: "2026-12-29", body: "Owner card tap 14:48:12Z 2026-12-29 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMLAHZ34crQpKMjpEsfWHfLe), verbatim \"N32, N71 and the stale text\": the weight clause leaves N71, since f = Q - B/2 with Q = T3 + Y fixes it within a generation. That F is separate and of rank two stays chosen. Record: docs/audits/2026-12-29-antiparticle-is-the-dual.md." },
     { kind: "status", date: "2026-12-27", body: "All six quarks carry F: owner card tap 2026-12-27 17:57Z, option \"Same label for all six\". Only the first generation calls the weight nuclear isospin; the strange quark has I3 = 0, as in the eightfold way." },

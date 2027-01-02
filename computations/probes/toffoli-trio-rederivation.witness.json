@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:57:08.427446+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T01:05:44.867113+00:00",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "assertions": [
     {
       "name": "phi_is_no_single_construction_object",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 13,
   "computation": "toffoli-trio-rederivation",
   "scriptFile": "toffoli_trio_rederivation.py",
-  "scriptHash": "6fc70e42fe0b",
-  "scriptCommitSha": "04f14b7c21acb0584b6b4f74e25000352754aa7c",
+  "scriptHash": "5c82274c637b",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,14 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baikov2017",
+  "type": "article-journal",
+  "title": "Five-loop fermion anomalous dimension for a general gauge group from four-loop massless propagators",
+  "author": [
+    {
+      "family": "Baikov",
+      "given": "P.A."
+    },
+    {
+      "family": "Chetyrkin",
+      "given": "K.G."
+    },
+    {
+      "family": "Kühn",
+      "given": "J.H."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2017",
+  "issue": "4",
+  "page": "119",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1007/jhep04(2017)119",
+  "note": "Checked against Crossref (doi:10.1007/jhep04(2017)119) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

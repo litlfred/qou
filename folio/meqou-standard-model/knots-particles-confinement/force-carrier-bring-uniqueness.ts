@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.Archimedean.force_carrier_bring_uniqueness_statement",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-genus-four-unique"],
+  uses: ["meqou-geometry-and-mass:prop:torus-knot-generators"],
   tags: [
     "force-carrier",
     "torus-knot",
