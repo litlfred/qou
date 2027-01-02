@@ -107,3 +107,5 @@ Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of
 2027-01-01T20:08Z: #22473 MERGED (Im Li3(zeta5) row depth none). #22516 (two further rows) waits on #22451. conj:bring-trilog-depth-3-witness narrowing awaits its own card; conjecture stays open.
 
 2027-01-02T00:55Z: #22403 main merged (14 conflicts; main label retargets applied), pieri-intro link fixed (Bring worker dropped theirs), main per-braid copy binned (fsh-guts 86b2c25a46); head e7b461f9bd, KG PASS, 4 paper preflights pass. Awaits the owner wording card (decision approved, sentences not). Conjectures in the lot that remain open stay open.
+
+2027-01-02T00:50Z: #22516 (two further Im Li3 rows + rulings row) salvaged into Merge Train #22717 and verified on main.
