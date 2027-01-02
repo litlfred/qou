@@ -27,3 +27,6 @@ Research only: no page, definition or number changes. No measured value is used.
 **Questions.** For which `t` does a deuteron form and two neutrons do not? For those `t`: does a third nucleon add to a deuteron, does a fourth give more than two deuterons, does a fifth add to four? Nucleons in separate pieces have the product of the values of the pieces.
 
 **Values of q.** 1.05, 1.11, 1.16. Floating point.
+
+**Added after the first run** (three nucleons, `q = 1.11`, and the exact values at `q = 1`), before any run with four nucleons: one swap in each junction passes the rows for three nucleons, so for four and five nucleons also one crossing in each junction is used. Also added: three and four neutrons, with spin ½ and 0, because two neutrons
+unbound does not say that more neutrons are. These were not in the plan.
