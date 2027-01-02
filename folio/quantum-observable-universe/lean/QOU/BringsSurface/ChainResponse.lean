@@ -2,6 +2,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # The response of a chain of curves
@@ -148,5 +150,109 @@ theorem schur_step (t a₁ b₁ c : R) (n : ℕ) (ha : a₁ * chainDet t (n + 2)
     (hb : b₁ * chainDet t (n + 2) = t ^ (n + 1)) (hc : c * chainDet t (n + 2) = chainDet t (n + 1)) :
     a₁ * b₁ * chainDet t (n + 2) * chainDet t (n + 1) = c * t ^ (n + 1) := by
   linear_combination (b₁ * chainDet t (n + 1)) * ha - b₁ * hc + c * hb
+
+/-! ## Trees with eight curves: `A₈` and `E₈`
+
+The form `Vᵀ + V` of a tree with `V` upper triangular, `1` on the diagonal and `−1` on each edge, is
+`2 Σ xᵢ² − 2 Σ_{edges} xᵢ xⱼ`. For the chain `A₈` and for `E₈` (arms of lengths 2, 4, 1 at corner `2`)
+it is a positive combination of squares of a triangular system (`a8_sos`, `e8_sos`), so it is positive
+definite (`a8_definite`, `e8_definite`). The enumeration of all 23 trees with eight curves, and the
+condition `det (V − Vᵀ) = 1`, are in the check script; they are not in Lean.
+-/
+
+theorem a8_sos (x0 x1 x2 x3 x4 x5 x6 x7 : R) :
+    840 * (2 * x0 ^ 2 + 2 * x1 ^ 2 + 2 * x2 ^ 2 + 2 * x3 ^ 2 + 2 * x4 ^ 2 + 2 * x5 ^ 2 + 2 * x6 ^ 2 + 2 * x7 ^ 2 - 2 * x0 * x1 - 2 * x1 * x2 - 2 * x2 * x3 - 2 * x3 * x4 - 2 * x4 * x5 - 2 * x5 * x6 - 2 * x6 * x7) =
+      420 * (2*x0 - x1) ^ 2
+        + 140 * (3*x1 - 2*x2) ^ 2
+        + 70 * (4*x2 - 3*x3) ^ 2
+        + 42 * (5*x3 - 4*x4) ^ 2
+        + 28 * (6*x4 - 5*x5) ^ 2
+        + 20 * (7*x5 - 6*x6) ^ 2
+        + 15 * (8*x6 - 7*x7) ^ 2
+        + 945 * (x7) ^ 2 := by ring
+
+theorem e8_sos (x0 x1 x2 x3 x4 x5 x6 x7 : R) :
+    840 * (2 * x0 ^ 2 + 2 * x1 ^ 2 + 2 * x2 ^ 2 + 2 * x3 ^ 2 + 2 * x4 ^ 2 + 2 * x5 ^ 2 + 2 * x6 ^ 2 + 2 * x7 ^ 2 - 2 * x0 * x1 - 2 * x1 * x2 - 2 * x2 * x3 - 2 * x3 * x4 - 2 * x4 * x5 - 2 * x5 * x6 - 2 * x2 * x7) =
+      420 * (2*x0 - x1) ^ 2
+        + 140 * (3*x1 - 2*x2) ^ 2
+        + 70 * (4*x2 - 3*x3 - 3*x7) ^ 2
+        + 42 * (5*x3 - 4*x4 - 3*x7) ^ 2
+        + 28 * (6*x4 - 5*x5 - 3*x7) ^ 2
+        + 20 * (7*x5 - 6*x6 - 3*x7) ^ 2
+        + 15 * (8*x6 - 3*x7) ^ 2
+        + 105 * (x7) ^ 2 := by ring
+
+section Definite
+
+variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+
+theorem sq_zero_of_le {y : S} (h : y ^ 2 ≤ 0) : y = 0 :=
+  pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm h (sq_nonneg y))
+
+/-- **`A₈` is positive definite.** -/
+theorem a8_definite (x0 x1 x2 x3 x4 x5 x6 x7 : S)
+    (h : 2 * x0 ^ 2 + 2 * x1 ^ 2 + 2 * x2 ^ 2 + 2 * x3 ^ 2 + 2 * x4 ^ 2 + 2 * x5 ^ 2 + 2 * x6 ^ 2 + 2 * x7 ^ 2 - 2 * x0 * x1 - 2 * x1 * x2 - 2 * x2 * x3 - 2 * x3 * x4 - 2 * x4 * x5 - 2 * x5 * x6 - 2 * x6 * x7 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 := by
+  have e := a8_sos x0 x1 x2 x3 x4 x5 x6 x7
+  rw [h, mul_zero] at e
+  set y0 := (2*x0 - x1) ^ 2 with hy0
+  set y1 := (3*x1 - 2*x2) ^ 2 with hy1
+  set y2 := (4*x2 - 3*x3) ^ 2 with hy2
+  set y3 := (5*x3 - 4*x4) ^ 2 with hy3
+  set y4 := (6*x4 - 5*x5) ^ 2 with hy4
+  set y5 := (7*x5 - 6*x6) ^ 2 with hy5
+  set y6 := (8*x6 - 7*x7) ^ 2 with hy6
+  set y7 := (x7) ^ 2 with hy7
+  have s0 : 0 ≤ y0 := sq_nonneg _
+  have s1 : 0 ≤ y1 := sq_nonneg _
+  have s2 : 0 ≤ y2 := sq_nonneg _
+  have s3 : 0 ≤ y3 := sq_nonneg _
+  have s4 : 0 ≤ y4 := sq_nonneg _
+  have s5 : 0 ≤ y5 := sq_nonneg _
+  have s6 : 0 ≤ y6 := sq_nonneg _
+  have s7 : 0 ≤ y7 := sq_nonneg _
+  have h7 := sq_zero_of_le (show (x7) ^ 2 ≤ 0 by rw [← hy7]; linarith)
+  have h6 := sq_zero_of_le (show (8*x6 - 7*x7) ^ 2 ≤ 0 by rw [← hy6]; linarith)
+  have h5 := sq_zero_of_le (show (7*x5 - 6*x6) ^ 2 ≤ 0 by rw [← hy5]; linarith)
+  have h4 := sq_zero_of_le (show (6*x4 - 5*x5) ^ 2 ≤ 0 by rw [← hy4]; linarith)
+  have h3 := sq_zero_of_le (show (5*x3 - 4*x4) ^ 2 ≤ 0 by rw [← hy3]; linarith)
+  have h2 := sq_zero_of_le (show (4*x2 - 3*x3) ^ 2 ≤ 0 by rw [← hy2]; linarith)
+  have h1 := sq_zero_of_le (show (3*x1 - 2*x2) ^ 2 ≤ 0 by rw [← hy1]; linarith)
+  have h0 := sq_zero_of_le (show (2*x0 - x1) ^ 2 ≤ 0 by rw [← hy0]; linarith)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, h7⟩ <;> linarith
+
+/-- **`E₈` is positive definite.** -/
+theorem e8_definite (x0 x1 x2 x3 x4 x5 x6 x7 : S)
+    (h : 2 * x0 ^ 2 + 2 * x1 ^ 2 + 2 * x2 ^ 2 + 2 * x3 ^ 2 + 2 * x4 ^ 2 + 2 * x5 ^ 2 + 2 * x6 ^ 2 + 2 * x7 ^ 2 - 2 * x0 * x1 - 2 * x1 * x2 - 2 * x2 * x3 - 2 * x3 * x4 - 2 * x4 * x5 - 2 * x5 * x6 - 2 * x2 * x7 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 := by
+  have e := e8_sos x0 x1 x2 x3 x4 x5 x6 x7
+  rw [h, mul_zero] at e
+  set y0 := (2*x0 - x1) ^ 2 with hy0
+  set y1 := (3*x1 - 2*x2) ^ 2 with hy1
+  set y2 := (4*x2 - 3*x3 - 3*x7) ^ 2 with hy2
+  set y3 := (5*x3 - 4*x4 - 3*x7) ^ 2 with hy3
+  set y4 := (6*x4 - 5*x5 - 3*x7) ^ 2 with hy4
+  set y5 := (7*x5 - 6*x6 - 3*x7) ^ 2 with hy5
+  set y6 := (8*x6 - 3*x7) ^ 2 with hy6
+  set y7 := (x7) ^ 2 with hy7
+  have s0 : 0 ≤ y0 := sq_nonneg _
+  have s1 : 0 ≤ y1 := sq_nonneg _
+  have s2 : 0 ≤ y2 := sq_nonneg _
+  have s3 : 0 ≤ y3 := sq_nonneg _
+  have s4 : 0 ≤ y4 := sq_nonneg _
+  have s5 : 0 ≤ y5 := sq_nonneg _
+  have s6 : 0 ≤ y6 := sq_nonneg _
+  have s7 : 0 ≤ y7 := sq_nonneg _
+  have h7 := sq_zero_of_le (show (x7) ^ 2 ≤ 0 by rw [← hy7]; linarith)
+  have h6 := sq_zero_of_le (show (8*x6 - 3*x7) ^ 2 ≤ 0 by rw [← hy6]; linarith)
+  have h5 := sq_zero_of_le (show (7*x5 - 6*x6 - 3*x7) ^ 2 ≤ 0 by rw [← hy5]; linarith)
+  have h4 := sq_zero_of_le (show (6*x4 - 5*x5 - 3*x7) ^ 2 ≤ 0 by rw [← hy4]; linarith)
+  have h3 := sq_zero_of_le (show (5*x3 - 4*x4 - 3*x7) ^ 2 ≤ 0 by rw [← hy3]; linarith)
+  have h2 := sq_zero_of_le (show (4*x2 - 3*x3 - 3*x7) ^ 2 ≤ 0 by rw [← hy2]; linarith)
+  have h1 := sq_zero_of_le (show (3*x1 - 2*x2) ^ 2 ≤ 0 by rw [← hy1]; linarith)
+  have h0 := sq_zero_of_le (show (2*x0 - x1) ^ 2 ≤ 0 by rw [← hy0]; linarith)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, h7⟩ <;> linarith
+
+end Definite
 
 end QOU.BringsSurface.ChainResponse

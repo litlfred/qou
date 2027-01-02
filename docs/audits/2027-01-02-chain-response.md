@@ -37,3 +37,23 @@ Here [n] = q^{n−1} + q^{n−3} + … + q^{−(n−1)} (`qnum`). The quotient f
 - at t = q⁻² the change is q/([n+1][n+2]).
 
 **Item 4, genus.** With n = 2g curves, closing the hole of a surface of genus g adds one curve. It changes the response by 1/(q[2g+1][2g+2]): 1/(q[3][4]) for g = 1 and 1/(q[9][10]) for g = 4. That the chain of 2g curves with one more curve is "closing the hole" is the manager's reading and is not proved here.
+
+## 4. Trees with eight curves (item 7)
+
+Take a tree of curves, with V upper triangular: 1 on the diagonal and −1 on each edge. Its symmetric form is V + Vᵀ = 2I − (adjacency), and V − Vᵀ is antisymmetric.
+
+**Script** (exact, over all trees, with networkx). The script keeps a tree when V + Vᵀ is positive definite (all leading minors positive) and det(V − Vᵀ) = 1.
+- There are 23 trees with 8 curves, and exactly two are kept: A8 (the chain) and E8.
+- By the number of curves 2g: A2 (g = 1); A4 (g = 2); A6 and E6 (g = 3); A8 and E8 (g = 4); A10 (g = 5).
+- These lists agree with the manager's enumeration.
+
+**Lean** (`a8_sos`, `e8_sos`, `a8_definite`, `e8_definite`):
+- 840·(form) is a sum of squares of a triangular system with positive weights. The weights are 420, 140, 70, 42, 28, 20, 15 and then 945 for A8 or 105 for E8. E8 is taken with arms of lengths 2, 4 and 1 at corner 2.
+- So over an ordered commutative ring the form vanishes only at 0: both forms are positive definite.
+- *Not in Lean:* the enumeration of the 23 trees, the exclusion of D8 and the other 20, and det(V − Vᵀ) = 1 for A8 and E8. Those are script only.
+- Why D_{2g} is excluded: det(V − Vᵀ) is the square of a Pfaffian. For a tree that Pfaffian is ± the number of perfect matchings, which is 0 or 1. D_{2g} has two leaves on one corner and so no perfect matching. This is a standard fact and is not proved here.
+
+## 5. Files
+
+- `folio/quantum-observable-universe/lean/QOU/BringsSurface/ChainResponse.lean`: 17 theorems, lean-direct exit 0, no warnings, standard axioms only, no `sorry`.
+- `docs/audits/scripts/chain_response_check.py`: exact, 79/79.
