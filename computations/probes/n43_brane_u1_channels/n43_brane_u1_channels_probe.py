@@ -8,7 +8,7 @@ torus_spinor_plus/minus, spinor_total_weight_zero). Channel parts of diag(w+, w-
 import json
 from pathlib import Path
 import sympy as sp
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 q = sp.symbols('q', positive=True)
 H = Path(__file__).resolve().parent
@@ -87,6 +87,6 @@ res["verdict"] = ("The brane U(1)s feed the scalar (Gamma) channel or nothing; t
                   "but C-even and a function of l, not a field. The only corpus U(1) with a vector part "
                   "is the global phase = strand gl(1) = writhe phase (excluded by F3). Scope (a).")
 print(json.dumps(res, indent=1))
-(H / "n43-brane-u1-channels.witness.json").write_text(json.dumps(q0_stamped(
+(H / "n43-brane-u1-channels.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(
     {"description": "N43 brane U(1) channels: exact sympy, symbolic q; preregistered claims H1-H4", **res},
-    'proton'), indent=1) + "\n")
+    'proton'), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1) + "\n")
