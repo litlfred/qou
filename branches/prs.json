@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:44:13Z",
- "generatedBy": "preview-index.yml run 53292394284",
+ "generatedAt": "2027-01-02T11:47:22Z",
+ "generatedBy": "preview-index.yml run 53292776211",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,31 +60,129 @@
  },
  "prs": [
   {
-   "number": 22845,
-   "title": "A confined body seen from outside: the inside cancels",
-   "stage": "draft",
+   "number": 21540,
+   "title": "Transcendental batch 3: split algebraic lemmas out of five mixed modules (debt \u221226)",
+   "stage": "ready",
    "labels": [],
-   "head": "c3e937c2c32bc492188532d9fc4f75462bb53ab0",
-   "branch": "claude/confined-body-from-outside-2027-01-02",
-   "updatedAt": "2027-01-02T11:43:36Z",
-   "createdAt": "2027-01-02T11:32:20Z",
+   "head": "c101c019e6e7bea88975b7403517aea9577c2aba",
+   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
+   "updatedAt": "2027-01-02T11:46:56Z",
+   "createdAt": "2026-12-29T13:36:52Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
   },
   {
    "number": 22837,
    "title": "Fifth cut: the section on discrete symmetries of the atomic braid",
    "stage": "draft",
    "labels": [],
-   "head": "a779918f5a75b5d0d6e1c7ec88850b2ea282b4fc",
+   "head": "91138bfc94cd0f7a203ca85c656c86ef3c7b9296",
    "branch": "claude/move-braid-mass-cpt-2027-01-02",
-   "updatedAt": "2027-01-02T11:43:35Z",
+   "updatedAt": "2027-01-02T11:46:17Z",
    "createdAt": "2027-01-02T11:14:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
+  },
+  {
+   "number": 22845,
+   "title": "A confined body seen from outside: the inside cancels",
+   "stage": "draft",
+   "labels": [],
+   "head": "d1d98950cd4abeb084a510a6b37c7a81f7630a0d",
+   "branch": "claude/confined-body-from-outside-2027-01-02",
+   "updatedAt": "2027-01-02T11:46:13Z",
+   "createdAt": "2027-01-02T11:32:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22840,
+   "title": "The charge symmetry, its lens, and the charge part of a full turn",
+   "stage": "ready",
+   "labels": [],
+   "head": "c0622a90cfb3283c261e4a4c48a9ce1f861f4aa5",
+   "branch": "claude/photon-stabiliser-2027-01-02",
+   "updatedAt": "2027-01-02T11:46:10Z",
+   "createdAt": "2027-01-02T11:22:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22854,
+   "title": "lean: Stale Lean Cleanup Train 20 (close #21168 QOU/Electrical + #21538 Rad\u00f3 arithmetic split)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "70b78cb480b2d162f6502fa0e94c913bf6c67db5",
+   "branch": "claude/stale-lean-train-20-2027-01-02",
+   "updatedAt": "2027-01-02T11:45:51Z",
+   "createdAt": "2027-01-02T11:45:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22816,
+   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "027c93be5e88174fc843819b6837172f61fc9b88",
+   "branch": "claude/foundations-bring-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T11:45:47Z",
+   "createdAt": "2027-01-02T10:33:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22820,
+   "title": "Rank of kappa on the Bruhat cells of Sp(4) for conj:fl-leaves-in-cells",
+   "stage": "ready",
+   "labels": [],
+   "head": "cc95291d2e96cab189ebd10189b575a27d467783",
+   "branch": "claude/fl-leaves-n4-rank-2027-01-02",
+   "updatedAt": "2027-01-02T11:45:26Z",
+   "createdAt": "2027-01-02T10:37:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22853,
+   "title": "Paper pages: kernel of the Hecke action on tensor powers, products of two quantum symmetric powers (bean qou-5dio)",
+   "stage": "ready",
+   "labels": [],
+   "head": "21c7cd3c61774b5acb408bceb7f7c9d58d5f68be",
+   "branch": "claude/braids-knots-kg-backfill-8-2027-01-02",
+   "updatedAt": "2027-01-02T11:44:53Z",
+   "createdAt": "2027-01-02T11:44:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9630c90b3b02c8241c7c8ed58fe07b9ec4726f3d",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:44:32Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22852,
@@ -100,30 +198,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "dfca13673c105148deb78010985d41b5b68216f0",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:39:42Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22840,
-   "title": "The charge symmetry, its lens, and the charge part of a full turn",
-   "stage": "draft",
-   "labels": [],
-   "head": "c0622a90cfb3283c261e4a4c48a9ce1f861f4aa5",
-   "branch": "claude/photon-stabiliser-2027-01-02",
-   "updatedAt": "2027-01-02T11:38:57Z",
-   "createdAt": "2027-01-02T11:22:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22828,
@@ -168,33 +242,6 @@
    }
   },
   {
-   "number": 22816,
-   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "78d62f3a93345b8e369ba06fc39e0382a052bf92",
-   "branch": "claude/foundations-bring-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T11:35:14Z",
-   "createdAt": "2027-01-02T10:33:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
-  },
-  {
-   "number": 22849,
-   "title": "Lean: Langlands duality on unequal-parameter Hecke algebras (item 3)",
-   "stage": "ready",
-   "labels": [],
-   "head": "047cad2c494fcd162d458cf5ac5ba1c58e4c3a60",
-   "branch": "claude/hecke-langlands-dual-algebra-2027-01-02",
-   "updatedAt": "2027-01-02T11:34:29Z",
-   "createdAt": "2027-01-02T11:34:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22847,
    "title": "Paper pages: Markov traces for the solid torus and for framed braids (bean qou-5dio)",
    "stage": "ready",
@@ -235,18 +282,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
-  },
-  {
-   "number": 22843,
-   "title": "lean-axiom-guard: build the registry modules from the repo root",
-   "stage": "ready",
-   "labels": [],
-   "head": "accaf304223d2a07073248d0eca98773ba7df019",
-   "branch": "claude/axiom-guard-root-build-2027-01-02",
-   "updatedAt": "2027-01-02T11:31:24Z",
-   "createdAt": "2027-01-02T11:31:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22841,
@@ -347,21 +382,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
-  },
-  {
-   "number": 22820,
-   "title": "Rank of kappa on the Bruhat cells of Sp(4) for conj:fl-leaves-in-cells",
-   "stage": "draft",
-   "labels": [],
-   "head": "a960c000480a62507f16d135287af864f3082f0b",
-   "branch": "claude/fl-leaves-n4-rank-2027-01-02",
-   "updatedAt": "2027-01-02T10:40:10Z",
-   "createdAt": "2027-01-02T10:37:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -993,27 +1013,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21540,
-   "title": "Transcendental batch 3: split algebraic lemmas out of five mixed modules (debt \u221226)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a6a8fe9462302fca7a4e706bed267bcbaf35ef80",
-   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
-   "updatedAt": "2026-12-29T13:36:57Z",
-   "createdAt": "2026-12-29T13:36:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    },
    "checks": {
     "preflight": "ok",
