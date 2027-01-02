@@ -5393,6 +5393,8 @@ import QOU.MassTheory.NonAbelianLatticeStokes
 import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonCover
+import QOU.MassTheory.GrushkoFolding
+import QOU.MassTheory.NuclearWordColourRank
 import QOU.MassTheory.NucleonOrderingSymmetry
 import QOU.MassTheory.NucleonPSDDominant
 import QOU.MassTheory.NucleusBondValence
