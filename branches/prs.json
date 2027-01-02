@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:54:48Z",
- "generatedBy": "preview-index.yml run 53231916749",
+ "generatedAt": "2027-01-02T01:58:11Z",
+ "generatedBy": "preview-index.yml run 53232547567",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,78 @@
  },
  "prs": [
   {
+   "number": 22738,
+   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
+   "stage": "draft",
+   "labels": [],
+   "head": "8873cd84dff718394dea3fac7459200e1642c042",
+   "branch": "claude/su2-from-strand-axioms-2027-01-02",
+   "updatedAt": "2027-01-02T01:57:43Z",
+   "createdAt": "2027-01-02T01:39:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22664,
+   "title": "One wording for four points the paper told two ways (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ebfac1f896cd284d659efa7f0e1783fca7e53af2",
+   "branch": "claude/two-ways-one-wording-2027-01-01",
+   "updatedAt": "2027-01-02T01:56:56Z",
+   "createdAt": "2027-01-01T22:22:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "ready",
+   "labels": [],
+   "head": "32b7c68d18e66ef351cd4f652dfaf6ee5ac6715d",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T01:54:57Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22744,
+   "title": "First move: the values of q at which a particle stays bound go to the speculations",
+   "stage": "draft",
+   "labels": [],
+   "head": "ceffe600a0f28991e583f4d544300d6d5dd6600b",
+   "branch": "claude/move-confinement-phases-2027-01-02",
+   "updatedAt": "2027-01-02T01:54:40Z",
+   "createdAt": "2027-01-02T01:54:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0259e592a8c782902f1b85ad9ed8be1519b35f33",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-02T01:54:39Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
    "number": 22734,
    "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
    "stage": "ready",
@@ -85,21 +157,6 @@
    "createdAt": "2027-01-02T01:53:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22738,
-   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
-   "stage": "draft",
-   "labels": [],
-   "head": "4abf8b3e542644dbc52090b4a0ef6a0ac1c47208",
-   "branch": "claude/su2-from-strand-axioms-2027-01-02",
-   "updatedAt": "2027-01-02T01:50:57Z",
-   "createdAt": "2027-01-02T01:39:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22742,
@@ -136,21 +193,6 @@
    "createdAt": "2027-01-01T03:37:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22664,
-   "title": "One wording for four points the paper told two ways (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "af7fd552e6c527bc48032c8c017e8ed9bdc382e4",
-   "branch": "claude/two-ways-one-wording-2027-01-01",
-   "updatedAt": "2027-01-02T01:36:58Z",
-   "createdAt": "2027-01-01T22:22:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
   },
   {
    "number": 22735,
@@ -438,21 +480,6 @@
    }
   },
   {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "be2df148de09c244565ae06df102e05091dca7dc",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T23:34:40Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
@@ -478,21 +505,6 @@
    "createdAt": "2027-01-01T22:02:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "ready",
-   "labels": [],
-   "head": "3ddbf9b925da7dbb953514f858ce99ada37553cb",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T22:52:47Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
   },
   {
    "number": 22662,
