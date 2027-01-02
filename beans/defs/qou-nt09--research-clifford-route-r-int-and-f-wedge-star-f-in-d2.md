@@ -2,14 +2,14 @@
 # qou-nt09
 $schema: bean/1.0.0
 title: 'Research: a Clifford-type structure on D so that R_∫ and F∧⋆F appear at order two'
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - named-choices
     - gravity
 created_at: 2026-12-04T16:05:00Z
-updated_at: 2026-12-16T16:28:06Z
+updated_at: 2027-01-02T10:17:50Z
 parent: qou-nt07
 ---
 
@@ -21,3 +21,7 @@ Still open: A Clifford-type structure on D giving R_∫ and F∧⋆F at order tw
 
 
 - Closed via PR #15214 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 (Bring worker, qou-vwl3; session_01EucfRpmx5vQ5s5BZrP4uTV): REOPENED. It was closed by batch PR #15214, which split D^2, while its own 2026-12-15 entry says 'Still open: a Clifford-type structure on D giving R_int and F wedge star F at order two'. Partial answer, proved in Lean (QOU/BraidsAndKnots/TwistedDiracPlaquette.lean, PR #22803): for the book's curved Hodge-Dirac operator (curved-hodge-dirac-square), whose curvature block is already the cellular Clifford multiplication by F, tr D^2 contains no curvature (the blocks are off-diagonal), and tr D^4 contains 2 tau(F'F) = 2 Sum_faces (2 - 2 Re H), the U(1) Wilson plaquette action (abelian phases, twisted-plaquette-curvature). So no at order two, yes at order four. The R_int half is not addressed. Stays open.

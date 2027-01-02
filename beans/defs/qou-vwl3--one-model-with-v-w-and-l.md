@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:16:15Z
+updated_at: 2027-01-02T10:17:50Z
 parent: qou-x2v3
 ---
 
@@ -274,3 +274,7 @@ Owner, verbatim: "keep working the D^4 and twisted dirac gap."; "the 8 is the ca
 - **L is free** (branch claude/all-strands-fsc-2027-01-02, session_01EucfRm6QEdDzqJjxFoTDu5, not yet read): over a field, for every unit u that is not a root of unity there is a model in which L crosses itself by u; no function of q gives u. So a formula in q alone needs an assumption that ties L to q. Rules that pass the charge test have a free common factor.
 - **2/(3 pi)** of the pages is b_1/Area of Bring's surface; the one of the spectral action is the heat kernel factor. No link.
 - litlfred/qou#22791: recommendation now Option 2 (leave the action, correct the pages that claim a Yang-Mills term).
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 5 (owner: 'keep working the D^4 and twisted dirac gap'): draft PR #22803. Lead A refuted (the book's step in D is the exponential heat kernel, so no D^4 in log U^n). Lead B refuted at scope (a) (needs new terms). Lead C proved: the Wilson plaquette action sits in tr D^4 of the curved Hodge-Dirac operator, nothing in tr D^2. Lead D (induced from the state coupling, via the Schur determinant) is the open lead and needs an owner ruling. Reopened qou-nt09.
