@@ -2413,13 +2413,11 @@
 | [ex:fiber-adjoint-su2](#meqou-foundations:ex:fiber-adjoint-su2) | Fiber--adjoint-fiber involution for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2FiberAdjoint`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.FiberAdjointSu2/QOU.Examples.su2FiberAdjoint) |
 | [ex:frobenius-su2](#meqou-foundations:ex:frobenius-su2) | Frobenius relation for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2Frobenius`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.FrobeniusSu2/QOU.Examples.su2Frobenius) |
 | [ex:hadron-half-life-verification](#meqou-empirics:ex:hadron-half-life-verification) | Half-life predictions for selected beta emitters | Ch 34 | [`QOU.Archimedean.HalfLifeVerification.sensitivity_large`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.HadronHalfLifeVerification/QOU.Archimedean.HalfLifeVerification.sensitivity_large) |
-| [ex:helium4-derived-nf](#meqou-standard-model:ex:helium4-derived-nf) | He-4: alpha particle from pair production | Ch 25 | — |
 | [ex:higher-forms-su2](#meqou-foundations:ex:higher-forms-su2) | Higher forms on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | [`QOU.Examples.su2FormDims`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.HigherFormsSu2/QOU.Examples.su2FormDims) |
 | [ex:hodge-su2](#meqou-foundations:ex:hodge-su2) | Hodge star on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | [`QOU.Examples.su2Hodge`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.HodgeSu2/QOU.Examples.su2Hodge) |
 | [ex:hopf-diquark-crossing-energy](#meqou-empirics:ex:hopf-diquark-crossing-energy) | Hopf crossing energy of a diquark | Ch 34 | — |
 | [ex:categorical-reeb-derivation-su2](#meqou-foundations:ex:categorical-reeb-derivation-su2) | Hopf-fibration Reeb derivation on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | — |
 | [ex:weight-decomposition-def-su2](#meqou-foundations:ex:weight-decomposition-def-su2) | Horizontal and vertical $1$-forms on $\mathrm{SU}(2)$ | Ch 4 | — |
-| [ex:hydrogen-derived-nf](#meqou-standard-model:ex:hydrogen-derived-nf) | Hydrogen: full normal form from pair production | Ch 25 | — |
 | [ex:hydrogen-knot-structure](#meqou-empirics:ex:hydrogen-knot-structure) | Hydrogen: the simplest atom in knot form | Ch 34 | — |
 | [ex:instanton](#meqou-foundations:ex:instanton) | Instanton connection | Ch 5 | [`QOU.InstantonConnection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CRRealisation/QOU.InstantonConnection) |
 | [ex:dagger-su2](#meqou-foundations:ex:dagger-su2) | Involutive structure on $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 4 | [`QOU.Examples.su2Dagger`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.DaggerSu2/QOU.Examples.su2Dagger) |
@@ -2427,13 +2425,11 @@
 | [ex:jet-prolongation-su2](#meqou-foundations:ex:jet-prolongation-su2) | Jet prolongation of $\mathcal{O}(\mathrm{SU}(2))$ | Ch 6 | — |
 | [ex:woronowicz-3d-laurent-torus-spinor](#meqou-foundations:ex:woronowicz-3d-laurent-torus-spinor) | Laurent torus-character instantiation of the vertical Reeb shift and Podles chiral mass | Ch 4 | [`QOU.QuantumGroup.Woronowicz3DKostantSpinor.laurentTorusReebDiff_base_and_classical`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.QuantumGroup.Woronowicz3DKostantSpinor/QOU.QuantumGroup.Woronowicz3DKostantSpinor.laurentTorusReebDiff_base_and_classical) |
 | [ex:terminal-resolution-cz](#meqou-empirics:ex:terminal-resolution-cz) | Lepton mass ratios in $\mathbb{C}[z]$ | Ch 34 | [`QOU.Examples.czTerminalResolution`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.TerminalResolutionCz/QOU.Examples.czTerminalResolution) |
-| [ex:li6-derived-nf](#meqou-standard-model:ex:li6-derived-nf) | Li-6: post-magic operator transition | Ch 25 | — |
 | [ex:yekutieli-lifting-su2](#meqou-foundations:ex:yekutieli-lifting-su2) | Lifting for $\mathrm{SU}(2)$: the brane tower and the band $\mathcal{O}^{\times}$ give no obstruction | Ch 6 | — |
 | [ex:carbon-chain-c6](#meqou-standard-model:ex:carbon-chain-c6) | Linear $\mathrm{C}_6$ Hopf chain | Ch 27 | — |
 | [ex:mass-identity-su2](#meqou-geometry-and-mass:ex:mass-identity-su2) | Mass identity for $\mathrm{SU}(2)$ | Ch 11 | — |
 | [ex:maximal-torus-su2](#meqou-foundations:ex:maximal-torus-su2) | Maximal torus for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2MaximalTorus`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.MaximalTorusSu2/QOU.Examples.su2MaximalTorus) |
 | [ex:reidemeister-14c-decay](#meqou-empirics:ex:reidemeister-14c-decay) | Move accounting for the ${}^{14}\mathrm{C}$ beta decay | Ch 33 | — |
-| [ex:o16-derived-nf](#meqou-standard-model:ex:o16-derived-nf) | O-16: doubly magic at $Z = N = 8$ | Ch 25 | — |
 | [ex:hydrogen-partition-function](#meqou-standard-model:ex:hydrogen-partition-function) | Partition function for monatomic hydrogen | Ch 31 | — |
 | [ex:qou-motivic-galois-instance-per-cell](#meqou-geometry-and-mass:ex:qou-motivic-galois-instance-per-cell) | Per-cell $\mathrm{Frob}_p$ data for the QOU instance | Ch 11 | — |
 | [ex:per-nucleon-channel-decomposition](#meqou-standard-model:ex:per-nucleon-channel-decomposition) | Per-nucleon channel data for proton and neutron | Ch 25 | — |
