@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:52.138385+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T16:13:00.975371+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "block_transitions_blockPass_does_not_fit",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 107,
+  "durationMs": 122,
   "computation": "hecke-tail-assembly-fit",
   "scriptFile": "hecke_tail_assembly_fit.py",
   "scriptHash": "cef166145c2d",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

@@ -1,4 +1,4 @@
-*The phase-boundary conjecture ([confinement phase boundaries](#conj:confinement-phase-boundaries)) proposes the scope caveat attached to every statement in the confinement framework. Any formal statement about a :refterm[confined particle]{#meqou-standard-model:confined-particle} $P$, its :refterm[electron]{#meqou-standard-model:electron-knot} shell, a dressing morphism, or a trace-class invariant $\mathcal{F}(P)$ includes the implicit quantifier:*
+*The phase-boundary conjecture ([confinement phase boundaries](#conj:confinement-phase-boundaries)) suggests a caution for statements in the confinement framework. Any formal statement about a :refterm[confined particle]{#meqou-standard-model:confined-particle} $P$, its :refterm[electron]{#meqou-standard-model:electron-knot} shell, or a dressing morphism includes the implicit quantifier:*
 
 $$
   \forall\, q \in \Omega_\alpha(P),
@@ -6,11 +6,8 @@ $$
 
 *where $\Omega_\alpha(P)$ is a fixed connected component of the confinement locus $\Omega(P)$, a single confinement phase.*
 
-**Conjecturally phase-scoped results (conjectured to hold only within a single $\Omega_\alpha$):**
+**Conjecturally phase-scoped result (conjectured to hold only within a single $\Omega_\alpha$):**
 
-- *Level sufficiency: preservation of Markov trace under unfolding.*
-- *Shell-closure stability: monotonicity of $\sigma_F$ along the dressing chain and local maxima at noble-gas $Z$.*
-- *Functoriality of $\mathrm{tr}_M: \mathbf{Conf} \to \mathbb{C}(q)$.*
 - *Multi-operator binding structure: constancy of the active support.*
 
 **Boundary phenomena (not covered by the phase-scoped results):**

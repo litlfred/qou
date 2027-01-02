@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-confinement-ilp",
     "papers/meqou-standard-model/blocks/def-confined-particle",
-    "papers/meqou-standard-model/blocks/def-labelled-mass-trace"
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-foundations/blocks/prop-priced-least-action"
   ],
   "tags": [
     "ilp",
@@ -28,7 +29,8 @@
   ],
   "defines": [
     "fixed-strand-q-ilp",
-    "inactive-pair"
+    "inactive-pair",
+    "bound-piece"
   ],
   "leanRef": "qou:QOU.StandardModel.FixedStrandQILP.cost",
   "text": "fixed-strand-q-ilp.md",

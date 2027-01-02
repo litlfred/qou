@@ -322,7 +322,7 @@ theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
       = z * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
           ocneanuWeight q z ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
             (seminormalRepEnd q hq0 hq2 m ν.2 y) := by
-  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [seminormalRepEnd, trace_seminormalRepEnd_heckeIncl_mul_last]
   simp only [trace_seminormalRepEnd]
   exact markov_ocneanuWeight_entries q hq0 hq2 hgen z y
 
