@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:29Z
-updated_at: 2027-01-02T17:15:09Z
+updated_at: 2027-01-02T19:27:46Z
 parent: b9cj
 targets:
     - 'conj:bring-equivariant-braid-labellings'
@@ -25,3 +25,5 @@ Tracking bean for the conjecture block conj:bring-equivariant-braid-labellings i
 2027-01-02: PR #22957 is merged; the conjecture is now prop:bring-equivariant-braid-labellings. What stays here: prove the three hypotheses TorsionAndCentre and ReducesToTubes in Lean for the braid groups. Thread 'Settle the foundations and Bring conjectures'.
 
 2027-01-02: Two of the three facts are proved in Lean on branch claude/braid-facts-garside-2027-01-02 (no PR yet, owner card open): no torsion, and the centre (HeckeTemperleyLieb/BraidGarside.lean, braid_garside). What stays here: ReducesToTubes, which needs Nielsen-Thurston theory for subgroups. Audit docs/audits/2027-01-02-braid-torsion-and-centre.md. Thread 'Settle the foundations and Bring conjectures'.
+
+2027-01-02: PR #23009 is merged: no torsion and the centre are proved (prop:braid-group-torsion-centre). What stays here: ReducesToTubes, which needs Nielsen-Thurston theory for subgroups. Thread 'Settle the foundations and Bring conjectures'.
