@@ -152,7 +152,7 @@ So there is no single start value.
 
 ## 10. What was checked
 
-- By hand, one reader: everything new here. The Lean of the network statements is the work of another session, and I do not cite files that I have not seen.
+- By hand, one reader: everything new here. Three steps were also checked with decimal numbers, as a sanity check only: the even/odd pattern of section 3, the second order of section 6, and that a Gaussian weight is not kept by the move of section 5. The Lean of the network statements is the work of another session, and I do not cite files that I have not seen.
 - The resistances that the manager gave for planar duality were checked with the sum rule of Foster: two joined tetrahedra `3 · 2/5 + 6 · 7/15 = 4`, and the prism `3 · 3/5 + 6 · 8/15 = 5`, as five and six corners demand. Each pair of dual edges adds up to 1.
 - Not shown: that no principle can fix `f`. Shown is that balance, gluing, the clock and the move 2 → 3 do not.
 
