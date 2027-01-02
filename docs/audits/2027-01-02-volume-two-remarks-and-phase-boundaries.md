@@ -44,7 +44,7 @@ No page fixes the operator $T(q)$, so it is not known whether such corners occur
 1. `NobleGasMultiOperator` (`QOU/BraidsAndKnots/ElectronShell.lean`) assumes a multiplicity of at least $2$ at the noble gases. It is a hypothesis of `shell_closure_terminality_barrier` and `shell_closure_terminality` in `QOU/BraidsAndKnots/ShellClosureStability.lean`. `HasSDPBindingMultiplicity` (`QOU/Confinement/ConfinementSDP.lean`) supplies the multiplicity as data.
 2. "An SDP-feasible binding subword" in `def:confinement-category` and "when the combined $Z$ remains SDP-feasible" in `rem:dressed-particle-properties` exclude nothing, as the program is always feasible.
 3. `prop:confinement-phase-stratification` calls the size of the active support the binding multiplicity. For the program of `prop:confinement-sdp` it counts the blocks that the optimum avoids, so the name misleads.
-4. `rem:confinement-phase-stratification-interpretation` needs a correction, for the owner to decide. The draft is confirmed by the second reader.
+4. `rem:confinement-phase-stratification-interpretation` is corrected (owner card of 2027-01-02, "Replace, two sentences (Recommended)"). The old page is in the Recycle Bin, `retired-blocks/2027-01-02-confinement-locus-remark`.
 
    BEFORE: "For simple particles, $\Omega(P)$ is expected to be a single connected interval of $\mathbb{R}_{>1}$ containing $q_0$; neither connectedness nor $q_0 \in \Omega(P)$ is proved. For composite particles with multi-block binding, $\Omega(P)$ can be disconnected. Each component corresponds to a distinct configuration of the active support. Physically, transitions between components are chemical or nuclear rearrangements. In computations they appear as regime switches."
 
