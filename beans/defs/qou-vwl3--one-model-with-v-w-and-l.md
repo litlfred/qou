@@ -717,3 +717,7 @@ OPTION T, owner: "there was somehtong proved... maybe still in PR ... about give
 ## 2027-01-02, about 18:25Z, swarm manager #2
 
 LANDED: eighth cut #22906, merge b0684ca350 at 11fef16e63 (owner card, second reader PASS at 060aa7b529, then only main merged in). CARD tenth cut (supertrace theorem and comparison page to the speculations): owner "Yes, move it (Recommended)"; given to session_01EucfRoTHPt78uvVaWdj8Qg. Dark SU(7), one flavour or none: open, to be named on the moved page.
+
+## 2027-01-02, about 18:35Z, swarm manager #2
+
+OPTION S and the gears DONE (session_01EucfRqUgHj8WssG2gQj3in, #22896 head 4a02d422f8, both notes unread by the checker). Corrects my entries above: Landauer's premise fails for the empty vacuum (light passes, not charge; no open channel below 2m); the count 32, so at most 64, is right but moot. K_0 = 0 does not mean a conductor. Sum of returns = parallel law (Lean), so endlessly many equal ticks give alpha = 0. LCM of 2 and 3 is 6, but it is not a last tick: the clock does not return. In length the LAST tick is the electron's length; the FIRST is missing. K_0 = 0 with W and Higgs stays excluded. The three-strand braid with 10 crossings has conductance [5]/2, not [10]; [9][10] is a weighted count of spanning trees of two bundles in series, not a conductance, and the factor q is missing. #22919 (three crossing notes, head e3e1c739db) brought; reading shared between the checker and the second reader.
