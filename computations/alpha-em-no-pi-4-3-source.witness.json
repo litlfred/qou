@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T20:04:30.842424+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T20:01:48.883003+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "2/(3pi) = V(B^3)/Vol(S^3) exactly (Hopf 3-ball / 3-sphere)",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 170,
+  "durationMs": 132,
   "computation": "alpha-em-no-pi-4-3-source",
   "scriptFile": "alpha_em_no_pi_4_3_source.py",
   "scriptHash": "37e6e538ff7d",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
