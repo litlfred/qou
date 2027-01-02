@@ -135,8 +135,8 @@ noncomputable def jacobianEquiv : (Fin 4 → K) ⧸ jacLattice (k := 3) τ bring
 lattice: `E₂` has periods `1, 5τ` and `E₁` has periods `1, τ`. The isomorphism sends the class of
 `v` to the class of `U v`, with `U` linear over `K` and invertible.
 
-Cited result: s40879-023-00706-0#proposition:4.6 (part; missing: that the Jacobian of Bring's
-curve is the quotient by the lattice of the period matrix `τ P`) -/
+Cited result: s40879-023-00706-0#proposition:4.6 (part; the isomorphism for the lattice of the matrix
+`τ P`; the proposition is `RiemannSurfaceField.exists_bring_jacobian`) -/
 theorem bring_jacobian_product :
     ∃ f : (Fin 4 → K) ⧸ jacLattice (k := 3) τ bringSigns ≃+
         (Fin 3 → K ⧸ ellLattice (5 * τ)) × (K ⧸ ellLattice τ),

@@ -35,7 +35,8 @@ theorem bring_forms_representation (X : CompactRiemannSurface) (hX : IsCurve X b
       (∀ π p, ∃ c : ℂ, c ≠ 0 ∧ ∀ i, F (Φ π • p) (Φ π • p) (π i) = c * F p p i) ∧
       Module.finrank ℂ (holomorphicForms X) = 4 ∧ Function.Surjective L ∧ (∀ a, L a = 0 ↔ ∀ i j, a i = a j) ∧
       (∀ a x, (L a).1 x = 0 ↔ ∑ i, a i * F x x i = 0) ∧
-      ∀ π a, pullback (Φ π : Perm X.X) (L a).1 = ((Perm.sign π : ℤ) : ℂ) • (L (a ∘ π)).1 := by
+      (∀ π a, pullback (Φ π : Perm X.X) (L a).1 = ((Perm.sign π : ℤ) : ℂ) • (L (a ∘ π)).1) ∧
+      ∃ r : X.X → ℂ, (∀ x, r x ≠ 0) ∧ (∀ p, IsResidue (F p p) (tangent F p) (r p)) ∧ ∀ a, (L a).1 = form F r a := by
   obtain ⟨F, Φ, -, hF, hI, hΦ, -⟩ := bring_fixed_points X hX
   have hF0 : ∀ p, F p p ≠ 0 := fun p e => by
     obtain ⟨-, j, hj, -⟩ := hF.immersion p
@@ -94,6 +95,7 @@ theorem bring_forms_representation (X : CompactRiemannSurface) (hX : IsCurve X b
       exact ⟨fun h => ⟨a 0, funext fun i => by simp [h i 0]⟩, by rintro ⟨c, rfl⟩ i j; rfl⟩
     rw [h2, finrank_span_singleton (fun e => one_ne_zero (congrFun e 0)), Module.finrank_fin_fun] at h1
     exact LinearMap.range_eq_top.1 (Submodule.eq_top_of_finrank_eq (by rw [hV]; omega))
-  exact ⟨F, Φ, L, hF, hI, hΦ, hdim, gen L hker hdim, hker, hz, fun π a => pullback_form hF hr hvan (Φ π).2.1 (hΦ π) a⟩
+  exact ⟨F, Φ, L, hF, hI, hΦ, hdim, gen L hker hdim, hker, hz, fun π a => pullback_form hF hr hvan (Φ π).2.1 (hΦ π) a,
+    r, hr0, hr, fun _ => rfl⟩
 
 end RiemannSurfaceField
