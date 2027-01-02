@@ -1527,3 +1527,7 @@ OWNER: "keep pushing on why exactly one vacuum pair. look at twisted dirac's D^4
 ## 2027-01-03, about 04:35 UTC by these headings, swarm manager #2
 
 "Why nine states": checker PASS at 9a3c7337efe0 on draft #22783 (note, why_nine_states.py, LeastCostStates.lean). session_01EucfRoDDZKZe7AcLxLm1US carries the three files to a request of its own; #22783 stays a draft. #23047 waits for one correction (81 states on the whole divisor, nine only at a chosen point).
+
+## 2027-01-03, about 04:45 UTC by these headings, swarm manager #2
+
+NEW from "Why nine states": [9] is the norm of ONE of the ten states of Sym^9 V (one letter different, nine places); no V-respecting map to the states of Sym^8 V (parity). LEAD, mine, NOT read, target known: both factors then sit in ONE object, a row of nine strands at least cost: trace [10], norm of the state with one different letter [9]; general n: [n+1] and [n]. Whether one closed diagram gives the product is open; asked session_01EucfRnEmnZw1188mv9C5Em.
