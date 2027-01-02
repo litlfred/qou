@@ -11,7 +11,7 @@ export default definition({
   title: "Port cap and cell weight of the production binding",
   lean: { ref: "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap" },
   tags: ["nuclear-binding"],
-  uses: ["prop:port-cap-network-saturation", "prop:port-budget-neutral-nucleons"],
+  uses: ["prop:port-cap-network-saturation", "prop:port-budget-neutral-nucleons", "prop:neutral-bonds-least-action"],
   authorNotes: [
     { kind: "status", date: "2027-01-02", body: "Restated under the owner's rule of 2027-01-01 (a choice of the model becomes a definition). Kind conjecture -> definition; no computed number changed. Two choices: the cap min(1, 3/d), which reads each bond as neutral on its own and splits evenly, and the geometric mean of the caps as the weight of a cell, which `ThreeStrandPortCapDerivation.geomean_not_joint` shows is no joint occupancy when the caps differ. The accuracy rows of the nuclear lattice that weight cells by them are Selected and name them; rows labelled External formula keep that label. Previous text in the Recycle Bin at `fsh-guts/retired-blocks/port-cap-2027-01-02/`. Audit docs/audits/2027-01-02-port-cap-choice.md." },
     { kind: "note", date: "2027-01-02", body: "Sentence added: neutral nucleons alone allow six bonds (prop:port-budget-neutral-nucleons), so the budget three rests on reading each bond as neutral on its own. The statement is unchanged. Audit docs/audits/2027-01-02-eigenphase-angle-hund-port-budget.md." },
