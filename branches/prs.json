@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:59:18Z",
- "generatedBy": "preview-index.yml run 53327975129",
+ "generatedAt": "2027-01-02T17:02:33Z",
+ "generatedBy": "preview-index.yml run 53328579935",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,87 @@
  },
  "prs": [
   {
-   "number": 22961,
-   "title": "Neutrino octant sign named free, both branches shown (owner tap)",
+   "number": 22978,
+   "title": "Preview index: run twice an hour, so the main site publish can get its push in",
    "stage": "ready",
    "labels": [],
-   "head": "f883021f0e9df8061f19f3103c40ea34b6a2cd4f",
-   "branch": "claude/octant-sign-free-2027-01-02",
-   "updatedAt": "2027-01-02T16:58:49Z",
-   "createdAt": "2027-01-02T16:36:48Z",
+   "head": "e1cf471543a3f1e87218bd3e6743f1a38dcced1e",
+   "branch": "claude/preview-index-half-hourly-2027-01-02",
+   "updatedAt": "2027-01-02T17:02:25Z",
+   "createdAt": "2027-01-02T17:02:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
+   }
+  },
+  {
+   "number": 22975,
+   "title": "Light counts crossings, and the two knots for a general datum",
+   "stage": "draft",
+   "labels": [],
+   "head": "0aa5bece26b250efae338cd7f6757398f4575c4c",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T17:02:19Z",
+   "createdAt": "2027-01-02T16:56:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22977,
+   "title": "Kohno's theorem for so(N) and sp(N): the KZ monodromy is the R-matrix representation",
+   "stage": "ready",
+   "labels": [],
+   "head": "01d2810125a3cbaa55900f70ec02d34449e80713",
+   "branch": "claude/kz-monodromy-so-sp-2027-01-02",
+   "updatedAt": "2027-01-02T17:02:14Z",
+   "createdAt": "2027-01-02T17:02:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22972,
+   "title": "Least action and pairs of strands: 9 and 10 for any datum, equal weight needs one scale (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e6d81807d247b70741726aaf21704ceac9f3e2f8",
+   "branch": "claude/least-action-and-pairs-of-strands-2027-01-02",
+   "updatedAt": "2027-01-02T17:01:24Z",
+   "createdAt": "2027-01-02T16:52:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22973,
+   "title": "Dual networks: time on a line, Thomson, resistances and duality, far field (note, check, Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8e423863aad6f71718127d171fa740b2157393d8",
+   "branch": "claude/dual-networks-lean-2027-01-02",
+   "updatedAt": "2027-01-02T16:59:33Z",
+   "createdAt": "2027-01-02T16:54:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8daa84a22c2806fcc815053acee9a52b43a03497",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T16:59:07Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -112,33 +181,6 @@
    "branch": "claude/information-chapter-2027-01-02",
    "updatedAt": "2027-01-02T16:56:54Z",
    "createdAt": "2027-01-02T16:25:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22967,
-   "title": "Volume II: correct three remarks; withdraw the phase-boundary conjecture",
-   "stage": "draft",
-   "labels": [],
-   "head": "2c345d941245da137bfb12ff11899bc42e2ccba3",
-   "branch": "claude/volume-two-remarks-and-phase-boundaries-2027-01-02",
-   "updatedAt": "2027-01-02T16:56:24Z",
-   "createdAt": "2027-01-02T16:40:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22975,
-   "title": "Light counts crossings, and the two knots for a general datum",
-   "stage": "draft",
-   "labels": [],
-   "head": "398bade887ba7f454a9a347c7ea69cea742f2ea7",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T16:56:07Z",
-   "createdAt": "2027-01-02T16:56:07Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -198,45 +240,6 @@
    "createdAt": "2027-01-02T16:54:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22973,
-   "title": "Dual networks: time on a line, Thomson, resistances and duality, far field (note, check, Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8e423863aad6f71718127d171fa740b2157393d8",
-   "branch": "claude/dual-networks-lean-2027-01-02",
-   "updatedAt": "2027-01-02T16:54:18Z",
-   "createdAt": "2027-01-02T16:54:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22972,
-   "title": "Least action and pairs of strands: 9 and 10 for any datum, equal weight needs one scale (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bdb525ed5654abe814dee25e3d590d06d84cce2d",
-   "branch": "claude/least-action-and-pairs-of-strands-2027-01-02",
-   "updatedAt": "2027-01-02T16:52:41Z",
-   "createdAt": "2027-01-02T16:52:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "aa8e0e1da48bd6855c154dd5f1e739da692a16f3",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T16:50:48Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
   },
   {
    "number": 21352,
