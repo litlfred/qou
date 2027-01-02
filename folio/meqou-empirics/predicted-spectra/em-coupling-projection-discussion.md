@@ -11,7 +11,7 @@ Under these assumptions $\alpha_{\mathrm{EM}}$ is evaluated algebraically at tre
 
 The bare formula is $\alpha^{-1} = q \cdot [9]_q \cdot [10]_q$. Its factor $q$ is an assumption, and $[9]_q$, $[10]_q$ are the $q$-deformed crossing numbers. It is the analogue of the volume term $\lambda_V \cdot A$ in the mass formula.
 
-The full coupling receives an :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction from the Chern-Simons invariants of the force-carrier torus knots $T_{2,9}$ and $T_{3,5}$ ([EM coupling Chern-Simons](#rem:em-coupling-chern-simons)):
+The full coupling receives an :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction from the Chern-Simons invariants of the genus-four pair of torus knots $T_{2,9}$ and $T_{3,5}$ ([EM coupling Chern-Simons](#rem:em-coupling-chern-simons)):
 
 $$
   \frac{1}{\alpha_{\mathrm{EM}}}

@@ -19,5 +19,6 @@ export default proposition({
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21264." },
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager: \"Call T(2,9) and T(3,5) together 'the genus-four pair' instead of 'the force-carrier pair', on about 25 pages?\" \"Yes, genus-four pair (Recommended)\". The label and the Lean name keep the old word so that no reference breaks. Texts and reasons: docs/audits/2027-01-02-weak-vertex-repairs-and-genus-four-pair.md." },
   ],
 });

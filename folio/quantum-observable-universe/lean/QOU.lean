@@ -4779,6 +4779,7 @@ import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
+import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
@@ -7209,6 +7210,7 @@ import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
+import QOU.StandardModel.NeutrinoFramingFree
 import QOU.StandardModel.NeutrinoFromStrands
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
