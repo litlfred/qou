@@ -60,6 +60,7 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ), option \"Show the P2 arms, list every rung\", on the card \"The charm-bottom window was picked by its miss; what should the rows do?\" Ruling: a less accurate derived route outranks a fitted one. The window k in [6, 8] (F19) was a selection by miss among the five computed boundary rungs and is no longer used; it is free over a model of S0 to S2 (QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model). The rows read the rung P2 gives (b-tau, Clebsch and charm locks at M_U = Lambda_EWB) and list all five rungs (k = 6, 7, 8, M_R at k_R = 14, M_U); values move (m_c 1.2757 -> 1.3381 GeV at the P2 rung). Old text in fsh-guts/retired-blocks/charm-bottom-window-2027-01-02/ (7f9df749803). Audit docs/audits/2027-01-02-charm-bottom-window.md." },
     {
       kind: "status",
       date: "2027-01-01",

@@ -81,6 +81,8 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
 _USES_CELLS = {"CONTACT", "EDGE", "TURN", "PROJ", "ENDS", "QCELL", "MARKOV", "HALF", "HOM", "TUBE", "EUNIT", "PAIR", "LADDER", "LI6"}
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
+# F19 (the charm and bottom window) is on no row: owner tap 2027-01-02 19:00:57Z ("Show the P2 arms, list every rung")
+# retired it as a selection by miss; the rows that used it read the P2 rung and list every rung.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
     (r"^Water latent heat.*pure QOU|^\$L_\{\\mathrm\{vap.*Koszul", "OHRYD HBCOOP GENUS4"),
@@ -94,20 +96,20 @@ RULES: list[tuple[str, str]] = [
     (r"^Triton \$\{\}\^3\\mathrm\{H\}", "TRITMEC AXCAB GENUS4"),
     (r"shared-\$G\$", "GSHARE"),
     (r"^Free-neutron lifetime \$\\tau_n\^|^Nucleon axial coupling|^Superallowed .*comparative half-life|^Cabibbo angle", "AXCAB"),
-    (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS F19 QLOCK F2"),
+    (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS QLOCK F2"),
     (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime \$\\tau_n\$ |^Two-sector Pathway A1|^Unified free-neutron", "-"),
     (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
     (r"^Higgs boson", "HREAD"),
     (r"^Neutron \$m_n|^Nucleon split|^Free neutron \$n", "NSPLIT WTRACE"),
     (r"^Top-quark", "QLOCK F2"),
-    (r"^Charm & bottom", "F19 QLOCK F2"),
+    (r"^Charm & bottom", "QLOCK F2"),
     (r"^Neutrino solar MSW|double-beta", "F2 F3 F10"),
     (r"^Bring-curve CKM closure", "CKMFRAME"),
     (r"^Long-baseline|^Bring-curve", "F3 F10"),
     (r"Type-I seesaw|Gamow–Teller Giant", "F2 F10"),
     (r"^Chiral light-quark", "EPSEM"),
-    (r"^Strong coupling", "ALPHAS F19 QLOCK F2 MUON EQUI"),
-    (r"^Coupled 3-stage", "F19 QLOCK F2"),
+    (r"^Strong coupling", "ALPHAS QLOCK F2 MUON EQUI"),
+    (r"^Coupled 3-stage", "QLOCK F2"),
     (r"^Charged-meson strong core", "PAIR34"),
     (r"skew-Cayley CKM|two-stage CKM|^CKM ", "CKMFRAME"),
     (r"magnetic-moment ratio", "-"),
