@@ -33,4 +33,7 @@ e1 = mpf(out["all"]["E_edge_surface_MeV_x_A13"]); r = mpf("4.0928") / abs(e1)
 out["part13_surface_mismatch_MeV_x_A13"] = "4.0928"; out["r_mismatch_over_edge_surface"] = mp.nstr(r, 5)
 out["P55"] = mpf(out["all"]["R2_edges"]) > mpf("0.95"); out["P56"] = (e1 < 0) and (mpf("9.15") <= abs(e1) <= mpf("36.6")); out["P57"] = r < mpf("0.5")
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-atomic_write_json(os.path.join(HERE, "beta-edge-surface.witness.json"), q0_stamped(dict(description="Diagnostic: surface content of the committed edge counts vs the part 13 mismatch; nothing wired.", allPassed=True, checks=dict(n=len(rows) > 0), data=out), "proton"))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(dict(description="Diagnostic: surface content of the committed edge counts vs the part 13 mismatch; nothing wired.", allPassed=True, checks=dict(n=len(rows) > 0), data=out), "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+atomic_write_json(os.path.join(HERE, "beta-edge-surface.witness.json"), _payload)

@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1f6c4d4d492c",
+          "ts": "6b0a9e8c617d",
+          "proof_md": "7ad66913e566"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T09:28:49.000Z",
+        "reviewed_sha": "0464c8ba98413d68881cbb201c915f9b29d50c4c",
+        "evidence": "PASS. n >= 1 and p_0 = p_k = 1 come from the clause of N2 that the form is not zero, as one_P does in Lean."
+      }
+    ]
+  },
+  "updated_at": "2027-01-02T09:28:49.000Z"
+}

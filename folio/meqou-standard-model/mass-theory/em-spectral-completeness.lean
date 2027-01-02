@@ -15,9 +15,12 @@ LaTeX label: `thm:em-spectral-completeness`
 
 Ring-first content (2026-12-11). `TwoStrand R E` packages the hypothesis of the
 theorem: `E = End(A ⊗ A)` is a free `R`-module on `{1, c}`, the braiding `c`
-satisfies `(c - λ₊)(c - λ₋) = 0`, and `λ₊ - λ₋` has an inverse `d`. In the
-unimodular half-power normalisation `λ₊ = q^{1/2}`, `λ₋ = -q^{-1/2}`, and
-`half_power_bezout` gives `d` from the unit `q - q⁻¹`.
+satisfies `(c - λ₊)(c - λ₋) = 0`, and `λ₊ - λ₋` has an inverse `d`.
+
+`em_spectral_completeness_hecke` is the statement of the paper: `c = u • β` is a unit multiple of the braiding `β`,
+`λ₊ = q`, `λ₋ = -q⁻¹`, so `λ₊ - λ₋ = [2]_q` and `d` is its inverse. No square root of `q` is used. (With the
+eigenvalues `q^{1/2}`, `-q^{-1/2}` of `half_power_bezout` the algebra is fine, but `c` is not the braiding of a
+self-dual object of dimension `[2]_q` unless `q = 1`.)
 
 `em_spectral_completeness_two_strand` (over an integral domain `R`): the Bezout
 idempotents `e₊ = d(c - λ₋)`, `e₋ = d(λ₊ - c)` are nonzero, central and
@@ -253,5 +256,46 @@ theorem half_power_bezout (s : Rˣ) (h : IsUnit ((s:R)^2 - ((s⁻¹ : Rˣ):R)^2)
   have : ((u⁻¹ : Rˣ):R) * (u:R) = 1 := u.inv_mul
   rw [hu] at this
   linear_combination this
+
+/-- **Two-strand spectral completeness** (`thm:em-spectral-completeness`). Let `R` be an integral domain in which `q` and
+`[2]_q = q + q⁻¹` are units (`d` is the inverse of `[2]_q`), let `E` be free over `R` on `{1, β}`, and let `c = u • β` for a unit
+`u` satisfy `(c - q)(c + q⁻¹) = 0`. Put `e₊ = d (c + q⁻¹)` and `e₋ = d (q - c)`. Then:
+(1) `e₊`, `e₋` are nonzero, central, orthogonal and sum to `1`, and they are the only such pair;
+(2) each corner `e± E e±` is `R e±`;
+(3) `c = q e₊ - q⁻¹ e₋`, and `q`, `-q⁻¹` are exactly the eigenvalues of `c`;
+(4) a linear `t` with `t 1 = [2]_q²` satisfies `t e₊ + t e₋ = [3]_q + 1`, and `t e₋ = 1` exactly when `t e₊ = [3]_q`. -/
+theorem em_spectral_completeness_hecke [IsDomain R] (q u : Rˣ) (d : R) (β : E)
+    (hd : d * ((q : R) + ((q⁻¹ : Rˣ) : R)) = 1)
+    (hecke : ((u : R) • β - (q : R) • (1 : E)) * ((u : R) • β + ((q⁻¹ : Rˣ) : R) • (1 : E)) = 0)
+    (span : ∀ x : E, ∃ a b : R, x = a • (1 : E) + b • β)
+    (indep : ∀ a b : R, a • (1 : E) + b • β = 0 → a = 0 ∧ b = 0) :
+    ∃ ep em : E, ep = d • ((u : R) • β + ((q⁻¹ : Rˣ) : R) • (1 : E)) ∧ em = d • ((q : R) • (1 : E) - (u : R) • β) ∧
+      (ep + em = 1 ∧ ep * em = 0 ∧ ep ≠ 0 ∧ em ≠ 0 ∧ (∀ x, ep * x = x * ep ∧ em * x = x * em) ∧
+        (∀ f g : E, f + g = 1 → f * g = 0 → f ≠ 0 → g ≠ 0 → (f = ep ∧ g = em) ∨ (f = em ∧ g = ep))) ∧
+      (∀ x, (∃ r : R, ep * x * ep = r • ep) ∧ (∃ r : R, em * x * em = r • em)) ∧
+      ((u : R) • β = (q : R) • ep - ((q⁻¹ : Rˣ) : R) • em ∧
+        ∀ μ : R, (∃ x : E, x ≠ 0 ∧ ((u : R) • β) * x = μ • x) ↔ (μ = (q : R) ∨ μ = -((q⁻¹ : Rˣ) : R))) ∧
+      (∀ t : E →ₗ[R] R, t 1 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 →
+        t ep + t em = ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) + 1 ∧
+        (t em = 1 ↔ t ep = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2)) := by
+  have hu : ((u⁻¹ : Rˣ) : R) * (u : R) = 1 := u.inv_mul
+  let T : TwoStrand R E :=
+    { c := (u : R) • β, lp := q, lm := -((q⁻¹ : Rˣ) : R), d := d
+      hd := by rw [sub_neg_eq_add, hd]
+      hecke := by rw [neg_smul, sub_neg_eq_add]; exact hecke
+      span := fun x => by
+        obtain ⟨a, b, rfl⟩ := span x
+        refine ⟨a, b * ((u⁻¹ : Rˣ) : R), ?_⟩
+        rw [smul_smul, mul_assoc, hu, mul_one]
+      indep := fun a b h => by
+        rw [smul_smul] at h
+        obtain ⟨ha, hb⟩ := indep _ _ h
+        exact ⟨ha, (Units.mul_left_eq_zero u).mp hb⟩ }
+  obtain ⟨h1, h2, ⟨h3, h3'⟩, h4⟩ := T.em_spectral_completeness_two_strand
+  refine ⟨T.ep, T.em, ?_, rfl, h1, h2, ⟨?_, h3'⟩, fun t ht => ⟨?_, trace_singlet_iff T q t ht⟩⟩
+  · change d • ((u : R) • β - (-((q⁻¹ : Rˣ) : R)) • (1 : E)) = _
+    rw [neg_smul, sub_neg_eq_add]
+  · rw [sub_eq_add_neg, ← neg_smul]; exact h3
+  · rw [h4 t, ht, qint_three_add_one]
 
 end QOU.Archimedean.EmSpectral

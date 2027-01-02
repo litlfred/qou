@@ -28,6 +28,9 @@ for n, m in models.items():
     ok = all(mpf('0.8') <= x <= mpf('1.25') for x in r.values()) and mpf('-0.40') <= sl <= mpf('-0.15')
     out[n] = {'ratio': {k: mp.nstr(v, 5) for k, v in r.items()}, 'slope': mp.nstr(sl, 4), 'passes': bool(ok)}
 out['target_slope'] = mp.nstr(log(tgt[ks[2]]/tgt[ks[0]])/log(mpf(191)/38), 4)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / 'combined.witness.json').open('w', encoding='utf-8') as _wf:
-    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

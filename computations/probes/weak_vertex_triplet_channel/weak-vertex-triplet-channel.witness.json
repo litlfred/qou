@@ -122,9 +122,12 @@
  "verdict": "NOT REALISED",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T19:20:33.590140+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:48:41.434375+00:00",
  "scriptFile": "probe.py",
- "scriptHash": "3a8611ce5ad9",
- "commitSha": "1c4d182cf977c456941b09a48bd5e98df4bb324c"
+ "scriptHash": "85c2aad25d20",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }
