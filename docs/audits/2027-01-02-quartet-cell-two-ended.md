@@ -28,7 +28,8 @@ both ends; (3) the bonds of a complete quartet are read on the four-strand vacuu
   (`half_le_increment`, `increment_eq_half_iff`).
 - At the classical bulk share ½ this is exactly the equation of the cell term, 2w₄ = (4 + 2w)b (`cell_term`).
 
-So the size of the cell term is not a separate choice once (1) and (2) are taken. What is left is rule (3), a yes or no:
+So, with the bulk share ½, the size of the cell term is not a separate choice. The bulk share is part of this: rules (1)
+and (2) give an open bond the share 2/[2]², which is ½ only at q² = 1. At another q they give the cell 1 − 2/[2]² per bond. What is left is rule (3), a yes or no:
 which bonds are read closed.
 
 ## The readout is unique, and the closing rule is independent
