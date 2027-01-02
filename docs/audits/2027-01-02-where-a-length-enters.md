@@ -174,3 +174,27 @@ The owner asked, in order: "add edge length. shoudl be ther ein electrical netwo
 - **P5. Equality of two conductances.** If no page gives it, it may be written only as an added axiom. The formula is written for every `q` and committed before any number. Every normalisation that the formula depends on is listed. If two normalisations are possible, both are written, and neither is picked.
 - **P6. Comparison.** Once, at the end, and only for a formula with no free choice left. Otherwise none.
 - **P7. Sources.** Each statement says whether it comes from a page, from Lean here, by hand, or from the literature.
+
+## 10. Is the conductance a property of `L`? Formulas first, no number
+
+Two conductances carry the same name.
+
+| | Ordinary conductance `K` | Braiding conductance |
+|---|---|---|
+| What it is | the coefficient of the photon's own term, `(K/4) F²` | how much `L` turns when it goes round `L` |
+| Sign and loss | stores energy | a turn of current against voltage, stores and loses nothing |
+| Belongs to | the vacuum round `L` | `L` itself |
+
+Write the double crossing of two unit charges as `exp(2c ln q)`, as in the [notes on the duration of a meeting](https://github.com/litlfred/qou/pull/22896). That note has `α = 1/(4πK)` and `K = 1/(8π f c ln q)`.
+
+**If equality were added as an axiom** ("the conductance of the vacuum is the braiding conductance of `L`"), a formula follows. But the braiding of a flat charged theory gives two conductances, not one. In the flat theory with level `k`, a full turn of two unit charges has the phase `2π/k`. At real `q` the exponent is real and not a phase, so only its size `2c ln q` can be used. This is an analogy, and a third choice.
+
+- **Form A, the coefficient of the line's field.** `k = 2π/(2c ln q) = π/(c ln q)` and the conductance is `k/2π`. So `K = 1/(2c ln q)`, `f = 1/(4π)` and `α = c ln q/(2π)`.
+- **Form B, the answer to an outer field.** The conductance is `1/(2πk)`. So `K = c ln q/(2π²)` and `α = π/(2c ln q)`.
+
+A and B are exchanged by `K → 1/(4π²K)`. Form A goes to 0 for `q → 1`, and form B grows without limit. By P5 both are written and neither is picked.
+
+**Checks fixed now, before they are run** (exact fractions, one generic example each, script `computations/probes/network_edge_lengths/regluing.py`):
+- C1. Energy of a potential with values at the corners, linear on each tetrahedron. Expected: putting a new point into a tetrahedron and eliminating it changes nothing. Two tetrahedra against three: expected to differ.
+- C2. The same for a field on the edges, in four dimensions, with the energy volume times `F²`. Expected: a new point in a 4-simplex changes nothing. Three against three: expected to differ.
+- Any other result is reported as found.
