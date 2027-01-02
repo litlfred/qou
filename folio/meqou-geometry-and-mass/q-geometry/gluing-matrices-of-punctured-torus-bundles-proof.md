@@ -1,4 +1,4 @@
-All three parts become short after one change: add $B$ to $A$. Put $A' = A + B$. Its rows are
+The first three parts become short after one change: add $B$ to $A$. Put $A' = A + B$. Its rows are
 $$
   A'_0 = -4e_a, \qquad A'_1 = -2e_{a-1} - 2e_a, \qquad A'_2 = -2e_0, \qquad A'_{m+2} = -2e_m \quad (1 \le m \le a - 2),
 $$
@@ -43,4 +43,25 @@ and $\gamma_j < M$. Since $A = A' - B$, the equations in (c) are $A'\alpha = B\g
 $$
   -2\gamma_0 + \gamma_1 + \gamma_a = 4(a - 2)^2 - 2(a - 4)^2 - 2a^2 = -16 = -2\alpha_0 .
 $$
-In rows $1$ and $0$ the right sides are $\gamma_0 + \gamma_{a-2} - 4\gamma_a$ and $2\gamma_0 - 4\gamma_a$. These are equal, because $\gamma_{a-2} = \gamma_0$. Their value is $64a^2 + 80 - 4(a - 2)^2 - 120a^2 - 160 = -4(15a^2 - 4a + 24)$, which is $-4\alpha_a$, the left side in both rows. $\square$
+In rows $1$ and $0$ the right sides are $\gamma_0 + \gamma_{a-2} - 4\gamma_a$ and $2\gamma_0 - 4\gamma_a$. These are equal, because $\gamma_{a-2} = \gamma_0$. Their value is $64a^2 + 80 - 4(a - 2)^2 - 120a^2 - 160 = -4(15a^2 - 4a + 24)$, which is $-4\alpha_a$, the left side in both rows.
+
+*(d)* Let $a \ge 2$. Write $F^\times$ additively, with $e_j$ for $z_j$ and $g_j$ for $(1 - z_j)/z_j$. Then $z_j\wedge(1 - z_j) = e_j\wedge g_j$, because $e_j\wedge e_j = 0$. Since $A = A' - B$, the equations are $\sum_jB_{kj}\,g_j = -\sum_jA'_{kj}\,e_j$. The rows of $A'$ are simple, and this gives
+$$
+\begin{aligned}
+  4e_a &= 2g_0 - 2g_{a-1} - 2g_a, & 2e_{a-1} + 2e_a &= g_0 + g_{a-2} - 2g_{a-1} - 2g_a, \\
+  2e_0 &= g_1 + g_a - 2g_0, & 2e_m &= g_{m-1} + g_{m+1} - 2g_m \quad (1 \le m \le a - 2).
+\end{aligned}
+$$
+The first equation determines $2e_a$ up to an element of order two. Put $t = 2e_a - g_0 + g_{a-1} + g_a$. Then $2t = 0$, and
+$$
+  2e_a = g_0 - g_{a-1} - g_a + t, \qquad 2e_{a-1} = g_{a-2} - g_{a-1} - g_a - t .
+$$
+So every $2e_j$ is a combination of the $g_i$, up to $\pm t$. The matrix of these combinations is symmetric: $g_i$ occurs in $2e_j$ as often as $g_j$ in $2e_i$, namely once for $|i - j| = 1$ with $i, j \le a - 1$ and for $\{i,j\} = \{0, a\}$, and $-1$ times for $\{i,j\} = \{a - 1, a\}$. Hence the terms $g_i\wedge g_j$ cancel in pairs, and
+$$
+  2\sum_je_j\wedge g_j = t\wedge g_a - t\wedge g_{a-1} = t\wedge(g_a - g_{a-1}) .
+$$
+It remains to see that $g_a - g_{a-1}$ is twice some element $h$. Then the right side is $2t\wedge h = 0$. The left sides of the four kinds of equations are divisible by two. So, modulo doubles,
+$$
+  g_0 \equiv g_{a-2}, \qquad g_1 \equiv g_a, \qquad g_{m-1} \equiv g_{m+1} \quad (1 \le m \le a - 2).
+$$
+By the last of these, $g_0, \dots, g_{a-1}$ depend only on the parity of the index. If $a$ is even, $g_{a-1} \equiv g_1 \equiv g_a$. If $a$ is odd, $g_{a-1} \equiv g_0 \equiv g_{a-2} \equiv g_1 \equiv g_a$. So $2\sum_j[z_j]$ is in the kernel of $\delta$. $\square$

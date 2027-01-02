@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",
     "papers/meqou-geometry-and-mass/blocks/def-q-energy",
-    "papers/meqou-annexes/blocks/conj-classical-limit-stpart",
+    "papers/meqou-annexes/blocks/prop-classical-limit-stpart",
+    "papers/meqou-annexes/blocks/rem-classical-limit-functor-question",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
   ],
   "tags": [

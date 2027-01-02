@@ -7,7 +7,7 @@ import Mathlib.Data.Rat.Defs
 /-!
 # QOU.Molecular — the shell state space as a self-square (residual conjecture)
 
-Carries `conj:shell-space-is-self-square`: the one modelling step that the
+Carries `def:shell-space-is-self-square`: the one modelling step that the
 `2n²` shell-capacity derivation still rests on.
 
 ## What is exact and what is conjectural
@@ -67,7 +67,7 @@ theorem pow_mul_pow_unit (q qi : R) (hq : q * qi = 1) (m : ℕ) :
     `V ⊗ V` of the `n`-dimensional `SU(2)_q` irrep decomposes into the sub-shell
     irreps of `q`-dimensions `[1]_q, [3]_q, …, [2n-1]_q`.
 
-    This is the **exact** leg of `conj:shell-space-is-self-square`.  It is new
+    This is the **exact** leg of `def:shell-space-is-self-square`.  It is new
     relative to `QOU.Molecular.orbital_n_squared`, which proves only the `q = 1`
     integer specialisation `∑_{ℓ<n} (2ℓ+1) = n²`; the `q`-deformed identity was
     previously only checked symbolically for `n = 1…8` in
@@ -86,7 +86,7 @@ theorem qCG_self_square (q qi : R) (hq : q * qi = 1) (n : ℕ) :
       rw [eq, eqi, pow_succ, pow_succ]
       linear_combination ((q ^ k - qi ^ k) ^ 2) * hq
 
-/-- **The conjecture** (`conj:shell-space-is-self-square`), axiomatised as a
+/-- **The conjecture** (`def:shell-space-is-self-square`), axiomatised as a
     content-bearing class per AGENTS.md §3b.
 
     `shellDim n` is the unnormalised `q`-dimension of the *physical* orbital

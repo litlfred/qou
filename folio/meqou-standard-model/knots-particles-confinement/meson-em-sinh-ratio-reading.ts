@@ -3,9 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "meqou-foundations:prop:meson-em-sinh-closed-form",
   label: "rem:meson-em-sinh-ratio-reading",
-  title: "The meson mass ratio and its electromagnetic factor",
+  title: "The meson mass ratio and its addend (a reading)",
   tags: ["meson","alpha-em","empirical-comparison","interpretation"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 22:29:26Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMR7L46aBuEi7nemsizgpaBY), option \"Yes, both changes\": the addend is a reading with no derivation, not an electromagnetic shift (prop:chiral-mass-laws-content item 4, Lean addend_eq, share_gt_core, addend_neg_of_dashen). No number changes." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): is framework-derived and Lean-proved;" },
     {
       kind: "refined-framing",

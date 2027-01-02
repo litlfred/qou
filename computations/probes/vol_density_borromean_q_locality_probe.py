@@ -46,6 +46,12 @@ production compute). Per `local/production-vs-exploratory-discipline`.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -222,16 +228,16 @@ def main() -> None:
     witness = run_probe()
 
     # Pretty-print key results
-    print(f"linking_weight(q_0)  = {float(mpf(witness['results']['linking_weight_at_q0'])):.10f}")
-    print(f"λ_p_codata(q_0)      = {float(mpf(witness['results']['lambda_p_codata_at_q0'])):.10f}")
-    print(f"gap at q_0           = {float(mpf(witness['results']['gap_ppm_at_q0'])):.1f} ppm")
-    print(f"m_p_pred             = {float(mpf(witness['results']['m_p_pred_MeV'])):.4f} MeV")
-    print(f"m_p_codata           = {float(mpf(witness['results']['m_p_codata_MeV'])):.4f} MeV")
-    print(f"relative error       = {float(mpf(witness['results']['relative_error_pct'])):+.3f}%")
+    print(f"linking_weight(q_0)  = {_df(mpf(witness['results']['linking_weight_at_q0'])):.10f}")
+    print(f"λ_p_codata(q_0)      = {_df(mpf(witness['results']['lambda_p_codata_at_q0'])):.10f}")
+    print(f"gap at q_0           = {_df(mpf(witness['results']['gap_ppm_at_q0'])):.1f} ppm")
+    print(f"m_p_pred             = {_df(mpf(witness['results']['m_p_pred_MeV'])):.4f} MeV")
+    print(f"m_p_codata           = {_df(mpf(witness['results']['m_p_codata_MeV'])):.4f} MeV")
+    print(f"relative error       = {_df(mpf(witness['results']['relative_error_pct'])):+.3f}%")
     print("---")
     for r in witness['results']['slopes_by_delta']:
         verdict = "PASS" if r['pass_q_locality'] else "FAIL"
-        print(f"δ = {float(mpf(r['delta'])):.4f}: slope = {float(mpf(r['slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
+        print(f"δ = {_df(mpf(r['delta'])):.4f}: slope = {_df(mpf(r['slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
     print("---")
     print(f"Verdict: {witness['verdict']['interpretation']}")
 

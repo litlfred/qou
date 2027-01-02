@@ -61,7 +61,7 @@ def certified_sigma_cut(R, target, lo, hi, dps):
     decreasing in sigma (Gaussian smoothing of a positive-definite kernel), and every comparison is
     decided on arb balls, so each retained bracket provably contains the root. Cuts until the bracket
     is below 10^-dps; no floating-point root finder is involved. Returns the bracket midpoint (mpf)."""
-    with ctx.workprec(int(dps * 3.33) + 64):
+    with ctx.workprec((dps * 333) // 100 + 64):
         Rb, tb = _ball(R), _ball(target)
         lo_b, hi_b = _ball(lo), _ball(hi)
         if not (bool(_ball_of_selfenergy(Rb, lo_b) > tb) and bool(_ball_of_selfenergy(Rb, hi_b) < tb)):

@@ -57,6 +57,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSumNonneg
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
+import QOU.Core.AngleLine
 
 namespace QOU.Knot.FiveTwoVolumeChord
 
@@ -72,16 +73,11 @@ private noncomputable def u : ℝ := a₁ - π / 3
 private noncomputable def v : ℝ := a₂ - π / 3
 private noncomputable def w : ℝ := a₃ - π / 3
 
-private theorem hsum3 : π / 3 + π / 3 + π / 3 = π := by ring
-
-private theorem htan : u + v + w = 0 := by
-  have := fiveTwoTet.angle_sum
-  unfold u v w a₁ a₂ a₃
-  linarith
-
 private theorem hne : ¬(u = 0 ∧ v = 0) := by
   rintro ⟨hu, hv⟩
-  have hw : w = 0 := by have := htan; linarith
+  have htan : u + v + w = 0 :=
+    QOU.Core.AngleLine.dir_sum (by ring) fiveTwoTet.angle_sum
+  have hw : w = 0 := by linarith
   have h3 : a₃ = π / 3 := by unfold w at hw; linarith
   have hlt : fiveTwoTet.angle₃ < π / 4 := by
     rw [← zz_arg_eq_angle₃]; exact zz_arg_lt_pi_div_four
@@ -89,21 +85,6 @@ private theorem hne : ¬(u = 0 ∧ v = 0) := by
   unfold a₃ at h3
   linarith
 
-
-/-! ### Domain membership at the two chord endpoints -/
-
-private theorem h0mem :
-    (0:ℝ) ∈ QOU.Knot.Rivin.tetLineDomain (π / 3) (π / 3) (π / 3) u v w := by
-  have := Real.pi_pos
-  refine ⟨by simp; linarith, by simp; linarith, by simp; linarith⟩
-
-/-- **`3 ∈ tetLineDomain` IS the `2π/9` theorem.**  `π/3 + 3(aᵢ − π/3) > 0`
-unfolds to `3aᵢ > 2π/3`, i.e. `aᵢ > 2π/9`. -/
-private theorem h3mem :
-    (3:ℝ) ∈ QOU.Knot.Rivin.tetLineDomain (π / 3) (π / 3) (π / 3) u v w := by
-  obtain ⟨g1, g2, g3⟩ := all_angles_gt_two_pi_div_nine
-  unfold QOU.Knot.Rivin.tetLineDomain u v w a₁ a₂ a₃
-  refine ⟨by linarith, by linarith, by linarith⟩
 
 /-! ### The three evaluations -/
 
@@ -127,9 +108,9 @@ private theorem f3nonneg :
     0 ≤ QOU.Knot.Rivin.tetVolLine (π / 3) (π / 3) (π / 3) u v w 3 := by
   obtain ⟨g1, g2, g3⟩ := all_angles_gt_two_pi_div_nine
   have hs := fiveTwoTet.angle_sum
-  have e : ∀ x : ℝ, π / 3 + 3 * (x - π / 3) = 3 * x - 2 * π / 3 := by intro x; ring
   unfold QOU.Knot.Rivin.tetVolLine u v w a₁ a₂ a₃
-  rw [e, e, e]
+  rw [QOU.Core.AngleLine.three_eval, QOU.Core.AngleLine.three_eval,
+    QOU.Core.AngleLine.three_eval]
   exact QOU.Archimedean.LobMonotonicity.lob_sum_nonneg
     (by linarith) (by linarith) (by linarith) (by linarith)
 
@@ -142,8 +123,14 @@ theorem VOL_4_1_lt_VOL_5_2 :
     QOU.Knot.FigureEightVolume.VOL_4_1 < VOL_5_2 := by
   have hconc := QOU.Knot.Rivin.strictConcaveOn_tetVolLine
     (α := π / 3) (β := π / 3) (γ := π / 3) (u := u) (v := v) (w := w)
-    hsum3 htan hne
-  have hchord := hconc.2 h0mem h3mem (by norm_num)
+    (by ring) (QOU.Core.AngleLine.dir_sum (by ring) fiveTwoTet.angle_sum) hne
+  -- the chord endpoints: `s = 0` is the regular triple; `s = 3` is the `2π/9` theorem
+  obtain ⟨g1, g2, g3⟩ := all_angles_gt_two_pi_div_nine
+  have hchord := hconc.2
+    (QOU.Core.AngleLine.zero_mem (by positivity))
+    (QOU.Core.AngleLine.three_mem (t := π / 3) (a₁ := a₁) (a₂ := a₂) (a₃ := a₃)
+      (by unfold a₁; linarith) (by unfold a₂; linarith) (by unfold a₃; linarith))
+    (by norm_num)
     (by norm_num : (0:ℝ) < 2 / 3) (by norm_num : (0:ℝ) < 1 / 3) (by norm_num)
   have he : (2 / 3 : ℝ) • (0:ℝ) + (1 / 3 : ℝ) • (3:ℝ) = 1 := by norm_num
   rw [he, f0] at hchord

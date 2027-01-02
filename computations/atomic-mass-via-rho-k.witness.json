@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:32.236830+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-01T23:07:48.356356+00:00",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "durationMs": 0,
   "computation": "atomic-mass-via-rho-k",
   "scriptFile": "atomic_mass_via_rho_k.py",
-  "scriptHash": "8152c2235215",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "9cb159b13c6d",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -144,11 +144,11 @@
     "upstream_witness_hashes": [
       {
         "path": "atomic-tr-m-mpfr-50dps-proton.witness.json",
-        "sha256": "8998562d7fc2a6ca75130798c75627819fc11a17d1e8b5cfbf160df63190d764",
-        "size_bytes": 8546,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:47:19.436915+00:00"
+        "sha256": "b255a35036a31b37a4075566086bc7dfda70f6b3a2cdb0b34ebf238a0178170a",
+        "size_bytes": 8531,
+        "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "computedAt": "2026-12-16T11:53:06.004054+00:00"
       },
       {
         "path": "atomic-tr-m-helium4-canonical.witness.json",
@@ -168,11 +168,11 @@
       },
       {
         "path": "a-K-via-lp-dual-hecke-basis.witness.json",
-        "sha256": "7a02421e5b19eb0bc81a87fe144f43c39364e0cb350b9ab6cbc82989016b9959",
-        "size_bytes": 17843,
-        "commitSha": "791b6c9c21ee3e68f2b9616eefe34d1c46d30339",
-        "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
-        "computedAt": "2026-09-07T10:14:07.631923+00:00"
+        "sha256": "574c9f93e59e0eb612e00fe5e1814f308b8bb706c03f8a128f45b7a100ad25c4",
+        "size_bytes": 19834,
+        "commitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
+        "scriptCommitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
+        "computedAt": "2026-12-23T15:59:41.614524+00:00"
       }
     ]
   },

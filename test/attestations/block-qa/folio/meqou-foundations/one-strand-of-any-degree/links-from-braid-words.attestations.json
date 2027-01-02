@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/links-from-braid-words",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/links-from-braid-words"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cc76a3a566fc",
+          "ts": "16fdeac849ad",
+          "lean": "2a84056d3bbf",
+          "lean_statement": "0ff5f001b427"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e29cc9e107c6db0c551f9f4b333c66be3aa7968",
+        "evidence": "Compared by the author of the page, not by an independent reviewer, 2027-01-01. The crossings and values in the proof agree with figureEight, fiveTwo, whitehead and their points; classes, factors 2, 6, 4 and units 6, 35, 10 agree with links_from_braid_words. That the region lists come from the braid words is a script, stated as such."
+      },
+      {
+        "field_hash": {
+          "md": "34966275d6d7",
+          "ts": "7f2396c7986a",
+          "lean": "2a84056d3bbf",
+          "lean_statement": "0ff5f001b427"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
+        "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Regions, values, classes, signs, factors 2, 6, 4 and units 6, 35, 10 agree with links_from_braid_words; region lists rederived from the braids, pairs and coefficients compared with the certificates."
+      }
+    ]
+  }
+}

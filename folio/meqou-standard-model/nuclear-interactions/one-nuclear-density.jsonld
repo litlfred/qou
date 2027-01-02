@@ -15,7 +15,7 @@
   "title": "One nuclear density for the Coulomb term, the shell term and the Pauli ladder",
   "uses": [
     "papers/meqou-standard-model/blocks/def-site-packed-charge",
-    "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
+    "papers/meqou-standard-model/blocks/def-pauli-ladder-fermi-spacing"
   ],
   "cites": [
     "references/krappe-nix-sierk1979",

@@ -56,7 +56,7 @@ export default proposition({
         "this obstruction. The obstruction says non-abelianness is not among the " +
         "slots; it does not by itself pick which slot is Cartan. That selection " +
         "remains the open EWGroupAssignment input (the (W³,B)→(Z,γ) Weinberg " +
-        "mixing data, conj:weinberg-angle-categorical). What IS now sharper: the " +
+        "mixing data, rem:weinberg-angle-categorical). What IS now sharper: the " +
         "Cartan/root split is a property of the LINKING (bracket-carrying) data, " +
         "not of the individual far-commuting slots — consistent with the prior " +
         "which_slot_is_W_free result that no single-slot topological invariant " +

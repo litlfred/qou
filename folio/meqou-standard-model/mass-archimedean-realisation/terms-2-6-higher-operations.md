@@ -1,4 +1,4 @@
-*This conjecture proposes the following readings for Terms 2 and 6 of the unified knot mass formula:*
+*This remark records a reading, not a derived statement.* It proposes the following readings for Terms 2 and 6 of the unified knot mass formula:
 
 1. *(Term 2 as an infinite Wedderburn sum)* The Cauchy kernel $\Phi_q(z)$ is read as the $k \to \infty$ limit of the level-$k$ Jones--Wenzl trace, paralleling the cyclotomic expansion of Habiro's unified quantum invariant.
 2. *(Term 6 as a root-of-unity residue sum)* Term 6 is written formally as the cyclotomic residue sum:

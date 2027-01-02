@@ -1,6 +1,6 @@
 The pieces of the symmetry term fit together as one picture, with a clear line between what is proved, what is a reading, and what is open.
 
-**The picture.** Fold the nucleons in layers. A full layer is a closed shell of the tetrahedral fold (4, 16, 40, 80, 140 sites). Protons and neutrons fill their own ladders. Making the nucleus lopsided by $T$ moves $T$ nucleons up the ladder of one species and $T$ down the other, and the energy cost is the second difference of the ladder energy. The [Pauli-ladder conjecture](#meqou-standard-model:conj:pauli-ladder-fermi-spacing) is this picture with the Fermi-gas spacing.
+**The picture.** Fold the nucleons in layers. A full layer is a closed shell of the tetrahedral fold (4, 16, 40, 80, 140 sites). Protons and neutrons fill their own ladders. Making the nucleus lopsided by $T$ moves $T$ nucleons up the ladder of one species and $T$ down the other, and the energy cost is the second difference of the ladder energy. The [Pauli-ladder conjecture](#meqou-standard-model:def:pauli-ladder-fermi-spacing) is this picture with the Fermi-gas spacing.
 
 **What is proved** (over a generic ring or field, with no measured value):
 

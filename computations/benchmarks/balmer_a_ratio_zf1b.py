@@ -15,7 +15,21 @@ from __future__ import annotations
 import json
 import sys
 from fractions import Fraction as F
-from math import comb, factorial
+def factorial(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for _i in range(1, k + 1):
+        r = r * (n - k + _i) // _i
+    return r
 from pathlib import Path
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 

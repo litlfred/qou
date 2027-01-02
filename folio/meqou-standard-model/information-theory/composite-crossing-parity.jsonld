@@ -5,25 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+  "@id": "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:composite-crossing-parity",
-  "kind": "conjecture",
-  "title": "Sublimation from shell-filling representation theory",
+  "label": "prop:composite-crossing-parity",
+  "kind": "proposition",
+  "title": "The composite crossing number has the parity of the atomic number",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-borromean-quark",
-    "papers/meqou-standard-model/blocks/rem-noble-gas-characterization"
+    "papers/meqou-standard-model/blocks/def-borromean-quark"
   ],
   "tags": [
-    "sublimation",
-    "shell-structure",
-    "young-diagram",
-    "hecke-representation",
-    "phase-transition",
-    "magic-numbers"
+    "crossing-parity",
+    "crossing-number",
+    "composite-atom"
   ],
   "leanRef": "qou:QOU.Information.crossing_parity_eq_Z",
   "text": "composite-crossing-parity.md",

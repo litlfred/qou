@@ -30,7 +30,7 @@ try:
 except ImportError:
     plt = None
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: proxy Gram matrix and matplotlib sweep plot
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -165,7 +165,7 @@ def gram_matrix(q: mp.mpf) -> np.ndarray:
     coupling, which makes the LP solvable and the active-set
     transitions structurally captured.
     """
-    return np.array([[float(v) for v in row] for row in gram_matrix_mp(q)],
+    return np.array([[float(v) for v in row] for row in gram_matrix_mp(q)],  # float64-ok: legacy float64 proxy helper
                     dtype=float)
 
 
@@ -220,20 +220,20 @@ def solve_lp_n3(q: mp.mpf, n_target: float = 1.0,
 
     res = solve_operator_selection_lp(
         t_str, G_str, mp.nstr(mp.mpf(n_target), 50),
-        M_bound=M, dual_tol=1e-7, backend="clarabel",
+        M_bound=M, dual_tol=1e-7, backend="clarabel",  # float64-ok: Clarabel float64 LP dual tolerance
     )
     if not res.feasible:
         return {"status": "failed: infeasible", "q": str(q)}
 
     out = {
-        "x_star": [float(v) for v in res.x_star],
-        "y0_star": float(res.y0_star),
-        "y_star": [float(v) for v in res.y_star],
+        "x_star": [float(v) for v in res.x_star],  # float64-ok: frozen witness JSON float field
+        "y0_star": float(res.y0_star),  # float64-ok: frozen witness JSON float field
+        "y_star": [float(v) for v in res.y_star],  # float64-ok: frozen witness JSON float field
         "active_set": list(res.active_set),
-        "primal_obj": float(res.primal_obj),
-        "dual_obj": float(res.dual_obj),
-        "duality_gap": float(res.duality_gap),
-        "t_values": [float(v) for v in t_mp],
+        "primal_obj": float(res.primal_obj),  # float64-ok: frozen witness JSON float field
+        "dual_obj": float(res.dual_obj),  # float64-ok: frozen witness JSON float field
+        "duality_gap": float(res.duality_gap),  # float64-ok: frozen witness JSON float field
+        "t_values": [float(v) for v in t_mp],  # float64-ok: frozen witness JSON float field
     }
     out.update(provenance(res))
     return out
@@ -258,7 +258,7 @@ def build_sweep() -> list[mp.mpf]:
 def main() -> None:
     print("Three-quark Borromean LP active-set sweep…", file=sys.stderr)
     qs = build_sweep()
-    qs_float = [float(q) for q in qs]
+    qs_float = [float(q) for q in qs]  # float64-ok: matplotlib x-axis coordinates
 
     rows: list[dict] = []
     for q in qs:
@@ -272,14 +272,14 @@ def main() -> None:
         prev = rows[i - 1].get("active_set", [])
         curr = rows[i].get("active_set", [])
         if prev != curr:
-            qb = float(rows[i - 1]["q"])
-            qa = float(rows[i]["q"])
+            qb = qs[i - 1]
+            qa = qs[i]
             brackets = []
-            if qb <= float(PHI) <= qa:
+            if qb <= PHI <= qa:
                 brackets.append("φ")
-            if qb <= float(DELTA_SILVER) <= qa:
+            if qb <= DELTA_SILVER <= qa:
                 brackets.append("δ_silver")
-            if qb <= float(DELTA_BRONZE) <= qa:
+            if qb <= DELTA_BRONZE <= qa:
                 brackets.append("δ_bronze")
             transitions.append({
                 "q_below": rows[i - 1]["q"],
@@ -299,11 +299,11 @@ def main() -> None:
         ax = axes[0]
         for i in range(6):
             ax.plot(qs_float, [r["t_values"][i] for r in rows],
-                    lw=1.3, label=BASIS_NAMES[i])
+                    lw=1.3, label=BASIS_NAMES[i])  # float64-ok: matplotlib plot style
         ax.set_ylabel(r"$t_i(q) = \mathrm{tr}_M(b_i)$")
         ax.set_title(r"Borromean n=3 LP cost coefficients: when do two $t_i$'s coincide?")
         ax.legend(loc="upper left", fontsize=9, ncol=2)
-        ax.grid(alpha=0.3)
+        ax.grid(alpha=0.3)  # float64-ok: matplotlib plot style
 
         # Panel 2: Frobenius shadow prices y_i*
         ax = axes[1]
@@ -315,7 +315,7 @@ def main() -> None:
         ax.set_ylabel(r"shadow price $y_i^*$")
         ax.set_title(r"Active set $\mathcal{A} = \{i : y_i^* > 0\}$ — transitions at metallic $\delta_n$?")
         ax.legend(loc="upper left", fontsize=9, ncol=2)
-        ax.grid(alpha=0.3)
+        ax.grid(alpha=0.3)  # float64-ok: matplotlib plot style
 
         for ax in axes:
             for q_special, name, color in [
@@ -324,7 +324,7 @@ def main() -> None:
                 (DELTA_SILVER, r"$\delta_2$", "silver"),
                 (DELTA_BRONZE, r"$\delta_3$", "peru"),
             ]:
-                ax.axvline(float(q_special), color=color, lw=1.2, ls=":", alpha=0.7)
+                ax.axvline(float(q_special), color=color, lw=1.2, ls=":", alpha=0.7)  # float64-ok: matplotlib plot coordinate/style
 
         plt.tight_layout()
         out_png = HERE / "three-quark-borromean-lp-sweep.png"
@@ -437,9 +437,10 @@ def main() -> None:
     print(f"Saved witness: {out_json}", file=sys.stderr)
 
     print(f"\nActive-set transitions found: {len(transitions)}")
+    from decimal import Decimal as _Dec
     for t in transitions[:12]:
-        qb = float(t["q_below"])
-        qa = float(t["q_above"])
+        qb = _Dec(mp.nstr(mp.mpf(t["q_below"]), 12))
+        qa = _Dec(mp.nstr(mp.mpf(t["q_above"]), 12))
         tag = ", ".join(t["metallic_brackets"]) if t["metallic_brackets"] else "interior"
         print(f"  q ∈ [{qb:.6f}, {qa:.6f}]: "
               f"{t['labels_below']} → {t['labels_above']}  [{tag}]")

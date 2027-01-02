@@ -1,3 +1,5 @@
+*This remark is a reading, not a result.* The equality $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is classical \cite{thurston1978}; the model-side statement that is proved is [the figure-eight row](#meqou-annexes:prop:b1-figure-8-row-theorem). What is read in here is the middle term below: that this number is *the* depth-2 grouplike value of the [depth correspondence](#conj:gb-depth-period-correspondence), which is a conjecture. The 50-digit computation checks the arithmetic of the classical equality; it does not test the reading.
+
 *The hyperbolic volume of the figure-8 knot $4_1$ embedded in
 Bring's genus-4 surface
 ([Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration))

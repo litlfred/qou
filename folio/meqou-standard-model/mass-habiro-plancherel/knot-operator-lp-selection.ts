@@ -13,7 +13,7 @@ export default proposition({
     "meqou-foundations:def:hecke-normal-form",
     "meqou-geometry-and-mass:prop:frobenius-gram-matrix",
     "def:demand-profile",
-    "meqou-geometry-and-mass:prop:torus-embeddable-complete",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "def:crossing-energy",
     "prop:operator-selection-lp",
   ],

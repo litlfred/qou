@@ -37,7 +37,7 @@ Both paths now agree to 50 dps, so the result no longer depends on
 whether SnapPy happens to be installed — which it previously did,
 at the first significant digit.
 
-Ref: [manuscript] conj:bring-hyperbolic-knot-bloch-decomposition
+Ref: [manuscript] `bring-hyperbolic-knot-bloch-decomposition` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
 Ref: [manuscript] tier-1-hyperbolic-3braid-pslq.witness.json (negative)
 """
 

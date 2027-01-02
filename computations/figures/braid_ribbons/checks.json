@@ -137,7 +137,7 @@
     },
     "dirac-twisted": {
       "block": "meqou-foundations:prop:module-connection-twist",
-      "source": "folio/meqou-foundations/quantum-universes/module-connection-twist.ts",
+      "source": "folio/meqou-foundations/dynamics-of-the-vacuum/module-connection-twist.ts",
       "words": []
     },
     "strands": {

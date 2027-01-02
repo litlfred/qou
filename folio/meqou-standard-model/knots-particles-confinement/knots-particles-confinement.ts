@@ -131,7 +131,8 @@ export default chapter({
         "linking-operations",
         "knot-particle-generation-table-data",
         "knot-operator-energy-consumers",
-        "orbital-fourier-decomposition",
+        "circle-modes-miss-atomic-shells",
+        "circle-modes-miss-atomic-shells-proof",
       ],
       subsections: [
         section({
@@ -285,8 +286,6 @@ export default chapter({
         "even-twist-action-convexity",
         "even-twist-action-convexity-proof",
         "even-twist-action-convexity-reading",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
         "force-carrier-bring-uniqueness-proof",
         "trace-fixing-symmetric-group-action",
