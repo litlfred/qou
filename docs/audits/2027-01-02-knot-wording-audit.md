@@ -158,6 +158,9 @@ These are wrong today, apart from the wording question:
 
 Pages that leave the book and the flavour pages belong to other sessions and should be taken out of each batch first.
 
+- The plans for pages that leave are in draft #22647, page by page. Pages already moved are in #22744, #22772 and #22789.
+- The list still contains planned pages that have not moved yet. 23 of its lines, 3 of them class a, are in `speculative-open-problems`, outside the main volumes.
+
 ## 8. Literature and earlier rulings
 
 - **A braid is strings with fixed ends, up to deformation:** Artin 1925, 1947 (`artin1925`, `artin1947`). Classical.
