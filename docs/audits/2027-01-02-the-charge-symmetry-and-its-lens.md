@@ -32,7 +32,7 @@ The text is left as committed. Its word "photon" means the charge symmetry.
    definition. Rule B of the earlier note had to assume both. What is left as input is the choice of the vacuum.
 3. **Observing by it is conjugation.** It changes no process, cuts no strand, and sees only the change of charge between what comes in and what goes out. To first order it
    is a commutator. This is the book's `def:observation` with a direction from outside the processes.
-4. **It is not the photon.** The photon is made of crossings, which are processes, and the two kinds of observation commute. What this says about the photon is that it is neutral.
+4. **It is not the photon.** The photon is made of crossings, which are processes, and the two kinds of observation commute. So the photon, like every braid, moves no charge. This does not give the photon the charge 0: the same holds for the word of the electron.
 5. **No coupling follows.** The rules give the charge and not the size of `s`.
 
 ## The charge symmetry of a general QOU
@@ -96,14 +96,15 @@ says how they are related.
 
 ## How the charge symmetry and the photon are related
 
-- **Neither is a part of the other.** The photon reorders strands: it is built from crossings. The charge symmetry relabels the states on the strands and keeps their order. So it is not the abelian part of the photon.
-- **One acts on the other, trivially.** Conjugating the photon by the charge symmetry gives the photon back. That is the statement that the photon is neutral. It holds for every process.
-- **What is missing** is the step that makes the photon the carrier of this symmetry, as in the usual theory. It is not in the corpus that I have read, and it is not shown here.
+- **Neither is a part of the other.** The photon reorders strands: it is built from crossings. The charge symmetry multiplies each state on the strands by a number and keeps their order. So it is not the abelian part of the photon.
+- **One acts on the other, trivially.** Conjugating the photon by the charge symmetry gives the photon back. This holds for every process, so it says only that a process moves no charge. It is not a proof that the photon is neutral: the electron is read as a word as well, `σ₀σ₁σ₀`, and is charged.
+- **What is missing first** is how the charge of a state belongs to a particle that is read as a word.
+- **What is missing second** is the step that makes the photon the carrier of this symmetry, as in the usual theory. It is not in the corpus that I have read, and it is not shown here.
 
 **Wording for the owner to compare, if a page should name both** (a remark after `def:photon`; proposed only):
 
 > *The photon and the charge.* The photon is a process: it is built from crossings of strands. The electric charge comes from a symmetry of the transcription, the one that fixes the vacuum and multiplies a state of charge $Q$ by
-> a power of one parameter. Such a symmetry commutes with every process, so conjugating the photon by it changes nothing: the photon is neutral. The two are different objects. That the photon carries the
+> a power of one parameter. Such a symmetry commutes with every process, so the photon, like every braid, moves no charge. This does not by itself give the photon the charge $0$: it holds for the word of the electron as well. The two are different objects. That the photon carries the
 > interaction between charges is not derived here.
 
 ## The charge symmetry and the clock
@@ -114,7 +115,7 @@ The clock of `def:categorical-time` is `n ↦ Tⁿ`, with the time operator `T_X
 |---|---|---|
 | Do they commute? | Yes. `T_X` is a process, and the charge symmetry leaves every process alone | Lean, `lens_process` |
 | Is the parameter `s` a turn of the clock? | No. A charge symmetry multiplies over composites. The clock does so only if the meeting of the two takes no time, and `L` meets itself by `u² ≠ 1`, also after `n` turns | Lean, `clock_tensor_iff`; for `n` turns by hand |
-| Is it a turn of the line around a state? | No. That turn does multiply over composites, but it moves the vacuum by a factor that is not 1, for every `n ≠ 0` | Lean, `line_turn_moves_vacuum` |
+| Is it a turn of the line around a state? | No. That turn does multiply over composites, but it moves the vacuum by a factor that is not 1, for every `n ≠ 0`, if no power of `u` but the zeroth is 1 | Lean, `line_turn_moves_vacuum` |
 | How do they compare on a state of line charge `c`? | The line's part of the clock is `u^(c²)`, if `L` itself turns by `u`; the charge symmetry is a power linear in the charge. The turn of the line is the cross term of the clock, `u^(2c)` | by hand |
 
 So the clock is quadratic in the charge and the charge symmetry is linear. Time adds the meetings; the charge does not see them.

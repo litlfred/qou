@@ -77,7 +77,7 @@ rule "product of the gears, and the next integer" is refuted as the source of 9 
 Is the charge the difference between the pair `V V*` and the pair `W W*`?
 
 - The neutral processes on `V + W` are `e_V` and `e_W`, by independence. The line charge is `3 e_V - 2 e_W`, or `e_V/2 - e_W/3`. So its line part is such a difference.
-- The combination with quantum trace 0 is `e_V/[2] - e_W/[3]`, with quantum norm `1/[2] + 1/[3]`. **It is not the line charge**, unless `[2] = 2`: the line charge has the quantum trace `-(2δ+1)(δ-2)` with `δ = [2]` (Lean, `line_trace`; the same number is
+- The combination with quantum trace 0 is `e_V/[2] - e_W/[3]`, with quantum norm `1/[2] + 1/[3]`. **It is not the line charge**, unless `[2] = 2` (`q` is real and positive here): the line charge has the quantum trace `-(2δ+1)(δ-2)` with `δ = [2]` (Lean, `line_trace`; the same number is
   on the page above).
 - The axioms decide between the two. The line is carried a whole number of times, and both determinants are neutral when the letters are counted plainly. So the electric charges are plain numbers and not quantum integers.
 - The exponent `3/2` uses no trace. It comes from the crossing's own form on weights, where each letter counts once. A quantum trace would enter only in the other premise, one action with one trace. There the quantum trace also mixes
@@ -95,7 +95,7 @@ The weight inside `V` must be added to get `Q`. It is no process, so no combinat
   - It grows with `q`, and the book's `1/(q[9][10])` falls with `q`. The page on the fine-structure data uses this: a stronger coupling at high energy means `q` nearer to 1. The classical rule would reverse that.
   - `q` is real, so a turn is a stretch and not a phase. The rule needs a rotation from real to imaginary time that the book does not supply for this step.
 
-So the two cannot hold together. Nothing here chooses between them, and no value is given.
+So they are different functions of `q` and run in opposite directions. They agree at one value of `q > 1` only, and nothing singles it out. Nothing here chooses between them, and no value is given.
 
 ## Against the tests
 
