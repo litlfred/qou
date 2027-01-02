@@ -1,4 +1,4 @@
-The $q$-deformed Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#meqou-foundations:ex:q-reeb-flow)) restricted to the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ ([Reeb on exceptional divisor](#rem:reeb-exceptional-divisor)) generates a discrete dynamical system. Its Julia set encodes the :refterm[photon]{#photon} diffraction envelope.
+The $q$-deformed Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#meqou-foundations:ex:q-reeb-flow)) restricted to the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ ([Reeb on exceptional divisor](#meqou-geometry-and-mass:rem:reeb-exceptional-divisor)) generates a discrete dynamical system. Its Julia set encodes the :refterm[photon]{#photon} diffraction envelope.
 
 **The iteration.**
 The :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$ drives the main-cardioid parameterization of the Mandelbrot set:

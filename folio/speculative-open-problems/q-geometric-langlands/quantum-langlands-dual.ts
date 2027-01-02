@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup",
-    "meqou-standard-model:prop:reverse-crystal-bar-image",
+    "meqou-geometry-and-mass:prop:reverse-crystal-bar-image",
   ],
   cites: [
     "macdonald1971",

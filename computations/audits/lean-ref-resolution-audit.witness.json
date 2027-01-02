@@ -7856,7 +7856,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/meqou-standard-model/knots-particles-confinement/hadron.lean",
-          "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.lean",
+          "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.lean",
           "folio/meqou-foundations/lifting-and-descent/localized-knot.lean"
         ],
         "grep_hit": true,
@@ -12369,7 +12369,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.ts",
+        "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.ts",
         "ref": "qou:QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
         "kind": "definition",
         "pkg": "qou",
@@ -12380,7 +12380,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean",
+          "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean",
           "folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/HqBiFiltration/BiFiltration.lean"
         ],
         "grep_hit": true,
@@ -16441,7 +16441,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.ts",
+        "path": "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.ts",
         "ref": "qou:QOU.BundleInitialConditions",
         "kind": "definition",
         "pkg": "qou",
@@ -16452,7 +16452,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.lean"
+          "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -16460,7 +16460,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts",
+        "path": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts",
         "ref": "qou:QOU.BundleIsotopyEquiv",
         "kind": "definition",
         "pkg": "qou",
@@ -16471,7 +16471,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.lean"
+          "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -16479,7 +16479,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/sorting-color-energy.ts",
+        "path": "folio/meqou-foundations/measurement-observation/sorting-color-energy.ts",
         "ref": "qou:QOU.BraidKnot.sorting_color_energy",
         "kind": "proposition",
         "pkg": "qou",
@@ -16498,7 +16498,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.ts",
+        "path": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.ts",
         "ref": "qou:QOU.ParticleState",
         "kind": "definition",
         "pkg": "qou",
@@ -16509,7 +16509,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.lean"
+          "folio/meqou-foundations/measurement-observation/torsion-knot-flow.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -18980,7 +18980,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.ts",
+        "path": "folio/meqou-foundations/measurement-observation/double-slit-q-phase.ts",
         "ref": "qou:QOU.Experimental.double_slit_q_phase",
         "kind": "definition",
         "pkg": "qou",
@@ -18991,7 +18991,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.lean"
+          "folio/meqou-foundations/measurement-observation/double-slit-q-phase.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -24903,7 +24903,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.ts",
         "ref": "qou:QOU.BraidKnot.c5_decomposition_via_quantum_two",
         "kind": "proposition",
         "pkg": "qou",
@@ -24914,7 +24914,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.lean"
+          "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -24999,7 +24999,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/graded-baer-star-Hq.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/graded-baer-star-Hq.ts",
         "ref": "qou:QOU.BraidKnot.GradedBaerStarHq",
         "kind": "conjecture",
         "pkg": "qou",
@@ -25037,7 +25037,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/joint-galois-braid-figure-8-verified.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified.ts",
         "ref": "qou:QOU.AlgebraicSubstrate.JointGaloisBraidFigure8.figure_8_joint_action",
         "kind": "conjecture",
         "pkg": "qou",
@@ -25056,7 +25056,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1.ts",
         "ref": "qou:QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1",
         "kind": "conjecture",
         "pkg": "qou",
@@ -25067,7 +25067,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.lean"
+          "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -25210,7 +25210,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/reverse-limit-q-to-infinity.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reverse-limit-q-to-infinity.ts",
         "ref": "qou:QOU.IwahoriHecke.TypeA.ReverseLimitQToInfinity",
         "kind": "conjecture",
         "pkg": "qou",
