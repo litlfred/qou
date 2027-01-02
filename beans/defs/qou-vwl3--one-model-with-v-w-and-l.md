@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T21:28:04Z
+updated_at: 2027-01-02T22:10:56Z
 parent: qou-x2v3
 ---
 
@@ -1673,3 +1673,5 @@ OWNER: "keep pushing on the wick rotation in q". Mine, computed to 20 digits, NO
 ## 2027-01-03, about 13:40 UTC by these headings, swarm manager #2
 
 OWNER: "keep pushing on the two clocks, 18 and 20 ticks". Mine, computed, NOT read: the two clocks are a VERNIER. Whole-number readings a/[m] + b/[n] over Z[q, 1/q] are exactly the multiples of [gcd]/([m][n]); for 9 and 10, [10] - q[9] = q^(-9), so the drop q^8/[9] - q^9/[10] = 1/(q[9][10]) is ONE mark of the vernier. Candidate meaning of "one quantum". LIMITS: fixed only up to sign and a power of q (extra q not fixed by this); any two coprime numbers do it (does not choose 9 and 10); needs "light reads whole-number differences" (charge as a whole number? page open); "smallest" means generator, not size. With session_01EucfRm6QEdDzqJjxFoTDu5. Scripts vernier.py (scratch).
+
+_2027-01-02T22:10:56Z_ — #23066 merged. Draft note circle-and-real-line (head f19a1e36e529, unchecked): the book turns q (categorical-wick-rotation); zeros on the circle fix [n] at real q; 9 and 10 are passes of a full turn; no quantum. On a row of neutral strands the last place is the most likely single change, share 1/(q[n][n+1]); reading a row so is on no page, and light changes no letter.
