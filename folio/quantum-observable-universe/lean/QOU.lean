@@ -2958,6 +2958,7 @@ import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
+import QOU.Audit.ReebSpectrumOrdering
 import QOU.Audit.SelectedChoiceCuts
 import QOU.Audit.KauffmanCoend
 import QOU.Audit.TwistedHeckeLattice
