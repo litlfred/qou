@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T01:06:51.238829+00:00",
-  "commitSha": "fcd77aeae157d80bf40973ac9a405d32293fad36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T16:28:50.274751+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "rank_sequence_equals_C4A",
@@ -52,7 +52,7 @@
   "computation": "b4-slater-antisymmetrizer-exchange-sign",
   "scriptFile": "b4_slater_antisymmetrizer_exchange_sign.py",
   "scriptHash": "f67627c2d5c5",
-  "scriptCommitSha": "abab238abc44e49605955c09dd7d1fe9dc37dd09",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,14 +60,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

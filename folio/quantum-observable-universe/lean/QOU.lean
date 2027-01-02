@@ -2958,6 +2958,7 @@ import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
+import QOU.Audit.ReebSpectrumOrdering
 import QOU.Audit.SelectedChoiceCuts
 import QOU.Audit.KauffmanCoend
 import QOU.Audit.TwistedHeckeLattice
@@ -3086,6 +3087,7 @@ import QOU.BraidsAndKnots.FigureEightReduction
 import QOU.BraidsAndKnots.FigureEightSelfDuality
 import QOU.BraidsAndKnots.FigureEightSymmetricOperator
 import QOU.BraidsAndKnots.FoldStokesCount
+import QOU.BraidsAndKnots.FoldMatterAntimatter
 import QOU.BraidsAndKnots.ForcedLinkNormalisationAlgebraic
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.BraidsAndKnots.FreeProductWords
@@ -7162,6 +7164,10 @@ import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
 import QOU.Electromagnetism.StartValue
+import QOU.StandardModel.LettersOfADatum
+import QOU.Observations.HydrogenLengthAndClock
+import QOU.Electromagnetism.NetworkScale
+import QOU.Electromagnetism.VacuumLoop
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

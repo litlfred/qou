@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:32.860009+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:28:20.976973+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "bring_orbit_sum_matches_functional_equation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 36,
   "computation": "bring-trilog-zeta5-depth-3",
   "scriptFile": "bring_trilog_zeta5_depth_3.py",
   "scriptHash": "a6508f8d7218",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,7 +51,7 @@
     "reproduce": "python3 -u computations/bring_trilog_zeta5_depth_3.py"
   },
   "description": "Depth-3 numerical witness for conj:bring-trilog-depth-3-witness — the depth-3 instance of the keystone conjecture conj:gb-depth-period-correspondence.  Computes Li_3 at the primitive 5th root of unity zeta_5 (Bring-natural input via S_5 symmetry of Bring's curve).  Real and imaginary parts both lie in weight-3 Goncharov period class P_3/P_2.  Cross-validated by the Bring-orbit sum identity sum_{k=1}^4 Li_3(zeta_5^k) = (5^{-2} - 1) * zeta(3), which agrees to better than 1e-45 at 50 dps.",
-  "timestamp": "2026-12-30T20:04:32.802413+00:00",
+  "timestamp": "2027-01-02T16:28:20.205599+00:00",
   "precision_decimal_digits": 70,
   "shape_parameter": {
     "form": "e^(2 pi i / 5)",
