@@ -23,4 +23,4 @@ $$
   \frac{1}{\alpha(M)} = \frac{77}{6\pi}\,\ln\frac{M}{\Lambda},
 $$
 
-where $\Lambda$ is the energy at which the force becomes strong. With $M = 8.25 \times 10^{15}\;\mathrm{GeV}$ and $\Lambda$ between $1$ and $5\;\mathrm{GeV}$ this gives $1/\alpha(M)$ between $143$ and $150$. Both energies are choices, and nothing here derives them.
+where $\Lambda$ is the energy at which the force becomes strong. Let $M = 8.25 \times 10^{15}\;\mathrm{GeV}$, an energy at which the three forces of the Standard Model are taken to meet. With $\Lambda$ between $1$ and $5\;\mathrm{GeV}$ this gives $1/\alpha(M)$ between $143$ and $150$. Both energies are choices. Nothing here derives them.
