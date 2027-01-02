@@ -1,8 +1,9 @@
 # Is the q-ILP's order of comparison derived? (2027-01-02)
 
 Bean qou-6ldx. Follows [the q-ILP with exchanges](2027-01-02-q-ilp-with-exchanges.md) and
-[the cost order and the bond split](2026-12-27-qilp-cost-order-bond-split.md). A note only: no definition, number or label
-changes. No measured value is used, and no order is preferred because it binds.
+[the cost order and the bond split](2026-12-27-qilp-cost-order-bond-split.md). Owner card tap 16:14:37Z,
+"Yes, say it and open": the page of the q-ILP now calls the order a choice, and the super-time remark is limited to states without
+exchange. The order and every number stay as they are. No measured value is used, and no order is preferred because it binds.
 
 `def:fixed-strand-q-ilp` compares the number of crossings, then the number of active pairs, then the action.
 
@@ -130,13 +131,12 @@ rows allow on A nucleons:
 - c counts exchanges that pass the rows at q = 1. That each is reached by a braid that also passes near q = 1, and with only c
   crossings, was not checked. Without that, nothing is claimed here for a price between 1 and 2.
 
-## 5. What a decision would look like
+## 5. What the paper now says
 
-Three consistent statements are possible, and the paper does not choose between them:
+Three consistent statements were possible:
 
 - (a) keep crossings first, and call it a choice on the page;
 - (b) one priced action, with the price as a named input;
 - (c) the trace alone.
 
-Recommended now: (a), since it changes no result, and the note under `prop:priced-least-action` and item 2 of the super-time
-remark could say that the price argument is for states without exchange. Each is a change to a page or a definition and needs the owner's tap.
+The owner chose (a), which changes no result. Either of the others would change the definition and needs the owner's tap.
