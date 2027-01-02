@@ -16,7 +16,7 @@ Owner card tap 2027-01-02 09:58:00Z (decision `cmsg_01CLiYvjTLE97k3bqmy2GDQMJp6J
 | `rem:lamb-higher-order-terms` | Was a conjecture. Published coefficients, cited. | unchanged |
 | `rem:bohr-radius-categorical` | Was a conjecture. The balance is `cor:bohr-model-physical-scale`. | none |
 
-No value on the accuracy page changes. `h_lamb_all_orders` stays Conditional, now on `conj:lamb-self-energy-real-state` alone.
+No value on the accuracy page changes. The count of choices rises from 50 to 51: reading the weak amplitude as the weight trace is a choice beside the energy scale of the split, so the three neutron rows now name both (`WTRACE` in `scripts/selected_choices.py`, owner rule 2027-01-01 19:56Z). `h_lamb_all_orders` stays Conditional, now on `conj:lamb-self-energy-real-state` alone.
 
 ## Literature
 
