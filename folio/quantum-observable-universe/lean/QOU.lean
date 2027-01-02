@@ -5910,6 +5910,7 @@ import QOU.Nuclear.FccPairGroundState
 import QOU.Nuclear.FoldedSecondMoment
 import QOU.Nuclear.LithiumSixGeometryEnergy
 import QOU.Nuclear.MirrorSplittingExchangeSkin
+import QOU.Nuclear.PolarBoundFree
 import QOU.Nuclear.PolarPlacementNeedsBound
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
