@@ -45,6 +45,7 @@ theorem volumeConjectureFor_fiveTwo {L : PolygonalLink ℝ (Fin 3 → ℝ)} (h :
       rfl)
     exact congrArg (braidLink 2) hw
   refine ⟨h1, h2.2 (volume_conjecture_fiveTwoBraid.2.congr fun N => ?_)⟩
-  rw [jonesGrowth, hb, colouredJonesR3_close, lib, MulEquiv.apply_symm_apply]
+  unfold jonesGrowth
+  rw [hb, colouredJonesR3_close, lib, MulEquiv.apply_symm_apply]
 
 end QOU.VolumeConjecture

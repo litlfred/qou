@@ -47,6 +47,7 @@ theorem volumeConjectureFor_figureEight {L : PolygonalLink ℝ (Fin 3 → ℝ)} 
       rfl)
     exact congrArg (braidLink 2) hw
   refine ⟨h1, h2.2 (volume_conjecture_figureEightBraid.congr fun N => ?_)⟩
-  rw [jonesGrowth, hb, colouredJonesR3_close, lib, MulEquiv.apply_symm_apply]
+  unfold jonesGrowth
+  rw [hb, colouredJonesR3_close, lib, MulEquiv.apply_symm_apply]
 
 end QOU.VolumeConjecture

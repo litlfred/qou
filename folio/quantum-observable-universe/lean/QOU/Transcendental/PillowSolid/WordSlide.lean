@@ -69,11 +69,9 @@ theorem exists_link_slide (w : Word n) {Ψ : Bool → ℝ → Pillowcase ℝ ≃
     (j := (0, 1)) (j' := (0, 1)) (k := w.cupSlope) (k' := w.cupSlope)
     (fun z z' => by
       have e : G (n + 1) (((n : ℝ) + 1) * 0) = Equiv.refl _ := G0 (n + 1) _ (.inl (mul_zero _).le)
-      dsimp only
       rw [e]; rfl)
     (fun z z' => by
       have e : G (n + 1) (((n : ℝ) + 1) * 1) = Equiv.refl _ := G0 (n + 1) _ (.inr (by push_cast; rw [mul_one]))
-      dsimp only
       rw [e]; rfl)
   refine ⟨⟨e, ce, ce'⟩, ?_⟩
   have key : ∀ (i : Fin (n + 1)) (t : ℝ), (i.val : ℝ) ≤ t → t ≤ i.val + 1 → ∀ z,

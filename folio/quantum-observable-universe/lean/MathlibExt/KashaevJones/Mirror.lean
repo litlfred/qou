@@ -53,7 +53,7 @@ theorem mirror_openInv {n : ℕ} (M : BraidGroup n →* BraidGroup n) (hM : ∀ 
           refine ⟨by rw [map_inv, map_inv, map_inv, ha.1], ?_⟩
           rw [map_inv, writhe_inv, writhe_inv, ha.2] }
     have htop : T = ⊤ := by
-      rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+      refine eq_top_iff.2 ((PresentedGroup.closure_range_of _).ge.trans ((Subgroup.closure_le _).2 ?_))
       rintro _ ⟨i, rfl⟩
       refine ⟨?_, ?_⟩
       · change S.mirror.rep n (σ i) = S.rep n (M (σ i))

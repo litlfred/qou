@@ -64,7 +64,7 @@ theorem bridge_space {L : ℝ} (hL : 1 ≤ L) (c : Bool) {k : ℤ × ℤ} (hk : 
         have := p h'
         refine div_lt_div₀ l (pow_le_pow_left₀ this.le (by linarith) 2) (h.1.trans l.le) (pow_pos this 2))
       (fun s h s' h' l => one_div_lt_one_div_of_lt (p h') (by linarith)) (by norm_num)
-    have e : (fun s : ℝ => s / (2 - s) ^ 2) 1 = 1 := by norm_num
+    have e : (1 : ℝ) / (2 - 1) ^ 2 = 1 := by norm_num
     rw [e] at this
     exact this
   have C1 : ∀ z z' : Pillowcase ℝ, ∀ s ∈ Icc (0 : ℝ) 1, ∀ s' ∈ Icc (0 : ℝ) 1, endMap c s z = endMap c s' z' ↔
@@ -197,7 +197,9 @@ theorem bridge_space {L : ℝ} (hL : 1 ≤ L) (c : Bool) {k : ℤ × ℤ} (hk : 
       have hs' : s / (L + 1) ≤ 1 := (div_le_one L1).2 (by linarith [hs.2])
       have h0 : 0 ≤ s / (L + 1) := div_nonneg hs.1 L1.le
       have e1 : (L + 1) * (1 - s / (L + 1)) = L + 1 - s := by rw [mul_sub, mul_one, mul_div_cancel₀ _ L1.ne']
-      refine ⟨⟨(z, 1 - s / (L + 1)), by dsimp only; linarith, by dsimp only; linarith⟩, ?_⟩
+      have m0 : 0 ≤ 1 - s / (L + 1) := by linarith
+      have m1 : 1 - s / (L + 1) ≤ 1 := by linarith
+      refine ⟨⟨(z, 1 - s / (L + 1)), m0, m1⟩, ?_⟩
       unfold bridgeSpace
       dsimp only
       rw [sub_sub_cancel, mul_div_cancel₀ _ L1.ne', e1]

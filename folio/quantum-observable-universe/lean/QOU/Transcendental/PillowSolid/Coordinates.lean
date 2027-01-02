@@ -40,7 +40,7 @@ noncomputable def pillowCoord : Pillowcase ℝ → ℝ × ℝ × ℝ :=
       unfold oddWave; rw [show π * (a + 2 * m) = π * a + m * (2 * π) by ring, sin_add_int_mul_two_pi]
     have o2 : ∀ a : ℝ, oddWave (-a) = -oddWave a := fun a => by
       unfold oddWave; rw [mul_neg, sin_neg, arcsin_neg]; ring
-    rintro x y ⟨m, n, ⟨h, h'⟩ | ⟨h, h'⟩⟩ <;> dsimp only <;> rw [h, h']
+    rintro x y ⟨m, n, ⟨h, h'⟩ | ⟨h, h'⟩⟩ <;> rw [h, h']
     · rw [e1, e1, o1, o1]
     · rw [e1, e1, o1, o1, e2, e2, o2, o2]
       unfold signedMin

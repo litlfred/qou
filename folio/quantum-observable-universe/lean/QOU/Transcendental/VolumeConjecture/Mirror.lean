@@ -55,7 +55,10 @@ theorem volumeConjectureFor_mirror (L : PolygonalLink ℝ (Fin 3 → ℝ)) (hL :
       rw [Units.val_inv_eq_inv_val]
       change (Complex.exp _)⁻¹ = (starRingEnd ℂ) (Complex.exp _)
       rw [← Complex.exp_neg, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
-    rw [jonesGrowth, jonesGrowth, colouredJonesR3_mirror (N + 1) _ hL hL', u, ← map_colouredJonesR3, RCLike.norm_conj]
+    unfold jonesGrowth
+    have m := map_colouredJonesR3 (N + 1) (quarterRoot (N + 1)) (starRingEnd ℂ) ⟨⟦L⟧, hL⟩
+    rw [colouredJonesR3_mirror (N + 1) _ hL hL', u]
+    exact congrArg (fun x : ℝ => 2 * Real.pi / ((N + 1 : ℕ) : ℝ) * Real.log x) ((congrArg norm m.symm).trans (RCLike.norm_conj _))
   refine ⟨V, J, forall_congr' fun v => imp_congr (V v) (tendsto_congr J)⟩
 
 end QOU.VolumeConjecture
