@@ -1,7 +1,17 @@
 # Exact cumulants of S=sum_i (sigma_i - z) under omega (U_q(sl2) product state), q rational. Fractions only.
 import sys
 from fractions import Fraction as F
-from math import comb
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 q=F(sys.argv[1]) if len(sys.argv)>1 else F(2)
 R={ (0,0):[(0,0,q)], (1,1):[(1,1,q)], (0,1):[(0,1,q-1/q),(1,0,F(1))], (1,0):[(0,1,F(1))] }
 # R acting: basis pair (a,b) -> list of (a',b',coef) ; Ř|01> = (q-q^-1)|01> + |10>, Ř|10>=|01>

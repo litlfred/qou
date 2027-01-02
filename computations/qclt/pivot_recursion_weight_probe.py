@@ -10,7 +10,12 @@ Integers only. usage: python3 pivot_recursion_weight_probe.py <rmax>
 """
 import itertools, sys
 from functools import lru_cache
-from math import factorial
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 
 
 def gapless(w):

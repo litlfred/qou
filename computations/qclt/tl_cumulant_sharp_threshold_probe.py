@@ -16,7 +16,17 @@ It prints the slope c_r and intercept d_r (kappa_r(S_n) = n c_r + d_r for n >= n
 usage: python3 tl_cumulant_sharp_threshold_probe.py <rmax>   (rmax = 12: ~1 s; 17: ~10 s)
 """
 import sys
-from math import comb
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 from fractions import Fraction as F
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from tl_cumulant_growth_probe import compose, identity, gen, closure_loops

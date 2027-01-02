@@ -34,7 +34,12 @@ mpf and the comparison is made here at 50 dps against a 1e-40 floor.
 
 """
 
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import sys
 from pathlib import Path
 
@@ -59,7 +64,7 @@ with mp.workdps(max(50, mp.mp.dps)):
 
 
     def dim(s):
-        d = math.factorial(sum(s))
+        d = _int_factorial(sum(s))
         for h in hooks(s).values():
             d //= h
         return d

@@ -42,7 +42,12 @@ Run: python3 computations/hecke/tw_gram_square_class_crosscheck.py
 from __future__ import annotations
 
 import sys
-from math import factorial
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 
 import sympy as sp
 

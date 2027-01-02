@@ -65,7 +65,18 @@ for q in [Fr(1),Fr(2),Fr(3,2)]:
         t,d=run(q,Fr(1),Fr(0),nu); print('q=',q,l,'trace',t,'det',d)
 # q0: the proton pin read as an exact rational from its decimal string; then exact Fractions,
 # with the square root taken by integer isqrt at 30 digits (display only).
-from math import isqrt
+
+def isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 from qou_substrate.constants import Q_50_DIGIT_STR
 q0=Fr(Q_50_DIGIT_STR)
 def dec(x, d=30):
