@@ -27,17 +27,17 @@ Each failure is counted as a choice. No condition is changed after the count.
 
 ## 2. Answer
 
-1. **The split 5 = 2 + 3 names the chain of eight.** Each of the 20 shortest curves of Bring's surface is an arrow a → b between two of the five letters. If only arrows between V and W are used, the longest chain has **eight** curves, so nine strands, and it is **unique** up to the symmetry of the split. By the rule F3, fixed before the count, this counts as naming.
-2. **Full exchange alone gives A8 or E8 on Bring's surface.** Every connected set of eight of these curves with full exchange is of type A8 or E8, also with loops in the network. Least action need not be asked for. These are the fibre surfaces of T(2,9) and T(3,5).
+1. **The split 5 = 2 + 3 names the chain of eight.** Each of the 20 shortest curves of Bring's surface is an arrow a → b between two of the five letters. If only arrows between V and W are used, the longest chain has **eight** curves, so nine strands, and it is **unique** up to the order of the letters inside V and inside W. Which of the 12 chains it is stays a choice for an operator. By the rule F3, fixed before the count, this counts as naming.
+2. **Full exchange alone gives A8 or E8 on Bring's surface.** Every connected set of eight of these curves with full exchange is of type A8 or E8, also with loops in the network, if the signs of the form are those of the roots of E8. With the rule as written in section 1, −1 for *each* meeting, least action does select: it leaves exactly the 3240 trees. The trees are the fibre surfaces of T(2,9) and T(3,5). A network with loops is another surface, with more holes.
 3. Neither is a derivation of the coupling. The book does not say that light follows these curves, and the product and the factor q stay open.
 
 | Rule | Result |
 |---|---|
-| F1, meeting rule in letters | found |
+| F1, meeting rule in letters | found; confirmed by the checker on a geometric model |
 | F3, the split names a chain | **holds**, for the kind "every arrow joins V and W" |
 | F5, two curves for each pair | mirror images of each other |
 | G1, the form is an action of the book | **fails** |
-| G2, no use of "tree" | **holds** |
+| G2, no use of "tree" | **holds**: with −1 for each meeting, "tree" is a result |
 | G3, list of networks | below |
 | G4, electrical resistance picks the same | **fails** |
 | G5, strands 2 and 3, and who belongs to whom | half |
@@ -48,7 +48,7 @@ Each failure is counted as a choice. No condition is changed after the count.
 
 Exact: `zigzag_letters.py` and `arrow_chains.py` in `computations/probes/ribbon_genus_four/`.
 
-*F1.* The curves are the 20 ordered pairs a → b. **Two curves meet when one arrow starts where the other ends**, and they are not reverse to each other: a → b meets b → c and c → a. Arrows with the same start, the same end, or no common letter do not meet. In terms of SU(5): the arrows are the roots e_a − e_b, and two curves meet exactly when the sum of their roots is a root (**Lean** `meets_iff_sum_root`).
+*F1.* The curves are the 20 ordered pairs a → b. **Two curves meet when one arrow starts where the other ends**, and they are not reverse to each other: a → b meets b → c and c → a. Arrows with the same start, the same end, or no common letter do not meet. (The letters alone do not decide this. The rule "same start or same end" also gives a symmetric graph of the same size, with 2280 chains of eight and 1920 of nine, by the checker's count. The surface itself decides.) In terms of SU(5): the arrows are the roots e_a − e_b, and two curves meet exactly when the sum of their roots is a root (**Lean** `meets_iff_sum_root`).
 
 *F5.* The mirror image of the surface turns every arrow round. So the two curves of a pair are mirror images, like a crossing and its inverse. "Over and under" is not more than a picture for this.
 
@@ -96,7 +96,9 @@ With fewest meetings: 11 families of A8 and 16 of E8 under S_5.
 
 *Why only these two.* Modulo 2 the 20 curves have the value 1 in the even quadratic form of Bring's surface that S_5 keeps. This form is the one of the lattice E8 modulo 2. There each vector of value 1 belongs to exactly one pair ± of roots. So **the 20 curves are 20 pairs of roots of E8**, and two curves meet exactly when the roots have the product ±1 (checked for all pairs). Now take eight curves that are connected and have full exchange. Their roots span a root lattice of rank 8 inside E8 that does not fall apart: A8, D8 or E8. The index is odd, because the determinant is odd modulo 2. D8 has index 2, A8 has index 3, E8 has index 1. So A8 or E8. (By hand, from the classification of root lattices.)
 
-So the positive form is a **consequence** on this surface. The manager's count of all trees (A8 and E8 out of 23) needs it as a condition, because there the curves are arbitrary.
+*Two meanings of "positive".* In the table a meeting that closes a loop may have the sign +1 or −1, as the roots of E8 have it. In this sense the positive form is a **consequence** on this surface. The rule G in section 1 says −1 for each meeting. In that sense it is a **condition**, and of the 45150 sets only the 3240 trees satisfy it, 1320 of A8 and 1920 of E8. Reason: a network with a loop contains a loop without shortcuts, and the sum of its curves has the value 2k − 2k = 0. So nobody has to ask for a tree: full exchange and least action together give it.
+
+The manager's count of all trees (A8 and E8 out of 23) needs it as a condition, because there the curves are arbitrary.
 
 *G1.* The categorical action of the book is a trace, and its degree counts crossings (`def:dequantised-action`). I found no page that uses the quadratic form 2, −1 as an action. The Seifert form is on a page (`prop:torus-knot-seifert-alexander`), but not as an action. So "least action means positive" is a reading. By the result above it is not needed here.
 
@@ -112,7 +114,7 @@ On the disc with nine points, q² = t is the phase of one turn round a point. In
 
 The charges of V and W are 3m and 2m with opposite signs. So an arrow between V and W carries 5m, and the volume forms Λ²V and Λ³W carry 6m. And 5 · 6 = 30.
 
-**This holds for all degrees.** In `strength-of-the-line`, item 1, V has degree d and charge em, W has degree e and charge −dm, and being bound to L means μ^(2de(d+e)m²) = q². The strand that connects V and W carries (d+e)m, and each volume form carries dem. Their product is de(d+e)m². So **one turn of the connecting strand round a volume form is exactly q²** (or its inverse), for all d and e: the turn is the left side of the book's own condition. In other words: V and W are bound to L exactly when this turn has the time q².
+**This holds for all degrees.** In `strength-of-the-line`, item 1, V has degree d and charge em, W has degree e and charge −dm, and being bound to L means μ^(2de(d+e)m²) = q². The strand that connects V and W carries (d+e)m, and each volume form carries dem. Their product is de(d+e)m². So **one turn of the connecting strand round a volume form is exactly q²** (or its inverse), for all d and e: the turn is the left side of the book's own condition. In other words: **if** V and W are bound to L, this turn has the time q². The converse holds for positive real numbers. In general it holds only up to roots of unity: in the Standard Model being bound means σ = μ^(5m²) with q = σ⁶, and the turn gives only the twelfth power of this.
 
 *Honest label:* I first looked for a product 30 among the charges, and then found the general formula on the page. Other pairs do not give it: 2·3 = 6, 5·5 = 25, 6·6 = 36, 5·2 = 10. To use it here, the strand that goes round would have to be the connecting strand, and the nine points would have to be volume forms. The first fits section 3, where the arrows join V and W. No page says the second. So the phase need not be a new datum, since the clock gives it. What sits at the nine points is open.
 
@@ -128,4 +130,4 @@ What does not change: the surface itself, the largest piece and not the chart, t
 
 ## 7. Limits
 
-Lean is about arrows and not about the surface. That the arrows are the curves, and the E8 statement, are exact computations. Cited from memory: the ADE list, root lattices, fibre surfaces of torus knots. The rules for networks were written after F1 to F5 were answered, and after the manager's count was known.
+Lean is about arrows and not about the surface. That the list of 24 chains has no repeats, and that the 12 chains are one orbit, are not stated in Lean. That the arrows are the curves, and the E8 statement, are exact computations. Cited from memory: the ADE list, root lattices, fibre surfaces of torus knots. The rules for networks were written after F1 to F5 were answered, and after the manager's count was known.

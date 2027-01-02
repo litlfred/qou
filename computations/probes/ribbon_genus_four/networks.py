@@ -61,7 +61,7 @@ def types(adj):
 
 name = {9: "A8", 4: "D8", 1: "E8"}
 if __name__ == "__main__":
-    perm = z.perm; seen = set(); tab = Counter(); full = Counter()
+    perm = z.perm; seen = set(); tab = Counter(); full = Counter(); literal = Counter()
     rep0 = {}
     for s in combinations(range(n), 8):
         if s in seen: continue
@@ -71,9 +71,12 @@ if __name__ == "__main__":
         if t is None: continue
         d = det([[I[a][b] for b in s] for a in s]); e = sum(map(len, adj))//2
         full[(d, )] += len(orb)
+        if d == 1 and positive_det([[2 if a == b else -int(b in adj[a]) for b in range(8)] for a in range(8)]):
+            literal[e] += len(orb)        # rule of section 1 word for word: -1 for EACH meeting
         if d == 1 and t:
             k = (e, "+".join(sorted(name.get(x, str(x)) for x in t))); tab[k] += len(orb); rep0.setdefault(k, []).append([lab[i] for i in s])
     print("connected sets of eight by determinant of the intersection form:", sorted(full.items()))
+    print("determinant 1 and positive with -1 for each meeting, by number of meetings:", dict(literal))
     for k, v in sorted(tab.items()):
         print("meetings", k[0], "type", k[1], "sets", v, "orbits", len(rep0[k]))
     # resistance of trees with unit resistors: sum over pairs
