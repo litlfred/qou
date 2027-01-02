@@ -2933,6 +2933,7 @@ import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
+import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
