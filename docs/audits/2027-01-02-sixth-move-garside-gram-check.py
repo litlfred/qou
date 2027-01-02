@@ -1,7 +1,7 @@
 """Check of the three expectations in rem:gram-weighted-qvalue, exact fractions, q = 1.1085.
 Run: python3 docs/audits/2027-01-02-sixth-move-garside-gram-check.py (a few minutes)."""
 from fractions import Fraction as F
-from itertools import permutations, product
+from itertools import product
 q=F(11085,10000); h=q-1/q; z=q**3/(q*q+1)
 def mul_s(x,i):  # right mult by sigma_i, dict perm->coef
     r={}
