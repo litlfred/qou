@@ -4727,6 +4727,7 @@ import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
+import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
