@@ -19,7 +19,7 @@ freely**. So the commuting operators form a free module, with the basis dual to 
   `x_b` over all words with `x_{b s_a} = S_a x_b` at every ascent. This is the universal property
   of the permutation modules of the Hecke algebra.
 * `blockVec`: the `q`-eigenvectors of the `T_a` inside the blocks of `u`.
-* `exists_commuting`, `coeffMap_surjective`: a commuting operator with prescribed entries.
+* `exists_commuting`, `entries_surjective`: a commuting operator with prescribed entries.
 * `qSchur_standard_basis` (`standardBasis`, `card_idx`): the basis, and the rank
   `C(d² + m, m + 1)`; `standardBasis_map`: it is compatible with every change of the ring.
 
@@ -31,7 +31,7 @@ No quantum integer has to be a unit, or even nonzero.
 
 namespace QOU.SchurWeyl.QSchurStandardBasis
 
-open QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QSchurUpperBound Matrix
+open QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QSchurUpperBound
 
 /-! ### Words and adjacent swaps -/
 
@@ -105,7 +105,6 @@ section Family
 
 variable {d m : ℕ} {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-open Classical in
 /-- The family over all words, built from the sorted words by the operators `S_a`. -/
 noncomputable def fam (S : Fin m → Module.End R M) (v : (Fin (m + 1) → Fin d) → M)
     (b : Fin (m + 1) → Fin d) : M :=
@@ -295,7 +294,6 @@ theorem swap_lt_iff (a : Fin m) {i j : Fin (m + 1)} (h1 : ¬ (i = a.castSucc ∧
 
 theorem asc_swapAt {u c : Fin (m + 1) → Fin d} {a : Fin m} (hu : u a.castSucc = u a.succ)
     (hc : c a.castSucc < c a.succ) : asc u c = asc u (swapAt a c) + 1 := by
-  classical
   set σ := Equiv.swap a.castSucc a.succ with hσ
   have hus : ∀ k, u (σ k) = u k := fun k => congrFun (swapAt_eq_self hu) k
   set B : Finset (Fin (m + 1) × Fin (m + 1)) := Finset.univ.filter fun x =>
@@ -331,7 +329,9 @@ theorem asc_swapAt {u c : Fin (m + 1) → Fin d} {a : Fin m} (hu : u a.castSucc 
   rw [swap_lt_iff a h1 h2]
   simp [h1]
 
-open Classical in
+instance (u c c' : Fin (m + 1) → Fin d) : Decidable (SameCells u c c') := by
+  unfold SameCells; infer_instance
+
 /-- The eigenvector: `q^{asc}` on the rearrangements of `c` inside the blocks of `u`. -/
 noncomputable def blockVec (q : R) (u c : Fin (m + 1) → Fin d) : (Fin (m + 1) → Fin d) → R :=
   fun c' => if SameCells u c c' then q ^ asc u c' else 0
@@ -368,7 +368,7 @@ theorem strandBraid_col_desc (q qi : R) (a : Fin m) {b : Fin (m + 1) → Fin d}
 /-- `T_a` on a vector, entry by entry. -/
 theorem strandBraid_mulVec (q qi : R) (a : Fin m) (f : (Fin (m + 1) → Fin d) → R)
     (c : Fin (m + 1) → Fin d) :
-    (strandBraid (d := d) q qi a *ᵥ f) c =
+    (strandBraid (d := d) q qi a).mulVecLin f c =
       if c a.succ < c a.castSucc then f (swapAt a c)
       else if c a.castSucc = c a.succ then q * f c
       else (q - qi) * f c + f (swapAt a c) := by
@@ -380,7 +380,8 @@ theorem strandBraid_mulVec (q qi : R) (a : Fin m) (f : (Fin (m + 1) → Fin d) �
     exact hT
   have hsum : ∀ b, strandBraid (d := d) q qi a c b * f b
       = f b * strandBraid (d := d) q qi a b c := fun b => by rw [hsym, mul_comm]
-  simp only [mulVec, dotProduct, hsum]
+  change ∑ b, strandBraid (d := d) q qi a c b * f b = _
+  simp only [hsum]
   split_ifs with h1 h2
   · simp [strandBraid_col_desc q qi a h1]
   · simp [strandBraid_col_eq q qi a h2, mul_comm]
@@ -391,12 +392,11 @@ theorem strandBraid_mulVec (q qi : R) (a : Fin m) (f : (Fin (m + 1) → Fin d) �
 
 theorem strandBraid_blockVec {q qi : R} (hqi : q * qi = 1) {u : Fin (m + 1) → Fin d}
     (c : Fin (m + 1) → Fin d) {a : Fin m} (hu : u a.castSucc = u a.succ) :
-    strandBraid (d := d) q qi a *ᵥ blockVec q u c = q • blockVec q u c := by
-  classical
+    (strandBraid (d := d) q qi a).mulVecLin (blockVec q u c) = q • blockVec q u c := by
   funext c'
   rw [strandBraid_mulVec, Pi.smul_apply, smul_eq_mul]
   unfold blockVec
-  rw [sameCells_swapAt hu]
+  simp only [sameCells_swapAt hu]
   by_cases hs : SameCells u c c'
   swap
   · simp [hs]
@@ -474,123 +474,204 @@ section Basis
 
 variable {d m : ℕ} {R : Type*} [CommRing R] {q qi : R}
 
-/-- The inverse braiding `T_a⁻¹ = T_a − (q − qi)`, as an operator. -/
-noncomputable def invBraid (d : ℕ) (q qi : R) (a : Fin m) :
-    Module.End R ((Fin (m + 1) → Fin d) → R) :=
-  (strandBraid (d := d) q qi a - algebraMap R _ (q - qi)).mulVecLin
+variable (d q qi) in
+/-- The crossing of the strands `a, a + 1`, as an operator on functions of words. -/
+noncomputable def crossing (a : Fin m) : Module.End R ((Fin (m + 1) → Fin d) → R) :=
+  (strandBraid (d := d) q qi a).mulVecLin
 
-theorem strandBraid_sq (hqi : q * qi = 1) (a : Fin m) :
-    strandBraid (d := d) q qi a * (strandBraid q qi a - algebraMap R _ (q - qi)) = 1 := by
-  obtain ⟨S, hS⟩ := (isUnit_braidAt (d := d) q qi (castSucc_ne_succ a) hqi).exists_right_inv
-  have h := braidAt_sub_inv (d := d) q qi (castSucc_ne_succ a) hqi hS
-  have h' : strandBraid (d := d) q qi a - algebraMap R _ (q - qi) = S := by
-    rw [← h]; exact sub_sub_cancel _ _
-  rw [h']; exact hS
+/-- The crossing, entry by entry. -/
+theorem crossing_apply (a : Fin m) (f : (Fin (m + 1) → Fin d) → R) (c : Fin (m + 1) → Fin d) :
+    crossing d q qi a f c =
+      if c a.succ < c a.castSucc then f (swapAt a c)
+      else if c a.castSucc = c a.succ then q * f c
+      else (q - qi) * f c + f (swapAt a c) := strandBraid_mulVec q qi a f c
+
+/-- The crossing on a basis vector. -/
+theorem crossing_single (a : Fin m) (b : Fin (m + 1) → Fin d) :
+    crossing d q qi a (Pi.single b 1) =
+      if b a.succ < b a.castSucc then Pi.single (swapAt a b) 1
+      else if b a.castSucc = b a.succ then q • Pi.single b 1
+      else Pi.single (swapAt a b) 1 + (q - qi) • Pi.single b 1 := by
+  have h0 : crossing d q qi a (Pi.single b 1) = fun c => strandBraid (d := d) q qi a c b := by
+    funext c
+    change ∑ b', strandBraid (d := d) q qi a c b' * (Pi.single b (1 : R) : _ → R) b' = _
+    simp [Pi.single_apply]
+  rw [h0]
+  funext c
+  split_ifs with h1 h2
+  · rw [strandBraid_col_desc q qi a h1, Pi.single_apply]
+  · rw [strandBraid_col_eq q qi a h2, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite,
+      mul_one, mul_zero]
+  · rw [strandBraid_col_asc q qi a (lt_of_le_of_ne (not_lt.1 h1) h2), Pi.add_apply, Pi.smul_apply,
+      Pi.single_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+
+variable (d q qi) in
+/-- The inverse crossing `T_a⁻¹ = T_a − (q − qi)`. -/
+noncomputable def invCrossing (a : Fin m) : Module.End R ((Fin (m + 1) → Fin d) → R) :=
+  crossing d q qi a - algebraMap R _ (q - qi)
+
+theorem crossing_quad (hqi : q * qi = 1) (a : Fin m) (f : (Fin (m + 1) → Fin d) → R) :
+    crossing d q qi a (crossing d q qi a f) = (q - qi) • crossing d q qi a f + f := by
+  funext c
+  rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul, crossing_apply a (crossing d q qi a f)]
+  rcases lt_trichotomy (c a.castSucc) (c a.succ) with h | h | h
+  · rw [ite_eq_right (not_lt.2 h.le), ite_eq_right h.ne, crossing_apply a f (swapAt a c),
+    swapAt_castSucc,
+      swapAt_succ, ite_eq_left h, swapAt_swapAt]
+  · rw [ite_eq_right (not_lt.2 h.le), ite_eq_left h, crossing_apply a f c,
+    ite_eq_right (not_lt.2 h.le), ite_eq_left h]
+    linear_combination f c * hqi
+  · rw [ite_eq_left h, crossing_apply a f (swapAt a c), crossing_apply a f c, swapAt_castSucc,
+      swapAt_succ, ite_eq_right (not_lt.2 h.le), ite_eq_right h.ne, ite_eq_left h, swapAt_swapAt]
+
+theorem crossing_mul_inv (hqi : q * qi = 1) (a : Fin m) :
+    crossing d q qi a * invCrossing d q qi a = 1 := by
+  refine LinearMap.ext fun f => ?_
+  rw [invCrossing, mul_sub, LinearMap.sub_apply, Module.End.mul_apply, Module.End.mul_apply,
+    Module.algebraMap_end_apply, map_smul, crossing_quad hqi, Module.End.one_apply]
+  abel
+
+theorem inv_mul_crossing (hqi : q * qi = 1) (a : Fin m) :
+    invCrossing d q qi a * crossing d q qi a = 1 := by
+  rw [← crossing_mul_inv (d := d) hqi a, invCrossing, sub_mul, mul_sub, Algebra.commutes]
+
+theorem crossing_comm {a a' : Fin m} (h : (a : ℕ) + 1 < a') :
+    crossing d q qi a * crossing d q qi a' = crossing d q qi a' * crossing d q qi a := by
+  have := braidAt_commute (d := d) q qi (castSucc_ne_succ a) (castSucc_ne_succ a')
+    (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega)
+    (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega)
+  have h2 := congrArg LinearMap.toMatrixAlgEquiv'.symm this
+  rw [map_mul, map_mul] at h2
+  exact h2
+
+theorem crossing_braid (hqi : q * qi = 1) {a a' : Fin m} (h : a'.castSucc = a.succ) :
+    crossing d q qi a * crossing d q qi a' * crossing d q qi a =
+      crossing d q qi a' * crossing d q qi a * crossing d q qi a' := by
+  have hv : (a' : ℕ) = a + 1 := by simpa [Fin.ext_iff] using h
+  have := braidAt_braid (d := d) q qi (i := a.castSucc) (j := a.succ) (k := a'.succ)
+    (castSucc_ne_succ a) (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega) hqi
+  rw [← h] at this
+  have e : braidAt (d := d) q qi a.castSucc a'.castSucc = strandBraid q qi a := by rw [h]; rfl
+  rw [e] at this
+  have h2 := congrArg LinearMap.toMatrixAlgEquiv'.symm this
+  rw [map_mul, map_mul, map_mul, map_mul] at h2
+  exact h2
 
 /-- **Columns extend to a commuting operator.** For vectors `v u`, one for each
 sorted word `u`, that are `q`-eigenvectors inside the blocks of `u`, there is an operator that
-commutes with every braiding and has the columns `v u`. -/
+commutes with every crossing and sends the basis vector of `u` to `v u`. -/
 theorem exists_commuting (hqi : q * qi = 1) (v : (Fin (m + 1) → Fin d) → (Fin (m + 1) → Fin d) → R)
     (hv : ∀ b, Monotone b → ∀ a : Fin m, b a.castSucc = b a.succ →
-      strandBraid (d := d) q qi a *ᵥ v b = q • v b) :
-    ∃ X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) R, CommutesAll q qi X ∧
-      ∀ b, Monotone b → ∀ c, X c b = v b c := by
-  set T := fun a : Fin m => strandBraid (d := d) q qi a with hT
-  set U := fun a : Fin m => T a - algebraMap R _ (q - qi) with hU
-  have hTU : ∀ a, T a * U a = 1 := strandBraid_sq hqi
-  have hUT : ∀ a, U a * T a = 1 := fun a => mul_eq_one_comm.1 (hTU a)
-  have hS : ∀ a x, invBraid d q qi a x = U a *ᵥ x := fun a x => rfl
-  have hcomm : ∀ a a' : Fin m, (a : ℕ) + 1 < a' → T a * T a' = T a' * T a := by
-    intro a a' h
-    refine braidAt_commute q qi (castSucc_ne_succ a) (castSucc_ne_succ a') ?_ ?_ ?_ ?_ <;>
-      simp [Fin.ext_iff] <;> omega
-  have hbraid : ∀ a a' : Fin m, a'.castSucc = a.succ → T a * T a' * T a = T a' * T a * T a' := by
-    intro a a' h
-    have hv : (a' : ℕ) = a + 1 := by simpa [Fin.ext_iff] using h
-    have := braidAt_braid (d := d) q qi (i := a.castSucc) (j := a.succ) (k := a'.succ)
-      (castSucc_ne_succ a) (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega) hqi
-    simpa only [hT, strandBraid, h] using this
+      crossing d q qi a (v b) = q • v b) :
+    ∃ X : Module.End R ((Fin (m + 1) → Fin d) → R),
+      (∀ a, X * crossing d q qi a = crossing d q qi a * X) ∧
+      ∀ b, Monotone b → X (Pi.single b 1) = v b := by
+  set T := fun a : Fin m => crossing d q qi a with hT
+  set U := fun a : Fin m => invCrossing d q qi a with hU
+  have hTU : ∀ a, T a * U a = 1 := crossing_mul_inv hqi
+  have hUT : ∀ a, U a * T a = 1 := inv_mul_crossing hqi
   have hUcomm : ∀ a a' : Fin m, (a : ℕ) + 1 < a' → U a * U a' = U a' * U a := by
     intro a a' h
-    have hc := hcomm a a' h
-    simp only [hU, sub_mul, mul_sub, hc]
+    have hc : T a * T a' = T a' * T a := crossing_comm h
+    change (T a - algebraMap R _ (q - qi)) * (T a' - algebraMap R _ (q - qi)) =
+      (T a' - algebraMap R _ (q - qi)) * (T a - algebraMap R _ (q - qi))
+    simp only [sub_mul, mul_sub, hc]
     rw [(Algebra.commutes (q - qi) (T a)), (Algebra.commutes (q - qi) (T a'))]
     abel
   have hUbraid : ∀ a a' : Fin m, a'.castSucc = a.succ → U a * U a' * U a = U a' * U a * U a' := by
     intro a a' h
+    have hb : T a * T a' * T a = T a' * T a * T a' := crossing_braid hqi h
     have e1 : (T a * T a' * T a) * (U a * U a' * U a) = 1 := by
       calc _ = T a * (T a' * (T a * U a) * U a') * U a := by simp only [mul_assoc]
         _ = 1 := by rw [hTU, mul_one, hTU, mul_one, hTU]
     have e2 : (U a' * U a * U a') * (T a' * T a * T a') = 1 := by
       calc _ = U a' * (U a * (U a' * T a') * T a) * T a' := by simp only [mul_assoc]
         _ = 1 := by rw [hUT, mul_one, hUT, mul_one, hUT]
-    rw [hbraid a a' h] at e1
+    rw [hb] at e1
     calc _ = (U a' * U a * U a') * (T a' * T a * T a') * (U a * U a' * U a) := by
           rw [e2, one_mul]
       _ = U a' * U a * U a' := by rw [mul_assoc (U a' * U a * U a'), e1, mul_one]
-  obtain ⟨x, hx1, hx2, hx3⟩ := exists_family (S := invBraid d q qi) (v := v) (p := qi)
-    (fun a a' h x => by
-      simp only [hS, mulVec_mulVec, hUcomm a a' h])
-    (fun a a' h x => by
-      simp only [hS, mulVec_mulVec, ← mul_assoc, hUbraid a a' h])
+  have hUTx : ∀ a y, U a (T a y) = y := fun a y => LinearMap.congr_fun (hUT a) y
+  have hTUx : ∀ a y, T a (U a y) = y := fun a y => LinearMap.congr_fun (hTU a) y
+  obtain ⟨x, hx1, hx2, hx3⟩ := exists_family (S := U) (v := v) (p := qi)
+    (fun a a' h x => LinearMap.congr_fun (hUcomm a a' h) x)
+    (fun a a' h x => LinearMap.congr_fun (hUbraid a a' h) x)
     (fun b hb a ha => by
-      have h1 := hv b hb a ha
-      have h2 : U a *ᵥ (T a *ᵥ v b) = v b := by rw [mulVec_mulVec, hUT, one_mulVec]
-      rw [hS]
-      have h3 : T a *ᵥ v b = q • v b := h1
-      rw [h3, mulVec_smul] at h2
-      calc U a *ᵥ v b = qi • (q • (U a *ᵥ v b)) := by rw [smul_smul, mul_comm qi, hqi, one_smul]
+      have h2 := hUTx a (v b)
+      have h3 : T a (v b) = q • v b := hv b hb a ha
+      rw [h3, map_smul] at h2
+      calc U a (v b) = qi • (q • (U a (v b))) := by rw [smul_smul, mul_comm qi, hqi, one_smul]
         _ = _ := by rw [h2])
-  have hTx : ∀ a y, T a *ᵥ (invBraid d q qi a y) = y := fun a y => by
-    rw [hS, mulVec_mulVec, hTU, one_mulVec]
-  have hT' : ∀ a y, T a *ᵥ y = invBraid d q qi a y + (q - qi) • y := fun a y => by
-    rw [hS]
-    simp only [hU, sub_mulVec, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec]
-    abel
-  refine ⟨Matrix.of fun c b => x b c, ?_, fun b hb c => by rw [of_apply, hx1 b hb]⟩
-  intro a
-  ext c b
-  have hr : ((strandBraid q qi a * Matrix.of fun c b => x b c : Matrix _ _ R)) c b =
-      (T a *ᵥ x b) c := rfl
-  rw [hr, Matrix.mul_apply]
-  simp only [of_apply]
-  rcases lt_trichotomy (b a.castSucc) (b a.succ) with h | h | h
-  · simp only [strandBraid_col_asc q qi a h, mul_add, mul_ite, mul_one, mul_zero,
-      Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [hx2 b a h, hT', Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_comm (q - qi)]
-  · simp only [strandBraid_col_eq q qi a h, mul_ite, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, ite_true]
-    have h1 := hTx a (x b)
-    rw [hx3 b a h, mulVec_smul] at h1
-    have h2 : T a *ᵥ x b = q • x b := by
-      calc _ = q • (qi • (T a *ᵥ x b)) := by rw [smul_smul, hqi, one_smul]
-        _ = _ := by rw [h1]
-    rw [h2, Pi.smul_apply, smul_eq_mul, mul_comm]
-  · simp only [strandBraid_col_desc q qi a h, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, ite_true]
-    have h1 := hx2 (swapAt a b) a (by simpa using h)
-    rw [swapAt_swapAt] at h1
-    rw [h1, hTx]
+  have hT' : ∀ a y, T a y = U a y + (q - qi) • y := fun a y => by
+    change T a y = (T a - algebraMap R _ (q - qi)) y + (q - qi) • y
+    rw [LinearMap.sub_apply, Module.algebraMap_end_apply, sub_add_cancel]
+  set X := (Pi.basisFun R (Fin (m + 1) → Fin d)).constr R x with hXdef
+  have hX : ∀ b, X (Pi.single b 1) = x b := fun b => by
+    have := (Pi.basisFun R (Fin (m + 1) → Fin d)).constr_basis R x b
+    rwa [Pi.basisFun_apply] at this
+  refine ⟨X, fun a => (Pi.basisFun R _).ext fun b => ?_, fun b hb => by rw [hX, hx1 b hb]⟩
+  rw [Pi.basisFun_apply, Module.End.mul_apply, Module.End.mul_apply, hX, crossing_single]
+  change _ = T a (x b)
+  split_ifs with h1 h2
+  · have h3 := hx2 (swapAt a b) a (by simpa using h1)
+    rw [swapAt_swapAt] at h3
+    rw [hX, h3, hTUx]
+  · have h3 := hTUx a (x b)
+    rw [hx3 b a h2, map_smul] at h3
+    rw [map_smul, hX]
+    calc q • x b = q • (qi • T a (x b)) := by rw [h3]
+      _ = _ := by rw [smul_smul, hqi, one_smul]
+  · rw [map_add, map_smul, hX, hX, hx2 b a (lt_of_le_of_ne (not_lt.1 h1) h2), hT']
 
-/-- **The coefficient map is surjective**: the entries at the pairs (sorted word, block-decreasing
-word) can be prescribed freely. -/
-theorem coeffMap_surjective (hqi : q * qi = 1) :
-    Function.Surjective (coeffMap d m q qi) := by
-  classical
+variable (d m q qi) in
+/-- The q-Schur algebra: the operators that commute with every crossing. -/
+noncomputable def commutant : Subalgebra R (Module.End R ((Fin (m + 1) → Fin d) → R)) :=
+  Subalgebra.centralizer R (Set.range (crossing (m := m) d q qi))
+
+theorem mem_commutant {X : Module.End R ((Fin (m + 1) → Fin d) → R)} :
+    X ∈ commutant d m q qi ↔ ∀ a, X * crossing d q qi a = crossing d q qi a * X := by
+  simp only [commutant, Subalgebra.mem_centralizer_iff, Set.forall_mem_range]
+  exact ⟨fun h a => (h a).symm, fun h a => (h a).symm⟩
+
+theorem toMatrix'_commutesAll {X : Module.End R ((Fin (m + 1) → Fin d) → R)}
+    (hX : ∀ a, X * crossing d q qi a = crossing d q qi a * X) :
+    CommutesAll q qi (LinearMap.toMatrix' X) := by
+  intro a
+  have e : LinearMap.toMatrix' (crossing d q qi a) = strandBraid (d := d) q qi a :=
+    LinearMap.toMatrix'_toLin' _
+  rw [← e, ← LinearMap.toMatrix'_mul, ← LinearMap.toMatrix'_mul, hX a]
+
+/-- The determining entries of an operator of the q-Schur algebra. -/
+noncomputable def entries : commutant d m q qi →ₗ[R] (Idx d m → R) where
+  toFun X p := X.1 (Pi.single p.1.1 1) p.1.2
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem entries_injective : Function.Injective (entries (d := d) (m := m) (q := q) (qi := qi)) := by
+  refine (injective_iff_map_eq_zero _).2 fun X hX => ?_
+  have h := eq_zero_of_coeffs (toMatrix'_commutesAll (mem_commutant.1 X.2)) fun u c hu hc => by
+    rw [LinearMap.toMatrix'_apply]
+    exact congrFun hX ⟨(u, c), hu, hc⟩
+  exact Subtype.ext (LinearMap.toMatrix'.injective (h.trans (map_zero _).symm))
+
+/-- **The entries at the pairs (sorted word, block-decreasing word) can be prescribed freely.** -/
+theorem entries_surjective (hqi : q * qi = 1) :
+    Function.Surjective (entries (d := d) (m := m) (q := q) (qi := qi)) := by
   intro f
   obtain ⟨X, hX, hv⟩ := exists_commuting (d := d) (m := m) hqi
     (fun u => ∑ p : Idx d m, if p.1.1 = u then f p • blockVec q u p.1.2 else 0) (by
       intro b hb a ha
-      rw [mulVec_sum, Finset.smul_sum]
+      rw [map_sum, Finset.smul_sum]
       refine Finset.sum_congr rfl fun p _ => ?_
       split_ifs
-      · rw [mulVec_smul, strandBraid_blockVec hqi _ ha, smul_comm]
-      · rw [mulVec_zero, smul_zero])
-  refine ⟨⟨X, hX⟩, ?_⟩
+      · rw [map_smul, crossing, strandBraid_blockVec hqi _ ha, smul_comm]
+      · rw [map_zero, smul_zero])
+  refine ⟨⟨X, mem_commutant.2 hX⟩, ?_⟩
   funext r
-  change X r.1.2 r.1.1 = f r
+  change X (Pi.single r.1.1 1) r.1.2 = f r
   rw [hv _ r.2.1, Finset.sum_apply, Finset.sum_eq_single r]
-  · rw [ite_eq_left rfl, Pi.smul_apply, blockVec_apply r.2.1 r.2.2 r.2.2, ite_eq_left rfl, smul_eq_mul,
+  · rw [ite_eq_left rfl, Pi.smul_apply, blockVec_apply r.2.1 r.2.2 r.2.2, ite_eq_left rfl,
+    smul_eq_mul,
       mul_one]
   · intro p _ hp
     split_ifs with h
@@ -600,20 +681,16 @@ theorem coeffMap_surjective (hqi : q * qi = 1) :
     · rfl
   · intro h; exact absurd (Finset.mem_univ r) h
 
-/-- The q-Schur algebra is the module of all functions of its determining entries. -/
-noncomputable def coeffEquiv (d m : ℕ) (hqi : q * qi = 1) :
-    qSchur (K := R) d m q qi ≃ₗ[R] (Idx d m → R) :=
-  LinearEquiv.ofBijective (coeffMap d m q qi) ⟨coeffMap_injective d m q qi, coeffMap_surjective hqi⟩
-
-/-- **The standard basis** of the operators that commute with every braiding. -/
+/-- **The standard basis** of the q-Schur algebra, dual to the determining entries. -/
 noncomputable def standardBasis (d m : ℕ) (hqi : q * qi = 1) :
-    Module.Basis (Idx d m) R (qSchur (K := R) d m q qi) :=
-  Module.Basis.ofEquivFun (coeffEquiv d m hqi)
+    Module.Basis (Idx d m) R (commutant d m q qi) :=
+  Module.Basis.ofEquivFun (LinearEquiv.ofBijective entries ⟨entries_injective,
+    entries_surjective hqi⟩)
 
-/-- The basis is dual to the determining entries. -/
 theorem standardBasis_entry [DecidableEq (Idx d m)] (hqi : q * qi = 1) (r s : Idx d m) :
-    (standardBasis d m hqi r : Matrix _ _ R) s.1.2 s.1.1 = if s = r then 1 else 0 := by
-  have h : coeffEquiv d m hqi (standardBasis d m hqi r) = Pi.single r 1 := by
+    (standardBasis d m hqi r).1 (Pi.single s.1.1 1) s.1.2 = if s = r then 1 else 0 := by
+  have h : (LinearEquiv.ofBijective entries ⟨entries_injective, entries_surjective hqi⟩)
+      (standardBasis d m hqi r) = Pi.single r 1 := by
     unfold standardBasis
     rw [Module.Basis.coe_ofEquivFun, LinearEquiv.apply_symm_apply]
   have h2 := congrFun h s
@@ -700,43 +777,59 @@ theorem card_idx (d m : ℕ) : Fintype.card (Idx d m) = (d * d + m).choose (m + 
   congr 1
 
 /-- **The q-Schur algebra over every commutative ring.** Let `q · qi = 1`. The operators on
-`V^{⊗(m+1)}`, `V = R^d`, that commute with every braiding form a free module. It has a basis
+`V^{⊗(m+1)}`, `V = R^d`, that commute with every crossing form a free module. It has a basis
 indexed by the pairs `(u, c)` of a weakly increasing word `u` and a word `c` that is weakly
-decreasing on the blocks of `u`; the element of `(u, c)` has the entry `1` at `(c, u)` and `0` at
-the other such pairs. There are `C(d² + m, m + 1)` of them. -/
+decreasing on the blocks of `u`. The element of `(u, c)` sends `e_u` to a vector with the
+coefficient `1` at `e_c`, and all other such coefficients are `0`. There are `C(d² + m, m + 1)`
+pairs. -/
 theorem qSchur_standard_basis (d m : ℕ) (hqi : q * qi = 1) :
-    (∃ B : Module.Basis (Idx d m) R (qSchur (K := R) d m q qi),
-      (∀ r, (B r : Matrix _ _ R) r.1.2 r.1.1 = 1) ∧
-      ∀ r s, s ≠ r → (B r : Matrix _ _ R) s.1.2 s.1.1 = 0) ∧
+    (∃ B : Module.Basis (Idx d m) R (commutant d m q qi),
+      (∀ r, (B r).1 (Pi.single r.1.1 1) r.1.2 = 1) ∧
+      ∀ r s, s ≠ r → (B r).1 (Pi.single s.1.1 1) s.1.2 = 0) ∧
       Fintype.card (Idx d m) = (d * d + m).choose (m + 1) := by
-  classical
+  haveI : DecidableEq (Idx d m) := by unfold Idx; infer_instance
   refine ⟨⟨standardBasis d m hqi, fun r => ?_, fun r s h => ?_⟩, card_idx d m⟩
   · rw [standardBasis_entry, ite_eq_left rfl]
   · rw [standardBasis_entry, ite_eq_right h]
 
-theorem finrank_qSchur_eq [Nontrivial R] (d m : ℕ) (hqi : q * qi = 1) :
-    Module.finrank R (qSchur (K := R) d m q qi) = (d * d + m).choose (m + 1) := by
+theorem finrank_commutant [Nontrivial R] (d m : ℕ) (hqi : q * qi = 1) :
+    Module.finrank R (commutant d m q qi) = (d * d + m).choose (m + 1) := by
   rw [Module.finrank_eq_card_basis (standardBasis d m hqi), card_idx]
 
-/-- **Change of the ring.** A ring map carries the standard basis to the standard basis. -/
+/-- **Change of the ring.** A ring map carries the entries of the standard basis to the entries of
+the standard basis. -/
 theorem standardBasis_map {R' : Type*} [CommRing R'] (f : R →+* R') (hqi : q * qi = 1)
-    (hqi' : f q * f qi = 1) (r : Idx d m) :
-    (standardBasis d m hqi r).1.map f = (standardBasis (R := R') d m hqi' r).1 := by
-  classical
-  have hT : ∀ a : Fin m, (strandBraid (d := d) q qi a).map f = strandBraid (f q) (f qi) a := by
+    (hqi' : f q * f qi = 1) (r : Idx d m) (b c : Fin (m + 1) → Fin d) :
+    f ((standardBasis d m hqi r).1 (Pi.single b 1) c) =
+      (standardBasis (R := R') d m hqi' r).1 (Pi.single b 1) c := by
+  haveI : DecidableEq (Idx d m) := by unfold Idx; infer_instance
+  set X := LinearMap.toMatrix' (standardBasis d m hqi r).1
+  set X' := LinearMap.toMatrix' (standardBasis (R := R') d m hqi' r).1
+  have hT : ∀ a : Fin m,
+    f.mapMatrix (strandBraid (d := d) q qi a) = strandBraid (f q) (f qi) a := by
     intro a; ext c b
-    rw [Matrix.map_apply, strandBraid_apply, strandBraid_apply, rCheckN_apply, rCheckN_apply]
+    rw [RingHom.mapMatrix_apply]
+    change f _ = _
+    rw [strandBraid_apply, strandBraid_apply, rCheckN_apply, rCheckN_apply]
     split_ifs <;> simp
-  have hmem : CommutesAll (f q) (f qi) ((standardBasis d m hqi r).1.map f) := by
+  have h1 : CommutesAll (f q) (f qi) (f.mapMatrix X) := by
     intro a
-    rw [← hT, ← Matrix.map_mul, ← Matrix.map_mul, (standardBasis d m hqi r).2 a]
-  have := coeffMap_injective d m (f q) (f qi) (a₁ := ⟨_, hmem⟩) (a₂ := standardBasis d m hqi' r) (by
-    funext s
-    change f ((standardBasis d m hqi r).1 s.1.2 s.1.1) =
-      (standardBasis (R := R') d m hqi' r).1 s.1.2 s.1.1
-    rw [standardBasis_entry, standardBasis_entry]
-    split_ifs <;> simp)
-  exact congrArg Subtype.val this
+    rw [← hT, ← map_mul, ← map_mul,
+      toMatrix'_commutesAll (mem_commutant.1 (standardBasis d m hqi r).2) a]
+  have h2 : CommutesAll (f q) (f qi) X' :=
+    toMatrix'_commutesAll (mem_commutant.1 (standardBasis (R := R') d m hqi' r).2)
+  have h3 : f.mapMatrix X - X' = 0 := eq_zero_of_coeffs (q := f q) (qi := f qi)
+    (fun a => by rw [sub_mul, mul_sub, h1 a, h2 a]) fun u c hu hc => by
+      change f (X c u) - X' c u = 0
+      have e1 := standardBasis_entry hqi r ⟨(u, c), hu, hc⟩
+      have e2 := standardBasis_entry (R := R') hqi' r ⟨(u, c), hu, hc⟩
+      simp only [X, X', LinearMap.toMatrix'_apply]
+      dsimp only at e1 e2
+      rw [e1, e2]
+      split_ifs <;> simp
+  have h4 := congrFun (congrFun (sub_eq_zero.1 h3) c) b
+  change f (X c b) = X' c b at h4
+  simpa only [X, X', LinearMap.toMatrix'_apply] using h4
 
 end Basis
 
