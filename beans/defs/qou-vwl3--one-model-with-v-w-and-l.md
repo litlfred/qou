@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T17:08:33Z
+updated_at: 2027-01-02T17:30:12Z
 parent: qou-x2v3
 ---
 
@@ -1040,3 +1040,5 @@ OWNER: "keep pushing on least action with full exchange, lean prove all". NEW, e
 
 CLOCK AND LIGHT, drafts for the owner's two choices: #22996 at da3cfa0db0, with the checker, no page changed. One clock belongs to the whole QOU (owner right). CORRECTION of the manager: strands that meet only by a phase can have separate numbers of turns too; a FORCE ties them. Bound to L and still bound after the turns gives one number (Lean). So in the Standard Model "one f" follows from bound plus that demand. New data: face weight read on the clock, f, direction; for light the category after the vacuum's choice and its crossing q^(3/4). No stated number moves. Does not fit by itself: N76 is another function of q; equal strengths at one edge against the edge of 0.7 fm and the running from M_U; alpha_s and alpha become tied, so one input becomes a test. pieces-phase-force "no axiom gives the strength lambda" is out of date since bound. Card after PASS.
 PAGES: #22985 at ab0eab1fc4, #22986 at 09c22d8c9b with the second reader; three additions beyond the cards told to the owner in chat (smallest genus and mirror image; decay shares formula as an assumption; paragraph on the crossing convention). Owner may write "show me".
+
+_2027-01-02T17:30:12Z_ — #22980 merged. New lot: draft texts for the owner's two choices (clock condition; light as the turning of the unbroken line) in draft PR #22996, no page changes. Lean OneClock: the clock is unique up to charges; a force ties the turns; strands still bound after the turns share one number. Waiting for the second reader, then the owner's card.
