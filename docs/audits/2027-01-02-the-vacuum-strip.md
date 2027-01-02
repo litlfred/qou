@@ -10,7 +10,7 @@ Questions: (1) is the strip's transverse conductance the same object as Z₀/2 i
 
 ## 1. Rules, fixed before the results are written
 
-*Known to me beforehand:* the manager's message; the whole of `prop:colour-ladder-massive-kenyon-chain` (items 1–8) and `rem:colour-tower-ladder`, read just now; the notation register's entry "the unknot is called the vacuum loop"; my own notes #23029 (§§3, 11: Z₀ = 2√(a·a_s), the cable q·K) and `2027-01-02-cup-cap-and-the-number-eight.md` §7 (no rule fixes the colour 8). While reading item 5 I noted, without computing anything else, that Kenyon's two weights cot θ and tan θ have product 1.
+*Known to me beforehand:* the manager's message; the whole of `prop:colour-ladder-massive-kenyon-chain` (items 1–8) and `rem:colour-tower-ladder`, read just now; the notation register's entry "the unknot is called the vacuum loop"; my own notes #23029 (§§3, 11: Z₀ = 2√(a·a_s), the cable q·K) and `2027-01-02-cup-cap-and-the-number-eight.md` §8 and `2027-01-02-fold-stokes-count.md` §7 (no rule fixes the colour 8). While reading item 5 I noted, without computing anything else, that Kenyon's two weights cot θ and tan θ have product 1.
 
 - **V1.** The strip and its weights are taken from item 5 of the page, the network of light from `2027-01-02-light-as-a-network-of-the-line.md` and #23029. "Same object" means: the same edges, the same two weights, the same constant. Agreement in picture only is stated as such.
 - **V2.** Any condition on q that a comparison would impose is stated as a condition and not solved (owner ruling 2026-08-02: nothing derives q).
@@ -55,7 +55,7 @@ So the strip's condition is a condition on the ratio. The strip leaves the produ
 - `rem:colour-tower-ladder`: the quantum dimensions Δ_k = [k + 1] (the Jones–Wenzl traces) satisfy [k + 2] = [2][k + 1] − [k]. Their ladder has shunt [2] − 2 and series 1. The notation register calls the unknot the vacuum loop. So [k + 1] is the value of a vacuum loop in the colour with k + 1 states.
 - On k sites the determinant of T is [k + 1], and the corner response [n]/[n + 1] is the ratio of the vacuum-loop values with n and n + 1 states (script, k ≤ 10).
 - So 9 and 10 are values of vacuum loops with 9 and 10 states, and 1/([9][10]) is the change of that ratio from 8 to 9 sites.
-- *No page says which colour the vacuum loop takes.* I read `rem:colour-tower-ladder`, `prop:colour-ladder-massive-kenyon-chain`, `vacuum-epsilon` (a reading about the loop's energy) and the notation register's entries. `2027-01-02-cup-cap-and-the-number-eight.md` §7 found that in the state sum every colour x is summed, with weight (−1)^x[x + 1], and that no rule fixes the colour 8. So **nine is put in by hand**. It comes from the chain of eight and nine curves (`2027-01-02-chain-response.md` §3, item 4, the genus-4 reading), not from the vacuum loop.
+- *No page says which colour the vacuum loop takes.* I read `rem:colour-tower-ladder`, `prop:colour-ladder-massive-kenyon-chain`, `vacuum-epsilon` (a reading about the loop's energy) and the notation register's entries. In the state sum of `prop:quantum-six-j-identities` every colour x is summed, with weight (−1)^x[x + 1] (`2027-01-02-fold-stokes-count.md` §7, `2027-01-02-ten-edges-of-two-joined-tetrahedra.md`), and no rule fixes the colour 8 (`2027-01-02-cup-cap-and-the-number-eight.md` §8; `fold-stokes-count` §7). So **nine is put in by hand**. It comes from the chain of eight and nine curves (`2027-01-02-chain-response.md` §3, item 4, the genus-4 reading), not from the vacuum loop.
 - One difference worth keeping: in the state sum the loops with 9 and 10 states carry the signs +[9] and −[10]. In the ladder both enter with the sign +.
 
 ## 5. Item 3: the box
@@ -131,8 +131,8 @@ The last one is also `FoldStokesCount.telescope_stokes` with 2k crossings.
 
 **In short.**
 1. **The sum is on a page, as a splitting and not as Hopf links.** `products-of-two-quantum-symmetric-powers` at N = 2 splits a row of n states times a row of n + 1 states into one part for each i = 0, …, n − 1, with 2n − 2i states. So [n][n+1] = [2] + [4] + … + [2n] is the value of two unlinked vacuum loops with n and n + 1 states, read part by part. Each part comes once, so the weight is 1, and the last colour, 2n states, is fixed by the two rows.
-2. **The Hopf reading gives the same number, not the same object.** The Hopf link of colours 2 and k has value [2k] (cited), which equals the value of the part with 2k states. But a Hopf link is not an unknot, and no page carries one to the other. Among outer colours 1, 2, 3 and 4 only 2 gives [n][n+1] (script).
-3. **The sum is the cable's det₈·det₉ by a page.** det_k of the cable is [k + 1], the vacuum loop with k + 1 states (`rem:colour-tower-ladder`). So det₈·det₉ = [9][10] is the value of two separate vacuum loops with 9 and 10 states. Disjoint loops are the tensor product, and the splitting page turns it into the sum. This is the same object by a page map, not only the same number.
+2. **The Hopf reading gives the same number, not the same object.** The Hopf link of colours 2 and k has value [2k] (cited), which equals the value of the part with 2k states. But a Hopf link is not an unknot, and no page carries one to the other. Only the outer colour 2 gives [n][n+1], for every colour a: the highest power of q in Σ_{k=1}^{n}[ak] is an − 1, and in [n][n+1] it is 2n − 1 (the checker's argument; script for a = 1..4).
+3. **The sum is the product of two loops; that product is the same number as the cable's det₈·det₉.** The splitting page is a map: two separate vacuum loops with 9 and 10 states (disjoint loops are the tensor product) go to the sum of the parts. So the sum *is* the product of the two loops. The step from the cable's determinant to a loop is not a map: `rem:colour-tower-ladder` says the loop values satisfy [k + 2] = [2][k + 1] − [k], and the determinants satisfy the same recurrence with the same start, so the values agree. By V7 that is the same number. The signs differ too: with the state-sum weights the two loops give +[9]·(−[10]) = −[9][10], while both determinants are positive. Missing: a page that makes the determinant of a network a loop.
 4. **Nine is put in by hand again.** The rows with 9 and 10 states (or the last colour n = 9 in the Hopf reading) come from no page.
 5. **The factor q is not in the sum.** It stays the direction of #23029 §11: the share measured in the forward weight.
 
@@ -145,15 +145,15 @@ The last one is also `FoldStokesCount.telescope_stokes` with 2k crossings.
 - *Splitting reading:* given by the page, once the two rows are given. The colours are then 2, 4, …, 2n states: one parity only.
 - *Hopf reading:* no page gives it.
   - The Kirby colour of `kirby-moves-chain-surgery` has weights [k] and lives at a root of unity. Its sum Σ[k][2k] is another number, 570 at q = 1 (script).
-  - In the state sum every colour x carries the weight (−1)^x[x + 1] (`2027-01-02-cup-cap-and-the-number-eight.md` §7).
+  - In the state sum every colour x carries the weight (−1)^x[x + 1] (`prop:quantum-six-j-identities`, reported in `2027-01-02-fold-stokes-count.md` §7).
   - The colours k = 1..n of the Hopf reading have both parities. Bound like strands give colours of one parity only: m strands of V carry m + 1, m − 1, … states. So the Hopf reading cannot come from a number of bound like strands, as the manager suspected.
   - The strip's ends (§5) give no sum over colours either.
 
-**(c) Same object as det₈·det₉.** Yes in the splitting reading, by the page map in item 3 of "In short". In the Hopf reading, only the same number.
+**(c) Same object as det₈·det₉.** No, only the same number, in both readings. The splitting is a page map from the product of two loops to the sum; but no page maps the determinant of the cable to a loop, and the signs differ (item 3 of "In short"). The splitting page needs every [m] to be a unit; the equality of values (`hopf_sum`) does not.
 
 **(d) The factor q.** Σ[2k] = [n][n+1] carries no q. The q of 1/(q[9][10]) is not explained by the sum. It remains the choice of which directed weight the share is measured in (#23029 §11 (2)).
 
-**The manager's matter count.** 6·[3][5] equals [9][10] only at q = 1, where both are 90; as functions of q they differ (script). I did not test the rest of that claim (the half steps).
+**The manager's matter count.** 6·[3][5] equals [9][10] only at q = 1, where both are 90; as functions of q they differ (script). The half-step form is in Lean on #22783 (`generation_line_one`: one generation is [3][5] at half steps); six of them are not [9][10] either, since the first coefficient of [9][10] is 1.
 
 **The choices, part two.**
 1. The two rows with 9 and 10 states: by hand.
@@ -165,7 +165,8 @@ No choice is made here, and nothing is compared with a measured value.
 |---|---|
 | [2] + [4] + … + [2n] = [n][n+1], every n; telescoping step | proved |
 | the sum is the splitting of n × (n + 1) states, weight 1, last colour 2n | cited (`products-of-two-quantum-symmetric-powers`), script |
-| the sum is det₈·det₉ of the cable as an object | by the page maps (loop values, tensor product, splitting) |
+| the sum is the product of two loops with 9 and 10 states | cited (splitting page; needs the [m] to be units) |
+| that product is det₈·det₉ of the cable | same number only (same recurrence); no page maps a determinant to a loop; signs differ in the state sum |
 | Hopf links of colour 2 give the same number | cited value [ab], script; not the same object |
 | colour 2 is V | cited (rank-2 fibre with Jimbo braiding); other candidates a reading |
 | a page gives weight 1 and a last colour for the Hopf reading | no: the Kirby colour has weights [k]; the state sum (−1)^x[x+1] |
