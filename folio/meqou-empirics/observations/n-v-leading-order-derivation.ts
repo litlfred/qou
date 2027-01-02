@@ -13,7 +13,7 @@ export default remark({
   ],
   defines: [],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Kind conjecture -> remark, offered on the owner card of 2027-01-02 \"Open one math PR that settles three observation conjectures?\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMN3T6FeLVHaTkdRXtFGg1Ey). The closed form reads the number N_v with two selected integers, and every prefactor has a depth that fits. No number changed. Verdicts: `docs/audits/2027-01-02-three-observation-conjectures.md`. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/observation-conjectures-2027-01-02/`." },
+    { kind: "status", date: "2027-01-02", body: "Kind conjecture -> remark, owner card tap 2027-01-02 09:58:06Z, option \"Yes, all three\", on the card \"Open one math PR that settles three observation conjectures?\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMN3T6FeLVHaTkdRXtFGg1Ey). The closed form reads the number N_v with two selected integers, and every prefactor has a depth that fits. No number changed. Verdicts: `docs/audits/2027-01-02-three-observation-conjectures.md`. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/observation-conjectures-2027-01-02/`." },
     {
       kind: "status",
       date: "2026-12-28",

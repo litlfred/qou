@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/rem-hadron-half-life-regimes",
     "papers/meqou-empirics/blocks/rem-n-v-leading-order-derivation",
-    "papers/meqou-empirics/blocks/conj-deuteron-counit-skein-binding",
+    "papers/meqou-empirics/blocks/def-deuteron-counit-skein-binding",
     "papers/meqou-empirics/blocks/rem-qvalue-observation"
   ],
   "tags": [

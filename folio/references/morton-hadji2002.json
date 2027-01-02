@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morton-hadji2002",
+  "type": "article-journal",
+  "title": "Homfly polynomials of generalized Hopf links",
+  "author": [
+    {
+      "family": "Morton",
+      "given": "Hugh R."
+    },
+    {
+      "family": "Hadji",
+      "given": "Richard J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "container-title": "Algebraic & Geometric Topology",
+  "volume": "2",
+  "page": "11-32",
+  "URL": "https://arxiv.org/abs/math/0106207",
+  "note": "arXiv:math/0106207."
+}
