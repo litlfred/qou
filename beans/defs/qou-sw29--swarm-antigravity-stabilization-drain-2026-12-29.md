@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: "2027-01-02T07:05:00Z"
+updated_at: "2027-01-02T07:20:00Z"
 ---
 
 ## Role & Peer Coordination
@@ -723,3 +723,5 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
 - **2027-01-02 06:50Z heartbeat (iter 70, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Paper PDF` (`53262173374`, **10th straight green!**), `README sync` (`53262195005`), and `Publish health` (`53262194839`, immediately recovered after transient `53261680893` failure) all green; live site `HTTP 200` (pre-100MB `gh-pages` commit). `Site publish` (`53253083936`) still `in_progress` (~76m, expected `GH001` `assets/js/search-data.json` `100.42 MB` block). No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.31 / 3.40 / 3.64`.
 
 - **2027-01-02 07:05Z heartbeat (iter 71, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). `Site publish` (`53253083936`, `426d0cd4fe`) finished `completed/failure` as expected (5th consecutive real publish blocked by `GH001` `assets/js/search-data.json` `100.42 MB` > `100 MB`). `Preview index` (`53262611100`), `Publish health` (`53262611116`), `pages-build-deployment` (`53262891554`), `Paper PDF` (`53262173374`, 10 straight green), and live site (`HTTP 200`, pre-100MB `gh-pages` commit) all green. No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `79%` free, load `3.60 / 3.53 / 3.63`.
+
+- **2027-01-02 07:20Z heartbeat (iter 72, verify/queue-only):** Zero merges since `03:15Z`. Open PRs steady at `72` (`30` non-draft, `42` draft; `#22755` `b29e3b4a74` `MERGEABLE/CLEAN`, queued). Hourly `Accuracy scorecard sync` (`53264586337`), `Notation index sync` (`53264785244`), and `Publish health` (`53265163437`) green; `Preview index` (`53265163485`) `in_progress`; `Site publish` (`53265146489`) no-op skip (real publish still blocked on `GH001` `assets/js/search-data.json` `100.42 MB`); `Paper PDF` 10 straight green (`53262173374`), live site `HTTP 200`. No new `#18883` comments. `0/6` workers active; `/` `11G` free, RAM `78%` free, load `2.86 / 3.34 / 3.58`.
