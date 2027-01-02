@@ -2958,6 +2958,7 @@ import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
+import QOU.Audit.ReebSpectrumOrdering
 import QOU.Audit.SelectedChoiceCuts
 import QOU.Audit.KauffmanCoend
 import QOU.Audit.TwistedHeckeLattice
@@ -3086,6 +3087,7 @@ import QOU.BraidsAndKnots.FigureEightReduction
 import QOU.BraidsAndKnots.FigureEightSelfDuality
 import QOU.BraidsAndKnots.FigureEightSymmetricOperator
 import QOU.BraidsAndKnots.FoldStokesCount
+import QOU.BraidsAndKnots.FoldMatterAntimatter
 import QOU.BraidsAndKnots.ForcedLinkNormalisationAlgebraic
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.BraidsAndKnots.FreeProductWords
@@ -5434,6 +5436,13 @@ import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonCover
 import QOU.MassTheory.GrushkoFolding
+import QOU.MassTheory.BridgeATensorPowerSector
+import QOU.Nuclear.StokesBridgeSign
+import QOU.Transcendental.MathlibExt.PolylogWeight
+import QOU.Transcendental.MathlibExt.PolylogWeightTwo
+import MathlibExt.CyclotomicDimensionOnePair
+import MathlibExt.WeightFiltration
+import MathlibExt.WeightFiltrationSecondStep
 import QOU.MassTheory.NuclearWordColourRank
 import QOU.MassTheory.NuclearWordMeridians
 import QOU.MassTheory.NuclearWordWirtinger
@@ -5827,6 +5836,7 @@ import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
 import QOU.Nuclear.ExchangeQILP
+import QOU.Nuclear.ExchangeOrderPrice
 import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
@@ -5909,6 +5919,7 @@ import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
 import QOU.Nuclear.ChargedCurrentChiralitySelection
+import QOU.Nuclear.ClosedShellPremiseFree
 import QOU.Nuclear.ClosureCurveShellProfile
 import QOU.Nuclear.ChiralHolonomyChargeSymmetry
 import QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness
@@ -7148,6 +7159,10 @@ import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
 import QOU.Electromagnetism.StartValue
+import QOU.StandardModel.LettersOfADatum
+import QOU.Observations.HydrogenLengthAndClock
+import QOU.Electromagnetism.NetworkScale
+import QOU.Electromagnetism.VacuumLoop
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

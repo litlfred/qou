@@ -258,6 +258,8 @@ export default chapter({
         "c-equals-bar-iff-all-1dim-proof",
         "type-b-fold-not-parity",
         "type-b-fold-not-parity-proof",
+        "fold-does-not-separate-antimatter",
+        "fold-does-not-separate-antimatter-proof",
         "frobenius-lepton-meson-bridge-interpretation",
         "hoefsmit-binding-amplitude-pion-reading",
         "meson-qcg-fusion-identity-mass-reading",
