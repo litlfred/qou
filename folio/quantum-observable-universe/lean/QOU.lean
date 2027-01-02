@@ -1769,6 +1769,10 @@ import MathlibExt.KeptPartner
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeIndex
+import MathlibExt.GearWithCarry
+import MathlibExt.LoopSpectrum
+import MathlibExt.JoinedSimplices
+import MathlibExt.PairMeetingScale
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
 import MathlibExt.ChargedMatter
@@ -18955,6 +18959,8 @@ import HeckeTemperleyLieb.BraidLiftingCompatibility
 import HeckeTemperleyLieb.HalfStepIdentities
 import HeckeTemperleyLieb.SignLineBar
 import HeckeTemperleyLieb.WeightReversal
+import HeckeTemperleyLieb.ProjectorWeightStep
+import HeckeTemperleyLieb.JonesWenzlChainCoefficient
 import MathlibExt.QuantumKoszul.TwistedBimodules
 import QOU.BraidsAndKnots.NsiKernelEveryItem
 import QOU.Confinement.BetaReceptivity
