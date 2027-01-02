@@ -121,6 +121,7 @@ export default chapter({
         "alpha-em-derivation-open-problems",
         "em-coupling-projection-table1-data",
         "em-coupling-projection-discussion",
+        "coupling-as-chain-response",
         "em-coupling-fixed-point",
         "em-coupling-fixed-point-proof",
         "alpha-em-form-b-c-pin-sensitivity-comparison",
