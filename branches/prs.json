@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:27:09Z",
- "generatedBy": "preview-index.yml run 53303630001",
+ "generatedAt": "2027-01-02T13:30:24Z",
+ "generatedBy": "preview-index.yml run 53303642492",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,23 @@
  },
  "prs": [
   {
+   "number": 22870,
+   "title": "Draft: bind V and W to the line L in S1",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e0caf28e159df0e7ba8d7dc6fe0291abc3d3571c",
+   "branch": "claude/strands-bound-to-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T13:27:31Z",
+   "createdAt": "2027-01-02T12:39:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
    "number": 22864,
    "title": "Draft text: a confined body seen from outside (proposition for the book)",
    "stage": "draft",
@@ -70,23 +87,6 @@
    "createdAt": "2027-01-02T12:14:28Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22870,
-   "title": "Draft: bind V and W to the line L in S1",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "8317dc9ba48f8f351352ef311b195a5d07a936e6",
-   "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T13:24:10Z",
-   "createdAt": "2027-01-02T12:39:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22865,
