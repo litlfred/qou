@@ -26,19 +26,19 @@ namespace MathlibExt.PeterWeylCounterexample
 has no central element of square zero except zero. -/
 theorem central_sq_zero {K : Type*} [CommRing K] [IsReduced K] {ι : Type*} (n : ι → ℕ)
     (x : ∀ i, Module.End K (Fin (n i) → K)) (hx : ∀ y, x * y = y * x) (h2 : x * x = 0) : x = 0 := by
-  have hc : ∀ i (T : Module.End K (Fin (n i) → K)), x i * T = T * x i := by
-    intro i T
-    let := Classical.decEq ι
-    have := congrFun (hx (Function.update 1 i T)) i
-    simpa using this
   funext i
   have hi : x i * x i = 0 := congrFun h2 i
   rcases isEmpty_or_nonempty (Fin (n i)) with he | ⟨⟨a⟩⟩
   · exact LinearMap.ext fun v => funext fun b => he.elim b
   · have hs : ∀ v, x i v = (x i (Pi.single a 1)) a • v := by
       intro v
-      have h1 := congrArg (fun S : Module.End K (Fin (n i) → K) => S (Pi.single a 1))
-        (hc i ((LinearMap.proj a : (Fin (n i) → K) →ₗ[K] K).smulRight v))
+      -- one family for all factors: the coordinate `a`, where there is one, times the vector `v`
+      let c : ℕ → K := fun m => if h : m < n i then v ⟨m, h⟩ else 0
+      have hcv : (fun m : Fin (n i) => c m) = v := funext fun m => by simp [c]
+      have h0 := congrFun (hx fun j => if h : (a : ℕ) < n j then
+        (LinearMap.proj ⟨a, h⟩ : (Fin (n j) → K) →ₗ[K] K).smulRight (fun m => c m) else 0) i
+      simp only [Pi.mul_apply, a.isLt, dite_true, hcv, Fin.eta] at h0
+      have h1 := congrArg (fun S : Module.End K (Fin (n i) → K) => S (Pi.single a 1)) h0
       simpa [Module.End.mul_apply] using h1
     have h3 : (x i (Pi.single a 1)) a * (x i (Pi.single a 1)) a = 0 := by
       have h4 := congrFun (congrArg (fun S : Module.End K (Fin (n i) → K) => S (Pi.single a 1)) hi) a
@@ -47,8 +47,9 @@ theorem central_sq_zero {K : Type*} [CommRing K] [IsReduced K] {ι : Type*} (n :
     have h5 : (x i (Pi.single a 1)) a = 0 := (IsNilpotent.eq_zero ⟨2, by rw [sq, h3]⟩)
     exact LinearMap.ext fun v => by rw [hs v, h5, zero_smul]; rfl
 
-/-- The quantum integers `1 + q² + ⋯ + q^{2(n-1)}`, units of a field of rational functions. -/
-theorem quantum_integer_ne_zero (F : Type*) [Field F] (n : ℕ) (hn : 0 < n) :
+/-- The quantum integers `1 + q² + ⋯ + q^{2(n-1)}`, not zero as rational functions
+with coefficients in a domain. -/
+theorem quantum_integer_ne_zero (F : Type*) [CommRing F] [IsDomain F] (n : ℕ) (hn : 0 < n) :
     (∑ i ∈ Finset.range n, (RatFunc.X : RatFunc F) ^ (2 * i)) ≠ 0 := by
   have h1 : (∑ i ∈ Finset.range n, (RatFunc.X : RatFunc F) ^ (2 * i)) =
       algebraMap F[X] (RatFunc F) (∑ i ∈ Finset.range n, X ^ (2 * i)) := by
@@ -63,10 +64,11 @@ theorem quantum_integer_ne_zero (F : Type*) [Field F] (n : ℕ) (hn : 0 < n) :
     rw [ite_eq_right]; omega
   · intro h; exact absurd (Finset.mem_range.2 hn) h
 
-/-- **No Peter–Weyl decomposition.** Over a field with `2 = 0` the group algebra of the group of two
+/-- **No Peter–Weyl decomposition.** Over a reduced ring with `2 = 0` the group algebra of the group of two
 elements, which is the convolution algebra of the functionals on its ring of functions, is not a
-product of endomorphism rings of finite-dimensional spaces. -/
-theorem groupAlgebra_two_not_product (K : Type*) [Field K] [CharP K 2] {ι : Type*} (n : ι → ℕ) :
+product of endomorphism rings of finite free modules. -/
+theorem groupAlgebra_two_not_product (K : Type*) [CommRing K] [IsReduced K] [Nontrivial K]
+    [CharP K 2] {ι : Type*} (n : ι → ℕ) :
     IsEmpty (MonoidAlgebra K (Multiplicative (ZMod 2)) ≃+* ∀ i, Module.End K (Fin (n i) → K)) := by
   refine ⟨fun Φ => ?_⟩
   let g : Multiplicative (ZMod 2) := Multiplicative.ofAdd 1
