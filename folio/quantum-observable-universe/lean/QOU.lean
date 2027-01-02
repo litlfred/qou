@@ -121,6 +121,7 @@ import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import BraidKnotOctonion.IdentityIHLFBridge
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import BraidKnotOctonion.JonesMarkovCommRing
+import BraidKnotOctonion.CupCapJones
 import BraidKnotOctonion.JonesMarkovTraceAllStrands
 import BraidKnotOctonion.JonesMobiusDiagonal
 import BraidKnotOctonion.JonesPolynomialClosure
