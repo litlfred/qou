@@ -2,7 +2,7 @@
 # qou-qpl2
 $schema: bean/1.0.0
 title: 'Prove the Gaussian fluctuations of the q-Plancherel rows, and settle clause 3 of conj:q-plancherel-asymptotic-skeleton'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - observations
 created_at: 2026-12-26T22:50:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-02T11:30:00Z
 targets:
     - 'conj:q-plancherel-asymptotic-skeleton'
     - 'thm:q-plancherel-row-law'
@@ -34,3 +34,6 @@ Clause 2 cites nothing, and clause 3 is stated with K_q and iota_n defined, then
 The proofs of this thread are PR #20272 (issue #20271).
 
 2026-12-27: PR #20272 is merged. Items 1 and 2 above stay open.
+
+## 2027-01-02 — PR 22809
+Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: the limit shape for q not 1 is proved, as thm:q-plancherel-asymptotic-skeleton; q = 1 is cited. Close this bean when the PR merges.

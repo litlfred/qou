@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T16:40:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-02T11:30:00Z
 parent: b9cj
 ---
 
@@ -38,3 +38,6 @@ R-c analyticity of L in the virtuality with one subtraction, R-d the skeleton in
 
 ## 2026-12-29 — moment of the literature cut proved exact (PR 21581, issue 21580)
 Thread "Close the Lamb shift and Balmer accuracy gap". The literature cut g_lit = -Im R(-t+i0)/pi has a closed form (arctangents, square roots, no logs), and Int (g_lit - (2/3)t/(1+t)) t^(-5/2) dt = pi(95 + 192 ln 2)/768 exactly (docs/audits/2026-12-29-lamb-real-state-moment-exact.md; stage5_exact_moment.py, allPassed). The conjecture now reduces to the pointwise identity g_real = g_lit, still numerical. Next: closed-form evaluation of the stage-3 two-body phase-space integrals. Stays open (rule 13a).
+
+## 2027-01-02 — PR 22809
+Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: g = g_lit is proved (thm:lamb-real-state-cut). Stays open: the physical premises in conj:lamb-self-energy-real-state.

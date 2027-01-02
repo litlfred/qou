@@ -9,7 +9,7 @@ tags:
     - conjecture
     - predicted-spectra
 created_at: 2026-12-07T23:46:37Z
-updated_at: 2026-12-07T23:46:37Z
+updated_at: 2027-01-02T11:30:00Z
 parent: qou-ga2i
 targets:
     - 'conj:optimal-normal-form-valley-coefficients'
@@ -30,3 +30,6 @@ Part 1 is false as stated. Smallest case (Z, N) = (1, 2), proton first: (sigma_1
 - 2027-01-01 14:44Z (shells and words worker): generators and empty word proved in Lean for Z = 0 (all N) and Z = 1 (N odd), over Q[q, 1/q], in QOU/Observations/NucleusGeneratorSupport.lean (#22465). Open: Z = 1 with N even, Z >= 2, and the prefix-closed claim. The corrected statement waits for the owner. Stays open.
 
 **2027-01-01, PR #22490 (draft):** `conj:optimal-normal-form-valley-coefficients` restated on the owner's card with the exceptions (1,2) and (2,3); it stays open. The page of `thm:optimal-normal-form-valley` failed an independent review and was repaired; the repaired text passes and waits for the owner's yes.
+
+## 2027-01-02 — PR 22809
+Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: the case Z = 0 is proved (prop:neutron-normal-form-support), and the computation reaches A = 11. Stays open with protons.

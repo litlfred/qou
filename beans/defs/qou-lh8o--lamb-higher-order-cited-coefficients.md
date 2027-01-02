@@ -2,7 +2,7 @@
 # qou-lh8o
 $schema: bean/1.0.0
 title: "Conjecture conj:lamb-higher-order-terms: derive (or replace) the cited closed-form and tabulated higher-order Lamb coefficients"
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T17:05:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-02T11:30:00Z
 parent: b9cj
 ---
 
@@ -31,3 +31,6 @@ Open items, largest first:
 2. Salpeter recoil and the A62/A61 logs: closed forms are cited, not derived.
 3. B50 = -21.55447 and B40: two-loop, cited.
 Producer: computations/standard_model/lamb_higher_order_terms_probe.py.
+
+## 2027-01-02 — PR 22809
+Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: relabelled as a remark with citations. Close this bean when the PR merges.

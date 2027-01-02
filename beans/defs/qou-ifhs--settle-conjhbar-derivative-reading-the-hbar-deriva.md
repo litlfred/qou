@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:38:36Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-02T11:30:00Z
 parent: qou-dtg4
 targets:
     - 'conj:hbar-derivative-reading'
@@ -26,3 +26,6 @@ Testing the reading for L = log of the braid-class mass. Clearing denominators, 
 
 ## 2026-12-27 owner choice: "Add theorem, keep conjecture"
 Proved prop:log-mass-slope-not-volume (PR 20925): for the mass of a fixed braid class the reading forces V = 0. The conjecture is now limited to the sequence of Kashaev, and stays open. What is left: say why that sequence would be a mass, and in what sense L is a function of real hbar.
+
+## 2027-01-02 — PR 22809
+Owner card tap 09:58Z, "Yes, all nine pages". In https://github.com/litlfred/qou/pull/22809: the limit slope is proved and the exact slope refuted (prop:hbar-slope-limit). Stays open: the reading as the muon mass relation.
