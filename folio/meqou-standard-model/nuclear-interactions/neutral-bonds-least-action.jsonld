@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-bonds-least-action",
+  "kind": "proposition",
+  "title": "The fewest crossings make every bond neutral",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons",
+    "papers/meqou-foundations/blocks/prop-least-action-principle"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-neutral-bonds-least-action"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "colour-neutrality",
+    "least-action"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NeutralBondsLeastAction.neutral_bonds_of_least_crossings",
+  "text": "neutral-bonds-least-action.md",
+  "provenance": "authored"
+}
