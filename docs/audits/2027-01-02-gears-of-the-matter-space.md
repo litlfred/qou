@@ -45,9 +45,10 @@ and 1 − q^{−2n} = q^{−n}(q − q⁻¹)[n], with the balanced [n]. Hence
 - **One letter** (ℓ = 1, the ring K[u]): Σ xⁿ/(n[n]), one gear, the Li₂ shape.
 - **The quantum plane** (ℓ = 2, the book's vacuum ring): **Σ xⁿ/(n[n]²), two gears, the Li₃ shape**, with x
   replaced by q²x and an overall factor (q − q⁻¹)^{−2}.
-- **Vac(V) ⊗ Vac(V̄)** (ℓ = 4, the ring of `q-laplacian-heat-dimension`), if Λ acts on all four letters:
-  [n]⁴, four gears. If x acts on V and x⁻¹ on V̄, the result is the sum of two ℓ = 2 series, in x and in
-  x⁻¹.
+- **Vac(V) ⊗ Vac(V̄)** (ℓ = 4, the ring of `q-laplacian-heat-dimension`): traces on a tensor product
+  multiply, so it gives [n]⁴, four gears. A sum of two ℓ = 2 series belongs instead to the direct sum
+  Vac(V) ⊕ Vac(V̄), a particle and its antiparticle counted as two separate fields. (Corrected after the
+  checker; an earlier version said "sum" for the tensor product.)
 
 So **the number of gears is the number of letters that the transport rotates**, not the number of
 independent rotations: Λ is a single U(1), yet it gives [n]² on the plane because the plane has two
@@ -55,12 +56,23 @@ letters.
 
 ## 4. Answer
 
-- On the book's vacuum ring, the quantum plane, the count is two gears: the Li₃ shape Σ xⁿ/(n[n]²). This is
-  the "D⁴" of the lead. The quantum plane *is* ℂ², real dimension 4, and the sphere is its quotient, so
-  "one plane" and "D⁴" are not two different candidates here.
-- This needs one choice of mine: the transport along the charge line is the grading automorphism Λ⁻¹. No
-  page identifies the charge-line transport with Λ.
-- For the paired ring Vac(V) ⊗ Vac(V̄), the count depends on how x acts on V̄: four gears, or two series of
-  two gears. The book itself leaves the dimension of the gauge field a choice.
+- On the book's two-letter ring, the quantum plane, the count is two gears: **this gives the Li₃ shape
+  Σ xⁿ/(n[n]²) of the lead; the fourth power of D is not its source.** A fourth power of an operator adds
+  no gear, only a factor 4 in front (#22858). The two-letter ring is the ring of holomorphic functions,
+  with growth dimension 2. All functions on a space of real dimension 4 need the conjugate letters too:
+  that is the four-letter ring Vac(V) ⊗ Vac(V̄), with four gears, for which the book's page finds growth
+  dimension 4. So two gears belong to the two-letter ring, and real dimension 4 to four gears.
+- **Three choices of mine, all named:**
+  1. the transport along the charge line is the grading automorphism Λ⁻¹; no page identifies the two;
+  2. **what carries the charge.** The formula gives every state one factor x, whatever its degree: one
+     charged particle whose place is in the plane. If instead the letters u, v carry the charge, degree k
+     gets x^k and tr Tⁿ = (1 − xⁿq^{−2n})^{−ℓ}. Then x sits inside the gears, and the sum no longer has the
+     shape xⁿ/(n[n]²). With the charge on the letters, particle and antiparticle on the product ring give
+     (1 − xⁿq^{−2n})^{−2}(1 − x^{−n}q^{−2n})^{−2}, again a product;
+  3. **convergence.** After x ↦ q²x the terms behave like xⁿ/n, because of the state k = 0, on which the
+     transport is 1. So the series needs |x| < 1 and diverges at x = 1, exactly where the charge would be
+     read off. With the clock q^{−2(k+1)} of #22858 the factor q² goes away and x = 1 is allowed. That
+     shift is one more choice.
+- The book itself leaves the dimension of the gauge field a choice.
 - No operator D of the matter with a charge line is on a page, so log det D² itself is not computed here.
   What is computed is log det(1 − xT) for the book's grading automorphism.
