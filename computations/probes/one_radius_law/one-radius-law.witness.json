@@ -151,8 +151,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:55:35.291013+00:00",
+ "computedAt": "2027-01-01T23:58:39.879008+00:00",
  "scriptFile": "one_radius_law_probe.py",
- "scriptHash": "fad2db6cfe59",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "8dc8e955acf9",
+ "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
 }

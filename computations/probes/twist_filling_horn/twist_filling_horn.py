@@ -49,7 +49,7 @@ def _certified_roots(coeffs):
     """All complex roots of the integer polynomial (coeffs high-to-low), as certified acb balls
     of radius < 1e-55 (python-flint isolation + refinement; squarefree input, else it raises)."""
     ctx.prec = 400
-    return acb_poly(coeffs[::-1]).roots(tol=1e-55, maxprec=4000)
+    return acb_poly(coeffs[::-1]).roots(tol=1e-55, maxprec=4000)  # float64-ok: python-flint acb_poly.roots tolerance parameter
 
 
 def _to_mpc(z):

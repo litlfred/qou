@@ -236,7 +236,7 @@ theorem two_mul_tri (k : ℤ) : 2 * tri k = k * (k + 1) := Int.mul_ediv_cancel' 
 
 /-- **The braiding is a charge factor times five tiles.** On the vectors `r`, `j` the term `n` of the braiding of
 `U_q(sl₂)` is the Cartan factor `q ^ (-2 r' j' + a (r' + j'))` at the outgoing states `r' = r + n`, `j' = j + n`, times
-`q ^ (n (n - 1) / 2) Eⁿ ⊗ Fⁿ / ({1} ⋯ {n})`. In the basis `q ^ (tri k) v_k` it is the entry of the crossing times the
+`q ^ (n (n - 1) / 2) Eⁿ ⊗ Fⁿ / ({1} ⋯ {n})`. In the basis `q ^ (-tri k) v_k` it is the entry of the crossing times the
 charge factor `q ^ (a (r' + j') + n)`, which is a character of the charges. -/
 theorem braiding_entry (q : Rˣ) {f : ℤ → R} (hf : IsTile (q ^ (-2 : ℤ)) f) (h0 : f 0 = 1) (a : ℤ) (j r n : ℕ) {c : R}
     (hc : c * raise q 0 n = 1) :

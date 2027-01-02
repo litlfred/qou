@@ -432,6 +432,8 @@ export default chapter({
         "reeb-pn-magnitude-criticality-proof",
         "reeb-linking-cwf-normalization",
         "knot-factor-frobenius-pairing",
+        "hook-weight-two-two",
+        "hook-weight-two-two-proof",
         "hook-weight-derivation",
         "q-integer-mass-formula",
         "partition-shadow-prices",

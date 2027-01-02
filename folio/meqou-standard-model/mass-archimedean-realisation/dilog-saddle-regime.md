@@ -17,10 +17,15 @@ $$
   \quad\Longrightarrow\quad
   \bigl|2\sin(\theta/2)\bigr| = 1
   \quad\Longrightarrow\quad
-  \theta = \frac{\pi}{3}.
+  \theta = \frac{\pi}{3} \ \text{ or } \ \theta = \frac{5\pi}{3}.
 $$
 
-Evaluating the potential at this root yields the hyperbolic volume of
+The two roots are mirror images, with $V(5\pi/3) = -V(\pi/3)$. The largest
+term of Kashaev's sum sits at $5\pi/3$, and its logarithm contains $-2V$, so
+the growth rate is $2V(\pi/3)$. The shape of the tetrahedra has the angle
+$\pi/3$.
+
+Evaluating the potential at $\pi/3$ yields the hyperbolic volume of
 the regular ideal tetrahedron,
 
 $$

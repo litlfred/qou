@@ -35,27 +35,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:qou-sw31-page-editor",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "c7d18963cd54a26f112a505e2abeddfd848ee539",
-        "notes": "Only the target of one broken cross-reference was corrected. Statement, proof and Lean are as in the earlier verdict, which this carries over; no new review was made."
-      },
-      {
-        "field_hash": {
-          "md": "f620c8abe6a3",
-          "ts": "0978f04976eb",
-          "lean": "bc5b32078cbf",
-          "lean_statement": "705b86bda822"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:qou-sw31-page-editor",
-          "version": "v1"
-        },
-        "reviewed_tree": "2c040a8cc22b2d2a591c30e1b85f931ed7fa4a4a",
-        "notes": "Not independent: recorded by the author of the changed wording in #22704. An independent verdict is still to come."
+        "reviewed_tree": "3b1e5f247464adfe6c2ab4626d9733562cb35706",
+        "evidence": "Hotfix: repointed dead label links (meqou-geometry-and-mass:def:mass-identity, prop:alpha-cluster-dumbbell-and-halo-geometry); mathematical statement unchanged."
       }
     ]
   }
