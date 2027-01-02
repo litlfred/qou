@@ -218,3 +218,16 @@ Papers not reachable: arXiv:math/0609002 (Vallette); Backelin-Froberg, Koszul al
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 3 (owner: 'keep pushing the tetrahedra w/ stoke and the minimization of the categorical action'): coupling as second variation of the minimised action. Note docs/audits/2027-01-02-minimised-action-coupling.md on PR #22776 (head fc6cdc5a900), rule committed first (c076b4b4eed). Lean MinimisedActionSchur.lean: ordered telescoping in any group (interior faces cancel), scalar Schur complement as the Hessian at the minimum, and K scales with the action's unit. Also DoubleCrossingChannels.lean (channel values, fibre det 1, closed trace, every n). Categorical action: only tr(D^2) has a second variation, K_L = 2 tr(E^2), E = q^-1 l + hbar i_xi l; there is no boundary in tr(L_q); two free factors (generator scale, unit of the action per volume-form-stationary items 3 and 5). Verdict: the axioms give ratios of couplings, not alpha. The numerator stays open.
+
+## 2027-01-02, 09:51Z: what can produce 9, 10, the division and the numerator (worker of this bean; entered by swarm manager #2)
+
+Not closed. Note `2027-01-02-what-can-produce-nine-ten.md` (rule committed first), two exact scripts and `MathlibExt/SplittingOrder.lean` are local commits of session_01EucfRqUgHj8WssG2gQj3in; no independent check yet.
+
+- **Division: has a source.** One step of a strand's tower, degree t-1 to t, forces division by exactly [t]; two steps force [t][t+1] for odd t. So [9][10] is what two steps from degree 8 to 10 need.
+- **9: no source**, every odd t behaves the same. **Numerator: no source**, the rule fixes only an ideal and q^m is a unit. No value to report.
+- **Limit (Lean, every N):** with divisions by [1..N] only, a unit over [N+1] cannot occur. So 1/([9][10]) is never the value of a closed diagram on at most nine strands, 6j symbols included.
+- **Li_2:** the boundary of the sum of the classes 1/[n]^2, n = 2..N, is -2 [N]^[N+1]; at generic q no N is singled out.
+- **6j with one V edge:** the square is exactly 1/([n][n+1]) for suitable edges, n-1 strands on two of them; nothing forces 8.
+- **alpha-em-categorical-trace:** its q is put in by hand.
+
+Minimised action (manager #2, exact check with rational matrices, not reviewed): eliminating the photon direction theta from tr(D^2) + lambda <psi, D psi> leaves -lambda^2 Q^2 / (4 tr r^2); h and the scale of the one-form cancel; tr Q^2 = 16 on the matter object of S2; lambda is free. tr(D^2) has no Maxwell term; tr(D^4) has h^2 tr([D, r]^2).
