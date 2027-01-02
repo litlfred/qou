@@ -5,7 +5,7 @@
 #   scripts/publish-staleness-check.sh [--max-hours N] [--repo OWNER/NAME] [--markdown FILE]
 #
 # Reads, through the GitHub API (gh), what gh-pages says it was built from:
-#   site   qou.json                                      sourceCommitSha
+#   site   build.json                                    sha
 #   paper  papers/<default>/<default>.json               commit
 # and compares each with main. An artefact is STALE when main has a commit it
 # does not include that the artefact's publisher would act on, and the oldest
@@ -14,7 +14,8 @@
 # moved past the published commit, read from the repository's push activity, not
 # at the commit's own date: a pull request merged now can carry commits written
 # yesterday (2026-12-22 09:39Z, a false alarm of 11 h minutes after a merge).
-# When the activity does not reach back that far, the commit's date is used. For
+# When the activity does not reach back that far, the commit's date is used (the
+# published commit's own when GitHub lists only the newest of a long gap). For
 # the paper only changes under
 # the Paper PDF job's watched paths count; when the oldest unpublished commit
 # is not itself a watched-path change the lag is an over-estimate, on the safe
@@ -69,7 +70,7 @@ check() { # name published_sha paths_regex
     state="fresh"; note="at main"
   else
     local cmp; cmp=$(gh api "repos/$REPO/compare/$pub...$main" \
-      --jq '{ahead: .ahead_by, first: (.commits[0].commit.committer.date // ""), files: [.files[].filename]}' 2>/dev/null)
+      --jq '{ahead: .ahead_by, first: ((if (.commits | length) < .ahead_by then .base_commit else .commits[0] end).commit.committer.date // ""), files: [.files[].filename]}' 2>/dev/null)
     if [ -z "$cmp" ]; then
       state="unknown"; note="cannot compare ${pub:0:12}...main"; [ $worst -lt 2 ] && worst=2
     else
@@ -94,9 +95,9 @@ check() { # name published_sha paths_regex
   rows+=("| $name | \`${pub:0:12}\` | ${lag} h | $state | $note |")
 }
 
-site_sha=$(raw qou.json | jq -r '.sourceCommitSha // empty' 2>/dev/null)
+site_sha=$(raw build.json | jq -r '.sha // empty' 2>/dev/null)
 paper_sha=$(raw "papers/$PAPER/$PAPER.json" | jq -r '.commit // empty' 2>/dev/null)
-check "site (qou.json)" "$site_sha" ""
+check "site (build.json)" "$site_sha" ""
 check "paper PDF ($PAPER)" "$paper_sha" "$PAPER_PATHS"
 
 out=$(

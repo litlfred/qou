@@ -16,6 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-coherent-strands",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
   ],
   "text": "pieces-axioms.md",

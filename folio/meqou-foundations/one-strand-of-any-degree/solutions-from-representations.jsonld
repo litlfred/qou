@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-solutions-from-representations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:solutions-from-representations",
+  "kind": "theorem",
+  "title": "Representations with transvections as meridians solve the equations of any degree",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-solutions-from-representations"
+  ],
+  "cites": [
+    "references/cho2014-existence",
+    "references/inoue-kabaya2010",
+    "references/garoufalidis-thurston-zickert2011"
+  ],
+  "tags": [
+    "nahm-equation",
+    "link-diagram",
+    "gluing-equations",
+    "link-group"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Degree.Colouring.colouring_peak",
+  "text": "solutions-from-representations.md",
+  "provenance": "authored"
+}
