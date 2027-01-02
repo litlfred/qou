@@ -832,3 +832,7 @@ LANDED: #22927 (pressure with two braids) at 4e3ad46c8c, checker PASS. #22933 (f
 ## 2027-01-02, about 23:10Z, swarm manager #2
 
 LANDED: #22933 (fold, Stokes in brackets, FoldStokesCount.lean) at 92585652b4, checker PASS. Torus-knot files final at d6c93ec986 in #22783, last look by the second reader; session_01EucfRoDDZKZe7AcLxLm1US brings them in a request of their own. Still with the second reader: #22926 at a781d28f4e, #22936 (cut 11) at d358c83514.
+
+## 2027-01-02, about 23:20Z, swarm manager #2
+
+LANDED: #22926 (surface of the strands) at a781d28f4e. Torus-knot files passed at d6c93ec986, being brought by session_01EucfRoDDZKZe7AcLxLm1US. Small request with corrected start values (4.48 or 9.16, at most about 19 or 29) by session_01EucfRqUgHj8WssG2gQj3in.
