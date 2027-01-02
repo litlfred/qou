@@ -12,7 +12,7 @@ export default remark({
     status: "verified",
   },
   uses: [
-    "conj:gb-depth-period-correspondence",
+    "def:depth-dictionary",
     "meqou-foundations:def:brings-coordinate-ring",
     "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
   ],

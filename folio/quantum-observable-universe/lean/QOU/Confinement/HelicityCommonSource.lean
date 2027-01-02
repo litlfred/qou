@@ -283,98 +283,92 @@ original field statement (no hypothesis is added: `q` is a unit or zero, and `q 
 
 section Abstract
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 variable {q : K} {s : A}
 
-private theorem unit_or_zero (q : K) : IsUnit q ∨ q = 0 := by
-  rcases eq_or_ne q 0 with h | h
-  · exact Or.inr h
-  · exact Or.inl h.isUnit
+/-- The letter relation reads with `Ring.inverse q`. -/
+theorem isLetter_iff_inv : IsLetter q s ↔ s * s = (q - Ring.inverse q) • s + 1 := Iff.rfl
 
-private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+theorem Pp_add_Pm (hq2 : IsUnit (q + Ring.inverse q)) : Pp q s + Pm q s = 1 :=
+  Pp_add_PmR hq2
 
-/-- Over a field the letter relation reads with `q⁻¹`. -/
-theorem isLetter_iff_inv : IsLetter q s ↔ s * s = (q - q⁻¹) • s + 1 := by
-  rw [IsLetter, Ring.inverse_eq_inv']
+theorem eigen_plus (hq : IsUnit q) (hs : IsLetter q s) : s * Pp q s = q • Pp q s :=
+  eigen_plusR hq hs
 
-theorem Pp_add_Pm (hq2 : q + q⁻¹ ≠ 0) : Pp q s + Pm q s = 1 :=
-  Pp_add_PmR (isUnit_add_inv hq2)
+theorem eigen_minus (hq : IsUnit q) (hs : IsLetter q s) : s * Pm q s = (-Ring.inverse q) • Pm q s :=
+  eigen_minusR hq hs
 
-theorem eigen_plus (hq : q ≠ 0) (hs : IsLetter q s) : s * Pp q s = q • Pp q s :=
-  eigen_plusR hq.isUnit hs
+theorem Pp_mul_Pm (hq : IsUnit q) (hs : IsLetter q s) : Pp q s * Pm q s = 0 :=
+  Pp_mul_PmR hq hs
 
-theorem eigen_minus (hq : q ≠ 0) (hs : IsLetter q s) : s * Pm q s = (-q⁻¹) • Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using eigen_minusR hq.isUnit hs
-
-theorem Pp_mul_Pm (hq : q ≠ 0) (hs : IsLetter q s) : Pp q s * Pm q s = 0 :=
-  Pp_mul_PmR hq.isUnit hs
-
-theorem Pp_idem (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem Pp_idem (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) :
     Pp q s * Pp q s = Pp q s :=
-  Pp_idemR hq.isUnit (isUnit_add_inv hq2) hs
+  Pp_idemR hq hq2 hs
 
 /-! ### The orientation flip -/
 
-theorem flip_hecke (hs : IsLetter q s) : IsLetter q⁻¹ (flip q s) := by
-  simpa only [Ring.inverse_eq_inv'] using flip_heckeR (unit_or_zero q) hs
+theorem flip_hecke (hq : IsUnit q ∨ q = 0) (hs : IsLetter q s) :
+    IsLetter (Ring.inverse q) (flip q s) :=
+  flip_heckeR hq hs
 
 /-- **The orientation flip fixes the `q`-line projector** (read at the flipped
 parameter `q⁻¹`, where the flipped letter's matching eigenvalue is `q⁻¹`). -/
-theorem flip_Pp : Pp q⁻¹ (flip q s) = Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_PpR (s := s) (unit_or_zero q)
+theorem flip_Pp (hq : IsUnit q ∨ q = 0) : Pp (Ring.inverse q) (flip q s) = Pp q s :=
+  flip_PpR (s := s) hq
 
-theorem flip_Pm : Pm q⁻¹ (flip q s) = Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_PmR (s := s) (unit_or_zero q)
+theorem flip_Pm (hq : IsUnit q ∨ q = 0) : Pm (Ring.inverse q) (flip q s) = Pm q s :=
+  flip_PmR (s := s) hq
 
 /-- The flipped letter inverts the eigenvalue on the `q`-line … -/
-theorem flip_eigen_plus (hq : q ≠ 0) (hs : IsLetter q s) :
-    flip q s * Pp q s = q⁻¹ • Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_eigen_plusR hq.isUnit hs
+theorem flip_eigen_plus (hq : IsUnit q) (hs : IsLetter q s) :
+    flip q s * Pp q s = Ring.inverse q • Pp q s :=
+  flip_eigen_plusR hq hs
 
 /-- … and on the `(−q⁻¹)`-line (eigenvalue `−q`). The flip acts on BOTH lines. -/
-theorem flip_eigen_minus (hq : q ≠ 0) (hs : IsLetter q s) :
+theorem flip_eigen_minus (hq : IsUnit q) (hs : IsLetter q s) :
     flip q s * Pm q s = (-q) • Pm q s :=
-  flip_eigen_minusR hq.isUnit hs
+  flip_eigen_minusR hq hs
 
 /-! ### The eigenline swap -/
 
 /-- **The orientation flip is not the eigenline swap.** The flip keeps `P₊` as the
 projector of its matching eigenvalue; the swap sends it to `P₋`; and `P₊ ≠ P₋`
 whenever `P₊ ≠ 0`. -/
-theorem flip_ne_swap (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s)
-    (hP : Pp q s ≠ 0) : Pp q⁻¹ (flip q s) ≠ Pp q (swap q s) := by
-  simpa only [Ring.inverse_eq_inv'] using flip_ne_swapR hq.isUnit (isUnit_add_inv hq2) hs hP
+theorem flip_ne_swap (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s)
+    (hP : Pp q s ≠ 0) : Pp (Ring.inverse q) (flip q s) ≠ Pp q (swap q s) :=
+  flip_ne_swapR hq hq2 hs hP
 
 /-- **No one-sided flip is a letter.** An element inverting the eigenvalue on `P₊` only
 (acting by `q⁻¹` on `P₊`, unchanged `−q⁻¹` on `P₋`) satisfies a Hecke relation at some
 parameter `p` only if `q² = 1`. -/
-theorem no_one_sided_letter (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
+theorem no_one_sided_letter [NoZeroSMulDivisors K A] (h2 : IsUnit (2 : K)) (hq : IsUnit q)
     (hPp : Pp q s ≠ 0) (hPm : Pm q s ≠ 0) {x : A} {p : K}
-    (hxp : x * Pp q s = q⁻¹ • Pp q s) (hxm : x * Pm q s = (-q⁻¹) • Pm q s)
+    (hxp : x * Pp q s = Ring.inverse q • Pp q s)
+    (hxm : x * Pm q s = (-Ring.inverse q) • Pm q s)
     (hx : IsLetter p x) : q ^ 2 = 1 := by
   unfold IsLetter at hx
-  rw [Ring.inverse_eq_inv'] at hx
-  have ep : (q⁻¹ * q⁻¹ - (p - p⁻¹) * q⁻¹ - 1) • Pp q s = 0 := by
+  set qi := Ring.inverse q
+  have hqq : q * qi = 1 := Ring.mul_inverse_cancel q hq
+  have ep : (qi * qi - (p - Ring.inverse p) * qi - 1) • Pp q s = 0 := by
     have := congrArg (· * Pp q s) hx
     simp only [mul_assoc, hxp, mul_smul_comm, smul_mul_assoc, add_mul, one_mul, smul_smul]
       at this
     rw [sub_smul, sub_smul, this]; module
-  have em : (q⁻¹ * q⁻¹ + (p - p⁻¹) * q⁻¹ - 1) • Pm q s = 0 := by
+  have em : (qi * qi + (p - Ring.inverse p) * qi - 1) • Pm q s = 0 := by
     have := congrArg (· * Pm q s) hx
     simp only [mul_assoc, hxm, mul_smul_comm, smul_mul_assoc, add_mul, one_mul, smul_smul,
       neg_mul, mul_neg, neg_neg] at this
     rw [sub_smul, add_smul, this]; module
-  have a := (smul_eq_zero.mp ep).resolve_right hPp
-  have b := (smul_eq_zero.mp em).resolve_right hPm
-  have hqi : q⁻¹ * q⁻¹ = 1 := by
-    have : (2 : K) * (q⁻¹ * q⁻¹ - 1) = 0 := by linear_combination a + b
-    have := (mul_eq_zero.mp this).resolve_left h2
-    linear_combination this
-  have : q ^ 2 = (q * q⁻¹) ^ 2 * q ^ 2 := by rw [mul_inv_cancel₀ hq]; ring
+  have a := (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero ep).resolve_right hPp
+  have b := (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero em).resolve_right hPm
+  have hqi : qi * qi = 1 := by
+    have h2eq : (2 : K) * (qi * qi - 1) = 0 := by linear_combination a + b
+    have hsub : qi * qi - 1 = 0 := (h2.mul_right_eq_zero).mp h2eq
+    linear_combination hsub
+  have : q ^ 2 = (q * qi) ^ 2 * q ^ 2 := by rw [hqq]; ring
   rw [this]
-  linear_combination (q ^ 3 * q⁻¹ + q ^ 2 + q * q⁻¹ + 1) * mul_inv_cancel₀ hq - q ^ 2 * hqi
+  linear_combination (q ^ 3 * qi + q ^ 2 + q * qi + 1) * hqq - q ^ 2 * hqi
 
 /-! ### The `q`-weighted skein difference (bean `qou-hlx7`)
 
@@ -384,97 +378,109 @@ with `L₊ = s` and `L₋ = s⁻¹`, this difference is EXACTLY `h·[2]_q` times
 projector: it kills the other line. The mirror weighting gives the other projector. -/
 
 /-- `q·s − q⁻¹·s⁻¹ = (q − q⁻¹)(q + q⁻¹)·P₊`. -/
-theorem skein_asym_eq (hq2 : q + q⁻¹ ≠ 0) :
-    q • s - q⁻¹ • flip q s = (q - q⁻¹) • ((q + q⁻¹) • Pp q s) := by
-  simpa only [Ring.inverse_eq_inv'] using skein_asym_eqR (s := s) (isUnit_add_inv hq2)
+theorem skein_asym_eq (hq2 : IsUnit (q + Ring.inverse q)) :
+    q • s - Ring.inverse q • flip q s = (q - Ring.inverse q) • ((q + Ring.inverse q) • Pp q s) :=
+  skein_asym_eqR (s := s) hq2
 
 /-- The mirror weighting: `q⁻¹·s − q·s⁻¹ = (q − q⁻¹)(q + q⁻¹)·P₋`. -/
-theorem skein_mirror_eq (hq2 : q + q⁻¹ ≠ 0) :
-    q⁻¹ • s - q • flip q s = (q - q⁻¹) • ((q + q⁻¹) • Pm q s) := by
-  simpa only [Ring.inverse_eq_inv'] using skein_mirror_eqR (s := s) (isUnit_add_inv hq2)
+theorem skein_mirror_eq (hq2 : IsUnit (q + Ring.inverse q)) :
+    Ring.inverse q • s - q • flip q s = (q - Ring.inverse q) • ((q + Ring.inverse q) • Pm q s) :=
+  skein_mirror_eqR (s := s) hq2
 
 /-- **The skein difference annihilates the `(−q⁻¹)`-line.** -/
-theorem skein_asym_mul_Pm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    (q • s - q⁻¹ • flip q s) * Pm q s = 0 := by
-  simpa only [Ring.inverse_eq_inv'] using skein_asym_mul_PmR hq.isUnit (isUnit_add_inv hq2) hs
+theorem skein_asym_mul_Pm (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) :
+    (q • s - Ring.inverse q • flip q s) * Pm q s = 0 :=
+  skein_asym_mul_PmR hq hq2 hs
 
 /-- … and acts on the `q`-line by the scalar `(q − q⁻¹)(q + q⁻¹) = q² − q⁻²`. -/
-theorem skein_asym_mul_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    (q • s - q⁻¹ • flip q s) * Pp q s = ((q - q⁻¹) * (q + q⁻¹)) • Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using skein_asym_mul_PpR hq.isUnit (isUnit_add_inv hq2) hs
+theorem skein_asym_mul_Pp (hq : IsUnit q) (hq2 : IsUnit (q + Ring.inverse q)) (hs : IsLetter q s) :
+    (q • s - Ring.inverse q • flip q s) * Pp q s =
+      ((q - Ring.inverse q) * (q + Ring.inverse q)) • Pp q s :=
+  skein_asym_mul_PpR hq hq2 hs
 
 /-- The eigenline swap exchanges the two weightings: the skein difference of the swapped
 letter is the mirror projector `(q − q⁻¹)(q + q⁻¹)·P₋`. -/
-theorem skein_asym_swap (hq2 : q + q⁻¹ ≠ 0) :
-    q • swap q s - q⁻¹ • flip q (swap q s) = (q - q⁻¹) • ((q + q⁻¹) • Pm q s) := by
-  simpa only [Ring.inverse_eq_inv'] using skein_asym_swapR (s := s) (isUnit_add_inv hq2)
+theorem skein_asym_swap (hq2 : IsUnit (q + Ring.inverse q)) :
+    q • swap q s - Ring.inverse q • flip q (swap q s) =
+      (q - Ring.inverse q) • ((q + Ring.inverse q) • Pm q s) :=
+  skein_asym_swapR (s := s) hq2
 
 /-- At `h = q − q⁻¹ = 0` the skein difference vanishes: no asymmetry at `q = ±1`. -/
-theorem skein_asym_zero_of_h (hq2 : q + q⁻¹ ≠ 0) (hh : q - q⁻¹ = 0) :
-    q • s - q⁻¹ • flip q s = 0 := by
+theorem skein_asym_zero_of_h (hq2 : IsUnit (q + Ring.inverse q)) (hh : q - Ring.inverse q = 0) :
+    q • s - Ring.inverse q • flip q s = 0 := by
   rw [skein_asym_eq hq2, hh, zero_smul]
 
 /-- **The skein difference is bar-odd**: the orientation flip (`q ↦ q⁻¹`, `s ↦ s⁻¹`) sends
 it to its negative, while `P₊` is bar-even (`flip_Pp`) — the sign sits in `h`. -/
-theorem skein_asym_bar_odd :
-    q⁻¹ • flip q s - q⁻¹⁻¹ • flip q⁻¹ (flip q s) = -(q • s - q⁻¹ • flip q s) := by
-  simpa only [Ring.inverse_eq_inv'] using skein_asym_bar_oddR (s := s) (unit_or_zero q)
+theorem skein_asym_bar_odd (hq : IsUnit q ∨ q = 0) :
+    Ring.inverse q • flip q s - Ring.inverse (Ring.inverse q) • flip (Ring.inverse q) (flip q s) =
+      -(q • s - Ring.inverse q • flip q s) :=
+  skein_asym_bar_oddR (s := s) hq
 
 /-! ### The three letter-level involutions form a Klein four-group (D-H5, bean `qou-hlx7`)
 
 `flip : s ↦ s⁻¹` and `neg : s ↦ −s` move the Hecke parameter `q ↦ q⁻¹`; `swap : s ↦ −s⁻¹`
 keeps it. Each is an involution and the composite of any two is the third. -/
 
-theorem neg_hecke (hs : IsLetter q s) : IsLetter q⁻¹ (-s) := by
-  simpa only [Ring.inverse_eq_inv'] using neg_heckeR (unit_or_zero q) hs
+theorem neg_hecke (hq : IsUnit q ∨ q = 0) (hs : IsLetter q s) :
+    IsLetter (Ring.inverse q) (-s) :=
+  neg_heckeR hq hs
 
-theorem flip_flip : flip q⁻¹ (flip q s) = s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_flipR (s := s) (unit_or_zero q)
+theorem flip_flip (hq : IsUnit q ∨ q = 0) : flip (Ring.inverse q) (flip q s) = s :=
+  flip_flipR (s := s) hq
 
 /-- `neg` exchanges the eigenprojectors (read at the moved parameter). -/
-theorem neg_Pp : Pp q⁻¹ (-s) = Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using neg_PpR (s := s) (unit_or_zero q)
+theorem neg_Pp (hq : IsUnit q ∨ q = 0) : Pp (Ring.inverse q) (-s) = Pm q s :=
+  neg_PpR (s := s) hq
 
-theorem neg_Pm : Pm q⁻¹ (-s) = Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using neg_PmR (s := s) (unit_or_zero q)
+theorem neg_Pm (hq : IsUnit q ∨ q = 0) : Pm (Ring.inverse q) (-s) = Pp q s :=
+  neg_PmR (s := s) hq
 
 /-- Klein relation: `flip ∘ neg = swap`. -/
-theorem flip_neg : flip q⁻¹ (-s) = swap q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_negR (s := s) (unit_or_zero q)
+theorem flip_neg (hq : IsUnit q ∨ q = 0) : flip (Ring.inverse q) (-s) = swap q s :=
+  flip_negR (s := s) hq
 
 /-- **No `K`-linear algebra map realises the flip.** If an algebra endomorphism sends a
-letter to its inverse, then `2(q − q⁻¹) = 0`: impossible for `q² ≠ 1` in char ≠ 2. -/
-theorem no_linear_flip [Nontrivial A] (h2 : (2 : K) ≠ 0) (hs : IsLetter q s)
-    (φ : A →ₐ[K] A) (hφ : φ s = flip q s) : q - q⁻¹ = 0 := by
+letter to its inverse, then `2(q − q⁻¹) = 0`: impossible for `q² ≠ 1` when `2` is a unit. -/
+theorem no_linear_flip [Nontrivial A] [NoZeroSMulDivisors K A] (h2 : IsUnit (2 : K))
+    (hq : IsUnit q ∨ q = 0) (hs : IsLetter q s)
+    (φ : A →ₐ[K] A) (hφ : φ s = flip q s) : q - Ring.inverse q = 0 := by
   have e := congrArg φ hs
   unfold IsLetter at e
   rw [map_mul, map_add, map_smul, map_one, hφ] at e
-  have hf := flip_hecke hs
+  have hf := flip_hecke hq hs
   unfold IsLetter at hf
-  rw [hf, Ring.inverse_eq_inv', inv_inv] at e
-  have hz : ((2 : K) * (q - q⁻¹)) • flip q s = 0 := by
-    have : ((q - q⁻¹) - (q⁻¹ - q)) • flip q s = 0 := by
+  have hinv : Ring.inverse (Ring.inverse q) = q := by
+    rcases hq with hu | rfl
+    · have hri : IsUnit (Ring.inverse q) := IsUnit.of_mul_eq_one q (Ring.inverse_mul_cancel q hu)
+      exact hri.mul_left_cancel
+        ((Ring.mul_inverse_cancel _ hri).trans (Ring.inverse_mul_cancel q hu).symm)
+    · simp
+  rw [hf, hinv] at e
+  have hz : ((2 : K) * (q - Ring.inverse q)) • flip q s = 0 := by
+    have : ((q - Ring.inverse q) - (Ring.inverse q - q)) • flip q s = 0 := by
       rw [sub_smul]; exact sub_eq_zero.mpr (add_right_cancel e.symm)
     rw [← this]; congr 1; ring
-  have h1 : ((2 : K) * (q - q⁻¹)) • (1 : A) = 0 := by
+  have h1 : ((2 : K) * (q - Ring.inverse q)) • (1 : A) = 0 := by
     rw [← (inv_letter hs).2, ← smul_mul_assoc, hz, zero_mul]
-  rcases smul_eq_zero.mp h1 with h | h
-  · exact (mul_eq_zero.mp h).resolve_left h2
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h1 with h | h
+  · exact (h2.mul_right_eq_zero).mp h
   · exact absurd h one_ne_zero
 
 /-- **No `K`-linear algebra map realises `neg`** either, unless `q² = 1`. -/
-theorem no_linear_neg [Nontrivial A] (h2 : (2 : K) ≠ 0) (hs : IsLetter q s)
-    (φ : A →ₐ[K] A) (hφ : φ s = -s) : q - q⁻¹ = 0 := by
+theorem no_linear_neg [Nontrivial A] [NoZeroSMulDivisors K A] (h2 : IsUnit (2 : K))
+    (hs : IsLetter q s) (φ : A →ₐ[K] A) (hφ : φ s = -s) : q - Ring.inverse q = 0 := by
   have e := congrArg φ hs
   unfold IsLetter at e
-  rw [map_mul, map_add, map_smul, map_one, hφ, neg_mul_neg, hs, Ring.inverse_eq_inv'] at e
-  have hz : ((2 : K) * (q - q⁻¹)) • s = 0 := by
-    have : (q - q⁻¹) • s - (q - q⁻¹) • (-s) = 0 := sub_eq_zero.mpr (add_right_cancel e)
+  rw [map_mul, map_add, map_smul, map_one, hφ, neg_mul_neg, hs] at e
+  have hz : ((2 : K) * (q - Ring.inverse q)) • s = 0 := by
+    have : (q - Ring.inverse q) • s - (q - Ring.inverse q) • (-s) = 0 :=
+      sub_eq_zero.mpr (add_right_cancel e)
     rw [← this]; module
-  have h1 : ((2 : K) * (q - q⁻¹)) • (1 : A) = 0 := by
+  have h1 : ((2 : K) * (q - Ring.inverse q)) • (1 : A) = 0 := by
     rw [← (inv_letter hs).1, ← smul_mul_assoc, hz, zero_mul]
-  rcases smul_eq_zero.mp h1 with h | h
-  · exact (mul_eq_zero.mp h).resolve_left h2
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h1 with h | h
+  · exact (h2.mul_right_eq_zero).mp h
   · exact absurd h one_ne_zero
 
 end Abstract
@@ -485,28 +491,30 @@ section NF
 
 open QOU.Machinery.H3
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `σ₀` as an element of the NF ring at `h = q − q⁻¹`. -/
-def sig0 (q : K) : H3A K (q - q⁻¹) := ⟨s0⟩
+noncomputable def sig0 (q : K) : H3A K (q - Ring.inverse q) := ⟨s0⟩
 /-- `σ₁` as an element of the NF ring. -/
-def sig1 (q : K) : H3A K (q - q⁻¹) := ⟨s1⟩
+noncomputable def sig1 (q : K) : H3A K (q - Ring.inverse q) := ⟨s1⟩
 
 theorem sig0_letter (q : K) : IsLetter q (sig0 q) := by
   unfold IsLetter; ext i
   fin_cases i <;> simp [sig0, H3A.mul_v, H3A.add_v, H3A.smul_v, H3A.one_v, mulNF, mulσ₀,
-    mulσ₁, s0, unitNF, Ring.inverse_eq_inv']
+    mulσ₁, s0, unitNF]
 
 theorem sig1_letter (q : K) : IsLetter q (sig1 q) := by
   unfold IsLetter; ext i
   fin_cases i <;> simp [sig1, H3A.mul_v, H3A.add_v, H3A.smul_v, H3A.one_v, mulNF, mulσ₀,
-    mulσ₁, s1, unitNF, Ring.inverse_eq_inv']
+    mulσ₁, s1, unitNF]
 
 /-- **The two corpus flavours of a letter carry the same eigenline pair.** -/
-theorem corpus_flavours_same_lines (q : K) :
-    (Pp q⁻¹ (flip q (sig0 q)) = Pp q (sig0 q) ∧ Pm q⁻¹ (flip q (sig0 q)) = Pm q (sig0 q)) ∧
-    (Pp q⁻¹ (flip q (sig1 q)) = Pp q (sig1 q) ∧ Pm q⁻¹ (flip q (sig1 q)) = Pm q (sig1 q)) :=
-  ⟨⟨flip_Pp, flip_Pm⟩, ⟨flip_Pp, flip_Pm⟩⟩
+theorem corpus_flavours_same_lines (q : K) (hq : IsUnit q ∨ q = 0) :
+    (Pp (Ring.inverse q) (flip q (sig0 q)) = Pp q (sig0 q) ∧
+      Pm (Ring.inverse q) (flip q (sig0 q)) = Pm q (sig0 q)) ∧
+    (Pp (Ring.inverse q) (flip q (sig1 q)) = Pp q (sig1 q) ∧
+      Pm (Ring.inverse q) (flip q (sig1 q)) = Pm q (sig1 q)) :=
+  ⟨⟨flip_Pp hq, flip_Pm hq⟩, ⟨flip_Pp hq, flip_Pm hq⟩⟩
 
 /-! ### The electron and the L↔R relabelling (coordinator question 2, bean `qou-hlx7`)
 
@@ -516,18 +524,19 @@ with dual strand weights). The L↔R relabelling replaces every letter `σ` by t
 the SAME parameter, `−σ⁻¹`. -/
 
 /-- The electron `σ₀σ₁σ₀`. -/
-def electron (q : K) : H3A K (q - q⁻¹) := sig0 q * sig1 q * sig0 q
+noncomputable def electron (q : K) : H3A K (q - Ring.inverse q) := sig0 q * sig1 q * sig0 q
 
 /-- The time-reversed electron, the mirror word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`. -/
-noncomputable def electronTimeReversed (q : K) : H3A K (q - q⁻¹) := flip q (sig0 q) * flip q (sig1 q) * flip q (sig0 q)
+noncomputable def electronTimeReversed (q : K) : H3A K (q - Ring.inverse q) :=
+  flip q (sig0 q) * flip q (sig1 q) * flip q (sig0 q)
 
-theorem flip_sig0_v (q : K) : (flip q (sig0 q)).v = ![-(q - q⁻¹), 1, 0, 0, 0, 0] := by
-  funext i; fin_cases i <;> simp [flip, sig0, H3A.smul_v, H3A.one_v, s0, unitNF, Ring.inverse_eq_inv',
-    show ∀ x y : H3A K (q - q⁻¹), (x - y).v = x.v - y.v from fun _ _ => rfl]
+theorem flip_sig0_v (q : K) : (flip q (sig0 q)).v = ![-(q - Ring.inverse q), 1, 0, 0, 0, 0] := by
+  funext i; fin_cases i <;> simp [flip, sig0, H3A.smul_v, H3A.one_v, s0, unitNF,
+    show ∀ x y : H3A K (q - Ring.inverse q), (x - y).v = x.v - y.v from fun _ _ => rfl]
 
-theorem flip_sig1_v (q : K) : (flip q (sig1 q)).v = ![-(q - q⁻¹), 0, 1, 0, 0, 0] := by
-  funext i; fin_cases i <;> simp [flip, sig1, H3A.smul_v, H3A.one_v, s1, unitNF, Ring.inverse_eq_inv',
-    show ∀ x y : H3A K (q - q⁻¹), (x - y).v = x.v - y.v from fun _ _ => rfl]
+theorem flip_sig1_v (q : K) : (flip q (sig1 q)).v = ![-(q - Ring.inverse q), 0, 1, 0, 0, 0] := by
+  funext i; fin_cases i <;> simp [flip, sig1, H3A.smul_v, H3A.one_v, s1, unitNF,
+    show ∀ x y : H3A K (q - Ring.inverse q), (x - y).v = x.v - y.v from fun _ _ => rfl]
 
 /-- The mirrored letters satisfy the braid relation. -/
 theorem flip_braid (q : K) :
@@ -573,12 +582,13 @@ theorem neg_electron (q : K) : (-sig0 q) * (-sig1 q) * (-sig0 q) = -electron q :
   simp only [electron, neg_mul, mul_neg, neg_neg]
 
 /-- The time-reversed electron's `σ₁σ₀` coordinate is `−h`. -/
-theorem electronTimeReversed_v3 (q : K) : (electronTimeReversed q).v 3 = -(q - q⁻¹) := by
+theorem electronTimeReversed_v3 (q : K) : (electronTimeReversed q).v 3 = -(q - Ring.inverse q) := by
   simp only [electronTimeReversed, H3A.mul_v, flip_sig0_v, flip_sig1_v]
   simp [mulNF, mulσ₀, mulσ₁]
 
 /-- **The mirror changes the word**: `e⁻ᵀ ≠ e⁻` whenever `h ≠ 0`. -/
-theorem electronTimeReversed_ne_electron (q : K) (hh : q - q⁻¹ ≠ 0) : electronTimeReversed q ≠ electron q := by
+theorem electronTimeReversed_ne_electron (q : K) (hh : q - Ring.inverse q ≠ 0) :
+    electronTimeReversed q ≠ electron q := by
   intro he
   have := congrArg (fun x => x.v 3) he
   simp only [electronTimeReversed_v3] at this

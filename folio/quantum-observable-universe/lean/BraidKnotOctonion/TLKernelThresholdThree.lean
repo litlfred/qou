@@ -159,7 +159,7 @@ noncomputable def P : Hecke K q q⁻¹ 2 →ₐ[K] TL :=
   (skeinToTL (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq 2)
 
 theorem jimbo_eq_rep_P (y : Hecke K q q⁻¹ 2) : jimbo q hq 2 y = rep q hq (P q hq y) := by
-  rw [jimbo_eq_tlRep_comp q hq 2]; rfl
+  rw [jimbo, jimbo_eq_tlRep_comp q q⁻¹ (mul_inv_cancel₀ hq) 2]; rfl
 
 theorem P_tlE (i : Fin 2) : P q hq (tlE q 2 i) = ee i := by
   simp only [P, AlgHom.comp_apply, tlE, map_sub, AlgHom.commutes]

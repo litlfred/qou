@@ -39,13 +39,12 @@ namespace QuantumWeight
 
 namespace QWt
 
-variable {k : Type u} [Field k] [CharZero k]
+section RingGeneral
 
-section General
-
+variable {k : Type u} [CommRing k]
 variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
   {M : Type*} [AddCommGroup M] [Module k M]
-  {ρ : QWt (1 : kˣ) a d (Module.End k M)} {lam : I → ℤ} {v : M}
+  {lam : I → ℤ} {v : M}
 
 omit [DecidableEq I] [Fintype I] in
 lemma ht_wtOf {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (l : List I) :
@@ -56,12 +55,93 @@ lemma ht_wtOf {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (l : 
     have := hht i
     rw [wtOf, map_sub, List.length_cons]; push_cast; omega
 
-omit [CharZero k] in
 /-- The weight of a nonzero weight vector is one of the finitely many weights. -/
 lemma mem_S {q : kˣ} {ρ : QWt q a d (Module.End k M)} {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : μ ∈ ρ.S := by
   by_contra h
   rw [ρ.P_eq_zero h] at hw
   exact h0 hw.symm
+
+/-- A nonzero stable submodule contains a weight vector killed by all `E_i`. -/
+lemma exists_primitive {q : kˣ} {ρ : QWt q a d (Module.End k M)} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {L : Submodule k M}
+    (hL : ρ.Stable L) (h : L ≠ ⊥) :
+    ∃ μ, ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w ∧ ∀ i, ρ.E i w = 0 := by
+  obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
+  let T : Set (I → ℤ) := {μ | ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w}
+  have hfin : T.Finite := ρ.S.finite_toSet.subset fun μ ⟨_, _, h0, h1⟩ => mem_S h1 h0
+  have hT : T.Nonempty := by
+    by_contra hT
+    refine hx0 ?_
+    have h1 := LinearMap.congr_fun ρ.P_sum x
+    rw [LinearMap.sum_apply] at h1
+    refine h1.symm.trans (Finset.sum_eq_zero fun μ _ => ?_)
+    by_contra h2
+    refine hT ⟨μ, _, hL.P μ x hx, h2, ?_⟩
+    rw [← Module.End.mul_apply, ρ.P_mul, if_pos rfl]
+  obtain ⟨μ, hμ, hmax⟩ := Set.exists_max_image T ht hfin hT
+  obtain ⟨w, hw, hw0, hPw⟩ := hμ
+  refine ⟨μ, w, hw, hw0, hPw, fun i => ?_⟩
+  by_contra hne
+  have h1 : ρ.P (μ + root a i) (ρ.E i w) = ρ.E i w := by
+    rw [← Module.End.mul_apply, ← ρ.E_P, Module.End.mul_apply, hPw]
+  have h2 := hmax _ ⟨_, hL.E i w hw, hne, h1⟩
+  have := hht i
+  rw [map_add] at h2
+  omega
+
+/-- A vector of weight `μ` is a combination of the words of weight `μ`. -/
+lemma mem_span_weight {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) :
+    w ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
+  have : ∀ x ∈ Submodule.span k (Set.range (ρ.word v)),
+      ρ.P μ x ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
+    intro x hx
+    induction hx using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨l, rfl⟩ := hx
+      rw [P_word' hv.P_v]
+      split_ifs with h
+      · exact Submodule.subset_span ⟨l, h, rfl⟩
+      · exact Submodule.zero_mem _
+    | zero => rw [map_zero]; exact Submodule.zero_mem _
+    | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
+    | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ c hx
+  rw [← hw]
+  exact this w (hv.span ▸ Submodule.mem_top)
+
+/-- Every weight of a highest-weight module is the weight of a word. -/
+lemma exists_word {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : ∃ l, μ = wtOf a lam l := by
+  by_contra h
+  push_neg at h
+  have h1 := mem_span_weight hv hw
+  rw [show {l | μ = wtOf a lam l} = ∅ from Set.eq_empty_iff_forall_notMem.mpr h, Set.image_empty,
+    Submodule.span_empty] at h1
+  exact h0 ((Submodule.mem_bot k).mp h1)
+
+/-- The highest-weight vector of a nonzero module is not zero. -/
+lemma IsHighest.ne_zero {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {w : M} (hw : w ≠ 0) : v ≠ 0 := by
+  rintro rfl
+  have h1 : ∀ l, ρ.word 0 l = 0 := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons i l ih => rw [word, ih, map_zero]
+  have h2 : (⊤ : Submodule k M) = ⊥ := by
+    rw [← hv.span, Submodule.span_eq_bot]
+    rintro _ ⟨l, rfl⟩
+    exact h1 l
+  exact hw ((Submodule.mem_bot k).mp (h2 ▸ Submodule.mem_top))
+
+end RingGeneral
+
+variable {k : Type u} [Field k] [CharZero k]
+
+section General
+
+variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
+  {M : Type*} [AddCommGroup M] [Module k M]
+  {ρ : QWt (1 : kˣ) a d (Module.End k M)} {lam : I → ℤ} {v : M}
 
 /-- The weight of a vector killed by all `E_i` is dominant. -/
 lemma dominant {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (ha : ∀ i, a i i = 2)
@@ -112,82 +192,6 @@ lemma dominant {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (ha 
   rw [List.length_replicate] at h2
   (try dsimp only at h1)
   omega
-
-omit [CharZero k] in
-/-- A nonzero stable submodule contains a weight vector killed by all `E_i`. -/
-lemma exists_primitive {q : kˣ} {ρ : QWt q a d (Module.End k M)} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {L : Submodule k M}
-    (hL : ρ.Stable L) (h : L ≠ ⊥) :
-    ∃ μ, ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w ∧ ∀ i, ρ.E i w = 0 := by
-  obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-  let T : Set (I → ℤ) := {μ | ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w}
-  have hfin : T.Finite := ρ.S.finite_toSet.subset fun μ ⟨_, _, h0, h1⟩ => mem_S h1 h0
-  have hT : T.Nonempty := by
-    by_contra hT
-    refine hx0 ?_
-    have h1 := LinearMap.congr_fun ρ.P_sum x
-    rw [LinearMap.sum_apply] at h1
-    refine h1.symm.trans (Finset.sum_eq_zero fun μ _ => ?_)
-    by_contra h2
-    refine hT ⟨μ, _, hL.P μ x hx, h2, ?_⟩
-    rw [← Module.End.mul_apply, ρ.P_mul, if_pos rfl]
-  obtain ⟨μ, hμ, hmax⟩ := Set.exists_max_image T ht hfin hT
-  obtain ⟨w, hw, hw0, hPw⟩ := hμ
-  refine ⟨μ, w, hw, hw0, hPw, fun i => ?_⟩
-  by_contra hne
-  have h1 : ρ.P (μ + root a i) (ρ.E i w) = ρ.E i w := by
-    rw [← Module.End.mul_apply, ← ρ.E_P, Module.End.mul_apply, hPw]
-  have h2 := hmax _ ⟨_, hL.E i w hw, hne, h1⟩
-  have := hht i
-  rw [map_add] at h2
-  omega
-
-omit [CharZero k] in
-/-- A vector of weight `μ` is a combination of the words of weight `μ`. -/
-lemma mem_span_weight {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
-    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) :
-    w ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
-  have : ∀ x ∈ Submodule.span k (Set.range (ρ.word v)),
-      ρ.P μ x ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
-    intro x hx
-    induction hx using Submodule.span_induction with
-    | mem x hx =>
-      obtain ⟨l, rfl⟩ := hx
-      rw [P_word' hv.P_v]
-      split_ifs with h
-      · exact Submodule.subset_span ⟨l, h, rfl⟩
-      · exact Submodule.zero_mem _
-    | zero => rw [map_zero]; exact Submodule.zero_mem _
-    | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
-    | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ c hx
-  rw [← hw]
-  exact this w (hv.span ▸ Submodule.mem_top)
-
-omit [CharZero k] in
-/-- Every weight of a highest-weight module is the weight of a word. -/
-lemma exists_word {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
-    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : ∃ l, μ = wtOf a lam l := by
-  by_contra h
-  push_neg at h
-  have h1 := mem_span_weight hv hw
-  rw [show {l | μ = wtOf a lam l} = ∅ from Set.eq_empty_iff_forall_notMem.mpr h, Set.image_empty,
-    Submodule.span_empty] at h1
-  exact h0 ((Submodule.mem_bot k).mp h1)
-
-omit [CharZero k] in
-/-- The highest-weight vector of a nonzero module is not zero. -/
-lemma IsHighest.ne_zero {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
-    {w : M} (hw : w ≠ 0) : v ≠ 0 := by
-  rintro rfl
-  have h1 : ∀ l, ρ.word 0 l = 0 := by
-    intro l
-    induction l with
-    | nil => rfl
-    | cons i l ih => rw [word, ih, map_zero]
-  have h2 : (⊤ : Submodule k M) = ⊥ := by
-    rw [← hv.span, Submodule.span_eq_bot]
-    rintro _ ⟨l, rfl⟩
-    exact h1 l
-  exact hw ((Submodule.mem_bot k).mp (h2 ▸ Submodule.mem_top))
 
 omit [CharZero k] in
 /-- A stable submodule with a nonzero vector of the highest weight is the whole module. -/

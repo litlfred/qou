@@ -186,8 +186,8 @@ theorem isSimple_quantum {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root 
   refine or_iff_not_imp_left.mpr fun hbot => ?_
   obtain ⟨μ, w, hwL, hw0, hPw, hEw⟩ := exists_primitive hht hL hbot
   have hv0 : v ≠ 0 := hv.ne_zero hw0
-  have hlam := dominant_of_generic hht ha hU hv.P_v hv.E_v hv0
-  have hmu := dominant_of_generic hht ha hU hPw hEw hw0
+  have hlam := dominant_of_generic hht ha (fun i m hm => (hU i m hm).isUnit) hv.P_v hv.E_v hv0
+  have hmu := dominant_of_generic hht ha (fun i m hm => (hU i m hm).isUnit) hPw hEw hw0
   have hspan := mem_span_weight hv hPw
   have hY : ∀ l, Y (ρ.word v l) = ((q ^ (2 * cas a d lam l) : Kˣ) : K) • ρ.word v l := by
     intro l

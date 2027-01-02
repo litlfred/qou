@@ -14,5 +14,12 @@ export default chapter({
         "generic-qou-supertrace-diophantine-and-veltman-comparison",
       ],
     }),
+    section({
+      title: "Other numbers of colours",
+      label: "sec:other-numbers-of-colours",
+      blocks: [
+        "confinement-for-other-numbers-of-colours",
+      ],
+    }),
   ],
 });

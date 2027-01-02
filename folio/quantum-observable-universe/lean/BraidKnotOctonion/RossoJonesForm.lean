@@ -169,7 +169,7 @@ theorem markov_eq_sum_char (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 /
   rw [mul_sum]
   refine sum_congr rfl fun lam _ => ?_
   rw [← mul_assoc, two_pow_mul_wD q n hq0 hq2, Ψ_apply, char,
-    SeminormalRep.trace_seminormalRepEnd]
+    SeminormalRep.seminormalRepEnd, SeminormalRep.trace_seminormalRepEnd]
   exact congrArg _ (trace_reindex_self _ _)
 
 /-- A weighted seminormal trace, as a sum over partitions. -/
@@ -179,7 +179,7 @@ theorem wtraceW_eq_sum_char (w : YoungDiagram → K) (x : Hecke K q q⁻¹ n) :
   rw [← tr_Ψ_weight]
   unfold tr
   refine sum_congr rfl fun lam _ => ?_
-  rw [Ψ_apply, char, SeminormalRep.trace_seminormalRepEnd]
+  rw [Ψ_apply, char, SeminormalRep.seminormalRepEnd, SeminormalRep.trace_seminormalRepEnd]
   exact congrArg _ (trace_reindex_self _ _)
 
 /-- `P` is a minimal idempotent of the block `λ`: idempotent, zero in every other block, and of
