@@ -151,6 +151,16 @@ Both are proved in Lean, in
 [`WordStability.lean`](../../folio/quantum-observable-universe/lean/QOU/Confinement/WordStability.lean).
 The three verdicts in the audit of section 6 change from "depends" to "sound".
 
+## Status on 2027-01-02
+
+The counts in section 6 are of 2026-12-28. Since then the paper was split into five volumes and
+other work on main restated many of these pages. Lepton number is now a sum over the particles
+present (#22720), the crossing formulas are corrected (#22713), and the audit covers statements and
+proofs as well as definitions (#22226). Pull request #21410 adds the network response and stability
+by the word. Still to settle: `def:demand-profile`, whose demand is read off coefficients in the
+standard basis, and `def:q-energy`, which writes the function of a braid word as a function of the
+closed braid.
+
 ## Work items
 
 Epic `qou-x2v3`, under the milestone `qou-5vkl` (Stability, platform & swarm):
