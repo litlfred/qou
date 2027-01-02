@@ -241,4 +241,68 @@ def su7DarkConfinement_int_model : GenericQOUConfinementSystem ℤ where
   h_b1 := by unfold threeRvB1; norm_num
   f26_geometric_prefactor_open := True
 
+/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2`
+generic-`(r_V, N_g)` asymptotic freedom, two-loop Caswell–Jones Banks–Zaks conformal-window,
+and dimensional-transmutation hierarchy theorems over any strictly ordered commutative ring
+`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0 sorry`, zero `[Field]` or `Matrix`
+binders):
+1. Cleared Caswell–Jones Casimir decomposition, asymptotic-freedom / Landau-pole equivalence,
+   strict monotonicity in `(r_V, N_g)`, and exact integer asymptotic-freedom ceilings for
+   `r_V ∈ {2, 3, 5, 7}`;
+2. Exact two-loop Banks–Zaks sign-flip threshold, IR fixed-point positivity (`0 < α_*`),
+   exact integer phase boundaries for `r_V ∈ {2, 3, 5, 7}`, and exact SM `(3, 3)` /
+   pure-glue `SU(7)_dark` `(7, 0)` beta coefficients;
+3. Cleared one-loop log-hierarchy cross-ratio (`b0_1 L_1 = b0_2 L_2`, `L_2 < L_1`),
+   exact `SU(7)_dark` vs. QCD coupling/hierarchy lock (`11 L_dark = 3 L_QCD`,
+   `3 α_dark^{-1} = 11 α_QCD^{-1}`), and the `SU(7)` confining-window obstruction
+   (`41 ≤ threeB0 7 N_g` and `threeB0 3 3 < threeB0 7 N_g` for all `N_g ≤ 9`). -/
+theorem generic_qou_asymptotic_freedom_banks_zaks_and_hierarchy_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    ((∀ rV Ng : R, 34 * rV ^ 3 - (20 * rV ^ 2 + 6 * (rV ^ 2 - 1)) * Ng = threeRvB1 rV Ng)
+      ∧ (∀ rV Ng : R,
+        (0 < threeB0 rV Ng ↔ 4 * Ng < 11 * rV) ∧
+        (threeB0 rV Ng ≤ 0 ↔ 11 * rV ≤ 4 * Ng))
+      ∧ (∀ r1 r2 Ng1 Ng2 : R, r1 < r2 → Ng1 < Ng2 →
+        threeB0 r1 Ng1 < threeB0 r2 Ng1 ∧ threeB0 r1 Ng2 < threeB0 r1 Ng1)
+      ∧ ((0 < threeB0 (2 : ℤ) 5 ∧ threeB0 (2 : ℤ) 6 < 0) ∧
+        (0 < threeB0 (3 : ℤ) 8 ∧ threeB0 (3 : ℤ) 9 < 0) ∧
+        (0 < threeB0 (5 : ℤ) 13 ∧ threeB0 (5 : ℤ) 14 < 0) ∧
+        (0 < threeB0 (7 : ℤ) 19 ∧ threeB0 (7 : ℤ) 20 < 0)))
+    ∧ ((∀ rV Ng : R, threeRvB1 rV Ng < 0 ↔ 34 * rV ^ 3 < (26 * rV ^ 2 - 6) * Ng)
+      ∧ (∀ b0 b1 pi alphaStar : R,
+        0 < b0 → b1 < 0 → 0 < pi → (-b1) * alphaStar = 4 * pi * b0 → 0 < alphaStar)
+      ∧ ((0 < threeRvB1 (2 : ℤ) 2 ∧ threeRvB1 (2 : ℤ) 3 < 0) ∧
+        (0 < threeRvB1 (3 : ℤ) 4 ∧ threeRvB1 (3 : ℤ) 5 < 0) ∧
+        (0 < threeRvB1 (5 : ℤ) 6 ∧ threeRvB1 (5 : ℤ) 7 < 0) ∧
+        (0 < threeRvB1 (7 : ℤ) 9 ∧ threeRvB1 (7 : ℤ) 10 < 0))
+      ∧ (threeB0 (3 : ℤ) 3 = 21 ∧
+        threeRvB1 (3 : ℤ) 3 = 9 * 26 ∧
+        threeB0 (7 : ℤ) 0 = 77 ∧
+        threeRvB1 (7 : ℤ) 0 = 7 * 1666))
+    ∧ ((∀ b0_1 b0_2 alphaUV pi L1 L2 : R,
+        0 < b0_1 → b0_1 < b0_2 → 0 < alphaUV → 0 < pi →
+        b0_1 * alphaUV * L1 = 2 * pi → b0_2 * alphaUV * L2 = 2 * pi →
+        b0_1 * L1 = b0_2 * L2 ∧ L2 < L1)
+      ∧ (∀ Ldark Lqcd invAlphaDark invAlphaQcd pi : R,
+        77 * Ldark = 21 * Lqcd →
+        77 * Lqcd = 6 * pi * invAlphaDark →
+        21 * Lqcd = 6 * pi * invAlphaQcd →
+        0 < pi →
+        11 * Ldark = 3 * Lqcd ∧ 3 * invAlphaDark = 11 * invAlphaQcd)
+      ∧ (∀ Ng : ℤ, Ng ≤ 9 →
+        41 ≤ threeB0 (7 : ℤ) Ng ∧ threeB0 (3 : ℤ) 3 < threeB0 (7 : ℤ) Ng)) := by
+  exact ⟨⟨caswell_jones_b1_from_casimirs,
+      asymptotic_freedom_iff,
+      fun _ _ _ _ hr hNg => b0_strict_monotonicity hr hNg,
+      asymptotic_freedom_ceilings_r2_r3_r5_r7⟩,
+    ⟨banks_zaks_sign_flip_iff,
+      fun _ _ _ _ hb0 hb1 hpi hfp => banks_zaks_fixed_point_pos hb0 hb1 hpi hfp,
+      banks_zaks_phase_boundaries_r2_r3_r5_r7,
+      sm_and_su7_dark_exact_coefficients⟩,
+    ⟨fun _ _ _ _ _ _ hb1 hb12 halpha hpi hL1 hL2 =>
+      one_loop_log_hierarchy_ratio_cleared hb1 hb12 halpha hpi hL1 hL2,
+      fun _ _ _ _ _ hEq hDark hQcd hpi =>
+      su7_dark_vs_qcd_hierarchy_and_coupling_lock hEq hDark hQcd hpi,
+      su7_confining_cannot_match_qcd_b0⟩⟩
+
 end QOU.StandardModel.GenericQOUAsymptoticFreedomBanksZaksAndHierarchyBridge

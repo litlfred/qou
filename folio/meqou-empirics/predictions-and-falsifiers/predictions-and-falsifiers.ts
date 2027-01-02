@@ -51,6 +51,7 @@ export default chapter({
         "dense-matter-and-palatini-gravity-falsifiers",
         "generic-gravity-planck-and-koszul-supertrace-comparison",
         "gs-confinement-character-and-koszul-determinant-comparison",
+        "f26-dynamical-transmutation-and-bring-a4star-comparison",
       ],
     }),
     section({
@@ -62,6 +63,7 @@ export default chapter({
         "w-r-searches",
         "photon-twisted-koszul-and-generic-bsm-comparison",
         "anick-koszul-homological-and-cubic-braid-comparison",
+        "generic-qou-asymptotic-freedom-banks-zaks-hierarchy-comparison",
       ],
     }),
     section({

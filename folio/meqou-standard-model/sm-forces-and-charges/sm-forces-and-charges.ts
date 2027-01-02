@@ -64,6 +64,8 @@ export default chapter({
         "coupled-qou-beyond-sm-predictive-system-proof",
         "nonabelian-koszul-and-generic-strand-pullback",
         "nonabelian-koszul-and-generic-strand-pullback-proof",
+        "generic-qou-asymptotic-freedom-banks-zaks-hierarchy",
+        "generic-qou-asymptotic-freedom-banks-zaks-hierarchy-proof",
       ],
     }),
   ],
