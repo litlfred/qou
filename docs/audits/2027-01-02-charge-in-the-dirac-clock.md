@@ -21,3 +21,56 @@ braiding M_{X,Y} = β_{Y,X}β_{X,Y}, equal to T_{X⊗Y}T_X⁻¹T_Y⁻¹ in a bal
 - **T4. From meeting time to coupling.** Name the page that turns a real power of q into a duration, an
   angle or an energy (thermal step, Wick rotation). Name the remaining choice.
 - **T5.** No comparison with a measured number.
+
+## 2. Results
+
+Lean: `QOU/BraidsAndKnots/ChargedDiracClock.lean` (lean-direct, `-DautoImplicit=false`, exit 0, no
+`sorry`).
+
+**T1, a charge in the clock generator.**
+- A term C added to 𝒟 gives (𝒟 + C)² = 𝒟² + (𝒟C + C𝒟) + C². For 𝒟_x² = 𝒟² + c² with no cross term, C must
+  anticommute with 𝒟. A term that commutes with 𝒟 gives the cross term 2𝒟C (**Lean**
+  `commuting_term_cross`). So the form is forced: the charge enters through one more Clifford letter.
+- Realisation (**Lean** `charge_letter_sq`): with anticommuting letters Γ, X, Γ² = X² = 1, both commuting
+  with 𝒟 and with c, the operator 𝒟_x = 𝒟Γ + cX satisfies 𝒟_x² = 𝒟² + c² = (a + 1)² + c² on the label a.
+  This is Kostant's operator for su(2) ⊕ u(1) in the form of one extra letter. It is first order.
+- **The size c is not forced.** The argument of `prop:super-time-square` item 2 forces the constant 1
+  and w² = 1 because those terms fail to commute with the spin strand. cX commutes with the spin strand for
+  every central c, so c² stays free. With c² = 2kx² one recovers the swarm manager's T_L = q^{kx²}: the
+  line strength k is a free number, not fixed by the clock generator.
+
+**T2, meeting time.** With T = q^{(𝒟_x²−1)/2} and additive charges, the charge part of the exponent of
+M_{X,Y} = T_{X⊗Y}T_X⁻¹T_Y⁻¹ is k(x + y)² − kx² − ky² = **2kxy**, exactly the product of the charges
+(**Lean** `meeting_exponent`). The label part is the usual double-braiding exponent.
+
+**T3, the two operators are different.**
+- In 𝒟_∇ = q⁻¹N + ħ_q P, the twist adds ħ_q R_{ι(a)}, right multiplication, which commutes with every
+  left-module map. Its square therefore has the cross term 2ħ_q·𝒟R. That cross term is the linear vertex
+  of the coupling note.
+- In the clock generator, the charge letter anticommutes with 𝒟 and gives no cross term, only c².
+- So on the pages the twist of 𝒟_∇ is not the charge letter of 𝒟_x. One could try to match them by
+  setting q⁻¹N = 𝒜 and ħ_q P = 1, the forced constant, so P = 1/ħ_q, and by sending ι(a) to an odd letter
+  with ħ_q·ι(a) = cX. That needs a grading in which R_{ι(a)} anticommutes with 𝒟_∇, which is not on a page.
+  It would link c = ħ_q·|ι(a)|, but only as a choice.
+- **Verdict: different operators.** The vertex weight ħ_q of 𝒟_∇ has no place in the meeting time as the
+  book defines it. The meeting time carries the product 2kxy, with k free. The coupling note's exchange,
+  −2J_AJ_B/B, carries no ħ_q either. So, on the pages, neither route puts ħ_q into the coupling.
+
+**T4, from meeting time to coupling.**
+- The book turns a real power of q into a step of imaginary time: the thermal step σ_q = φ_{q⁻²} is the
+  modular automorphism of the Haar state (`def:reeb-thermal-circle`, the KMS identity h(xy) = h(yσ_q(x))).
+- The step to a phase is the categorical Wick rotation (`prop:categorical-wick-rotation`): on the Fourier
+  axis a crossing goes to its inverse, for grouplikes additive in the parameter.
+- So the meeting factor q^{2kxy} reads as a Euclidean weight e^{−βE} with E ∝ 2kxy, in the unit where one
+  thermal step is q^{−2}. **The remaining choice** is the conversion between one thermal step and a
+  physical duration or angle; no page fixes it. The aeon time plays no part, and the process time only
+  counts meetings.
+
+## 3. Summary
+
+The charge enters the clock generator through one more Clifford letter, a forced form, and the meeting of
+two charges carries exactly 2kxy. But the line strength k is free, and the book's other Dirac operator
+𝒟_∇ is a different operator: its twist weight ħ_q does not enter the meeting time, and the earlier
+exchange is free of ħ_q too. So the strength of the coupling is set neither by ħ_q nor by the clock: on the
+clock route by the free k, on the 𝒟_∇ route by a trace ratio over the matter modules. No number is
+computed (T5).
