@@ -23,8 +23,11 @@ In a braided category the crossing of a body is fixed by the crossings of its pa
   the braid relation exactly when `k (k - h) (s - t) = 0`.
 * `unlike_letter_braid`: the same condition for two like strands and one unlike strand, when like
   strands cross by `s` and unlike ones by `s - k`.
-* `unlike_letter_eq_like`: with the unlike strand in the middle the condition is `k² (s - t) = 0`,
-  so both together force `k h (s - t) = 0`, and `k = 0` is the only letter left.
+* `unlike_between_braid`: with the unlike strand in the middle, and letters `s - k`, `s - l` for the
+  two orders, the condition is `k l (s - t) = 0`.
+* `unlike_letter_eq_like`: for one letter in both orders, `k = l`, this forces `k h (s - t) = 0`, and
+  `k = 0` is the only letter left.
+* `ordered_letters`: `k = 0`, `l = h` meets all conditions: `s` in one order and `s⁻¹` in the other.
 * `mixed_letter_braid`: for the mixed letter, `2 k = h`, the relation forces `h² (s - t) = 0`.
 
 The algebra is over a commutative ring, and nothing is divided by `2`.
@@ -101,15 +104,22 @@ theorem unlike_letter_braid (k : R) (hs : s * s = h • s + 1) (ht : t * t = h �
     module
   rw [← sub_eq_zero, e]
 
-/-- **An unlike strand between two like ones.** Here the condition is `k² (s - t) = 0`. -/
-theorem unlike_between_braid (k : R) (hb : s * t * s = t * s * t) :
-    (s - k • (1 : A)) * t * (s - k • (1 : A)) = (t - k • (1 : A)) * s * (t - k • (1 : A)) ↔
-      (k * k) • (s - t) = 0 := by
-  have e : (s - k • (1 : A)) * t * (s - k • (1 : A)) -
-      (t - k • (1 : A)) * s * (t - k • (1 : A)) = -((k * k) • (s - t)) := by
+/-- **An unlike strand between two like ones.** The pair crosses by `s - k` in one order and by
+`s - l` in the other. The condition is `k l (s - t) = 0`. -/
+theorem unlike_between_braid (k l : R) (hb : s * t * s = t * s * t) :
+    (s - k • (1 : A)) * t * (s - l • (1 : A)) = (t - l • (1 : A)) * s * (t - k • (1 : A)) ↔
+      (k * l) • (s - t) = 0 := by
+  have e : (s - k • (1 : A)) * t * (s - l • (1 : A)) -
+      (t - l • (1 : A)) * s * (t - k • (1 : A)) = -((k * l) • (s - t)) := by
     simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, hb]
     module
   rw [← sub_eq_zero, e, neg_eq_zero]
+
+/-- **One kind always in front.** The letters `s` in one order of an unlike pair and `s - h = s⁻¹` in
+the other meet all three conditions: `k (k - h) = 0`, `l (l - h) = 0` and `k l = 0`. -/
+theorem ordered_letters (s t : A) (h : R) :
+    ((0 : R) * (0 - h)) • (s - t) = 0 ∧ (h * (h - h)) • (s - t) = 0 ∧ ((0 : R) * h) • (s - t) = 0 := by
+  simp
 
 /-- **One letter for all pairs.** If like strands cross by `s` and every unlike pair, in either
 order, crosses by `s - k`, then the two braid relations together force `k h (s - t) = 0`. So where
@@ -122,7 +132,7 @@ theorem unlike_letter_eq_like (k : R) (hs : s * s = h • s + 1) (ht : t * t = h
       (t - k • (1 : A)) * s * (t - k • (1 : A))) :
     (k * h) • (s - t) = 0 := by
   have e1 := (unlike_letter_braid k hs ht hb).1 h1
-  have e2 := (unlike_between_braid k hb).1 h2
+  have e2 := (unlike_between_braid k k hb).1 h2
   have : k * h = k * k - k * (k - h) := by ring
   rw [this, sub_smul, e1, e2, sub_zero]
 

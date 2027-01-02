@@ -22,7 +22,7 @@ Let `C` be a braided category with duals, `c` its crossing.
 | Rule | Formula | From |
 |---|---|---|
 | A. Bodies | `c` of `X₁…X_m` with `Y₁…Y_n` is the product of the `mn` crossings of the parts, all in the same direction | hexagon axioms |
-| B. States | `(g ⊗ f) c_{X,Y} = c_{X′,Y′} (f ⊗ g)` for all `f : X → X′`, `g : Y → Y′` | naturality; Lean `crossing_commutes` |
+| B. States | `(g ⊗ f) c_{X,Y} = c_{X′,Y′} (f ⊗ g)` for all `f : X → X′`, `g : Y → Y′` | naturality; Mathlib `braiding_naturality`, for one `f` on both strands `crossing_commutes` |
 | C. Copies | a body isomorphic to `X` crosses as `X` does, with the same two numbers if `X` is a Hecke strand | from B; Lean `crossing_of_copy`, `hecke_of_copy` |
 | D. Antiparticles | `c_{X*,Y*}` is the dual of `c_{X,Y}`: same direction. `c_{X*,Y}` is `c_{X,Y}⁻¹` turned by a cap and a cup | axiom W0 and naturality |
 | E. Characters | the state of a body enters through a trace or a functional on the finished braid. It does not change a letter | the earlier note |
@@ -38,21 +38,25 @@ B says what "two states of one strand" means for a crossing: there is one crossi
 
 None of these is a choice for one pair of states.
 
-**What a letter of its own for unlike pairs would need.** Let like strands cross by `σ` and unlike ones, in either order, by `σ − k`. Sorting three strands in two ways must give the same result:
+**What a letter of its own for unlike pairs would need.** Let like strands cross by `σ`, an unlike pair by `σ − k` in one order and by `σ − l` in the other. Sorting three strands in two ways must give the same result. Each condition is times `σ₀ − σ₁`:
 
 | Three strands | Condition | Lean |
 |---|---|---|
-| two like, then one unlike | `k(k − h)(σ₀ − σ₁) = 0` | `unlike_letter_braid` |
-| the unlike one in the middle | `k²(σ₀ − σ₁) = 0` | `unlike_between_braid` |
-| both | `k h (σ₀ − σ₁) = 0` | `unlike_letter_eq_like` |
+| two like next to each other | `k(k − h) = 0` and `l(l − h) = 0` | `unlike_letter_braid` |
+| the unlike one in the middle | `k l = 0` | `unlike_between_braid` |
 
-If `h` is a unit and `σ₀ ≠ σ₁` has no torsion, then `k = 0`. So unlike strands cross by `σ` too. The mixed letter has `k = h/2` and fails already in the first row (`mixed_letter_braid`).
+Over a domain with `h ≠ 0`, and `σ₀ ≠ σ₁` without torsion, three cases are left, of two kinds:
+
+1. **`k = l = 0`: unlike strands cross by `σ` too.** This is the only case with the same letter in both orders (`unlike_letter_eq_like`).
+2. **`k = 0, l = h`, or the other way round: `σ` in one order, `σ⁻¹` in the other** (`ordered_letters`). One kind always passes in front, and a full turn of the two does nothing. Independent strands behave like this.
+
+**The present average is exactly the mean of the two letters of kind 2.** The mean itself has `k = l = h/2` and fails (`mixed_letter_braid`). Kind 2 is the nearest consistent rule. The braid relation allows it. For proton and neutron, and for up and down, rule B excludes it, because they are two states of one strand: such a crossing would not commute with turning one state into the other. It would hold if they were two independent strands.
 
 A remark on the argument: that `m²` is a number does not by itself exclude `m`. The crossing of a symmetric category also squares to a number. The braid relation excludes it.
 
 ## 2. The Standard Model as an instance
 
-A quark strand is `W ⊠ F`. A nucleon is three of them. Its colour is `Λ³W ≅ ∅`, its label the part of `F⊗F⊗F` that is a copy of `F`, because `Λ²F ≅ ∅`. So **as far as colour and label go, a nucleon is a copy of `F`, and proton and neutron are its two states.** By C it crosses as `F` does.
+A quark strand is `W ⊠ F`. A nucleon is three of them. Its colour is `Λ³W ≅ ∅`, its label the part of `F⊗F⊗F` that is a copy of `F`, because `Λ²F ≅ ∅`. This is the part of isospin ½; `F⊗F⊗F` also has the part of isospin 3/2, which belongs to the Δ. It holds two copies of `F`, and by C it does not matter which is used. So **as far as colour and label go, a nucleon is a copy of `F`, and proton and neutron are its two states.** By C it crosses as `F` does.
 
 | Pair | What the rule gives |
 |---|---|
@@ -64,7 +68,7 @@ A quark strand is `W ⊠ F`. A nucleon is three of them. Its colour is `Λ³W �
 
 `σ` is one map on the pair. On equal labels it is the number `q`. On unequal labels it can also exchange the labels; its values there are `q` and `−q⁻¹`.
 
-**Checked by direct computation** (`q = 3/2`, rational numbers). Two nucleons pass each other by nine quark crossings. On the label these nine crossings are `q⁴` times one crossing `σ` of two nucleon labels, for all four pairs pp, pn, np, nn. On the colour they are the number `q³`. So one letter per pair of nucleons is enough, and it is `σ`. The factor `q⁷` only reflects the scale of `σ`: with the units that make the volume forms trivial (`q^(−1/2)` on `F`, `q^(−1/3)` on `W`, for each crossing), the nine crossings are exactly one crossing of `F`.
+**Checked by direct computation** (`q = 3/2`, rational numbers). Two nucleons pass each other by nine quark crossings. On the label these nine crossings are `q⁴` times one crossing `σ` of two nucleon labels, for all four pairs pp, pn, np, nn. On the colour they are the number `q³`. So one letter per pair of nucleons is enough, and it is `σ`. The factor `q⁷` only reflects the scale of `σ`: with the units that make the volume forms trivial (`q^(−1/2)` on `F`, `q^(−1/3)` on `W`, for each crossing), the nine crossings are exactly one crossing of `F`. The factors hold for every `q`: a strand passing its own top exterior power gives the number `q`. On the label this is `q²` for pair past pair, `q` and `q` for a pair past a single label, and one `σ`. On the colour it is `q` for each of three strands.
 
 **Limits.** `F` is a label, not a strand of the model (N71). With electric charge in, a right-handed up and a right-handed down quark carry different powers of `L` and are different objects. Their crossing then has an extra number `u^(xy)`. That splits the pairs by a phase, and it is not an average either.
 
@@ -89,7 +93,7 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 | `def:typed-crossing-operator` | letters by quark flavour | no |
 | `def:atomic-braid`, Table 1, nn and pn | letters by nucleon type | no |
 | same, electron-proton | `σ⁻¹`, "attraction" | not shown. Through `L` alone the rule gives a number `u^(xy)`, not a Hecke letter |
-| same, electron-neutron | no crossing | yes, through `L`: the total charge is 0 |
+| same, electron-neutron | no crossing | no, not in general. `L` carries the hypercharge, not the electric charge. For a left-handed neutron and electron it is not 0; it is 0 for a neutron of right-handed quarks only |
 | same, electron-electron | `σ`, "repulsion" | yes for the strand `V`; the reason should be the strand, not the charge |
 | same, hydrogen | eigenvalues `(q⁵, −q⁻⁵)` for `A = 1` only | no |
 | `def:inter-nucleon-channel-color-tube` | weights by the quark content of two nucleons | no; the page says it is a choice |
@@ -97,7 +101,7 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 | `prop:pn-averaging-uniqueness` | invariance under `q ↦ q⁻¹` asked at pn only | no; the same demand at pp would exclude `σ` there |
 | `def:atom-word` | one connector for each neighbouring pair of nucleons | one letter for a pair: yes (section 2). Neighbours only: a choice of the word |
 | `def:charged-lepton-braids` | the extra crossing changes sign after the first rung | no; the page says it is not explained |
-| `def:categorical-meson` | the mirror word `σ₀⁻²` for the antiparticle | no; by D the antiparticle is the dual, with the same direction |
+| `def:categorical-meson` | the mirror word `σ₀⁻²` for the antiparticle | yes: `def:antiparticle` uses the mirror picture, read at `q⁻¹`, for every particle. The meson page does not say that it is read at `q⁻¹` |
 | `def:hadron`, electron excluded | a hadron word must be pure, a lepton word not | no common rule for both is given |
 | `def:neutrino-knot` | the word is a framed unknot | no; the page says it is a separate choice |
 | N71 | a label `F` for quarks; leptons use `V` | the weight comes from S1 for all sixteen states; the separate label is chosen |
@@ -107,18 +111,20 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 
 ## 5. Question for the owner
 
-*Proton-neutron pairs in an atom are averaged between a crossing and its inverse. The general rule gives the plain crossing. Which holds?*
+*Proton-neutron pairs in an atom are averaged between a crossing and its inverse. If the flavour label `F` of N71 crosses like `V`, and spin, place and charge are left out, the general rule gives the plain crossing for them. Which holds?*
 
-- **1. The general rule (recommended).** pn pairs cross by `σ`, like pp and nn. This is your principle applied as it stands.
-- **2. Keep the average, as a named choice for nuclei.** The book then says that it is an exception to the general rule and not a crossing.
+- **1. The general rule (recommended).** pn pairs cross by `σ`, like pp and nn. No rule is left that holds for nuclei only. The cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446), and the β baselines made from these letters become 0.
+- **2. Keep the average, as a named choice for nuclei.** The numbers stay. The book then says that it is an exception to the general rule and not a crossing.
 - **3. Leave it as it is for now.** This also holds while there is no answer.
+
+A fourth rule is consistent as a braid: `σ` in one order and `σ⁻¹` in the other, whose mean is the present average. It needs proton and neutron to be independent strands, against N71, so it is not offered as an option.
 
 **What depends on it.** Numbers from [the audit](2027-01-01-flavour-rule-audit.md), with quarks by `σ`. They show the cost and are not a reason.
 
 | Quantity | Average kept (2) | General rule (1) |
 |---|---|---|
 | 1D chain binding ²H, ³H, ³He, ⁴He, MeV | 0.446, 1.236, 1.236, 2.027 | −0.254, 0.537, 0.537, 1.327 |
-| β baselines from these letters, ³H to ²¹⁰Bi, MeV | 0.017 to 0.737 | 0 |
+| β baselines from these letters, current readout, smallest and largest, MeV | 0.019 and 0.627 | 0 |
 | `Q_α`, chain only, median error | 124.1 % | 139.0 % |
 | `Q_α`, mixed, median error | 455.7 % | 455.7 % |
 | scored `m_n`, `Δm_np`, `Q_β(n)`; the production binding | no change | no change |
@@ -133,7 +139,9 @@ Pages that carry the average itself: `def:atomic-braid` with Table 1, `def:atom-
 
 `python3 computations/audits/crossing_rule_for_composites.py`: the nine crossings, and that a letter `σ − k` on unequal labels, as an operator on `F ⊗ F`, satisfies the braid relation only for `k = 0` and commutes with turning a neutron into a proton only for `k = 0`. At one value of `q`.
 
-**Not in Lean:** rule D; that the nucleon's label part is a copy of `F`; the factors `q⁴` and `q³` for general `q`.
+The Lean relations are about letters chosen by type; the script is about the states of one strand. These are two models, and both exclude the average.
+
+**Not in Lean:** rule D; that the nucleon's label part is a copy of `F`; the factors `q⁴` and `q³`, which are argued in section 2 and checked at one value of `q` (the independent check ran four more).
 
 ## Literature
 
