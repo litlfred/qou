@@ -3,8 +3,8 @@
 Lean: [`QOU/Molecular/HydrogenBondFactorFree.lean`](../../folio/quantum-observable-universe/lean/QOU/Molecular/HydrogenBondFactorFree.lean)
 (no `sorry`). Page: `prop:two-hydrogen-bond-factor`. No measured value enters a proof, and no alternative is chosen by its miss.
 
-The model sets L = 2 (q − 1/q)² E_OH (`waterLatentHeat`), and two of the three rows multiply this by a cooperativity factor q + 1/q − 1.
-The bond energy E_OH is a separate choice, free by `LateChoicesFree.oh_scale_rescales` (PR 22768).
+The model sets L = 2 (q − 1/q)² E_OH (`waterLatentHeat`), and two of the four rows multiply this by a cooperativity factor q + 1/q − 1.
+The bond energy E_OH is a separate choice, free by `LateChoicesFree.oh_scale_rescales` (`QOU.Nuclear`, PR 22768).
 
 ## Literature
 
@@ -36,8 +36,13 @@ sign, q + 1/q − 2; near q = 1 this is a quarter of (q − 1/q)².
 
 ## Rows
 
-The three water rows stay Selected and no number changes. Two of them use the cooperativity factor and one does not. The comparison page
+No number changes. Table 3.3b of `ACCURACY.md` has four water rows, and the headline table repeats the first. Two of the four (both 40.48)
+use the cooperativity factor and two (39.99 and 40.10) do not. The comparison page
 `rem:core-valence-koszul-hybridization-and-bond-angles-comparison` lists both versions for every bond energy.
+
+- The 39.99 row was Conditional and the second 40.48 row was External formula. Both use the chosen factor, so both are Selected now, like
+  the other two (rule of January 1: a row that rests on a choice is Selected).
+- Three places printed the cooperativity factor as q₀² − 1. The value used is q₀ + 1/q₀ − 1, and they now say [2] − 1.
 
 `computations/hbond_categorical_action.py` still says in its docstring that the suppression is derived. Its text is left as it is, because
 an edit would make its witness out of date; the page that uses it now says that the suppression is a choice.
