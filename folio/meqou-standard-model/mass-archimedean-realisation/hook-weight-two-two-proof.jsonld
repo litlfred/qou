@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-hook-weight-two-two",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hook-weight-two-two",
+  "kind": "proof",
+  "title": "Proof of the dimension and weight of $[2,2]$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-hook-weight-two-two"
+  ],
+  "text": "hook-weight-two-two-proof.md",
+  "provenance": "authored"
+}

@@ -1,3 +1,5 @@
+*This remark is a reading, not a result.* The equality $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is classical \cite{thurston1978}; the model-side statement that is proved is [the figure-eight row](#meqou-annexes:prop:b1-figure-8-row-theorem). What is read in here is the middle term below: that this number is *the* depth-2 grouplike value of the [depth correspondence](#conj:gb-depth-period-correspondence), which is a conjecture. The 50-digit computation checks the arithmetic of the classical equality; it does not test the reading.
+
 *The hyperbolic volume of the figure-8 knot $4_1$ embedded in
 Bring's genus-4 surface
 ([Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration))
@@ -67,7 +69,7 @@ The depth correspondence predicts analogous canonical witnesses at every depth:
 | Depth | Bring object | Predicted std-image |
 |---|---|---|
 | 2 | figure-8 in genus-4 ($4_1$) | $2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988\ldots$ (confirmed) |
-| 3 | $\mathrm{Li}_3$ at $\zeta_5$ ($S_5$-natural Bring root of unity) | $\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) \in \mathcal{P}_3/\mathcal{P}_2$ |
+| 3 | $\mathrm{Li}_3$ at $\zeta_5$ ($S_5$-natural Bring root of unity) | $\mathrm{Cl}_3(2\pi/5) = \mathrm{Re}\,\mathrm{Li}_3(\zeta_5) \in \mathcal{P}_3/\mathcal{P}_2$; the imaginary part is [Tate-rational](#prop:bring-trilog-imaginary-tate-rational) |
 | $n$ | $\mathrm{Li}_n^q$ at the $S_5$-orbit of $\zeta_5$ | weight-$n$ Goncharov motivic period |
 
 **Depth-2 ceiling for hyperbolic 3-manifold volumes.** Every finite-volume

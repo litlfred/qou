@@ -1,0 +1,191 @@
+{
+ "remainder_growth_depth_30_MeV": {
+  "-16.0": {
+   "rms_20_40_80_to_double": [
+    4.65,
+    5.79,
+    7.89
+   ],
+   "power": 0.38
+  },
+  "-12.0": {
+   "rms_20_40_80_to_double": [
+    5.54,
+    7.79,
+    11.43
+   ],
+   "power": 0.52
+  },
+  "-8.0": {
+   "rms_20_40_80_to_double": [
+    5.32,
+    11.21,
+    14.08
+   ],
+   "power": 0.7
+  },
+  "-4.0": {
+   "rms_20_40_80_to_double": [
+    7.45,
+    12.16,
+    19.4
+   ],
+   "power": 0.69
+  }
+ },
+ "rows": [
+  {
+   "Z": 82,
+   "N": 126,
+   "three_powers_MeV_by_window": [
+    24.56,
+    24.5,
+    24.6,
+    24.56
+   ],
+   "four_powers_MeV_by_window": [
+    10.81,
+    11.14,
+    10.56,
+    10.59
+   ],
+   "strutinsky_4_1.2_MeV": 9.359646
+  },
+  {
+   "Z": 82,
+   "N": 110,
+   "three_powers_MeV_by_window": [
+    11.72,
+    11.67,
+    11.75,
+    11.71
+   ],
+   "four_powers_MeV_by_window": [
+    -2.17,
+    -1.74,
+    -2.48,
+    -2.3
+   ],
+   "strutinsky_4_1.2_MeV": -3.75379
+  },
+  {
+   "Z": 50,
+   "N": 82,
+   "three_powers_MeV_by_window": [
+    21.99,
+    21.93,
+    22.02,
+    21.98
+   ],
+   "four_powers_MeV_by_window": [
+    7.82,
+    8.16,
+    7.61,
+    7.58
+   ],
+   "strutinsky_4_1.2_MeV": 5.778277
+  },
+  {
+   "Z": 50,
+   "N": 70,
+   "three_powers_MeV_by_window": [
+    16.63,
+    16.58,
+    16.66,
+    16.61
+   ],
+   "four_powers_MeV_by_window": [
+    2.46,
+    2.86,
+    2.19,
+    2.34
+   ],
+   "strutinsky_4_1.2_MeV": -0.236846
+  },
+  {
+   "Z": 40,
+   "N": 50,
+   "three_powers_MeV_by_window": [
+    20.32,
+    20.28,
+    20.35,
+    20.3
+   ],
+   "four_powers_MeV_by_window": [
+    5.96,
+    6.39,
+    5.66,
+    5.89
+   ],
+   "strutinsky_4_1.2_MeV": 1.60174
+  },
+  {
+   "Z": 28,
+   "N": 34,
+   "three_powers_MeV_by_window": [
+    13.9,
+    13.87,
+    13.93,
+    13.88
+   ],
+   "four_powers_MeV_by_window": [
+    -0.96,
+    -0.5,
+    -1.26,
+    -1.1
+   ],
+   "strutinsky_4_1.2_MeV": -7.838115
+  },
+  {
+   "Z": 20,
+   "N": 28,
+   "three_powers_MeV_by_window": [
+    22.35,
+    22.32,
+    22.37,
+    22.33
+   ],
+   "four_powers_MeV_by_window": [
+    7.14,
+    7.55,
+    6.89,
+    6.84
+   ],
+   "strutinsky_4_1.2_MeV": -1.037083
+  },
+  {
+   "Z": 20,
+   "N": 20,
+   "three_powers_MeV_by_window": [
+    29.99,
+    29.96,
+    30.01,
+    29.97
+   ],
+   "four_powers_MeV_by_window": [
+    14.51,
+    15.01,
+    14.19,
+    14.29
+   ],
+   "strutinsky_4_1.2_MeV": 3.991423
+  },
+  {
+   "Z": 14,
+   "N": 14,
+   "three_powers_MeV_by_window": [
+    19.02,
+    19.0,
+    19.04,
+    19.0
+   ],
+   "four_powers_MeV_by_window": [
+    2.99,
+    3.48,
+    2.69,
+    2.67
+   ],
+   "strutinsky_4_1.2_MeV": -9.923779
+  }
+ ]
+}

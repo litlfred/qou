@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:lithium-six-halo-binds-less",
   title: "The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding",
   lean: { ref: "qou:QOU.Nuclear.LithiumSixGeometryEnergy.halo_shape_and_binding" },
-  uses: ["thm:alpha-cluster-dumbbell-and-halo-geometry"],
+  uses: ["prop:alpha-cluster-dumbbell-and-halo-geometry"],
   proofs: ["prf:lithium-six-halo-binds-less"],
   tags: ["lithium-6", "fcc-lattice", "binding-energy", "model-choice"],
   authorNotes: [

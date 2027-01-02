@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:decay-scale-channel-wise",
   title: "The decay scale compares the split with the electron's rewrite channel, not its whole mass",
   lean: { ref: "qou:QOU.Nuclear.DecayScaleLiteralH.c3_contradicts_literal_H" },
-  uses: ["def:decay-energy-scale", "def:mass-identity"],
+  uses: ["def:decay-energy-scale", "meqou-geometry-and-mass:def:mass-identity"],
   proofs: ["prf:decay-scale-channel-wise"],
   tags: ["beta-decay"],
   authorNotes: [

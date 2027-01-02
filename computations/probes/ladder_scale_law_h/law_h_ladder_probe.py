@@ -56,7 +56,7 @@ def g(A):
     norm = I(f1) + arb(0, pad)
     gb = num / vol
     _g[A] = (mp.mpf(gb.mid().str(85, radius=False)), mp.mpf((norm / vol).mid().str(85, radius=False)), gb.rad())
-    _disk[str(A)] = [mp.nstr(_g[A][0], 85), mp.nstr(_g[A][1], 85), repr(float(gb.rad()))]
+    _disk[str(A)] = [mp.nstr(_g[A][0], 85), mp.nstr(_g[A][1], 85), gb.rad().str(15, radius=False)]
     _awj(_CACHE, _disk, indent=0)
     return _g[A]
 
@@ -73,7 +73,7 @@ rng = random.Random(20261207)
 dec = [sse(fixed(mp.e ** (mp.log(30) * mp.mpf(rng.random())))) for _ in range(2000)]
 sLH = sse(LH)
 As = sorted(_g)
-res = {"sigma_over_lambda": mp.nstr(sig, 20), "c_fcc": mp.nstr(c_fcc, 20), "max_normalisation_error": mp.nstr(norm_err, 5), "max_certified_radius_g": mp.nstr(max(mp.mpf(repr(float(v[2]))) for v in _g.values()), 5),
+res = {"sigma_over_lambda": mp.nstr(sig, 20), "c_fcc": mp.nstr(c_fcc, 20), "max_normalisation_error": mp.nstr(norm_err, 5), "max_certified_radius_g": mp.nstr(max(mp.mpf(v[2].str(15, radius=False) if hasattr(v[2], "str") else str(v[2])) for v in _g.values()), 5),
        "g_by_A": {str(A): mp.nstr(_g[A][0], 10) for A in [a for a in As if a in (6, 16, 28, 40, 65, 100, 120, 150, 200, 250)] },
        "a_eff_mean_MeV": mp.nstr(A_FCC * mp.fsum(G) / len(G), 10),
        "SSE": {"L_H": mp.nstr(sLH, 8), **{k: mp.nstr(sse(fixed(a)), 8) for k, a in K.items()}, "none": mp.nstr(sse([0] * len(r0)), 8)},

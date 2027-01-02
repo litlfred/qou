@@ -27,6 +27,12 @@ for the figure-eight (`QOU.Knot.FigureEightVolumeSaddle` / `QOU.Knot.Clausen`).
 Audit-only; no wiring.  -- Ref: [vanderveen2008] arXiv:math/0611181
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -113,7 +119,7 @@ if __name__ == "__main__":
         t_mp = mp.mpf(ns) / N
         x_mp = mp.mpf(ks) / N
         rows.append((N, g_mp, t_mp, x_mp))
-        print(f"  {N:>5}  {float(g_mp):>15.5f}  {float(t_mp):>8.4f}  {float(x_mp):>8.4f}  {float(g_mp - vol_4g_mp):+.4f}")
+        print(f"  {N:>5}  {_df(g_mp):>15.5f}  {_df(t_mp):>8.4f}  {_df(x_mp):>8.4f}  {_df(g_mp - vol_4g_mp):+.4f}")
 
     V = continuum_saddle_value()
     exact = abs(V - vol_4g_mp) < mp.mpf(10) ** -30    # true 4G, not the float64 constant

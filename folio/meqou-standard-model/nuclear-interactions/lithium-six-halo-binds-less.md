@@ -1,6 +1,6 @@
 Let $T$ be the four corners of a tetrahedron of nearest neighbours in the face-centred cubic lattice, and add two more sites $u$ and $v$ of the lattice.
 
-(a) Suppose $u$ and $v$ bring three new bonds in all, counting a bond between them, and each of them has at least two. Then $u$ and $v$ are bonded to each other, and both are bonded to the same single corner of $T$. This is the alpha-plus-deuteron shape $K_4 \vee K_3$ of [the cluster theorem](#thm:alpha-cluster-dumbbell-and-halo-geometry).
+(a) Suppose $u$ and $v$ bring three new bonds in all, counting a bond between them, and each of them has at least two. Then $u$ and $v$ are bonded to each other, and both are bonded to the same single corner of $T$. This is the alpha-plus-deuteron shape $K_4 \vee K_3$ of [the cluster theorem](#prop:alpha-cluster-dumbbell-and-halo-geometry).
 
 (b) Give a site with $d$ bonds the factor $\min(1, 3/d)$. Let the binding of a cluster be a sum over its bonds, triangles, tetrahedra and pairs of tetrahedra that share a bond, with weights $b > 0$ and $f, t, h \ge 0$. Each term is multiplied by the geometric mean of the factors of its corners, and a pair of tetrahedra by that of the shared bond. Then the shape in (a) binds strictly less than two tetrahedra glued along a bond.
 

@@ -88,11 +88,11 @@
     }
   ],
   "scriptFile": "two_row_vs_higher_row_binding_split.py",
-  "scriptHash": "c67798edee4b",
-  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
-  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "scriptHash": "0e8aa54624d4",
+  "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "engine": "python",
-  "computedAt": "2026-12-23T00:15:55.378830+00:00",
+  "computedAt": "2027-01-01T23:58:20.576241+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

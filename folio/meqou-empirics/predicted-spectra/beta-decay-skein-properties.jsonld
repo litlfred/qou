@@ -20,7 +20,9 @@
     "papers/meqou-standard-model/blocks/def-categorical-proton",
     "papers/meqou-standard-model/blocks/def-categorical-neutron",
     "papers/meqou-standard-model/blocks/rem-force-knot-identification",
-    "papers/meqou-standard-model/blocks/def-Q-value-transition"
+    "papers/meqou-standard-model/blocks/def-Q-value-transition",
+    "papers/meqou-empirics/blocks/rem-hadron-half-life-fermi",
+    "papers/meqou-standard-model/blocks/lem-pair-skein-mass-formula"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-beta-decay-skein",
   "tags": [

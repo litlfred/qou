@@ -7,7 +7,7 @@ laboratory*.
 
 **Embedding in :refterm[Bring's surface]{#meqou-foundations:brings-surface}.** The figure-8 knot embeds smoothly
 into Bring's surface (genus $4$) as the amphichiral mass mechanism.
-Its braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$ realises
+Its braid word $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1}$ realises
 on $3$ strands and the braid closure reproduces $4_1$ inside the
 genus-$4$ handlebody. The amphichirality
 $4_1 \cong 4_1^{\,\text{mirror}}$, equivalently invariance under
@@ -18,7 +18,9 @@ figure-8 as a *mass* invariant rather than a chirality invariant.
 On the algebraic side, $4_1$ has a rigorous motivic
 representation via its :refterm[Hecke normal form]{#meqou-foundations:hecke-normal-form}. The
 [algebraic quantum volume](#meqou-geometry-and-mass:def:algebraic-quantum-volume) of $4_1$
-is a finite product of Laurent polynomials,
+is a finite product of Laurent polynomials. In spite of its name it is not
+a volume of a space, and it is not [the volume form or the quantum size of a
+strand](#meqou-foundations:rem:link-diagram-conventions). It is
 
 $$
   \mathrm{Vol}_q(4_1)
@@ -39,12 +41,14 @@ in $q^{\pm 1/2}$ and lies in the aether ring $R$.
 Apply the archimedean realization functor $\tau_{\text{arch}} =
 \pi_\infty \circ \tau$
 ([archimedean realization functor](#def:archimedean-realization-functor)).
-The image of $\mathrm{Vol}_q(4_1)$ under $\tau_{\text{arch}}$ in
-the Faddeev-Kashaev quasi-classical limit is the *hyperbolic
-volume* of the figure-8 knot complement
-$S^3 \setminus 4_1$
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) \cite{kashaev1997,murakami-murakami2001},
-which evaluates as the transcendental
+In this paper's reading, the image of $\mathrm{Vol}_q(4_1)$ under
+$\tau_{\text{arch}}$ in the Faddeev-Kashaev quasi-classical limit is the
+*hyperbolic volume* of the figure-8 knot complement $S^3 \setminus 4_1$.
+This reading is not proved. For the Kashaev invariant of $4_1$ the growth rate
+[is this volume](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture),
+which is the case $4_1$ of the
+[Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture) \cite{kashaev1997,murakami-murakami2001}.
+The volume evaluates as the transcendental
 
 $$
   \boxed{\;

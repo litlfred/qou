@@ -21,6 +21,9 @@ This producer moves the label out of the renderer. Each row gets exactly one of
                  no inventory item and depending only on Calibration, Derived or Identification
                  rows; assigned here from a Conditional row, never written in ROWS (owner
                  ruling 2026-12-15, card option "New kind, ident: labels")
+    SM axioms    every choice the value uses is fixed by the Standard Model axioms S0 to S2
+                 (def:standard-model); the row names which, in SM_AXIOMS (owner ruling
+                 2027-01-01 18:05Z). A row that also uses a selected ingredient stays Selected
     Unclassified no corpus artefact decides it yet; shown as a visible gap
 
 and a BASIS: a repository file plus a verbatim excerpt that must occur in it. The
@@ -46,7 +49,7 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 
-STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Identification", "Unclassified")
+STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Identification", "SM axioms", "Unclassified")
 
 # Two-axis vocabulary (owner card "Two axes", 2026-11-29; litlfred/folio-assistant-sci#253):
 # the label above is the DERIVATION axis (how the value was made). The AGREEMENT axis (how
@@ -78,6 +81,7 @@ EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakB
 WZ_FIBRE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean"
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
+STANDARD_MODEL_DEF = "folio/meqou-standard-model/sm-forces-and-charges/standard-model.md"
 COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
@@ -114,6 +118,11 @@ DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 GENERATED = ("ACCURACY.md",)
 
 # row id -> (status, basis file, verbatim excerpt that must occur in the basis file, gloss)
+# Which Standard Model axioms (def:standard-model) fix the choice of each "SM axioms" row.
+SM_AXIOMS: dict[str, tuple[tuple[str, ...], str]] = {
+    "charge_Q": (("S0", "S1"), "overall sign: convention N37; the nucleons read as $uud$ and $udd$"),
+}
+
 ROWS: dict[str, tuple[str, str, str, str]] = {
     # Table 3.1a
     "m_e": ("Calibration", PER_OBS, "CAL-1 anchor", "calibration input 1"),
@@ -152,12 +161,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "(+5.36% vs NuFIT 6.0; Sum m_nu = 61.87 meV passing Planck and DESI 2024); conditional on SeesawTwoLoopThresholdRGQuarantinePremise"),
     "mk_over_mpi_charged_core": ("Conditional", FLAVOR_CLOSURE_LEAN, "theorem dashen_violation_sign_threshold_iff",
                                  "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): "
-                                 "uniquely characterized in N^2 by S1 + S2 and proved by the Urech/FLAG Dashen-violation sign-threshold theorem "
+                                 "uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem "
                                  "(FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; "
                                  "conditional on minimal h = 5 ladder premise A_K1 (FlavorAndKaonClosureQuarantinePremise)"),
     "mk_over_mpi": ("Selected", MK_AUDIT, "selected",
                     "full +51.48 ppb formula including short-distance EM order-2 jet resummation 1 + ln(1 + hbar_q): "
-                    "while the strong charged core sqrt([3]_q[4]_q) is characterized by S1 + S2 and the Dashen-violation theorem "
+                    "while the strong charged core sqrt([3]_q[4]_q) is characterized by pair rules 1 and 2 and the Dashen-violation theorem "
                     "(mk_over_mpi_charged_core), the short-distance EM addend A_K2 and O(hbar_q^3) jet choice remain honestly Selected/quarantined"),
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection of the short-distance EM addend A_K2"),
@@ -384,11 +393,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the "
                              "folded-Yukawa shell term (class ShellTerm)"),
     # Table 3.3a
-    "charge_Q": ("Conditional", CLUSTER2BC_LEAN, "theorem charge_Q_anomaly_and_neutral_udd_full_discharge",
-                 "FULL ALGEBRAIC DISCHARGE in Cluster2BCQEDKashaevAndStructuralDischargeBridge: chiral cubic anomaly "
+    # 2027-01-01 owner ruling ("selected from SM axioms should indicated SM axioms, not selected.") and card
+    # "Relabel all 8, open the PR": the states are axioms S0 and S1, so the row names them.
+    "charge_Q": ("SM axioms", STANDARD_MODEL_DEF, "**S1** *(One generation, after Furey)*",
+                 "the strands (S0) and one generation with its hypercharges (S1) are Standard Model axioms; the overall sign is convention N37 and proton = uud, neutron = udd is the usual identification. Algebra in Cluster2BCQEDKashaevAndStructuralDischargeBridge: chiral cubic anomaly "
                  "factorization 18 y_Q (y_u + 4 y_Q)(y_u - 2 y_Q) = 0, exact N46 equivalence (Q_u + 2 Q_d = 0) <-> 6 y_Q = 1 <-> (Q_nu = 0), "
-                 "and exact electric charges (2/3, -1/3, +1, 0, -1, 0) are proved unconditionally; formal zero-global-instance leaf "
-                 "ChargeQRepresentationContentLeaf isolates the 15-state SU(3) x SU(2) representation content + N37 Z/2 orientation bit"),
+                 "and exact electric charges (2/3, -1/3, +1, 0, -1, 0) are proved unconditionally; "
+                 "the representation content that ChargeQRepresentationContentLeaf isolates is that of S0 and S1"),
     # 2026-11-28: the three classes this row used to name no longer gate it (audit
     # docs/audits/2026-11-28-form-b-alpha-premise-status.md). ArchimedeanLimit is proved
     # on (0,1), the only range used (archimedeanLimit_Ioo); BlochSuslinUniqueness is
@@ -800,8 +811,7 @@ NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # The weak-amplitude reading is conj:weak-amplitude-weight-trace (owner card 2026-12-14).
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
-    # 2026-12-31 (W12 #22175): formal Lean zero-global-instance leaf carriers created for charge_Q, mu_p_mu_n, and ew_cartan_sin2tw_boundary.
-    "charge_Q": "formal Lean leaf ChargeQRepresentationContentLeaf (15-state SU(3) x SU(2) representation content + N37 orientation bit; chiral anomaly & neutral udd fully discharged)",
+    # 2026-12-31 (W12 #22175): formal Lean zero-global-instance leaf carriers created for mu_p_mu_n and ew_cartan_sin2tw_boundary.
     "bbn_mass5_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
     "bbn_mass8_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
     "fusion_li6_sign": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
@@ -1033,6 +1043,24 @@ for _rid in [r for r, c in CONJECTURES.items() if "conj:linear-spectral-measure"
                   " (owner cards 2027-01-01); before that: " + _old[3])
     GENERATOR_MODE_UNIT_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
+# Owner card 2027-01-01 18:26:31Z ("Relabel all 24, one PR"): PR 22538 made the nuclear-interactions
+# programmes definitions under the one-rule ruling of 2027-01-01 (renamedFrom keeps the old conj: labels).
+# The rows that rested on them are Selected (rule of 2026-12-10: one selected ingredient makes the
+# estimate selected). No number changes.
+_NUCLEAR_PROGRAMME_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "lvap_h2o_zerofit": ["def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis"],
+    "beta_3d_sylvester_rows": ["def:composite-beta-fns-and-3d-benchmark-qbeta"],
+}
+NUCLEAR_PROGRAMME_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_PROGRAMME_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_PROGRAMME_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Owner cards 2027-01-01 ("A Yes, one rule (Recommended)"; "B Relabel both together"): a conjecture
 # block that states a choice of the model became a definition, and every row that rested on one is
 # Selected (rule of 2026-12-10: one selected ingredient makes the estimate selected). No number moved.
@@ -1255,6 +1283,11 @@ def _conjecture_index() -> dict[str, dict[str, str]]:
     return out
 
 
+def concept_of(status: str) -> str:
+    """Slug of a status in the glossary: lower case, spaces as hyphens."""
+    return status.lower().replace(" ", "-")
+
+
 def _basis_contains_excerpt(p: Path, excerpt: str, contrib_mods: dict[str, Path]) -> bool:
     txt = p.read_text(encoding="utf-8")
     if excerpt in txt:
@@ -1285,10 +1318,21 @@ def main() -> int:
             failures.append(f"{rid}: basis file missing: {basis}")
         elif not _basis_contains_excerpt(p, excerpt, contrib_mods):
             failures.append(f"{rid}: basis {basis} no longer contains {excerpt!r}")
-        concept = status.lower()
+        concept = concept_of(status)
         rows_out[rid] = {"status": status, "derivation_status": concept,
                          "derivation_status_iri": f"{SKOS_SCHEME}/{concept}",
                          "basis": basis, "basis_excerpt": excerpt, "gloss": gloss}
+    for rid, (axioms, note) in SM_AXIOMS.items():
+        if rid not in rows_out or rows_out[rid]["status"] != "SM axioms":
+            failures.append(f"{rid}: SM axiom map on a row that is not labelled SM axioms")
+        elif not axioms or any(a not in ("S0", "S1", "S2") for a in axioms):
+            failures.append(f"{rid}: unknown Standard Model axiom in {axioms}")
+        else:
+            rows_out[rid]["sm_axioms"] = list(axioms)
+            rows_out[rid]["sm_axioms_note"] = note
+    for rid, r in rows_out.items():
+        if r["status"] == "SM axioms" and "sm_axioms" not in r:
+            failures.append(f"{rid}: labelled SM axioms but names none")
     conj_index = _conjecture_index()
     missing: list[str] = []
     for rid, labels in CONJECTURES.items():
@@ -1336,7 +1380,7 @@ def main() -> int:
     # Identification: a Conditional row whose every named hypothesis is an ident: block, with no
     # missing conjecture, no inventory item, and only Calibration/Derived/Identification rows
     # under it. Iterate to a fixed point so a chain of such rows is promoted together.
-    _settled = ("Calibration", "Derived", "Identification")
+    _settled = ("Calibration", "Derived", "Identification", "SM axioms")
     changed = True
     while changed:
         changed = False
@@ -1359,7 +1403,7 @@ def main() -> int:
     counts = {s: sum(1 for r in rows_out.values() if r["status"] == s) for s in STATUSES}
     wb = WitnessBuilder("scorecard-epistemic-status", engine="python (no arithmetic)", output_dir=HERE)
     wb.set_description(
-        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / Unclassified), "
+        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / SM axioms / Unclassified), "
         "the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off "
         "each row's pull by the rule in data.vocabulary.agreement_rule. "
         "for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. "
@@ -1368,7 +1412,7 @@ def main() -> int:
     wb.add_data("vocabulary", {
         "scheme": SKOS_SCHEME,
         "source": SKOS_SOURCE,
-        "derivation_statuses": [s.lower() for s in STATUSES],
+        "derivation_statuses": [concept_of(s) for s in STATUSES],
         "agreements": list(AGREEMENTS),
         "agreement_rule": AGREEMENT_RULE,
         "open": "agreement = discrepant; read off the axes, never stored",

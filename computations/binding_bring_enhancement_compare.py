@@ -100,20 +100,20 @@ def build_witness() -> dict:
         # binding_canonical mass-formula path is more involved, but
         # the RELATIVE Bring-vs-strict difference is the structural
         # quantity we want here).
-        b_endo_strict = float(M_E_MEV * vol_b3 * (1 - r_strict))
-        b_endo_bring = float(M_E_MEV * vol_b3 * (1 - r_bring))
+        b_endo_strict = float(M_E_MEV * vol_b3 * (1 - r_strict))  # float64-ok: frozen witness JSON float field
+        b_endo_bring = float(M_E_MEV * vol_b3 * (1 - r_bring))  # float64-ok: frozen witness JSON float field
 
         b_exp = AME[label]
-        f_strict = b_exp / b_endo_strict if b_endo_strict != 0 else float("nan")
-        f_bring = b_exp / b_endo_bring if b_endo_bring != 0 else float("nan")
+        f_strict = b_exp / b_endo_strict if b_endo_strict != 0 else float("nan")  # float64-ok: frozen witness JSON float field
+        f_bring = b_exp / b_endo_bring if b_endo_bring != 0 else float("nan")  # float64-ok: frozen witness JSON float field
 
         rows.append({
             "atom": label,
             "Z": Z,
             "N": N,
-            "tau_M_ratio_strict": float(r_strict),
-            "tau_M_ratio_bring": float(r_bring),
-            "tau_M_ratio_delta_ppm": float((r_bring - r_strict) / r_strict * 1e6),
+            "tau_M_ratio_strict": float(r_strict),  # float64-ok: frozen witness JSON float field
+            "tau_M_ratio_bring": float(r_bring),  # float64-ok: frozen witness JSON float field
+            "tau_M_ratio_delta_ppm": float((r_bring - r_strict) / r_strict * 1e6),  # float64-ok: frozen witness JSON float field
             "B_endo_strict_MeV": b_endo_strict,
             "B_endo_bring_MeV": b_endo_bring,
             "B_AME_MeV": fmt_datum(b_exp, _AME_SIG[label]),
@@ -168,9 +168,9 @@ def build_witness() -> dict:
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "inputs": {
             "q_0_50dps": Q_50_DIGIT_STR,
-            "m_e_MeV": float(M_E_MEV),
-            "delta_flavor_split_leading": float(delta),
-            "vol_borromean_8G": float(vol_b3),
+            "m_e_MeV": float(M_E_MEV),  # float64-ok: frozen witness JSON float field
+            "delta_flavor_split_leading": float(delta),  # float64-ok: frozen witness JSON float field
+            "vol_borromean_8G": float(vol_b3),  # float64-ok: frozen witness JSON float field
             "AME": {k: fmt_datum(v, _AME_SIG[k]) for k, v in AME.items()},
         },
         "predictions": rows,
