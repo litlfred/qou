@@ -4,7 +4,7 @@
 
 **What was wrong.** The theorem gave the braiding the eigenvalues $q^{1/2}$ and $-q^{-1/2}$ and the object $A$ the dimension $[2]_q$. An independent reader found that no braiding satisfies both unless $q = 1$: a strand has to slide past the cap, and this ties the two eigenvalues to the loop value. The algebra in the theorem was right, but there was nothing for it to speak about. Also $[2]_q$ was not a unit of the ring that the page named.
 
-**What changes.** Only the conditions. A unit multiple $c = u\,c_{A,A}$ of the braiding satisfies $(c - q)(c + q^{-1}) = 0$, and $[2]_q$ is a unit. No square root of $q$ is needed. The four conclusions stay, with the eigenvalues $q$ and $-q^{-1}$ of $c$. The Lean theorem `em_spectral_completeness_hecke` states exactly this and compiles.
+**What changes.** Only the conditions. A unit multiple $c = u\,c_{A,A}$ of the braiding satisfies $(c - q)(c + q^{-1}) = 0$, and $[2]_q$ is a unit. The theorem needs no square root of $q$; the units $u$ that occur for a cup and cap are themselves square roots of $q$ or of $-q$. The four conclusions stay, with the eigenvalues $q$ and $-q^{-1}$ of $c$. The Lean theorem `em_spectral_completeness_hecke` states exactly this and compiles.
 
 **The singlet remark** now says which multiples $u$ occur ($u^2 = q$ or $u^2 = -q$) and uses the loop value $\delta = \pm[2]_q$ instead of $[2]_q$. The derivation there is on paper, not in Lean.
 
@@ -236,11 +236,11 @@
 > $$
 > So $V_-$ is the image of $\mathrm{coev}_A \colon \varnothing \to A \otimes A$, a copy of $\varnothing$, and $\mathrm{tr}_q(e_-) = \delta / \delta = 1$, giving $\mathrm{tr}_q(e_+) = [3]_q$, $w_+ = [3]_q/[2]_q^{\,2}$, and $w_- = 1/[2]_q^{\,2}$. The channel of the cup is the one input that decides this: a cup in the symmetric channel, $c_{A,A} P = \lambda_+ P$, would give $e_- P = 0$ and $V_+ \cong \varnothing$ instead, and it is axiom W2 that names the volume quotient in the exclusion channel.
 >
-> **Which multiples of the braiding occur.** Two-strand spectral completeness assumes that $c = u\,c_{A,A}$ has the eigenvalues $q$ and $-q^{-1}$ for some unit $u$. If the cup and cap satisfy the snake identities and lie in the exclusion channel, then $u$ is nearly determined. Write $c_{A,A} = a\,\mathrm{id} + b\,P$ with $a = u^{-1}q$, and let $P_1$, $P_2$ be the cup--cap on the first and on the last two of three strands, so that $P_1^2 = \delta P_1$ and $P_1 P_2 P_1 = P_1$. Naturality lets a strand slide past the cap, which reads
+> **Which multiples of the braiding occur.** Two-strand spectral completeness assumes that $c = u\,c_{A,A}$ has the eigenvalues $q$ and $-q^{-1}$ for some unit $u$. If the cup and cap satisfy the snake identities and lie in the exclusion channel, then $u$ is nearly determined. Here we compute over the fraction field of $R$; the result $\delta = \pm[2]_q$ shows that $\delta$ is a unit of $R$. Write $c_{A,A} = a\,\mathrm{id} + b\,P$ with $a = u^{-1}q$, and let $P_1$, $P_2$ be the cup--cap on the first and on the last two of three strands, so that $P_1^2 = \delta P_1$ and $P_1 P_2 P_1 = P_1$. Naturality lets a strand slide past the cup, which reads
 > $$
 >   (a + bP_1)(a + bP_2)\,P_1 \;=\; P_2 P_1 .
 > $$
-> The left side is $(a^2 + ab\,\delta + b^2)\,P_1 + ab\,P_2P_1$, and $P_1$ and $P_2P_1$ are linearly independent when $\delta^2 \neq 1$, which is assumed here. So $ab = 1$ and $\delta = -(a^2 + a^{-2})$. The eigenvalues of $c_{A,A}$ are then $a$ and $a + b\,\delta = -a^{-3}$, with ratio $-a^{4}$. This has to be $-q^2$, so $a^2 = \pm q$, that is $u^2 = \pm q$, with two cases:
+> The left side is $(a^2 + ab\,\delta + b^2)\,P_1 + ab\,P_2P_1$, and $P_1$ and $P_2P_1$ are linearly independent: by the snake identities a relation $x P_1 + y P_2P_1 = 0$ gives $x P + y\,\mathrm{id} = 0$ in $E$, and $P = \delta e_-$ with $\delta \neq 0$. So $ab = 1$ and $\delta = -(a^2 + a^{-2})$. The eigenvalues of $c_{A,A}$ are then $a$ and $a + b\,\delta = -a^{-3}$, with ratio $-a^{4}$. This has to be $-q^2$, so $a^2 = \pm q$, that is $u^2 = \pm q$, with two cases:
 >
 > - $u^2 = q$ and $\delta = -[2]_q$. This is the usual quantum $\mathrm{SL}(2)$. Its volume pairing is antisymmetric, and $\dim_q A = +[2]_q$ comes from the pivotal structure, not from this cup and cap.
 > - $u^2 = -q$ and $\delta = [2]_q$.
