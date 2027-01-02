@@ -7,3 +7,46 @@ Owner, 2027-01-02, relayed by swarm manager #2: *"keep working the D^4 and twist
 - **What counts.** A lead succeeds only if a term quadratic in the curvature, with a coefficient fixed by objects the book already has, follows from the book's existing action, or from a construction the book already contains, such as its heat kernel or its state coupling. No new definition, no new free number, and the energy formula kept.
 - **What counts as refuted.** A lead is refuted at scope (a) if it needs a new term or a new object. Everything algebraic is proved in Lean over a ring, or cited with a page.
 - **Forbidden.** No comparison with a measured coupling. No ratio fixed by its effect on α.
+
+## 2. Lead A: composing steps
+
+- **The book's step in 𝒟 is exponential.** The heat kernel (`q-heat-kernel-spectral-decomposition`) solves ∂ₜu = −Δu exactly, u(t) = Σ_λ e^{−μ_λ t} e_λ u₀. For an exponential step, log U^n = −nt𝒟² exactly: composing steps gives **no** 𝒟⁴ in the connected (logarithmic) part. The truncated step U = 1 − t𝒟², which would give C(n,2)t²𝒟⁴ in Uⁿ and −nt²/2·𝒟⁴ in log Uⁿ, is not a definition of the book. The book's other step, the ordered wave step `wave-step`, S(f, g) = (1 + fσ₀)(1 + gσ₁), is linear in the crossings of H₃(q), not a step in 𝒟. **Refuted at scope (a)** as a route to 𝒟⁴ from composition.
+- **What survives in another form.** The *trace* of the heat kernel, tr e^{−t𝒟²} = tr 1 − t·tr 𝒟² + (t²/2)·tr 𝒟⁴ − …, does contain 𝒟⁴, with its coefficient fixed by t relative to 𝒟². But tr e^{−t𝒟²} is a spectral action, not the book's canonical action. Using it would be a change of action, with one number t, and it would not keep `categorical-hamiltonian` as it is. Recorded, not proposed.
+
+## 3. Lead B: an auxiliary field
+
+- **The identity.** For any additive τ and a central unit a, τ(s𝒟² + 𝒟²s − as²) = τ(a⁻¹𝒟⁴) − τ(a(s − a⁻¹𝒟²)²). This is `aux_field_identity`, which needs no cyclicity. At the stationary s it gives a⁻¹τ(𝒟⁴), and for a given s the clock polynomial stays quadratic.
+- **Refuted at scope (a): it needs new terms.** The canonical action has tr 𝒟² with coefficient 1 and the gravity summand q·tr(R_∫) linear in R_∫. It has no term tr(s𝒟²) with an endomorphism s, and no −a·tr(s²). With s = R_∫ one would need tr(R_∫𝒟²) and −a·tr(R_∫²), neither of which is on a page. With s the Higgs datum of N73 one would need the same two terms. So the lead requires a new term and a new number a.
+
+## 4. Lead C: the curvature in the fourth power of the book's Hodge–Dirac operator
+
+The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac operator of the Hodge pair on (X₀ ⊕ X₂) ⊕ X₁, with no condition on d₁d₀. Its square has the even part L = Δ₀ ⊕ Δ₂ + F + F′, with the curvature F = d₁d₀ : X₀ → X₂ and the cocurvature F′ = δ₀δ₁ : X₂ → X₀. The page itself calls the curvature block "the cellular form of Clifford multiplication by the curvature 2-form".
+
+- **Order two: no curvature in the trace.** F and F′ are off-diagonal blocks, so τ(F) = τ(F′) = 0 under any cyclic trace (`trace_offdiag_zero`). tr 𝒟² is the trace of the Hodge Laplacians alone.
+- **Order four: the curvature enters exactly once.** τ(L²) = τ(Δ₀²) + τ(Δ₂²) + 2τ(F′F) (`trace_even_sq`, Lean, in any ring with two orthogonal idempotents). No other product of the blocks contributes, and the odd Laplacian d₀δ₀ + δ₁d₁ contains no F.
+- **The plaquette.**
+  - `twisted-plaquette-curvature` shows that for phases u_i on the edges of a face, the face map of the twisted coboundary is (H − 1)φ(v₀), with H the holonomy round the face.
+  - With the codifferential taken as the adjoint (δ = d̄ᵗ) and unit phases (ū u = 1), F′ = F̄ᵗ. Then τ(F′F) = Σ_faces (H − 1)‾(H − 1) = Σ_faces (2 − H − H̄) (`wilson_face`).
+  - **So tr 𝒟⁴ contains 2·Σ_faces(2 − 2 Re H_face), the Wilson plaquette action of U(1) lattice gauge theory, with coefficient 2, fixed.**
+  - The page is stated over a commutative ring, i.e. for abelian phases. The non-abelian case needs matrix phases and is not covered.
+- **Triangles.** The walk behind τ(F′F) is vertex → edge → face → edge → vertex, four steps of d and δ, whatever the number of edges of the face. So a triangulation has its first face term at order four, not six.
+- **Consequence for the gap.** Lead C answers *where* a term quadratic in the curvature sits: exactly in tr 𝒟⁴, as the Wilson action, with nothing at order two. It does not put tr 𝒟⁴ into the action. The question of bean qou-nt09, "F∧⋆F at order two", therefore has the answer **no at order two, yes at order four** for this operator.
+- **Not shown.** The rest of τ(L²) (τ(Δ₀²), τ(Δ₂²), and the odd Laplacian) is independent of the holonomies only when no two vertices are joined by two edges and no two faces share two edges. That is a remark, not proved here.
+
+## 5. A fourth lead, from the state coupling (not in the coordinator's list; to pursue)
+
+- **The mechanism.** Integrating the state out of ⟨ψ, 𝒟ψ⟩ gives det 𝒟, i.e. an effective term −log det 𝒟 = −½ log det 𝒟². For the even part, the Schur determinant formula gives det L = det Δ₂ · det(Δ₀ − F′Δ₂⁻¹F) exactly, when the Laplacians are invertible. So −½ log det L contains +½·τ(Δ₀⁻¹F′Δ₂⁻¹F) at second order in F.
+  - This is a Wilson-type term, positive when Δ is positive and F′ = F̄ᵗ.
+  - Its coefficients are fixed by the Laplacians, with no free number.
+  - The classical action, and with it `categorical-hamiltonian`, is untouched.
+- **What is missing.**
+  - The book has no page that integrates the state out. `lichnerowicz-wkb-corollary` uses −½ log det Δ in a WKB setting under hypotheses; no page makes it the effective gauge action. The only one-loop effective action in the corpus is a quarantined continuum comparison (Euler–Heisenberg).
+  - Whether this construction is admissible is an owner question.
+  - The Schur step is standard algebra and is not re-proved here.
+
+## 6. Verdict
+
+- **Lead A.** Refuted as composition, because the book's step is exponential. It survives only as a change of action to the heat-kernel trace.
+- **Lead B.** Refuted at scope (a): it needs new terms.
+- **Lead C.** Proved. The curvature is absent from tr 𝒟² and appears in tr 𝒟⁴ exactly as the Wilson plaquette action, with a fixed coefficient, for abelian phases. It locates the Yang–Mills term but does not derive tr 𝒟⁴ in the action.
+- **Lead D.** The induced term from the state coupling would give a Wilson-type term with coefficients fixed by the Laplacians and without changing the action. It is the one lead that could meet all of §1, pending an owner ruling on whether integrating out the state is admissible. **No coupling was evaluated.**

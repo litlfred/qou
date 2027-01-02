@@ -18838,6 +18838,7 @@ import MathlibExt.ReversibleGates.PairStep
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.TangentDerivations
 import MathlibExt.TangentTowerPolynomial
+import QOU.BraidsAndKnots.TwistedDiracPlaquette
 import MathlibExt.VacuumFunctional
 import QOU.BraidsAndKnots.HalfTwistEveryItem
 import QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume
