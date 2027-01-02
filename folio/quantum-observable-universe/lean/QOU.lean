@@ -19015,4 +19015,5 @@ import QOU.Nuclear.UniformSphereEveryItem
 import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
+import QOU.Observations.VevNoPowerLaw
 import QOU.StandardModel.MixedCableEveryItem
