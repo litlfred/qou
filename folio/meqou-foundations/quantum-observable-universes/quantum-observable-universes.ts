@@ -42,6 +42,7 @@ export default chapter({
         "crossing-application-chains-proof",
         "full-turn-reversal",
         "full-turn-reversal-proof",
+        "ribbon-full-twist-figure",
         "frobenius-integration",
         "yekutieli-stokes-remark",
         "qou-su2",

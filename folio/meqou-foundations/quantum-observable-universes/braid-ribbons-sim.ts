@@ -10,7 +10,7 @@ export default simulator({
   title: "Braids as woven ribbons",
   html: "simulators/braid_ribbons.html",
   uses: ["def:braid-group"],
-  tags: ["braid-group", "ribbon", "tetrahedron", "simulation"],
+  tags: ["braid-group", "ribbon", "simulation"],
   defaultView: { name: "default", title: "A crossing and its inverse", params: { card: "crossing" } },
   views: [
     { name: "crossing", title: "A crossing and its inverse", params: { card: "crossing" } },

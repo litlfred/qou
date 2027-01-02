@@ -28,6 +28,7 @@ export default chapter({
         "snake-identity",
         "ribbon-snake-figure",
         "rigid-monoidal-category",
+        "ribbon-hexagon-figure",
         "rigid-monoidal-vect",
       ],
     }),

@@ -44,7 +44,7 @@ function closure(w, n) {
 }
 
 // ---------- 1. ribbons: lines = degree, and the strand in front is the one the sign names ----------
-// degrees: V 2, W 3, L 1 (def:standard-model S0); a quark strand has a W half and a weak half, 3 + 2
+// degrees: V 2, W 3, L 1 (def:standard-model S0); a quark strand has a W half and an isospin half, 3 + 2
 const DEG = { V: 2, v: 2, p: 2, P: 2, W: 3, L: 1, l: 1, V1: 1, W1: 1, u: 5, d: 5, "d̄": 5, A: 0, O: 0, X: 0, Y: 0, Z: 0, E: 0 };
 const NAME = { V: 2, "V^{*}": 2, W: 3, L: 1, "L^{*}": 1, u: 5, d: 5, "d̄": 5 };
 assert.deepEqual(LANES.u.map(([c, , n]) => [c, n]), [["W", 3], ["U", 2]]); assert.deepEqual(LANES.d.map(([c, , n]) => [c, n]), [["W", 3], ["D", 2]]);
