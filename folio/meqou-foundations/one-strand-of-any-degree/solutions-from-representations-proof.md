@@ -16,7 +16,7 @@ $$
 $$
 At the sign $+1$ we have $\mu_0 = 0$ and $\kappa_k = 0$. At the sign $-1$ we have $\kappa_0 = 0$ and $\mu_k = 0$. So after counting from the other end, and with the signs of $\mu$ and $\kappa$ changed, the chain has the same form.
 
-**The quanta.** Put $Y_{ij} = b_i t_j + \mu_i \kappa_j$. Then $Y_{aa} = l_a r_a$, $Y_{0a} = t_a$ and $Y_{ak} = b_a$. So the edges of the triangle $0 \le i \le j \le k$ are the minors of the regions. In this proof the passes are numbered from $0$, so $(i,j)$ here is the pass $(i+1,j+1)$ of [the equations](#thm:link-diagram-of-degree-k). For $0 \le i < j < k$ let
+**The quanta.** Put $Y_{ij} = b_i t_j + \mu_i \kappa_j$. Then $Y_{aa} = l_a r_a$, $Y_{0a} = b_0 t_a$ and $Y_{ak} = b_a t_k$. So the edges of the triangle $0 \le i \le j \le k$ are the minors of the regions, up to the two constants $b_0$ and $t_k$. In this proof the passes are numbered from $0$, so $(i,j)$ here is the pass $(i+1,j+1)$ of [the equations](#thm:link-diagram-of-degree-k). For $0 \le i < j < k$ let
 $$
   \nu = \frac{Y_{ij}\,Y_{i+1,j+1}}{Y_{i+1,j}\,Y_{i,j+1}}, \qquad
   \alpha = \frac{r_j\,Y_{i,j+1}}{r_{j+1}\,Y_{ij}}, \qquad
@@ -37,10 +37,10 @@ $$
 $$
 and by the two rules the product over all passes telescopes in $i$ and in $j$. What is left are values at the edges of the triangle, and there the factors split. Let $\Xi_a$ be $\hat\xi_a$ for the matrix of the region on the left of an arc. For the sign $+1$
 $$
-  U_a = P_a\,\Xi_a(l|b), \quad V_a = Q_a\,\Xi_a(l|t), \quad W_{0a} = Q_a\,\Xi_a(t|r), \quad Z_{ak} = P_a\,\Xi_a(b|r), \quad
+  U_a = P_a\,\Xi_a(l|b), \quad V_a = Q_a\,\Xi_a(l|t), \quad W_{0a} = b_0\, Q_a\,\Xi_a(t|r), \quad Z_{ak} = t_k\, P_a\,\Xi_a(b|r), \quad
   W_{aa} = r_a Q_a\,\Xi_a(l|b), \quad Z_{a,a+1} = r_{a+1} P_a\,\Xi_a(l|t) ,
 $$
-where $P_a$ and $Q_a$ are the numbers $\hat p_a$ of the columns at $b|r$ and $t|r$. All $P_a$, $Q_a$ and $r_a$ cancel. So the crossing contributes
+where $P_a$ and $Q_a$ are the numbers $\hat p_a$ of the columns at $b|r$ and $t|r$. All $P_a$, $Q_a$ and $r_a$ cancel, and the constants $b_0$, $t_k$, $r_0$, $r_k$ have the exponent $0$, because the shift keeps the colours. The two differences $W_{00}$ and $Z_{k-1,k}$ need not be units, since they belong to no tile. They do not occur in the product, and there $b_0\,\Xi_0(t|r) = r_0\,\Xi_0(l|b)$ and $t_k\,\Xi_{k-1}(b|r) = r_k\,\Xi_{k-1}(l|t)$ take the place of the two factorisations. So the crossing contributes
 $$
   \prod_{\text{outgoing arcs}} \prod_a \Xi_a^{\,m_a} \Big/ \prod_{\text{incoming arcs}} \prod_a \Xi_a^{\,m_a} ,
 $$

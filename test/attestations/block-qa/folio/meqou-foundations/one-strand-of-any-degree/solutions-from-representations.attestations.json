@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "04121febb506a39f82a747c6ac80b30fdcd43429",
         "evidence": "Independent second reader compared the page statement with the Lean theorem, hypotheses, signs, index conventions and general position included, tested the formulas modulo a prime for k = 2 to 5 and the figure-eight tables exactly; one sign in the proof and some wordings were corrected, and the corrected text was read again. 2027-01-02."
+      },
+      {
+        "field_hash": {
+          "md": "209e1b972a4b",
+          "ts": "7c851429f8b8",
+          "lean": "6aac94928d96",
+          "lean_statement": "1be8a93f86be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6350e56444134451b3c1e9e4c7f8bbfa638c0642",
+        "evidence": "Independent reader, 2027-01-02, stronger version: compared statement, general position and proof with Colouring, Colouring.General, Cell.ofChain and colouring_peak (any unit determinant, two column coordinates and two differences not asked for); they agree. Findings (credit to Yoon for k = 2, symmetric square over the complex numbers) are fixed after the review as suggested."
       }
     ]
   }
