@@ -1,0 +1,66 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:ribbon-hexagon",
+  "title": "The hexagon axioms",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:braid-ribbons",
+    "title": "Braids as woven ribbons",
+    "path": "simulators/braid_ribbons.html",
+    "commit": "40e4a2572b750752d6df85088cea605ba3598f32",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/braid_ribbons.html": "6aa6d000feaf49efaa2a585f64137ff0976d99c8e95332beb9521673345a5c40",
+      "simulators/lib/braid-ribbons-cards.js": "65980bebede82fbd4f1a350df7c825e1a985bfdabc2c00f60626183b0d47b4fc",
+      "simulators/lib/braid-ribbons.js": "c6ca5ddc891aabd5e10daeb40be958eaf3aedef8fc7e0bc65e71569b44bbdec7",
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
+      "simulators/lib/qou-theme.js": "3ab81199c69f7cdd07f635935a3af22bcec0e2c8c35a3ae22543c043fb8fbedc",
+      "simulators/lib/qou-ui.css": "aaae92999b01f75e77599991e3d658436b82b278ce154255417548bf73f516c9"
+    },
+    "engine": "JavaScript in the page (words and signs exact, coordinates floating point)"
+  },
+  "view": "hexagon",
+  "params": {
+    "card": "hexagon"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "meqou-foundations:def:rigid-monoidal-category"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/ribbon-hexagon.svg",
+    "mime": "image/svg+xml",
+    "pdf": "figures/ribbon-hexagon.pdf",
+    "sha256": "4831a4d51939b30b6193990f639bf68a272ac238b167b5a44eb3be81aa39189a"
+  },
+  "sceneUrl": "simulators/braid_ribbons.html?card=hexagon",
+  "generatedAt": "2027-01-02T00:30:52Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
+  "generatedWith": "Generated with: Braids as woven ribbons (sim:braid-ribbons), view hexagon, card = hexagon; simulators/braid_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 4831a4d51939; 2027-01-02."
+}

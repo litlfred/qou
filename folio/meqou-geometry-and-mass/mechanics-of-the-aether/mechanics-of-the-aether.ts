@@ -83,6 +83,7 @@ export default chapter({
         "q-navier-stokes-archimedean",
         "discrete-energy-circulation",
         "discrete-energy-circulation-proof",
+        "ribbon-discrete-stokes-figure",
         "discrete-energy-circulation-interpretation",
         "vorticity-as-face-holonomy",
         "vorticity-as-face-holonomy-proof",

@@ -23,7 +23,7 @@ export default chapter({
     section({
       title: "Three strands and three axioms",
       label: "sec:sm-fc-forces",
-      blocks: ["sm-fc-forces", "standard-model", "standard-model-consequences", "standard-model-strands-suffice", "standard-model-notes"],
+      blocks: ["sm-fc-forces", "standard-model", "ribbon-strands-figure", "standard-model-consequences", "standard-model-strands-suffice", "standard-model-notes"],
     }),
     section({
       title: "Charges",
