@@ -1177,3 +1177,7 @@ OWNER: "keep pushing, work the vacuum's own charged pairs ... |chi_i| for charac
 ## 2027-01-02, about 20:05Z, swarm manager #2
 
 #23012 at 98e3d6a516: content PASS by the second reader. OWNER CARD: may the reader add the record of their own review to the branch themselves? "Yes, the reader adds it (Recommended)". #23024 at 919223ce1a: Lean PASS, corrections open ("antiparticle" used for two operations; count "ten with Z"; probability instead of amplitude must be named as the source of q). Checker confirms: the 20 shortest curves carry the ten and its conjugate, the next length has exactly 30 curves which carry the five, so the 15 charged states of a generation lie on curves of the surface; [9][10] does not follow from quark curves; the N-letter formula needs N = 0 or 1 mod 4.
+
+## 2027-01-02, about 20:20Z, swarm manager #2
+
+W-FSC's #23027 (Phase 4) is merged; #23022 too (the overall electromagnetic weight is an action-layer datum outside S0-S2). Recomputed for n = 2, 3, 4: A_n is the square of an odd operator between n curves and n+1 strands; on the strand side there is exactly one massless state, weight q^(N+1-2i)/[N] on strand i of N; so 1/(q[9][10]) is the drop of its weight on the end strand when a tenth strand is added. Agreement between the swarms: divider, not Hall; quark curves do not give one rule. Theirs, not recomputed here: observer and impedance no-gos, the pole at q = 1. Not covered by their audit: the count of charge states [3][5] (q^6+1+q^-6)(q^5+q^-5). Questions on the massless state with session_01EucfRqUgHj8WssG2gQj3in.
