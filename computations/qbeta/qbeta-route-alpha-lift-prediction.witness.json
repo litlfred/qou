@@ -65,14 +65,14 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "qbeta_route_alpha_lift_prediction.py",
   "scriptHash": "ebca8610db3f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "commitSha": "2fad630739c6882ba174a44e1027ac1825aa1d91",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "engine": "mpmath",
-  "computedAt": "2026-08-29T08:31:40.922783+00:00",
-  "durationMs": 1529,
+  "computedAt": "2027-01-02T14:42:49.698301+00:00",
+  "durationMs": 5304,
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_route_alpha_lift_prediction.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

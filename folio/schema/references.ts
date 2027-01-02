@@ -659,6 +659,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Vershik-Kerov 1977 (Plancherel asymptotics / limit shape) ──
   { id: "vershik-kerov1977" },
 
+  { id: "kerov1992-q-hook-walk" },
+  { id: "bryson-ono-pitman-rhoades2012" },
+  { id: "hikami-lovejoy2014" },
   { id: "kerov1993" },
 
   { id: "wedderburn1908" },
@@ -820,6 +823,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garsia-mellit2016" },
   { id: "grushko1940" },
   { id: "hu2025-skein-pentagon" },
+  { id: "schiffmann-vasserot2011" },
+  { id: "schiffmann-vasserot2013" },
+  { id: "burban-schiffmann2012" },
+  { id: "morton-samuelson2021" },
+  { id: "bittmann-chandler-mellit-novarini2023" },
+  { id: "stallings1965" },
   { id: "przytycki1998-3-coloring" },
   { id: "wada1992" },
   { id: "zenkevich2023" },
@@ -1175,6 +1184,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gaitsgory-raskin2024-glc1" },
   { id: "laumon1996" },
   { id: "benzvi-nadler2016-betti" },
+  { id: "gaitsgory-lysenko2018-metaplectic" },
+  { id: "finkelberg-lysenko2010-twisted-satake" },
   { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
@@ -2363,6 +2374,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
   { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },
@@ -3831,6 +3844,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "boyer-galicki1999" },
   { id: "sparks2011" },
   { id: "blair2010" },
+  { id: "blair-kjuchukova-velazquez-villanueva2020" },
   { id: "geiges2008" },
   { id: "dragomir-tomassini2006" },
   { id: "boyer-galicki2008" },

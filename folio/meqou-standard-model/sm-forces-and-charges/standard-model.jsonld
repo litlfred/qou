@@ -23,6 +23,7 @@
     "papers/meqou-foundations/blocks/def-strand-degree",
     "papers/meqou-foundations/blocks/def-hecke-strand",
     "papers/meqou-foundations/blocks/def-coherent-strands",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/def-strand-sector",
     "papers/meqou-foundations/blocks/def-independent-strands",
@@ -45,7 +46,7 @@
     "strong-force",
     "hypercharge-force"
   ],
-  "leanRef": "qou:QOU.StandardModel.Axioms",
+  "leanRef": "qou:QOU.StandardModel.BoundAxioms",
   "text": "standard-model.md",
   "provenance": "authored"
 }

@@ -1,18 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:cosimplicial-crossed-groupoid",
-  lean: {
-    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CosimplicialCrossedGroupoidClass",
-    validation: "not_checked",
-  },
-  renamedFrom: ["prop:cosimplicial-crossed-groupoid"],
-  tracking: ["qou-0xu7"],
+export default proposition({
+  label: "prop:cosimplicial-crossed-groupoid",
+  renamedFrom: ["conj:cosimplicial-crossed-groupoid"],
   title: "Cosimplicial crossed groupoid",
-  tags: ["cosimplicial", "crossed-groupoid", "gerbe", "yekutieli"],
-  uses: ["prop:characters-and-weights", "def:yekutieli-triple", "def:ccg-cosimplicial-identities", "prop:tangent-cosimplicial-group"],
+  lean: { ref: "qou:MathlibExt.DualNumberMonad.cosimplicial_crossed_groupoid" },
+  tags: ["cosimplicial", "crossed-groupoid", "gerbe", "yekutieli", "proved"],
+  uses: ["def:yekutieli-triple", "def:recursive-brane-tower", "def:ccg-cosimplicial-identities", "prop:tangent-cosimplicial-group", "lem:ccg-crossed-module-structure", "prop:twisted-cocycle-lift", "prop:characters-and-weights"],
+  cites: ["yekutieli2014-descent"],
   proofs: ["prf:cosimplicial-crossed-groupoid"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Was conj:cosimplicial-crossed-groupoid (bean qou-0xu7). Restated for descent data on a fixed cover with values in a functor to crossed groupoids, which makes the old wording precise. Lean: MathlibExt/CosimplicialGerbe.lean (any monad; `exists_cosimplicial_lift_of_gauge` for a prescribed a^(0); `CategoryTheory.Comonad.iterAut_twisted` for automorphisms of the levels) and MathlibExt/DualNumberMonad.lean (dual numbers; `unitsFunctor` for the units of an algebra). By hand: the comparison with the iterated tangent groups, and that T commutes with restriction to smaller overlaps. Not covered: gerbes for a quantum group over overlaps with non-commutative functions, for which no definition is fixed." },
     { kind: "status", date: "2027-01-02", body: "Commutative overlaps settled (bean qou-0xu7): by prop:characters-and-weights the commutative points of the quantum group lie on the diagonal torus, where prop:twisted-cocycle-lift applies." },
     { kind: "refined-framing", date: "2027-01-01", body: "Validation mark corrected (bean qou-0xu7): the class in lean.ref has one coface identity and the Peiffer law, not the lift to gerbes. For gerbes given by twisted cocycles the transition functions and the twist lift by prop:twisted-cocycle-lift; item 3 is not covered there." },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CosimplicialCrossedGroupoidClass`, `0` global instances, `fake_retirements = 0`) with proved consequence `crossed_peiffer_one`." },
