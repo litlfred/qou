@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:43:28Z",
- "generatedBy": "preview-index.yml run 53279750400",
+ "generatedAt": "2027-01-02T09:46:21Z",
+ "generatedBy": "preview-index.yml run 53279939239",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,45 @@
  },
  "prs": [
   {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "dcd1ff7967f454c1427c8b595fce5afdae77198c",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T09:44:22Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "c41fa5e33b7376508ac2b10e02b92ea7e4676568",
+   "head": "3969a9374a454d457ef6cf1753e76b15f87e70ac",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T09:42:37Z",
+   "updatedAt": "2027-01-02T09:43:20Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22784,
+   "title": "Electroweak premises proved free: cite the Lean, no number change (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "6d8e4de837acde04a2532758aad1219c2252bad3",
+   "branch": "claude/ew-premises-free-cite-2027-01-02",
+   "updatedAt": "2027-01-02T09:43:19Z",
+   "createdAt": "2027-01-02T09:43:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
   },
   {
    "number": 22773,
@@ -85,18 +114,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e64725e45dc89aec9615765da3fcef33dfdc688b",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:41:13Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22781,
