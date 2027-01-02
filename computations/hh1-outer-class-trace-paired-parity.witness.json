@@ -1,5 +1,4 @@
 {
-  "scriptFile": "hh1_outer_class_trace_paired_parity.py",
   "schema": "qou-probe/v1",
   "probe": "bar-parity of the tr_M-paired number from the HH^1 outer class",
   "bean": "qou-qb8d",
@@ -154,5 +153,14 @@
       "S_values": null,
       "verdict": "n/a (no outer class)"
     }
-  ]
+  ],
+  "scriptFile": "hh1_outer_class_trace_paired_parity.py",
+  "scriptHash": "d76e15703e25",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:09:49.662412+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic HH1 outer-class trace-paired parity algebra over generic q; no q0 calibration pin enters the computation."
 }
