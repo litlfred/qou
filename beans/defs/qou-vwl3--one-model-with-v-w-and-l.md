@@ -1559,3 +1559,7 @@ OWNER: "keep pushing on which word, which side, and why nine". Computed, mine, N
 ## 2027-01-03, about 06:20 UTC by these headings, swarm manager #2
 
 WHY NINE, page found: intro-key-results has genus four "proved from two named choices": full symmetry S_5 of five letters, and least genus that allows it. So nine = 2g+1 uses no new choice for genus four; it takes over those two. Open: whether the five letters there are V + W, and exchange of V with W letters.
+
+## 2027-01-03, about 06:50 UTC by these headings, swarm manager #2
+
+LANDED: #23056 "Why nine states" (head b84f6d13e6, checker PASS for the whole request, preflight green). OWNER: "keep pushing on why this share is light's strength." Mine, NOT read: the subtraction is a DROP IN CONDUCTANCE: resistors 1, q^-2, q^-4, ... in a row have conductance q^(n-1)/[n]; the share 1/(q[9][10]) is what the row loses when the tenth resistor is joined. With alpha = (Z_0/2)/(h/e^2) (landed) the sentence still to be assumed reads: "joining the observer's strand changes the vacuum's conductance by exactly one quantum e^2/h, when the first resistor is light's own, Z_0/2". OPEN: both halves; chance or odds (odds lower 1/alpha by exactly 1); the book does not derive the Born rule; light reads the charge, it does not change letters; em-coupling-projection takes the coupling to be this formula. Given to session_01EucfRm6QEdDzqJjxFoTDu5. N64 (four-dimensional lattice, corrections (a/L)^2) passed to the D^4 session.
