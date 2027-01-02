@@ -18880,6 +18880,12 @@ import QOU.PreTranscription.T0PivotalTwist
 import QOU.PreTranscription.T0CharacterTwist
 import QOU.BraidsAndKnots.BorromeanCoreLeastAction
 import QOU.BraidsAndKnots.EllipticHallPentagon
+import QOU.BraidsAndKnots.DoubleAffineHecke
+import QOU.BraidsAndKnots.DoubleAffinePentagon
+import QOU.BraidsAndKnots.HeckeSymmetriserIdempotent
+import QOU.BraidsAndKnots.ShiftOperators
+import QOU.BraidsAndKnots.PolynomialShift
+import QOU.BraidsAndKnots.EllipticHallFromSpherical
 import HeckeTemperleyLieb.CupCapClosure
 import QOU.Transcendental.VolumeConjecture.Borromean
 import QOU.Transcendental.VolumeConjecture.HyperbolicVolume

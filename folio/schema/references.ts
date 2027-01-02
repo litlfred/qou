@@ -820,6 +820,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garsia-mellit2016" },
   { id: "grushko1940" },
   { id: "hu2025-skein-pentagon" },
+  { id: "schiffmann-vasserot2011" },
   { id: "schiffmann-vasserot2013" },
   { id: "burban-schiffmann2012" },
   { id: "morton-samuelson2021" },
