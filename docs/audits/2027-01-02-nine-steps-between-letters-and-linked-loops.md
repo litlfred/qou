@@ -31,7 +31,7 @@ Third message, before the check of it: the owner answers "no page asks for no ga
 1. **The count is a theorem for any strands.** Let t be the largest degree, and count lines as 1. The steps have no gap exactly when a strand of degree t − 1 is there (or t = 1). Then there are 4t − 3 of them. For lines, V and W these are nine (Lean).
 2. **Least action gives "no gap", as a statement about ladders** (Lean, for every strictly convex cost). But no page found gives a step this cost, and **the unit step from V to W is no move** of two strands that are bound and not joined. So the argument does not reach the model as it stands.
 3. **Least action does not give t.** The cheapest case of all is t = 1, only lines.
-4. **Nine steps do not give the colours 1 to 9.** Pairs of letters have the colours 1 to 5. If V and W are joined they have 1, 3, 5, 7, 9. Neither sum is [9][10].
+4. **Nine steps do not give the colours 1 to 9.** The weights of pairs of letters, sorted into ladders, have the lengths 1 to 5. If V and W are joined they have 1, 3, 5, 7, 9. Neither sum is [9][10]. And these ladders are not yet colours of the strands (section 5).
 5. The spacing q² is found in two operations, but no page applies them to these arrows.
 6. The vacuum ring moves the factor q^-1 to a forward derivative. It does not explain the direction. It also shows that the energy and the force then have two different strengths.
 7. **The line that both strands share does not repair this.** It gives one ladder only with a strength that is chosen for it (section 7). Two bound strands give the half-step character [5] + [4]. The steps reading is closed.
@@ -41,7 +41,7 @@ Third message, before the check of it: the owner answers "no page asks for no ga
 |---|---|
 | N1, N8, general count | **proved** |
 | N2, a loop that tells the nine apart | a loop of V sees **five** values |
-| N3, the sum over the colours that occur | **fails**: [5][6] or [10]²/[2] |
+| N3, the sum over the ladders that occur | **fails**: [5][6] or [10]²/[2] |
 | N4, N9, the spacing | possible with K² or the letter 2 of W; no page |
 | N5, the loop of colour 2 | the loop of V, the one that gives δ |
 | N6, vacuum ring | direction **moved**, force **half**, factor **open** |
@@ -65,7 +65,7 @@ A strand of degree a has the letters a−1, a−3, ..., −(a−1). Every step l
 
 *(c) The move.* On the page `def:independent-strands` every map from one family to the other goes through the vacuum. An elementary strand of degree 2 or more has no map to the vacuum. So **there is no map from V to W**, and no single step between a letter of V and one of W.
 
-- *Meeting of V and W.* In a meeting the total weight is kept. A letter of V changes by ±2 and a letter of W by ∓2. So a step inside a strand is always even, and the unit step does not occur here either.
+- *Meeting of V and W.* A full turn of two unlike bound strands is a number, and the page says that their letters are not exchanged for one another. So in a meeting of V and W **no letter changes at all**, and the weights of V and of W are kept separately. Even steps occur only between like strands.
 - *Joined strands.* If V and W are joined to one strand there is a map between their letters. But then the line stands between them (c = 5), all steps are even, and the ladder has no finer step.
 
 So "one ladder through both strands" is at present a picture. It would need a page that lets one path use letters of both.
@@ -82,17 +82,19 @@ So what it would say, with the missing page, is: *given W, a V is there.* That i
 
 *Loops see less.* A loop of V round the step d has the value q^d + q^-d, and it is the same for d and −d. So does every colour and every number of turns, since the value of a colour is symmetric. The nine steps give five values. Only an oriented loop of a *line* can tell d from −d.
 
-*Colours that occur.* The arrows between the letters, as states of a pair, have these colours (exact):
+*Ladders that occur.* The weights of the arrows between the letters, as states of a pair, sort into ladders of these lengths k (exact):
 
-| case | colours k | sum of [2k] |
+| case | lengths k | sum of [2k] |
 |---|---|---|
 | bound, all pairs of V and W | 1, 2, 3, 4, 5 | [5][6], 30 at q = 1 |
 | joined to one strand of five letters | 1, 3, 5, 7, 9 | [10]²/[2], 50 at q = 1 |
 | all colours to nine | 1, ..., 9 | [9][10], 90 at q = 1 |
 
-The second sum is proved for any number of odd colours (`odd_colours_sum`). In it each colour is taken once. This is not only a choice: in the joined case each colour does occur once. So the sum with a natural list of colours exists, and it is *not* the formula.
+The second sum is proved for any number of odd colours (`odd_colours_sum`). In it each length is taken once, and in the joined case each length does occur once. So the sum with a natural list exists, and it is *not* the formula.
 
-*Is there a family with all nine?* Yes: **four** letters of V and W have the colours 1 to 9, and 9 once. But the others occur up to 33 times, and "four letters, each colour once" has no reason. It is a new choice. A different way to stop at nine is a root of unity with q^20 = 1. Then [10] = 0, and the whole sum is 0. So that way is closed.
+*These lengths are not colours of the strands (independent reader).* They would be colours if one and the same sl2 acted on all letters. No page gives that. V and W have their own quantum groups: W with its dual is the vacuum and one strand with 8 states, V with the dual of W is one strand with 6 states, and one joined strand of degree 5 gives 1 + 24. So a loop of V cannot even be linked with "colour 5 of W and its dual" in the sense of [2k]. This makes the no stronger.
+
+*Is there a family with all nine?* Yes: **four** letters of V and W have the lengths 1 to 9, and 9 once. But the others occur up to 33 times, and "four letters, each length once" has no reason. It is a new choice. A different way to stop at nine is a root of unity with q^20 = 1. Then [10] = 0, and the whole sum is 0. So that way is closed.
 
 *The loop of colour 2.* The colour 2 is V. The loop of V has the value [2] = δ, and it is the loop value of the vacuum ring (`def:aether-parameter`). So it is the vacuum loop of the book. This is a good name, and it is not a reason why it is linked with other loops. The sum rule itself belongs to the other session (#23029 and its follow-up), and is not repeated here.
 
@@ -105,7 +107,7 @@ Each step once, with the factor q^d, gives [9] at the *half* step, and not [9]. 
 
 In both cases "each step once" is a choice. There are 25 arrows, 5 − |d| for the step d. Over all arrows K² gives [5]², and [5]² = [1] + [3] + [5] + [7] + [9]. So [9] is the largest part of it, and the four others are left out.
 
-**Why would the last colour be the number of steps?** In the joined case it is: the top colour of pairs is 2N − 1, the number of steps. Here the two theorems do touch. But the same case gives only the odd colours. So the gap is now exact: *the even colours 2, 4, 6, 8 are missing*.
+**Why would the last colour be the number of steps?** In the joined case it is: the top colour of pairs is 2N − 1, the number of steps. Here the two theorems do touch. But the same case gives only the odd lengths. So the gap is now exact, for ladders: *the even ones 2, 4, 6, 8 are missing*.
 
 ## 7. Does the line give one ladder for the bound strands?
 
@@ -121,7 +123,8 @@ Exact, from the conditions of `def:bound-to-a-line` with the scales r_V² q = 1 
 | m ticks of the clock, as a number on each charged strand | q^(-m) | m = 5 (or −5) |
 | quantum trace with an extra factor λ^n | λ^5 | λ = q or q^-1 |
 
-- *The line of charge 15* and *the five ticks* are possible. No page gives a reason for 15 or for 5. Each is chosen so that the ladder comes out.
+- *The line of charge 15* and *the five ticks* are possible. I gave no reason for 15 or for 5 here, and found none on a page; the first tick at which all turns are whole is the subject of a later note. Each is chosen so that the ladder comes out.
+- *The clock is weaker than a charge.* A strand and its dual get the same factor from the clock, and opposite ones from a charge. So the ticks do not move the duals in the way a charge does (independent reader).
 - *The quantum trace.* Traces differ by a factor of this kind (`prop:pivotal-structures-torsor`), so λ is a choice. But the ribbon condition of `thm:curl-is-twist` leaves only λ² = 1 on a line: the extra factor is λ^n on a charge and λ^-n on its dual, and both twists must agree. So λ = q is excluded if that condition is kept.
 - The loop of V or W gives the letters their scale q² in each case. It fits the line only with the numbers above.
 
@@ -133,14 +136,14 @@ The Lean file `CoulombVacuumRing` proves: the forward q-step derivative of 1/r i
 
 - **Direction: moved.** The page on the two derivatives has both, and gives no preference. "Forward" is now the choice that q^-1 was before. The mean of the two gives δ/2 in place of q^-1.
 - **Force: half replaced.** The chain had no reason why a share should be a coefficient of a force. Here a potential e₀²/r is assumed and a force follows. What stays open is why e₀² is the vacuum value, which is the same gap in another place.
-- **A consequence that is not on a page.** The potential has the strength 1/([9][10]), and the force q^-1/([9][10]). They differ. The levels of hydrogen follow from the potential, and not from a force. So one must say which of the two is called α. If it is that of the potential, the q is gone.
+- **A consequence that is not on a page.** The potential has the strength 1/([9][10]), and the force q^-1/([9][10]). They differ. The levels of hydrogen follow from the potential, and not from a force (with the ordinary kinetic part; with q-steps there too they would have to be worked out again). So one must say which of the two is called α. If it is that of the potential, the q is gone.
 - **Factor 1: open.** The premise has ħc with the factor 1. In common units this is e₀² = e²/(4πε₀), so the 4π is inside e₀². Nothing in the ring fixes it. A loop sum gives a number and no unit.
 
 So C has the form of the premise in B, as said. But it is a form: a sum of loop values is set equal to ħc/e₀², and that is the gap of the earlier notes ("why does the vacuum have this admittance").
 
 ## 9. Choices
 
-*If this way is used in place of the chain:* (1) all colours and not only those that occur; (2) the last colour is nine, as the number of steps; (3) each colour once; (4) the other loop is V; (5) the sum of linked loops is ħc/e₀²; (6) the factor 1; (7) the forward derivative; (8) the strength of the force and not that of the potential is α; (9) one path through letters of both strands, if least action is to give V. W itself, t = 3, comes from the model.
+*If this way is used in place of the chain:* (1) one sl2 for all letters, and all colours and not only the lengths that occur; (2) the last colour is nine, as the number of steps; (3) each colour once; (4) the other loop is V; (5) the sum of linked loops is ħc/e₀²; (6) the factor 1; (7) the forward derivative; (8) the strength of the force and not that of the potential is α; (9) one path through letters of both strands, if least action is to give V. W itself, t = 3, comes from the model.
 
 So nine here too, or eight if V is taken from the model. This is **not** better than the chain in a clear way: the choices are of another kind, and number 5 carries the whole weight.
 
@@ -150,4 +153,5 @@ So nine here too, or eight if V is taken from the model. This is **not** better 
 - Section 7 was added after the first version of this note, as an answer to the two objections.
 - The count was also checked for all 329 families of up to four strands with degrees up to 7.
 - "No page" means: not found by search.
+- The independent reader corrected the meeting of V and W, and "colours" in section 5.
 - No measured value was used.
