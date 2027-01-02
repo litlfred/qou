@@ -1,4 +1,4 @@
-# The "knot factor" belongs to the braid, and the 77 torus-knot pages sorted
+# The "knot factor" belongs to the braid, and the 80 torus-knot pages sorted
 
 Date: 2027-01-02. Follow-up to the [knot-wording audit](2027-01-02-knot-wording-audit.md). Bean: qou-kwa1.
 No page is changed here. Every "before" text below was checked against `main` on this date and occurs exactly once.
@@ -6,7 +6,7 @@ No page is changed here. Every "before" text below was checked against `main` on
 ## 1. Result
 
 1. **The "knot factor" is not a property of the knot (proved in Lean, over every commutative ring with q invertible).** The braids σ₀σ₁ and σ₀σ₁⁻¹ both close to the unknot, and their factors differ. In the other direction, σ₀σ₁ (unknot) and σ₀³σ₁ (trefoil) have the same factor. So the pages must say "braid".
-2. **Of the 77 pages that take torus knots as the source of the particles, 63 need no new decision**: 19 already agree with the rulings, 25 are settled and only their text has to follow, 19 are on the lists of pages that leave the book. The other 14 come down to three questions.
+2. **Of the 80 pages that take torus knots as the source of the particles, 66 need no new decision**: 19 already agree with the rulings, 28 are settled and only their text has to follow, 19 are on the lists of pages that leave the book. The other 14 come down to three questions.
 3. **New errors found:** four, in section 5.
 
 ## 2. The Lean file
@@ -136,7 +136,7 @@ Here nothing is attached to a knot or a braid. κ is the element with t(x) = τ(
 
 ### Pages that only mention it
 
-On these the two words "knot factor" become "braid factor" and nothing else changes.
+On these, and on `intro-hecke-baer-star-chirality`, `exchange-criticality-frobenius-lp-duality-intro`, `light-isotope-mass-formula-wigner-pairing-intro`, `frobenius-codim-universal-proof` and `gram-matrix-spectral-connection` (whose sentences must be read with the meaning in mind), the two words "knot factor" become "braid factor" and nothing else changes.
 
 - [`knot-eigenbasis-intro.md`](../../folio/meqou-foundations/braids-and-knots/knot-eigenbasis-intro.md)
   - Before: `[knot factor]`
@@ -179,7 +179,9 @@ The hypothesis of the corollary changes as well as its words. "The knot is equal
 
 Mass is called a knot invariant on two more pages, `reidemeister-mass-invariance` and `wedderburn-trace-staircase-catalan-intro`. That is a conjecture about the trace and not about this factor, so nothing here refutes it. It belongs to class b of the audit.
 
-## 4. The 77 pages
+## 4. The 80 pages
+
+The first version had 77. The independent read of the audit led to three more, all about one table, "Torus-knot particle spectrum".
 
 The full list is in [`torus-pages.tsv`](2027-01-02-knot-wording/torus-pages.tsv). Numbers in the column "Ruling" are rows of [`owner-rulings.md`](../coordination/owner-rulings.md) in this branch (new rulings shift them, so the date is given too):
 
@@ -234,6 +236,9 @@ The full list is in [`torus-pages.tsv`](2027-01-02-knot-wording/torus-pages.tsv)
 | [`spectral-decomposition-qvalue-interpretation`](../../folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-interpretation.md) | owner question 3 |  | "every irrep is recoverable from the torus knots" |
 | [`spectral-decomposition-qvalue-table1-data`](../../folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-table1-data.md) | owner question 3 |  | table of the six knots |
 | [`spectral-qvalue-shell-rules-intro`](../../folio/meqou-empirics/predicted-spectra/spectral-qvalue-shell-rules-intro.md) | owner question 3 |  | opens that section |
+| [`borromean-nucleon-pair-skein-flavor-intro`](../../folio/meqou-standard-model/mass-theory/borromean-nucleon-pair-skein-flavor-intro.md) | settled, text to follow | 2865, 752 | points to that table as "the torus-knot particle spectrum" |
+| [`borromean-quark`](../../folio/meqou-standard-model/mass-theory/borromean-quark.md) | settled, text to follow | 2865, 752 | same name |
+| [`borromean-quark-table-data`](../../folio/meqou-standard-model/mass-theory/borromean-quark-table-data.md) | settled, text to follow | 2865, 752 | the title goes; the two-strand leptons are already marked as a second model |
 | [`archimedean-hartree-crystal-alpha-em-categorical-intro`](../../folio/meqou-empirics/predicted-spectra/archimedean-hartree-crystal-alpha-em-categorical-intro.md) | settled, text to follow | 2866 | "force-carrier knots" becomes "the two torus knots of genus 4" |
 | [`calibration-inputs`](../../folio/meqou-standard-model/mass-theory/calibration-inputs.md) | settled, text to follow | 2865 | "the dictionary is determined by χ = −6, no choice" goes |
 | [`e-hartree-categorical-derivation`](../../folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md) | settled, text to follow | 2866 | same words |
