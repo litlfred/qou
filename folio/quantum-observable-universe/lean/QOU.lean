@@ -7141,6 +7141,7 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DualNetworks
 import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
@@ -16360,6 +16361,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
+import QOU.Transcendental.Observations.StarPlaquetteResistance
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral

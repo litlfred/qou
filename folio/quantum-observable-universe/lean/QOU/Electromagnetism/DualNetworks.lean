@@ -1,0 +1,236 @@
+import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.Group.Embedding
+
+/-!
+# Light as a network: the algebra
+
+Companion of `docs/audits/2027-01-02-dual-networks-lean.md`.
+
+1. `line_time`: a time operator that is a scalar `t n` on every tensor power `Lⁿ` of a line and is
+   balanced, `t (a + b) = t a · t b · λ^{ab}` with `λ` the full turn of two lines, has
+   `t n = gⁿ u^{n²}` whenever `u² = λ` and `g u = t 1`. If moreover `t (-1) = t 1` (the time of the
+   dual is the dual of the time), then `g² = 1` (`dual_time_sign`).
+2. `one_loop`: two parallel edges, `(r₁ + r₂)(r₁ (n − m)² + r₂ m²) = ((r₁ + r₂) m − r₁ n)² + r₁ r₂ n²`.
+3. `thomson`: on a finite network, a flux whose voltage drops `r_e i_e` come from a potential has
+   energy `E(i + z) = E(i) + E(z)` for every flux `z` without divergence; over an ordered ring with
+   positive resistances it is the unique flux of least energy (`thomson_unique`).
+4. `Resistance` section: exact cleared potentials on the tetrahedron, two joined tetrahedra
+   (bipyramid) and the triangular prism, and planar duality `R_e + R*_e = 1` for the dual pairs.
+5. `gauss_shift`: `Σ_m u^{-m² + 2mn} = u^{n²} Σ_k u^{-k²}` for a finite set of charges shifted by `n`.
+-/
+
+namespace QOU.Electromagnetism.DualNetworks
+
+open Finset
+
+section LineTime
+
+variable {M : Type*} [CommGroup M]
+
+theorem time_zero (t : ℤ → M) (lam : M) (h : ∀ a b, t (a + b) = t a * t b * lam ^ (a * b)) :
+    t 0 = 1 := by
+  have := h 0 0
+  simp only [add_zero, mul_zero, zpow_zero, mul_one] at this
+  exact (mul_eq_left.mp this.symm)
+
+/-- A balanced function with `d 1 = 1` and no full turn is `1` everywhere. -/
+theorem hom_one (d : ℤ → M) (h : ∀ a b, d (a + b) = d a * d b) (h1 : d 1 = 1) (n : ℤ) :
+    d n = 1 := by
+  induction n using Int.induction_on with
+  | zero => have := h 0 0; simp only [add_zero] at this; exact (mul_eq_left.mp this.symm)
+  | succ n ih => rw [h, ih, h1, mul_one]
+  | pred n ih =>
+    have := h (-(n : ℤ) - 1) 1
+    rw [show -(n : ℤ) - 1 + 1 = -n by ring, ih, h1, mul_one] at this
+    exact this.symm
+
+/-- `gⁿ u^{n²}` is balanced with full turn `u²`. -/
+theorem gauss_balanced (u g : M) (a b : ℤ) :
+    g ^ (a + b) * u ^ ((a + b) ^ 2) = g ^ a * u ^ (a ^ 2) * (g ^ b * u ^ (b ^ 2)) * (u ^ 2) ^ (a * b) := by
+  rw [← zpow_natCast, ← zpow_mul, show (a + b) ^ 2 = a ^ 2 + b ^ 2 + (2 : ℕ) * (a * b) by push_cast; ring,
+    zpow_add, zpow_add, zpow_add]
+  ac_rfl
+
+theorem ratio_aux (x y l X Y : M) : x * y * l * (X * Y * l)⁻¹ = x * X⁻¹ * (y * Y⁻¹) := by
+  rw [mul_inv_rev, ← mul_assoc, mul_inv_cancel_right, mul_inv_rev]; ac_rfl
+
+/-- **Time on the powers of a line.** -/
+theorem line_time (t : ℤ → M) (lam u g : M) (h : ∀ a b, t (a + b) = t a * t b * lam ^ (a * b))
+    (hu : u ^ 2 = lam) (hg : g * u = t 1) (n : ℤ) : t n = g ^ n * u ^ (n ^ 2) := by
+  set f : ℤ → M := fun n => g ^ n * u ^ (n ^ 2)
+  have hd := hom_one (fun n => t n * (f n)⁻¹)
+    (fun a b => by
+      simp only [f]; rw [h, gauss_balanced u g a b, hu, ratio_aux])
+    (by
+      show t 1 * (g ^ (1 : ℤ) * u ^ ((1 : ℤ) ^ 2))⁻¹ = 1
+      rw [← hg]; simp)
+  exact mul_inv_eq_one.mp (hd n)
+
+/-- **The dual line.** If the time of `L*` equals that of `L`, the sign `g` squares to one. -/
+theorem dual_time_sign (t : ℤ → M) (lam u g : M)
+    (h : ∀ a b, t (a + b) = t a * t b * lam ^ (a * b)) (hu : u ^ 2 = lam) (hg : g * u = t 1)
+    (hdual : t (-1) = t 1) : g ^ 2 = 1 := by
+  rw [line_time t lam u g h hu hg, line_time t lam u g h hu hg 1] at hdual
+  have h1 : g⁻¹ * u = g * u := by simpa [zpow_neg_one] using hdual
+  have h2 : g⁻¹ = g := mul_right_cancel h1
+  rw [sq]; nth_rewrite 2 [← h2]; exact mul_inv_cancel g
+
+end LineTime
+
+section OneLoop
+
+variable {R : Type*} [CommRing R]
+
+/-- **One loop: completion of the square.** -/
+theorem one_loop (r₁ r₂ n m : R) :
+    (r₁ + r₂) * (r₁ * (n - m) ^ 2 + r₂ * m ^ 2) = ((r₁ + r₂) * m - r₁ * n) ^ 2 + r₁ * r₂ * n ^ 2 := by
+  ring
+
+/-- At the minimum the voltages of the two branches agree: the parallel law. -/
+theorem one_loop_parallel (r₁ r₂ n m : R) (hm : (r₁ + r₂) * m = r₁ * n) :
+    r₂ * m = r₁ * (n - m) := by linear_combination hm
+
+end OneLoop
+
+section Thomson
+
+variable {R : Type*} [CommRing R] {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+
+/-- The divergence of a flux `z` at a vertex: what enters minus what leaves. -/
+def div (head tail : E → V) (z : E → R) (v : V) : R :=
+  (∑ e, if head e = v then z e else 0) - ∑ e, if tail e = v then z e else 0
+
+/-- The energy `Σ r_e z_e²`. -/
+def energy (r z : E → R) : R := ∑ e, r e * z e ^ 2
+
+/-- A gradient pairs with a flux through its divergence. -/
+theorem gradient_pairing (head tail : E → V) (p : V → R) (z : E → R) :
+    ∑ e, (p (head e) - p (tail e)) * z e = ∑ v, p v * div head tail z v := by
+  simp only [div, mul_sub, Finset.mul_sum, sub_mul, Finset.sum_sub_distrib]
+  congr 1
+  · rw [Finset.sum_comm]; congr 1; ext e
+    simp only [mul_ite, mul_zero]; rw [Finset.sum_ite_eq]; simp
+  · rw [Finset.sum_comm]; congr 1; ext e
+    simp only [mul_ite, mul_zero]; rw [Finset.sum_ite_eq]; simp
+
+/-- **Thomson's principle, cleared.** -/
+theorem thomson (head tail : E → V) (r i z : E → R) (p : V → R)
+    (hi : ∀ e, r e * i e = p (head e) - p (tail e)) (hz : ∀ v, div head tail z v = 0) :
+    energy r (fun e => i e + z e) = energy r i + energy r z := by
+  have cross : ∑ e, r e * i e * z e = 0 := by
+    rw [show (∑ e, r e * i e * z e) = ∑ e, (p (head e) - p (tail e)) * z e from
+      Finset.sum_congr rfl (fun e _ => by rw [hi])]
+    rw [gradient_pairing]; simp [hz]
+  simp only [energy]
+  rw [← sub_eq_zero]
+  have : ∑ e, r e * (i e + z e) ^ 2 - (∑ e, r e * i e ^ 2 + ∑ e, r e * z e ^ 2)
+      = 2 * ∑ e, r e * i e * z e := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun e _ => by ring)
+  rw [this, cross, mul_zero]
+
+omit [Fintype V] in
+/-- Two fluxes with the same divergence differ by a flux without divergence. -/
+theorem div_sub (head tail : E → V) (i j : E → R) (v : V) :
+    div head tail (fun e => j e - i e) v = div head tail j v - div head tail i v := by
+  simp only [div]
+  have h1 : ∀ e, (if head e = v then j e - i e else 0)
+      = (if head e = v then j e else 0) - (if head e = v then i e else 0) := by
+    intro e; split_ifs <;> ring
+  have h2 : ∀ e, (if tail e = v then j e - i e else 0)
+      = (if tail e = v then j e else 0) - (if tail e = v then i e else 0) := by
+    intro e; split_ifs <;> ring
+  simp only [h1, h2, Finset.sum_sub_distrib]; ring
+
+/-- **Uniqueness.** Over an ordered ring with positive resistances, a flux with the same divergence
+and no more energy than the potential flux is the potential flux. -/
+theorem thomson_unique {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (head tail : E → V) (r i j : E → S) (p : V → S) (hr : ∀ e, 0 < r e)
+    (hi : ∀ e, r e * i e = p (head e) - p (tail e))
+    (hdiv : ∀ v, div head tail j v = div head tail i v) (hle : energy r j ≤ energy r i) :
+    j = i := by
+  set z : E → S := fun e => j e - i e
+  have hz : ∀ v, div head tail z v = 0 := fun v => by rw [div_sub, hdiv, sub_self]
+  have hj : j = fun e => i e + z e := by funext e; simp [z]
+  have ht := thomson head tail r i z p hi hz
+  rw [← hj] at ht
+  have hz0 : energy r z ≤ 0 := by linarith
+  have hnn : ∀ e ∈ (univ : Finset E), 0 ≤ r e * z e ^ 2 := fun e _ => by
+    have := hr e; positivity
+  have hsum : energy r z = 0 := le_antisymm hz0 (Finset.sum_nonneg hnn)
+  have each := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hsum
+  funext e
+  have h0 := each e (mem_univ e)
+  have : z e ^ 2 = 0 := by
+    rcases mul_eq_zero.1 h0 with h | h
+    · exact absurd h (hr e).ne'
+    · exact h
+  have : z e = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
+  simpa [z, sub_eq_zero] using this
+
+end Thomson
+
+section Resistance
+
+/-- The graph Laplacian `(L ψ)_v = Σ_{edges at v} (ψ v − ψ w)` of an edge list, over `ℤ`. -/
+def lap {n : ℕ} (E : List (Fin n × Fin n)) (ψ : Fin n → ℤ) (v : Fin n) : ℤ :=
+  (E.map fun e => (if e.1 = v then ψ v - ψ e.2 else 0) + (if e.2 = v then ψ v - ψ e.1 else 0)).sum
+
+/-- A unit current in at `a` and out at `b`, times `k`. -/
+def src {n : ℕ} (k : ℤ) (a b v : Fin n) : ℤ := k * ((if v = a then 1 else 0) - (if v = b then 1 else 0))
+
+def K4 : List (Fin 4 × Fin 4) := [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+/-- Two tetrahedra joined along the triangle `0 1 2`; tips `3`, `4`. -/
+def bipyramid : List (Fin 5 × Fin 5) := [(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4)]
+/-- The triangular prism, the planar dual of the bipyramid. -/
+def prism : List (Fin 6 × Fin 6) := [(0,1),(1,2),(0,2),(3,4),(4,5),(3,5),(0,3),(1,4),(2,5)]
+
+/-- Tetrahedron, any edge: `R = 2/4 = 1/2`. -/
+theorem K4_edge : (∀ v, lap K4 ![2, 0, 1, 1] v = src 4 0 1 v) ∧ (2 - 0 : ℤ) * 2 = 1 * 4 := by
+  refine ⟨?_, by norm_num⟩; decide
+
+/-- Bipyramid, rim edge `01`: `R = 2/5`. -/
+theorem bipyramid_rim : (∀ v, lap bipyramid ![2, 0, 1, 1, 1] v = src 5 0 1 v) := by decide
+
+/-- Bipyramid, spoke `03`: `R = 7/15`. -/
+theorem bipyramid_spoke : (∀ v, lap bipyramid ![7, 4, 4, 0, 5] v = src 15 0 3 v) := by decide
+
+/-- Prism, triangle edge `01`: `R = 8/15`. -/
+theorem prism_triangle : (∀ v, lap prism ![8, 0, 4, 5, 3, 4] v = src 15 0 1 v) := by decide
+
+/-- Prism, rung `03`: `R = 3/5`. -/
+theorem prism_rung : (∀ v, lap prism ![3, 2, 2, 0, 1, 1] v = src 5 0 3 v) := by decide
+
+/-- **Planar duality for the dual pairs**, cleared: rim with rung, `2/5 + 3/5 = 1`, and spoke with
+triangle edge, `7/15 + 8/15 = 1`; the tetrahedron is self-dual, `1/2 + 1/2 = 1`. -/
+theorem dual_pairs :
+    (2 - 0 : ℤ) * 5 + (3 - 0) * 5 = 5 * 5 ∧ (7 - 0 : ℤ) * 15 + (8 - 0) * 15 = 15 * 15 ∧
+      (2 - 0 : ℤ) * 4 + (2 - 0) * 4 = 4 * 4 := by norm_num
+
+end Resistance
+
+section GaussShift
+
+variable {R : Type*} [CommRing R]
+
+/-- **The shift of charges.** -/
+theorem gauss_shift (u : Rˣ) (n : ℤ) (S : Finset ℤ) :
+    ∑ m ∈ S.map (addRightEmbedding n), ((u ^ (-m ^ 2 + 2 * m * n) : Rˣ) : R)
+      = ((u ^ (n ^ 2) : Rˣ) : R) * ∑ k ∈ S, ((u ^ (-k ^ 2) : Rˣ) : R) := by
+  rw [Finset.sum_map, Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  simp only [addRightEmbedding_apply]
+  rw [← Units.val_mul, ← zpow_add]
+  congr 2; ring
+
+end GaussShift
+
+end QOU.Electromagnetism.DualNetworks
