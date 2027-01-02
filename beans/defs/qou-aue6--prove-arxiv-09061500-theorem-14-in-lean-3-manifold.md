@@ -1,12 +1,11 @@
 ---
 # qou-aue6
-$schema: bean/1.0.0
 title: Prove arXiv 0906.1500 Theorem 14 in Lean (3-manifolds that are not link exteriors)
 status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T20:02:29Z
-updated_at: 2026-12-31T15:35:00Z
+updated_at: 2027-01-02T16:59:03Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +21,8 @@ Proved in litlfred/qou#21414 (issue 21412): Dehn surgeries on closed braids, clo
 
 ## 2026-12-31 — Verified Closed
 PR `#21414` (`4d80a0a69e`, merged 2026-12-30) proved arXiv 0906.1500 Theorem 14 over any commutative ring for Dehn surgeries on closed braids (closed manifolds included); Lickorish–Wallace is tracked separately in `qou-5y62`.
+
+
+
+## 2027-01-02 16:59Z: litlfred/qou#21414 merged
+Closed.
