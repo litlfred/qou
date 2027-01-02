@@ -66,7 +66,7 @@ theorem and shows the all-`λ` sum is not a trace.
 
 ## Base ring
 
-Generic `[Field K]` throughout (AGENTS.md §7c). No ordering, no `ℝ`. The convention-D
+Generic `[CommRing K]` throughout (with explicit `IsUnit` hypotheses, AGENTS.md §7c). No ordering, no `ℝ`. The convention-D
 specialisation needs `q` not a root of unity, exactly the hypothesis of the corpus theorem
 it uses.
 
@@ -84,7 +84,7 @@ noncomputable section
 
 set_option linter.unusedSectionVars false
 
-variable {K : Type*} [Field K] {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+variable {K : Type*} [CommRing K] {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
 
 /-- The Wedderburn model `Π_λ Mat_{d_λ}(K)` of a split semisimple algebra. -/
 abbrev Blocks (K : Type*) {Λ : Type*} (d : Λ → ℕ) :=
@@ -117,7 +117,7 @@ theorem tr_blockIdem (w : Λ → K) (μ : Λ) :
 `(∀ b, τ(ab) = 0) ↔ a vanishes on every block with w_λ ≠ 0.`
 
 The forward direction tests against matrix units: `τ(a · E^{(λ)}_{ji}) = w_λ · a_λ(i,j)`. -/
-theorem mem_traceRadical_iff (w : Λ → K) (a : Blocks K d) :
+theorem mem_traceRadical_iff [IsDomain K] (w : Λ → K) (a : Blocks K d) :
     (∀ b : Blocks K d, tr w (a * b) = 0) ↔ InRadical w a := by
   constructor
   · intro h μ hw
@@ -143,8 +143,11 @@ theorem mem_traceRadical_iff (w : Λ → K) (a : Blocks K d) :
 /-- The trace vanishes on the radical. -/
 theorem tr_eq_zero_of_inRadical (w : Λ → K) {a : Blocks K d} (ha : InRadical w a) :
     tr w a = 0 := by
-  have := (mem_traceRadical_iff w a).mpr ha 1
-  simpa using this
+  unfold tr
+  refine Finset.sum_eq_zero fun μ _ => ?_
+  by_cases hw : w μ = 0
+  · simp [hw]
+  · simp [ha μ hw]
 
 /-- The radical is closed under subtraction (it is an ideal; this is all we need). -/
 theorem inRadical_sub {w : Λ → K} {a b : Blocks K d}
@@ -168,15 +171,15 @@ theorem tr_eq_of_sub_mem_radical (w : Λ → K) {x y : Blocks K d}
 
 /-! ## The co-Casimir on the surviving blocks -/
 
-/-- The surviving blocks: `τ(p_λ) ≠ 0`, i.e. `w_λ ≠ 0` (given `d_λ ≠ 0` in `K`). -/
+/-- The surviving blocks: `τ(p_λ) ≠ 0`, i.e. `w_λ ≠ 0` (given `d_λ` a unit in `K`). -/
 def support (w : Λ → K) : Finset Λ := Finset.univ.filter (fun μ => w μ ≠ 0)
 
-/-- Block coefficient of `C°`: `1/(dim_q(λ)·τ(p_λ))` on a surviving block, `0` on a dead one. -/
+/-- Block coefficient of `C°`: `(dim_q(λ)·τ(p_λ))⁻¹` on a surviving block, `0` on a dead one. -/
 def coeff (w dq : Λ → K) (d : Λ → ℕ) (μ : Λ) : K :=
-  if w μ = 0 then 0 else 1 / (dq μ * (w μ * (d μ : K)))
+  if w μ = 0 then 0 else Ring.inverse (dq μ * (w μ * (d μ : K)))
 
 /-- **`C°`, the co-Casimir on the surviving blocks.**
-`C° = Σ_{τ(p_λ) ≠ 0} p_λ / (dim_q(λ) · τ(p_λ))`. -/
+`C° = Σ_{τ(p_λ) ≠ 0} p_λ · (dim_q(λ) · τ(p_λ))⁻¹`. -/
 def coCasimirSurv (w dq : Λ → K) : Blocks K d := fun μ => coeff w dq d μ • (1 : Matrix _ _ K)
 
 /-- `C°` is central: it is a scalar on every block. -/
@@ -185,11 +188,12 @@ theorem coCasimirSurv_central (w dq : Λ → K) (b : Blocks K d) :
   funext μ
   simp [coCasimirSurv, Pi.mul_apply]
 
-/-- **`τ(C°) = Σ_{λ surviving} 1/dim_q(λ)`.** Needs `d_λ ≠ 0` in `K` and `dim_q(λ) ≠ 0`
+/-- **`τ(C°) = Σ_{λ surviving} (dim_q(λ))⁻¹`.** Needs `d_λ` a unit and `w_λ, dim_q(λ)` units
 on surviving blocks only; nothing is assumed about dead blocks. -/
-theorem tr_coCasimirSurv (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
-    (hdq : ∀ μ, w μ ≠ 0 → dq μ ≠ 0) :
-    tr w (coCasimirSurv w dq : Blocks K d) = ∑ μ ∈ support w, 1 / dq μ := by
+theorem tr_coCasimirSurv (w dq : Λ → K) (hd : ∀ μ, IsUnit (d μ : K))
+    (hwu : ∀ μ, w μ ≠ 0 → IsUnit (w μ))
+    (hdq : ∀ μ, w μ ≠ 0 → IsUnit (dq μ)) :
+    tr w (coCasimirSurv w dq : Blocks K d) = ∑ μ ∈ support w, Ring.inverse (dq μ) := by
   unfold tr support
   rw [Finset.sum_filter]
   refine Finset.sum_congr rfl fun μ _ => ?_
@@ -198,77 +202,84 @@ theorem tr_coCasimirSurv (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
   by_cases hw : w μ = 0
   · simp [hw]
   · simp only [hw, if_false, ne_eq, not_false_eq_true, if_true]
-    have h1 := hd μ
-    have h2 := hdq μ hw
-    rw [one_div, one_div, mul_inv, mul_inv]
-    linear_combination (dq μ)⁻¹ * ((d μ : K) * (d μ : K)⁻¹) * mul_inv_cancel₀ hw
-      + (dq μ)⁻¹ * mul_inv_cancel₀ h1
+    have e1 := Ring.mul_inverse_cancel _ (hd μ)
+    have e2 := Ring.mul_inverse_cancel _ (hwu μ hw)
+    have e3 := Ring.mul_inverse_cancel _ ((hdq μ hw).mul ((hwu μ hw).mul (hd μ)))
+    have e4 := Ring.mul_inverse_cancel _ (hdq μ hw)
+    linear_combination Ring.inverse (dq μ) * e3
+      - Ring.inverse (dq μ * (w μ * (d μ : K))) * (w μ * (d μ : K)) * e4
 
 /-- **Well-defined on the quotient.** Any `x` with `x ≡ C° (mod rad τ)` has
-`τ(x) = Σ_{surviving} 1/dim_q`. -/
-theorem tr_of_lift (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
-    (hdq : ∀ μ, w μ ≠ 0 → dq μ ≠ 0) {x : Blocks K d}
+`τ(x) = Σ_{surviving} (dim_q)⁻¹`. -/
+theorem tr_of_lift (w dq : Λ → K) (hd : ∀ μ, IsUnit (d μ : K))
+    (hwu : ∀ μ, w μ ≠ 0 → IsUnit (w μ))
+    (hdq : ∀ μ, w μ ≠ 0 → IsUnit (dq μ)) {x : Blocks K d}
     (hx : InRadical w (x - coCasimirSurv w dq)) :
-    tr w x = ∑ μ ∈ support w, 1 / dq μ := by
-  rw [tr_eq_of_sub_mem_radical w hx, tr_coCasimirSurv w dq hd hdq]
+    tr w x = ∑ μ ∈ support w, Ring.inverse (dq μ) := by
+  rw [tr_eq_of_sub_mem_radical w hx, tr_coCasimirSurv w dq hd hwu hdq]
 
 /-- **Characterisation mod the radical.** A central element `Σ c_λ p_λ` agrees with `C°`
-modulo `rad τ` iff it has the co-Casimir property `τ(c · p_λ) = 1/dim_q(λ)` on every
+modulo `rad τ` iff it has the co-Casimir property `τ(c · p_λ) = (dim_q(λ))⁻¹` on every
 surviving block. The coefficients on dead blocks are free, i.e. they are not data. -/
-theorem coCasimirSurv_unique_mod_radical (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
-    (hdq : ∀ μ, w μ ≠ 0 → dq μ ≠ 0) (c : Λ → K) :
+theorem coCasimirSurv_unique_mod_radical [Nontrivial K] (w dq : Λ → K)
+    (hd : ∀ μ, IsUnit (d μ : K))
+    (hwu : ∀ μ, w μ ≠ 0 → IsUnit (w μ))
+    (hdq : ∀ μ, w μ ≠ 0 → IsUnit (dq μ)) (c : Λ → K) :
     InRadical w ((fun μ => c μ • (1 : Matrix (Fin (d μ)) (Fin (d μ)) K)) - coCasimirSurv w dq)
-      ↔ ∀ μ, w μ ≠ 0 → c μ * (w μ * (d μ : K)) = 1 / dq μ := by
+      ↔ ∀ μ, w μ ≠ 0 → c μ * (w μ * (d μ : K)) = Ring.inverse (dq μ) := by
   constructor
   · intro h μ hw
-    have hμ := congrFun (congrFun (h μ hw) ⟨0, Nat.pos_of_ne_zero
-      (fun h0 => hd μ (by simp [h0]))⟩) ⟨0, Nat.pos_of_ne_zero (fun h0 => hd μ (by simp [h0]))⟩
+    have hd0 : d μ ≠ 0 := fun h0 => (hd μ).ne_zero (by simp [h0])
+    have hμ := congrFun (congrFun (h μ hw) ⟨0, Nat.pos_of_ne_zero hd0⟩) ⟨0, Nat.pos_of_ne_zero hd0⟩
     simp only [Pi.sub_apply, coCasimirSurv, coeff, hw, if_false, Matrix.sub_apply,
       Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one, Matrix.zero_apply,
       sub_eq_zero] at hμ
     rw [hμ]
-    have h1 := hd μ
-    have h2 := hdq μ hw
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination ((dq μ)⁻¹) * (mul_inv_cancel₀ hw)
-        + ((w μ)*(dq μ)⁻¹*(w μ)⁻¹) * (mul_inv_cancel₀ h1)
+    have e3 := Ring.mul_inverse_cancel _ ((hdq μ hw).mul ((hwu μ hw).mul (hd μ)))
+    have e4 := Ring.mul_inverse_cancel _ (hdq μ hw)
+    linear_combination Ring.inverse (dq μ) * e3
+      - Ring.inverse (dq μ * (w μ * (d μ : K))) * (w μ * (d μ : K)) * e4
   · intro h μ hw
     have hc := h μ hw
-    have h1 := hd μ
-    have h2 := hdq μ hw
-    have : c μ = 1 / (dq μ * (w μ * (d μ : K))) := by
-      rw [eq_div_iff (mul_ne_zero h2 (mul_ne_zero hw h1))]
-      rw [one_div] at hc
-      linear_combination dq μ * hc + mul_inv_cancel₀ h2
+    have e3 := Ring.mul_inverse_cancel _ ((hdq μ hw).mul ((hwu μ hw).mul (hd μ)))
+    have e4 := Ring.mul_inverse_cancel _ (hdq μ hw)
+    have : c μ = Ring.inverse (dq μ * (w μ * (d μ : K))) := by
+      linear_combination dq μ * Ring.inverse (dq μ * (w μ * (d μ : K))) * hc
+        - c μ * e3 + Ring.inverse (dq μ * (w μ * (d μ : K))) * e4
     simp [coCasimirSurv, coeff, hw, this]
 
 /-- **The formal sum is not a trace.** If some block dies, no central element `c` has
-`τ(c · p_λ) = 1/dim_q(λ)` on *every* block. So `Σ_{all λ} 1/dim_q(λ)` is not `τ` of any
+`τ(c · p_λ) = (dim_q(λ))⁻¹` on *every* block. So `Σ_{all λ} (dim_q(λ))⁻¹` is not `τ` of any
 co-Casimir, however chosen. -/
-theorem no_full_coCasimir (w dq : Λ → K) (hdq : ∀ μ, dq μ ≠ 0) (hdead : ∃ μ, w μ = 0) :
-    ¬ ∃ c : Λ → K, ∀ μ, c μ * (w μ * (d μ : K)) = 1 / dq μ := by
+theorem no_full_coCasimir [Nontrivial K] (w dq : Λ → K) (hdq : ∀ μ, IsUnit (dq μ))
+    (hdead : ∃ μ, w μ = 0) :
+    ¬ ∃ c : Λ → K, ∀ μ, c μ * (w μ * (d μ : K)) = Ring.inverse (dq μ) := by
   rintro ⟨c, hc⟩
   obtain ⟨μ, hμ⟩ := hdead
-  have := hc μ
-  rw [hμ, zero_mul, mul_zero] at this
-  exact one_div_ne_zero (hdq μ) this.symm
+  have h0 := hc μ
+  rw [hμ, zero_mul, mul_zero] at h0
+  have h1 := Ring.mul_inverse_cancel _ (hdq μ)
+  rw [← h0, mul_zero] at h1
+  exact zero_ne_one h1
 
 /-- **Consistency with `frobenius_codim_universal`.** When no block dies, `C°` is the old
 `C` and its trace is the old sum over all blocks. -/
-theorem tr_coCasimirSurv_of_forall_ne_zero (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
-    (hw : ∀ μ, w μ ≠ 0) (hdq : ∀ μ, dq μ ≠ 0) :
-    tr w (coCasimirSurv w dq : Blocks K d) = ∑ μ, 1 / dq μ := by
-  rw [tr_coCasimirSurv w dq hd (fun μ _ => hdq μ)]
+theorem tr_coCasimirSurv_of_forall_ne_zero [Nontrivial K] (w dq : Λ → K)
+    (hd : ∀ μ, IsUnit (d μ : K))
+    (hw : ∀ μ, IsUnit (w μ)) (hdq : ∀ μ, IsUnit (dq μ)) :
+    tr w (coCasimirSurv w dq : Blocks K d) = ∑ μ, Ring.inverse (dq μ) := by
+  rw [tr_coCasimirSurv w dq hd (fun μ _ => hw μ) (fun μ _ => hdq μ)]
   unfold support
-  rw [Finset.filter_true_of_mem (fun μ _ => hw μ)]
+  rw [Finset.filter_true_of_mem (fun μ _ => (hw μ).ne_zero)]
 
 /-- The production sum minus the surviving sum is the sum over the dead blocks. -/
 theorem sum_all_sub_sum_support (w dq : Λ → K) :
-    ∑ μ, 1 / dq μ - ∑ μ ∈ support w, 1 / dq μ
-      = ∑ μ ∈ Finset.univ.filter (fun μ => w μ = 0), 1 / dq μ := by
+    ∑ μ, Ring.inverse (dq μ) - ∑ μ ∈ support w, Ring.inverse (dq μ)
+      = ∑ μ ∈ Finset.univ.filter (fun μ => w μ = 0), Ring.inverse (dq μ) := by
   unfold support
   rw [sub_eq_iff_eq_add, add_comm]
-  have := Finset.sum_filter_add_sum_filter_not Finset.univ (fun μ => w μ = 0) (fun μ => 1 / dq μ)
+  have := Finset.sum_filter_add_sum_filter_not Finset.univ (fun μ => w μ = 0)
+    (fun μ => Ring.inverse (dq μ))
   rw [← this, add_comm]
 
 /-! ## Convention D: the surviving blocks are the two-row partitions -/
@@ -277,36 +288,39 @@ section ConventionD
 
 open QOU.SchurWeyl
 
-/-- At `z_D = q³/(q²+1)` and generic `q`, a block survives iff `λ` has at most two rows. -/
-theorem conventionD_support_iff (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2 : K) ^ k ≠ 1) (μ : YoungDiagram) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) μ ≠ 0 ↔ μ.colLen 0 ≤ 2 := by
-  have hiff := ocneanuWeight_conventionD_eq_zero_iff q hq.isUnit hq21.isUnit
-    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hgen k hk)
-    (fun i hi => (sub_ne_zero.mpr (by
-      intro hc
-      have h1 : (q ^ 2 : K) ^ (i : ℤ) = 1 := by rw [zpow_natCast]; exact hc.symm
-      exact hgen i (by exact_mod_cast hi.ne') h1)).isUnit) μ
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hiff
+/-- At `z_D = q³·(q²+1)⁻¹` and generic `q`, a block survives iff `λ` has at most two rows. -/
+theorem conventionD_support_iff [IsDomain K] (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (q ^ 2) k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i)) (μ : YoungDiagram) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) μ ≠ 0 ↔ μ.colLen 0 ≤ 2 := by
+  have hiff := ocneanuWeight_conventionD_eq_zero_iff q hq hq21 hgen hden μ
   rw [Ne, hiff]
   omega
 
 /-- **Term 4 at convention D, every `n`.** For any finite family `P` of Young diagrams
 (e.g. all partitions of `3A`), with the convention-D weights,
-`τ(C°) = Σ_{λ ∈ P, ℓ(λ) ≤ 2} 1/dim_q(λ)`. -/
-theorem tr_coCasimirSurv_conventionD (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2 : K) ^ k ≠ 1)
+`τ(C°) = Σ_{λ ∈ P, ℓ(λ) ≤ 2} (dim_q(λ))⁻¹`. -/
+theorem tr_coCasimirSurv_conventionD [IsDomain K] (q : K) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (q ^ 2) k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i))
     (P : Finset YoungDiagram) (d : P → ℕ) (dq : P → K)
-    (hd : ∀ μ, (d μ : K) ≠ 0) (hdq : ∀ μ : P, (μ : YoungDiagram).colLen 0 ≤ 2 → dq μ ≠ 0) :
-    tr (fun μ : P => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (μ : YoungDiagram))
-        (coCasimirSurv (d := d) (fun μ : P => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) μ) dq)
-      = ∑ μ ∈ Finset.univ.filter (fun μ : P => (μ : YoungDiagram).colLen 0 ≤ 2), 1 / dq μ := by
+    (hd : ∀ μ, IsUnit (d μ : K))
+    (hwu : ∀ μ : P, (μ : YoungDiagram).colLen 0 ≤ 2 →
+      IsUnit (ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) μ))
+    (hdq : ∀ μ : P, (μ : YoungDiagram).colLen 0 ≤ 2 → IsUnit (dq μ)) :
+    tr (fun μ : P => ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (μ : YoungDiagram))
+        (coCasimirSurv (d := d)
+          (fun μ : P => ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) μ) dq)
+      = ∑ μ ∈ Finset.univ.filter (fun μ : P => (μ : YoungDiagram).colLen 0 ≤ 2),
+          Ring.inverse (dq μ) := by
   rw [tr_coCasimirSurv _ dq hd
-    (fun μ hw => hdq μ ((conventionD_support_iff q hq hq21 hgen μ).mp hw))]
+    (fun μ hw => hwu μ ((conventionD_support_iff q hq hq21 hgen hden μ).mp hw))
+    (fun μ hw => hdq μ ((conventionD_support_iff q hq hq21 hgen hden μ).mp hw))]
   unfold support
   congr 1
   ext μ
-  simp [conventionD_support_iff q hq hq21 hgen]
+  simp [conventionD_support_iff q hq hq21 hgen hden]
 
 end ConventionD
 
@@ -315,16 +329,17 @@ end ConventionD
 Blocks `(3), (2,1), (1³)` with `dim_q = 1, [2]_q, 1`. Convention D kills `(1³)` and keeps
 the other two (`WenzlWeight.discriminates_at_n_three`). -/
 
-/-- **Term 4 at `n = 3` on the surviving blocks: `1 + 1/[2]_q`.** Production carries
-`2 + 1/[2]_q`; the difference is exactly the dead block `(1³)`, whose `1/dim_q` is `1`. -/
-theorem tr_coCasimirSurv_n3 (q : K) (w : Fin 3 → K) (d : Fin 3 → ℕ)
-    (hd : ∀ μ, (d μ : K) ≠ 0) (hq : q + q⁻¹ ≠ 0)
-    (h0 : w 0 ≠ 0) (h1 : w 1 ≠ 0) (h2 : w 2 = 0) :
-    tr w (coCasimirSurv (d := d) w ![1, q + q⁻¹, 1]) = 1 + 1 / (q + q⁻¹) := by
-  rw [tr_coCasimirSurv w _ hd (by
-    intro μ _; fin_cases μ <;> simp [hq])]
+/-- **Term 4 at `n = 3` on the surviving blocks: `1 + [2]_q⁻¹`.** Production carries
+`2 + [2]_q⁻¹`; the difference is exactly the dead block `(1³)`, whose `(dim_q)⁻¹` is `1`. -/
+theorem tr_coCasimirSurv_n3 [Nontrivial K] (q : K) (w : Fin 3 → K) (d : Fin 3 → ℕ)
+    (hd : ∀ μ, IsUnit (d μ : K)) (hq : IsUnit (q + Ring.inverse q))
+    (h0 : IsUnit (w 0)) (h1 : IsUnit (w 1)) (h2 : w 2 = 0) :
+    tr w (coCasimirSurv (d := d) w ![1, q + Ring.inverse q, 1]) = 1 + Ring.inverse (q + Ring.inverse q) := by
+  rw [tr_coCasimirSurv w _ hd
+    (fun μ hμ => by fin_cases μ; exacts [h0, h1, absurd h2 hμ])
+    (fun μ _ => by fin_cases μ; exacts [isUnit_one, hq, isUnit_one])]
   have : support w = {0, 1} := by
-    ext μ; fin_cases μ <;> simp [support, h0, h1, h2]
+    ext μ; fin_cases μ <;> simp [support, h0.ne_zero, h1.ne_zero, h2]
   rw [this]
   simp
 
