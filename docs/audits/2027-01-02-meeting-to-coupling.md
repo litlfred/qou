@@ -38,8 +38,9 @@ charges:
   (`charge-in-the-dirac-clock` §2, T2).
 - **No page gives a Reeb turn a duration.** `def:reeb-thermal-circle` says the clock carries no
   temperature, and its thermal circle is a second circle acting on the aether by torus weights, not on L
-  (`charge-in-the-dirac-clock` §6, T4). c_q and t_P are the speed and the tick of the q-steps, not of the
-  Reeb clock. No page identifies one Reeb turn with one tick.
+  (`charge-in-the-dirac-clock` §6, T4). c_q and t_P are defined from the q-steps. I found no page that identifies
+  one Reeb turn with one tick. Searched: `q-step`, `q-step-convention`, `def:reeb-thermal-circle`,
+  `def:super-time`, `def:categorical-time`. Not searched: every page that uses c_q.
 - **No page gives the meeting a distance.** The meeting is the double braiding of two objects, with no
   position in it. The book puts positions in only with the local choice of the phase (`sm-qed-exchange`).
 - So no page fixes the ratio, and no expression in q and k alone follows. None is written down, so as not
