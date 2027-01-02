@@ -1,0 +1,3 @@
+Take three strands and let $P$ be the :refterm[electron]{#electron-knot} word $\sigma_0\sigma_1\sigma_0$. By [the partner statement](#prop:pair-partner-inverse) the only process that balances it is $(\sigma_0\sigma_1\sigma_0)^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. This is the word of the :refterm[positron]{#positron-knot}, reached here from the cup alone.
+
+For a general word $w$ the [antiparticle](#def:antiparticle) keeps the order of the letters and reverses each crossing, while $w^{-1}$ also reverses the order. The two agree when $w$ reads the same in both directions, as the electron word does. In general they are the reversals of one another, and the reversal of a word leaves every Markov trace unchanged.

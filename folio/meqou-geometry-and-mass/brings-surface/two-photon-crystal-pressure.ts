@@ -10,7 +10,8 @@ export default example({
     "def:quantum-pressure",
     "meqou-standard-model:prop:crystal-photon-collision-invariant",
     "prop:relational-quantum-pressure-gradient",
-    "meqou-standard-model:rem:trivial-knot-photon-interpretation",
+    "meqou-standard-model:def:breit-wheeler-pair-production",
+    "meqou-standard-model:prop:pair-inactive",
   ],
   tags: ["zadachi", "photon", "two-photon", "quantum-pressure", "crystal", "colour-weights", "worked-problem"],
 });

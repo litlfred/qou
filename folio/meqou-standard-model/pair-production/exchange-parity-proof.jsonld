@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-exchange-parity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exchange-parity",
+  "kind": "proof",
+  "title": "Proof of the parity statement",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-exchange-parity",
+    "papers/meqou-standard-model/blocks/prop-pair-carries-product",
+    "papers/meqou-foundations/blocks/prop-pairing-one-exchange"
+  ],
+  "text": "exchange-parity-proof.md",
+  "provenance": "authored"
+}

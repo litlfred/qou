@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/pair-production/pair-transcription",
+    "path": "folio/meqou-standard-model/pair-production/pair-transcription"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "00dcf3295e97",
+          "ts": "88a97e4f58c4",
+          "lean": "862a45d30088",
+          "lean_statement": "730b913413bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
+        "evidence": "map_pairOf: same equation with the oplax structure map delta, for a strong monoidal functor."
+      },
+      {
+        "field_hash": {
+          "md": "f331b8e38441",
+          "ts": "88a97e4f58c4",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "map_pairOf: F of the pair followed by delta is F of the cup followed by delta with F(Q) then F(P) on the strand; the page states this for a strong monoidal functor."
+      }
+    ]
+  }
+}

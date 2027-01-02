@@ -4,8 +4,8 @@ export default remark({
   label: "rem:breit-wheeler-vertex",
   title: "Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor",
   interprets: "meqou-foundations:def:exceptional-divisor",
-  uses: ["meqou-foundations:def:vertex-operator", "def:photon", "prop:photon-polarization"],
-  cites: ["kazhdan-lusztig1979"],
+  uses: ["meqou-foundations:def:vertex-operator", "def:photon", "prop:photon-polarization", "rem:breit-wheeler-positron-amplitude"],
+  cites: [],
   tags: [
     "breit-wheeler", "photon", "polarisation",
     "pair-creation", "exceptional-divisor", "reeb-bundle",

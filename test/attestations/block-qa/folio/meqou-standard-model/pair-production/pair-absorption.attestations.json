@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/pair-production/pair-absorption",
+    "path": "folio/meqou-standard-model/pair-production/pair-absorption"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1ecd546f79e",
+          "ts": "f765422b877b",
+          "lean": "862a45d30088",
+          "lean_statement": "730b913413bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
+        "evidence": "absorb_statement: closing the pair through S with the twisted cap is tr(S P Q), and the two cyclic forms."
+      },
+      {
+        "field_hash": {
+          "md": "74531d89e54f",
+          "ts": "1ea138059b61",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "absorb_statement: closing (twist then rcap, the page's cap on the right) the pair through S is the trace of S P Q, and the two cyclic equalities; all on the page."
+      }
+    ]
+  }
+}

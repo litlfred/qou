@@ -119,6 +119,7 @@ export const meqouVolumes: MeqouVolume[] = [
     chapters: [
       "particles-defined",
       "photon-observation",
+      "pair-production",
       "sm-forces-and-charges",
       "sm-qed",
       "sm-qcd",

@@ -15,6 +15,17 @@ $$
 
 with closures the positive and the negative Hopf link.
 
-The lepton channel of the product is its coefficient on $\sigma_0\sigma_1\sigma_0$, which is $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$: it needs the vertex term $\sigma_0\sigma_1^{-1}$ of one photon and a single-crossing term of the other. A single crossing $\sigma_i$ is a term of a photon, not a photon, and two bare photons fuse to $\gamma(0)\gamma(0) = \mathbf{1}$.
+Two bare photons fuse to $\gamma(0)\gamma(0) = \mathbf{1}$. As a [pair](#def:categorical-pair-production), the product stands on the strand of a cup, and the electron and the positron are its two legs.
 
-In the mirror basis the positron's word has the same amplitude as the electron's ([positron amplitude](#rem:breit-wheeler-positron-amplitude)).
+The *lepton channel* of the product is what the electron word reads in it: the trace of $\sigma_0\sigma_1\sigma_0\,\gamma(\varphi)\gamma(\psi)$ on the two-dimensional block. With $h = q - q^{-1}$ it is
+
+$$
+\begin{aligned}
+  A(\varphi, \psi) = {} & -(\varphi_0 + \varphi_1) - (\psi_0 + \psi_1) - h(\varphi_0 + \varphi_1)(\psi_0 + \psi_1) \\
+  & - \varphi_0\psi_{01} - \varphi_{01}\psi_1 + (h^2 + 2)(\varphi_1\psi_{01} + \varphi_{01}\psi_0) .
+\end{aligned}
+$$
+
+A trace is the same for conjugate elements. The coefficient of the product on the basis word $\sigma_0\sigma_1\sigma_0$ is $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, and it is not a channel in this sense: the conjugate elements $\sigma_1\sigma_0\sigma_1^{-1}$ and $\sigma_0$ have coefficients $1$ and $0$.
+
+The positron's word reads the same on this block ([positron amplitude](#rem:breit-wheeler-positron-amplitude)).

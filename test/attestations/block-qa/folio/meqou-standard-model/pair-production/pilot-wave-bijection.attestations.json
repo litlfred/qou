@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/pair-production/pilot-wave-bijection",
+    "path": "folio/meqou-standard-model/pair-production/pilot-wave-bijection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2bdbc628db47",
+          "ts": "3c47b4542d27",
+          "lean": "862a45d30088",
+          "lean_statement": "730b913413bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
+        "evidence": "bent_statement: f -> name f is bijective, for any exact pairing; the page states the same. Proof uses the two snake identities, as nameEquiv does."
+      },
+      {
+        "field_hash": {
+          "md": "ed72a08eff74",
+          "ts": "4ea735e10b42",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "bent_statement: f -> name f is bijective for any exact pairing; name is the pilot wave omega(f) = (f tensor id) after the cup. Page states the same bijection."
+      }
+    ]
+  }
+}

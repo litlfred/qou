@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-pair-inactive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pair-inactive",
+  "kind": "proof",
+  "title": "Proof of the condition for making nothing",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-pair-inactive",
+    "papers/meqou-standard-model/blocks/prop-pair-carries-product",
+    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection"
+  ],
+  "text": "pair-inactive-proof.md",
+  "provenance": "authored"
+}

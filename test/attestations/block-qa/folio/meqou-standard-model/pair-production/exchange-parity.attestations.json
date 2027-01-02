@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/pair-production/exchange-parity",
+    "path": "folio/meqou-standard-model/pair-production/exchange-parity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "18bd72a5bfff",
+          "ts": "36ad3317e0a8",
+          "lean": "862a45d30088",
+          "lean_statement": "730b913413bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
+        "evidence": "exchange_statement: one exchange and its bent form; odd powers with a central factor independent of P and Q; even powers with central factor, conjugation invariant. Compared clause by clause."
+      },
+      {
+        "field_hash": {
+          "md": "6c1d1e5626a5",
+          "ts": "bb3bc63e2c1a",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "exchange_statement on Lean 4.35: one exchange with its pilot wave, odd numbers with a central factor independent of P and Q, even numbers with a central conjugation-invariant factor. Aut.of and asIso only change the spelling."
+      }
+    ]
+  }
+}

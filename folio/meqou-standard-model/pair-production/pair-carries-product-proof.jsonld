@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-pair-carries-product",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pair-carries-product",
+  "kind": "proof",
+  "title": "Proof that the pair carries the product",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-pair-carries-product",
+    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection",
+    "papers/meqou-foundations/blocks/prop-pilot-waves-joined"
+  ],
+  "text": "pair-carries-product-proof.md",
+  "provenance": "authored"
+}
