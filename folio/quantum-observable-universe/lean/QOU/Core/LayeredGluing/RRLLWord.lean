@@ -1,3 +1,4 @@
+import QOU.Core.LayeredGluing.Basic
 import QOU.Core.LayeredGluing.FoldedSurface
 import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.Core.WhiteheadTable
@@ -11,6 +12,8 @@ import QOU.Core.WhiteheadTable
 * `tvSix_isMove`, `tvFive'_isMove`: two 3–2 moves take the six tetrahedra to five and then to four.
 * `tvFour_isIso_vlGluing`: **the four are the gluing `vlGluing` of the tetrahedra of `Γ_V`**, after renaming the tetrahedra and
   their vertices.
+* `rl_isIso_vlGluing`: **the layered triangulation of the cyclic word `RL` over the sphere with four punctures is also `vlGluing`**, with no
+  move. The letters `R`, `L` are the half twists `σ₁`, `σ₂⁻¹` of the braid group `B₃`, so this is the bundle of the letter `V = σ₁σ₂⁻¹`.
 * `Glue.isIso_ofGluing_of`: a renaming of two tables is checked face by face.
 
 All of it is a finite check (`decide`).
@@ -121,6 +124,19 @@ theorem tvFive'_isMove : Glue.IsMove (Glue.ofSplit (m := 2) (k := 3) tvFive') (G
 
 /-- **The four tetrahedra left are those of `Γ_V`.** -/
 theorem tvFour_isIso_vlGluing : Glue.IsIso (Glue.ofGluing tvFour) (Glue.ofGluing vlGluing) e₃ α₃ :=
+  Glue.isIso_ofGluing_of (by decide)
+
+/-- The renaming of the layers of `RL`: tetrahedra. -/
+def e₄ : Fin (2 * 2) ≃ Fin 4 := ⟨![0, 2, 1, 3], ![0, 2, 1, 3], by decide, by decide⟩
+
+/-- The renaming of the layers of `RL`: vertices. -/
+def α₄ : Fin (2 * 2) → Equiv.Perm (Fin 4) := ![⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩,
+  ⟨![3, 1, 2, 0], ![3, 1, 2, 0], by decide, by decide⟩, ⟨![0, 3, 2, 1], ![0, 3, 2, 1], by decide, by decide⟩,
+  ⟨![3, 1, 2, 0], ![3, 1, 2, 0], by decide, by decide⟩]
+
+/-- **The layered triangulation of the cyclic word `RL` is the gluing of the tetrahedra of `Γ_V`.** -/
+theorem rl_isIso_vlGluing :
+    Glue.IsIso (Glue.ofGluing (layered (finRotate 2) ![true, false])) (Glue.ofGluing vlGluing) e₄ α₄ :=
   Glue.isIso_ofGluing_of (by decide)
 
 end QOU.Core.LayeredGluing
