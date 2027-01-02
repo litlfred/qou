@@ -19,9 +19,9 @@ Page: braids-and-knots/quantum-su2-classical-limit.
 
 ## Done when
 - [ ] One Lean theorem states the corrected claims.
-- [ ] Second reading (read 2027-01-02, draft 106b8aa6bb4a, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2027-01-02, draft 7ea8584a01e1); owner card (wording changes); merged.
 
-## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+## Second reading, 2027-01-02 (thread "Prove cited formal-group results in Lean")
 
 Read from the files `page-draft.md` (sha256 106b8aa6bb4a) and `ql-435.lean` (sha256 8117ef5331a6), which are not in the repository yet:
 the draft of `rem:quantum-su2-classical-limit` against `quantum_su2_classical_limit_every_item`.
@@ -42,3 +42,7 @@ that "the quantum group over R" means the generators and relations of `def:quant
 
 How it was checked: the file compiles here on Lean 4.24, with two lemma names written out in a proof step (`LieHom.map_smul`, `LieHom.map_neg`), and the theorem uses
 only `propext`, `Classical.choice`, `Quot.sound`. I did not compile on Lean 4.35.
+
+Settled in the draft with sha256 7ea8584a01e1; the Lean file is the same as before. The false sentence on Lusztig's form is gone and the page's old sentence, which
+is about the weight combinatorics, stays. Item 1 now speaks of the algebra with the generators and relations of `def:quantum-su2` over `R`, and item 4 states its own
+relations with `[E,F] = H`. This is a reading of the mathematics, not an approval to merge; the change of the page needs the owner's card.
