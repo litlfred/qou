@@ -97,7 +97,7 @@ None was chosen by the pattern of nuclei. The price, the signs allowed and the r
 ## 8. Sources and limits
 
 - Self-adjoint representations of braid groups are studied by Egea and Galina, arXiv:0908.4423. A word search of its text did not show the lemma. The lemma is elementary and no novelty is claimed.
-- Lean: `QOU/Nuclear/AllowedExchange.lean`, no `sorry`. It has the lemma, the statements on words (`allowed_word` joins the two) and the count for a proton and a neutron. It does not have the link from the lemma to the crossings, the counts of section 5, or the statements on strands that return and on positive words.
+- Lean: `QOU/Nuclear/AllowedExchange.lean`, no `sorry`. It has the lemma, the statements on words (`allowed_word` and `allowed_word_one_place` join them) and the count for a proton and a neutron. It does not have the link from the lemma to the crossings, the counts of section 5, or the statements on strands that return and on positive words.
 - Scripts are in the project folder `nuclear-bond-gain/allowed-states/`: `dims.py`, `atq.py` and `twist.py`.
 - An independent reader checked the note and asked for ten corrections. All are made. The corrected text was not read again.
 - After the plan was committed I added: whole nucleons as single strands, and the twist argument (from the reader).

@@ -1,4 +1,4 @@
-The braid relation says that the half twist $P = ABA = BAB$ turns $A$ into $B$ and $B$ into $A$. So it changes the sign of the difference $A - B$. A positive operator leaves no room for such a sign, and the difference has to vanish.
+The braid relation says that the half twist $P = ABA = BAB$ turns $A$ into $B$ and $B$ into $A$. So it changes the sign of the difference $A - B$. But $B$ is positive and $A$ is invertible, so $P = A^*BA$ is positive too, and then such a change of sign is possible only if the difference is zero.
 
 *Item 1.* Put $P = ABA = BAB$ and $D = A - B$. Then
 $$

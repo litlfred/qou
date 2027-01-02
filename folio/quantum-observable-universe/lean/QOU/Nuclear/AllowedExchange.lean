@@ -17,7 +17,7 @@ braid acts on such states through its number of crossings counted with sign.
 * `positive_exchange_eq`: two self-adjoint elements with the braid relation, one positive and one
   invertible, are equal. Positivity is tested with a trace.
 * `word_sees_writhe`: if neighbouring exchanges are equal, a word acts by one power.
-* `allowed_word`: both together, for a braid of `m + 1` strands.
+* `allowed_word`: both together, for a braid of `m + 1` strands; `allowed_word_one_place` for single crossings.
 * `one_place_does_as_well`: a word in single crossings has the value of a word at one place, and that
   word is no longer.
 * `pair_counts`: the allowed states of a proton and a neutron are as many as those of the two apart.
@@ -122,6 +122,22 @@ theorem allowed_word {R S : Type*} [Ring R] [StarRing R] [AddCommGroup S] (τ : 
     have h1 := ih fun r hr => hw r (List.mem_cons_of_mem _ hr)
     have h2 := all p.1 (hw p List.mem_cons_self)
     simp only [List.map_cons, List.prod_cons, List.sum_cons, h1, h2, zpow_add]
+
+/-- **Crossings at one place do as well.** As `allowed_word`, for a word in single crossings: it acts as `|e|` crossings of
+one sign at the first place, where `e` is its signed number of crossings, and `|e|` is at most its length. -/
+theorem allowed_word_one_place {R S : Type*} [Ring R] [StarRing R] [AddCommGroup S] (τ : R →+ S)
+    (cyc : ∀ x y, τ (x * y) = τ (y * x)) (two : ∀ s : S, s + s = 0 → s = 0) (m : ℕ) (g : ℕ → Rˣ)
+    (self : ∀ i < m, star (g i : R) = g i)
+    (braid : ∀ i, i + 1 < m → (g i * g (i + 1) * g i : R) = g (i + 1) * g i * g (i + 1))
+    (pos : ∀ i < m, ∀ x : R, τ (star x * g i * x) = 0 → x = 0)
+    (w : List (ℕ × ℤ)) (hw : ∀ p ∈ w, p.1 < m) (h1 : ∀ p ∈ w, p.2 = 1 ∨ p.2 = -1) :
+    ((w.map Prod.snd).sum).natAbs ≤ w.length ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      (w.map fun p => g p.1 ^ p.2).prod = (g 0 ^ ε) ^ ((w.map Prod.snd).sum).natAbs := by
+  refine ⟨writhe_le_length w h1, ?_⟩
+  rw [allowed_word τ cyc two m g self braid pos w hw]
+  rcases Int.natAbs_eq (w.map Prod.snd).sum with he | he
+  · exact ⟨1, Or.inl rfl, by rw [zpow_one, ← zpow_natCast, ← he]⟩
+  · exact ⟨-1, Or.inr rfl, by rw [← zpow_natCast, ← zpow_mul, neg_one_mul, ← he]⟩
 
 end Words
 
