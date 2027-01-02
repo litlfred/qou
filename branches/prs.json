@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T02:22:03Z",
- "generatedBy": "preview-index.yml run 53235096493",
+ "generatedAt": "2027-01-02T02:25:08Z",
+ "generatedBy": "preview-index.yml run 53235107618",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,18 @@
  },
  "prs": [
   {
+   "number": 22747,
+   "title": "Paper blocks: the Temperley-Lieb crossing is the R-matrix, tensor powers split into spins, Hecke elements modulo h",
+   "stage": "ready",
+   "labels": [],
+   "head": "76a53074388b155effa70fd6f1f431f5713d251c",
+   "branch": "claude/hecke-kg-backfill-5-2027-01-02",
+   "updatedAt": "2027-01-02T02:23:50Z",
+   "createdAt": "2027-01-02T02:18:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22748,
    "title": "The Chern\u2013Simons integral of the figure-eight knot and its constant, on Lean 4.35",
    "stage": "ready",
@@ -94,18 +106,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 22747,
-   "title": "Paper blocks: the Temperley-Lieb crossing is the R-matrix, tensor powers split into spins, Hecke elements modulo h",
-   "stage": "ready",
-   "labels": [],
-   "head": "35c0dd1b3d171f203b6c7de9fcdec03133d13ade",
-   "branch": "claude/hecke-kg-backfill-5-2027-01-02",
-   "updatedAt": "2027-01-02T02:18:32Z",
-   "createdAt": "2027-01-02T02:18:32Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22744,
