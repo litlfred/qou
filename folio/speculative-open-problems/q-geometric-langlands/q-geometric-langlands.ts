@@ -170,6 +170,7 @@ export default chapter({
         "cyclotomic-l-value-decomposition-details",
         "mirror-3d-3d-correspondence",
         "modular-s-transform-q-q-tilde",
+        "modular-s-transform-q-q-tilde-proof",
         "mutant-jones-bloch-group-intro",
         "quantum-langlands-dual",
         "higher-rank-ptolemy-and-quantum-teichmuller-gluing",
