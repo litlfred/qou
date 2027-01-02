@@ -1,5 +1,4 @@
 {
- "scriptFile": "sequential_capture_locality_probe.py",
  "q0Anchor": "proton",
  "q0Source": "qou_substrate.constants.Q_50_DIGIT_STR",
  "description": "sequential_capture_locality_probe.py: is the same-receiver pair cumulant local in A?\n(exploratory; preregistered round 4 in /mnt/project-files/sequential-capture/preregistration.md,\n2026-12-03).\n\nK(T) = R(T) / (R(b1) R(b2)), R(U) = tr(Y g_U) / tr(Y), for T = {(0,2),(1,2)}, compared between\nA = 3 and A = 4 with the same first three nucleons. Exact over Q[h, z]; q0 (proton pin) is read\nas an exact 50-digit rational only for L4c.\n  L4a  K_A3 - 1, K_A4 - 1: same h-order and leading coefficient\n  L4b  K_A3 = K_A4 exactly\n  L4c  at q0, z_D: |K_A4 - K_A3| / |K_A3 - 1| < 1/10\n  L4d  (post hoc, not preregistered) the same with an UNTOUCHED nucleon between donors and receiver:\n       A = 4 pair into nucleon 3 vs the A = 3 pair with that nucleon removed.",
@@ -208,5 +207,12 @@
    "L4d": true,
    "K3_minus_1_q0": "5.424219e-05"
   }
- ]
+ ],
+ "scriptFile": "sequential_capture_locality_probe.py",
+ "scriptHash": "7cc236b1706d",
+ "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "computedAt": "2027-01-02T13:53:58.681785+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

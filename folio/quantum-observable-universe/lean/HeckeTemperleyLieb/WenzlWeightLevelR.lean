@@ -133,7 +133,7 @@ theorem wenzlWeight_eq_wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) :
   rw [wenzlWeight, wenzlWeightR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
-  simp [wenzlWeight, schurPrincipal_def, nPart]
+  simp [wenzlWeight, schurPrincipal, nPart]
 
 /-- **The vanishing criterion at a general level.**
 
@@ -151,7 +151,11 @@ theorem wenzlWeight_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
   have hden : (levelBracket r Q) ^ mu.cells.card ≠ 0 := pow_ne_zero _ hbr
   rw [wenzlWeight, div_eq_zero_iff]
   simp only [hden, or_false]
-  exact schurPrincipal_eq_zero_iff hQ0 hQ r mu
+  exact schurPrincipal_eq_zero_iff hQ0.isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
+    (fun i hi => (sub_ne_zero.mpr (Ne.symm (by
+      have h := hQ (i : ℤ) (Int.natCast_ne_zero.mpr (Nat.ne_of_gt hi))
+      rwa [zpow_natCast] at h))).isUnit) r mu
 
 /-- The surviving side, stated positively: at most `r` rows ⇒ nonzero weight. -/
 theorem wenzlWeight_ne_zero_of_le_rows {Q : R} (hQ0 : Q ≠ 0)
@@ -204,7 +208,8 @@ theorem level_unique_of_wenzlMarkovParam_eq {q : R} (hq0 : q ≠ 0)
     have h2 := congrArg (fun x : R => x * q) h
     beta_reduce at h2
     rwa [div_mul_cancel₀ _ hq0, div_mul_cancel₀ _ hq0] at h2
-  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0) hgen
+  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0).isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hgen k hk)
     (wenzlMarkovParam_spec hbr) ?_
   rw [key]
   exact wenzlMarkovParam_spec hbs

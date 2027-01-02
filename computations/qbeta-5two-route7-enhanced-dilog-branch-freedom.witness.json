@@ -198,11 +198,11 @@
     "sum_rule_status": "verified to 80 dps, unproved -- UNCHANGED"
   },
   "scriptFile": "qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py",
-  "scriptHash": "e2c72d999db7",
-  "scriptCommitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
-  "commitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
+  "scriptHash": "6b55988b2241",
+  "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+  "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
   "engine": "python",
-  "computedAt": "2026-12-23T06:26:39.447659+00:00",
+  "computedAt": "2027-01-02T13:55:11.238215+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

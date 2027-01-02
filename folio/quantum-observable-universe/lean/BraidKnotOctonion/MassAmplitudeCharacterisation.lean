@@ -51,41 +51,38 @@ open QOU.SchurWeyl.MarkovQuotientCounit QOU.QBeta.TemperleyLiebTower QOU.QBeta
 
 section Generic
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Link invariance forces the Markov parameter to convention D.**  A Markov trace family
-whose Jones normalisation survives positive stabilisation has `z = q³/(q²+1)`. -/
-theorem markovParam_eq_conventionD_of_stab {q z : K} (hq0 : q ≠ 0)
-    (hstab : (q⁻¹) ^ 2 * (q + q⁻¹) * z = 1) :
-    z = q ^ 3 / (q ^ 2 + 1) := by
-  rw [← Ring.inverse_eq_inv'] at hstab
-  have h := JonesNormalisation.z_eq_mul_inverse q z hq0.isUnit
-    ((JonesNormalisation.stab_pos_iff_conventionD q z hq0.isUnit).mp hstab)
-  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+whose Jones normalisation survives positive stabilisation has `z = q³ · (q² + 1)⁻¹`. -/
+theorem markovParam_eq_conventionD_of_stab {q z : K} (hq0 : IsUnit q)
+    (hstab : (Ring.inverse q) ^ 2 * (q + Ring.inverse q) * z = 1) :
+    z = q ^ 3 * Ring.inverse (q ^ 2 + 1) :=
+  JonesNormalisation.z_eq_mul_inverse q z hq0
+    ((JonesNormalisation.stab_pos_iff_conventionD q z hq0).mp hstab)
 
 /-- **Every link-invariant Markov amplitude is the Ocneanu trace.**  For any Markov trace
 family `T` on the Hecke tower whose Jones normalisation is invariant under positive
-stabilisation, `T` agrees with `wtrace` on every level. -/
-theorem tr_eq_wtrace_of_stab {q z : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q)
-    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ z)
-    (hstab : (q⁻¹) ^ 2 * (q + q⁻¹) * z = 1) (n : ℕ) (x : Hecke K q q⁻¹ n) :
-    T.tr n x = wtrace q hq0 hq2 n x := by
-  have hz := markovParam_eq_conventionD_of_stab hq0 hstab
+stabilisation, `T` agrees with `wtraceOf` on every level. -/
+theorem tr_eq_wtrace_of_stab {q qi z : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i))
+    (T : HeckeCoset.MarkovTraceFamily K q qi z)
+    (hstab : (Ring.inverse q) ^ 2 * (q + Ring.inverse q) * z = 1) (n : ℕ) (x : Hecke K q qi n) :
+    T.tr n x = wtraceOf q qi hqi hq2 n x := by
+  have hz := markovParam_eq_conventionD_of_stab (IsUnit.of_mul_eq_one (a := q) qi hqi) hstab
   subst hz
-  exact eq_wtrace_of_markov q hq0 hq2 (hq21_of_notRootOfUnity hq2)
-    (hgen_of_notRootOfUnity hq2) T n x
+  exact eq_wtraceOf_of_markov q qi hqi hq2 hq21 hgen T n x
 
 /-- **Non-vacuity: the hypotheses are satisfiable.**  `z_D` satisfies the stabilisation
 identity, and the Ocneanu trace is a Markov trace family at `z_D`
-(`ocneanuMarkovTrace`), so the theorems here apply to at least one amplitude and, by
+(`ocneanuMarkovTraceOf`), so the theorems here apply to at least one amplitude and, by
 uniqueness, to exactly one. -/
-theorem stab_holds_at_conventionD {q : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) :
-    (q⁻¹) ^ 2 * (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = 1 := by
-  have h := (JonesNormalisation.stab_pos_iff_conventionD q _ hq0.isUnit).mpr
-    (div_mul_cancel₀ (q ^ 3) (hq21_of_notRootOfUnity hq2))
-  rwa [Ring.inverse_eq_inv'] at h
+theorem stab_holds_at_conventionD {q : K} (hq0 : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
+    (Ring.inverse q) ^ 2 * (q + Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = 1 :=
+  (JonesNormalisation.stab_pos_iff_conventionD q _ hq0).mpr (by
+    unfold IsConventionD
+    rw [mul_assoc, Ring.inverse_mul_cancel _ hq21, mul_one])
 
 end Generic
 
@@ -100,7 +97,12 @@ theorem tr_eq_singleLevelMass_of_stab {q z : ℝ} (hq0 : q ≠ 0)
     T.tr n x = singleLevelMass hq0 hq2 n
       (x : QOU.QBeta.MarkovTraceQuotient.TraceQuot (wtrace q hq0 hq2 n)
         (wtrace_cyclic q hq0 hq2 n)) := by
-  rw [singleLevelMass_mk, tr_eq_wtrace_of_stab hq0 hq2 T hstab n x]
+  rw [singleLevelMass_mk, wtrace_apply_eq_wtraceOf]
+  exact tr_eq_wtrace_of_stab (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2)
+    (hq21_of_notRootOfUnity hq2).isUnit
+    (fun i hi => (sub_ne_zero.mpr (hgen_of_notRootOfUnity hq2 i hi).symm).isUnit)
+    T (by simpa only [Ring.inverse_eq_inv'] using hstab) n x
 
 end Mass
 

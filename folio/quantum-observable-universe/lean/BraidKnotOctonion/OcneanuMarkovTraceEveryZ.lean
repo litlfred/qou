@@ -202,12 +202,13 @@ weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanu
 theorem ocneanuWeight_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0)
     (mu : YoungDiagram) :
     ocneanuWeight q (wenzlZ q r) mu = wenzlWeight r (q ^ 2) mu := by
-  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal_def, nPart,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight,
+    schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]), nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl ?_
   rintro ⟨i, j⟩ hx
-  rw [hookLength_eq_hook hx, ocneanuCell_wenzlZ q hq hB i j, mul_div_assoc]
+  rw [QOU.QInteger.ringZpow_eq_zpow, hookLength_eq_hook hx, ocneanuCell_wenzlZ q hq hB i j, mul_div_assoc]
 
 /-- **Interpolation on the Wenzl lattice.** A polynomial in `z` that vanishes at every `z_r`,
 `r ≥ 1`, is zero: the `z_r` are pairwise distinct when `q²` is not a root of unity. -/

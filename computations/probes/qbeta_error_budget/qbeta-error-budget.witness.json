@@ -91,9 +91,12 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-23T00:45:41.873056+00:00",
   "scriptFile": "qbeta_error_budget_probe.py",
-  "scriptHash": "6d5d4bb478f3",
-  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
+  "scriptHash": "d66ba7d5839a",
+  "scriptCommitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+  "commitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T13:08:01.561055+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

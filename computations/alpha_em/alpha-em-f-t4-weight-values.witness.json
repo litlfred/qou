@@ -3,8 +3,8 @@
   "description": "F-construction T4 (qou-cjsj): the Markov weight values (3/4,1/4) at q=1 \u2014 the only point the measure needs (B4a) \u2014 are derived: both sides' weights are the same invariant (normalized isotypic projector trace) of matched objects, and T1 derived the dims. Corpus y(1) + explicit Schur-Weyl 4x4 + CW geometric side agree by the same rule, no freedom. General-q transport open (fibre; not needed). Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-f-t4-weight-values.md",
   "tier": "symbolic-exact; conditional derivation (condition = the T1 isotype correspondence, itself dimension-derived)",
-  "computedAt": "2026-12-20T21:33:11.296504+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T13:28:58.559360+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_f_t4_weight_values_probe.py",
@@ -44,7 +44,7 @@
     "why_q1_suffices": "B4a (#3973): the measure's 1/2 is a decategorification-point constant; q-families excluded",
     "scope_guard": "conditional on T1; general-q transport open; T5 residual open; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

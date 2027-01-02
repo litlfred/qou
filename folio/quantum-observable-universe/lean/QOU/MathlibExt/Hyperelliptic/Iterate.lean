@@ -17,7 +17,7 @@ namespace RiemannRoch.Hyperelliptic
 
 open BraidKnotOctonion.HyperellipticZ5
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [CommRing k] [IsDomain k]
 
 /-- `Mʲ` for `M = [[a, b], [c, d]]`, as `(α, β, γ, δ)`. -/
 def matPow (a b c d : k) : ℕ → k × k × k × k
@@ -26,6 +26,15 @@ def matPow (a b c d : k) : ℕ → k × k × k × k
     let m := matPow a b c d j
     (a * m.1 + b * m.2.2.1, a * m.2.1 + b * m.2.2.2, c * m.1 + d * m.2.2.1,
       c * m.2.1 + d * m.2.2.2)
+
+theorem det_matPow (a b c d : k) (j : ℕ) :
+    (matPow a b c d j).1 * (matPow a b c d j).2.2.2
+      - (matPow a b c d j).2.1 * (matPow a b c d j).2.2.1 = (a * d - b * c) ^ j := by
+  induction j with
+  | zero => simp [matPow]
+  | succ j ih =>
+    simp only [matPow, pow_succ]
+    linear_combination (a * d - b * c) * ih
 
 theorem act_iterate {F G : MvPolynomial (Fin 2) k} (φ : CurveIso F G) (j : ℕ)
     (v : k × k × k) :
@@ -39,7 +48,7 @@ theorem act_iterate {F G : MvPolynomial (Fin 2) k} (φ : CurveIso F G) (j : ℕ)
     simp only [CurveIso.act, matPow, Prod.mk.injEq]
     refine ⟨by ring, by ring, by ring⟩
 
-variable {F : Type*} [Field F] [Algebra k F]
+variable {F : Type*} [CommRing F] [IsDomain F] [Algebra k F]
 
 /-- **The iterates of `σ`.** -/
 theorem sigma_iterate (σ : F ≃ₐ[k] F) {x y : F} {a b c d e : k} (m : ℕ)
@@ -69,9 +78,10 @@ theorem sigma_iterate (σ : F ≃ₐ[k] F) {x y : F} {a b c d e : k} (m : ℕ)
           (algebraMap k F c * s + algebraMap k F d) * Q := by
       simp only [matPow, map_add, map_mul, M, Q]
       linear_combination -algebraMap k F c * h1
-    have hc0 : algebraMap k F c * s + algebraMap k F d ≠ 0 := by
-      have := (_root_.map_ne_zero (σ ^ j)).2 hq
-      rwa [map_add, map_mul, AlgEquiv.commutes, AlgEquiv.commutes] at this
+    have hc0 : algebraMap k F c * s + algebraMap k F d ≠ 0 := fun h0 =>
+      hq ((σ ^ j).injective (by
+        rw [map_add, map_mul, AlgEquiv.commutes, AlgEquiv.commutes, map_zero]
+        exact h0))
     refine ⟨?_, ?_, ?_⟩
     · rw [hQ', pow_succ, AlgEquiv.mul_apply]
       simp only [matPow, map_add, map_mul]
@@ -98,7 +108,7 @@ theorem eq_of_transcendental {x : F} (htr : Transcendental k x) {α β γ δ : k
   exact ⟨h2, h0', by linear_combination -h1⟩
 
 /-- **`σʲ = 1` makes `Mʲ` scalar**, `Mʲ = δ·1` with `eʲ = δ^m`. -/
-theorem matPow_of_pow_eq_one (σ : F ≃ₐ[k] F) {x y : F} {a b c d e : k} (m : ℕ)
+theorem matPow_of_pow_eq_one [FaithfulSMul k F] (σ : F ≃ₐ[k] F) {x y : F} {a b c d e : k} (m : ℕ)
     (htr : Transcendental k x) (hy0 : y ≠ 0)
     (hq : algebraMap k F c * x + algebraMap k F d ≠ 0)
     (hx : σ x * (algebraMap k F c * x + algebraMap k F d) =
@@ -114,12 +124,12 @@ theorem matPow_of_pow_eq_one (σ : F ≃ₐ[k] F) {x y : F} {a b c d e : k} (m :
   obtain ⟨hγ, hβ, hαδ⟩ := eq_of_transcendental htr h1
   rw [hγ, map_zero, zero_mul, zero_add] at h2 h3
   refine ⟨hβ, hγ, hαδ, fun h => h3 (by rw [h, map_zero]), ?_⟩
-  apply (algebraMap k F).injective
+  apply FaithfulSMul.algebraMap_injective k F
   rw [map_pow, map_pow]
   exact mul_left_cancel₀ hy0 (by linear_combination -h2)
 
 /-- **`σ⁵ = 1` makes the fifth iterate of the action trivial.** -/
-theorem isTrivial_iterate (σ : F ≃ₐ[k] F) {x y : F} {G : MvPolynomial (Fin 2) k}
+theorem isTrivial_iterate [FaithfulSMul k F] (σ : F ≃ₐ[k] F) {x y : F} {G : MvPolynomial (Fin 2) k}
     (φ : CurveIso G G) (g : ℕ) (htr : Transcendental k x) (hy0 : y ≠ 0)
     (hq : algebraMap k F φ.c * x + algebraMap k F φ.d ≠ 0)
     (hx : σ x * (algebraMap k F φ.c * x + algebraMap k F φ.d) =
@@ -127,8 +137,12 @@ theorem isTrivial_iterate (σ : F ≃ₐ[k] F) {x y : F} {G : MvPolynomial (Fin 
     (hy : σ y * (algebraMap k F φ.c * x + algebraMap k F φ.d) ^ (g + 1) =
       algebraMap k F φ.e * y) {j : ℕ} (hj : σ ^ j = 1) :
     IsTrivial g φ.act^[j] := by
-  obtain ⟨hβ, hγ, hαδ, hδ, he⟩ := matPow_of_pow_eq_one σ (g + 1) htr hy0 hq hx hy hj
-  refine ⟨_, Ne.isUnit hδ, fun x z y => ?_⟩
+  obtain ⟨hβ, hγ, hαδ, -, he⟩ := matPow_of_pow_eq_one σ (g + 1) htr hy0 hq hx hy hj
+  have hdet := det_matPow φ.a φ.b φ.c φ.d j
+  rw [hβ, hγ, hαδ, mul_zero, sub_zero] at hdet
+  have hδu : IsUnit (matPow φ.a φ.b φ.c φ.d j).2.2.2 :=
+    isUnit_of_mul_isUnit_left (hdet.symm ▸ φ.det_unit.pow j)
+  refine ⟨_, hδu, fun x z y => ?_⟩
   rw [act_iterate, hβ, hγ, hαδ, he]
   simp
 

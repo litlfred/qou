@@ -106,8 +106,13 @@ include hq0 in
 /-- At convention D a block survives iff its partition has at most two rows. -/
 theorem wD_ne_zero_iff (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2 : K) ^ k ≠ 1)
     (lam : Nat.Partition (n + 1)) :
-    wD q n lam ≠ 0 ↔ (partitionShape lam).colLen 0 ≤ 2 :=
-  conventionD_support_iff q hq0 hq21 hgen _
+    wD q n lam ≠ 0 ↔ (partitionShape lam).colLen 0 ≤ 2 := by
+  have h := conventionD_support_iff q hq0.isUnit hq21.isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hgen k hk)
+    (fun i hi => (sub_ne_zero.mpr fun hc => hgen i (by exact_mod_cast hi.ne')
+      (by rw [zpow_natCast]; exact hc.symm)).isUnit)
+    (partitionShape lam)
+  simpa only [wD, Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
 
 /-- **The radical of the Markov trace form at `z_D`.** For any Markov trace family `T`,
 `x` pairs to zero with all of `H_{n+1}(q)` iff `x` acts by zero in every seminormal
@@ -140,9 +145,10 @@ theorem tr_cHecke (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → (q ^
       = ∑ lam ∈ univ.filter (fun lam : Nat.Partition (n + 1) =>
           (partitionShape lam).colLen 0 ≤ 2), 1 / dq lam := by
   rw [markov_eq_tr q hq0 hq2 n hq21 hgen T, cHecke, AlgEquiv.apply_symm_apply,
-    tr_coCasimirSurv _ dq hd
-      (fun lam hw => hdq lam ((wD_ne_zero_iff q hq0 n hq21 hgen lam).mp hw))]
+    tr_coCasimirSurv _ dq (fun lam => (hd lam).isUnit) (fun _ hw => hw.isUnit)
+      (fun lam hw => (hdq lam ((wD_ne_zero_iff q hq0 n hq21 hgen lam).mp hw)).isUnit)]
   unfold support
+  simp only [Ring.inverse_eq_inv', one_div]
   congr 1
   ext lam
   simp [wD_ne_zero_iff q hq0 n hq21 hgen]

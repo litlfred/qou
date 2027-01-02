@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. A census of Galois eigenspaces over the divisor lattice of 24; entirely group-theoretic and 5-adic, with no substrate input.",
  "scriptFile": "gswz_epsm_m_lattice_eigenspace_census_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -135,5 +135,9 @@
   ],
   "m2_verdict": "CGZ Theorem 1.2 never applies at n = 2 in any field of characteristic != 2: -1 is a nontrivial square root of 1, so F_2 = F, G is trivial, w_F is even, and only R^{w_F} is defined -- which is 1 in a group of exponent 2. There is no non-vacuous m = 2 invariant to compute, so the +1 of PR #4968 is forced by the group rather than measured."
  },
- "scope": "scope-(a) CENSUS of where a value can exist, not a value at any new m. Over F = Q_5 (the degree-1 place of K = Q(alpha)), for each m | 24 the class group F_m^x/(F_m^x)^m is Z/m x Z/m and the chi^{-1}-eigenspace is computed by brute force over all m^2 classes with the actual Frobenius action, then checked against the closed form m . gcd(m, 4). Three-way split: m | 4 has trivial Gal, a vacuous eigenspace and no value; m = 3 satisfies gcd(m, w_F) = 1 with w_{Q_5} = 4 so the lift is unique (the case already computed); m in {6, 8, 12, 24} has a proper eigenspace but gcd > 1, so only R^{w_F} is defined -- and that power is still non-trivial there, so information survives. Corrects the guess that queued this work: mu_m lies in Q_5 exactly when m | 4, NOT when m shares a factor with 4, so 8, 12 and 24 qualify. Also corrects a claim repeated throughout this arc: m = 2 is vacuous in EVERY field of characteristic != 2, because -1 forces F_2 = F and w_F even, so Theorem 1.2 never applies at n = 2 and only R^{w_F} = 1 is defined. The +1 of PR #4968 is forced by the group, not measured -- which does not make that computation wrong, but makes it empty as a CGZ value. Nothing wired."
+ "scope": "scope-(a) CENSUS of where a value can exist, not a value at any new m. Over F = Q_5 (the degree-1 place of K = Q(alpha)), for each m | 24 the class group F_m^x/(F_m^x)^m is Z/m x Z/m and the chi^{-1}-eigenspace is computed by brute force over all m^2 classes with the actual Frobenius action, then checked against the closed form m . gcd(m, 4). Three-way split: m | 4 has trivial Gal, a vacuous eigenspace and no value; m = 3 satisfies gcd(m, w_F) = 1 with w_{Q_5} = 4 so the lift is unique (the case already computed); m in {6, 8, 12, 24} has a proper eigenspace but gcd > 1, so only R^{w_F} is defined -- and that power is still non-trivial there, so information survives. Corrects the guess that queued this work: mu_m lies in Q_5 exactly when m | 4, NOT when m shares a factor with 4, so 8, 12 and 24 qualify. Also corrects a claim repeated throughout this arc: m = 2 is vacuous in EVERY field of characteristic != 2, because -1 forces F_2 = F and w_F even, so Theorem 1.2 never applies at n = 2 and only R^{w_F} = 1 is defined. The +1 of PR #4968 is forced by the group, not measured -- which does not make that computation wrong, but makes it empty as a CGZ value. Nothing wired.",
+ "scriptHash": "9c427c1b4151",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:38:19.311379+00:00",
+ "durationMs": 0
 }
