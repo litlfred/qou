@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T20:28:57Z",
- "generatedBy": "preview-index.yml run 53353660806",
+ "generatedAt": "2027-01-02T20:58:50Z",
+ "generatedBy": "preview-index.yml run 53357175849",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,55 +55,13 @@
  },
  "prs": [
   {
-   "number": 23042,
-   "title": "Cap and cup carry no energy of their own in the one-nucleon mass (Lean and audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "39962dfd458f937a62f9aea29e641b3d59640291",
-   "branch": "claude/cap-cup-energy-2027-01-02",
-   "updatedAt": "2027-01-02T20:28:13Z",
-   "createdAt": "2027-01-02T20:28:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23039,
-   "title": "Note: the tetrahedral flip and light",
-   "stage": "draft",
-   "labels": [],
-   "head": "cd29c3b5e07db66b7227549d46f9b8edf57b65d4",
-   "branch": "claude/flip-and-light-2027-01-02",
-   "updatedAt": "2027-01-02T20:28:10Z",
-   "createdAt": "2027-01-02T20:14:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 23041,
-   "title": "Notes on charged states of matter and on pairs of strands, and three owner rulings",
-   "stage": "draft",
-   "labels": [],
-   "head": "7d0c28f02f3f07e8f1b6bd37d180584808c4649e",
-   "branch": "claude/charged-states-and-pairs-notes-2027-01-02",
-   "updatedAt": "2027-01-02T20:26:36Z",
-   "createdAt": "2027-01-02T20:21:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "0a46f53a688cadd2665b64b47187ca1e4524ccef",
+   "head": "87d95eb8982f4d7e89f08fd2af183ec026c30d5d",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T20:25:46Z",
+   "updatedAt": "2027-01-02T20:58:20Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
@@ -112,45 +70,72 @@
    }
   },
   {
-   "number": 23037,
-   "title": "Charm\u2013bottom window retired: rows use the P2 arm, all five rungs shown (owner tap)",
-   "stage": "ready",
+   "number": 23051,
+   "title": "Research note: the blow-up inside the braided category is one turn of the clock",
+   "stage": "draft",
    "labels": [],
-   "head": "515fabde456a68292e08a708f9ea2eb2d5d84ece",
-   "branch": "claude/charm-bottom-window-2027-01-02",
-   "updatedAt": "2027-01-02T20:08:37Z",
-   "createdAt": "2027-01-02T20:08:24Z",
+   "head": "d52106f55cfca1efd4b5bad8ac859d00ea237106",
+   "branch": "claude/blow-up-braided-2027-01-02",
+   "updatedAt": "2027-01-02T20:57:58Z",
+   "createdAt": "2027-01-02T20:55:22Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
-   "number": 23031,
-   "title": "Paper pages: torus links by Markov moves, and the skein value shared by 5_1 and 10_132",
-   "stage": "ready",
+   "number": 23047,
+   "title": "Research note: the blow-up from the sphere to the strand surface",
+   "stage": "draft",
    "labels": [],
-   "head": "911fd7d8cdebf4bba759a57a1b761f72913e0acc",
-   "branch": "claude/torus-swap-and-skein-pair-2027-01-02",
-   "updatedAt": "2027-01-02T19:43:36Z",
-   "createdAt": "2027-01-02T19:43:36Z",
+   "head": "3cadc73c1d53675e14148335382683a9771c5db1",
+   "branch": "claude/blow-up-sphere-to-strands-2027-01-02",
+   "updatedAt": "2027-01-02T20:48:04Z",
+   "createdAt": "2027-01-02T20:42:49Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 23020,
-   "title": "The mirror image of 5\u2082 changes the signs of its Stokes constants, it does not exchange them",
+   "number": 23046,
+   "title": "Paper page and Lean: time decides the loop value of a strand with two crossing eigenvalues",
    "stage": "ready",
    "labels": [],
-   "head": "8d70751c555bd0163710c731d5368d617ded034c",
-   "branch": "claude/fivetwo-mirror-stokes-2027-01-02",
-   "updatedAt": "2027-01-02T19:17:07Z",
-   "createdAt": "2027-01-02T19:17:07Z",
+   "head": "c9f8fc29235f1bee6e5dad4e779d3a17a3552e64",
+   "branch": "claude/time-decides-loop-value-2027-01-02",
+   "updatedAt": "2027-01-02T20:40:43Z",
+   "createdAt": "2027-01-02T20:40:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23045,
+   "title": "Closing to the vacuum: what can pay for a nuclear bond (Lean and notes)",
+   "stage": "ready",
+   "labels": [],
+   "head": "28915be7e6f334965f41299a02deb65a70a6b765",
+   "branch": "claude/vacuum-energy-and-gears-2027-01-02",
+   "updatedAt": "2027-01-02T20:40:08Z",
+   "createdAt": "2027-01-02T20:40:08Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 23044,
+   "title": "Stop every preview storing all the Lean declaration pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "a51d02593f45129527d227b70e457ee08f3d0b09",
+   "branch": "claude/preview-lean-commit-stamp-2027-01-02",
+   "updatedAt": "2027-01-02T20:36:13Z",
+   "createdAt": "2027-01-02T20:36:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
    }
   },
   {
