@@ -133,4 +133,9 @@ median. (b) holds. (c) holds by construction, since C₂ and C₄ are bounded be
 - `c1bP` runs on a copy of production from before the pairing at each nucleus's own mass number (2027-01-01). That copy was left as it is.
 - The Nilsson and isobaric calculations have no β₄, so they get only the quadrupole cost.
 
-Nothing is wired. Whether the published rows change, and with the floor or without it, is the owner's choice.
+**Afterwards (2027-01-02, 14:29Z).** The owner chose column F. The producers now hold it in their own source: `davies_nix_droplet_qalpha_slope`,
+`nilsson_oddodd_qbeta_and_translead_qalpha`, `isobaric_qbeta_wigner_tfs`, `shared_alpha_octupole_and_gm_spin_qbeta`, `unified_2548_nuclide_topological_atlas_weld`,
+`surface_symmetry_skin_and_alpha_quartet`, `dn2m_stage8_species_d_scored`, `dn2m_stage20_ln_fixed_point` (all in `computations/nuclear/`) and
+`computations/standard_model/coupled_qou_beyond_sm_predictive`. Three things go beyond column F so that all variants follow one rule: every Nilsson and isobaric
+variant carries the cost, the Davies–Nix half-lives use the lower-energy shape (median 6.863 dex), and the Davies–Nix sign-trap control keeps the old sign, labelled as a control.
+The pass conditions that no longer hold are reported in each witness under `conditions_reported_not_required`.

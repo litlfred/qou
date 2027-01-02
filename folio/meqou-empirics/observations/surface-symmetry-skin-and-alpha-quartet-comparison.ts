@@ -11,6 +11,8 @@ export default remark({
     "prop:exchange-and-skin-lower-mirror-splitting",
     "rem:alpha-decay-gamow-tunneling",
     "meqou-foundations:def:aether-parameter",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
+    "meqou-foundations:prop:hexadecapole-axisymmetric-jet-shape-factors",
   ],
   cites: [
     "ame2020",
@@ -39,6 +41,7 @@ export default remark({
     "benchmarks",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 14:29Z (\"Yes, with spherical floor, open PR\"): every variant counts the deformation energy as the proved cost, and a nucleus keeps the sphere whenever deforming costs more than it gains. The numbers in the notes below are from before this change; the witness holds the current ones, and lists under `conditions_reported_not_required` the former pass conditions that are now only reported." },
     { kind: "note", date: "2027-01-01", body: "Corrected a misprint: c_FS = (5/4)(3/(2 pi))^(2/3) = 0.763609 (the witness value), not 0.764204. No other number changed." },
     {
       kind: "status",

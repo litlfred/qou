@@ -1,7 +1,10 @@
 """T21 (PREREGISTRATION.md Addendum 3): the older comparison calculations with the proved deformation cost.
 
 Usage: t21_older_rows.py CALC VARIANT OUTDIR, with VARIANT in K, C, F. The producer's source is patched in memory and its witness goes to
-OUTDIR, so no committed file is written. T21 only reports; nothing is wired.
+OUTDIR, so no committed file is written. T21 only reports.
+
+The edits match the producers as they were before 2027-01-02 14:29Z, when the owner chose variant F and it went into their source. To run this again, check out
+the producers from ddddd93021ba.
 """
 import sys
 from pathlib import Path

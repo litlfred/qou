@@ -162,10 +162,10 @@
   },
   "scriptFile": "qbeta_5two_route46_bookkeeping_complete_probe.py",
   "scriptHash": "e62a9399d579",
-  "scriptCommitSha": "c1fcaca02569c35399006f6b4325630e3943aa53",
-  "commitSha": "c1fcaca02569c35399006f6b4325630e3943aa53",
+  "scriptCommitSha": "286e1238775fed6f97923700108a8fa6a6cceae4",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-23T17:30:38.333706+00:00",
+  "computedAt": "2027-01-02T14:00:19.098093+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

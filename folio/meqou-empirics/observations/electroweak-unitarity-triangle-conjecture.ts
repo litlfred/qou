@@ -15,7 +15,7 @@ export default identification({
   },
   uses: [
     "meqou-standard-model:thm:electroweak-unitarity-triangle-and-weinberg-rg",
-    "conj:alpha-em-two-loop-bloch-schwinger",
+    "def:alpha-em-two-loop-bloch-schwinger",
     "ident:electroweak-vev-fixed-point",
   ],
   cites: [

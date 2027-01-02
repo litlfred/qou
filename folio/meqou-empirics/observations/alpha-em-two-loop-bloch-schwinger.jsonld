@@ -5,14 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+  "@id": "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:alpha-em-two-loop-bloch-schwinger",
-  "kind": "conjecture",
-  "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant",
+  "label": "def:alpha-em-two-loop-bloch-schwinger",
+  "kind": "definition",
+  "title": "Form C: the two-loop Bloch–Schwinger fixed point for the fine-structure constant",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode"
+  ],
   "tags": [
     "fine-structure-constant",
     "two-loop",

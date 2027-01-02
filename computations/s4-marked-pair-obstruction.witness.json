@@ -56,10 +56,10 @@
   },
   "scriptFile": "s4_marked_pair_obstruction.py",
   "scriptHash": "a0075c188581",
-  "scriptCommitSha": "unknown",
-  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "python",
-  "computedAt": "2026-12-22T19:02:37.271731+00:00",
+  "computedAt": "2027-01-02T13:18:31.154430+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

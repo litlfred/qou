@@ -163,6 +163,8 @@ else:
 
 witness = {
     "computation": "lever1_qholonomic_order3_fit",
+    "q0Anchor": "independent",
+    "q0AnchorReason": "Exact symbolic sympy order-3 q-holonomic recurrence search over Q(q); no numeric q0 calibration pin enters the computation.",
     "description": (
         "Stage 4: raises the q-shift order to 3 for the binding period S(m)=Σ_{λ⊢m} dim_q(λ), "
         "Σ_{j=0..3} P_j(q,q^m) S(m-j)=0, bar-symmetric bounded-bidegree guess-and-verify with "

@@ -31,6 +31,8 @@ theorem lawS_kolmogorov_jones (hFMN : FMNCorollary30) {q : ℝ} (hq : 0 < q) {δ
         - (gaussianReal 0 1).real (Set.Iic a)|
       ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) :=
   QOU.Observations.QCltMarkovBerryEsseen.lawS_kolmogorov_of_spectral hFMN hann
-    (wS_nonneg_jones hq hδ T hann) hn (jones_variance_pos (two_le_delta hq hq.ne'.isUnit
-        (hδ.trans (by rw [Ring.inverse_eq_inv])))) a
+    (wS_nonneg_jones hq hδ T hann) hn ((by
+        have h2δ := two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))
+        exact jones_variance_pos h2δ
+          (mul_inv_cancel₀ (ne_of_gt (by linarith))))) a
 end QOU.Observations.QCltMarkovJonesPositivity

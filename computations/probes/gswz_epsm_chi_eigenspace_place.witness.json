@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. The eps_m relocation is pure algebraic number theory in Z/5^W and the divisor lattice of 24; the substrate modulus never enters, and no pyhecke/Gram/Markov import exists in the cone.",
  "scriptFile": "gswz_epsm_chi_eigenspace_place_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -90,5 +90,9 @@
   "eigenspace_size_at_v1": 3,
   "eigenspace_size_over_big_field": 9
  },
- "scope": "scope-(a) RELOCATION of the target, not a value. CGZ Remark 1.9 puts the invariant in (F_n^x/(F_n^x)^n)^{chi^{-1}} -- the chi^{-1}-eigenspace of F_n = F(zeta_n) -- with P_zeta in H^x/H^{xn} only its image. An eigenspace is proper only when F does not contain mu_n; every field in my programme was Q_5(mu_{624m}), which does, so the condition of Lemma 2.4(e) was vacuous throughout. The alpha-line field K = Q(alpha), alpha^3 - alpha^2 + 1 = 0, has two places over 5: at v_1 (degree 1) K_v = Q_5 lacks mu_3 and F_3 = Q_25, giving Gal = Z/2 and an eigenspace of order 3 inside a group of order 9 -- non-vacuous, with 5 a witness outside it; at v_2 K_v = Q_25 already contains mu_3 and collapses. This REVERSES half of Addendum 31: B = Q_25 is not 'too small', it is exactly F_n at v_1, and my chi_B = teich(.)^8 is exactly the eigenspace projection. What failed at the B level was the lift of P_zeta from H to F_n -- the step Remark 1.9 flags as unchecked -- not the choice of field. Separately, Lemma 2.3 is an isomorphism F^x/F^{xn} = H^1(Phi, mu), so the Kummer-cocycle reformulation computes the same object as Addendum 31 and is not a new route; no probe was spent on it. No eps_m value is claimed at m >= 3; the m = 2 result of PR #4968 is untouched."
+ "scope": "scope-(a) RELOCATION of the target, not a value. CGZ Remark 1.9 puts the invariant in (F_n^x/(F_n^x)^n)^{chi^{-1}} -- the chi^{-1}-eigenspace of F_n = F(zeta_n) -- with P_zeta in H^x/H^{xn} only its image. An eigenspace is proper only when F does not contain mu_n; every field in my programme was Q_5(mu_{624m}), which does, so the condition of Lemma 2.4(e) was vacuous throughout. The alpha-line field K = Q(alpha), alpha^3 - alpha^2 + 1 = 0, has two places over 5: at v_1 (degree 1) K_v = Q_5 lacks mu_3 and F_3 = Q_25, giving Gal = Z/2 and an eigenspace of order 3 inside a group of order 9 -- non-vacuous, with 5 a witness outside it; at v_2 K_v = Q_25 already contains mu_3 and collapses. This REVERSES half of Addendum 31: B = Q_25 is not 'too small', it is exactly F_n at v_1, and my chi_B = teich(.)^8 is exactly the eigenspace projection. What failed at the B level was the lift of P_zeta from H to F_n -- the step Remark 1.9 flags as unchecked -- not the choice of field. Separately, Lemma 2.3 is an isomorphism F^x/F^{xn} = H^1(Phi, mu), so the Kummer-cocycle reformulation computes the same object as Addendum 31 and is not a new route; no probe was spent on it. No eps_m value is claimed at m >= 3; the m = 2 result of PR #4968 is untouched.",
+ "scriptHash": "a0cc5ffdefdb",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:38:51.265025+00:00",
+ "durationMs": 0
 }

@@ -1,11 +1,11 @@
 {
   "engine": "python-int",
   "engineVersion": "exact integer enumeration",
-  "computedAt": "2026-12-22T16:36:32.872096+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:00:46.852944+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "scriptFile": "computations/probes/arrow_a_s3_index_invariance_correction.py",
   "scriptHash": "4d607ca8ac6b",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "description": "CORRECTION to #4498: the 3D-index is S\u2083-invariant (trivial isotypic only); no graded standard component exists; S\u2083 is vacuous for arrow (A); tr_M's [2,1] standard structure is categorical, not index-sourced. Audit-only.",
   "auditOnly": true,
   "parameters": {

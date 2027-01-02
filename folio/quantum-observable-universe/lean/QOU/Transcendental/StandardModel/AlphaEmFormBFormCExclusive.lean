@@ -13,7 +13,7 @@ import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 # Form B and Form C of `α_EM` cannot both hold
 
 Audit of the two fine-structure statements `def:em-coupling-form-b-additive` (Form B, a definition since 2027-01-01) and
-`conj:alpha-em-two-loop-bloch-schwinger` (Form C), 2026-12-04 (thread "Test the EM and mass
+`def:alpha-em-two-loop-bloch-schwinger` (Form C), 2026-12-04 (thread "Test the EM and mass
 conjectures"; `docs/audits/2026-12-04-em-mass-conjecture-tests.md`).
 
 This module holds the one archimedean statement; the rest moved out (issue #12311):

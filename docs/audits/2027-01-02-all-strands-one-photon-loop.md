@@ -208,7 +208,7 @@ that the weight and the line get their exchanges from one action, with one scale
 The two-strands session proposed a premise that ties `u` to `q`: the charged strands `V ⊗ L^(3k)` and `W ⊗ L^(-2k)` cross themselves and each other with one
 scale. Checked against the explicit model, whose scales are `r_V = s⁻³` and `r_W = s⁻²` with `q = s⁶`:
 
-- the three scales agree exactly if `s = u^(5k²)` (Lean, `one_scale_iff`), and then `q = u^(30k²)`;
+- the three scales agree exactly if `s = u^(5k²)` (Lean, `free_line_one_scale_iff`), and then `q = u^(30k²)`;
 - with full turns alone, which need no choice of a scale for a crossing between two different strands, the condition is `s² = u^(10k²)`. It fixes `s`
   up to sign if `L` goes around `W` trivially, else up to a sixth root of 1. Either way `q = u^(30k²)` still follows (by hand);
 - such a Standard Model exists for every unit `u` of a field that is not a root of unity (Lean, `exists_standardModel_one_scale`).

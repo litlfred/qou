@@ -84,7 +84,7 @@ the true photon vertex `V = σ₀ σ₁⁻¹` generates the exact bar-odd scalar
 3-cycle defect `1 + V + V⁻¹ = -h²` on `V_{(2,1)}` and via the universal 4-topology cross-pair sum
 in all of `H₃(q)`. That this algebraic scalar enters the dynamical inverse-coupling equation as
 the `O(α²)` coefficient remains the physical bar-odd loop-sign premise, and Form C's `Δ_{B₃}`
-coefficient remains conditional on `conj:alpha-em-two-loop-bloch-schwinger`.
+coefficient remains conditional on `def:alpha-em-two-loop-bloch-schwinger`.
 
 -- Ref: [iwahori1964] N. Iwahori, J. Fac. Sci. Univ. Tokyo 10 (1964), 215–236.
 -- Ref: [kassel2008] C. Kassel and V. Turaev, Braid Groups, Springer GTM 247 (2008).
