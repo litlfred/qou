@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.Regular
-import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -16,7 +16,7 @@ Everything is over a commutative ring. `t` is a unit by which all conductances a
 
 * `laplacian_scale`, `potential_scale`: Kirchhoff's law holds for `c` with the potential `φ` exactly when it
   holds for `t c` with the potential `t⁻¹ φ`. So all resistances are divided by `t`.
-* `elimination_scale`: eliminating inner vertices (the Schur complement) commutes with the scale.
+* `elimination_scale`: eliminating inner vertices (the Schur complement, in any linear category) commutes with the scale.
 * `regluing_scale`: two networks with the same reduction still have the same reduction after both are
   multiplied by `t`. So a rule of re-gluing that holds for one scale holds for every scale.
 * `star_leg_scale`: the legs of Kennelly's star scale like the sides of the triangle.
@@ -29,8 +29,6 @@ Not claimed: anything about sums over integer fluxes, which are not homogeneous 
 -/
 
 namespace QOU.Electromagnetism.NetworkScale
-
-open Matrix
 
 variable {R : Type*} [CommRing R]
 
@@ -60,29 +58,31 @@ end Kirchhoff
 
 section Elimination
 
-variable {S U U' : Type*} [Fintype U] [Fintype U']
+open CategoryTheory
 
-/-- Elimination of the vertices `U`, with a left inverse `P` of their block. -/
-def reduce (A : Matrix S S R) (B : Matrix S U R) (P : Matrix U U R) (C : Matrix U S R) : Matrix S S R :=
-  A - B * P * C
+variable {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞] [Linear R 𝒞] {S S' U U' W W' : 𝒞}
 
-/-- `t⁻¹ P` is a left inverse of the scaled block. -/
-theorem left_inverse_scale [DecidableEq U] {P D : Matrix U U R} (h : P * D = 1) (t : Rˣ) :
-    (((t⁻¹ : Rˣ) : R) • P) * ((t : R) • D) = 1 := by
-  rw [smul_mul_smul_comm, h, t.inv_mul, one_smul]
+/-- Elimination of inner unknowns, in any linear category. The energy has the blocks `A : S ⟶ S'` (outer), `C` and
+`B` (from outer to inner and back) and `D : U ⟶ U'` (inner), and `P : U' ⟶ U` is a one-sided inverse of `D`. -/
+def reduce (A : S ⟶ S') (C : S ⟶ U') (P : U' ⟶ U) (B : U ⟶ S') : S ⟶ S' :=
+  A - C ≫ P ≫ B
 
-theorem elimination_scale (A : Matrix S S R) (B : Matrix S U R) (P : Matrix U U R) (C : Matrix U S R)
-    (t : Rˣ) :
-    reduce ((t : R) • A) ((t : R) • B) (((t⁻¹ : Rˣ) : R) • P) ((t : R) • C)
-      = (t : R) • reduce A B P C := by
-  simp only [reduce, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_sub, t.inv_mul, mul_one]
+/-- `t⁻¹ P` is a one-sided inverse of the scaled inner block. -/
+theorem left_inverse_scale {P : U' ⟶ U} {D : U ⟶ U'} (h : D ≫ P = 𝟙 U) (t : Rˣ) :
+    ((t : R) • D) ≫ (((t⁻¹ : Rˣ) : R) • P) = 𝟙 U := by
+  rw [Linear.smul_comp, Linear.comp_smul, smul_smul, t.mul_inv, one_smul, h]
+
+theorem elimination_scale (A : S ⟶ S') (C : S ⟶ U') (P : U' ⟶ U) (B : U ⟶ S') (t : Rˣ) :
+    reduce ((t : R) • A) ((t : R) • C) (((t⁻¹ : Rˣ) : R) • P) ((t : R) • B) = (t : R) • reduce A C P B := by
+  simp only [reduce, Linear.smul_comp, Linear.comp_smul, smul_smul, smul_sub]
+  rw [t.mul_inv, one_mul]
 
 /-- **Re-gluing does not see the scale.** -/
-theorem regluing_scale (A : Matrix S S R) (B : Matrix S U R) (P : Matrix U U R) (C : Matrix U S R)
-    (A' : Matrix S S R) (B' : Matrix S U' R) (P' : Matrix U' U' R) (C' : Matrix U' S R) (t : Rˣ) :
-    reduce A B P C = reduce A' B' P' C' ↔
-      reduce ((t : R) • A) ((t : R) • B) (((t⁻¹ : Rˣ) : R) • P) ((t : R) • C)
-        = reduce ((t : R) • A') ((t : R) • B') (((t⁻¹ : Rˣ) : R) • P') ((t : R) • C') := by
+theorem regluing_scale (A : S ⟶ S') (C : S ⟶ U') (P : U' ⟶ U) (B : U ⟶ S')
+    (A₂ : S ⟶ S') (C₂ : S ⟶ W') (P₂ : W' ⟶ W) (B₂ : W ⟶ S') (t : Rˣ) :
+    reduce A C P B = reduce A₂ C₂ P₂ B₂ ↔
+      reduce ((t : R) • A) ((t : R) • C) (((t⁻¹ : Rˣ) : R) • P) ((t : R) • B)
+        = reduce ((t : R) • A₂) ((t : R) • C₂) (((t⁻¹ : Rˣ) : R) • P₂) ((t : R) • B₂) := by
   rw [elimination_scale, elimination_scale]
   refine ⟨fun h => by rw [h], fun h => ?_⟩
   have := congrArg (fun M => ((t⁻¹ : Rˣ) : R) • M) h
@@ -105,10 +105,9 @@ theorem triangle_relation_scale {x y z : R} (h : x * y + y * z + z * x = 1) (t :
     (t * x) * (t * y) + (t * y) * (t * z) + (t * z) * (t * x) = 1 ↔ t ^ 2 = 1 := by
   rw [triangle_relation_constant h]
 
-/-- **One state has no gyrator.** -/
-theorem no_gyrator_of_one_state {ι : Type*} [Subsingleton ι] (E : Matrix ι ι R) : E - Eᵀ = 0 := by
-  ext i j
-  rw [Subsingleton.elim i j]
-  simp
+/-- **One state has no gyrator.** `E i j` are the numbers of a pairing on a strand with the states `ι`. -/
+theorem no_gyrator_of_one_state {ι : Type*} [Subsingleton ι] (E : ι → ι → R) (i j : ι) :
+    E i j - E j i = 0 := by
+  rw [Subsingleton.elim i j, sub_self]
 
 end QOU.Electromagnetism.NetworkScale
