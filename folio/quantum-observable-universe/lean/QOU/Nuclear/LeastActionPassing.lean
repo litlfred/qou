@@ -13,13 +13,13 @@ import Mathlib.Tactic.Ring
 /-!
 # The exchange of two nucleons past those in between, by least action
 
-Two nucleons at the ends of a row of `m + 1` are exchanged by the shortest positive word
-`s_{m-1} ⋯ s_1 s_0 s_1 ⋯ s_{m-1}`, of `2m - 1` crossings.
+Two nucleons at the ends of a row of `m + 2` are exchanged by the shortest positive word
+`s_m ⋯ s_1 s_0 s_1 ⋯ s_m`, of `2m + 1` crossings.
 
 * `outer_words`: for three nucleons the words of at most three positive letters that exchange the
   outer two are `s₀s₁s₀` and `s₁s₀s₁`, which are the two sides of the braid relation.
 * Take all spins up and one proton among neutrons. The isospin part acts on the position of the
-  proton. `outer_value` is the value of the isospin part, with the factor `q^(2m-1)` of the spins,
+  proton. `outer_value` is the value of the isospin part, with the factor `q^(2m+1)` of the spins put in by hand,
   on the difference of "proton first" and "proton last".
 * `outer_gain_unbounded`: for `q > 1` the gain of this single bond passes every bound as the row
   gets longer.
