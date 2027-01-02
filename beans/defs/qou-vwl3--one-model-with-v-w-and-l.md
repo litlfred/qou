@@ -820,3 +820,7 @@ TORUS KNOTS new head b7010a8a6b: [9] and [10] occur as braid minus mirror, for e
 So all routes opened on 2026-12-31 to 2027-01-02 for the one number of alpha are answered with no: M, R, K, L, S, T, P, torus knots, folds. What is left is a new premise, an owner decision.
 
 _2027-01-02T15:59:52Z_ — Correction to the option T note (#22926): on Bring's curve the two loops of the line meet 6 times, so with the named premise 1/alpha at the start is 4.48 or 9.16, not one period of order 1. Both excluded under the premises of the running; no page says which loop is the unit of charge. #22905 is merged. Conjecture stays open.
+
+## 2027-01-02, about 22:40Z, swarm manager #2
+
+LANDED: #22925 at 2400461d55, checker PASS for the whole request. On the pages now: text A (the axioms give the law of the electric force and leave one number f; q[9][10] is a choice of it), text B (term of light, strength K an input), N64 names rows 1, 2, 3, 33; plus the start-value note with StartValue.lean. All three by owner card.
