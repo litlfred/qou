@@ -508,3 +508,7 @@ UNANSWERED owner questions (the card was closed three times by a restart of this
 
 OWNER CARD ANSWERS, verbatim options: S1 clause "Yes, land it (Recommended)"; proposition on a probe around a whole body "Yes, nucleon as remark (Recommended)"; two test programs of #22803 "Admit as tests (Recommended)"; sixth cut #22860 "Yes, land it (Recommended)". #22860 merged at cd44131476.
 ALPHA: the one missing number is how long one turn of a pair at distance r takes. Excluded by arithmetic (swarm manager, sympy): the classical orbit of hydrogen cannot be one meeting, because potential energy x orbit time / hbar = 2 pi n and alpha drops out, while a meeting gives (3/2) ln q. Task with session_01EucfRqUgHj8WssG2gQj3in: which durations are left, and does one principle of the book fix it.
+
+## 2027-01-02, after 14:48Z, swarm manager #2
+
+Seventh cut #22890 landed at 383bb369a2 on the owner's card, verbatim option "Yes, land it (Recommended)" (light-atom normal forms, 9 pages; helium's two electrons moved to molecules; Recycle Bin b3dc0542ba, 36 files; table of the demand conjecture stays with a note). Waiting for a direct word of the owner in the child sessions: records of the checker for #22870 and #22864 (session_01EucfRqcjydQ5w8ygtVgAs8), two exception rows for #22803 (session_01EucfRpmx5vQ5s5BZrP4uTV). Wording card on alpha (texts A and B) after the corrections of #22896.
