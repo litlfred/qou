@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0677441330dddf23eb830fb3eb1d7763e11979c9",
         "evidence": "Independent reader, 2027-01-02: compared statement, index ranges, bases and proof with Colouring.general_iff, every_colouring_solves, mat_pos and Matrices.Pos; they agree. Own exact search modulo 2^61-1 at 6426 crossings, k = 2 to 5, both signs: general position reached in all 6004 with nonzero vectors, and in none of 422 with a zero vector. Five small rewordings made afterwards as suggested. By hand, and so marked: that a representation of the link group gives the matrices, and the remarks."
+      },
+      {
+        "field_hash": {
+          "md": "2fbbb239e7a6",
+          "ts": "3278cd47a5d3",
+          "lean": "76b049f882ec",
+          "lean_statement": "c8d60b0af416"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6d0e00f703c1e4615a69672360a58f2a6f0731",
+        "evidence": "Independent reader, 2027-01-02, second round for local rings with infinite residue field: statement, index ranges, the bases with a nonunit multiple, the lift from the residue field and both directions agree with Colouring.general_iff, every_colouring_solves, mat_pos and exists_basis. Own tests from the definition: 6426 crossings over a prime field and 2112 over Z/p^2, k = 2 to 5, both signs, no exception. Four small rewordings made afterwards as suggested. By hand, and so marked: entries in place of values of linear forms, that a representation of the link group gives the matrices, and the remarks."
       }
     ]
   }
