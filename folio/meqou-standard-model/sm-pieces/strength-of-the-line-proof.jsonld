@@ -16,6 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
     "papers/meqou-standard-model/blocks/prop-matter-without-roots",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force",
     "papers/meqou-standard-model/blocks/rem-standard-model-strands-suffice",
     "papers/meqou-foundations/blocks/def-bound-to-a-line"
   ],

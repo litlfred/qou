@@ -7,10 +7,12 @@ import QOU.StandardModel.MatterWithoutRoots
 `BoundToLine q Y L L' y`: the charged strands `Y i ⊗ L^(y i)` cross with one scale `s`. Each crosses itself with the factors `s q` and
 `-s q⁻¹`, and a full turn of two different ones is `s ^ 2`.
 
-* `bound_scales`: two strands of degrees `d`, `e` with trivial volumes and the charges `e m`, `-d m`. If they are bound to a line that crosses itself
+* `bound_scales`, in units: two strands of degrees `d`, `e` with trivial volumes and the charges `e m`, `-d m`. If they are bound to a line that crosses itself
   by `u`, then `(s ^ (d + e) * q) ^ 2 = 1` and `u ^ (2 d e (d + e) m²) = q ^ 2`. For `d + e` odd the squares can be left out.
 * `bound_iff_connecting`: without torsion, being bound says that a letter of one strand and a dual letter of the other, put together, cross with
   nothing left over.
+* `strength_of_bound_line`: the same from `BoundToLine`, in any braided linear category. It needs that the two factors fix the scale
+  (`scale_unique`).
 * `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` has infinite order and `q ^ 2 ≠ 1`.
 * `bound_of_one_scale`: in the Standard Model, one scale for the two self-crossings is enough.
 * `BoundAxioms`: the axioms of the Standard Model with the clause that `V` and `W` are bound to `L`.
@@ -184,6 +186,51 @@ structure BoundAxioms (a b : R) (L L' V V' W W' : C) [ExactPairing L L'] [ExactP
 
 variable [MonoidalLinear R C]
 
+omit [MonoidalPreadditive C] [MonoidalLinear R C] in
+/-- **The two factors fix the scale.** If `q - q⁻¹` is not a zero divisor, and no multiple `a β` with `a ≠ 0` of the self-crossing is a number, then
+a strand crosses itself with one scale only. -/
+theorem scale_unique {Y : C} {s s' q : Rˣ} (hq : ∀ a : R, a * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 0 → a = 0)
+    (ind : ∀ a b : R, a • (β_ Y Y).hom = b • 𝟙 _ → a = 0)
+    (h : TwoEigenvalues ((s : R) * q) ((s : R) * ((q⁻¹ : Rˣ) : R)) Y) (h' : TwoEigenvalues ((s' : R) * q) ((s' : R) * ((q⁻¹ : Rˣ) : R)) Y) :
+    s = s' := by
+  have e := Eq.trans (Eq.symm h) h'
+  have k := ind (((s : R) * q - (s : R) * ((q⁻¹ : Rˣ) : R)) - ((s' : R) * q - (s' : R) * ((q⁻¹ : Rˣ) : R)))
+    ((s' : R) * q * ((s' : R) * ((q⁻¹ : Rˣ) : R)) - (s : R) * q * ((s : R) * ((q⁻¹ : Rˣ) : R))) (by
+      rw [sub_smul, sub_smul _ _ (𝟙 _), sub_eq_sub_iff_add_eq_add, e, add_comm])
+  exact Units.ext (sub_eq_zero.1 (hq _ (by linear_combination k)))
+
+/-- **What binding gives** (`prop:strength-of-the-line`, items 1 and 2). `V`, `W` cross themselves with the scales `v`, `w` and one `q`, the line
+crosses itself by `u`, and the three do not see each other. If `V` and `W` are bound to the line with the charges `e m` and `-d m`, the scale `s`
+and the strength `u` are roots of `q`. -/
+theorem strength_of_bound_line {V W L L' : C} {v w q u : Rˣ} {d e : ℕ} {m : ℤ} (hv : v ^ d * q = 1) (hw : w ^ e * q = 1)
+    (hV : TwoEigenvalues ((v : R) * q) ((v : R) * ((q⁻¹ : Rˣ) : R)) V) (hW : TwoEigenvalues ((w : R) * q) ((w : R) * ((q⁻¹ : Rˣ) : R)) W)
+    (hL : ∀ z : ℤ, (β_ (linePower L L' z) (linePower L L' z)).hom = ((u ^ (z ^ 2) : Rˣ) : R) • 𝟙 _)
+    (hLL : ∀ x y : ℤ, doubleBraiding (linePower L L' x) (linePower L L' y) = (((u ^ (x * y)) ^ 2 : Rˣ) : R) • 𝟙 _)
+    (hVW : Transparent V W) (hVL : ∀ z, Transparent V (linePower L L' z)) (hWL : ∀ z, Transparent W (linePower L L' z))
+    (hq : ∀ a : R, a * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 0 → a = 0)
+    (iV : ∀ a b : R, a • (β_ (V ⊗ linePower L L' (e * m)) (V ⊗ linePower L L' (e * m))).hom = b • 𝟙 _ → a = 0)
+    (iW : ∀ a b : R, a • (β_ (W ⊗ linePower L L' (-(d * m))) (W ⊗ linePower L L' (-(d * m)))).hom = b • 𝟙 _ → a = 0)
+    (iVW : ∀ a b : R, a • 𝟙 ((V ⊗ linePower L L' (e * m)) ⊗ (W ⊗ linePower L L' (-(d * m)))) = b • 𝟙 _ → a = b)
+    (h : BoundToLine q ![V, W] L L' ![e * m, -(d * m)]) :
+    ∃ s : Rˣ, v * u ^ ((e * m : ℤ) ^ 2) = s ∧ w * u ^ ((-(d * m) : ℤ) ^ 2) = s ∧
+      (s ^ (d + e) * q) ^ 2 = 1 ∧ u ^ (2 * (d * e * (d + e)) * m ^ 2 : ℤ) = q ^ 2 ∧
+      (Odd (d + e) → s ^ (d + e) * q = 1 ∧ u ^ ((d * e * (d + e)) * m ^ 2 : ℤ) = q) := by
+  obtain ⟨s, hs, ht⟩ := h
+  have f : ∀ {a t : Rˣ}, ((t : R) * ((a : R) * q)) = ((a * t : Rˣ) : R) * q ∧
+      ((t : R) * ((a : R) * ((q⁻¹ : Rˣ) : R))) = ((a * t : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) := fun {a t} => by
+    constructor <;> push_cast <;> ring
+  have cV := twoEigenvalues_tensor_line (hL (e * m)) (hVL _) hV
+  have cW := twoEigenvalues_tensor_line (hL (-(d * m))) (hWL _) hW
+  rw [f.1, f.2] at cV cW
+  have sV := hs 0
+  have sW := hs 1
+  rw [Units.val_mul, Units.val_mul] at sV sW
+  have eV := scale_unique hq iV cV sV
+  have eW := scale_unique hq iW cW sW
+  have T := turn_of_charged hVW (hVL _) (transparent_symm (hWL _)) (hLL (e * m) (-(d * m)))
+  have eT := Units.ext (iVW _ _ (T.symm.trans (ht 0 1 (by decide))))
+  exact ⟨s, eV, eW, bound_scales hv hw eV eW eT⟩
+
 /-- **In the Standard Model one scale for the two self-crossings is enough.** Then the unlike strands have it too. -/
 theorem bound_of_one_scale {V W L L' : C} {v w q μ : Rˣ} {m : ℤ} (hv : v ^ 2 * q = 1) (hw : w ^ 3 * q = 1)
     (hV : TwoEigenvalues ((v : R) * q) ((v : R) * ((q⁻¹ : Rˣ) : R)) V)
@@ -222,7 +269,8 @@ variable {K : Type u₀} [CommRing K]
 There is a quantum observable universe with the axioms of the Standard Model, in which every object with a dual is built from the strands and
 the odd exterior object is a dual of the even one. The matter of one generation is the even exterior object, and the matter of the three
 generations is three copies of it. In it `V`, `W` have `q = s ^ 6` and the scales `s ^ (-3)`, `s ^ (-2)`, and the
-line crosses itself by `u`. If `s = u ^ (5 k²)`, then `V` and `W` are bound to the line, and the axioms hold with the clause. If not, the scales of the two charged strands are different. -/
+line crosses itself by `u`. If `s = u ^ (5 k²)`, then `V` and `W` are bound to the line, and the axioms hold with the clause. For every whole number `m` with
+`s ≠ u ^ (5 m²)` the scales of the two strands with the charges `-2 m`, `3 m` are different. -/
 theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1)
     (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
     ∃ (D : UniverseDatum K) (i j : Fin D.n) (g : D.G) (M : Position → D.Cat), Observability D.model ∧
@@ -239,7 +287,7 @@ theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m
       (s = u ^ (5 * k ^ 2) →
         BoundAxioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
           (-2 * k) (3 * k) 3 (fun _ => M)) ∧
-      (s ≠ u ^ (5 * k ^ 2) → (D.strand i).r * u ^ ((3 * k) ^ 2) ≠ (D.strand j).r * u ^ ((-2 * k) ^ 2)) := by
+      (∀ m : ℤ, s ≠ u ^ (5 * m ^ 2) → (D.strand i).r * u ^ ((3 * m) ^ 2) ≠ (D.strand j).r * u ^ ((-2 * m) ^ 2)) := by
   have hs' : ∀ m : ℕ, 0 < m → IsUnit ((s : K) ^ m - 1) := fun m hm =>
     let ⟨b, hb⟩ := hK.mul_inv_cancel (sub_ne_zero.2 (hs m hm))
     .of_mul_eq_one b hb
@@ -283,7 +331,7 @@ theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m
         rw [← ofAdd_zsmul, smul_eq_mul, _root_.mul_one, ofAdd_toAdd])⟩) X Y),
     fun E E' => (exterior_dual_iff D _ _ (g _).two (g _).two c _ _ e3 e2 (by decide) hg' E E').2 (by push_cast; ring),
     fun E => (fun e => ⟨⟨e.symm⟩, ⟨threeCopies _ ≪≫ Limits.biprod.mapIso e (Limits.biprod.mapIso e e)⟩⟩)
-      (matterIso D (g _) (g _) c _ _ ≪≫ (E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _)).symm), q2, q3, by rw [D.line_braiding, hc], ax, fun h => ⟨ax, ?_⟩, fun h e => h ?_⟩
+      (matterIso D (g _) (g _) c _ _ ≪≫ (E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _)).symm), q2, q3, by rw [D.line_braiding, hc], ax, fun h => ⟨ax, ?_⟩, fun m h e => h ?_⟩
   · refine ⟨(D.strand (0 : Fin 2)).q, twoEigenvaluesAt_of_datum D (0 : Fin 2) (g _),
       (q2.trans q3.symm) ▸ twoEigenvaluesAt_of_datum D (1 : Fin 2) (g _), ?_⟩
     have hL : doubleBraiding (D.line c) (D.line c) = ((D.χ c c ^ 2 : Kˣ) : K) • 𝟙 _ := line_turn D c
@@ -301,12 +349,22 @@ theorem exists_bound_model (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m
       push_cast
       ring
   · rw [r2, r3] at e
-    have e' : s * (u ^ (5 * k ^ 2))⁻¹ = ((s ^ 2)⁻¹ * u ^ ((-2 * k) ^ 2)) * ((s ^ 3)⁻¹ * u ^ ((3 * k) ^ 2))⁻¹ := by
-      have a₁ : u ^ ((3 * k) ^ 2) = u ^ (5 * k ^ 2) * u ^ ((-2 * k) ^ 2) := by rw [← zpow_add]; congr 1; ring
+    have e' : s * (u ^ (5 * m ^ 2))⁻¹ = ((s ^ 2)⁻¹ * u ^ ((-2 * m) ^ 2)) * ((s ^ 3)⁻¹ * u ^ ((3 * m) ^ 2))⁻¹ := by
+      have a₁ : u ^ ((3 * m) ^ 2) = u ^ (5 * m ^ 2) * u ^ ((-2 * m) ^ 2) := by rw [← zpow_add]; congr 1; ring
       rw [a₁, pow_succ s 2, mul_inv, mul_inv, mul_inv, inv_inv]
       simp only [mul_assoc, mul_comm, mul_left_comm, inv_mul_cancel_left, mul_inv_cancel_left]
       simp
     rw [e, mul_inv_cancel, mul_inv_eq_one] at e'
     exact e'
+
+/-- For `s = 2` and `u = 3` this is so for every `m`. So no choice of the charges binds the strands to this line. -/
+theorem two_ne_three_zpow (m : ℤ) : (2 : ℚ) ≠ 3 ^ (5 * m ^ 2) := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, 5 * m ^ 2 = n := ⟨(5 * m ^ 2).toNat, (Int.toNat_of_nonneg (by positivity)).symm⟩
+  rw [hn, zpow_natCast]
+  intro h
+  have h' : (2 : ℕ) = 3 ^ n := by exact_mod_cast h
+  have : Odd (3 ^ n) := Odd.pow (by decide)
+  rw [← h'] at this
+  exact absurd this (by decide)
 
 end QOU.StandardModel

@@ -15,6 +15,7 @@
   "title": "Binding the strands to the line fixes the strength of the line",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-elementary-strand",
     "papers/meqou-standard-model/blocks/prop-matter-without-roots",
     "papers/meqou-foundations/blocks/def-bound-to-a-line",
     "papers/meqou-foundations/blocks/def-hecke-strand",
@@ -30,7 +31,7 @@
     "hypercharge",
     "line"
   ],
-  "leanRef": "qou:QOU.StandardModel.bound_scales",
+  "leanRef": "qou:QOU.StandardModel.strength_of_bound_line",
   "text": "strength-of-the-line.md",
   "provenance": "authored"
 }
