@@ -1473,3 +1473,7 @@ OWNER: "keep pushing on the longest row and blow-up inside braided category". LE
 ## 2027-01-03, about 01:00 UTC by these headings, swarm manager #2
 
 LONGEST ROW, exact (Euler count, W-FSC by the owner's relay, completed by me): a row of 2g curves leaves ONE disc of the closed surface, a row of 2g+1 leaves TWO, a longer one does not fit. So the two longest rows are those closed by one cap, and by a cap and a cup. Genus four: 8 and 9, [9] and [10]. Matches the owner's "knot only observation cap cup"; whether a page makes it a condition is asked. Sent to session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-03, about 01:20 UTC by these headings, swarm manager #2
+
+OWNER: "keep pushing on the sign, why closing costs". THE SIGN IS ON A PAGE (conclusion mine, NOT read): measurement-observation/sorting-color-energy: "Observation sorts colour"; the sorted (symmetric) pair has energy 0, a disordered (antisymmetric) pair costs q + q^-1. The antisymmetric channel is the one that closes by cap and cup, and q - sigma_i is 0 and q + q^-1 on the two channels: so the cost of closing neighbours is the page's sorting energy. Its zero states on n strands V are n+1 (computed n = 2..6), the sorted words, one per normal form. So nine states = an OBSERVED row of eight V. AGAINST: the quadratic Casimir and the full turn are least on the closed part, so another page quantity orders the other way; the page says no element of the algebra does the sorting; reading the energy as the operator q - sigma is mine. With session_01EucfRnEmnZw1188mv9C5Em.
