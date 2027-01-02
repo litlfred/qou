@@ -80,3 +80,39 @@ Before:
 After:
 
 > **What is deliberately absent.** Global finite semisimplicity, an invariant integral, rigidity, and Hilbert-space unitarity are all omitted from a quantum universe and its $R$-models. Bare observability in the next chapter introduces duals with ribbon-compatible time (axiom W0) and a faithful invariant integral (axiom W1); for a fundamental strand of degree two with fibre free of rank two over a linearly ordered ring, a positive-definite form on the fibre is constructed rather than assumed (rank two, which states the conditions).
+
+## Proof of the fundamental-strand degree bound: rank zero
+
+The statement and the definition stay. The old text used that the volume form is not zero, which does not follow from N2 as the definition writes it when the fibre is zero. W3 excludes that case. Four passages change.
+
+1. Before:
+
+   > *The recursion.* From now on everything is taken over $\kappa$.
+
+   After:
+
+   > *The recursion.* The fibre is not zero, because on a zero fibre every map is the identity and W3 fails. So $n \ge 1$. From now on everything is taken over $\kappa$.
+
+2. Before:
+
+   > The form $\eta$ is not zero, because the chain ends in $\kappa$ after $k$ steps. So $p_0 = p_k = 1$. The chain is exact at $\kappa$ and at $B$, so the partials with one letter span all letters, and $p_1 = n$.
+
+   After:
+
+   > The chain is exact at $\kappa$ and at $B$, so the partials with one letter span all letters, and $p_1 = n$. Since $n \ge 1$, some partial is not zero, so $\eta$ is not zero, and $p_0 = p_k = 1$.
+
+3. Before:
+
+   > In degree two the recursion is $a_t = n\, a_{t-1} - a_{t-2}$. For $n = 0$ it gives $a_2 = -1$. For $n = 1$ it gives $1, 1, 0, -1$.
+
+   After:
+
+   > In degree two the recursion is $a_t = n\, a_{t-1} - a_{t-2}$. For $n = 1$ it gives $1, 1, 0, -1$, and $-1$ is not a dimension.
+
+4. Before:
+
+   > For $n = 0$ it gives $a_1 = 0$ and $a_3 = 1$. For $n = 1$ it gives $1, 1, 0, 0, 1$
+
+   After:
+
+   > For $n = 1$ it gives $1, 1, 0, 0, 1$
