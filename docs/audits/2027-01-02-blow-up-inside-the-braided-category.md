@@ -20,7 +20,7 @@ The rules were committed in 61b6337f88 before the script was run.
 
 ## 2. Answer in short
 
-1. **Yes, the blow-up exists inside the braided category, and the book already has it under another name.** Let strands `V_1, …, V_n` pass through one point. Blowing up the point takes **one turn of the clock** off the whole bundle: one factor `T` on `V_1 ⊗ … ⊗ V_n`. In words: every pair of strands meets once less.
+1. **Yes, the blow-up exists inside the braided category, and the book already has it under another name.** Let strands `V_1, …, V_n` pass through one point. Blowing up the point takes **one turn of the clock** off the whole bundle: one factor `T` on `V_1 ⊗ … ⊗ V_n`. In words: every pair of strands meets once less, and each strand loses one turn about itself. For strands without framing only the first part is seen (section 4).
 2. **It needs very little:** a tensor product, a braiding and the clock. No duals, no fibre, no surface, no finiteness, any `q`, any strands, alike or not.
 3. **Cap and cup are needed for the second blow-up.** After one turn is taken off, `T(3,5)` is still on three strands. Only when the braid is closed can it be drawn on two, and then the next turn comes off. So the owner's "cap cup" belongs in this picture, at an exact place.
 4. **Time does happen in the blow-up, but it is the clock `T`, not Wick time.**
@@ -43,12 +43,13 @@ Let `b` be a body: a braid on `X = V_1 ⊗ … ⊗ V_n` that ends at the same st
 `Δ²` is the full turn: every pair of strands has its meeting `M = β β` once. For two strands the formula is the balancing axiom of the clock. For three strands of any kind it is in Lean on main (`full_twist_eq_twists`). For `n` strands it follows by induction from the balancing axiom.
 
 - **Why this is a blow-up (rule C1).** Near the point, blowing up replaces the small ball by a disc bundle over the sphere of directions, with self-intersection `−1`. Strands through the point become separate fibres. On the edge of the ball these fibres are circles of the Hopf bundle, and any two of them are linked once. So `m` straight strands through the point are `m` Hopf circles, which is the closure of one full turn. In the blown-up picture they are parallel, with no turn. That is the statement quoted from Oblomkov and Shende.
-- **It is natural.** `T` commutes with every morphism. So the blow-up of a conjugate is the conjugate of the blow-up (Lean, `peel_conj`), and a closed braid has a well-defined blow-up once its strands through the point are given.
+- **Two forms.** For *ribbons* the blow-up takes off all of `T_X`, and the framing of each strand changes too. For strands *without framing* it takes off `Δ²`. The two differ by one self-turn `T_{V_i}` of each strand.
+- **It is natural.** `T_X` commutes with every morphism, so for ribbons the blow-up of a conjugate is the conjugate of the blow-up (Lean, `peel_conj`, for `T_X` only). `Δ²` commutes with those morphisms that commute with `T_{V_1} ⊗ … ⊗ T_{V_n}`: with every braid, and with every morphism of `X` if each `V_i` is simple, but not in general. In both cases a closed braid has a well-defined blow-up once its strands through the point are given.
 - **It acts by numbers on pieces.** Where a piece `Y` of `X` is simple, the turn is the number `θ_Y / (θ_{V_1} ⋯ θ_{V_n})`. For `m` like Hecke strands this is the power of `q` on the page `young-symmetrisers-over-any-ring`. For two strands the numbers are `q²` and `q^{−2}`; for three, `q⁶`, 1, `q^{−6}`.
 
 **The exceptional divisor as an observer.** Let a closed loop `Y`, made with a cup and a cap, go round the bundle `X`. This is a natural endomorphism of `X` too: it reads off a number on each simple piece. The Kirby move says that a turn is a weighted sum of such loops. At a root of unity the weights are the Kirby colour, which is on the page. For real `q > 1` and the `SU(2)` strands:
 
-- **No finite sum of loops is a turn on all bundles at once.** On the piece with `k` states a loop with `j` states gives `[jk]/[k]`, which grows at most like a fixed power of `q^k`. The clock gives `q^{±(k² − 1)/2}`, with a square in the exponent. ∎
+- **No finite sum of loops is a turn on all bundles at once.** On the piece with `k` states a loop with `j` states gives `[jk]/[k]`, which grows at most like a fixed power of `q^k`. The clock gives `q^{±(k² − 1)/2}`, with a square in the exponent. For the sign `+` it grows too fast. For the sign `−`: a finite sum, times `[k]`, is a Laurent polynomial in `q^k`, and unless it is zero it cannot fall faster than every power of `q^k`. ∎
 - On one given bundle only finitely many `k` occur. There a finite sum works, by interpolation, with coefficients that depend on the bundle and need division.
 
 So "an observer with cap and cup on the exceptional divisor" has an exact meaning: a loop round the bundle. One loop reads the piece. The full turn is the clock, and for general `q` it is the simpler object of the two.
