@@ -121,7 +121,7 @@
         },
         "reviewed_tree": "9316a1784a9093123943d54c35d9fd9e32e1ff45",
         "severity": "minor",
-        "evidence": "QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket proves the identity over any commutative ring with q a unit, for all natural m and p; the clause for every natural w is deltaQ_eq_h_mul_qbracket. The proof page says that the condition m <= p plays no role in the factorisation. Telescoping step and writhes checked by hand.",
+        "evidence": "QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket proves the identity over any commutative ring with q a unit, for all natural m and p; the clause for every natural w is deltaQ_eq_h_mul_qbracket. The proof page says that the condition m <= p plays no role in the factorisation. Telescoping step and writhes checked.",
         "notes": "Read at f768e0f055; unchanged at 101547f270."
       }
     ],
