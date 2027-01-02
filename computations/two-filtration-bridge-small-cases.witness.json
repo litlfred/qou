@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:48:34.719557+00:00",
-  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "computedAt": "2027-01-02T13:48:01.995596+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "assertions": [
     {
       "name": "vol_4_1_equals_2_Cl2_pi3",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 16,
   "computation": "two-filtration-bridge-small-cases",
   "scriptFile": "two_filtration_bridge_small_cases.py",
   "scriptHash": "247702cebe49",
-  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "scriptCommitSha": "2e42cb378655f6e15b918ec7cba5cd4f599f10d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
