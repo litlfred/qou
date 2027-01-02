@@ -218,6 +218,23 @@ So no page gives Sym⁸V or [9]_q as a state count. Choice #3 stands as a choice
 | (d) 136.823 and +0.2128 | true | script |
 | (d) closing needs +2/(3π) ∉ K_q | ∉ K_q true; "needs" is selection against the target, and 2/(3π) leaves 5.8 × 10⁻⁴ | by hand; sibling branch |
 
+## 7a. Corrections for `tetrahedral-flip-and-light` §10
+
+These three points are for the owner of
+[`2027-01-02-tetrahedral-flip-and-light.md`](2027-01-02-tetrahedral-flip-and-light.md) §10. This
+audit does not edit that note: check it on main before either side changes these lines.
+
+1. **Cover A.** The page `bring-and-exceptional-divisor.md` has no T(3,5), no crossings, no 9 and
+   no q⁹. Its only 10 is Cover B's C(5,2) pair projections. On main, [9] and [10] come from the
+   writhes of T(2,9) and T(3,5).
+2. **Choice 4 (q⁻¹ against q).** No bar-invariant rule can pick the letter:
+   `AlphaShareCheck.no_invariant_rule_picks`. Taking the vacuum doublet fixes one letter for
+   every probe, but leaves the choice itself open.
+3. **Force and potential.** With the Jackson (forward q-step) derivative, the force coefficient is
+   q⁻¹ times the potential coefficient (`AlphaShareCheck.force_potential_ratio`). So
+   "q⁻¹ acts on force and potential alike" holds only if the ordinary derivative replaces the
+   q-step one, which is a further choice.
+
 ## 8. Files and build
 
 - `folio/quantum-observable-universe/lean/QOU/Audit/AlphaShareCheck.lean`: 16 theorems over a
