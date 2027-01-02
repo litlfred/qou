@@ -147,3 +147,27 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 - **What lead D gives, then.** A response of the state to the connection exists and is fixed by the complex, with no free number on these spheres. But it is non-local and depends on the complex, so it does not yield a single coupling constant without a further rule that fixes the complex.
 
 **Still open (coordinator's steps 2 and 3):** whether the book fixes the transport paths for 3-cells, and non-abelian holonomies. No comparison with a measured number.
+
+## 11. The degree weight of the exterior leg: not free (owner: "whchi weight missing koszul?")
+
+**Correction of §9.** "Needs a degree weight t with |t| < 1/q" is a condition only for the series of the *symmetric* leg. The *exterior* leg is a finite product, so it needs no regulator. On it, t is fixed by the kind of trace: t = +1 for the plain quantum trace over all exterior states, t = −1 for the signed (Koszul) trace. It is not a free datum. This is the coordinator's observation, checked here.
+
+**General QOU.** Take letters (strands) with quantum weights x_i and charges Q_i, and F_t(θ) = Π_i(1 + t·x_i·e^{iθQ_i}).
+- The response of the full exterior object is −∂²_θ log F_t at θ = 0, which is Σ_i Q_i²·t·x_i/(1 + t·x_i)².
+- At t = +1 it is finite for positive weights.
+- At t = −1 it has a pole at every letter with x_i = 1.
+- The even part, E = (F₊₁ + F₋₁)/2 (the even exterior object), has response −(log E)″(0), which is finite: the pole of F₋₁ cancels.
+
+**Standard Model substitution, last.**
+- Letters: the colour triplet with weights (q², 1, q⁻²) and charge −1/3 each, and the weak doublet with weights (q, q⁻¹) and charges (1, 0). These weights assume colour and isospin deformed with the same q.
+- Exact (sympy; `computations/probes/exterior_leg_charge_response_probe.py`):
+  - full exterior trace: (q⁶ + 38q⁵ + 11q⁴ + 92q³ + 11q² + 38q + 1)/(36(q+1)²(q²+1)²), equal to 1/3 at q = 1 (matches the coordinator);
+  - even part: q(17q⁸ − 12q⁷ + 56q⁶ + 58q⁴ + 24q³ + 32q² + 12q + 5)/(9(q+1)²(q²+1)⁴), equal to 1/3 at q = 1;
+  - odd part: the even part with q ↦ q⁻¹.
+- At q = 1, 1/3 is the **mean** of Q² over the 16 even states (16/3 over 16). The logarithm normalises the trace, so this response is intensive. It is not the sum tr Q².
+
+**Which datum is really left.**
+1. **Which trace.** Plain, signed, or the even part. This is a choice among three, not a number. The signed trace is singular on this content; the plain trace and the even part are finite.
+2. **The overall size.** How often the loop runs (per face, per strand), equivalently on which complex. §10 shows this is not fixed: the response of the twisted operator is non-local and changes under refinement.
+
+**So lead D does not need a degree weight. It needs a rule that fixes the multiplicity, or the complex.** No comparison with a measured number.
