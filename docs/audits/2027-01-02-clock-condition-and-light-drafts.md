@@ -16,7 +16,7 @@ Follows `2027-01-02-conditions-on-the-field-of-light.md` (#22980).
 
 1. **The owner's reading is right for half of the condition.** A category has one clock. One number `n` of turns serves every object, and no axiom is needed for that (`def:categorical-time`).
 2. **The clock is unique.** Anything that keeps time the way `n` turns do is `n` turns, times a symmetry of charges. This is proved for every balanced category.
-3. **"Intertwined or not" decides the rest.** If strands do not see each other, or meet only by a phase, each can have its own number of turns. The category does not forbid it. Strands that act on each other by a force share one number. **Strands that are coherent and bound to a line, and stay so after the turns, share one number too.** That is the case of the Standard Model.
+3. **"Intertwined or not" decides the rest.** If strands do not see each other, or meet only by a phase, each can have its own number of turns. The category does not forbid it. Strands that act on each other by a force share one number, if their meetings are counted by one number as well. **Strands that are coherent and bound to a line, and stay so after the turns, share one number too.** That is the case of the Standard Model.
 4. **So the new part of the clock condition is small:** the weight of a face is a reading of this clock. What stays open is how many turns `f`, and their direction.
 5. **Light** as the turning of the unbroken line can be stated for every datum with a neutral direction. It needs one new number in the general case. Under one scale this number is `q^(3/4)`.
 6. **No stated number moves.** Three places on the pages do not fit without a decision (section 6). The strongest is the length at which the three strengths are equal.
@@ -29,11 +29,12 @@ Notation: `T^n` is `n` turns, `M` is a meeting of two objects (a full turn of on
 *Why:* `T^n` has the same rule. In the quotient the meetings cancel.
 Such a `χ` is a symmetry of charges: on a line `L^n` it is the number `χ_L^n`. If the duals have turns equal to those of the strands, and `t` has this property too, then `χ` is equal to its own inverse, so on strands that are irreducible it is a sign. Setting it to 1 is a choice.
 
-**2. Strands that do not see each other.** Take the product of sectors, for example `⟨V⟩`, `⟨W⟩` and `⟨L⟩`. Then `t = T^a` on the first, `T^b` on the second and `T^l` on the third is natural for **every** `(a, b, l)`. Each sector has the product rule with its own number. Only the demand of *one* rule for all pairs, those in different sectors included, would make them equal; and where `M = 1` that demand is the only thing that says so.
+**2. Strands that do not see each other.** Take the product of sectors, for example `⟨V⟩`, `⟨W⟩` and `⟨L⟩`. Then `t = T^a` on the first, `T^b` on the second and `T^l` on the third is natural for **every** `(a, b, l)`. This uses that every morphism respects the sectors, which is what a product of sectors means. A further morphism between sectors would tie them. Each sector has the product rule with its own number. Only the demand of *one* rule for all pairs, those in different sectors included, would make them equal; and where `M = 1` that demand is the only thing that says so.
 
 **3. Strands that meet by a phase.** The same holds. A phase is a number on every pair, and a third number `k` of meetings can be used for it. So *a nontrivial meeting alone does not tie the clocks*. This corrects the first reading.
 
-**4. Strands that act by a force** (`force_one_clock`). Take three strands `X`, `X'`, `Y`. Let `t` count `j` meetings between `X` and `X'`, and `k` between their pair and `Y`. Then `M_{X,X'}^(j−k)` commutes with `M_{X',Y}`. So `j = k`, unless some nonzero number of meetings of the first two commutes with a meeting of the last two. For phases it always commutes. For one Hecke strand three times, with `q` not a root of unity and `d ≥ 2`, it does not.
+**4. Strands that act by a force** (`force_one_clock`). Take three strands `X`, `X'`, `Y`. Let `t` count `j` meetings between `X` and `X'`, and `k` between their pair and `Y`. Then `M_{X,X'}^(j−k)` commutes with `M_{X',Y}`. So `j = k`, unless some nonzero number of meetings of the first two commutes with a meeting of the last two. For phases it always commutes. For one Hecke strand three times, with `q` not a root of unity and `d ≥ 2`, it does not: otherwise the two crossings would commute, and on the part `(2,1)` they do not.
+*From meetings to turns (by hand):* the theorem speaks about numbers of meetings. Let `a` be the turns of `V` and `b` those of `W`, and let `V` and `W` meet with one number `k` for all their products. With `X = X' = V` and `Y = W`, the number `j` is `a`, so `a = k`. With the roles exchanged, `b = k`. So `a = b`.
 
 **5. Bound strands** (`bound_clocks`, `bound_one_clock`). Let `V` and `W` be bound to `L`. Take `a` turns for `V`, `b` for `W` and `l` for `L`. Ask that the charged strands are still bound: the scale of a full turn of two like strands equals the number of a full turn of two unlike ones. Then
 `v^(2(a−l)) = 1` and `w^(2(b−l)) = 1`,
@@ -41,7 +42,7 @@ where `v` and `w` are the scales with which `V` and `W` cross themselves. If the
 *Why:* before the turns, the line makes up exactly for the scale of the strand. If the line turns more or less often than the strand, it makes up for too much or too little.
 In the Standard Model `v² q = 1` and `w³ q = 1`, so it is enough that `q` is not a root of unity. An exact check in fractions for degrees 2 to 5 and turns from −4 to 4 found no exception.
 
-**Scope.** Item 5 uses the demand "still bound after the turns". It is natural, but it is a demand. Without it, separate clocks for `V`, `W` and `L` contradict nothing in S0 to S2. By the page on "bound", at most two strands can be bound to one line in the full sense. For more strands the weaker condition (like strands only) still ties two strands of *different* degree that are coherent to the line, by the same argument; for equal degrees it does not.
+**Scope.** Item 5 uses the demand "still bound after the turns". It is natural, but it is a demand. Without it, separate clocks for `V`, `W` and `L` contradict nothing in S0 to S2. By the page on "bound", at most two strands can be bound to one line in the full sense. For more strands there is the weaker condition on like strands only. Alone it does **not** tie the clocks: with volume forms it gives the one equation `(a−l)/d = (b−l)/e`, which has the solution `a = −5`, `b = −6`, `l = −3` in degrees 2 and 3. Ask in addition that the strands are still *coherent* after the turns. Their ratios become `t^a` and `t^b`, so `a = b`. Then `a = l` if the degrees are different. For equal degrees `l` stays free.
 
 ## 4. Draft: the clock condition (D2)
 
@@ -81,14 +82,15 @@ Let `V` be a strand of degree `d`, bound or not, and let `V_y = V ⊗ L^y` have 
 
 - **The category after the choice.** It is a category `C'` with a functor `F : C → C'` that keeps tensor products and sums, and in which the chosen letter becomes the vacuum: `F(V_y) ≅ ∅ ⊕ V'`, with `V'` of degree `d − 1`.
 - **The unbroken line.** `E = det V'`. Since the vacuum letter has no charge, `E ≅ F(det V_y)`. If the volume of `V` is the vacuum, then `E ≅ F(L^(dy))`. So no new line is invented: *it is the line of `dy` units of `L`, seen after the choice.*
-- **What is inherited:** objects, tensor products, duals, and the charge `Q` that counts `E`.
-- **What is new data: the crossing of `C'`.** `F` does not keep crossings. Before the choice `L^(dy)` turns around an object by its hypercharge. After it, `E` must turn by the electric charge. For a letter of `V_y` these are different. The reason is that the crossing of two letters of `V` contains an exchange, and the choice cuts it. For lines the new data is one unit `u`: `E` crosses itself by `u`.
+- **What is inherited:** objects, tensor products, duals as objects, and the charge `Q` that counts `E`.
+- **What is not inherited: loop values and the clock.** The loop of `V` is `q + q^(−1)` for `d = 2`, while two lines with the usual loop give `1 + 1`. So the way duals close up, and the turn, are new data too. The turn of `C'` is not the image of the turn of `C`.
+- **What is new data: the crossing of `C'`.** `F` does not keep crossings. Before the choice `L^(dy)` turns around an object by its hypercharge. After it, `E` must turn by the electric charge. For a letter of `V_y` these are different. The reason is that the crossing of two letters of `V` contains an exchange, and the choice cuts it. For lines the new crossing is one unit `u`: `E` crosses itself by `u`. With the usual loop value 1 for `E`, this `u` is also its turn. A functor of this kind is known from restricting to a smaller quantum group; it keeps tensor products and not crossings (from memory).
 
 > **Definition (Field of light).** Let `C'` be the category after the choice of the vacuum, with a crossing in which `E` meets every object by a phase. The **field of light** is the field of the line `E`. It acts on `X` by the phase operator `φ^E_X` of `E`. On an object of charge `Q` this is the number `u^(2Q)`.
 
 > **What it says.** Light turns the phase of everything that has a charge, and it does this in step with the charge. Light itself has charge 0, so it does not turn light. This is not the definition of the photon, which is a class of elements on three strands. How the two are related is open.
 
-New words: *category after the choice of the vacuum* and *field of light*. Nothing else.
+New words: *category after the choice of the vacuum* and *field of light*. New data: the crossing of `C'`, its turn and its loops.
 
 ### 5b. The Standard Model
 
@@ -98,7 +100,7 @@ New words: *category after the choice of the vacuum* and *field of light*. Nothi
 
 This needs a fourth root of `q` for `E` alone. It is a choice of the crossing of `C'` and not a consequence of `C`.
 
-**The two drafts fit together.** Put the clock condition on `V` and `L` before the choice. In units of `f ln q` the squared strengths are `g² = 4` and `g'² = 12/5`. The rule of row 1 and 2, that the parts add, gives `1/e² = 1/4 + 5/12 = 2/3`, so `e² = 3/2`. Put the condition on `E` after the choice, with the same `f`: `e² = 2 · 3/4 = 3/2`. The same. So the clock survives the choice of the vacuum, in second order of the fields and at one edge.
+**The two drafts fit together.** Put the clock condition on `V` and `L` before the choice. In units of `f ln q` the squared strengths are `g² = 4` and `g'² = 12/5`. The rule of row 1 and 2, that the parts add, gives `1/e² = 1/4 + 5/12 = 2/3`, so `e² = 3/2`. Put the condition on `E` after the choice, with the same `f`: `e² = 2 · 3/4 = 3/2`. The same. The turn of `C'` is new data, so this is a check of the choice `u = q^(3/4)` and not a consequence of `F`. With this choice the clock condition survives the choice of the vacuum, in second order of the fields and at one edge.
 
 ## 6. Impact (D4)
 
@@ -109,7 +111,8 @@ This needs a fourth root of `q` for `E` alone. It is a choice of the crossing of
 | `def:standard-model` | one more datum and clause S3; S0 to S2 unchanged |
 | `rem:sm-axioms-account`, "What the axioms leave out" | "The three couplings … are not decided" becomes: they have one common number `f`, at one edge; `f` and the edge are not decided |
 | `rem:weak-mixing-angle-what-is-missing` | the premise "trace action with equal weights" can be **replaced**: S3 and "bound" give `g'²/g² = 3/5` at one edge |
-| 26-parameter table, rows 1–3 and 14 | `sin²θ_W = 3/8` changes its condition from the equal-norm premise to S3, N64 and second order. The number stays |
+| 26-parameter table, rows 1–3 and 14 | `sin²θ_W = 3/8` changes its condition from the equal-norm premise to S3, N64 and second order. The number stays. Row 14 writes `sin²θ_W(0)`; the `(0)` must become "at the edge of S3" |
+| `intro-named-choices` | speaks of the three axioms S0 to S2 and counts the choices. S3, the longer N64 and, for light, the choice `u = q^(3/4)` belong there; N76 stands there too |
 | same page, "The term of the electromagnetic field" | "`K` is an input" becomes `1/K = (3/2) f ln q` at one edge; `f` is the input |
 | `prop:split-bundle-cross-symmetry-single-norm` | stays true; S3 is a new way to meet its hypothesis |
 | `sm-beyond-table`, equal-norm row | a third way to the rule is added |
@@ -153,9 +156,10 @@ No other stated number depends on these two texts, as far as my search by words 
 
 ## 8. What was checked
 
-- Lean: `OneClock.lean` compiled directly, no `sorry`, standard axioms only. Items 1, 4 and 5 of section 3 are in Lean. Items 2 and 3, the remark on `χ`, and the statement about three Hecke strands are by hand. The full library was not built.
+- Lean: `OneClock.lean` compiled directly, no `sorry`, standard axioms only. Items 1, 4 and 5 of section 3 are in Lean. Items 2 and 3, the step from meetings to turns, the scope of item 5, the remark on `χ`, and the statement about three Hecke strands are by hand. The full library was not built.
 - Exact fractions: section 3 item 5 and the numbers in 5b.
 - The category after the vacuum's choice is described and not constructed. That a crossing with `u = q^(3/4)` exists on all of `C'` was not proved.
+- A second reader built the Lean file from source, and corrected the scope of item 5, the step from meetings to turns, the loops of `C'`, and the impact list.
 - Pages were searched by words, and the ones named here were read in part. Another page may be touched.
 
 ## Literature
