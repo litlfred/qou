@@ -11,4 +11,4 @@ For a depth-2 row of the depth dictionary the comparison with the coloured Jones
 
 See [Table 2](#tbl:b1-hyperbolic-rows-theorem-table2-data) for Bring-embeddable hyperbolic knots awaiting VC discharge. Each would become a conditionally established row of the depth dictionary upon VC discharge.
 
-Three additional rows of the depth dictionary are conditionally supported by the literature (Borromean, Whitehead; figure-8). Combined with the seven torus-knot rows, eleven total rows of the depth dictionary are supported by the literature. Every published VC discharge for a Bring-embeddable hyperbolic knot yields a conditional row of the depth dictionary.
+Three additional rows of the depth dictionary are conditionally supported by the literature (Borromean, Whitehead; figure-8). Combined with the seven torus-knot rows, ten rows of the depth dictionary are supported by the literature. Every published VC discharge for a Bring-embeddable hyperbolic knot yields a conditional row of the depth dictionary.
