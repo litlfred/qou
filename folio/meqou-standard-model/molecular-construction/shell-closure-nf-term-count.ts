@@ -6,6 +6,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   tracking: ["qou-cj07"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Equality proved exactly for every Z <= 20 (was: computed for Z <= 14). Script computations/quotient_atom_term_count_modp.py; note docs/audits/2027-01-02-quotient-atom-term-count-z20.md. Owner card 2027-01-02, \"Yes, one PR\". Old text in fsh-guts (retired-blocks/meqou-standard-model/shell-closure-nf-term-count-2027-01-02)." },
     {
       kind: "status",
       date: "2027-01-01",
