@@ -33,7 +33,7 @@
     "framing",
     "proved"
   ],
-  "leanRef": "qou:QOU.StandardModel.hypercharge_exists_iff",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff",
   "text": "framed-braid-levi-grading-invariant.md",
   "leanSource": "framed-braid-levi-grading-invariant.lean",
   "provenance": "authored"
