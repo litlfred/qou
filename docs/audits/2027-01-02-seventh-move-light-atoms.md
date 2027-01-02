@@ -10,7 +10,7 @@ The section "Derived Light-Atom Normal Forms" of *Nuclear Interactions and Bindi
 |---|---|---|
 | `rem:helium-hopf-diagram` | *Molecular Construction from Nucleon Braids*, directly before the computed energy of helium; shortened | it is about electrons, not about nuclei; the page on noble gases uses it |
 | `ex:hydrogen-derived-nf` with two tables | Recycle Bin | see below. The weights of the trace, the one formula another page linked to, stand in `prop:h3-markov-wenzl-weights` |
-| `ex:helium4-derived-nf`, `ex:li6-derived-nf` with its table, `ex:o16-derived-nf` | Recycle Bin | no result uses them, but two of their numbers stand in the table of a conjecture; see below |
+| `ex:helium4-derived-nf`, `ex:li6-derived-nf` with its table, `ex:o16-derived-nf` | Recycle Bin | no result uses them, but one of their numbers stands in the table of a conjecture; see below |
 | section opening | Recycle Bin | |
 
 The old texts are in the Recycle Bin, `retired-blocks/2027-01-02-derived-light-atoms`. The cut follows the accepted plan; the plan did not name a new place for the helium page.
@@ -28,7 +28,7 @@ The oxygen page applied one conjecture to oxygen-16: among nuclei of the same ma
 
 Its table for $A \le 4$ takes two of its four values from the pages that leave: $0.024$ for hydrogen and $0.098$ for helium-4 are the sums of the negative coefficients printed there. So they rest on the same fault. The table stays, with a note that says so. The sentence "this conjecture is verified computationally" becomes "the conjecture can be tested".
 
-Not changed here: `prop:demand-stability` ends with a sentence on the "demand-free" helium-3 and the "Markov-trace-minimal" helium-4, which has the same source. The accepted plan treats that page in a later cut.
+Not changed here: `prop:demand-stability` ends with a sentence on the "demand-free" helium-3 and the "Markov-trace-minimal" helium-4. For helium-4 the source is the same; the value for helium-3 is not traced. The accepted plan treats that page in a later cut.
 
 ## What changes elsewhere
 

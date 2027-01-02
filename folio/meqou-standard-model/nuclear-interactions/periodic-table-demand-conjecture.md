@@ -61,4 +61,4 @@ The inductive reduction ensures polynomial scaling. Each new nucleon multiplies 
 
 These values do not support the conjecture yet. Those for $A = 1$ and $A = 4$ come from normal forms in $H_3(q)$, where all nucleons and electrons share three strands. By its definition the derived atom has $3A + Z$ strands, which is $4$ for hydrogen and $14$ for helium-4. The values for $A = 2$ and $A = 3$ have not been traced to a computation.
 
-In these values He-3 achieves exact demand closure ($|\mathrm{dem}| = 0$). He-4 has nonzero demand but minimal Markov trace. The doubly magic stability of He-4 arises from action minimization, not demand closure.
+In these values He-3 achieves exact demand closure ($|\mathrm{dem}| = 0$). He-4 has nonzero demand but minimal Markov trace. On these values, the stability of He-4 would come from action minimization, not demand closure.
