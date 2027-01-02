@@ -1653,3 +1653,7 @@ CHECKER'S REMARK on #23066 (landed): the surface sees the last loop only at q^2 
 ## 2027-01-03, about 11:35 UTC by these headings, swarm manager #2
 
 LANDED: #23051 (one blow-up removes one full turn, 669849daa8, checker PASS, preflight green) and #23067 (44 rows for owner-rulings.md, e768806ddc; 43 compared by the checker with the request bodies, row 44 compared word for word by me with the card). CHECKER on "why the closings vanish" (85a2bbbced on #22783): mathematics, script, Lean PASS, text not yet (two hypotheses of the Lean not named). LIMIT: any general point of Bring's surface would single it out just as well, so the result does not distinguish the clock.
+
+## 2027-01-03, about 11:50 UTC by these headings, swarm manager #2
+
+"Why should the closings vanish?" checker PASS at bd53b83b20 (#22783; note, script, RelationsAtTheClock.lean); session_01EucfRoDDZKZe7AcLxLm1US carries it. It explains the equal weights, not why the closings take the clock's values. FREE sessions: session_01EucfRnEmnZw1188mv9C5Em, session_01EucfRm6QEdDzqJjxFoTDu5, session_01EucfRqUgHj8WssG2gQj3in, session_01EucfRoTHPt78uvVaWdj8Qg, editor session_01EucfRqm6G9mfzrAwgFGDgH.
