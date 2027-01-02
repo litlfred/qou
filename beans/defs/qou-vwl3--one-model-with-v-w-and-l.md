@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:13:00Z
+updated_at: 2027-01-02T15:40:07Z
 parent: qou-x2v3
 ---
 
@@ -757,3 +757,5 @@ OWNER: "can they accoutn for [9][10] or [3][3][2][5]?". By sympy, NOT independen
 ## 2027-01-02, about 20:15Z, swarm manager #2
 
 OWNER CARD: page bound-to-a-line, paragraph "At most two strands" with three_bound without the charge condition: "Yes, replace it (Recommended)"; by session_01EucfRoDDZKZe7AcLxLm1US. OWNER: "like total/product tubal reeb rotations per strand?". By hand, NOT read: [N]_q [k]_(q^N) = [N k]_q for N strands with k full turns each, T(N, N k). In genus <= 4 two strands allow k <= 5, which gives [10]; three strands allow k <= 2, which gives [6], not [9]. T(2,9) has 4 1/2 turns per strand. Nested gears give [90], side by side [9][10]. So the rule "as many full turns as fit" does not return the pair 9, 10. Nothing selected.
+
+_2027-01-02T15:40:07Z_ — Option T (surface of the strands), draft #22926: p_1 = 0 follows from S1 (Lean, general degrees); p_2 = 0, p_3 = 0 and the S_N symmetry are chosen; strands 3+2 allow a two-parameter family, Bring is its most symmetric member; no page carries a period to 3+1 dimensions; one period of order 1, excluded as the start of light. Conjecture stays open.
