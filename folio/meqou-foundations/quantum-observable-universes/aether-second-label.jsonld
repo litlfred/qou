@@ -14,7 +14,10 @@
   "kind": "proposition",
   "title": "The two labels of the aether under an exchange",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-aether-as-observer-colimit"
+    "papers/meqou-foundations/blocks/thm-aether-as-observer-colimit",
+    "papers/meqou-foundations/blocks/def-hecke-strand",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/rem-internal-coend-reflection-equation-algebra"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-aether-second-label"

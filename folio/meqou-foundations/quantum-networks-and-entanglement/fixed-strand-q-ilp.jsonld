@@ -19,7 +19,8 @@
     "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
     "papers/meqou-foundations/blocks/prop-priced-least-action",
     "papers/meqou-foundations/blocks/def-categorical-action",
-    "papers/meqou-standard-model/blocks/def-quark-spin"
+    "papers/meqou-standard-model/blocks/def-quark-spin",
+    "papers/meqou-standard-model/blocks/rem-skein-binding-lagrangian-derivation"
   ],
   "tags": [
     "ilp",

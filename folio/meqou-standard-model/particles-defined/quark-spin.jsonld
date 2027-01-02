@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
     "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-foundations/blocks/def-super-time",
     "papers/meqou-foundations/blocks/prop-aether-second-label",
     "papers/meqou-foundations/blocks/sec-introduction-named-choices"
   ],
