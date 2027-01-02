@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T19:51:41Z
+updated_at: 2027-01-02T20:18:05Z
 parent: qou-x2v3
 ---
 
@@ -1315,3 +1315,5 @@ Pages have the sphere as divisor at a point and Bring as divisor of its own cone
 LANDED: #23038 (linked loops, general model, 706b53f8c5), whole request PASS at 2b375536ef. Lean: for a strand of degree 2 the sum over allowed loops is the product [n][n+1]; only degree 2 gives a product (proof by hand, script).
 WICK TIME ON THE NINE HEIGHTS: NO (session_01EucfRnEmnZw1188mv9C5Em, #22783 at fcddb19cdc, with the checker). A height is only an order; the heights lie on a circle, an equal factor per level then needs u^9 = 1 and the sum is 0 (Lean); the unknotted thread with nine passes gives the same [9]; no reason for [10]. My reading of that is withdrawn.
 STILL STANDING for Wick time: the radius of the cone in the blow-up (session_01EucfRoTHPt78uvVaWdj8Qg), where the dilation gives true orders. Asked session_01EucfRpmx5vQ5s5BZrP4uTV whether the divisor carries two loops closed by cap and cup with n and n+1 states.
+
+_2027-01-02T20:18:05Z_ — #23039 (draft, head a6f6ee28aca5), NOT yet read by the checker: light as curvature squared on single faces does not allow the 2-3 move for any weights, in every dimension from three on (Lean); one new corner is allowed with product weights (Lean); no strength fixed. The 6j network is the point of strength zero (arXiv:hep-lat/9210024). With a vacuum triangle and spokes of colours a, b the flip gives [a+1][b+1] (Lean); [n][n+1] only for n-1 and n, so 8 and 9 stay put in by hand.
