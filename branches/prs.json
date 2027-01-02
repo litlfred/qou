@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:01:36Z",
- "generatedBy": "preview-index.yml run 53281623695",
+ "generatedAt": "2027-01-02T10:04:39Z",
+ "generatedBy": "preview-index.yml run 53281963215",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,68 @@
  },
  "prs": [
   {
+   "number": 22795,
+   "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
+   "stage": "ready",
+   "labels": [],
+   "head": "68bf9efadb2f1ee80b16f9f58ec7b4d6be64779f",
+   "branch": "claude/chiral-mass-laws-definition-2027-01-02",
+   "updatedAt": "2027-01-02T10:04:19Z",
+   "createdAt": "2027-01-02T10:04:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22794,
+   "title": "Settle three observation conjectures: two definitions and a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "e642e960395c5a831b5d8f3fe1d3c9c6b89d2a02",
+   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
+   "updatedAt": "2027-01-02T10:03:19Z",
+   "createdAt": "2027-01-02T10:03:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d52840f6593e18044622e7b98e982688e28fa24d",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T10:03:06Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22791,
    "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
    "stage": "draft",
    "labels": [],
-   "head": "01c4c54d6b6e56c15a019feadb6d735aa32dcb45",
+   "head": "018bacf8232a24895cb50668fb425eaa2fd1e51c",
    "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:00:22Z",
+   "updatedAt": "2027-01-02T10:02:50Z",
    "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22793,
+   "title": "Two paper pages: characters of the Ariki\u2013Koike algebra, closed Young symmetrisers",
+   "stage": "ready",
+   "labels": [],
+   "head": "0ffa8df1d2a29ee900d97b5cc8decc5cc7a13c55",
+   "branch": "claude/braids-knots-kg-backfill-3-2027-01-02",
+   "updatedAt": "2027-01-02T10:01:59Z",
+   "createdAt": "2027-01-02T10:01:59Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -84,21 +138,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQK5kSuzKbeDctFbKLG1VJw"
-   }
-  },
-  {
-   "number": 22785,
-   "title": "Two-hydrogen-bond factor of water: what follows and what is chosen",
-   "stage": "ready",
-   "labels": [],
-   "head": "8803b5a046ab385fae32b7465c417dbe99bdea69",
-   "branch": "claude/hydrogen-bond-factor-2027-01-02",
-   "updatedAt": "2027-01-02T09:59:49Z",
-   "createdAt": "2027-01-02T09:49:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -141,21 +180,6 @@
    "thread": {}
   },
   {
-   "number": 22766,
-   "title": "Fine-structure formula: the numerator is an assumption, not a derivation",
-   "stage": "ready",
-   "labels": [],
-   "head": "656ac03004ec2256d1269fe117896878e9988ab5",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T09:59:22Z",
-   "createdAt": "2027-01-02T09:16:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
    "number": 22786,
    "title": "Deformed-level pairing shell becomes a definition; confinement phases item 2 for generic q",
    "stage": "ready",
@@ -169,18 +193,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "16c9760eadd159fe734a7e0e19ef95ac2e12a8ed",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:54:06Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22560,
