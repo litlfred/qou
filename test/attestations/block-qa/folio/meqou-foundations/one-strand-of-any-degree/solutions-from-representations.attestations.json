@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/solutions-from-representations",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/solutions-from-representations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "657492603137",
+          "ts": "69ab78f0e4af",
+          "lean": "626d5a39f868",
+          "lean_statement": "1be8a93f86be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "04121febb506a39f82a747c6ac80b30fdcd43429",
+        "evidence": "Independent second reader compared the page statement with the Lean theorem, hypotheses, signs, index conventions and general position included, tested the formulas modulo a prime for k = 2 to 5 and the figure-eight tables exactly; one sign in the proof and some wordings were corrected, and the corrected text was read again. 2027-01-02."
+      }
+    ]
+  }
+}

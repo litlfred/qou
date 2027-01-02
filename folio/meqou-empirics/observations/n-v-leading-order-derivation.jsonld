@@ -16,7 +16,9 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-trace-fixing-symmetric-group-action",
     "papers/meqou-empirics/blocks/def-n-v-tower-depth-ninety",
-    "papers/meqou-empirics/blocks/ex-hadron-half-life-verification"
+    "papers/meqou-empirics/blocks/ex-hadron-half-life-verification",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "cites": [
     "references/codata2022"

@@ -1,8 +1,8 @@
 {
   "engine": "snappy-ptolemy-magma-fixtures",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T20:04:42.452272+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T14:20:18.651539+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "fourone_connection_count",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 50,
+  "durationMs": 29,
   "computation": "dt-crossknot-connection-count-certified",
   "scriptFile": "dt_crossknot_connection_count_certified_probe.py",
   "scriptHash": "672fec58daa0",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

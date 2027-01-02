@@ -1,13 +1,13 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:52:40.692095+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
-  "durationMs": 14,
+  "computedAt": "2027-01-02T14:18:31.410526+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
+  "durationMs": 13,
   "computation": "qbeta-sturm-liouville-block21-probe",
   "scriptFile": "qbeta_sturm_liouville_block21_probe.py",
   "scriptHash": "35f7a8661651",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

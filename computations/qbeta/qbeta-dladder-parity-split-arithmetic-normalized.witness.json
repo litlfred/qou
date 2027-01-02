@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:16:37.632026+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T14:19:15.577810+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "parity_split_arithmetic_normalized_estimators_computed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 14,
   "computation": "qbeta-dladder-parity-split-arithmetic-normalized",
   "scriptFile": "qbeta_dladder_parity_split_arithmetic_normalized_probe.py",
   "scriptHash": "e9ad0bb16cd1",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

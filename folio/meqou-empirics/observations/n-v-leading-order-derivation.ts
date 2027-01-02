@@ -10,9 +10,12 @@ export default remark({
     "meqou-standard-model:prop:trace-fixing-symmetric-group-action",
     "def:n-v-tower-depth-ninety",
     "ex:hadron-half-life-verification",
+    "def:muon-lepton-relation",
+    "meqou-standard-model:def:proton-borromean-assembly",
   ],
   defines: [],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Paragraph \"Not a law in q\" added, owner card tap 2027-01-02 14:28:31Z, option \"Yes, and add a sentence to each page\", on the card \"Open a math PR with two proofs that these choices can't be derived?\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMN8ATVWX3bCp4bB7JV2qB5d). Lean `QOU.Observations.VevNoPowerLaw.no_power_law`; note `docs/audits/2027-01-02-vev-not-a-power-law.md`. No number changed." },
     { kind: "status", date: "2027-01-02", body: "Kind conjecture -> remark, owner card tap 2027-01-02 09:58:06Z, option \"Yes, all three\", on the card \"Open one math PR that settles three observation conjectures?\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMN3T6FeLVHaTkdRXtFGg1Ey). The closed form reads the number N_v with two selected integers, and every prefactor has a depth that fits. No number changed. Verdicts: `docs/audits/2027-01-02-three-observation-conjectures.md`. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/observation-conjectures-2027-01-02/`." },
     {
       kind: "status",

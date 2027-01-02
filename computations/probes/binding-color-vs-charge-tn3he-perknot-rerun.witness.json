@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T18:55:47.143056+00:00",
-  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
+  "computedAt": "2027-01-02T14:34:40.510292+00:00",
+  "commitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
   "assertions": [
     {
       "name": "density_base_cancels_splits_identical",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 12,
+  "durationMs": 17,
   "computation": "binding-color-vs-charge-tn3he-perknot-rerun",
   "scriptFile": "binding_color_vs_charge_tn3he_perknot_rerun.py",
-  "scriptHash": "923a5446a196",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "20f7264ace87",
+  "scriptCommitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,15 +32,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

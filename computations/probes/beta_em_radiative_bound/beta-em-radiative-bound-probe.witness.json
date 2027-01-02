@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T00:07:25.415983+00:00",
-  "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "computedAt": "2027-01-02T14:27:46.748441+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "criteria_named_in_preregistration",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "beta-em-radiative-bound-probe",
   "scriptFile": "beta_em_radiative_bound_probe.py",
   "scriptHash": "21f15966fd56",
-  "scriptCommitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "scriptCommitSha": "165bdff6e5286bb604ee388a004f9d1ab9d78458",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
