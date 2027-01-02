@@ -1,12 +1,11 @@
 ---
 # qou-4jbd
-$schema: bean/1.0.0
 title: Correct the recurrence and closed form in def:chebyshev-torus-coefficients
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-28T21:36:35Z
-updated_at: 2026-12-28T22:00:40Z
+updated_at: 2027-01-02T16:42:02Z
 parent: qou-x2v3
 ---
 
@@ -17,3 +16,5 @@ Exact sympy check, 2026-12-28. With h = q - 1/q and T(1,0) = [[h,1],[1,0]], the 
 
 
 2026-12-28: crossing_pow became crossingStep_iterate (no matrix), commit 7384e03801.
+
+2027-01-02: checked on main (2026-12-29 wave, #22713): recurrence, closed form with the factor i and d_n are correct on the page. Closed.
