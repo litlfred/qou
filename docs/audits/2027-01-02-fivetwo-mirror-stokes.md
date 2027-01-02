@@ -19,9 +19,22 @@ Garoufalidis, Gu, Mariño, *Peacock patterns and resurgence in complex Chern-Sim
 - Eqs. (96), (97) factor `S⁺(0)` and `S⁻(0)` into elementary factors, one for each pair of branches. Eq. (98) collects
   the constants in one matrix with the entries 4, 3, -4, -3, -3, 3. So 4 belongs to the pair (1,2) and 3 to the pair
   (1,3). Both occur in `S⁺(0)` and both occur in `S⁻(0)`, up to sign.
-- Eqs. (310), (311) state symmetries of the Stokes constants under the exchange of the geometric and the conjugate
-  branch. They are stated there as observations.
-- No statement about the mirror image of 5₂ exchanging 4 and 3 was found there.
+- Eqs. (100), (101) state symmetries of the Stokes constants, as observations from the computed series. For `i ≠ j`:
+  the constant at the singularity number `k` for `(i,j)` is minus the one for `(ϕ(i),ϕ(j))`, where `ϕ` exchanges 1 and 2,
+  and the constant number `-k` for `(i,j)` is minus the one number `k` for `(j,i)`. At the level of single constants
+  they already contain the rule below. Eqs. (310), (311) are the versions near `x = 1`. New here is the identity of
+  matrices to all orders, with a proof.
+- The printed list (99) does not agree with (100): by (99c) the series for (1,3) begins with `q`, so by (100) the one
+  for (2,3) must begin with `-q`, but (99f) prints `-21 q`. The factorisation of `S⁺` gives `-q` for (2,3) and `-21 q` for
+  (3,1). So (99f) and (99g) look interchanged.
+- Fantini and Wheeler (2024) give a proof that such `q`-series are the Stokes matrices, for a family of integrals. The
+  page `prop:fivetwo-stokes-unimodular` credits them for 5₂. The reviewer noted that their worked Stokes matrices are for
+  other members of the family. This note does not depend on it.
+- No statement that the mirror image of 5₂ exchanges 4 and 3 was found in the parts that were read.
+
+In the paper: `thm:fivetwo-stokes-connection` proves that `S⁺` connects the state integral of 5₂ with the one of its
+mirror image. `thm:fivetwo-borel-singularities` gives the Stokes constants of the asymptotic series of these integrals as
+quotients of entries of `S^±`.
 
 ## Derivation
 
@@ -30,12 +43,13 @@ triangular matrix with `c` in the place (1,2).
 
 1. The perturbative series of the mirror image are `Φ(-τ)`, up to constant factors. The Borel plane turns by half a
    turn. So the upper Stokes matrix of the mirror image is the lower one of the knot, and its geometric branch is the
-   conjugate one of the knot. In the order of its own branches it is `P S⁻ P`. This step is analytic. It uses the
-   conjecture of the source that the `q`-series are the Stokes matrices, and the Lean files do not prove it.
+   conjugate one of the knot. A half turn keeps the direction of crossing, so there is no inverse. The variable `q`
+   becomes `1/q`, and the source writes `S⁻` in the inverse variable, so the series `S⁻(q)` appears with the same `q`. In the order of its own branches it is `P S⁻ P`. This step is analytic. It uses that
+   the `q`-series are the Stokes matrices, and the Lean files do not prove it.
 2. Write `S⁺ = U F(4)`. The factor `F(4)` belongs to the positive real axis and `U` to the open upper half plane.
 3. **Theorem (Lean `mirror`).** `P S⁻ P = Uᵀ F(-4)`, to all orders in `q` and over every commutative ring.
 
-So the mirror image replaces `U` by its transpose and 4 by -4. Also `(P U)² = 1` (Lean `reflection`).
+So the mirror image replaces the factor `U` by its transpose and 4 by -4. This is not the transpose of `S⁺`. Also `(P U)² = 1` (Lean `reflection`).
 
 At `q = 0` (Lean `constants`) the constants of the knot are the entries of
 
@@ -45,19 +59,25 @@ C = [[ 0,  4,  3],
      [-3,  3,  0]]
 ```
 
-as in eq. (98), and `C` is antisymmetric. Those of the mirror image are `-C`. Every constant changes its sign. None
-changes its absolute value, and none moves to another pair of branches.
+as in eq. (98), and `C` is antisymmetric. The constants in `P S⁻ P` and `P S⁺ P` are the entries of `-C`. So at `q = 0` every
+constant changes its sign. None changes its absolute value, and none moves to another pair of branches.
+
+Beyond `q = 0` this is not so at a fixed power of `q`. The constant of the mirror image at a singularity is minus the
+constant of the knot at the complex conjugate point. Example, first order in `q`: the constant for (1,3) is 1 for the knot
+and -21 for the mirror image. (By (100) and (101), which the source observed. Checked here at orders 0 and 1 only.)
 
 ## What separates 5₂ from its mirror image
 
-The sign of one constant has no meaning by itself, because the sign of each series `Φ` is a choice. A cyclic product
-does not depend on that choice. At `q = 0`:
+The sign of one constant has no meaning by itself, because the sign of each series `Φ` is a choice. The product
+`S₁₂ S₂₁` does not depend on any normalisation. It is
 
-- `C₁₂ C₂₃ C₃₁ = 4 · (-3) · (-3) = 36` for 5₂, and -36 for the mirror image.
+- `-48 q + …` for `S⁺`, and `-60 q + …` for `P S⁻ P`.
 
-To all orders (Lean `not_diagonal`): over a domain in which 6 is not zero, no factors `d₁, d₂, d₃`, which may be power
-series in `q`, turn the data `(U, 4)` into `(Uᵀ, -4)`, unless `d₁ = d₂ = 0`. The reason is that the data force
-`d₁ = -d₂` and `d₁ (U₁₃ U₃₂ + U₂₃ U₃₁) = 0`, and the series in the bracket begins with `6 q`.
+Hence (Lean `not_diagonal`): over a domain in which 12 is not zero, no diagonal matrix with entries `d₁, d₂, d₃`, which
+may be power series in `q`, turns `S⁺` into `P S⁻ P`, unless `d₁ = 0` or `d₂ = 0`.
+
+At `q = 0` the cyclic product `C₁₂ C₂₃ C₃₁` is `4 · (-3) · (-3) = 36` for 5₂ and -36 for the mirror image. Its sign does not
+depend on the signs of the series. The number 36 depends on the branch of `V(σ₃)` modulo `4π²` that the source uses.
 
 For 4₁, which equals its mirror image, the same rule holds with 3 in the place of 4. There `U₂₁ = -U₁₂`, and the sign
 change of one series turns `(U, 3)` into `(Uᵀ, -3)` (Lean `mirror_is_sign_change`). With two branches there is no
@@ -71,28 +91,34 @@ the odd part under the mirror image has no basis.
 
 Proposed text (not applied, needs the owner's tap):
 
-> **Proposition (the mirror image of 5₂).** *Let `S⁺ = U F(4)`. (1) `P S⁻ P = Uᵀ F(-4)` and `(P U)² = 1`.
-> (2) At `q = 0` the constants form the antisymmetric matrix `C` above, and those of `P S⁻ P` and `P S⁺ P` form `-C`.
-> (3) No change of normalisation of the three series turns `(U, 4)` into `(Uᵀ, -4)`. For 4₁ a change of sign of one series
-> does this.*
+> **Proposition (the mirror image of 5₂).** *Let `P` exchange the first two indices, let `F(c)` be the unit matrix with
+> `c` in the place (1,2), and put `U = S⁺ F(-4)`. (1) `P S⁻ P = Uᵀ F(-4)` and `(P U)² = 1`. (2) At `q = 0` the constants in
+> `S⁺` and `S⁻` form the antisymmetric matrix `C`, and those in `P S⁻ P` and `P S⁺ P` form `-C`. (3) The product of the
+> entries (1,2) and (2,1) is `-48 q + …` for `S⁺` and `-60 q + …` for `P S⁻ P`. So no invertible diagonal matrix `D` over the
+> Laurent series in `q` gives `D S⁺ D⁻¹ = P S⁻ P`. For 4₁ a change of sign of one series does.*
 >
-> Remark. If the `q`-series are the Stokes matrices of the perturbative series, as the source conjectures, then
-> `P S⁻ P` is the upper Stokes matrix of the mirror image. Each constant between different branches then changes its
-> sign and keeps its absolute value. The product `C₁₂ C₂₃ C₃₁` is 36 for 5₂ and -36 for its mirror image.
+> Remark. If the `q`-series are the Stokes matrices of the perturbative series, then `P S⁻ P` is the upper Stokes matrix
+> of the mirror image. At `q = 0` each constant between different branches then changes its sign and keeps its absolute
+> value.
 
-With it: both old propositions go to the Recycle Bin. The pages that use them need new links or sentences:
-`fivetwo-stokes-unimodular` (the sentence on the ordered pair), `fivetwo-three-sevens` (the 7 as a sum over "chirality
-blocks"), `intro-fivetwo-stokes-and-collision-sdp`, `intro-fivetwo-habiro-identities`, `knot-stokes-data-signpost`,
-`phi-q-lepton-mass-tower-intro`.
+With it, both old propositions and their proof pages go to the Recycle Bin. Their labels are also used in
+`fivetwo-stokes-unimodular` (the sentence on the ordered pair), `fivetwo-three-sevens` (title and text: the 7 as a sum over
+"chirality blocks"), `intro-fivetwo-stokes-and-collision-sdp`, `intro-fivetwo-habiro-identities`,
+`knot-stokes-data-signpost`, `phi-q-lepton-mass-tower-intro`, the two chapter manifests and `definition-index.md`.
+
+Lean: `QOU/Nuclear/DTChiralityBarInvolutionLink.lean` takes the exchange (`dt_mirror_swap`) as a hypothesis and calls it
+a fact of the literature. For 5₂ it is not. No instance for a knot is declared, so nothing false is proved, but the
+docstring needs the correction. `ChiralityGradedCount` and the files that import it should be read for the same words.
 
 ## Checks
 
-- An independent computation with exact fractions, orders 0 to 8 in `q`: `(S⁺)ᵀ S⁻ = 1`, `(P U)² = 1` and
+- A computation with exact fractions, apart from Lean (script not kept in the repository), orders 0 to 8 in `q`: `(S⁺)ᵀ S⁻ = 1`, `(P U)² = 1` and
   `P S⁻ P = Uᵀ F(-4)` all hold.
 - Both Lean files compile without `sorry`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+- An independent reviewer derived step 1 from the conventions of the source, repeated the computation through order
+  4, and found the sentence on absolute values too broad. It is corrected above. The argument with `S₁₂ S₂₁` is the reviewer's.
+
 ## Not settled
 
-The identification of the `q`-series with the Stokes matrices of the resummed series stays a conjecture of the source.
-For the first singularities the page `thm:fivetwo-borel-singularities` gives the signs +4 and -4 on the two sides, in
-agreement with the rule.
+Step 1 of the derivation is an argument, not a formal proof.
