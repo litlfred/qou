@@ -151,7 +151,10 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "producer reads no q0: exact Fraction arithmetic at the test point q = 11/10",
   "engine": "python",
+  "computedAt": "2027-01-02T10:23:40.659627+00:00",
   "scriptFile": "bulk_edge_share_probe.py",
-  "scriptHash": "fc069324b70f",
-  "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+  "scriptHash": "128853a2afa8",
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "durationMs": 0
 }

@@ -1,5 +1,4 @@
 {
- "scriptFile": "n43_brane_u1_channels_probe.py",
  "description": "N43 brane U(1) channels: exact sympy, symbolic q; preregistered claims H1-H4",
  "H1": {
   "orbital_generator": "[1, -1]",
@@ -52,5 +51,13 @@
  "all_hold": true,
  "verdict": "The brane U(1)s feed the scalar (Gamma) channel or nothing; the Casimir is trace-channel but C-even and a function of l, not a field. The only corpus U(1) with a vector part is the global phase = strand gl(1) = writhe phase (excluded by F3). Scope (a).",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:50.415853+00:00",
+ "scriptFile": "n43_brane_u1_channels_probe.py",
+ "scriptHash": "e360e9e4a964",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

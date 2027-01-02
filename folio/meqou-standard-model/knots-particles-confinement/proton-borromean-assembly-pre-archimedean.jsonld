@@ -24,6 +24,7 @@
     "papers/meqou-standard-model/blocks/prf-proton-borromean-assembly-pre-archimedean"
   ],
   "cites": [
+    "references/gueritaud2006",
     "references/neumann-zagier1985",
     "references/thurston1978",
     "references/zagier-dilogarithm"

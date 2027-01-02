@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.j
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
-from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped, WitnessBuilder as _WB  # noqa: E402,F401
 set_compute_dps()
 from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
 out = {}
@@ -87,5 +87,5 @@ for l2 in range(0, 9):
             ls = Fraction(J2 * (J2 + 2) - l2 * (l2 + 2) - s2 * (s2 + 2), 8)  # l.s with spins = m/2
             ratio_ok &= (e(J2) - e(l2) - e(s2) == 4 * ls)
 out["twist_ratio_exponent_is_4_l_dot_s"] = ratio_ok; assert ratio_ok
-_awj(os.path.join(H, "framing-grading.witness.json"), q0_stamped(out, "proton"), indent=1, default=str)
+_awj(os.path.join(H, "framing-grading.witness.json"), _WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str))

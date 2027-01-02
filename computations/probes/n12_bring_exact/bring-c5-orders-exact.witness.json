@@ -1,5 +1,4 @@
 {
- "scriptFile": "bring_c5_orders_exact.py",
  "p1": true,
  "p2": true,
  "p3": true,
@@ -47,5 +46,13 @@
  },
  "pass": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:39.326397+00:00",
+ "scriptFile": "bring_c5_orders_exact.py",
+ "scriptHash": "6609500c4587",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

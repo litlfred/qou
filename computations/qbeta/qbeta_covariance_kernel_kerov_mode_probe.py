@@ -88,7 +88,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import math  # float64-ok: only the ln f decomposition shares, which are reported to 3 dp; every dominance verdict is decided on exact Fractions
 import subprocess
@@ -331,7 +331,7 @@ def main() -> int:
     except Exception:
         head = "unknown"
     out = HERE / "qbeta-covariance-kernel-kerov-mode.witness.json"
-    atomic_write_json(out, {
+    atomic_write_json(out, _WB.stamp_staleness_metadata({
         "computation": "qbeta-covariance-kernel-kerov-mode",
         "q0Anchor": "independent", "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal",
         "assertions": a, "allPassed": bool(ok),
@@ -354,7 +354,7 @@ def main() -> int:
         "provenance": {"headSha": head,
                        "producer": "computations/qbeta/qbeta_covariance_kernel_kerov_mode_probe.py",
                        "elapsed_s": f"{time.monotonic() - t0:.3f}"},
-    }, indent=2, ensure_ascii=True)
+    }, script_path=__file__, engine=None, q0_anchor=False), indent=2, ensure_ascii=True)
     print(f"witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

@@ -1287,9 +1287,7 @@
       "witnesses": [
         "computations/h2s-bring-residual-mixing.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1297,9 +1295,7 @@
       "witnesses": [
         "computations/h2s-chiral-residue-bar-antisymmetric.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1307,9 +1303,7 @@
       "witnesses": [
         "computations/h2s-chirality-residue-s3-holonomy.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
