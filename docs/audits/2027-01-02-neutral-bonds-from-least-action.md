@@ -16,8 +16,8 @@ Bean qou-6ldx. Owner's remarks: "It wouldn't be stable in qILP" (14:38:36Z), "Do
 | Question | Answer | Status |
 |---|---|---|
 | Are the two arguments the same? | Only for positive braids, where the number of crossings (the first cost of the q-ILP) is the action. Nucleon cores contain inverse letters, so for them the two are not shown to agree. | proved for positive braids |
-| Does it exclude bonds that are not neutral? | Yes among exchanges that move the same even number of strands. Then a nucleon has at most three bonds. For an odd number one loop of three is left over: its bonds need not be neutral, and a nucleon in it can have four bonds. | Lean for the even case |
-| The circle of seven | at least 14 crossings for 21 strands (the exact minimum is 15, found by the reviewer's enumeration); ten neutral bonds need 10 for 20 | Lean for 14; the ten swaps by hand |
+| Does it exclude bonds that are not neutral? | Yes among exchanges that move the same even number of strands. Then a nucleon has at most three bonds. For an odd number the least cost leaves one loop of three over: its bonds need not be neutral, and a nucleon in it can have four bonds. | Lean for the even case |
+| The circle of seven | at least 14 crossings for 21 strands (the exact minimum is 15, by enumerating all 6^7 exchanges with this flux); ten neutral bonds need 10 for 20 | Lean for 14; the ten swaps by hand |
 | Does q matter for the crossing count? | No. | |
 | With the weight z = q^3/(q^2+1) for each crossing | At a fixed even number of moved strands, swaps weigh most exactly when q^3 < q^2 + 1, q below about 1.4656. With the rank-three weight q^5/(q^4+q^2+1) the edge is q^5 = q^4 + q^2 + 1, about 1.5701. | Lean for the inequalities |
 | When do bonded pairs stop passing the confinement test? | At (q - 1/q)^2 = (sqrt 19 - 3)/2, q about 1.4937; single nucleons last to (q - 1/q)^2 = sqrt 3 - 1, about 1.5155. | nucleons: Lean; pairs: exact for bond words up to length 8, numerical up to 40 |
