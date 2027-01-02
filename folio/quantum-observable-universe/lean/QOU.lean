@@ -19264,6 +19264,7 @@ import QOU.FluidDynamics.TowerPressureEveryItem
 import QOU.MassTheory.DominantBlocksEveryItem
 import QOU.MassTheory.StaircaseShellEveryItem
 import QOU.MassTheory.ClosingArcEnergy
+import QOU.MassTheory.ArcEnergyGenericQ
 
 -- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
 import QOU.StandardModel.SpinOneEmBetaNoGo
