@@ -57,7 +57,6 @@ theorem convergesTo_thetaP_theta (e h : Fin 4 → ℤ) (ε δ : ℤ) {τ : ℂ} 
     · refine ⟨∑ i, (x i).natAbs, Fintype.mem_piFinset.2 fun i => Finset.mem_Icc.2 ?_⟩
       have := Finset.single_le_sum (f := fun i => (x i).natAbs) (fun _ _ => Nat.zero_le _)
         (Finset.mem_univ i)
-      simp only at this
       omega
     · refine .of_norm_bounded (summable_qf e (norm_nonneg _) hz) fun n => ?_
       rw [norm_mul, norm_pow]

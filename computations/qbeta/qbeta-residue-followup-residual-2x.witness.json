@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:09:02.470139+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T14:18:44.870776+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "canonical_factor_reaches_closure",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "qbeta-residue-followup-residual-2x",
   "scriptFile": "qbeta_residue_followup_residual_2x.py",
-  "scriptHash": "b6d33afdfa20",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "a2e3db528a69",
+  "scriptCommitSha": "d23a0a7f05a7679d61f1794ace14a5a3392d3bb8",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -215,5 +215,11 @@
         "muon_tier": "NEAR-1PCT"
       }
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.10997858275138080759166909561076887987449912187357873607281",
+    "muon": "1.10997859564273904668179512938000175270006556102901155697405"
+  },
+  "q0AnchorReason": "evaluates canonical 2x residual basket at proton pin Q_PROTON_50 and cross-anchors hits against muon pin Q_MUON_50"
 }

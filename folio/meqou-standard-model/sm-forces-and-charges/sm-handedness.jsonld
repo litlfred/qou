@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-sm-handedness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-handedness",
+  "kind": "proposition",
+  "title": "Handedness, after Lee, Yang and Wu",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-sm-handedness"
+  ],
+  "cites": [
+    "references/lee-yang-1956",
+    "references/wu1957parity"
+  ],
+  "tags": [
+    "chirality",
+    "weak",
+    "parity",
+    "one-generation",
+    "axioms"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandGrid.handedness",
+  "text": "sm-handedness.md",
+  "provenance": "authored"
+}

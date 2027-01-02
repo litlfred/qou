@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T04:02:05.429858+00:00",
-  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "computedAt": "2027-01-02T14:53:50.511602+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "no registered q0 produces the published 4.23033920 — so it is a transcription error, not a pin difference",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 16,
   "computation": "the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe",
   "scriptFile": "the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
-  "scriptHash": "46a318f15388",
-  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "scriptHash": "0d72c4a225b6",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

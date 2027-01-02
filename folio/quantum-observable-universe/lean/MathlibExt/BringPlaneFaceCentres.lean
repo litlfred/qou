@@ -77,8 +77,13 @@ theorem sum_pow_four_ofCubics (l : Fin 4 → K) :
       12 * (l 0 * l 1 * l 2 * l 3) - 2 * l 0 ^ 3 * l 2 - 2 * l 1 ^ 3 * l 3 + 2 * l 1 * l 2 ^ 3 +
       2 * l 0 * l 3 ^ 3) := by
   have h5 := pow_five hz
+  have h6 : z ^ 6 = z := by linear_combination z * h5
+  have h8 : z ^ 8 = z ^ 3 := by linear_combination z ^ 3 * h5
+  have h9 : z ^ 9 = z ^ 4 := by linear_combination z ^ 4 * h5
+  have h12 : z ^ 12 = z ^ 2 := by linear_combination (z ^ 7 + z ^ 2) * h5
+  have h16 : z ^ 16 = z := by linear_combination (z ^ 11 + z ^ 6 + z) * h5
   simp only [Fin.sum_univ_five, ofCubics]
-  simp
+  simp [h6, h8, h9, h12, h16]
   grind
 
 /-- Bring's equations in the coordinates `l`. -/
@@ -225,7 +230,7 @@ theorem exists_perm_of_sum_pow_four (h : IsUnit (30 : K)) {x : Fin 5 → K} (hx 
   refine ⟨x 0, (ofInjective hinj)⁻¹, hx0, fun k => ?_⟩
   rw [hp ((ofInjective hinj)⁻¹ k)]
   congr 3
-  exact Perm.apply_inv_self (ofInjective hinj) k
+  exact (ofInjective hinj).apply_symm_apply k
 
 end Domain
 
@@ -489,7 +494,7 @@ theorem exists_exponents {x : Fin 5 → K} {a : K} {τ : Perm (Fin 5)} (ha : a �
   refine ⟨a * z ^ ((τ⁻¹ 0 : Fin 5) : ℕ), τ⁻¹.trans (Equiv.subRight (τ⁻¹ 0)),
     mul_ne_zero ha (pow_ne_zero _ hz0), by simp, fun k => ?_⟩
   have e : x k = a * z ^ ((τ⁻¹ k : Fin 5) : ℕ) := by
-    rw [← show τ (τ⁻¹ k) = k from Perm.apply_inv_self τ k, hx, faceCentre]
+    rw [← show τ (τ⁻¹ k) = k from τ.apply_symm_apply k, hx, faceCentre]
     simp
   rw [e, mul_assoc, ← pow_add]
   congr 1

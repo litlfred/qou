@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.NormedSpace.HahnBanach.Extension
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import MathlibExt.MultilinearValues
 import QOU.Transcendental.MathlibExt.SmoothVectors
 

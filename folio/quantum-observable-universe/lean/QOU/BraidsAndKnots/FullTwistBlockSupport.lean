@@ -93,7 +93,7 @@ theorem fullTwist_fixed_iff [Nontrivial R] (q : Rˣ) {d : ℤ → R}
   -- Hoefsmit's scalars already make `q^{2k} − 1` a unit for `k ≠ 0`: it cancels and is not `0`.
   have hgen : ∀ k : ℤ, k ≠ 0 → IsLeftRegular (((q ^ (2 * k) : Rˣ) : R) - 1) := by
     intro k hk
-    exact (isUnit_of_mul_eq_one _ _ (hd k hk)).isRegular.left
+    exact (IsUnit.of_mul_eq_one (a := _) _ (hd k hk)).isRegular.left
   have hne : ∀ k : ℤ, k ≠ 0 → ((q ^ (2 * k) : Rˣ) : R) ≠ 1 := by
     intro k hk h1
     have := hd k hk
@@ -142,5 +142,19 @@ theorem twoStrand_fixed_eq_zero (h : R) (σ Φ : A) (hquad : σ * σ = h • σ 
     _ = 0 := by rw [mul_assoc, h2, mul_zero]
 
 end TwoStrands
+
+/-- **Complete package for `prop:full-twist-block-support`** (`qou-96s3`): unites the `n`-strand
+seminormal block-support equivalence `Δ_n² Φ = Φ ↔ ∀ i, κ(sh i) ≠ 0 → Φ i = 0`
+(`fullTwist_fixed_iff`, requiring `[Nontrivial R]` and Hoefsmit's denominators) with the
+hypothesis-free two-strand vanishing theorem `σ² Φ₂ = Φ₂ → Φ₂ = 0` over any `[CommRing R]`
+whenever `σ² = h σ + 1` and `h` cancels (`twoStrand_fixed_eq_zero`). -/
+theorem fullTwist_block_support_complete :
+    (∀ [Nontrivial R] {ι : Type*} (sh : ι → YoungDiagram) (n : ℕ) (q : Rˣ) {d : ℤ → R}
+      (hd : ∀ x : ℤ, x ≠ 0 → (qpow2 q x - 1) * d x = 1) (Φ : ∀ i, SYT (sh i) n → R),
+      fullTwistBlocks sh n q hd Φ = Φ ↔ ∀ i, kappa (sh i) ≠ 0 → Φ i = 0) ∧
+    (∀ {A : Type*} [Ring A] [Algebra R A] (h : R) (σ Φ₂ : A),
+      σ * σ = h • σ + 1 → (∀ x : A, h • x = 0 → x = 0) → σ * σ * Φ₂ = Φ₂ → Φ₂ = 0) :=
+  ⟨fun [_] {_} sh n q {_} hd Φ => fullTwist_fixed_iff sh n q hd Φ,
+    fun h σ Φ₂ hquad hcancel hfix => twoStrand_fixed_eq_zero h σ Φ₂ hquad hcancel hfix⟩
 
 end QOU.BraidKnot.FullTwistBlockSupport

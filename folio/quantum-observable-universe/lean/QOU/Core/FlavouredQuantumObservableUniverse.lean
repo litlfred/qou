@@ -6,7 +6,7 @@ import QOU.StandardModel.OctonionColourTripletComplexType
 # QOU.Core.FlavouredQuantumObservableUniverse — the flavour fundamental `W` as an axiom datum
 
 **Owner ruling 2026-11-27** (bean `qou-j3w6`, option A; supersedes owner decision 4d of
-2026-10-10): keep condition (iii) of `def:quantum-observable-universe` as it is
+2026-10-10): keep axiom W2 of `def:quantum-observable-universe` as it is
 (`Λ²V ≅ 𝟙`, so the fibre has `N = 2`) and add a **second fundamental object** `W` with
 `Λ³W ≅ 𝟙`.
 
@@ -18,7 +18,7 @@ as "derived from QOU".
 
 ## The fields
 
-`W` comes with the same three pieces of data that condition (iii) attaches to `V`, one
+`W` comes with the same three pieces of data that axiom W2 attaches to `V`, one
 degree up, plus the property that the eightfold way actually needs:
 
 * `exteriorCube`, a quotient `π₃ : (W ⊗ W) ⊗ W ↠ Λ³W` (same convention as
@@ -84,7 +84,7 @@ structure FlavouredQuantumObservableUniverse (R : Type*) [CommRing R]
   exteriorCubeProj : ((flavourObj ⊗ flavourObj) ⊗ flavourObj) ⟶ exteriorCube
   /-- `Λ³W` is a quotient of `W^{⊗3}`.  No braiding eigenvalue condition, as for `Λ²V`. -/
   exteriorCube_epi : Epi exteriorCubeProj
-  /-- **Flavour volume constraint**: `Λ³W ≅ 𝟙` (iso reading, as condition (iii) for `V`). -/
+  /-- **Flavour volume constraint**: `Λ³W ≅ 𝟙` (iso reading, as axiom W2 for `V`). -/
   flavourVolumeIso : exteriorCube ≅ (𝟙_ C)
   /-- **`W` is not self-dual**: every morphism `𝟙 → W ⊗ W` is equal to every other, i.e.
   `Hom(𝟙, W ⊗ W) = 0` in the linear category.  Excludes `Sym²V` and every other object of

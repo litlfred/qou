@@ -32,5 +32,13 @@
   "c_series_in_1_over_m": "-epsilon**2*f*t**2/4 + epsilon*f*k*t**2*x**2/4 + epsilon*f*k*t**2*y**2/4 + epsilon*f*k*t**2*z**2/4 + epsilon*f*t/2 - f*k**2*t**2*x**4/16 - f*k**2*t**2*x**2*y**2/8 - f*k**2*t**2*x**2*z**2/8 - f*k**2*t**2*y**4/16 - f*k**2*t**2*y**2*z**2/8 - f*k**2*t**2*z**4/16 - f*k*t*x**2/4 - f*k*t*y**2/4 - f*k*t*z**2/4 - f + k*t**2/4"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy Dirac/Thomas-half algebra; never reads q0"
+ "q0AnchorReason": "exact sympy Dirac/Thomas-half algebra; never reads q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:48:18.233398+00:00",
+ "scriptFile": "thomas_half_probe.py",
+ "scriptHash": "2f6f9e9de4d5",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

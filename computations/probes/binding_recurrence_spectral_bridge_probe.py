@@ -180,21 +180,21 @@ def main():
     # #2764 + docs/audits/2026-06-25-spectral-bridge-tautology-recurrence-vs-lw.md.
     ratio_residual = ratios[-1] - lam_p
     wb.add_assertion("ratio_convergence", computed=mp.nstr(ratio_residual, 12), expected="0",
-                     tolerance=1e-4,
+                     tolerance=1e-4,  # float64-ok: WitnessBuilder JSON numeric tolerance
                      source="ITERATED seq ratio tail − λ₊ (tautological; seq built by iterating x²−τx+1)")
     # |lam_p*lam_m - 1| against 0. The old form was unreachable twice over:
     # mp.nstr(x, 12) caps the comparison at 12 significant digits, and the
     # float64 verdict cancels two order-1 values at ~2.2e-16. 1e-11 is what
     # 12 digits on a value of order 1 supports.
     wb.add_assertion("det_one", computed=mp.nstr(abs(lam_p * lam_m - 1), 12),
-                     expected="0", tolerance=1e-11,
+                     expected="0", tolerance=1e-11,  # float64-ok: WitnessBuilder JSON numeric tolerance
                      source="lam_+ * lam_- = det = 1 for the recurrence matrix")
     # extensive-growth flag as a checkable boolean (1.0 ⟺ λ₊>1).
     wb.add_assertion("dominant_root_extensive", computed=("1" if lam_p > 1 else "0"),
                      expected="1", tolerance=0.0, source="λ₊ > 1 ⟺ τ > 2 (τ=2.6424)")
     # PHYSICAL-vs-iterated — the honest comparison (the point of the PR #2752 calibration).
     wb.add_assertion("lw_reproduces_anchors", computed=mp.nstr(anchor_resid, 4), expected="0",
-                     tolerance=1e-25,
+                     tolerance=1e-25,  # float64-ok: WitnessBuilder JSON numeric tolerance
                      source="q-hook lw(1,2,3) vs closed-form anchors a₂,a₃,a₄ (seed agreement)")
     wb.add_assertion("physical_diverges_from_iterated",
                      computed=("1" if max_div > mp.mpf("0.1") else "0"), expected="1", tolerance=0.0,
@@ -203,7 +203,7 @@ def main():
                      computed=("1" if phys_ratios[-1] > lam_p else "0"), expected="1", tolerance=0.0,
                      source=f"physical lw ratio tail {mp.nstr(phys_ratios[-1],5)} > λ₊ {mp.nstr(lam_p,5)}")
     wb.add_assertion("lw_classical_matches_2764", computed=mp.nstr(classical_resid, 4), expected="0",
-                     tolerance=1e-25,
+                     tolerance=1e-25,  # float64-ok: WitnessBuilder JSON numeric tolerance
                      source="lw(c,q→1) = (1,4/3,5/2,26/5) = #2764 Lever1Depth2Exclusion classical weights")
     wb.add_caveat("τ>2 ⟹ λ₊>1 is the extensive-growth condition; τ(q₀)=2.6424 satisfies it; the "
                   "|χ| saturation sits at the degenerate τ=2 (λ=1) boundary. SCOPE (PR #2752): "

@@ -59,7 +59,7 @@ theorem hasSum_exp_mul_exp (a b : ℝ) :
   have hs := summable_mul_of_summable_norm (hn a) (hn b)
   have he : ∀ x : ℝ, Real.exp x = ∑' n : ℕ, x ^ n / (n ! : ℝ) := fun x => by
     rw [Real.exp_eq_exp_ℝ]
-    exact (NormedSpace.expSeries_div_hasSum_exp ℝ x).tsum_eq.symm
+    exact (NormedSpace.expSeries_div_hasSum_exp x).tsum_eq.symm
   rw [he a, he b, tsum_mul_tsum_of_summable_norm (hn a) (hn b)]
   exact hs.hasSum
 

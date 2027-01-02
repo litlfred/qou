@@ -106,7 +106,7 @@ theorem cupCap_sq :
 /-- `(p⁴ - 1)²` and `δ² - 4` differ by a unit when `δ = -(p² + p'²)` and `p p' = 1`. -/
 theorem sub_mem_iff {δ p p' : R} (hp : p * p' = 1) (hδ : δ = -(p ^ 2 + p' ^ 2)) :
     p ^ 4 - 1 ∈ nonZeroDivisors R ↔ δ ^ 2 - 4 ∈ nonZeroDivisors R := by
-  have hu : IsUnit (p ^ 4) := (isUnit_of_mul_eq_one p p' hp).pow 4
+  have hu : IsUnit (p ^ 4) := (IsUnit.of_mul_eq_one (a := p) p' hp).pow 4
   have h : p ^ 4 * (δ ^ 2 - 4) = (p ^ 4 - 1) * (p ^ 4 - 1) := by
     rw [hδ]
     linear_combination (2 * p ^ 4 * (p * p' + 1) + ((p * p') ^ 3 + (p * p') ^ 2 + p * p' + 1)) * hp
@@ -126,7 +126,7 @@ theorem heckeCrossing_iff_loopScalar (hχ : Q.TwoStrandChiral) {n : ℕ}
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   haveI := Q.nontrivial_of_chiral hχ
   obtain rfl := Q.fibreRank_eq_two_of_chiral hχ b
   set E := (Q.exteriorSquareProj ≫ Q.volumeIso.hom) ≫ Q.coform with hE

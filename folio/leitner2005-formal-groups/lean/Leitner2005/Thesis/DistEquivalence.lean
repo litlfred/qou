@@ -252,8 +252,7 @@ lemma commutator_eq (hG : Integrates S G H) {η ζ : ι × ℕ} (h : ζ.1 < η.1
   rw [piGen_eq_of_gt h] at hr
   have hr' := congrArg e hr
   rw [map_sub, map_mul, map_mul, he, he] at hr'
-  rw [hr']
-  exact eval_q he _
+  exact hr'.trans (eval_q he _)
 
 variable {σ : ι → κ} {f : κ → MvPowerSeries ι R}
 
@@ -274,6 +273,7 @@ lemma eval_piTilde (hG' : Integrates S' G' H') {e : (S'.data H').PresentedAlg �
   rw [show S'.q H' _ = _ from qmk_piTilde (S'.data H') hle (Ft_letter_mem p hG'.1 hf η)
     (Ft_letter_mem p hG'.1 hf ζ), map_sub, map_mul, map_mul, eval_q he, eval_q he,
     evalMA_Ft p hG'.1 hf, evalMA_Ft p hG'.1 hf, evalMA_letter, evalMA_letter]
+  rfl
 
 /-- **Morphisms of SPL1 are the restrictions of morphisms of FGL1.** If `G` and `G'` integrate the
 brackets `S` and `S'`, a family `F_i : H_i → H'_{σ i}` with `σ` strictly increasing is
@@ -323,7 +323,8 @@ theorem skewPoisson_iff_exists (hG : Integrates S G H) (hG' : Integrates S' G' H
           ((hc' _ _).trans (conv_eq_and_mem hgeo' hζ hη).1.symm)
       · have h1 := congrArg e' (hP η ζ)
         rw [eval_piTilde hG' he' hf hσ h, eval_q he', evalMA_Ft p hgeo' hf] at h1
-        rw [← h1, add_sub_cancel]
+        rw [← h1]
+        exact (add_sub_cancel _ _).symm
     let Ψ : DistConvAlg G →ₐ[R] DistConvAlg G' :=
       ((S.data H).evalQuot g hpow hcomm).comp e.symm.toAlgHom
     have hΨ : ∀ z, Ψ (DistPresentationData.evalMA R (gen G p) z) =
@@ -350,6 +351,7 @@ theorem skewPoisson_iff_exists (hG : Integrates S G H) (hG' : Integrates S' G' H
       change g η * g ζ - g ζ * g η = DistPresentationData.evalMA R g _
       rw [show g = fun x => pushAlgHom hF.hom (gen G p x) from funext hx, ← evalMA_comp,
         ← commutator_eq hG h, map_sub, map_mul, map_mul]
+      rfl
 
 include p hp in
 /-- A homomorphism of groups in 1-geometric coordinates is determined by its restrictions to the

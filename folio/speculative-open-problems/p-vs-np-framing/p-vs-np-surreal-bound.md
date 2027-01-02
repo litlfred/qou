@@ -1,4 +1,4 @@
-**Heuristic surreal comparison (not a complexity lower bound).** Writing the heuristic of [the Reeb--surreal conjecture](#conj:p-vs-np-qou) in Conway $\omega$-order notation \cite{conway1976}, for any standard-real $\delta_n > 0$,
+**Heuristic surreal comparison (not a complexity lower bound).** Consider the heuristic that a classical simulation cost $2^n \delta_n^2 \Omega_q$, with Reeb period $\Omega_q \asymp \varepsilon^{-1}$, exceeds a dissipation budget $2^n \Delta_q \asymp 2^n \varepsilon^3$. Written in Conway $\omega$-order notation \cite{conway1976}, for any standard-real $\delta_n > 0$, it reads
 
 $$
 2^n \cdot \delta_n^2 \cdot \varepsilon^{-1} > 2^n \cdot \varepsilon^3 \qquad \text{in } \mathbb{R}(\varepsilon) \subset \mathbf{No},

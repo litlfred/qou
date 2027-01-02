@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord`.
 
 Archimedean step: T2 `hasDerivAt_flow`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/
 
 set_option autoImplicit false
@@ -32,7 +32,7 @@ lemma hasDerivAt_flow (a : Fin 3) (x : H3) :
   fin_cases a <;> simp [mul_z, mul_t, flow]
   · exact ⟨by simpa using hid.add_const x.z.re, hasDerivAt_const _ _, hasDerivAt_const _ _⟩
   · exact ⟨hasDerivAt_const _ _, by simpa using hid.add_const x.z.im, hasDerivAt_const _ _⟩
-  · exact ⟨by simpa using he.mul_const x.z.re, by simpa using he.mul_const x.z.im, by simpa using he.mul_const x.t⟩
+  · exact ⟨(by first | exact he.mul_const x.z.re | simpa [Real.exp] using he.mul_const x.z.re | convert he.mul_const x.z.re using 1), (by first | exact he.mul_const x.z.im | simpa [Real.exp] using he.mul_const x.z.im | convert he.mul_const x.z.im using 1), (by first | exact he.mul_const x.t | simpa [Real.exp] using he.mul_const x.t | convert he.mul_const x.t using 1)⟩
 
 end H3
 

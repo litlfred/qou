@@ -31,7 +31,7 @@ theorem norm_coeff_le_of_circle {a : ℕ → ℂ}
       r_pos := by exact_mod_cast hρ
       hasSum := fun {y} hy => by
         have hy' : ‖y‖ ≤ ρ := by
-          have := EMetric.mem_ball.1 hy
+          have := Metric.mem_eball.1 hy
           rw [edist_zero_right, ← ofReal_norm_eq_enorm, ENNReal.ofReal_lt_coe_iff (norm_nonneg _)]
               at this
           exact this.le
@@ -42,7 +42,7 @@ theorem norm_coeff_le_of_circle {a : ℕ → ℂ}
             hs.hasSum }
   have hd : DifferentiableOn ℂ (fun q : ℂ => ∑' n : ℕ, a n * q ^ n) (Metric.closedBall 0 R) := by
     refine hp.differentiableOn.mono fun x hx => ?_
-    rw [EMetric.mem_ball, edist_zero_right, ← ofReal_norm_eq_enorm,
+    rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm_eq_enorm,
       ENNReal.ofReal_lt_coe_iff (norm_nonneg _)]
     exact (mem_closedBall_zero_iff.1 hx).trans_lt h1
   have hc := (hd.hasFPowerSeriesOnBall (by exact_mod_cast hR)).hasFPowerSeriesAt

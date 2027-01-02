@@ -18,6 +18,9 @@ Strict precision, anti-fit, and varying-q(x) discipline (`NO FITTING, EXCEPT CAL
     `0` numerical quadratures, `0` numerical root-finders, `0` ODE solvers).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -57,7 +60,7 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 # Strictly isolated empirical comparison-boundary table (NEVER enters any model formula)
 COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_mw_gev": "80.3692",
-    "pdg2024_mz_gev": "91.1876",
+    "pdg2024_mz_gev": _NI.str("M_Z_GEV_PDG2024"),
     "pdg2024_kl_to_mue_patisalam_lower_bound_gev": "1000000",
     "superk_proton_to_ep_pi0_su5_lower_bound_gev": "16000000000000000",
 }

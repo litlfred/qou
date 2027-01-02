@@ -271,7 +271,7 @@ theorem slides (hm : 1 < m) (hn : 1 < n) :
     c5 := H.e_comm _ (by omega) (by omega)
     c6 := H.e_comms _ (by omega) (by omega) (by omega)
     right := h2
-    left := by simpa only [mul_assoc] using h3 }
+    left := by simpa only [gi, mul_assoc] using h3 }
 
 /-- `c p' c` for `c = p s⁻¹ x s p⁻¹`. -/
 theorem conj_g_conj {A : Type*} [Ring A] [Algebra R A] {p P p' P' s S x : A} {c : R} (Pp : P * p = 1)
@@ -404,7 +404,7 @@ theorem e_mul_ctr_one (hm : 0 < m) (hn : 0 < n) :
   rw [show m + 1 - 2 = m - 1 by omega] at h2 h3
   rw [ctr_one]
   refine e_mul_conj (g_mul_gi t r _ _ (by omega)) (gs_mul_gsi t r _ _ (by omega)) (gsi_mul_gs t r _ _ (by omega))
-    (H.mixed _ _ (by omega) (by omega)) h2 (by simpa only [mul_assoc] using h3) (e_g_gsi_e hm hn) ?_
+    (H.mixed _ _ (by omega) (by omega)) h2 (by simpa only [gi, mul_assoc] using h3) (e_g_gsi_e hm hn) ?_
   rw [mul_assoc _ (gs _ _ _ _ _), ← (gi_gs_comm (by omega) (by omega)).eq, ← mul_assoc]
 
 /-- **`e` commutes with the image.** -/

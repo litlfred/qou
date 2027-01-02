@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-categorical-reeb-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-reeb-unique",
+  "kind": "proof",
+  "title": "Proof of the criterion for uniqueness of the normalised one-form",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-categorical-reeb-unique"
+  ],
+  "text": "categorical-reeb-unique-proof.md",
+  "provenance": "authored"
+}

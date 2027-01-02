@@ -196,6 +196,8 @@ def main() -> int:
         },
     }
 
+    payload["q0Anchor"] = "independent"
+    payload["q0AnchorReason"] = "exact symbolic over Q(u) and Q(q); reads no q0"
     out = WitnessBuilder.wrap_legacy(
         "spectrahedral-phase-collapse-frame-probe", payload,
         script_path=__file__, engine="python+sympy(exact over Q(u), Q(q))",
@@ -205,7 +207,7 @@ def main() -> int:
     print()
     print("Convention C  (z = u/(u^2+1), u = sqrt q) -- the frame the block uses")
     print(f"  det G_C(u) = {sp.factor(det_C)}")
-    print(f"  positive real zeros: {[float(r) for r in pos_zeros]}")
+    print(f"  positive real zeros: {[str(sp.N(r, 10)) for r in pos_zeros]}")
     print("    u = 0.68232780  = 1/psi   (supergolden, multiplicity 5)")
     print("    u = 1.00000000  = q = 1   (classical limit, multiplicity 1)  <- not in the block")
     print()

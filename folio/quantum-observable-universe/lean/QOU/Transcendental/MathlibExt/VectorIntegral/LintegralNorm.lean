@@ -30,7 +30,8 @@ theorem lintegral_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [N
   have h₃ := (μ.measurePreserving_homeomorphUnitSphereProd).lintegral_comp
     (f := fun p => G p.2) (h₂.comp measurable_snd)
   rw [h₁]
-  refine h₃.trans ?_
+  refine (Eq.trans ?_ h₃).trans ?_
+  · congr 1; funext x; simp [homeomorphUnitSphereProd]
   refine (lintegral_prod _ (h₂.comp measurable_snd).aemeasurable).trans ?_
   change ∫⁻ _, ∫⁻ s, G s ∂(volumeIoiPow _) ∂_ = _
   rw [lintegral_const, mul_comm]

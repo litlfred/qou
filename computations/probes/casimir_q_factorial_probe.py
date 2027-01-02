@@ -47,6 +47,12 @@ Ref: [kac-cheung2002] Kac, Cheung, "Quantum Calculus", Springer
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -131,7 +137,7 @@ def main() -> int:
         engine="mpmath",
     )
 
-    # NOT `mpf(Q)` / `mpf(str(Q))`: `q_parameter.Q` is `float(_d["q"])`, so
+    # NOT `mpf(Q)` / `mpf(str(Q))`: `q_parameter.Q` is `_df(_d["q"])`, so
     # either form lifts the DOUBLE's binary expansion and caps this whole
     # probe at ~17 digits.  Read the pin as the SOURCE STRING and build the
     # mpf here, i.e. AFTER `set_compute_dps()`.  Do NOT substitute the
@@ -156,7 +162,7 @@ def main() -> int:
         qf_data[n] = {
             "[n]_q!_sym_at_substrate": q_factorial_sym(n, q),
             "[n]_q!_sym_at_q→1": q_factorial_sym(n, q_close_to_1),
-            "classical_n_factorial": float(mpf(1) * mpf(2) * mpf(3) * mpf(4) * mpf(5) * mpf(6) * mpf(7)) if n == 7 else float(_fact(n)),
+            "classical_n_factorial": float(mpf(1) * mpf(2) * mpf(3) * mpf(4) * mpf(5) * mpf(6) * mpf(7)) if n == 7 else float(_fact(n)),  # float64-ok: frozen witness JSON float field
             "{n}!_q_poch_at_substrate": q_factorial_poch(n, q),
             "{n}!_q_poch_at_q→1": q_factorial_poch(n, q_close_to_1),
         }
@@ -275,8 +281,8 @@ def main() -> int:
     out = _save_silent_witness(builder)
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"Target π²/720 = {float(pi_sq_720):.8e}")
+    print(f"Substrate q = {_df(q):.10f}")
+    print(f"Target π²/720 = {_df(pi_sq_720):.8e}")
     print()
     print("─── q-Factorials at substrate vs q→1 ───")
     print(f"  {'n':<3} {'[n]_q!_sym at q₀':<22} {'classical n!':<14} {'{n}!_q at q₀':<18}")

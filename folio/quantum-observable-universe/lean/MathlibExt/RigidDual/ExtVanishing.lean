@@ -40,7 +40,7 @@ theorem omega_extends_of_split {K F : Type*} [AddCommGroup K] [Module R K] [Modu
 /-- Finitely supported functions to a projective module are a projective module. -/
 theorem finsupp_projective {P : Type*} [AddCommGroup P] [Module R P] [Module.Projective R P] (ι : Type*) :
     Module.Projective R (ι →₀ P) := by
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective R P))
+  obtain ⟨s, hs⟩ := Module.projective_def'.1 ‹Module.Projective R P›
   exact Module.Projective.of_split (M := ι →₀ P →₀ R) (Finsupp.mapRange.linearMap s)
     (Finsupp.mapRange.linearMap (Finsupp.linearCombination R id)) (by
       rw [← Finsupp.mapRange.linearMap_comp, hs, Finsupp.mapRange.linearMap_id])
@@ -56,8 +56,9 @@ theorem ext_omega_eq_zero [Module.Projective R A] (i : ℕ) : ∀ (M : Type u) [
     intro M _ _ _ _ _ x
     let π : (M →₀ A) →ₗ[A] M := Finsupp.linearCombination A id
     have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective A M
-    let S : ShortComplex (ModuleCat.{u} A) := ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker π).subtype)
-      (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
+    let S : ShortComplex (ModuleCat.{u} A) := ShortComplex.mk
+      (X₁ := ModuleCat.of A (LinearMap.ker π)) (X₂ := ModuleCat.of A (M →₀ A)) (X₃ := ModuleCat.of A M)
+      (ModuleCat.ofHom (LinearMap.ker π).subtype) (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
     have hS : S.ShortExact :=
       { exact := (ShortComplex.moduleCat_exact_iff S).2 fun y hy => ⟨⟨y, hy⟩, rfl⟩
         mono_f := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective

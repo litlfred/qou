@@ -2,7 +2,7 @@
 """Probe — `prop:markov-trace-ratio-exact` (I1: proved-in-Lean, no probe).
 
 Claim (content block
-`folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md`,
+`folio/meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact.md`,
 Lean `qou:QOU.BraidsKnots.markov_trace_ratio_exact`):
 
 For braids β₁, β₂ ∈ B_n on a FIXED strand count n, with the Jones
@@ -191,7 +191,7 @@ def _main() -> int:
             f"J_i/J_j == tr_M_i/tr_M_j for all pairs at n={n} (q0, <=1e-25)",
             computed=mp.nstr(worst, 6),
             expected="0",
-            tolerance=float(TOL),
+            tolerance="1e-25",
             source=f"markov_trace_canonical, {len(pair_resids)} ordered pairs",
         )
 

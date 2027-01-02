@@ -7,8 +7,8 @@ export default remark({
   tags: ["exposition", "yekutieli", "logarithmic-integral", "stokes", "holonomy"],
   uses: [
     "conj:explicit-formula",
-    "quantum-observable-universe:rem:yekutieli-stokes",
-    "quantum-observable-universe:prop:yekutieli-lifting",
+    "meqou-foundations:rem:yekutieli-stokes",
+    "meqou-foundations:prop:yekutieli-lifting",
   ],
   cites: [
     "yekutieli2015",

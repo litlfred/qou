@@ -106,7 +106,7 @@ theorem prod_pow_le_exp (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     (∏ h, (G h) ^ (n h - i h)) ≤ Real.exp (-(K * ((μ : ℝ) - (ν : ℝ)))) := by
   have step1 : (∏ h, (G h) ^ (n h - i h))
       ≤ ∏ h, (Real.exp (-(T h))) ^ (n h - i h) :=
-    Finset.prod_le_prod (fun h _ => pow_nonneg (hG0 h) _)
+    Finset.prod_le_prod₀ (fun h _ => pow_nonneg (hG0 h) _)
       (fun h _ => pow_le_pow_left₀ (hG0 h) (hGT h) _)
   have step2 : (∏ h, (Real.exp (-(T h))) ^ (n h - i h))
       = Real.exp (∑ h, ((n h - i h : ℕ) : ℝ) * (-(T h))) := by
@@ -147,10 +147,10 @@ theorem abs_coeff_translate_add_le_exp (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 
     {K : ℝ} (hK0 : 0 ≤ K) (hT : ∀ h, K ≤ T h * (r h : ℝ))
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     {P : MvPolynomial (Fin m) ℝ} (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, |coeff k P| ≤ H)
+    {H : ℝ} (hH : ∀ k, |P.coeff k| ≤ H)
     {μ ν : ℚ} (hidx : ((μ : ℚ) : WithTop ℚ) ≤ index r α P)
     (i : Fin m →₀ ℕ) (hi : idxWeight r i ≤ ν) :
-    |coeff i (translate (fun j => α j + γ j) P)|
+    |(translate (fun j => α j + γ j) P).coeff i|
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
             * ((2 : ℝ) ^ (∑ h, r h) * Real.exp (-(K * ((μ : ℝ) - (ν : ℝ)))))) := by
@@ -176,20 +176,20 @@ variable {m : ℕ}
 
 /-- The `ℤ → ℚ → ℝ` transfer for a translated coefficient at a rational point. -/
 theorem coeff_translate_cast (β : Fin m → ℚ) (P : MvPolynomial (Fin m) ℤ) (i : Fin m →₀ ℕ) :
-    ((coeff i (translate β (map (Int.castRingHom ℚ) P)) : ℚ) : ℝ)
-      = coeff i (translate (fun h => ((β h : ℚ) : ℝ)) (map (Int.castRingHom ℝ) P)) := by
+    (((translate β (map (Int.castRingHom ℚ) P)).coeff i : ℚ) : ℝ)
+      = (translate (fun h => ((β h : ℚ) : ℝ)) (map (Int.castRingHom ℝ) P)).coeff i := by
   have hmap : map (Rat.castHom ℝ) (map (Int.castRingHom ℚ) P) = map (Int.castRingHom ℝ) P := by
     rw [map_map]
     congr 1
-  calc ((coeff i (translate β (map (Int.castRingHom ℚ) P)) : ℚ) : ℝ)
-      = coeff i (map (Rat.castHom ℝ) (translate β (map (Int.castRingHom ℚ) P))) := by
+  calc (((translate β (map (Int.castRingHom ℚ) P)).coeff i : ℚ) : ℝ)
+      = (map (Rat.castHom ℝ) (translate β (map (Int.castRingHom ℚ) P))).coeff i := by
         rw [coeff_map]
         rfl
-    _ = coeff i (translate (fun h => ((β h : ℚ) : ℝ))
-          (map (Rat.castHom ℝ) (map (Int.castRingHom ℚ) P))) := by
+    _ = (translate (fun h => ((β h : ℚ) : ℝ))
+          (map (Rat.castHom ℝ) (map (Int.castRingHom ℚ) P))).coeff i := by
         rw [map_translate]
         rfl
-    _ = coeff i (translate (fun h => ((β h : ℚ) : ℝ)) (map (Int.castRingHom ℝ) P)) := by
+    _ = (translate (fun h => ((β h : ℚ) : ℝ)) (map (Int.castRingHom ℝ) P)).coeff i := by
         rw [hmap]
 
 /-- **Step 2, closed modulo one numeric inequality.**  The index of `P` at the rational point is at
@@ -206,7 +206,7 @@ theorem le_index_rational_of_taylor (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     {K : ℝ} (hK0 : 0 ≤ K) (hT : ∀ h, K ≤ T h * (r h : ℝ))
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     (P : MvPolynomial (Fin m) ℤ) (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, |((coeff k P : ℤ) : ℝ)| ≤ H)
+    {H : ℝ} (hH : ∀ k, |((P.coeff k : ℤ) : ℝ)| ≤ H)
     {μ ν : ℚ} (hidx : ((μ : ℚ) : WithTop ℚ) ≤ index r α (map (Int.castRingHom ℝ) P))
     (hfinal : ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
@@ -216,7 +216,7 @@ theorem le_index_rational_of_taylor (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
       ≤ index r (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P) := by
   have hdegR : ∀ h, degreeOf h (map (Int.castRingHom ℝ) P) ≤ r h :=
     fun h => le_trans (degreeOf_map_le _ _ P) (hdeg h)
-  have hHR : ∀ k, |coeff k (map (Int.castRingHom ℝ) P)| ≤ H := by
+  have hHR : ∀ k, |(map (Int.castRingHom ℝ) P).coeff k| ≤ H := by
     intro k
     rw [coeff_map]
     exact hH k
@@ -229,8 +229,8 @@ theorem le_index_rational_of_taylor (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     funext j
     ring
   rw [hsum] at hbound
-  have hR : |((coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ))
-      (map (Int.castRingHom ℚ) P)) : ℚ) : ℝ)| < 1 / (∏ h, (qd h : ℝ) ^ (r h)) := by
+  have hR : |(((translate (fun h => (pn h : ℚ) / (qd h : ℚ))
+      (map (Int.castRingHom ℚ) P)).coeff i : ℚ) : ℝ)| < 1 / (∏ h, (qd h : ℝ) ^ (r h)) := by
     rw [coeff_translate_cast]
     exact lt_of_le_of_lt hbound hfinal
   have hcast : ((1 / (∏ h, (qd h : ℚ) ^ (r h)) : ℚ) : ℝ) = 1 / (∏ h, (qd h : ℝ) ^ (r h)) := by

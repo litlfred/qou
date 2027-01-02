@@ -31,7 +31,8 @@ theorem mem_sphere_of_tangent {R : E → E} (hR : ∀ p, Tangent p (R p)) {φ : 
       have hr := reCLM.hasFDerivAt.comp_hasDerivAt s hu
       have hi := imCLM.hasFDerivAt.comp_hasDerivAt s hu
       convert (hr.mul hr).add (hi.mul hi) using 1
-      · simp only [mul_re, conj_re, conj_im, reCLM_apply, imCLM_apply, Function.comp]; ring
+      all_goals (try funext x) <;> (try simp only [mul_re, conj_re, conj_im, reCLM_apply, imCLM_apply,
+        Function.comp_apply, Pi.add_apply, Pi.mul_apply, normSq_apply]) <;> ring
     convert (k h1).add (k h2) using 1
     have := hR (φ s)
     unfold Tangent at this

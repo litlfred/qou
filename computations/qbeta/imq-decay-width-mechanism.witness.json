@@ -1,6 +1,6 @@
 {
   "description": "conj:im-q-physical-role candidate (iii) presupposes a width comes from Im(E) of a non-Hermitian eigenvalue. The framework's one canonical decay observable, D_beta, IS CAL-2 and comes from hbar/Q_beta with Q_beta real at real q_0 -- a width from the RECIPROCAL of a real energy. On a real spectrum the Im(E) mechanism gives exactly zero while the reciprocal one does not, so they are independent mechanisms and the framework uses the one that needs no Im(q). Scope (a): this relocates (iii)'s burden, it does not exclude Im(q) from encoding a width.",
-  "engine": "sympy (exact) + mpmath 50 dps; no float64",
+  "engine": "mpmath",
   "q0Anchor": "proton",
   "q0AnchorReason": "AGENTS.md 2026-08-07 owner directive: proton is the default for all new compute; neither a proton-vs-muon comparison nor an ideal-CAL statement",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
@@ -47,8 +47,11 @@
     }
   ],
   "allPassed": true,
-  "computedAt": "2026-12-23T06:42:11.403321+00:00",
   "scriptFile": "imq_decay_width_mechanism_probe.py",
-  "scriptHash": "f02c94c8b80c",
-  "commitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9"
+  "scriptHash": "0f676d48af15",
+  "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "computedAt": "2027-01-02T12:20:26.789674+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

@@ -136,7 +136,8 @@ theorem toGroupAlgebra_incl (n : ℕ) (x : Hecke R 1 1 n) :
 
 /-- `∑ c_π π ↦ ∑ c_π z ^ cost π`. -/
 noncomputable def costForm (z : R) (n : ℕ) : MonoidAlgebra R (Perm (Fin n)) →ₗ[R] R :=
-  Finsupp.linearCombination R fun π => z ^ cost π
+  (Finsupp.linearCombination R fun π => z ^ cost π) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem costForm_of (z : R) (n : ℕ) (π : Perm (Fin n)) :
     costForm z n (MonoidAlgebra.of R _ π) = z ^ cost π := by
@@ -147,7 +148,7 @@ theorem costForm_of (z : R) (n : ℕ) (π : Perm (Fin n)) :
 theorem form_ext {G M : Type*} [Monoid G] [AddCommGroup M] [Module R M]
     {f g : MonoidAlgebra R G →ₗ[R] M}
     (h : ∀ π, f (MonoidAlgebra.of R _ π) = g (MonoidAlgebra.of R _ π)) : f = g :=
-  Finsupp.lhom_ext' fun π => LinearMap.ext_ring (h π)
+  MonoidAlgebra.lhom_ext' fun π => LinearMap.ext_ring (by simpa [MonoidAlgebra.of_apply] using h π)
 
 /-- **`π ↦ z ^ cost π` is a Markov trace with parameter `z`.** -/
 noncomputable def classicalFamily (z : R) : MarkovTraceFamily R 1 1 z where

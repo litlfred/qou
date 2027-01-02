@@ -59,7 +59,7 @@ theorem hasDerivAt_pochInf {q : ℂ} (hq : ‖q‖ < 1) :
     have : ContinuousAt g 0 :=
       (continuousAt_id.mul dd.continuous.continuousAt).div df.continuous.continuousAt f00
     have h2 := this.tendsto.comp (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hq)
-    simpa [g] using h2
+    simpa [g] using! h2
   have hS : Summable fun j : ℕ => q ^ (j + 1) / (1 - q ^ (j + 1)) := by
     have hq1 : 0 < 1 - ‖q‖ := by linarith
     refine Summable.of_norm_bounded (g := fun j : ℕ => ‖q‖ ^ j * (1 - ‖q‖)⁻¹)

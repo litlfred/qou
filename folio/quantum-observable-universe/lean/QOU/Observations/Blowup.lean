@@ -101,9 +101,9 @@ theorem epsilonSurreal_isInfinitesimal :
   have hinv_lt : (omegaSurreal K)⁻¹ < ((n : K)⁻¹) :=
     (inv_lt_inv₀ hω_pos hn_pos_K).mpr hω_gt_n
   -- (n : K)⁻¹ = ofReal (1/n : ℝ).
-  have hnK_eq : (n : K) = SurrealField.ofReal ((n : ℝ)) := by
-    rw [← map_natCast SurrealField.ofReal n]
-  have hninv_eq : ((n : K)⁻¹) = SurrealField.ofReal (1 / n : ℝ) := by
+  have hnK_eq : (n : K) = SurrealField.ofReal (K := K) ((n : ℝ)) := by
+    rw [← map_natCast (SurrealField.ofReal (K := K)) n]
+  have hninv_eq : ((n : K)⁻¹) = SurrealField.ofReal (K := K) (1 / n : ℝ) := by
     rw [hnK_eq, ← map_inv₀]
     congr 1
     rw [one_div]
@@ -118,7 +118,7 @@ theorem epsilonSurreal_isInfinitesimal :
   -- hinv_lt : (omegaSurreal K)⁻¹ < SurrealField.ofReal (1/n : ℝ)
   -- hofmono : SurrealField.ofReal (1/n : ℝ) < SurrealField.ofReal r
   -- Goal: (epsilonSurreal K) < SurrealField.ofReal r
-  show (omegaSurreal K)⁻¹ < SurrealField.ofReal r
+  show (omegaSurreal K)⁻¹ < SurrealField.ofReal (K := K) r
   exact hinv_lt.trans hofmono
 
 /-! ## The blow-up calculus

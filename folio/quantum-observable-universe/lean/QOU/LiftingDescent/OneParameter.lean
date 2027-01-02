@@ -29,7 +29,7 @@ open CategoryTheory Opposite TopologicalSpace MathlibExt.AdicDeformation
 variable {X : Type u} [TopologicalSpace X] {k : Type w} [CommRing k]
 
 /-- `𝒪` as a presheaf of algebras over `k[[X]]` on which `X` acts as zero. -/
-def atZero (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) :
+noncomputable def atZero (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) :
     (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} (PowerSeries k) where
   obj T := CommAlgCat.of _ (AtZero k (𝒪.obj T))
   map f := CommAlgCat.ofHom (AtZero.map k (𝒪.map f).hom)
@@ -64,7 +64,7 @@ theorem series_hasGluing {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k} (h : HasG
     have e : (Series.map k (𝒪.map a.op).hom (σ i) : PowerSeries (𝒪.obj (op W))) =
         Series.map k (𝒪.map b.op).hom (σ j) := hs i j a b
     have e' := congrArg (PowerSeries.coeff n) e
-    rw [Series.coeff_map, Series.coeff_map] at e'
+    erw [Series.coeff_map, Series.coeff_map] at e'
     exact e'
   have glue := fun n => h T hT V hV hc (fun j => κ n j) (hκ n)
   choose t ht hu using glue
@@ -78,7 +78,7 @@ theorem series_hasGluing {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k} (h : HasG
     have e : (Series.map k (𝒪.map (homOfLE (hV j)).op).hom y : PowerSeries (𝒪.obj (op (V j)))) =
         σ j := hy j
     have e' := congrArg (PowerSeries.coeff n) e
-    rw [Series.coeff_map] at e'
+    erw [Series.coeff_map] at e'
     exact e'
 
 /-- **The undeformed sheaf deformation** `𝒪[[X]]`. -/

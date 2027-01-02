@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lambropoulou1994",
+  "type": "paper-conference",
+  "title": "Solid torus links and Hecke algebras of B-type",
+  "author": [
+    {
+      "family": "Lambropoulou",
+      "given": "Sofia"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Yetter",
+      "given": "David N."
+    }
+  ],
+  "container-title": "Proceedings of the Conference on Quantum Topology",
+  "publisher": "World Scientific",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "Cited after Geck and Lambropoulou, arXiv:math/0405508, reference [7]; the article itself was not read."
+}

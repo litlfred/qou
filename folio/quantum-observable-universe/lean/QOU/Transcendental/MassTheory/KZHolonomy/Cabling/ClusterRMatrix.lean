@@ -2,6 +2,9 @@ import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.SCSq
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ShiftCHalf
 import BraidKnotOctonion.ModuleResidues
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The crossing of two clusters is the flip times the R-matrix
 

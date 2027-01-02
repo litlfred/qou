@@ -26,7 +26,7 @@ lemma ClosedCurve.map {φ : E3 → E3} {W : Set E3} (hWo : IsOpen W) (hφ : Cont
   obtain ⟨h1, h2⟩ := hB t ht
   have ht' := Ioo_subset_Icc_self ht.1
   have h3 := ((hφ.contDiffAt (hWo.mem_nhds (hγ t ht'))).differentiableAt
-    le_rfl).hasFDerivAt.comp_hasDerivAt t h1.hasDerivAt
+    (by simp)).hasFDerivAt.comp_hasDerivAt t h1.hasDerivAt
   exact ⟨h3.differentiableAt, by
     have h4 : deriv (fun s => φ (γ s)) t = fderiv ℝ φ (γ t) (deriv γ t) := h3.deriv
     rw [h4]

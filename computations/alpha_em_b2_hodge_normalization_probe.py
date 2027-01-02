@@ -199,7 +199,7 @@ def main() -> int:
                      "true" if pos_def else "false", "true",
                      source=f"min eigenvalue {mp.nstr(lo, 6)} > 0 (Hodge-form shape)")
     wb.add_assertion("s5_invariance_residual", mp.nstr(inv_res, 4), "0",
-                     tolerance=1e-30, source="max|ρᵀGρ−G|")
+                     tolerance="1e-30", source="max|ρᵀGρ−G|")
     wb.add_assertion("schur_scalar_sign_positive", "true" if sign_consistent else "false",
                      "true", source="both Hodge and Markov forms positive-definite ⇒ c>0")
     wb.add_data("std_invariant_form_eigs_min_max",

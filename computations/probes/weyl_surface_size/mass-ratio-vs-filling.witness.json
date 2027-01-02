@@ -20,5 +20,13 @@
   "a_band/a_cont": "0.238506"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "tight-binding band tables against the continuum Fermi gas at equal density; no q pin is read"
+ "q0AnchorReason": "tight-binding band tables against the continuum Fermi gas at equal density; no q pin is read",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:10:20.508118+00:00",
+ "scriptFile": "mass_ratio_vs_filling_probe.py",
+ "scriptHash": "abc89b3cb47f",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

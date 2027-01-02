@@ -292,7 +292,13 @@ def main() -> int:
         "inspection rather than mechanically."
     )
 
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov confluence verification "
+            "for H_n over Z[h]; never evaluates numerical q0"
+        ),
+    })
 
     print(f"{'n':>3} {'rules':>6} {'overlap':>8} {'incl':>5} {'fail':>5} "
           f"{'maxchain':>9} {'predicted':>10}")

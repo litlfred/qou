@@ -83,6 +83,12 @@ THEOREM BACKING (2026-08-02, bean qou-pvuw): the 1-loop conjecture used below is
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -210,13 +216,13 @@ def main() -> int:
     sqrt3 = mp.sqrt(3)
     err4 = abs(d4 - sqrt3)
     exp2c0_41 = 1 / sqrt3   # = |τ_adj(4₁)| pinned by the #4238 calibration
-    print(f"4₁ (validation):  |det J_NZ| = {mp.nstr(d4, 14)}   (√3 = {mp.nstr(sqrt3,14)}, err {float(err4):.1e})")
+    print(f"4₁ (validation):  |det J_NZ| = {mp.nstr(d4, 14)}   (√3 = {mp.nstr(sqrt3,14)}, err {_df(err4):.1e})")
     print(f"                  1/|det|    = {mp.nstr(inv4, 12)}   = 1/√3 = exp(2c₀(4₁))  ✓")
 
     dB = torsion_det(BOR, Z_BOR)
     invB = 1 / dB
     err64 = abs(dB - 64)
-    print(f"\n𝓑₃ = L6a4:        |det J_NZ| = {mp.nstr(dB, 14)}   (2⁶ = 64, err {float(err64):.1e})")
+    print(f"\n𝓑₃ = L6a4:        |det J_NZ| = {mp.nstr(dB, 14)}   (2⁶ = 64, err {_df(err64):.1e})")
     print(f"                  1/|det|    = {mp.nstr(invB, 12)}   (= 1/64)")
 
     # Jones-side c₀(𝓑₃) from #4238 (Vol-fixed higher-order fit):

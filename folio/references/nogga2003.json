@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "nogga2003",
   "type": "article-journal",
-  "title": "The three-nucleon bound state using realistic potential models",
+  "title": "Three-nucleon bound states using realistic potential models",
   "author": [
     {
       "family": "Nogga",
@@ -33,6 +33,10 @@
       "given": "M."
     }
   ],
+  "container-title": "Physical Review C",
+  "volume": "67",
+  "issue": "3",
+  "page": "034004",
   "issued": {
     "date-parts": [
       [
@@ -41,6 +45,6 @@
     ]
   },
   "URL": "https://arxiv.org/abs/nucl-th/0202037",
-  "note": "arXiv:nucl-th/0202037. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 67, 034004 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "note": "Phys. Rev. C 67(3) (2003), 034004 (DOI 10.1103/PhysRevC.67.034004, verified against APS/Crossref); arXiv:nucl-th/0202037. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
   "DOI": "10.1103/PhysRevC.67.034004"
 }

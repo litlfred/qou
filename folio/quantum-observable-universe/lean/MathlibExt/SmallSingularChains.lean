@@ -128,7 +128,7 @@ theorem dist_lin_le {n a : ℕ} (v : Fin (a + 1) → Δ n) (t : Δ a) :
     dist (lin v t) (v 0) ≤ diam (range v) := by
   rw [← (isometry_emb n).dist_eq, ← (isometry_emb n).diam_image, ← range_comp,
     ← convexHull_diam]
-  refine dist_le_diam_of_mem (isBounded_convexHull.2 (finite_range _).isBounded)
+  refine dist_le_diam_of_mem (isBounded_convexHull.2 (Set.finite_range _).isBounded)
     (emb_lin_mem_convexHull v t) (subset_convexHull ℝ _ (mem_range_self 0))
 
 theorem map_S_pow {P P' : Type*} (bary : ∀ m : ℕ, (Fin (m + 1) → P) → P)
@@ -152,7 +152,7 @@ theorem mem_support_mapCh {P P' : Type*} (f : P → P') (hf : Function.Injective
     fun a b h => funext fun i => hf (congrFun h i)
   rw [Finsupp.mem_support_iff] at hv ⊢
   simp only [mapCh, lmapDomain_apply]
-  rwa [Finsupp.mapDomain_apply hinj]
+  rwa [Finsupp.mapDomain_apply_of_injective hinj]
 
 theorem dist_vert_le (n : ℕ) (i j : Fin (n + 1)) : dist (vert n i) (vert n j) ≤ 1 := by
   rw [Subtype.dist_eq]

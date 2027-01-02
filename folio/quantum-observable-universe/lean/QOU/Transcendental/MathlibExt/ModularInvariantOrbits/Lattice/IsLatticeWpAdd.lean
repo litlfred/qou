@@ -45,7 +45,6 @@ theorem IsLattice.wp_add (h : IsLattice ω) {z : ℂ} (hz : z ∈ off ω) (a : G
     refine tsum_congr fun g => ?_
     simp only [term, Equiv.neg_apply, map_neg, neg_sq]
     rw [show -z - -ω g = -(z - ω g) by ring, neg_sq]
-  simp only at h1 h2
   rw [show -(z + ω a) + ω a = -z by ring, wp_neg, wp_neg] at h2
   have h3 : C = 0 := by linear_combination -(h1 + h2) / 2
   rw [h3] at h1

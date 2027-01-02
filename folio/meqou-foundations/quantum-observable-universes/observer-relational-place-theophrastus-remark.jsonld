@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-observer-relational-place-theophrastus",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observer-relational-place-theophrastus",
+  "kind": "remark",
+  "title": "Relational order and position (*taxis kai thesis*)",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-filtered-dynamical-slice",
+    "papers/meqou-foundations/blocks/def-observation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-filtered-dynamical-slice",
+  "cites": [
+    "references/theophrastus-fhsg1992"
+  ],
+  "tags": [
+    "relational-place",
+    "causal-prefix",
+    "historical-context"
+  ],
+  "text": "observer-relational-place-theophrastus-remark.md",
+  "provenance": "authored"
+}

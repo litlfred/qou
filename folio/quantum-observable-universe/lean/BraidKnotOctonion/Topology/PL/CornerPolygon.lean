@@ -6,6 +6,9 @@ import Mathlib.LinearAlgebra.Ray
 import BraidKnotOctonion.PLDropVertex
 import QOU.Core.PL.VertexFunction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The polygon around one vertex, over an ordered ring
 

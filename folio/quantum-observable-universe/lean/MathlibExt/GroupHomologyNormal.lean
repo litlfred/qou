@@ -46,8 +46,8 @@ def translateLinear (g : G) (V : Rep k G) :
       ← map_mul, inv_mul_cancel_right]
 
 /-- The action of `g : G` on `V_S` is natural in `V`. -/
-def translate (g : G) : Action.res _ S.subtype ⋙ coinvariantsFunctor k S ⟶
-    Action.res _ S.subtype ⋙ coinvariantsFunctor k S where
+def translate (g : G) : Rep.resFunctor S.subtype ⋙ coinvariantsFunctor k S ⟶
+    Rep.resFunctor S.subtype ⋙ coinvariantsFunctor k S where
   app V := ModuleCat.ofHom (translateLinear k S g V)
   naturality _ _ f := coinvariantsFunctor_hom_ext <| ModuleCat.hom_ext <| LinearMap.ext fun v =>
     congrArg (Coinvariants.mk _) (hom_comm_apply f g v).symm
@@ -60,24 +60,31 @@ variable (k) [DecidableEq G] (S : Subgroup G) [S.Normal] (g : G)
 
 /-- The map of free modules underlying `barConj`. -/
 def barConjX (n : ℕ) : Rep.free k S (Fin n → S) ⟶ resSub S (Rep.free k G (Fin n → G)) :=
-  freeLift _ fun x => single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (single g⁻¹ 1)
+  Rep.freeLift k S _ fun x => single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single g⁻¹ 1)
 
 theorem barConjX_single (n : ℕ) (x : Fin n → S) (s : S) (r : k) :
-    (barConjX k S g n).hom (single x (single s r)) =
-      single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (single ((s : G) * g⁻¹) r) := by
-  refine (freeLift_hom_single_single _ _ _ _).trans ?_
-  change r • (Representation.free k G (Fin n → G)) (s : G) (single _ (single g⁻¹ 1)) = _
+    (barConjX k S g n).hom (single x (.single s r)) =
+      single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single ((s : G) * g⁻¹) r) := by
+  have h : (barConjX k S g n).hom (single x (.single s r)) =
+      r • (resSub S (Rep.free k G (Fin n → G))).ρ s
+        (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single g⁻¹ 1)) :=
+    Representation.freeLift_single_single (resSub S (Rep.free k G (Fin n → G))).ρ x s r
+      fun x : Fin n → S =>
+        (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (MonoidAlgebra.single g⁻¹ 1) :
+          (Fin n → G) →₀ MonoidAlgebra k G)
+  rw [h]
+  change r • (Representation.free k G (Fin n → G)) (s : G) (single _ (.single g⁻¹ 1)) = _
   simp
 
-theorem barConjX_d (n : ℕ) : barConjX k S g (n + 1) ≫ (Action.res _ S.subtype).map
+theorem barConjX_d (n : ℕ) : barConjX k S g (n + 1) ≫ (Rep.resFunctor S.subtype).map
     (barComplex.d k G n) = barComplex.d k S n ≫ barConjX k S g n := by
-  refine free_ext _ _ fun x => ?_
-  change (barComplex.d k G n).hom ((barConjX k S g (n + 1)).hom (single x (single 1 1))) =
-    (barConjX k S g n).hom ((barComplex.d k S n).hom (single x (single 1 1)))
+  refine Rep.free_ext _ _ _ _ _ fun x => ?_
+  change (barComplex.d k G n).hom ((barConjX k S g (n + 1)).hom (single x (.single 1 1))) =
+    (barConjX k S g n).hom ((barComplex.d k S n).hom (single x (.single 1 1)))
   rw [barConjX_single, barComplex.d_single, map_add, map_sum, barConjX_single]
-  have hs : (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (single ((1 : S) * g⁻¹ : G) 1) :
-      (Fin (n + 1) → G) →₀ G →₀ k) = (Rep.free k G (Fin (n + 1) → G)).ρ g⁻¹
-        (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (single 1 1)) := by
+  have hs : (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single ((1 : S) * g⁻¹ : G) 1) :
+      (Fin (n + 1) → G) →₀ MonoidAlgebra k G) = (Rep.free k G (Fin (n + 1) → G)).ρ g⁻¹
+        (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single 1 1)) := by
     change _ = (Representation.free k G (Fin (n + 1) → G)) g⁻¹ _
     simp
   rw [hs]
@@ -93,25 +100,25 @@ theorem barConjX_d (n : ℕ) : barConjX k S g (n + 1) ≫ (Action.res _ S.subtyp
       (f := fun s : S => ((MulAut.conjNormal g s : S) : G)) (fun _ _ => by simp) j x).symm
 
 /-- The chain map `(x; s) ↦ (g x g⁻¹; s g⁻¹)` from the bar resolution of `S` to that of `G`. -/
-def barConj : barComplex k S ⟶ ((Action.res _ S.subtype).mapHomologicalComplex _).obj
+def barConj : barComplex k S ⟶ ((Rep.resFunctor S.subtype).mapHomologicalComplex _).obj
     (barComplex k G) where
   f n := barConjX k S g n
   comm' i j h := by
     obtain rfl : j + 1 = i := h
     rw [barComplex.d_def]
     refine Eq.trans ?_ (barConjX_d k S g j)
-    exact congrArg (fun φ => barConjX k S g (j + 1) ≫ (Action.res _ S.subtype).map φ)
+    exact congrArg (fun φ => barConjX k S g (j + 1) ≫ (Rep.resFunctor S.subtype).map φ)
       (barComplex.d_def (k := k) (G := G) (n := j))
 
 theorem barConj_π : barConj k S g ≫ (resBar (k := k) S).π = (barResolution k S).π := by
   refine HomologicalComplex.to_single_hom_ext ?_
-  refine free_ext _ _ fun x => ?_
+  refine Rep.free_ext _ _ _ _ _ fun x => ?_
   refine Eq.trans ?_ (barResolution_π_single k x).symm
-  change ((barResolution k G).π.f 0).hom ((barConjX k S g 0).hom (single x (single 1 1))) = _
+  change ((barResolution k G).π.f 0).hom ((barConjX k S g 0).hom (single x (.single 1 1))) = _
   rw [barConjX_single]
   refine Eq.trans (congrArg ((barResolution k G).π.f 0).hom ?_)
     ((hom_comm_apply ((barResolution k G).π.f 0) g⁻¹
-      (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (single 1 1))).trans
+      (single (fun i => ((MulAut.conjNormal g (x i) : S) : G)) (.single 1 1))).trans
       (barResolution_π_single k _))
   change _ = (Representation.free k G (Fin 0 → G)) g⁻¹ _
   simp
@@ -124,13 +131,12 @@ variable (S : Subgroup G) [S.Normal] (A : Rep k G)
 
 /-- The map `A → A`, `a ↦ g a`, as a map from `Res A` to its twist by conjugation. -/
 def conjHom (g : G) : resSub S A ⟶
-    (Action.res _ (MulAut.conjNormal g : MulAut S).toMonoidHom).obj (resSub S A) where
-  hom := ModuleCat.ofHom (A.ρ g)
-  comm s := by
-    refine ModuleCat.hom_ext <| LinearMap.ext fun a => ?_
+    (Rep.res (MulAut.conjNormal g : MulAut S).toMonoidHom (resSub S A)) :=
+  Rep.ofHom ⟨A.ρ g, fun s => by
+    refine LinearMap.ext fun a => ?_
     change A.ρ g (A.ρ (s : G) a) = A.ρ ((MulAut.conjNormal g s : S) : G) (A.ρ g a)
     rw [MulAut.conjNormal_apply, ← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul,
-      ← map_mul, inv_mul_cancel_right]
+      ← map_mul, inv_mul_cancel_right]⟩
 
 /-- The action of `g : G` on `H_n(S; A)`, induced by `s ↦ g s g⁻¹` and `a ↦ g a`. -/
 def conjugate (g : G) (n : ℕ) :
@@ -165,7 +171,8 @@ theorem projChains_transferChains [S.FiniteIndex] (r : G ⧸ S → G)
   change (∑ q : G ⧸ S, cosetTranslate S (A ⊗ (barComplex k G).X n) q) v =
     (∑ q : G ⧸ S, (translate k S (r q)⁻¹).app (A ⊗ (barComplex k G).X n)).hom
       (Coinvariants.mk _ v)
-  rw [LinearMap.sum_apply, ModuleCat.hom_sum, LinearMap.sum_apply]
+  rw [ModuleCat.hom_sum]
+  refine (LinearMap.sum_apply _ _ _).trans (Eq.trans ?_ (LinearMap.sum_apply _ _ _).symm)
   refine Finset.sum_congr rfl fun q _ => ?_
   exact congrArg (fun q => cosetTranslate S (A ⊗ (barComplex k G).X n) q v) (hr q).symm
 
@@ -179,8 +186,8 @@ theorem homologyMap_conj (g : G) (n : ℕ) :
         compareChains S A) n ≫ HomologicalComplex.homologyMap (translateChains S A g) n := by
   have hh : Homotopy (barConj k S g) (barMap k S) :=
     ProjectiveResolution.liftHomotopy (𝟙 (Rep.trivial k S k)) (P := barResolution k S)
-      (Q := resBar (k := k) S) _ _ ((barConj_π k S g).trans (by simp))
-      ((barMap_π k S).trans (by simp))
+      (Q := resBar (k := k) S) _ _ ((barConj_π k S g).trans (by simp; rfl))
+      ((barMap_π k S).trans (by simp; rfl))
   have h1 := (((coinvariantsTensor k S).obj (resSub S A)).mapHomotopy hh).homologyMap_eq n
   have h2 : chainsMap (MulAut.conjNormal g : MulAut S).toMonoidHom (conjHom S A g) ≫
       (inhomogeneousChainsIso (resSub S A)).hom ≫ compareChains S A =
@@ -201,15 +208,20 @@ theorem homologyMap_conj (g : G) (n : ℕ) :
       (chainsMap_f_single (MulAut.conjNormal g : MulAut S).toMonoidHom (conjHom S A g) n x
         a)).trans ?_
     refine (congrArg _ (inhomogeneousChainsIso_single (resSub S A) n _ _)).trans ?_
-    change Coinvariants.mk _ (A.ρ g a ⊗ₜ[k] (barMapX k S n).hom (single _ (single 1 1))) =
+    change Coinvariants.mk _ (A.ρ g a ⊗ₜ[k] (barMapX k S n).hom (single _ (.single 1 1))) =
       Coinvariants.mk _ (A.ρ g a ⊗ₜ[k] (Representation.free k G (Fin n → G)) g
-        ((barConjX k S g n).hom (single x (single 1 1))))
+        ((barConjX k S g n).hom (single x (.single 1 1))))
     rw [barMapX_single, barConjX_single, Representation.free_single_single]
     simp only [OneMemClass.coe_one, one_mul, mul_inv_cancel]
     rfl
-  rw [← HomologicalComplex.homologyMap_comp, h2, HomologicalComplex.homologyMap_comp,
-    HomologicalComplex.homologyMap_comp, h1, HomologicalComplex.homologyMap_comp, Category.assoc]
-  rfl
+  have h3 : HomologicalComplex.homologyMap
+      ((((coinvariantsTensor k S).obj (resSub S A)).mapHomologicalComplex _).map
+        (barConj k S g) ≫ translateChains S A g) n =
+      HomologicalComplex.homologyMap (compareChains S A) n ≫
+        HomologicalComplex.homologyMap (translateChains S A g) n :=
+    (HomologicalComplex.homologyMap_comp _ _ n).trans (congrArg (· ≫ _) h1)
+  rw [← HomologicalComplex.homologyMap_comp, h2, HomologicalComplex.homologyMap_comp, h3,
+    HomologicalComplex.homologyMap_comp, Category.assoc]
 
 omit [S.Normal] in
 instance isIso_isoCompare (n : ℕ) :
@@ -242,12 +254,11 @@ theorem corestrict_conjugate (g : G) (n : ℕ) (y : groupHomology (resSub S A) n
 
 omit [DecidableEq G] in
 /-- The map `A → A`, `a ↦ g a`, as a map from `A` to its twist by conjugation by `g`. -/
-def conjSelfHom (g : G) : A ⟶ (Action.res _ (MulAut.conj g).toMonoidHom).obj A where
-  hom := ModuleCat.ofHom (A.ρ g)
-  comm s := by
-    refine ModuleCat.hom_ext <| LinearMap.ext fun a => ?_
+def conjSelfHom (g : G) : A ⟶ (Rep.res (MulAut.conj g).toMonoidHom A) :=
+  Rep.ofHom ⟨A.ρ g, fun s => by
+    refine LinearMap.ext fun a => ?_
     change A.ρ g (A.ρ s a) = A.ρ (g * s * g⁻¹) (A.ρ g a)
-    rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul, inv_mul_cancel_right]
+    rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul, inv_mul_cancel_right]⟩
 
 /-- **Conjugation acts trivially on the homology of a group.**  The map of `H_n(G; A)` induced by
 `s ↦ g s g⁻¹` and `a ↦ g a` is the identity. -/
@@ -290,8 +301,8 @@ theorem transfer_corestrict [S.FiniteIndex] (r : G ⧸ S → G) (hr : ∀ q, (r 
     exact congrArg (_ ≫ ·) (map_sum (HomologicalComplex.homologyFunctor (ModuleCat k)
       (ComplexShape.down ℕ) n).mapAddHom _ _)
   refine (congrArg (fun φ => φ.hom y) h).trans ?_
-  rw [ModuleCat.hom_sum, LinearMap.sum_apply]
-  rfl
+  rw [ModuleCat.hom_sum]
+  exact LinearMap.sum_apply _ _ _
 
 /-- The submodule of `H_n(S; A)` spanned by the differences `g y - y`. -/
 def conjDifferences (n : ℕ) : Submodule k (groupHomology (resSub S A) n) :=

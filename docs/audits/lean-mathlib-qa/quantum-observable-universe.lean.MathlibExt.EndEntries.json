@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/EndEntries.lean",
+  "verdicts": {
+    "isUnit_of_mul_eq_one": {
+      "hash": "0ddffa577d08",
+      "reuse": {
+        "result": "unsure",
+        "evidence": "Module.End is not commutative; Mathlib route would be LinearMap.mul_eq_one_comm (finite free module) then isUnit_of_mul_eq_one; not checked"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.Topology.PL.Schoenflies.SphereTriangulation
 import BraidKnotOctonion.Topology.PL.Schoenflies.SplitFlow
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsPolyhedronIsClosed
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 set_option autoImplicit false
 

@@ -72,17 +72,17 @@ bare/decoupled limit. Show:
 ### Concrete files to read
 
 ```
-folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.md
-folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.md
-folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.md
-folio/quantum-observable-universe/molecular-construction/molecular-braid.md
-folio/quantum-observable-universe/braids-and-knots/operator-selection-lp.md
-folio/quantum-observable-universe/braids-and-knots/lp-dual-stability.md
-folio/quantum-observable-universe/braids-and-knots/antiparticle-crossing-reversal.md
-folio/quantum-observable-universe/braids-and-knots/spectral-sequence-collapse.md
-folio/quantum-observable-universe/braids-and-knots/curvature-rank-gb-stratification.md
-folio/quantum-observable-universe/braids-and-knots/commutative-chirality-vanishes.md
-folio/quantum-observable-universe/braids-and-knots/schur-weyl-vanishing.md
+folio/meqou-standard-model/molecular-construction/h2-lp-dual-binding.md
+folio/meqou-standard-model/molecular-construction/ilp-covalent-bond.md
+folio/meqou-standard-model/molecular-construction/co2-lp-dual-binding.md
+folio/meqou-standard-model/molecular-construction/molecular-braid.md
+folio/meqou-foundations/braids-and-knots/operator-selection-lp.md
+folio/meqou-foundations/braids-and-knots/lp-dual-stability.md
+folio/meqou-foundations/braids-and-knots/antiparticle-crossing-reversal.md
+folio/meqou-foundations/braids-and-knots/spectral-sequence-collapse.md
+folio/meqou-foundations/braids-and-knots/curvature-rank-gb-stratification.md
+folio/meqou-foundations/braids-and-knots/commutative-chirality-vanishes.md
+folio/meqou-foundations/braids-and-knots/schur-weyl-vanishing.md
 computations/substrate/hecke_core.py        # E_HARTREE definition
 computations/h2_lp_dual.py        # if exists
 computations/co2-molecular-binding.py

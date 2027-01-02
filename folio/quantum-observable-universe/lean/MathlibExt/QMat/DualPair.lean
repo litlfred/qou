@@ -41,7 +41,7 @@ noncomputable def dualAct :
 
 theorem dualAct_tmul (u : UqGl R q qi I) (v : UqGl R q qi J) (z : Alg R q qi I J) :
     dualAct hq I J (u ⊗ₜ v) z = rowAct I J hq u (colAct I J hq v z) := by
-  rw [dualAct, Algebra.TensorProduct.lift_tmul]; rfl
+  exact congrArg (fun f : Module.End R (Alg R q qi I J) => f z) (Algebra.TensorProduct.lift_tmul _ _ _ u v)
 
 end DualAction
 

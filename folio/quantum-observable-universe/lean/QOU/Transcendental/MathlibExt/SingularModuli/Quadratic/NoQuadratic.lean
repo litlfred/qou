@@ -31,7 +31,7 @@ theorem no_quadratic {τ : ℂ} (h : 0 < τ.im) {r : ℚ} (hr : ∀ k : ℤ, (k 
     have h2 : IsIntegral ℤ (algebraMap ℚ ℂ r) := by
       rw [hj] at h1; simpa using h1
     obtain ⟨k, hk⟩ := IsIntegrallyClosed.isIntegral_iff.1
-      ((isIntegral_algebraMap_iff (algebraMap ℚ ℂ).injective).1 h2)
+      (isIntegral_algebraMap_iff.1 h2)
     exact hr k hk
   subst hz
   have h1 := congrArg Complex.im e

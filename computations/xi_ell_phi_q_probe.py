@@ -3,7 +3,7 @@
 ξ_ℓ probe — compact q-dilog Φ_q tower vs symmetric (Rogers) Li_2^q tower.
 
 Tests the Phase-4 obstruction's indicated resolution
-(`folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical.md`
+(`folio/meqou-standard-model/mass-archimedean-realisation/lepton-mass-tower-canonical.md`
 §"Two-constraint obstruction"): the symmetric Li_2^q tower gives
 O(1) lepton mass ratios because Li_2^q(z) = Σ z^n/(n[n]_q) → Li_2(z)
 as q→1 — NO 1/ℏ enhancement. The compact quantum dilogarithm
@@ -172,10 +172,12 @@ def main() -> int:
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
     #   z_D = q^3/(q^2+1).  Was z_C = 1/(sqrt q + 1/sqrt q), excised.
     z = q0 ** 3 / (q0 ** 2 + 1)
-    h_f = float(h)
+    from decimal import Decimal as _Dec
+    _df = lambda _x: _Dec(mp.nstr(mp.mpf(_x), 18))
+    h_f = float(h)  # float64-ok: pyhecke_native FFI word coefficient
 
-    print(f"=== Substrate: q_0 = {float(q0):.10f}, ℏ_q = {float(hbar_q):.6f}, "
-          f"1/ℏ_q² = {float(1/hbar_q_sq):.4f} ===\n")
+    print(f"=== Substrate: q_0 = {_df(q0):.10f}, ℏ_q = {_df(hbar_q):.6f}, "
+          f"1/ℏ_q² = {_df(1/hbar_q_sq):.4f} ===\n")
 
     leptons = {
         "electron σ_1³ T(2,3)":  {"n": 2, "word": [(1.0, 0.0, 0)] * 3},
@@ -189,7 +191,7 @@ def main() -> int:
     for name, b in leptons.items():
         Vd = per_generator_V_hat_general(b["n"], b["word"])
         b["V"] = [mp.mpf(d["full"]) for d in Vd]
-        b["maxV"] = float(max((abs(float(v)) for v in b["V"]), default=0))
+        b["maxV"] = float(max((abs(v) for v in b["V"]), default=0))  # float64-ok: frozen witness JSON float field
         b["m_li2q"] = tower_li2q(b["V"], q0, z)
         b["m_phi"] = tower_phi_direct(b["V"], q0, z)
         b["m_logphi"] = tower_log_phi(b["V"], q0, z)
@@ -211,9 +213,9 @@ def main() -> int:
             "phi_rs": b["m_phi_rs"] / e["m_phi_rs"],
             "logphi_rs": b["m_logphi_rs"] / e["m_logphi_rs"],
         }
-        print(f"{name:24s} {float(cod):9.2f} {float(r['li2q']):8.3f} "
-              f"{float(r['phi']):10.3f} {float(r['logphi']):9.3f} "
-              f"{float(r['phi_rs']):10.3f} {float(r['logphi_rs']):11.3f}")
+        print(f"{name:24s} {_df(cod):9.2f} {_df(r['li2q']):8.3f} "
+              f"{_df(r['phi']):10.3f} {_df(r['logphi']):9.3f} "
+              f"{_df(r['phi_rs']):10.3f} {_df(r['logphi_rs']):11.3f}")
         out_ratios[name] = {
             "codata": str(cod),
             "ratio_li2q_sym": str(r["li2q"]),

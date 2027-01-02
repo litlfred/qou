@@ -24,12 +24,12 @@ theorem killing_deriv (hC : 0 < C) (hT : ∀ h v w, |T h v w| ≤ C * ‖h‖ * 
     T (g u) (fderiv ℝ (fderiv ℝ Y) u z v) w + T (g u) v (fderiv ℝ (fderiv ℝ Y) u z w) =
       -(T (fderiv ℝ (fderiv ℝ g) u z (Y u)) v w + T (fderiv ℝ g u (fderiv ℝ Y u z)) v w +
         T (fderiv ℝ g u z) (fderiv ℝ Y u v) w + T (fderiv ℝ g u z) v (fderiv ℝ Y u w)) := by
-  have g1 : HasFDerivAt g (fderiv ℝ g u) u := (hg.differentiableAt one_le_two).hasFDerivAt
+  have g1 : HasFDerivAt g (fderiv ℝ g u) u := (hg.differentiableAt two_ne_zero).hasFDerivAt
   have g2 : HasFDerivAt (fderiv ℝ g) (fderiv ℝ (fderiv ℝ g) u) u :=
-    ((hg.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt
-  have y1 : HasFDerivAt Y (fderiv ℝ Y u) u := (hY.differentiableAt one_le_two).hasFDerivAt
+    ((hg.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasFDerivAt
+  have y1 : HasFDerivAt Y (fderiv ℝ Y u) u := (hY.differentiableAt two_ne_zero).hasFDerivAt
   have y2 : HasFDerivAt (fderiv ℝ Y) (fderiv ℝ (fderiv ℝ Y) u) u :=
-    ((hY.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt
+    ((hY.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasFDerivAt
   have cst := fun x : E => hasFDerivAt_const (𝕜 := ℝ) x u
   obtain ⟨f1, a1, b1⟩ := hasFDerivAt_form hC hT (g2.clm_apply y1) (cst v) (cst w)
   obtain ⟨f2, a2, b2⟩ := hasFDerivAt_form hC hT g1 (y2.clm_apply (cst v)) (cst w)

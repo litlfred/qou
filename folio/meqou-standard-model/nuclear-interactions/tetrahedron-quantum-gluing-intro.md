@@ -1,0 +1,3 @@
+This section uses [*The Mass Endomorphism*](#meqou-geometry-and-mass:chap:mass-endomorphism) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
+An ideal tetrahedron has three pairs of opposite edges, and each pair carries a cross-ratio. [The proposition](#prop:tetrahedron-edge-q-weyl-bridge) replaces the three cross-ratios by operators that commute up to powers of $q$, and says when the operators of glued edges commute. No other result of this chapter uses it. [A remark](#rem:tetrahedron-compact-vs-noncompact-duality) compares these operators with those of the compact quantum tetrahedron.

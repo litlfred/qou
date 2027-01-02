@@ -33,7 +33,8 @@ theorem partA_trivial_over_weakened_class (M : ℝ) :
         simpa using this.mono_left nhdsWithin_le_nhds
       · filter_upwards [self_mem_nhdsWithin] with q hq
         exact sub_pos.mpr (show (1 : ℝ) < q from hq)
-    simpa [one_div] using h1.inv_tendsto_nhdsGT_zero
+    have h2 : Tendsto (fun q : ℝ => (q - 1)⁻¹) (𝓝[>] 1) atTop := h1.inv_tendsto_nhdsGT_zero
+    simpa only [one_div] using h2
   filter_upwards [self_mem_nhdsWithin, hc.eventually (eventually_ge_atTop (2 * |M|))]
     with q hq hcq
   have hq' : (1 : ℝ) < q := hq

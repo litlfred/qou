@@ -137,8 +137,7 @@ def B3.lift {H : Type*} [Group H] (x y : H) (hxy : x * y * x = y * x * y) : B3 â
     intro r hr
     rw [Set.mem_singleton_iff] at hr
     subst hr
-    simp [braidRel, hxy]
-    group)
+    simp [braidRel, hxy])
 
 @[simp] theorem B3.lift_s0 {H : Type*} [Group H] (x y : H) (hxy) :
     B3.lift x y hxy s0 = x := by simp [B3.lift, s0]

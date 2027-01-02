@@ -362,7 +362,7 @@ theorem odd_two (h0 : r 0 = 1) (h1 : r 1 = (2 : ℕ)) :
     change ((1 * u 1 0 * u 1 1 : Aˣ) : A) = _
     rw [one_mul, Units.val_mul, h.val_u, h.val_u]
     norm_num
-    rfl
+    (try rfl)
   have k1 : ((κ⁻¹ : Rˣ) : R) = (((Q 1)⁻¹ : Rˣ) : R) ^ 2 := by rw [hκ]; simp [← inv_pow]
   have k0 : (κ : R) = (Q 1 : R) ^ 2 := by rw [hκ]; rfl
   have key : (u (-1) 0 : A) = (u 3 (-1) : A) * ((x 2)⁻¹ : Aˣ) * u 1 (-1) := by
@@ -413,7 +413,7 @@ theorem odd_three (h0 : r 0 = 1) (h1 : r 1 = (3 : ℕ)) :
     change ((1 * u t 0 * u t 1 * u t 2 : Aˣ) : A) = _
     rw [one_mul, Units.val_mul, Units.val_mul, h.val_u, h.val_u, h.val_u, hq]
     norm_num
-    rfl
+    (try rfl)
   have k1 : ((κ⁻¹ : Rˣ) : R) = (((Q 1)⁻¹ : Rˣ) : R) ^ 3 := by rw [hκ]; simp [← inv_pow]
   have k0 : (κ : R) = (Q 1 : R) ^ 3 := by rw [hκ]; rfl
   -- the terms `x 4` and `x 5`

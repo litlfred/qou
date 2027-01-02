@@ -28,7 +28,7 @@ lemma taylor_le {S : Set ℝ} (hS : Convex ℝ S) {u u' u'' : ℝ → E3} {K : �
   have hr' : r ∈ uIcc t s := by rwa [uIcc_comm]
   have := (convex_uIcc t s).norm_image_sub_le_of_norm_hasDerivWithin_le
     (f := fun x => u x - x • u' r) (f' := fun x => u' x - u' r) (C := K * |s - t|) (fun x hx => by
-      simpa using ((h1 x (hsub hx)).mono hsub).sub ((hasDerivWithinAt_id x _).smul_const (u' r)))
+      simpa using ((h1 x (hsub hx)).mono hsub).fun_sub ((hasDerivWithinAt_id x _).smul_const (u' r)))
     (fun x hx => (h4 (hsub hx) (hsub hr')).trans (mul_le_mul_of_nonneg_left
       (abs_sub_le_of_uIcc_subset_uIcc (uIcc_subset_uIcc hr' hx)) hK))
     left_mem_uIcc right_mem_uIcc

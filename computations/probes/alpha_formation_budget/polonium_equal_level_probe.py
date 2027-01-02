@@ -17,7 +17,7 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _HERE):
 
 import sympy as sp  # noqa: E402
 from alpha_formation_budget_probe import brackets, dex, levels, singlet  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 # Needed S with a flat interior and the nuclear Q (docs/audits/2026-12-23-alpha-barrier-radius.md).
 NEEDED = {"210Po": sp.Rational("0.0091"), "212Po": sp.Rational("0.118"), "214Po": sp.Rational("0.172")}
@@ -50,7 +50,7 @@ def main() -> int:
            "share": {"10+10": str(share(10, 10)), "10+12": str(share(10, 12))}, "rows": rows,
            "checks": {k: bool(v) for k, v in checks.items()}}
     (_HERE / "polonium-equal-level.witness.json").write_text(
-        json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0
 

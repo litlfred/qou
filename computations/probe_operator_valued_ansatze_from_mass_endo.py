@@ -47,7 +47,6 @@ Upstream witness: `sublemma-2-1-A-operator-extract.witness.json`
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import mpmath as mp
 import sys
 from pathlib import Path
@@ -151,21 +150,21 @@ def main() -> int:
         name="scalar_approximation_frobenius",
         computed=scalar_agg_str,
         expected="3.517",
-        tolerance=5e-3,
+        tolerance="0.005",
         source="rem:operator-valued-magnitude-budget cites scalar Frobenius 3.517",
     )
     w.add_assertion(
         name="operator_valued_frobenius",
         computed=op_agg_str,
         expected="3.603",
-        tolerance=5e-3,
+        tolerance="0.005",
         source="rem:operator-valued-magnitude-budget cites operator Frobenius 3.603",
     )
     w.add_assertion(
         name="ratio_op_over_total",
         computed=ratio_op_total_str,
         expected="0.72",
-        tolerance=5e-3,
+        tolerance="0.005",
         source=(
             "rem:operator-valued-magnitude-budget cites ratio 0.72 = "
             "op_F / sqrt(scalar_F² + op_F²) (operator-valued fraction "
@@ -194,7 +193,10 @@ def main() -> int:
         source="operator-valued correction Frobenius exceeds scalar approximation",
     )
 
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads H_6 interface operator matrices from proton-anchored sublemma-2-1-A-operator-extract.witness.json",
+    })
     print(f"\n  Witness: {out}")
     return 0
 

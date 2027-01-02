@@ -276,7 +276,8 @@ theorem hopfColouredJones_order_two_qholonomic {R : Type*} [CommRing R] (q : Rˣ
   set S₂ : R := ∑ j ∈ range (2 * (k + 1) + 3), u ^ j
   have hS₁ : (1 - u) * S₁ = 1 - u ^ (2 * k + 3) := one_sub_mul_geom_sum u (2 * k + 3)
   have hS₂ : (1 - u) * S₂ = 1 - u ^ (2 * k + 5) := by
-    simpa [show 2 * (k + 1) + 3 = 2 * k + 5 by omega] using one_sub_mul_geom_sum u (2 * (k + 1) + 3)
+    show (1 - u) * ∑ j ∈ range (2 * (k + 1) + 3), u ^ j = 1 - u ^ (2 * k + 5)
+    rw [one_sub_mul_geom_sum, show 2 * (k + 1) + 3 = 2 * k + 5 by omega]
   have hv3 : (q : R) ^ 6 * ((q : R) ^ k) ^ 4 = v ^ (2 * k + 3) := by
     dsimp [v]; ring
   have hv5 : (q : R) ^ 10 * ((q : R) ^ k) ^ 4 = v ^ (2 * k + 5) := by

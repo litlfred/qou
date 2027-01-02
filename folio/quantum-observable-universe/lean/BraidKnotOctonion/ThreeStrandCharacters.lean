@@ -244,7 +244,7 @@ theorem row_values : chi q qi hqi hq2 card_nuRow 1 = 1 ∧
     chi q qi hqi hq2 card_nuRow (Hecke.σ R q qi 2 0) = q ∧
     chi q qi hqi hq2 card_nuRow (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1) = q * q := by
   obtain ⟨T, hT, h2, h3⟩ := row_univ
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   have e1 : axialDist T 1 = 1 := by rw [axialDist_one_of T card_nuRow.ge h2]; simp [cellContent]
   have e2 : axialDist T 2 = 1 := by rw [axialDist_two_of T h2 h3]; simp [cellContent]
   rw [chi_one, chi_σ, chi_σσ, hT]
@@ -255,7 +255,7 @@ theorem col_values : chi q qi hqi hq2 card_nuCol 1 = 1 ∧
     chi q qi hqi hq2 card_nuCol (Hecke.σ R q qi 2 0) = -qi ∧
     chi q qi hqi hq2 card_nuCol (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1) = qi * qi := by
   obtain ⟨T, hT, h2, h3⟩ := col_univ
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   have e1 : axialDist T 1 = -1 := by rw [axialDist_one_of T card_nuCol.ge h2]; simp [cellContent]
   have e2 : axialDist T 2 = -1 := by rw [axialDist_two_of T h2 h3]; simp [cellContent]
   rw [chi_one, chi_σ, chi_σσ, hT]
@@ -265,7 +265,7 @@ theorem col_values : chi q qi hqi hq2 card_nuCol 1 = 1 ∧
 theorem hook_values : chi q qi hqi hq2 card_nuHook 1 = 2 ∧
     chi q qi hqi hq2 card_nuHook (Hecke.σ R q qi 2 0) = q - qi ∧
     chi q qi hqi hq2 card_nuHook (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1) = -1 := by
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   have h4 := isUnit_four hq2
   have hQ := GenericParameter.inverse_eq_of_mul_eq_one hqi
   rw [chi_one, chi_σ, chi_σσ, hook_sum fun _ _ => 1, hook_sum fun a _ => seminormalParam q a,

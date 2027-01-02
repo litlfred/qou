@@ -56,7 +56,7 @@ theorem abs_sum_sub_integral_gaussPoly_le_of {a M M₀ M₁ : ℝ} (p : ℝ[X]) 
       + (B₁ - A₁) / 12 := by ring
   rw [hsplit]
   refine (abs_add_le _ _).trans ?_
-  refine (add_le_add_right (abs_add_le _ _) _).trans ?_
+  refine (add_le_add (abs_add_le _ _) le_rfl).trans ?_
   rw [abs_neg]
   have hAB : |(A + B) / 2| ≤ (|A| + |B|) / 2 := by
     rw [abs_div, abs_two]; gcongr; exact abs_add_le _ _

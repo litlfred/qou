@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meitner-frisch1939",
+  "type": "article-journal",
+  "title": "Disintegration of Uranium by Neutrons: a New Type of Nuclear Reaction",
+  "author": [
+    {
+      "family": "Meitner",
+      "given": "Lise"
+    },
+    {
+      "family": "Frisch",
+      "given": "O. R."
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "143",
+  "issue": "3615",
+  "page": "239-240",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  },
+  "DOI": "10.1038/143239a0",
+  "URL": "https://doi.org/10.1038/143239a0",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

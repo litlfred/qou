@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-adelic-least-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:adelic-least-action",
+  "kind": "proposition",
+  "title": "Least action at every place of the function field, for two selection rules",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-least-action-principle",
+    "papers/meqou-foundations/blocks/def-dequantised-action",
+    "papers/meqou-foundations/blocks/lem-degree-max-plus-homomorphism"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-adelic-least-action"
+  ],
+  "cites": [
+    "references/einsiedlerkapranovlind2006",
+    "references/litvinov2007"
+  ],
+  "tags": [
+    "least-action",
+    "tropical",
+    "adelic",
+    "valuation",
+    "selection-rule"
+  ],
+  "leanRef": "qou:QOU.LeastAction.SelectionRulePlaces.least_action_at_every_place",
+  "text": "adelic-least-action.md",
+  "leanSource": "adelic-least-action.lean",
+  "provenance": "authored"
+}

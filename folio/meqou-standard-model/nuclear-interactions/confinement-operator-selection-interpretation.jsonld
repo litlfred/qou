@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-confinement-operator-selection-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-operator-selection-interpretation",
+  "kind": "remark",
+  "title": "Class invariants of the confined nucleons and confinement universality",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-operator-selection",
+  "tags": [
+    "confinement",
+    "beta-decay",
+    "borromean",
+    "universality",
+    "demand-profile"
+  ],
+  "text": "confinement-operator-selection-interpretation.md",
+  "provenance": "authored"
+}

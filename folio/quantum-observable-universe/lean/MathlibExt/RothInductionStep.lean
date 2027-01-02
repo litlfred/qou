@@ -79,8 +79,8 @@ theorem abs_coeff_le_of_sepW_left {r : ℕ}
     (Dx : Fin r → List σ) (Dy : Fin r → List τ)
     (φ : Fin r → MvPolynomial σ ℤ) (ψ : Fin r → MvPolynomial τ ℤ)
     (hψ : mvGenWronskian Dy ψ ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n (sepW Dx Dy φ ψ)| ≤ B) (i : σ →₀ ℕ) :
-    |coeff i (mvGenWronskian Dx φ)| ≤ B := by
+    (hB : ∀ n, |(sepW Dx Dy φ ψ).coeff n| ≤ B) (i : σ →₀ ℕ) :
+    |(mvGenWronskian Dx φ).coeff i| ≤ B := by
   refine abs_coeff_le_of_mul_separated hψ ?_ i
   intro n
   have h := hB n
@@ -91,8 +91,8 @@ theorem abs_coeff_le_of_sepW_right {r : ℕ}
     (Dx : Fin r → List σ) (Dy : Fin r → List τ)
     (φ : Fin r → MvPolynomial σ ℤ) (ψ : Fin r → MvPolynomial τ ℤ)
     (hφ : mvGenWronskian Dx φ ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n (sepW Dx Dy φ ψ)| ≤ B) (j : τ →₀ ℕ) :
-    |coeff j (mvGenWronskian Dy ψ)| ≤ B := by
+    (hB : ∀ n, |(sepW Dx Dy φ ψ).coeff n| ≤ B) (j : τ →₀ ℕ) :
+    |(mvGenWronskian Dy ψ).coeff j| ≤ B := by
   refine abs_coeff_le_of_mul_separated_right hφ ?_ j
   intro n
   have h := hB n

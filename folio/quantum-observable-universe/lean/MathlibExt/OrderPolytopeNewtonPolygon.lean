@@ -88,8 +88,8 @@ theorem Lead.weaken_high {f : Λ} {e e' c : ℤ} (h : Lead (-1) f e' c) (he : e'
     Lead (-1) f e 0 := h.weaken (j := (e - e').toNat) (by omega) (by omega)
 
 theorem apply_T_mul_sub (ε e : ℤ) (P : ℤ[X]) (i : ℤ) :
-    (T e * sub ε P : Λ) i = ∑ n ∈ P.support, if e + ε * n = i then P.coeff n else 0 := by
-  have h : T e * sub ε P = ∑ n ∈ P.support, (Finsupp.single (e + ε * n) (P.coeff n) : ℤ →₀ ℤ) := by
+    (T e * sub ε P : Λ).coeff i = ∑ n ∈ P.support, if e + ε * n = i then P.coeff n else 0 := by
+  have h : T e * sub ε P = ∑ n ∈ P.support, (AddMonoidAlgebra.single (e + ε * n) (P.coeff n) : Λ) := by
     conv_lhs => rw [P.as_sum_support_C_mul_X_pow]
     rw [map_sum, mul_sum]
     refine sum_congr rfl fun n _ => ?_
@@ -97,28 +97,27 @@ theorem apply_T_mul_sub (ε e : ℤ) (P : ℤ[X]) (i : ℤ) :
     have h1 := single_eq_C_mul_T (R := ℤ) (P.coeff n) (e + ε * n)
     refine Eq.trans ?_ h1.symm
     congr 1
-  rw [h]
-  erw [Finsupp.finset_sum_apply]
+  rw [h, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
   exact sum_congr rfl fun n _ => Finsupp.single_apply
 
-theorem Lead.apply {f : Λ} {e c : ℤ} (hε : ε ≠ 0) (h : Lead ε f e c) : f e = c := by
+theorem Lead.apply {f : Λ} {e c : ℤ} (hε : ε ≠ 0) (h : Lead ε f e c) : f.coeff e = c := by
   obtain ⟨P, rfl, rfl⟩ := h
   rw [apply_T_mul_sub]
   have h1 : ∀ n : ℕ, e + ε * n = e ↔ n = 0 := fun n => by
     simp [hε]
-  simp only [h1, sum_ite_eq']
+  (try simp only [h1, sum_ite_eq'])
   split_ifs with h2
   · rfl
   · exact (notMem_support_iff.1 h2).symm
 
-theorem Lead.apply_low {f : Λ} {e c i : ℤ} (h : Lead 1 f e c) (hi : f i ≠ 0) : e ≤ i := by
+theorem Lead.apply_low {f : Λ} {e c i : ℤ} (h : Lead 1 f e c) (hi : f.coeff i ≠ 0) : e ≤ i := by
   obtain ⟨P, rfl, -⟩ := h
   rw [apply_T_mul_sub] at hi
   obtain ⟨n, -, hn⟩ := exists_ne_zero_of_sum_ne_zero hi
   have := (ite_ne_right_iff.1 hn).1
   omega
 
-theorem Lead.apply_high {f : Λ} {e c i : ℤ} (h : Lead (-1) f e c) (hi : f i ≠ 0) : i ≤ e := by
+theorem Lead.apply_high {f : Λ} {e c i : ℤ} (h : Lead (-1) f e c) (hi : f.coeff i ≠ 0) : i ≤ e := by
   obtain ⟨P, rfl, -⟩ := h
   rw [apply_T_mul_sub] at hi
   obtain ⟨n, -, hn⟩ := exists_ne_zero_of_sum_ne_zero hi
@@ -232,7 +231,8 @@ theorem posProd_low (r : ℕ) : ∀ k, (k ≤ r → Lead 1 ((posProd r).coeff k)
         rcases (Nat.le_of_succ_le_succ hk).eq_or_lt with rfl | hlt
         · rw [(ih (k + 1)).2 (Nat.lt_succ_self k), zero_mul, zero_add]
           convert h2 using 1
-          rw [hc]; push_cast; ring
+          · rw [hc]; push_cast; ring
+          · rfl
         · have h1 := ((ih (k + 1)).1 hlt).mul (qz_succ_low r)
           rw [add_zero, mul_one] at h1
           have h3 := h2.weaken_low (e := ((k + 1 + 1).choose 2 : ℕ)) (by rw [hc]; push_cast; omega)
@@ -615,7 +615,7 @@ theorem hull_eq_polygon {S : Set (ℤ × ℕ)} {b : ℕ → ℤ} {h : ℤ} (h0 :
     · exact ⟨_, hhigh 0 (Nat.zero_le _), by rw [hp]; simp⟩
 
 /-- The exponents `(i, k)` of the monomials `q^i x^k` of a Laurent polynomial in `q` and `x`. -/
-def exponents (F : Λ[X]) : Set (ℤ × ℕ) := {p | F.coeff p.2 p.1 ≠ 0}
+def exponents (F : Λ[X]) : Set (ℤ × ℕ) := {p | (F.coeff p.2).coeff p.1 ≠ 0}
 
 /-- The Newton polygon: the convex hull of the exponents. -/
 def newton (F : Λ[X]) : Set (ℚ × ℚ) :=

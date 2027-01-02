@@ -15,8 +15,9 @@ and then asks the laws to hold.
   `ħ_q = 1 − q⁻¹`, `c_q = (q − 1)⁻¹`, `G_q = q²/(q − 1)⁴` and a per-puncture area `a₀`.
   `corpusConjecture_iff`: it has an instance exactly when `a₀ = 4 q s`, since `ħ_q G_q / c_q³ = q`.
   So the restated class has content: given `a₀`, it fixes `s`.
-* `corpusConjecture_false_of_le`: over an ordered field with `q > 1` and `4 s > 1`, no area with
-  `a₀ ≤ q` satisfies it. The Catalan singlet rate `s = ln 2 ≈ 0.693` has `4 s > 1`.
+* `corpusConjecture_false_of_le`: over an ordered commutative ring with `q > 1`, `4 s > 1` and
+  `q`, `q − 1`, `2q − 1`, `2π` units (automatic over an ordered field), no area with `a₀ ≤ q`
+  satisfies it. The Catalan singlet rate `s = ln 2 ≈ 0.693` has `4 s > 1`.
 * `corpusArea_candidates_le`: the five corpus areas named in the pre-registration
   (`computations/probes/horizon_corpus_area/PREREGISTRATION.md`) all have `a₀ ≤ q` for `q > 1`,
   so none gives `S = A/4`, at any `q > 1` (`corpusArea_candidates_refuted`).
@@ -27,7 +28,7 @@ This is a scope-(a) negative: these corpus areas, alone, do not give `S = A/4`. 
 corpus area does is open.
 
 -- Ref: [leitner2026] gravity-spacetime, cr-structure-lorentzian-lift
--- Ref: [ashtekar-baez-corichi-krasnov1998] Phys. Rev. Lett. 80 (1998), 904–907.
+-- Ref: [ashtekar-baez-corichi-krasnov-1998] Phys. Rev. Lett. 80 (1998), 904–907.
 -- Ref: [kaul-majumdar2000] Phys. Rev. Lett. 84 (2000), 5255–5257.
 -- Ref: [frodden-ghosh-perez2011] Phys. Rev. D 87 (2013), 121503.
 -/
@@ -140,40 +141,39 @@ end CorpusConjecture
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-private lemma units_of_one_lt {q : K} (hq : 1 < q) :
-    IsUnit q ∧ IsUnit (q - 1) ∧ IsUnit (2 * q - 1) :=
-  ⟨isUnit_iff_ne_zero.2 (by linarith), isUnit_iff_ne_zero.2 (by linarith),
-    isUnit_iff_ne_zero.2 (by linarith)⟩
-
-/-- **No area with `a₀ ≤ q` satisfies the corpus conjecture when `4 s > 1`.** -/
-theorem corpusConjecture_false_of_le {q twoPi s a0 : K} (hq : 1 < q) (htw : twoPi ≠ 0)
+/-- **No area with `a₀ ≤ q` satisfies the corpus conjecture when `4 s > 1`.** Here `q > 1`, and
+`q`, `q − 1`, `2q − 1` and `twoPi` are units (over an ordered field, `q > 1` and `twoPi ≠ 0` give
+all four). -/
+theorem corpusConjecture_false_of_le {q twoPi s a0 : K} (hq : 1 < q) (u : IsUnit q)
+    (u1 : IsUnit (q - 1)) (u2 : IsUnit (2 * q - 1)) (htw : IsUnit twoPi)
     (hs : 1 < 4 * s) (ha : a0 ≤ q) :
     ¬ ∃ S B : K → K, LCQHorizonCorpusAreaConjecture q twoPi s a0 S B := by
-  obtain ⟨u, u1, u2⟩ := units_of_one_lt hq
-  rw [corpusConjecture_iff u u1 u2 (isUnit_iff_ne_zero.2 htw)]
+  rw [corpusConjecture_iff u u1 u2 htw]
   intro h
   nlinarith
 
 /-- **The five pre-registered corpus areas are all at most `q` when `q > 1`:**
 C1 `(q⁻¹)²` (one-step cone radius, squared), C2 `q⁻¹ ħ_q` (one null step), C3 `ℓ_P(q)² = 1`
 (unit Reeb circuit), C4 `q⁻¹` (cone radius times unit circuit width), C5 `ħ_q G_q / c_q³ = q`
-(one corpus Planck area). -/
-theorem corpusArea_candidates_le {q : K} (hq : 1 < q) :
+(one corpus Planck area). Here `q`, `q − 1` and `2q − 1` are units, and `q⁻¹` is
+`Ring.inverse q`. -/
+theorem corpusArea_candidates_le {q : K} (hq : 1 < q) (u : IsUnit q) (u1 : IsUnit (q - 1))
+    (u2 : IsUnit (2 * q - 1)) :
     horizConeRadius q 1 ^ 2 ≤ q ∧ horizConeRadius q 1 * reebCompTime q 1 ≤ q ∧
       normalisedCircuitLength q ^ 2 ≤ q ∧ horizConeRadius q 1 ≤ q ∧
       hbarQ q * gravCouplingG q * Ring.inverse (causalSpeed q) ^ 3 ≤ q := by
-  obtain ⟨u, u1, u2⟩ := units_of_one_lt hq
-  have hq0 : 0 < q := by linarith
-  have hi : Ring.inverse q = q⁻¹ := congrFun Ring.inverse_eq_inv' q
-  have hi0 : 0 < q⁻¹ := inv_pos.2 hq0
-  have hi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hr : horizConeRadius q 1 = q⁻¹ := by
-    unfold horizConeRadius; rw [hi]; simp
-  have ht : reebCompTime q 1 = 1 - q⁻¹ := by
-    unfold reebCompTime hbarQ QStep.stepBwd
-    rw [hi]; simp
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ u
+  have hi0 : 0 < Ring.inverse q := by
+    rcases lt_or_ge 0 (Ring.inverse q) with h | h
+    · exact h
+    · nlinarith
+  have hi1 : Ring.inverse q < 1 := by nlinarith
+  have hr : horizConeRadius q 1 = Ring.inverse q := by
+    simp only [horizConeRadius, Nat.cast_one, one_mul]
+  have ht : reebCompTime q 1 = 1 - Ring.inverse q := by
+    simp only [reebCompTime, hbarQ, QStep.stepBwd, Nat.cast_one, one_mul]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hr]; nlinarith
   · rw [hr, ht]; nlinarith
@@ -182,8 +182,10 @@ theorem corpusArea_candidates_le {q : K} (hq : 1 < q) :
   · rw [(gravCoupling_planck_units_and_newton_area u u1 u2).2.1]
 
 /-- **Scope-(a) negative: none of the five corpus areas gives `S = A/4`, for any `q > 1`,** when the
-puncture entropy has `4 s > 1` (the Catalan rate `ln 2` does). -/
-theorem corpusArea_candidates_refuted {q twoPi s : K} (hq : 1 < q) (htw : twoPi ≠ 0)
+puncture entropy has `4 s > 1` (the Catalan rate `ln 2` does). Here `q`, `q − 1`, `2q − 1` and
+`twoPi` are units. -/
+theorem corpusArea_candidates_refuted {q twoPi s : K} (hq : 1 < q) (u : IsUnit q)
+    (u1 : IsUnit (q - 1)) (u2 : IsUnit (2 * q - 1)) (htw : IsUnit twoPi)
     (hs : 1 < 4 * s) :
     (¬ ∃ S B : K → K,
         LCQHorizonCorpusAreaConjecture q twoPi s (horizConeRadius q 1 ^ 2) S B) ∧
@@ -194,10 +196,9 @@ theorem corpusArea_candidates_refuted {q twoPi s : K} (hq : 1 < q) (htw : twoPi 
       (¬ ∃ S B : K → K, LCQHorizonCorpusAreaConjecture q twoPi s (horizConeRadius q 1) S B) ∧
       (¬ ∃ S B : K → K, LCQHorizonCorpusAreaConjecture q twoPi s
           (hbarQ q * gravCouplingG q * Ring.inverse (causalSpeed q) ^ 3) S B) := by
-  obtain ⟨c1, c2, c3, c4, c5⟩ := corpusArea_candidates_le hq
-  exact ⟨corpusConjecture_false_of_le hq htw hs c1, corpusConjecture_false_of_le hq htw hs c2,
-    corpusConjecture_false_of_le hq htw hs c3, corpusConjecture_false_of_le hq htw hs c4,
-    corpusConjecture_false_of_le hq htw hs c5⟩
+  obtain ⟨c1, c2, c3, c4, c5⟩ := corpusArea_candidates_le hq u u1 u2
+  have f := fun {a0 : K} (ha : a0 ≤ q) => corpusConjecture_false_of_le hq u u1 u2 htw hs ha
+  exact ⟨f c1, f c2, f c3, f c4, f c5⟩
 
 end Ordered
 

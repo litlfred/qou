@@ -208,8 +208,8 @@ theorem tauAssignment_swap_no_target_transition {i j : B}
     exact hij1 (mul_right_cancel h')
   -- the kernel witness state (detecting `1` and `σW i` via Coxeter length `0`)
   have hlen0_eq : ∀ y : W, cs.length y = 0 → y = 1 := fun y hy => by
-    rcases cs.exists_reduced_word y with ⟨ω, hlen, rfl⟩
-    rw [List.eq_nil_of_length_eq_zero (hlen.trans hy), wordProd_nil]
+    rcases cs.exists_isReduced y with ⟨ω, hlen, rfl⟩
+    rw [List.eq_nil_of_length_eq_zero (hlen.symm.trans hy), wordProd_nil]
   set w : W → ℂ := fun x =>
     if cs.length x = 0 then -I else if cs.length (x * σW i) = 0 then 1 else 0
     with hwdef

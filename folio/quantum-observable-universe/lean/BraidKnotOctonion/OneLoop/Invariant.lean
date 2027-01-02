@@ -219,7 +219,7 @@ theorem curveRow_reverse (L : Loop T.gluing) :
 theorem atVertex_apply (h : T.gluing.WellFormed) (d s : Side n) :
     atVertex T.gluing d s = 0 ∧ (∀ m, (around T.gluing)^[m] d ≠ s) ∨
       atVertex T.gluing d s = 1 ∧ ∃ m, (around T.gluing)^[m] d = s := by
-  rw [atVertex, sum_apply]
+  rw [atVertex, Finset.sum_apply]
   by_cases hs : ∃ m, (around T.gluing)^[m] d = s
   · right
     refine ⟨?_, hs⟩

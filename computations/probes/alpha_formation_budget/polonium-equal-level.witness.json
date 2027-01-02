@@ -33,9 +33,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-24T01:50:35.939330+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T13:07:03.140912+00:00",
  "scriptFile": "polonium_equal_level_probe.py",
- "scriptHash": "e4ccba8bd7c5",
- "commitSha": "2dfed9c0dab5c842f4ff22f08183f29b92c9b64a"
+ "scriptHash": "f34ec49138b4",
+ "commitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "scriptCommitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

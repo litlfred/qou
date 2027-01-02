@@ -74,7 +74,7 @@ theorem Moves.join {V V₂ W : Set M} {τ ρ : ℝ → M → M} (hV₂ : IsOpen 
         simp only [mem_inter_iff, mem_preimage, joinPath_left _ _ h]
       rw [e]
       exact (h3 _ ⟨by linarith [hs.1], by linarith⟩ A hA).trans
-        (mul_le_mul_right' le_self_add _)
+        (mul_le_mul_left le_self_add _)
     · have hs' : 2 * s - 1 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hs.2]⟩
       have hm : MeasurableSet (V₂ ∩ ρ (2 * s - 1) ⁻¹' A) := by
         have c3 : ContinuousOn (ρ (2 * s - 1)) V₂ :=
@@ -94,9 +94,9 @@ theorem Moves.join {V V₂ W : Set M} {τ ρ : ℝ → M → M} (hV₂ : IsOpen 
       calc ν (V ∩ joinPath τ ρ s ⁻¹' A) ≤ ν (V ∩ τ 1 ⁻¹' (V₂ ∩ ρ (2 * s - 1) ⁻¹' A)) :=
             measure_mono e
         _ ≤ C * ν (V₂ ∩ ρ (2 * s - 1) ⁻¹' A) := h3 1 ⟨zero_le_one, le_rfl⟩ _ hm
-        _ ≤ C * (D * ν A) := mul_le_mul_left' (h4 _ hs' A hA) C
+        _ ≤ C * (D * ν A) := mul_le_mul_right (h4 _ hs' A hA) C
         _ = C * D * ν A := (mul_assoc _ _ _).symm
-        _ ≤ _ := mul_le_mul_right' le_add_self _
+        _ ≤ _ := mul_le_mul_left le_add_self _
   misses := fun b L hb => by
     have n1 := h1.misses b L hb
     have n2 := h2.misses b L hb
@@ -104,7 +104,7 @@ theorem Moves.join {V V₂ W : Set M} {τ ρ : ℝ → M → M} (hV₂ : IsOpen 
     set N := {x ∈ V₂ | ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc 0 L, ρ s x = b t}
     have n3 : ν (V ∩ τ 1 ⁻¹' toMeasurable ν N) = 0 := by
       refine le_antisymm ((h3 1 ⟨zero_le_one, le_rfl⟩ _ (measurableSet_toMeasurable ν N)).trans ?_)
-        (zero_le _)
+        zero_le
       rw [measure_toMeasurable, n2, mul_zero]
     refine measure_mono_null ?_ (measure_union_null n1 n3)
     rintro x ⟨hx, s, hs, t, ht, e⟩

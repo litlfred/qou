@@ -35,10 +35,10 @@ theorem state_analytic {G : ℂ → ℂ → ℂ} (hG : IsState G) {b : ℂ} (hb 
         (by norm_num)
     exact ((analyticAt_const.mul h1).neg).cexp
   have a0 : ∀ b ∈ S, AnalyticAt ℂ (J0 G) b := fun b hb => (an b hb).mul
-    (AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (0, b)) (hG.ana _ _ hb)
+    (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (0, b)) (hG.ana _ _ hb)
       (analyticAt_const.prod analyticAt_id))
   have a1 : ∀ b ∈ S, AnalyticAt ℂ (Jm G) b := fun b hb => (an b hb).mul
-    (AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (-b⁻¹, b)) (hG.ana _ _ hb)
+    (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (-b⁻¹, b)) (hG.ana _ _ hb)
       ((analyticAt_inv (nz b hb)).neg.prod analyticAt_id))
   refine ⟨a0 b hb, a1 b hb, ?_⟩
   have d2 : AnalyticOnNhd ℂ (fun b => (starRingEnd ℂ) (J0 G ((starRingEnd ℂ) b))) S := by

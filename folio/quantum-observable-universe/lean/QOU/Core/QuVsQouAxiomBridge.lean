@@ -53,7 +53,7 @@ def QuantumUniverse.toUniversalCalculus (U : QuantumUniverse.{u, v, w} R) :
   fork := U.differentialForms
   isLimit := U.differentialForms_isLimit
 
-/-- Condition (ii) of a quantum observable universe is the unbundled `AdjointObservability`. -/
+/-- Axiom N1 of a quantum observable universe is the unbundled `AdjointObservability`. -/
 def QuantumObservableUniverse.toAdjointObservability
     (Q : QuantumObservableUniverse.{u, v, w} R) :
     AdjointObservability Q.frobHopf.counit where
@@ -64,7 +64,7 @@ def QuantumObservableUniverse.toAdjointObservability
   nontrivial := Q.adjoint_nontrivial
   vanishing := Q.adjoint_vanishing
 
-/-- Condition (iii) of a quantum observable universe supplies the cap; with a cup on the
+/-- Axiom W2 of a quantum observable universe supplies the cap; with a cup on the
 fundamental object it gives the `VolumeLoopData` from which `(k, δ)` is extracted. -/
 def QuantumObservableUniverse.toVolumeLoopData (Q : QuantumObservableUniverse.{u, v, w} R)
     (cup : 𝟙_ Q.C ⟶ Q.fundamentalObj ⊗ Q.fundamentalObj) :
@@ -72,7 +72,7 @@ def QuantumObservableUniverse.toVolumeLoopData (Q : QuantumObservableUniverse.{u
   VolumeLoopData.ofExteriorSquare Q.exteriorSquareProj Q.volumeIso cup
 
 /-- **Loop extraction for a quantum observable universe.** The Temperley–Lieb relation
-`e ≫ e = δ · e` holds for the cap of condition (iii) and any cup, with `δ` a closed diagram of
+`e ≫ e = δ · e` holds for the cap of axiom W2 and any cup, with `δ` a closed diagram of
 `Q.C`. Only the volume constraint is used. -/
 theorem QuantumObservableUniverse.loop_extraction (Q : QuantumObservableUniverse.{u, v, w} R)
     (cup : 𝟙_ Q.C ⟶ Q.fundamentalObj ⊗ Q.fundamentalObj) :

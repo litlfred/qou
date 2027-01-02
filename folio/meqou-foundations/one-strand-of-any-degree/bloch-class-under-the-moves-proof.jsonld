@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-bloch-class-under-the-moves",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bloch-class-under-the-moves",
+  "kind": "proof",
+  "title": "Proof that the Bloch class of a diagram is kept by the Reidemeister moves",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-bloch-class-under-the-moves"
+  ],
+  "text": "bloch-class-under-the-moves-proof.md",
+  "provenance": "authored"
+}

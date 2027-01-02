@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-bring-trilog-depth-3-witness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-trilog-depth-3-witness",
+  "kind": "remark",
+  "title": "The trilogarithm at $\\zeta_5$ as a depth-3 value (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-two-filtration-bridge-general",
+    "papers/meqou-standard-model/blocks/prop-bring-trilog-imaginary-tate-rational"
+  ],
+  "cites": [
+    "references/bloch2000",
+    "references/kontsevich1995",
+    "references/zagier1986"
+  ],
+  "tags": [
+    "reading",
+    "depth-3",
+    "trilogarithm",
+    "zeta-5",
+    "bring",
+    "S5-symmetry",
+    "graded-mikusinski",
+    "functional-equation-cross-validation",
+    "50-digit-precision",
+    "numerical-witness"
+  ],
+  "text": "bring-trilog-depth-3-witness.md",
+  "provenance": "authored"
+}

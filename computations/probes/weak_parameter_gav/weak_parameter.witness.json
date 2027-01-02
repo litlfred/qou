@@ -1,4 +1,5 @@
 {
+ "scriptFile": "weak_parameter_probe.py",
  "W1_b=q0": {
   "b": "1.109978583",
   "g_A": "1.2545035",
@@ -24,5 +25,12 @@
   "passes": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T02:48:34.467600+00:00",
+ "scriptHash": "a9d559ad3285",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

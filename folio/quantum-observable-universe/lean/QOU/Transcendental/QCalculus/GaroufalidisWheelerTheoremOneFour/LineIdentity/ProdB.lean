@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour.LowerThetaConstants.BconstLow
 import QOU.Core.GaroufalidisWheeler.ParameterMoves
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 
 set_option autoImplicit false

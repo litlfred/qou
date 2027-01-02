@@ -40,9 +40,9 @@ theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (h
   have hc : ContDiff ℝ 2 (face (R := ℝ) 0) := by
     refine contDiff_pi.2 fun j => ?_
     fin_cases j
-    · exact ((contDiff_const.sub (contDiff_apply ℝ ℝ (0 : Fin 2))).sub (contDiff_apply ℝ ℝ (1 : Fin 2)))
-    · exact contDiff_apply ℝ ℝ (0 : Fin 2)
-    · exact contDiff_apply ℝ ℝ (1 : Fin 2)
+    · exact ((contDiff_const.sub (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2))).sub (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)))
+    · exact contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)
+    · exact contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)
   have hBV : ∀ i j, ContDiffOn ℝ 2 (fun r => β (face 0 r) i j) V := fun i j => (hβ i j).comp hc.contDiffOn fun r hr => hr
   have hlV : ContDiffOn ℝ 2 (fun r => l (face 0 r)) V := hl.comp hc.contDiffOn fun r hr => hr
   have hmV : ContDiffOn ℝ 2 (fun r => m (face 0 r)) V := hm.comp hc.contDiffOn fun r hr => hr

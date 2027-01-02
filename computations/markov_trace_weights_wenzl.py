@@ -552,7 +552,9 @@ def main():
     }
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, os.path.join(here, "substrate"))
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     _wb = WitnessBuilder.wrap_legacy(
         "markov-trace-weights-wenzl", witness,
         script_path=__file__, engine="python", start_time=_T0,
@@ -576,7 +578,13 @@ def main():
                 "z_- = z - (q - q^-1); Ocneanu/HOMFLY form at a^2 = z/z_-"),
     )
     _wb.add_parameter("n_lambda_equalities_checked", n_checked)
-    out = _wb.save()
+    out = _wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic verification of Wenzl Markov-trace weights y_lambda(q) "
+            "in indeterminate q; never evaluates numerical q0"
+        ),
+    })
     print("witness written:", out)
     return 0 if all_match else 1
 

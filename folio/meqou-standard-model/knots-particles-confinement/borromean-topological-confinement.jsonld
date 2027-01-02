@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-topological-confinement",
+  "kind": "remark",
+  "title": "Topological three-body inseparability",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-borromean-baryon"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-borromean-baryon",
+  "tags": [
+    "borromean",
+    "color-confinement",
+    "brunnian",
+    "unknot",
+    "quark-isolation",
+    "topology"
+  ],
+  "text": "borromean-topological-confinement.md",
+  "provenance": "authored"
+}

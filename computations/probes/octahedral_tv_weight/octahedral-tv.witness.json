@@ -55,8 +55,12 @@
  "P4_n_eff_max_208Pb": "3.6521739130434785",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:22.978210+00:00",
  "scriptFile": "octahedral_tv_probe.py",
- "scriptHash": "d852f6bde558",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "6c4ceb72a2b1",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLRectStrandCategory
 import QOU.Core.FibreRankChirality
 import Mathlib.CategoryTheory.Monoidal.Linear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A quantum observable universe with a prescribed loop value
 
@@ -143,7 +146,7 @@ end Frob
 /-- Tensoring is additive in a quantum universe, because it is after the faithful functor. -/
 instance preQ (Q : QuantumUniverse.{u, v, w} R) : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
 
-instance linQ (Q : QuantumUniverse.{u, v, w} R) : MonoidalLinear R Q.C := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+instance linQ (Q : QuantumUniverse.{u, v, w} R) : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful (R := R) Q.fibreFunctor
 
 variable (S : StrandCategory.{u', v', w} R)
 
@@ -257,7 +260,7 @@ theorem chiral_strandTL_iff (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R
   letI := Q.fibreAdditive; letI := Q.fibreLinear; letI := Q.braidedInst
   haveI := Q.fibreFaithful
   haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+  haveI := MonoidalLinear.ofFaithful (R := R) Q.fibreFunctor
   exact congrArg _ ((strandTL a).braiding_eq_inv_strand Q.C (braiding_eq_inv a rfl ha))
 
 end TemperleyLieb

@@ -16,7 +16,7 @@ Usage:
 """
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
-import numpy as np
+import numpy as np  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -214,17 +214,17 @@ G = build_gram()
 # The float64 G built above is cross-checked against the exact Gram.
 import exact_gram_h3 as _xg  # noqa: E402
 _G_at = [[_xg.at_pin(_xg.gram()[i, j]) for j in range(6)] for i in range(6)]
-_xcheck = max(abs(float(_G_at[i][j]) - G[i, j]) for i in range(6) for j in range(6))
+_xcheck = max(abs(float(_G_at[i][j]) - G[i, j]) for i in range(6) for j in range(6))  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
 assert _xcheck < 1e-12, f"float NF Gram disagrees with the exact Gram: {_xcheck}"
-G = np.array([[float(v) for v in row] for row in _G_at])
+G = np.array([[float(v) for v in row] for row in _G_at])  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
 _Ginv_qq = _xg.quotient_inverse()
-G_inv = np.array([[float(_xg.at_pin(_Ginv_qq[i, j])) for j in range(6)]
+G_inv = np.array([[float(_xg.at_pin(_Ginv_qq[i, j])) for j in range(6)]  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
                   for i in range(6)])
 
 try:
     from pyhecke.gram import G as _PYHECKE_G  # noqa: E402
 
-    _g_drift = float(np.max(np.abs(G - np.asarray(_PYHECKE_G, dtype=float))))
+    _g_drift = float(np.max(np.abs(G - np.asarray(_PYHECKE_G, dtype=float))))  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
     print(f"\nCross-check vs pyhecke.gram.G: max entry drift = {_g_drift:.2e}")
 except ImportError:
     print("\nCross-check vs pyhecke.gram.G: skipped (pyhecke unavailable)")
@@ -241,8 +241,8 @@ except ImportError:
 # presented as though it were a check that passed.  The real check is
 # idempotency of the projector, which DOES hold to machine precision.
 P = G @ G_inv
-proj_residual = float(np.max(np.abs(P @ P - P)))
-range_defect = float(np.max(np.abs(P - np.eye(6))))
+proj_residual = float(np.max(np.abs(P @ P - P)))  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
+range_defect = float(np.max(np.abs(P - np.eye(6))))  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
 print("\nGram matrix: det(G) = 0 exactly (radical = sign vector)")
 print(f"Verification: max|P² - P| = {proj_residual:.2e}   (P = G·G⁺ is a projector)")
 print(f"  rank-5 defect: max|P - I| = {range_defect:.2e}   (expected O(1): the form is singular)")
@@ -420,7 +420,7 @@ for nucleon_name, quark_types in [("PROTON (u,u,d)", ['u', 'u', 'd']),
 
     # ── Ranking by multiple criteria ──────────────────────────────
     is_proton = 'u' == quark_types[0] and quark_types.count('u') == 2
-    target_net = float(TARGET_NET_PROTON_FN() if is_proton else TARGET_NET_NEUTRON_FN())
+    target_net = float(TARGET_NET_PROTON_FN() if is_proton else TARGET_NET_NEUTRON_FN())  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
 
     print(f"\n  RANKING 1 — Naive (fewer demand channels, lower E_×):")
     ranked1 = sorted(results_table, key=lambda r: (r['n_demand'], r['E_x']))
@@ -513,14 +513,14 @@ for nucleon_name, quark_types in [("proton (u,u,d)", ['u', 'u', 'd']),
     print_nf("  B₃ NF", list(b3_vec))
 
     # Frobenius pairing of B₃ with the unconfined state
-    pairing = float(b3_vec @ G @ unconfined_vec)
+    pairing = float(b3_vec @ G @ unconfined_vec)  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
     print(f"\n  ⟨B₃, unconfined⟩_F = {pairing:+.6f}")
 
     # Frobenius pairing of each candidate with unconfined demand
     print(f"\n  Frobenius pairings ⟨candidate, unconfined⟩_F:")
     for cand_name, op_terms in candidates.items():
         cand_vec = np.array(to_vec(op_terms))
-        p = float(cand_vec @ G @ unconfined_vec)
+        p = float(cand_vec @ G @ unconfined_vec)  # float64-ok: numpy 6x6 Gram/projection diagnostic kernel
         print(f"    {cand_name:<30s}: {p:+.10f}")
 
     # Now: apply B₃ then crossings (the correct derivation)

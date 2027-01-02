@@ -1,5 +1,6 @@
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Core.FiveTwoLevelSevenBridge
+import QOU.Core.FiveTwoLevelSevenOrbit
 
 /-!
 # The level-7 bridge: the correction is `−π²`, and it is one `arg`
@@ -68,12 +69,10 @@ namespace QOU.QBeta.FiveTwoDeformedSaddle
 
 open Real Complex
 
-/-! ### 1. The cubic *is* the log relation -/
+/-! ### 1. The cubic *is* the log relation
 
-/-- The level-7 cubic is `unitCubic (−1)` — the curve at `x = −1`, the endpoint
-of the transport arc. -/
-theorem levelSeven_eq_unitCubic (y : ℝ) : unitCubic (-1) y = y ^ 3 + 2 * y ^ 2 - y - 1 := by
-  unfold unitCubic; ring
+`levelSeven_eq_unitCubic` (the level-7 cubic is `unitCubic (−1)`) is in
+`QOU.Nuclear.FiveTwoUnitCubic`, beside `unitCubic`. -/
 
 /-! ### 2. The correction, per root -/
 
@@ -89,56 +88,16 @@ noncomputable def corr (y : ℝ) : ℝ :=
 `x³ − 2x² − x + 1`. The bridge is about roots of `y³ + 2y² − y − 1`. These are
 the *same* configuration: `y ↦ −y` carries one cubic to the other, so the six
 arguments `extended_sum` uses are the level-7 roots and their negatives.
+`levelSeven_orbit_data` proves it over an ordered commutative ring, with inverse witnesses,
+in `QOU.Core.FiveTwoLevelSevenBridge`.
 
-Proved here rather than assumed, because "the same up to sign" is exactly the
-kind of step that turns out to be off by a reciprocal.
--/
+### 4. Non-vacuity
 
-/-- **The orbit, packaged with the signs `corr_sum_eq_neg_pi_sq` needs.**
+`levelSeven_has_pos_root` (one root in `(0,1)`) and `levelSeven_other_roots_neg` (the others
+are negative) are in `QOU.Nuclear.FiveTwoUnitCubic`. So `corr_sum_eq_neg_pi_sq` is not about
+an empty configuration.
 
-For the root `x ∈ (1/2, 1)`, the three negated orbit members are level-7 roots:
-`(1−x)/x` lies in `(0,1)`, and `−1/(1−x)`, `−x` are negative with `1 + y ≠ 0`. -/
-theorem levelSeven_orbit_data {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
-    (hlo : 1 / 2 < x) (hhi : x < 1) :
-    ((1 - x) / x) ^ 3 + 2 * ((1 - x) / x) ^ 2 - ((1 - x) / x) - 1 = 0 ∧
-    (-(1 / (1 - x))) ^ 3 + 2 * (-(1 / (1 - x))) ^ 2 - (-(1 / (1 - x))) - 1 = 0 ∧
-    (-x) ^ 3 + 2 * (-x) ^ 2 - (-x) - 1 = 0 ∧
-    0 < (1 - x) / x ∧ (1 - x) / x < 1 ∧
-    -(1 / (1 - x)) < 0 ∧ -x < 0 ∧
-    1 + -(1 / (1 - x)) ≠ 0 ∧ 1 + -x ≠ 0 := by
-  have hx0 : (0 : ℝ) < x := by linarith
-  have hx0' : x ≠ 0 := ne_of_gt hx0
-  have h1x : (0 : ℝ) < 1 - x := by linarith
-  have h1x' : (1 : ℝ) - x ≠ 0 := ne_of_gt h1x
-  refine ⟨?_, ?_, levelSeven_of_neg hx, by positivity, ?_, ?_, by linarith, ?_, by linarith⟩
-  · have h := levelSeven_of_orbit_third hx (isUnit_iff_ne_zero.mpr hx0')
-    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
-  · have h := levelSeven_of_orbit_first hx (isUnit_iff_ne_zero.mpr h1x')
-    simpa only [Ring.inverse_eq_inv', one_div] using h
-  · rw [div_lt_one hx0]; linarith
-  · have : (0 : ℝ) < 1 / (1 - x) := by positivity
-    linarith
-  · have hne : 1 + -(1 / (1 - x)) = -x / (1 - x) := by
-      field_simp
-      ring
-    rw [hne]
-    exact div_ne_zero (by simpa using hx0') h1x'
-
-/-! ### 4. Non-vacuity -/
-
-/-- **Non-vacuity.** The level-7 cubic really does have one root in `(0,1)` and
-two negative ones — reusing `FiveTwoRootStructure` at `c = −1`, where
-`unitCubic (−1)` *is* this cubic. So `corr_sum_eq_neg_pi_sq` is not about an
-empty configuration. -/
-theorem levelSeven_has_pos_root : ∃ t ∈ Set.Ioo (0 : ℝ) 1, t ^ 3 + 2 * t ^ 2 - t - 1 = 0 := by
-  obtain ⟨t, ht, h⟩ := exists_root_mem_Ioo (-1)
-  exact ⟨t, ht, by rwa [levelSeven_eq_unitCubic] at h⟩
-
-/-- And every other real root is negative — `real_root_neg_of_ne` at `c = −1`. -/
-theorem levelSeven_other_roots_neg {t r : ℝ} (ht0 : 0 < t) (ht1 : t < 1)
-    (hpt : t ^ 3 + 2 * t ^ 2 - t - 1 = 0) (hpr : r ^ 3 + 2 * r ^ 2 - r - 1 = 0)
-    (hne : r ≠ t) : r < 0 :=
-  real_root_neg_of_ne (c := -1) (by norm_num) ht0 ht1
-    (by rwa [levelSeven_eq_unitCubic]) (by rwa [levelSeven_eq_unitCubic]) hne
+These four statements were moved out of this module (strangler ratchet
+`transcendental-per-theorem`); their names and namespace are unchanged. -/
 
 end QOU.QBeta.FiveTwoDeformedSaddle

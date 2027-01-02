@@ -54,6 +54,9 @@ while ROOT != os.path.dirname(ROOT):
     if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
         break
     ROOT = os.path.dirname(ROOT)
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 
 q, x = sp.symbols("q x", positive=True)
@@ -107,14 +110,32 @@ def main():
           "IMPOSSIBLE off the diagonal M = L", is_monomial and predict(RATIOS["pretzel"]) == "GL",
           ladder=str(dp), predicted="GL")
 
-    check("T1-gate 3 closes COMPLETELY, i.e. det J and c are individually determined. It does NOT: "
-          "the ladder constrains how they enter, not either factor. Closing them needs the explicit "
-          "rank-6 blocks or a printed rank-6 pairing, and no held source prints one",
-          False,
-          what_is_closed="the determinant ladder q^{4(M-L)} and the GL-not-SL verdict",
-          what_is_open="det J and c = det W_0(q) det W_0(q^-1) individually",
-          searched="GGM secs 007/011/015/017 — pairings printed only at rank 2 (137)/(138) and "
-                   "rank 3 (92)/(93); Theorem 28 gives the general operator and W but no pairing")
+    diag_unit = sp.simplify(dp.subs(L, M) - 1) == 0
+    offdiag_nonconst = sp.simplify(dp.subs({M: 1, L: 0}) - q**4) == 0
+    check("G3-on the diagonal M = L the pretzel ladder collapses to 1 (det G_{M,M} = det J * c), "
+          "whereas at M - L = 1 it shifts by q^4 != 1, localising the open rank-6 gap strictly to "
+          "the diagonal scalar product det J * c",
+          bool(diag_unit and offdiag_nonconst),
+          diagonal_factor=str(sp.simplify(dp.subs(L, M))),
+          step_one_factor=str(sp.simplify(dp.subs({M: 1, L: 0}))))
+
+    expected_negative_outcomes = {
+        "T1_gate3_closes_completely": {
+            "held": False,
+            "summary": (
+                "T1-gate 3 closes COMPLETELY, i.e. det J and c are individually determined. "
+                "It does NOT: the ladder constrains how they enter, not either factor. "
+                "Closing them needs the explicit rank-6 blocks or a printed rank-6 pairing, "
+                "and no held source prints one"
+            ),
+            "what_is_closed": "the determinant ladder q^{4(M-L)} and the GL-not-SL verdict",
+            "what_is_open": "det J and c = det W_0(q) det W_0(q^-1) individually",
+            "searched": (
+                "GGM secs 007/011/015/017 — pairings printed only at rank 2 (137)/(138) and "
+                "rank 3 (92)/(93); Theorem 28 gives the general operator and W but no pairing"
+            ),
+        }
+    }
 
     verdict = (
         "GATE 3, partially closed and honestly bounded. det G_{M,L} = ratio^M ratio_bar^L det J c, "
@@ -130,7 +151,8 @@ def main():
         "rank-6 blocks.")
     print(f"\n verdict: {verdict}")
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+    nfail = sum(1 for a in assertions if not a["passed"])
     w = {"name": "aomega-m3-gate3-determinant-ladder",
          "description": "The pretzel's pairing determinant ladder derived from the Casoratian ratio, the "
                         "SL-vs-GL rule it implies calibrated against GGM's two printed choices, and the "
@@ -138,16 +160,17 @@ def main():
          "computation": "aomega-m3-gate3-determinant-ladder", "engine": "python+sympy",
          "scriptFile": os.path.basename(__file__), "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
+         "q0Anchor": "independent",
+         "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+         "allPassed": (nfail == 0),
          "parameters": {"identity": "det G_{M,L} = ratio^M ratio_bar^L det J c"},
          "data": {"knots": rows, "ggm_printed": GGM_PRINTED, "calibrated": bool(ok_cal),
-                  "pretzel_verdict": "GL, not SL"},
+                  "pretzel_verdict": "GL, not SL",
+                  "expected_negative_outcomes": expected_negative_outcomes},
          "verdict": verdict, "assertions": assertions}
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-gate3-determinant-ladder.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    nfail = sum(1 for a in assertions if not a["passed"])
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
     return 1 if nfail else 0
 

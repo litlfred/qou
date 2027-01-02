@@ -32,7 +32,7 @@ theorem state_sectors {G : ℂ → ℂ → ℂ} (hG : IsState G) :
     obtain ⟨-, -, p, -, -, an, -⟩ := csq_spec h0 hr
     have a := state_analytic hG p
     have h1 : DifferentiableAt ℂ (fun τ => J0 G (csq τ) + Jm G (csq τ)) τ :=
-      ((a.1.add a.2.1).comp' an).differentiableAt
+      ((a.1.add a.2.1).fun_comp an).differentiableAt
     have h2 : DifferentiableAt ℂ (fun σ : ℂ => (volR : ℂ) / σ) τ := (differentiableAt_const _).div differentiableAt_id h0
     exact (h1.const_mul I).mul h2.neg.cexp
   have bL : ∀ σ : ℂ, σ ≠ 0 → ‖σ‖ ≤ 1 / 4 → 0 ≤ σ.re → 0 ≤ σ.im → ‖σ ^ 2‖ * ‖secL G (-σ)‖ ≤ C := by
@@ -76,7 +76,7 @@ theorem state_sectors {G : ℂ → ℂ → ℂ} (hG : IsState G) :
       diffL := fun τ h0 _ hr => by
         obtain ⟨-, -, p, -, -, an, -⟩ := csq_spec (neg_ne_zero.2 h0) (by rw [neg_re]; linarith)
         have h1 : DifferentiableAt ℂ (fun τ => J0 G (csq (-τ))) τ :=
-          (((state_analytic hG p).1.comp' an).differentiableAt).comp τ (f := fun τ : ℂ => -τ) differentiableAt_id.neg
+          (((state_analytic hG p).1.fun_comp an).differentiableAt).comp τ (f := fun τ : ℂ => -τ) differentiableAt_id.neg
         have h2 : DifferentiableAt ℂ (fun σ : ℂ => (volR : ℂ) / σ) τ :=
           (differentiableAt_const _).div differentiableAt_id h0
         exact h1.mul h2.neg.cexp

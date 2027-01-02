@@ -96,7 +96,7 @@ theorem isUnit_card_of_tracial_state [Nonempty n] (φ : Matrix n n R →ₗ[R] R
   obtain ⟨i₀⟩ := ‹Nonempty n›
   have h := tracial_eq_smul_trace φ hφ i₀ 1
   rw [h1, trace_one] at h
-  exact isUnit_of_mul_eq_one_right _ _ h.symm
+  exact IsUnit.of_mul_eq_one_right _ h.symm
 
 /-! The average itself, over `R` with an inverse of `d` supplied, is
 `QOU.MassTheory.CentreAveraging.avg` (conjugation invariant, unital, trace preserving, and central

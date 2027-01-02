@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-strand-hecke-exclusion-and-symmetric-channels",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-strand-hecke-exclusion-and-symmetric-channels",
+  "kind": "proof",
+  "title": "Proof of the exclusion-channel and symmetric-channel decomposition under two-strand Hecke braiding",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-strand-hecke-exclusion-and-symmetric-channels"
+  ],
+  "text": "two-strand-hecke-exclusion-and-symmetric-channels-proof.md",
+  "provenance": "authored"
+}

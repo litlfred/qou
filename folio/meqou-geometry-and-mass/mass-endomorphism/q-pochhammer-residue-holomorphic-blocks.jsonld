@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-residue-holomorphic-blocks",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:q-pochhammer-residue-holomorphic-blocks",
+  "kind": "theorem",
+  "title": "Finite $q$-Pochhammer pole-residue factorisation and $\\mathrm{SL}_2(R[[q]])$-invariant holomorphic blocks",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-law-of-sines"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-residue-holomorphic-blocks"
+  ],
+  "cites": [
+    "references/andersen-kashaev2014",
+    "references/garoufalidis-kashaev2015",
+    "references/garoufalidis-kashaev2017",
+    "references/beem-dimofte-pasquetti2014",
+    "references/dimofte-gaiotto-gukov2013"
+  ],
+  "tags": [
+    "q-pochhammer",
+    "holomorphic-blocks",
+    "stokes-invariance",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks",
+  "text": "q-pochhammer-residue-holomorphic-blocks.md",
+  "provenance": "authored"
+}

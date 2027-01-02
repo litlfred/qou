@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "antony-pape-britz1997",
+  "type": "article-journal",
+  "title": "Coulomb Displacement Energies Between Analog Levels for 3 ≤ A ≤ 239",
+  "author": [
+    {
+      "family": "Antony",
+      "given": "M.S."
+    },
+    {
+      "family": "Pape",
+      "given": "A."
+    },
+    {
+      "family": "Britz",
+      "given": "J."
+    }
+  ],
+  "container-title": "Atomic Data and Nuclear Data Tables",
+  "volume": "66",
+  "issue": "1",
+  "page": "1-63",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1006/adnd.1997.0740",
+  "note": "Checked against Crossref (doi:10.1006/adnd.1997.0740) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

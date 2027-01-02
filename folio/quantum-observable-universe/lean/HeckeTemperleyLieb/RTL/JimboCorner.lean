@@ -80,7 +80,7 @@ theorem eq_of_le_of_linearIndependent {R M : Type*} [CommRing R] [AddCommGroup M
     have h0 : g none • D w = 0 := by
       have := congrArg D hg
       simpa [u, map_sum, hDv, hDd] using this
-    have hn0 : g none = 0 := (smul_eq_zero.mp h0).resolve_right hw
+    have hn0 : g none = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right hw
     have hs : ∑ i, g (some i) • v i = 0 := by simpa [u, hn0] using hg
     rintro (_ | i)
     · exact hn0
@@ -148,7 +148,7 @@ theorem eq_pBlocks {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
   let ι : {c : ColorConfig n 2 // Sorted (inBlockGens n k) c} ↪ Fin r :=
     (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb hrank)
   let j : LinearMap.range P →ₗ[R] (Fin r → R) :=
-    (Function.ExtendByZero.linearMap R ι) ∘ₗ resSorted P
+    (Function.ExtendByZero.linearMap R R ι) ∘ₗ resSorted P
   have hj : Function.Injective j := fun a b hab => by
     refine resSorted_injective P hcup (funext fun c => ?_)
     have := congrFun hab (ι c)

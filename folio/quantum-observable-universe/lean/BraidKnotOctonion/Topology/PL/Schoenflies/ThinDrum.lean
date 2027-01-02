@@ -137,7 +137,7 @@ lemma IsDrum.image {s t s' t' : ℝ} {ψ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {L M
     rwa [image_union, image_union, hL, hM, hW] at this
   · have h1 : IsPLOn ℝ K.symm univ := hK.isPL_symm
     have h2 := h1.inter_preimage h.poly
-    rwa [univ_inter, ← K.image_eq_preimage, hW] at h2
+    rwa [univ_inter, ← K.image_eq_preimage_symm, hW] at h2
 
 /-- The cylinder over a segment. -/
 lemma cyl_segment (he : φ e = 1) {p q : Fin 3 → ℝ} (hp : φ p = 0) (hq : φ q = 0) :

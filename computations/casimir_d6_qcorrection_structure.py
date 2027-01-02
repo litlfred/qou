@@ -185,14 +185,14 @@ def main() -> int:
         # significant digits anyway, so 1e-30 was unreachable twice over.
         computed=mp.nstr(abs(leading_coeff_exact - mp.mpf(3) / 4), 12),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source="dJ_{4_1}/d(h²)|_0 = 1 − 1/(2√4) = 3/4",
     )
     builder.add_assertion(
         "jones_identity_h_form",
         computed=mp.nstr(J, 30),
         expected=mp.nstr(J_via_h, 30),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="J_{4_1} = h² + 3 − √(h²+4)",
     )
 
@@ -206,14 +206,11 @@ def main() -> int:
     out = builder.save()
     print(f"wrote {out}")
     print("\n=== first Casimir q-correction — structure ===")
-    print(f"q0={float(q0):.8f}  h²={float(h2):.6f}  Vol(4_1)={float(vol_41):.6f}")
+    print(f"q0={mp.nstr(q0, 9)}  h²={mp.nstr(h2, 7)}  Vol(4_1)={mp.nstr(vol_41, 7)}")
     print("minimal closures (crossings → Vol, hyperbolic?):")
     for c in closures:
-        # float() is DISPLAY-ONLY (AGENTS.md): `vol` is now a decimal string
-        # for every row but 5_2, so this is a parse for the format spec and no
-        # arithmetic uses its result.
         print(f"  {c['knot']:<14} {c['braid']:<14} n={c['crossings']} "
-              f"Vol={float(c['vol']):.4f} hyp={c['hyperbolic']}  [{c['type']}]")
+              f"Vol={mp.nstr(mp.mpf(str(c['vol'])), 5)} hyp={c['hyperbolic']}  [{c['type']}]")
     print(f"\nfirst hyperbolic mode = {first_hyp['knot']}  (= substrate-defining knot)")
     print(f"q-weight J_4_1(q0) = {mp.nstr(J,12)} = 1 + (3/4)h² + O(h⁴)")
     print(f"  exact leading coef = 3/4; identity J = h²+3−√(h²+4): {identity_ok}")

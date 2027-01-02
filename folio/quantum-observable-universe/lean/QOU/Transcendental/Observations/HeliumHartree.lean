@@ -86,9 +86,10 @@ private theorem radial_potential (hc : 0 < c) {a : ℝ} (ha : 0 < a) :
     · intro r _
       have h2 : HasDerivAt (fun r : ℝ => 1 + 2 * c * r + 2 * c ^ 2 * r ^ 2)
           (2 * c + 2 * c ^ 2 * (2 * r)) r := by
-        have := (((hasDerivAt_id r).const_mul (2 * c)).const_add 1).add
-          (((hasDerivAt_id r).pow 2).const_mul (2 * c ^ 2))
-        convert this using 1; simp
+        have := (((hasDerivAt_id r).const_mul (2 * c)).const_add 1).fun_add
+          (((hasDerivAt_id r).fun_pow 2).const_mul (2 * c ^ 2))
+        convert this using 1
+        all_goals (simp; try ring)
       convert (((hexp r).mul h2).neg).div_const a using 1
       field_simp; ring
     · exact Continuous.intervalIntegrable (by fun_prop) _ _

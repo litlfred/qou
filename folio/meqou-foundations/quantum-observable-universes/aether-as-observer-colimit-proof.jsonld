@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-aether-as-observer-colimit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-as-observer-colimit",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-aether-as-observer-colimit",
+    "papers/meqou-foundations/blocks/def-filtered-dynamical-slice"
+  ],
+  "leanRef": "qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit_every_item",
+  "leanVerified": true,
+  "text": "aether-as-observer-colimit-proof.md",
+  "provenance": "authored"
+}

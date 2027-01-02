@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "maria-queffelec2025-hecke",
+  "type": "article",
+  "title": "A fast algorithm for the Hecke representation of the braid group, and applications to the computation of the HOMFLY-PT polynomial and the search for interesting braids",
+  "author": [
+    {
+      "family": "Maria",
+      "given": "Clément"
+    },
+    {
+      "family": "Queffelec",
+      "given": "Hoel"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2512.06142",
+  "note": "[unreviewed] by agent (claude-opus-5-6) 2027-01-02. Section 5 read in arXiv v1. The braid of Theorem 22 was recomputed: its image in H_5 over F_2[q,q^-1] is 1."
+}

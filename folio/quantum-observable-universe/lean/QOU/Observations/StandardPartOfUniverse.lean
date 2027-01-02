@@ -82,14 +82,14 @@ theorem inv_isFinite {x : K} (hx : SurrealField.IsFinite x) (h : standardPart x 
   have hr : (0 : ℝ) < |standardPart x| / 2 := by positivity
   have h1 := standardPart_spec hx _ hr
   have h2 : SurrealBase.ofReal (K := K) |standardPart x| =
-      2 * SurrealBase.ofReal (|standardPart x| / 2) := by
+      2 * SurrealBase.ofReal (K := K) (|standardPart x| / 2) := by
     rw [← map_ofNat (SurrealBase.ofReal (K := K)) 2, ← map_mul]
     congr 1; ring
   have h3 : SurrealBase.ofReal (K := K) (|standardPart x| / 2) < |x| := by
     have h4 := abs_sub_abs_le_abs_sub (SurrealBase.ofReal (K := K) (standardPart x)) x
     rw [abs_sub_comm, SurrealField.ofReal_abs, h2] at h4
     linarith
-  have hpos : (0 : K) < SurrealBase.ofReal (|standardPart x| / 2) := by
+  have hpos : (0 : K) < SurrealBase.ofReal (K := K) (|standardPart x| / 2) := by
     simpa using SurrealBase.ofReal_strictMono (K := K) hr
   obtain ⟨n, hn⟩ := exists_nat_ge (|standardPart x| / 2)⁻¹
   refine ⟨n, ?_⟩
@@ -174,7 +174,7 @@ every infinitesimal `δ` the number `r + δ` is a unit with standard part `r`, a
 `r + δ` is a universe over `K`. -/
 theorem real_universe_lifts (r : ℝˣ) (hr : r ^ 2 ≠ 1) (δ : K)
     (hδ : SurrealField.IsInfinitesimal δ) :
-    ∃ q : Kˣ, (q : K) = SurrealBase.ofReal (r : ℝ) + δ ∧ standardPart (q : K) = r ∧
+    ∃ q : Kˣ, (q : K) = SurrealBase.ofReal (K := K) (r : ℝ) + δ ∧ standardPart (q : K) = r ∧
       Nonempty (QOU.QuantumObservableUniverse.{u + 1, u, u} K) ∧
       (β_ (objVf (R := K) q) (objVf q)).hom ≫ (β_ (objVf q) (objVf q)).hom ≠
         𝟙 (objVf q ⊗ objVf q) := by
@@ -220,7 +220,7 @@ theorem standard_part_of_universe :
       (β_ (objVf (R := ℝ) r) (objVf r)).hom ≫ (β_ (objVf r) (objVf r)).hom ≠
         𝟙 (objVf r ⊗ objVf r) ∧
       ∀ δ : K, SurrealField.IsInfinitesimal δ →
-        ∃ q : Kˣ, (q : K) = SurrealBase.ofReal (r : ℝ) + δ ∧ standardPart (q : K) = r ∧
+        ∃ q : Kˣ, (q : K) = SurrealBase.ofReal (K := K) (r : ℝ) + δ ∧ standardPart (q : K) = r ∧
           Nonempty (QOU.QuantumObservableUniverse.{u + 1, u, u} K) ∧
           (β_ (objVf (R := K) q) (objVf q)).hom ≫ (β_ (objVf q) (objVf q)).hom ≠
             𝟙 (objVf q ⊗ objVf q)) := by

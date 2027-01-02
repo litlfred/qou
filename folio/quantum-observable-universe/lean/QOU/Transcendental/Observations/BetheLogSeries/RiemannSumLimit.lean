@@ -29,7 +29,7 @@ theorem riemann_sum_limit  :
       field_simp; ring
   have h4 : Tendsto (fun ε : ℝ => 4 * ε) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-    · have : Tendsto (fun ε : ℝ => 4 * ε) (𝓝 0) (𝓝 (4 * 0)) := (continuous_mul_left 4).tendsto 0
+    · have : Tendsto (fun ε : ℝ => 4 * ε) (𝓝 0) (𝓝 (4 * 0)) := (continuous_const_mul 4).tendsto 0
       simpa using this.mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with ε hε
       show (0:ℝ) < 4 * ε; exact mul_pos (by norm_num) hε
@@ -37,7 +37,7 @@ theorem riemann_sum_limit  :
     one_sub_exp_div.comp h4
   have he : Tendsto (fun ε : ℝ => exp (-4 * ε)) (𝓝[>] 0) (𝓝 1) := by
     have : Tendsto (fun ε : ℝ => exp (-4 * ε)) (𝓝 0) (𝓝 (exp (-4 * 0))) :=
-      (continuous_exp.comp (continuous_mul_left (-4))).tendsto 0
+      (continuous_exp.comp (continuous_const_mul (-4))).tendsto 0
     simpa using this.mono_left nhdsWithin_le_nhds
   have hlim : Tendsto (fun ε : ℝ => -2 * log ((1 - exp (-(4 * ε))) / (4 * ε))
       - 2 * exp (-4 * ε) * ((1 - exp (-(4 * ε))) / (4 * ε))⁻¹) (𝓝[>] 0) (𝓝 (-2)) := by

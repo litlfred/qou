@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:01:26.094564+00:00",
-  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "computedAt": "2027-01-02T01:54:19.278218+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "assertions": [
     {
       "name": "linear_trace_matches_transfer_engine",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 19,
   "computation": "gram-norm-binding-probe",
   "scriptFile": "gram_norm_binding_probe.py",
-  "scriptHash": "a8916166d85b",
-  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "scriptHash": "60f5033715a2",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -204,7 +204,7 @@
           }
         ],
         "qbar": {},
-        "wall_sec": "0.02"
+        "wall_sec": "0.01"
       },
       {
         "iso": "3H",
@@ -532,7 +532,7 @@
           }
         ],
         "qbar": {},
-        "wall_sec": "0.38"
+        "wall_sec": "0.24"
       },
       {
         "iso": "3He",
@@ -860,7 +860,7 @@
           }
         ],
         "qbar": {},
-        "wall_sec": "0.4"
+        "wall_sec": "0.23"
       }
     ]
   },

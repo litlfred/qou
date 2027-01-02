@@ -92,15 +92,15 @@ section Normalise
 
 variable {R : Type*} [CommRing R] (r : Rˣ)
 
-theorem dbl_T (n : ℤ) : dbl (T n) = T (2 * n) := Finsupp.mapDomain_single
+theorem dbl_T (n : ℤ) : dbl (T n) = T (2 * n) := AddMonoidAlgebra.mapDomain_single
 
 theorem spec_dbl (p : Zq) : spec r (dbl p) = eval₂ (Int.castRingHom R) (r ^ 2) p := by
   induction p using LaurentPolynomial.induction_on' with
   | add p q hp hq => simp only [map_add, hp, hq]
   | C_mul_T n a =>
     have hC : dbl (C a) = C a := by
-      change dbl (Finsupp.single 0 a) = Finsupp.single 0 a
-      exact (Finsupp.mapDomain_single).trans (by simp)
+      change dbl (AddMonoidAlgebra.single 0 a) = AddMonoidAlgebra.single 0 a
+      exact (AddMonoidAlgebra.mapDomain_single).trans (by simp)
     rw [map_mul, map_mul, map_mul, hC, dbl_T, spec, eval₂_C, eval₂_C, eval₂_T, eval₂_T, zpow_mul]
     norm_cast
 

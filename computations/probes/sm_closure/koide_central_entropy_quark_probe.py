@@ -11,7 +11,7 @@ from fractions import Fraction
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
-from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json, q0_stamped, WitnessBuilder as _WB  # noqa: E402
 from exact_cuts import decide, frac, nstr, sqrt_cut  # noqa: E402
 
 # Exact (owner 2026-12-18, "exact where possible"): masses are the exact rationals their
@@ -90,6 +90,6 @@ out = {
              "sets_with_both_within_2pct_of_two_thirds": within2},
 }
 path = os.path.join(HERE, "koide-central-entropy-quark.witness.json")
-atomic_write_json(path, q0_stamped(out, "proton"), indent=2)
+atomic_write_json(path, _WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=2)
 for k, v in out["data"].items():
     print(k, v)

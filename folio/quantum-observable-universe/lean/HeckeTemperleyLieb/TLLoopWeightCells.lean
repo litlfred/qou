@@ -24,32 +24,35 @@ variable {K : Type u} [CommRing K] {δ : K}
 
 /-- The loop-weight cochain on the algebra `End(n)`, in which `x * y` is `y` followed by `x`. -/
 noncomputable def phiEnd (δ : K) (n : ℕ) : End (obj δ n) →ₗ[K] End (obj δ n) →ₗ[K] End (obj δ n) :=
-  LinearMap.mk₂ K (fun x y => Phi δ (n := n) (m := n) (k := n) y x)
-    (fun x x' y => by
+  LinearMap.mk₂ K (fun x y => End.of (Phi δ (n := n) (m := n) (k := n) y.asHom x.asHom : obj δ n ⟶ obj δ n))
+    (fun x x' y => End.ext <| by
       funext e
-      change ∑ a, ∑ b, y a * (x b + x' b) * _ = (∑ a, ∑ b, y a * x b * _) + ∑ a, ∑ b, y a * x' b * _
+      change ∑ a, ∑ b, y.asHom a * (x.asHom b + x'.asHom b) * _ =
+        (∑ a, ∑ b, y.asHom a * x.asHom b * _) + ∑ a, ∑ b, y.asHom a * x'.asHom b * _
       simp only [mul_add, add_mul, Finset.sum_add_distrib])
-    (fun c x y => by
+    (fun c x y => End.ext <| by
       funext e
-      change ∑ a, ∑ b, y a * (c * x b) * _ = c * ∑ a, ∑ b, y a * x b * _
+      change ∑ a, ∑ b, y.asHom a * (c * x.asHom b) * _ = c * ∑ a, ∑ b, y.asHom a * x.asHom b * _
       simp only [Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring)
-    (fun x y y' => by
+    (fun x y y' => End.ext <| by
       funext e
-      change ∑ a, ∑ b, (y a + y' a) * x b * _ = (∑ a, ∑ b, y a * x b * _) + ∑ a, ∑ b, y' a * x b * _
+      change ∑ a, ∑ b, (y.asHom a + y'.asHom a) * x.asHom b * _ =
+        (∑ a, ∑ b, y.asHom a * x.asHom b * _) + ∑ a, ∑ b, y'.asHom a * x.asHom b * _
       simp only [add_mul, Finset.sum_add_distrib])
-    (fun c x y => by
+    (fun c x y => End.ext <| by
       funext e
-      change ∑ a, ∑ b, (c * y a) * x b * _ = c * ∑ a, ∑ b, y a * x b * _
+      change ∑ a, ∑ b, (c * y.asHom a) * x.asHom b * _ = c * ∑ a, ∑ b, y.asHom a * x.asHom b * _
       simp only [Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring)
 
-theorem phiEnd_apply {n : ℕ} (x y : End (obj δ n)) : phiEnd δ n x y = Phi δ (n := n) (m := n) (k := n) y x := rfl
+theorem phiEnd_apply {n : ℕ} (x y : End (obj δ n)) :
+    phiEnd δ n x y = End.of (Phi δ (n := n) (m := n) (k := n) y.asHom x.asHom : obj δ n ⟶ obj δ n) := rfl
 
 /-- The cocycle identity in `End(n)`. -/
 theorem phiEnd_cocycle {n : ℕ} (x y z : End (obj δ n)) :
     x * phiEnd δ n y z + phiEnd δ n x (y * z) = phiEnd δ n x y * z + phiEnd δ n (x * y) z :=
-  phi_cocycle δ (n := n) (m := n) (k := n) (l := n) z y x
+  End.ext (phi_cocycle δ (n := n) (m := n) (k := n) (l := n) z.asHom y.asHom x.asHom)
 
 /-- The loop-weight cochain of two morphisms goes through the middle object, if `δ` is a unit. -/
 theorem Phi_mem_thr (hδ : IsUnit δ) {u n s m : ℕ} (hs : s < u) (f : obj δ n ⟶ obj δ s) (g : obj δ s ⟶ obj δ m) :
@@ -130,19 +133,31 @@ theorem isUnit_δε (hδ : IsUnit δ) : IsUnit (δε δ) := by
   simpa using hδ
 
 /-- The loop-weight cochain preserves the ideals. -/
-theorem phiEnd_mem_thr (hδ : IsUnit δ) {n u : ℕ} {x y : End (obj δ n)} (hy : y ∈ thr u (obj δ n) (obj δ n)) :
-    phiEnd δ n x y ∈ thr u (obj δ n) (obj δ n) := by
+theorem phiEnd_mem_thr (hδ : IsUnit δ) {n u : ℕ} {x y : End (obj δ n)} (hy : y ∈ thrEnd u n) :
+    phiEnd δ n x y ∈ thrEnd u n := by
+  suffices h : ∀ y : obj δ n ⟶ obj δ n, y ∈ thr u (obj δ n) (obj δ n) →
+      (phiEnd δ n x (End.of y)).asHom ∈ thr u (obj δ n) (obj δ n) from h y.asHom hy
+  intro y hy
   induction hy using Submodule.span_induction with
   | mem y h =>
     obtain ⟨s, hs, f, g, rfl⟩ := h
-    have h := phi_cocycle δ (n := n) (m := s) (k := n) (l := n) f g x
-    have e : phiEnd δ n x (f ≫ g) = f ≫ (Phi δ g x : obj δ s ⟶ obj δ n) + (Phi δ f (g ≫ x : obj δ s ⟶ obj δ n) : obj δ n ⟶ obj δ n)
-        - (Phi δ f g : obj δ n ⟶ obj δ n) ≫ x := eq_sub_of_add_eq (by rw [add_comm]; exact h)
+    have h := phi_cocycle δ (n := n) (m := s) (k := n) (l := n) f g x.asHom
+    have e : (phiEnd δ n x (End.of (f ≫ g))).asHom =
+        f ≫ (Phi δ g x.asHom : obj δ s ⟶ obj δ n) + (Phi δ f (g ≫ x.asHom : obj δ s ⟶ obj δ n) : obj δ n ⟶ obj δ n)
+        - (Phi δ f g : obj δ n ⟶ obj δ n) ≫ x.asHom := eq_sub_of_add_eq (by rw [add_comm]; exact h)
     rw [e]
     exact sub_mem (add_mem (mem_thr hs _ _) (Phi_mem_thr hδ hs _ _)) (thr_comp_mem (Phi_mem_thr hδ hs _ _) _)
-  | zero => rw [map_zero]; exact zero_mem _
-  | add y z _ _ h1 h2 => rw [map_add]; exact add_mem h1 h2
-  | smul c y _ h => rw [map_smul]; exact Submodule.smul_mem _ c h
+  | zero =>
+    rw [show (phiEnd δ n x (End.of 0)).asHom = 0 from congrArg End.asHom (map_zero (phiEnd δ n x))]
+    exact zero_mem _
+  | add y z _ _ h1 h2 =>
+    rw [show (phiEnd δ n x (End.of (y + z))).asHom = (phiEnd δ n x (End.of y)).asHom + (phiEnd δ n x (End.of z)).asHom from
+      congrArg End.asHom (map_add (phiEnd δ n x) (End.of y) (End.of z))]
+    exact add_mem h1 h2
+  | smul c y _ h =>
+    rw [show (phiEnd δ n x (End.of (c • y))).asHom = c • (phiEnd δ n x (End.of y)).asHom from
+      congrArg End.asHom (map_smul (phiEnd δ n x) c (End.of y))]
+    exact Submodule.smul_mem _ c h
 
 /-- Compatible pairs through `u` strands over the dual numbers and over `K`. -/
 theorem exists_pairs (hδ : IsUnit δ) (n : ℕ) : ∃ (a : ∀ u, obj (δε δ) n ⟶ obj (δε δ) u) (b : ∀ u, obj (δε δ) u ⟶ obj (δε δ) n),
@@ -170,7 +185,7 @@ theorem family_scalars (hK : IsField K) (hδ : IsUnit δ) {n : ℕ} {a : ∀ u, 
     (hc : ∀ m, ζ m - c m • 𝟙 _ ∈ thr m (obj (δε δ) m) (obj (δε δ) m)) {u t : ℕ}
     (hu : (cellChainOf n (fun u => G0 (a u)) (fun u => G0 (b u)) hab).Meets β u)
     (ht : (cellChainOf n (fun u => G0 (a u)) (fun u => G0 (b u)) hab).Meets β t) : c u = c t := by
-  haveI : Module.Finite K (End (obj δ n)) := inferInstanceAs (Module.Finite K (TLDiagram n n → K))
+  haveI : Module.Finite K (End (obj δ n)) := Module.Finite.equiv (M := TLDiagram n n → K) (End.linearEquiv (R := K) (X := obj δ n)).symm
   -- the action on the idempotents
   have hE : ∀ v, ζ n ≫ a v ≫ b v - c v • (a v ≫ b v) ∈ thr v (obj (δε δ) n) (obj (δε δ) n) := fun v => by
     have := comp_mem_thr (a v) (thr_comp_mem (hc v) (b v))
@@ -191,20 +206,20 @@ theorem family_scalars (hK : IsField K) (hδ : IsUnit δ) {n : ℕ} {a : ∀ u, 
     rw [e, G1_smul, G1_comp, G0_comp, ← sub_sub] at h
     exact h
   -- the family is central
-  let z₀ : End (obj δ n) := G0 (ζ n)
-  let z₁ : End (obj δ n) := G1 (ζ n)
+  let z₀ : End (obj δ n) := End.of (G0 (ζ n))
+  let z₁ : End (obj δ n) := End.of (G1 (ζ n))
   have hz : ∀ x : End (obj δ n), z₀ * x = x * z₀ := fun x => by
-    have h := congrArg G0 (hζ (lift x : obj (δε δ) n ⟶ obj (δε δ) n))
-    rw [G0_comp, G0_comp, show G0 (lift x : obj (δε δ) n ⟶ obj (δε δ) n) = x from F0_lift x] at h
-    exact h.symm
+    have h := congrArg G0 (hζ (lift x.asHom : obj (δε δ) n ⟶ obj (δε δ) n))
+    rw [G0_comp, G0_comp, show G0 (lift x.asHom : obj (δε δ) n ⟶ obj (δε δ) n) = x.asHom from F0_lift x.asHom] at h
+    exact End.ext h.symm
   have hz' : ∀ x : End (obj δ n), x * z₁ + phiEnd δ n x z₀ = z₁ * x + phiEnd δ n z₀ x := fun x => by
-    have h := congrArg G1 (hζ (lift x : obj (δε δ) n ⟶ obj (δε δ) n))
-    rw [G1_comp, G1_comp, show G0 (lift x : obj (δε δ) n ⟶ obj (δε δ) n) = x from F0_lift x,
-      show G1 (lift x : obj (δε δ) n ⟶ obj (δε δ) n) = 0 from F1_lift x, Limits.comp_zero, Limits.zero_comp, zero_add,
+    have h := congrArg G1 (hζ (lift x.asHom : obj (δε δ) n ⟶ obj (δε δ) n))
+    rw [G1_comp, G1_comp, show G0 (lift x.asHom : obj (δε δ) n ⟶ obj (δε δ) n) = x.asHom from F0_lift x.asHom,
+      show G1 (lift x.asHom : obj (δε δ) n ⟶ obj (δε δ) n) = 0 from F1_lift x.asHom, Limits.comp_zero, Limits.zero_comp, zero_add,
       add_zero] at h
-    exact h
+    exact End.ext h
   have key := (cellChainOf n (fun u => G0 (a u)) (fun u => G0 (b u)) hab).scalars_eq hK hβ h2 hprim (P := phiEnd δ n)
-    phiEnd_cocycle (fun v x _ y hy => phiEnd_mem_thr hδ hy) hψ hz hz' (e₁ := fun v => G1 (a v ≫ b v)) (c₀ := fun v => fst (c v))
+    phiEnd_cocycle (fun v x _ y hy => phiEnd_mem_thr hδ hy) hψ hz hz' (e₁ := fun v => End.of (G1 (a v ≫ b v))) (c₀ := fun v => fst (c v))
     (c₁ := fun v => snd (c v)) h0 h1 hu ht
   exact TrivSqZeroExt.ext key.1 key.2
 

@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.OS.Diagram.Skein
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The strings `img` represent the crossings, cups and caps of `OSCat`
 
@@ -22,7 +25,7 @@ variable {R : Type*} [CommRing R] {q qi t ti δ : R}
 /-- The crossing given by the string `img`. -/
 def sX (q qi t δ : R) (o a b : Bool) :
     st q qi t δ a ⊗ st q qi t δ b ⟶ st q qi t δ b ⊗ st q qi t δ a :=
-  homMk (img (q - qi) t (.X o a b)) (img_mem _ _ _)
+  homMk (img (q - qi) t (.X o a b)) (img_mem _ _ (.X o a b))
 
 /-- The cup `↑↓` given by the string `img`. -/
 def sCupT (q qi t δ : R) : 𝟙_ (OSCat q qi t δ) ⟶ st q qi t δ true ⊗ st q qi t δ false :=

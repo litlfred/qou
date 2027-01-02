@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-markov-trace-weak-counit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-weak-counit",
+  "kind": "proof",
+  "title": "Proof of the criterion for the Markov trace to be the counit of a weak bialgebra",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-weak-counit"
+  ],
+  "text": "markov-trace-weak-counit-proof.md",
+  "provenance": "authored"
+}

@@ -19,7 +19,7 @@ open QOU.FluidDynamics.KhesinHelicityR3 QOU.FluidDynamics QOU.FluidDynamics.S3
 namespace QOU.TripleLinking
 
 lemma one_sub_inner_ne {p x : S3} : x ≠ p ↔ 1 - inner ℝ p.v x.v ≠ 0 := by
-  rw [sub_ne_zero, ne_comm (a := (1 : ℝ)), not_iff_not, inner_eq_one_iff_of_norm_one p.norm_v x.norm_v]
+  rw [sub_ne_zero, ne_comm (a := (1 : ℝ)), not_iff_not, inner_eq_one_iff_of_norm_eq_one p.norm_v x.norm_v]
   exact ⟨fun h => by rw [h], fun h => S3.ext h.symm⟩
 
 end QOU.TripleLinking

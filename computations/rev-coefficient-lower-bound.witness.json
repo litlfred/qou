@@ -1,4 +1,5 @@
 {
+  "scriptFile": "rev_coefficient_lower_bound_probe.py",
   "bean": "qou-hok7",
   "calibration": [
     {

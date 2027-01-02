@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.JucysMurphy
 import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.SchenstedCellsBridge
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.ContentSqSumBridge — the two content-square sums are the same sum
 
@@ -32,8 +35,8 @@ namespace QOU.BraidKnot.ContentSqSumBridge
 open YoungDiagram Finset
 
 /-- **The cell-indexed and row-list-indexed content-square sums agree.** -/
-theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
-    JucysMurphy.contentSqSum (ofRowLens L hsort)
+theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
+    JucysMurphy.contentSqSum (ofRowLens L hsort.sortedGE)
       = IdentityI.sumSqContents L := by
   rw [JucysMurphy.contentSqSum, Schensted.cells_biUnion L hsort,
     Finset.sum_biUnion (Schensted.rows_pairwiseDisjoint _ L.length)]
@@ -43,11 +46,12 @@ theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [row_eq_prod, Finset.sum_product, Finset.sum_singleton,
     Schensted.rowLen_getD]
-  rfl
+  · rfl
+  · exact hsort
 
 /-- Subtracting the row-list content-square sum from the cell-indexed content-square sum cancels to zero (`qou-ircb`). -/
-theorem contentSqSum_ofRowLens_sub_eq_zero (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
-    JucysMurphy.contentSqSum (ofRowLens L hsort) - IdentityI.sumSqContents L = 0 := by
+theorem contentSqSum_ofRowLens_sub_eq_zero (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
+    JucysMurphy.contentSqSum (ofRowLens L hsort.sortedGE) - IdentityI.sumSqContents L = 0 := by
   rw [contentSqSum_ofRowLens L hsort, sub_self]
 
 end QOU.BraidKnot.ContentSqSumBridge

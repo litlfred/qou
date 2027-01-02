@@ -775,5 +775,8 @@ if __name__ == "__main__":
             f"(actual size in `data.kl_cache_size`)."
         ),
     )
-    out_path = w_builder.save()
+    out_path = w_builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic Kazhdan-Lusztig canonical basis over Z[v, v^-1]; no numeric q0 calibration pin enters the computation.",
+    })
     print(f"  Witness written → {out_path.name}")

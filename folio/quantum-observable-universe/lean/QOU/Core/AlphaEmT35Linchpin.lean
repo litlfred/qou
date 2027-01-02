@@ -482,7 +482,7 @@ theorem t35_weighted_trace_eq_binomial_iff (w3 w21 w111 : R) (h2 : IsUnit (2 : R
     rw [t35WeightedTrace_eq 1 w3 w21 w111 isUnit_one, Ring.inverse_one] at E1
     have E2 := hall 2 h2
     rw [t35WeightedTrace_eq 2 w3 w21 w111 h2, ← hh] at E2
-    have hhu : IsUnit h := isUnit_of_mul_eq_one h 2 (by rw [mul_comm, h2h])
+    have hhu : IsUnit h := IsUnit.of_mul_eq_one (a := h) 2 (by rw [mul_comm, h2h])
     have E3 := hall h hhu
     rw [t35WeightedTrace_eq h w3 w21 w111 hhu, hinvh] at E3
     have h1023 : IsUnit (1023 : R) :=

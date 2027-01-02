@@ -39,11 +39,11 @@
     "builds_on": "borromean_h9_magnitude_lift_probe.py:188 (the pun), #4364, three-walls, this PR's mu3/a3/a4 probes",
     "no_fit": true
   },
-  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
+  "scriptCommitSha": "2e026231dd25c7acb242f88afd36674b55033019",
   "scriptFile": "a3_units_consistency_probe.py",
-  "commitSha": "a6f0b74d5bf60d416efbe694682257748bee121b",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "computedAt": "2026-12-26T14:18:44.103783+00:00",
+  "computedAt": "2027-01-02T13:31:09.969027+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

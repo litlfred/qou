@@ -34,7 +34,7 @@ lemma exists_chart_primitive {β : OneForm I M} (hβ : IsClosedForm β) {x₀ : 
   have hVU : UniqueDiffOn ℝ V := uniqueDiffOn_box Metric.isOpen_ball
   have hγ : ContDiffOn ℝ 1 γ V := (contDiffOn_rowForm hβ.1 x₀).mono hr
   have hd : ∀ u ∈ V, HasFDerivWithinAt γ (fderivWithin ℝ γ V u) V u := fun u hu =>
-    ((hγ u hu).differentiableWithinAt le_rfl).hasFDerivWithinAt
+    ((hγ u hu).differentiableWithinAt one_ne_zero).hasFDerivWithinAt
   have hsym : ∀ u ∈ V, ∀ v w, fderivWithin ℝ γ V u v w = fderivWithin ℝ γ V u w v :=
     fun u hu v w => by
     have h1 : ∀ v w, fderivWithin ℝ (coeff1 β x₀ w) (range I) u v = fderivWithin ℝ γ V u v w :=
@@ -64,10 +64,10 @@ lemma exists_chart_primitive {β : OneForm I M} (hβ : IsClosedForm β) {x₀ : 
   have h3 := (h1.comp y h2.hasMFDerivWithinAt (s := chartBall I x₀ r) fun z hz =>
     ⟨hz.2, extChartAt_target_subset_range x₀ (e.map_source hz.1)⟩).hasMFDerivAt
       ((isOpen_chartBall x₀ r).mem_nhds hy)
-  convert h3 using 1
+  refine h3.congr_mfderiv (Eq.symm ?_)
   ext v
   change β y v = rowForm (coeffVec β x₀ (e y)) (mfderiv I 𝓘(ℝ, E3) e y v)
-  rw [rowForm_coeffVec]
+  refine Eq.trans ?_ (rowForm_coeffVec β x₀ (e y) _).symm
   have h4 : ∀ z, z = y → ∀ v : E3, β y v = β z v := by rintro z rfl v; rfl
   refine (congrArg (fun z : E3 => β y z) (chartVec_mfderiv_source hy.1 v).symm).trans ?_
   exact h4 _ (e.left_inv hy.1) _

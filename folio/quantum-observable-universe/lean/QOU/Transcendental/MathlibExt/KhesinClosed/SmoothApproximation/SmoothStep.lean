@@ -27,12 +27,12 @@ theorem smooth_step {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {f :
   have hS : IsOpen (f ⁻¹' k.source) := k.open_source.preimage hf
   obtain ⟨V, hV, hAV, hVS⟩ := normal_exists_closure_subset hA hS hAk
   obtain ⟨U, hU, hAU, hUV⟩ := normal_exists_closure_subset hA hV hAV
-  obtain ⟨θ, θ0, θ1, θI⟩ := exists_smooth_zero_one_of_isClosed 𝓘(ℝ, ℂ)
+  obtain ⟨θ, θ0, θ1, θI⟩ := exists_contMDiffMap_zero_one_of_isClosed 𝓘(ℝ, ℂ)
     (s := Vᶜ) (t := closure U) hV.isClosed_compl isClosed_closure
     (disjoint_left.2 fun z hz hz' => hz (hUV hz'))
   have hc : ContinuousOn (fun z => k (f z)) (f ⁻¹' k.source) :=
     k.continuousOn.comp hf.continuousOn fun z hz => hz
-  obtain ⟨u, hu⟩ := exists_smooth_forall_mem_convex_of_local_const (I := 𝓘(ℝ, ℂ)) (M := ℂ)
+  obtain ⟨u, hu⟩ := exists_contMDiffMap_forall_mem_convex_of_local_const (I := 𝓘(ℝ, ℂ)) (M := ℂ)
     (F := R3) (t := fun z => {v | z ∈ closure V → v ∈ roundSet k (k (f z)) (f z) (e z)})
     (fun z v hv v' hv' a b ha hb hab hz => convex_roundSet k _ _ _ (hv hz) (hv' hz) ha hb hab)
     fun z₀ => by
@@ -73,8 +73,8 @@ theorem smooth_step {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {f :
     fun z hz => by filter_upwards [hS.mem_nhds hz] with y hy using f1 y hy
   have e2 : ∀ z ∉ closure V, f' =ᶠ[𝓝 z] f := fun z hz => by
     filter_upwards [isClosed_closure.isOpen_compl.mem_nhds hz] with y hy using f2 y hy
-  have hθ : ContDiff ℝ 1 θ := (contMDiff_iff_contDiff.1 θ.contMDiff).of_le (by simp)
-  have hu' : ContDiff ℝ 1 u := (contMDiff_iff_contDiff.1 u.contMDiff).of_le (by simp)
+  have hθ : ContDiff ℝ 1 θ := contMDiff_iff_contDiff.1 θ.contMDiff
+  have hu' : ContDiff ℝ 1 u := contMDiff_iff_contDiff.1 u.contMDiff
   refine ⟨f', continuous_iff_continuousAt.2 fun z => ?_, fun z => ?_, fun z hz => ?_⟩
   · by_cases hz : z ∈ f ⁻¹' k.source
     · refine ContinuousAt.congr ?_ (e1 z hz).symm

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -215,6 +216,7 @@ theorem FrameSystem.exists_level [CompleteSpace N] (S : FrameSystem E 𝓕 I) {u
       have h2 := (((S.smooth φ hφ).contDiffAt (S.isOpen.mem_nhds (hB x hx).2)).differentiableAt
         (by simp)).hasFDerivAt.comp x ((hB x hx).1.2.differentiableAt (by simp)).hasFDerivAt
       convert h2 using 1
+      try rfl
       refine ContinuousLinearMap.ext fun h => ?_
       obtain ⟨ξ, h3, h4⟩ := (hB x hx).1.1 h
       rw [ContinuousLinearMap.comp_apply, h4]

@@ -28,6 +28,8 @@ open Set MeasureTheory Finsupp QOU.FluidDynamics GromovNorm MathlibExt.OrbitChai
   MathlibExt.ManifoldLocalHomology MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.CycleClass MathlibExt.FundamentalClass MathlibExt.LimitSection MathlibExt.SingularBaseChange
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **A cycle of ideal tetrahedra at the cusps with the volume of the manifold.** -/
 theorem CuspSystem.exists_integral_cycle {Γ S M : Type} [Group Γ] [MulAction Γ S] [Nonempty S]
     [MulAction Γ H3] [TopologicalSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M] {φ : Γ → SL2}

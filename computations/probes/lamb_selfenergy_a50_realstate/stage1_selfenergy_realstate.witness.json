@@ -1,5 +1,6 @@
 {
  "probe": "lamb_selfenergy_a50_realstate/stage1",
+ "scriptFile": "computations/probes/lamb_selfenergy_a50_realstate/stage1_selfenergy_realstate.py",
  "photon_mass": "0.001",
  "subtraction_point": "p2=0.5 m^2",
  "rows": [
@@ -41,5 +42,14 @@
   }
  ],
  "worst_gap_bound": "2.83e-41",
- "P1_held": true
+ "P1_held": true,
+ "scriptHash": "758add8c6feb",
+ "scriptCommitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+ "commitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+ "engine": "python-flint",
+ "computedAt": "2026-12-31T15:29:42.614438+00:00",
+ "durationMs": 0,
+ "engineVersion": "python-flint 0.9.0",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

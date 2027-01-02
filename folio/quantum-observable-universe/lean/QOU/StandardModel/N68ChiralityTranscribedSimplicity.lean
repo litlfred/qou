@@ -18,8 +18,8 @@ nothing is forced at `q = 1`. This file closes the `q = ±1` side and names the 
    (`endo_braiding_natural`, `transcribed_endo_braiding_natural`). In a braided category every
    `f : X ⟶ X` satisfies `f ▷ X ≫ β = β ≫ X ◁ f`; for a monoidal functor `F` the image `F.map f`
    satisfies the same equation against `μ ≫ F.map β ≫ δ`. No choice enters.
-2. **Axiom 5 chirality is `q - q⁻¹ ≠ 0`** (`dj_chirality_iff`): `c_q ≠ c_q⁻¹` exactly when
-   `q - qi ≠ 0`. So the symmetric points `q = ±1` are not models of axiom 5.
+2. **Axiom W3 chirality is `q - q⁻¹ ≠ 0`** (`dj_chirality_iff`): `c_q ≠ c_q⁻¹` exactly when
+   `q - qi ≠ 0`. So the symmetric points `q = ±1` are not models of axiom W3.
 3. **Over a ring without zero divisors, chirality gives Schur simplicity of the transcribed
    doublet** (`n68_transcribed_simplicity_of_chirality`): a `c_q`-natural `M` is scalar.
 4. **The transcription of `End_C(V₀)` is `R`** (`transcriptionCharacter`,
@@ -120,7 +120,7 @@ end Categorical
 
 /-! ## Part 2: chirality is `q - q⁻¹ ≠ 0` -/
 
-/-- **Axiom 5 two-strand chirality.** `c_q ≠ c_q⁻¹` exactly when `q - qi ≠ 0`. -/
+/-- **Axiom W3 two-strand chirality.** `c_q ≠ c_q⁻¹` exactly when `q - qi ≠ 0`. -/
 theorem dj_chirality_iff {R : Type*} [CommRing R] (q qi : R) :
     (djBraiding (R := R) q qi ≠ djBraidingInv q qi) ↔ q - qi ≠ 0 := by
   constructor
@@ -136,7 +136,7 @@ theorem dj_chirality_iff {R : Type*} [CommRing R] (q qi : R) :
     exact sub_eq_zero.mpr h
 
 /-- **Transcribed Schur simplicity from chirality.** Over a commutative ring without zero
-divisors, if the braiding is chiral (`c_q ≠ c_q⁻¹`, axiom 5), a `2 × 2` endomorphism is natural
+divisors, if the braiding is chiral (`c_q ≠ c_q⁻¹`, axiom W3), a `2 × 2` endomorphism is natural
 for `c_q` exactly when it is scalar. -/
 theorem n68_transcribed_simplicity_of_chirality {R : Type*} [CommRing R] [NoZeroDivisors R]
     (q qi : R) (hq : q * qi = 1)
@@ -151,7 +151,7 @@ theorem n68_transcribed_simplicity_of_chirality {R : Type*} [CommRing R] [NoZero
   · exact absurd h hne
   · exact h
 
-/-- At the symmetric points `q = qi` (so `q² = 1`) the braiding is not chiral: axiom 5 excludes
+/-- At the symmetric points `q = qi` (so `q² = 1`) the braiding is not chiral: axiom W3 excludes
 them. -/
 theorem dj_symmetric_point_not_chiral {R : Type*} [CommRing R] (q : R) :
     djBraiding (R := R) q q = djBraidingInv q q := by

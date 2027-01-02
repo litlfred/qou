@@ -1,0 +1,3 @@
+The previous subsection built the classical-limit functor and its aether-level constructions. Here the graded Baer-star structure on $\mathcal{H}_q$ descends through the two-filtration bridge, which relates the :refterm[Gröbner--Shirshov]{#meqou-annexes:groebner-shirshov-basis} depth filtration to Goncharov's period filtration. The subsection then treats the classical Dirichlet series of $\mathrm{Spec}\,\mathbb{Z}$ for $\mathrm{Re}(s) > 1$ and the restricted-product valuation summation across places.
+
+The subsection closes with [the motivic dual](#rem:adelic-tate-motivic-dual) of the adelic decomposition; the chapter then turns to gravity.

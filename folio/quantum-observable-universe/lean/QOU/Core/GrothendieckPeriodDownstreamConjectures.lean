@@ -9,7 +9,7 @@ import QOU.MassTheory.ArchimedeanMassFormula
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import QOU.MassTheory.SingleVolumeIrrationality
 import BraidKnotOctonion.BringFigureEightDepth2Witness
 import BraidKnotOctonion.BringTrilogDepth3Witness
@@ -48,7 +48,7 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
      `[BringFigureEightDepth2Witness figureEightVolume grouplikeStd]` with GPC to prove
      `Transcendental ℚ grouplikeStd ∧ Irrational grouplikeStd`.
 
-4. **`conj:bring-trilog-depth-3-witness` (`cj3fb`) & `conj:qou-infra-discharges-goncharov-zeta5` (`cj4df`):**
+4. **`conj:bring-trilog-depth-3-witness` (`cj3fb`) & `def:qou-infra-discharges-goncharov-zeta5` (formerly `conj:`; `cj4df`):**
    - `goncharov_zeta5_from_parity_and_linearIndependent` (unconditional `ℚ`-linear bridge in any
      `ℚ`-module `V`): whenever `li3 : Fin 4 → V` satisfies conjugate parity `li3 3 = li3 0` and
      `li3 2 = li3 1` (forced modulo `ℚ·π³` by Jonquière's collapse `jonquiereS3_fifth`) and
@@ -124,7 +124,7 @@ theorem linearIndependent_of_algebraicIndependent
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   have hP0 : P = 0 := (algebraicIndependent_iff.mp halg) P hP_eval
-  have hcoeff := congrArg (MvPolynomial.coeff (Finsupp.single i₀ 1)) hP0
+  have hcoeff := congrArg (fun p : MvPolynomial ι ℚ => p.coeff (Finsupp.single i₀ 1)) hP0
   simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X',
     MvPolynomial.coeff_zero] at hcoeff
   rw [Finset.sum_eq_single i₀] at hcoeff
@@ -134,7 +134,7 @@ theorem linearIndependent_of_algebraicIndependent
       intro heq
       have h1 := Finsupp.ext_iff.mp heq j
       simp [hji₀] at h1
-    have hz : MvPolynomial.coeff (Finsupp.single i₀ 1) (MvPolynomial.X j : MvPolynomial ι ℚ) = 0 := by
+    have hz : (MvPolynomial.X j : MvPolynomial ι ℚ).coeff (Finsupp.single i₀ 1) = 0 := by
       rw [← MvPolynomial.notMem_support_iff, MvPolynomial.support_X]
       simpa using hne.symm
     rw [hz, mul_zero]

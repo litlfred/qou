@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-colour-factor-of-borromean-core",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-factor-of-borromean-core",
+  "kind": "proposition",
+  "title": "The normalised colour trace of the Borromean core",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-word-sector-trace",
+    "papers/meqou-standard-model/blocks/prop-colour-factor-nucleon-blind"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-colour-factor-of-borromean-core"
+  ],
+  "tags": [
+    "colour",
+    "borromean",
+    "quantum-trace",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.QBeta.ColourFactorDeligne.colourFactorV3_eq",
+  "text": "colour-factor-of-borromean-core.md",
+  "provenance": "authored"
+}

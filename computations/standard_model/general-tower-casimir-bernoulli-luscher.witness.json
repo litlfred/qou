@@ -1,0 +1,277 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:12:34.401462+00:00",
+  "commitSha": "5f6796fa0fb86bf1532d8823a6451320e22a4de3",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of odd-d Casimir, even-d odd-zeta Casimir, Bernoulli-Zeta reflection/Euler, and Luscher identities"
+    },
+    {
+      "name": "casimir_gamma_zeta_vs_closed_forms_d1_to_d7_sub_1e150",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-150",
+      "source": "Exact agreement of -Gamma((d+1)/2)*zeta(d+1)/(4*pi)^((d+1)/2) vs Bernoulli/pi (odd d) and odd-zeta (even d) across d=1..7"
+    },
+    {
+      "name": "bernoulli_zeta_reflection_and_euler_m1_to_m4_sub_1e150",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-150",
+      "source": "Exact zeta(1 - 2m) = -B_{2m}/(2m) and Euler 2*(2m)!*zeta(2m) = (-1)^(m+1)*(2*pi)^(2m)*B_{2m} for m=1..4"
+    },
+    {
+      "name": "casimir_attractive_pressure_and_luscher_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "P_EM(1) = 0, P_EM(d) < 0 for d=2..7, and strictly decreasing Luscher coefficient -(d-1)*pi/24 across d=1..7"
+    },
+    {
+      "name": "dual_engine_flint160_vs_mpmath150_parity_sub_1e140",
+      "computed": "3.64582e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "Independent FLINT arb (160 dps) vs mpmath (150 dps) across 34 quantities (worst=d7_Casimir_EM_pressure)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 299,
+  "computation": "general-tower-casimir-bernoulli-luscher",
+  "scriptFile": "general_tower_casimir_bernoulli_luscher_probe.py",
+  "scriptHash": "1f77691c87ec",
+  "scriptCommitSha": "5f6796fa0fb86bf1532d8823a6451320e22a4de3",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 120,
+    "guard_digits": 40,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_casimir_bernoulli_luscher_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_casimir_bernoulli_luscher_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/Foundations/GeneralTowerCasimirVacuumBernoulliZetaAndLuscherStringBridge.lean",
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_general_tower_derived": [
+      "d-dimensional parallel-plate scalar & Maxwell EM Casimir vacuum energy and attractive pressure (d=1..7)",
+      "Exact odd-d Bernoulli/pi rational tower (-pi/24, -pi^2/720, -pi^3/7560, -pi^4/67200) and even-d odd-zeta tower (-zeta(3)/(16*pi), -9*zeta(5)/(128*pi^2), -75*zeta(7)/(1024*pi^3))",
+      "Exact Bernoulli-Zeta reflection zeta(1 - 2m) = -B_{2m}/(2m) and Euler even-zeta identities (m=1..4)",
+      "Universal Luscher flux-tube zero-point term -(d - 1)*pi/(24*R) = (d - 1) copies of 1D scalar Casimir energy (-pi/(12*R) in d=3 QCD)"
+    ],
+    "tier2_quarantined_vacuum_boundary": [
+      "ZetaRegBoyerSphereAndLatticeLuscherPremise: analytic zeta-regularization, Boyer (1968) repulsive 3D conducting sphere (+0.09235 hbar*c/(2R)), and lattice-QCD measurements of -pi/(12*R)"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "casimir_odd_d_1_3_5_7_rational_tower": "0",
+    "casimir_even_d_2_4_6_odd_zeta_tower": "0",
+    "bernoulli_zeta_reflection_and_euler_m1_to_m4": "0",
+    "luscher_24R_identity": "0"
+  },
+  "pillar1_d_dimensional_casimir_and_luscher_d1_to_d7": {
+    "d3_EM_Casimir_pressure_at_1um_Pa_18sig": "-0.00130012577324436547",
+    "max_gamma_zeta_vs_closed_form_rel_diff": "0",
+    "per_dimension_d1_to_d7": {
+      "d1": {
+        "d_space": 1,
+        "n_pol_maxwell": 0,
+        "scalar_energy_coeff_120dps": "-0.130899693899574718269276807636645953508215391640629409207289358012825683595258708276168117722588211165922836938053429444",
+        "EM_energy_closed_form": "0 (no transverse photons)",
+        "EM_energy_coeff_120dps": "0",
+        "EM_pressure_closed_form": "0",
+        "EM_pressure_coeff_120dps": "0",
+        "gamma_vs_closed_rel_diff": "0e-160",
+        "luscher_flux_tube_coeff_120dps": "0",
+        "luscher_closed_form": "0"
+      },
+      "d2": {
+        "d_space": 2,
+        "n_pol_maxwell": 1,
+        "scalar_energy_coeff_120dps": "-0.0239141622519481463906345712650541335641239830344041691926893710203881746598002139945852237481653147864888032643113294054",
+        "EM_energy_closed_form": "-zeta(3)/(16*pi)",
+        "EM_energy_coeff_120dps": "-0.0239141622519481463906345712650541335641239830344041691926893710203881746598002139945852237481653147864888032643113294054",
+        "EM_pressure_closed_form": "-zeta(3)/(8*pi)",
+        "EM_pressure_coeff_120dps": "-0.0478283245038962927812691425301082671282479660688083383853787420407763493196004279891704474963306295729776065286226588108",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.130899693899574718269276807636645953508215391640629409207289358012825683595258708276168117722588211165922836938053429444",
+        "luscher_closed_form": "-1*pi/24"
+      },
+      "d3": {
+        "d_space": 3,
+        "n_pol_maxwell": 2,
+        "scalar_energy_coeff_120dps": "-0.00685389194520094348530172986102510495507895792169499349056482595570836446001333697430678708591566127210001799567640496117",
+        "EM_energy_closed_form": "-pi^2/720",
+        "EM_energy_coeff_120dps": "-0.0137077838904018869706034597220502099101579158433899869811296519114167289200266739486135741718313225442000359913528099223",
+        "EM_pressure_closed_form": "-pi^2/240",
+        "EM_pressure_coeff_120dps": "-0.0411233516712056609118103791661506297304737475301699609433889557342501867600800218458407225154939676326001079740584297670",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.261799387799149436538553615273291907016430783281258818414578716025651367190517416552336235445176422331845673876106858887",
+        "luscher_closed_form": "-2*pi/24"
+      },
+      "d4": {
+        "d_space": 4,
+        "n_pol_maxwell": 3,
+        "scalar_energy_coeff_120dps": "-0.00246240814459496341241282250800689770110246196870424333485031950551749930888557633081837757878587070382991442581588643040",
+        "EM_energy_closed_form": "-9*zeta(5)/(128*pi^2)",
+        "EM_energy_coeff_120dps": "-0.00738722443378489023723846752402069310330738590611273000455095851655249792665672899245513273635761211148974327744765929120",
+        "EM_pressure_closed_form": "-9*zeta(5)/(32*pi^2)",
+        "EM_pressure_coeff_120dps": "-0.0295488977351395609489538700960827724132295436244509200182038340662099917066269159698205309454304484459589731097906371648",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.392699081698724154807830422909937860524646174921888227621868074038477050785776124828504353167764633497768510814160288331",
+        "luscher_closed_form": "-3*pi/24"
+      },
+      "d5": {
+        "d_space": 5,
+        "n_pol_maxwell": 4,
+        "scalar_energy_coeff_120dps": "-0.00102533983731150198992977232364753291012649763776075091581165800607825380018074424727403111880300549580126064687739208407",
+        "EM_energy_closed_form": "-pi^3/7560",
+        "EM_energy_coeff_120dps": "-0.00410135934924600795971908929459013164050599055104300366324663202431301520072297698909612447521202198320504258750956833629",
+        "EM_pressure_closed_form": "-pi^3/1512",
+        "EM_pressure_coeff_120dps": "-0.0205067967462300397985954464729506582025299527552150183162331601215650760036148849454806223760601099160252129375478416815",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.523598775598298873077107230546583814032861566562517636829157432051302734381034833104672470890352844663691347752213717775",
+        "luscher_closed_form": "-4*pi/24"
+      },
+      "d6": {
+        "d_space": 6,
+        "n_pol_maxwell": 5,
+        "scalar_energy_coeff_120dps": "-0.000476379073830687113035106150659237672842651871077212408732876082790526462383642613352728138542748942132960453633569088281",
+        "EM_energy_closed_form": "-75*zeta(7)/(1024*pi^3)",
+        "EM_energy_coeff_120dps": "-0.00238189536915343556517553075329618836421325935538606204366438041395263231191821306676364069271374471066480226816784544140",
+        "EM_pressure_closed_form": "-225*zeta(7)/(512*pi^3)",
+        "EM_pressure_coeff_120dps": "-0.0142913722149206133910531845197771301852795561323163722619862824837157938715092784005818441562824682639888136090070726484",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.654498469497873591346384038183229767541076958203147046036446790064128417976293541380840588612941055829614184690267147218",
+        "luscher_closed_form": "-5*pi/24"
+      },
+      "d7": {
+        "d_space": 7,
+        "n_pol_maxwell": 6,
+        "scalar_energy_coeff_120dps": "-0.000241590007524807632034822253692224978297935480339001541893521476661634066113162688963595900879843731525221163818759540718",
+        "EM_energy_closed_form": "-pi^4/67200",
+        "EM_energy_coeff_120dps": "-0.00144954004514884579220893352215334986978761288203400925136112885996980439667897613378157540527906238915132698291255724431",
+        "EM_pressure_closed_form": "-pi^4/9600",
+        "EM_pressure_coeff_120dps": "-0.0101467803160419205454625346550734490885132901742380647595279020197886307767528329364710278369534367240592888803879007101",
+        "gamma_vs_closed_rel_diff": "0e-159",
+        "luscher_flux_tube_coeff_120dps": "-0.785398163397448309615660845819875721049292349843776455243736148076954101571552249657008706335529266995537021628320576662",
+        "luscher_closed_form": "-6*pi/24"
+      }
+    }
+  },
+  "pillar2_bernoulli_zeta_reflection_m1_to_m4": {
+    "max_reflection_and_euler_residual": "0",
+    "per_order_m1_to_m4": {
+      "m1_2m_2": {
+        "m": 1,
+        "2m": 2,
+        "B_2m_exact": "1/6",
+        "zeta_1_minus_2m_exact": "-1/12",
+        "zeta_1_minus_2m_120dps": "-0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "zeta_2m_120dps": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890061975870530400431896233719068",
+        "reflection_residual": "0e-161",
+        "euler_even_zeta_rel_residual": "0e-160"
+      },
+      "m2_2m_4": {
+        "m": 2,
+        "2m": 4,
+        "B_2m_exact": "-1/30",
+        "zeta_1_minus_2m_exact": "1/120",
+        "zeta_1_minus_2m_120dps": "0.00833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "zeta_2m_120dps": "1.08232323371113819151600369654116790277475095191872690768297621544412061618696884655690963594169991723299081390804274241",
+        "reflection_residual": "0e-162",
+        "euler_even_zeta_rel_residual": "0e-159"
+      },
+      "m3_2m_6": {
+        "m": 3,
+        "2m": 6,
+        "B_2m_exact": "1/42",
+        "zeta_1_minus_2m_exact": "-1/252",
+        "zeta_1_minus_2m_120dps": "-0.00396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825396825",
+        "zeta_2m_120dps": "1.01734306198444913971451792979092052790181749003285356184240866400433218290195789788277397793853517053027919116225455887",
+        "reflection_residual": "0e-162",
+        "euler_even_zeta_rel_residual": "0e-160"
+      },
+      "m4_2m_8": {
+        "m": 4,
+        "2m": 8,
+        "B_2m_exact": "-1/30",
+        "zeta_1_minus_2m_exact": "1/240",
+        "zeta_1_minus_2m_120dps": "0.00416666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "zeta_2m_120dps": "1.00407735619794433937868523850865246525896079064985002032911020265258295257474881439528723037237197112452364847028269003",
+        "reflection_residual": "0e-162",
+        "euler_even_zeta_rel_residual": "0e-159"
+      }
+    }
+  },
+  "dual_engine_cross_check_160_150_dps": {
+    "engine_1": "python-flint arb (160 dps)",
+    "engine_2": "mpmath (150 dps, scoped with mp.workdps)",
+    "quantities_checked": 34,
+    "max_relative_difference": "3.64582e-150",
+    "worst_quantity": "d7_Casimir_EM_pressure",
+    "per_quantity_relative_differences": {
+      "d1_Casimir_scalar": "2.62552e-150",
+      "d2_Casimir_scalar": "1.59682e-150",
+      "d2_Casimir_EM_energy": "1.59682e-150",
+      "d2_Casimir_EM_pressure": "4.99007e-151",
+      "d2_Luscher_coeff": "2.62552e-150",
+      "d3_Casimir_scalar": "2.61166e-151",
+      "d3_Casimir_EM_energy": "3.22104e-150",
+      "d3_Casimir_EM_pressure": "6.96442e-151",
+      "d3_Luscher_coeff": "1.1669e-150",
+      "d4_Casimir_scalar": "1.93848e-150",
+      "d4_Casimir_EM_energy": "5.65391e-151",
+      "d4_Casimir_EM_pressure": "1.45386e-150",
+      "d4_Luscher_coeff": "1.94483e-151",
+      "d5_Casimir_scalar": "2.18221e-150",
+      "d5_Casimir_EM_energy": "2.90961e-151",
+      "d5_Casimir_EM_pressure": "2.2113e-150",
+      "d5_Luscher_coeff": "7.29312e-151",
+      "d6_Casimir_scalar": "6.26253e-151",
+      "d6_Casimir_EM_energy": "1.37776e-150",
+      "d6_Casimir_EM_pressure": "1.41951e-150",
+      "d6_Luscher_coeff": "3.5007e-151",
+      "d7_Casimir_scalar": "1.23488e-150",
+      "d7_Casimir_EM_energy": "2.67556e-150",
+      "d7_Casimir_EM_pressure": "3.64582e-150",
+      "d7_Luscher_coeff": "1.94483e-151",
+      "d3_Casimir_pressure_1um_Pa": "2.63885e-150",
+      "m1_zeta_1_minus_2m": "4.5824e-151",
+      "m1_zeta_2m": "5.57154e-151",
+      "m2_zeta_1_minus_2m": "4.296e-151",
+      "m2_zeta_2m": "3.52822e-150",
+      "m3_zeta_1_minus_2m": "1.05252e-150",
+      "m3_zeta_2m": "2.70257e-150",
+      "m4_zeta_1_minus_2m": "8.59201e-151",
+      "m4_zeta_2m": "3.04253e-151"
+    }
+  }
+}

@@ -44,7 +44,7 @@ theorem hasSum_tailTerm_zero (x : ℝ) (hx : 0 < x) (hx2 : x < 2 * π) :
       · exact h
     unfold tailTerm zetaNeg
     rw [bernoulli_eq_bernoulli'_of_ne_one (by omega),
-      bernoulli'_odd_eq_zero ⟨j + 1, by ring⟩ (by omega)]
+      bernoulli'_eq_zero_of_odd ⟨j + 1, by ring⟩ (by omega)]
     simp
   have h1 : HasSum (fun n => tailTerm 0 x (n + 1)) (1 / (Real.exp x - 1) - 1 / x + 1 / 2) := by
     refine (hinj.hasSum_iff hzero).mp ?_

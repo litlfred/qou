@@ -163,13 +163,13 @@ theorem sum_partitions_eq_bsum (q : R) (k : ℕ) :
         add_row_le hT ⟨_, h0⟩ _ _ (cell x).2 (Nat.zero_le _) le_rfl
       have h2 := (T ⟨_, h0⟩).2
       have h3 := row_lt x
-      simp only; omega
+      omega
     · obtain ⟨h1, h2⟩ := grid_iff.1 hxy
       have hx := row_lt x; have hy := row_lt y; have hx' := col_lt x; have hy' := col_lt y
       have h3 : (T (cell y) : ℕ) + (a - 1 - row y - (a - 1 - row x)) ≤ T (cell x) :=
         add_row_le hT (cell x) _ _ (cell y).2 (Nat.sub_le_sub_left h1 _)
           (Nat.sub_le_sub_left h2 (b - 1))
-      simp only; omega
+      omega
   · intro σ hσ
     ext x
     have h1 := (mem_partitions.1 hσ).1 x

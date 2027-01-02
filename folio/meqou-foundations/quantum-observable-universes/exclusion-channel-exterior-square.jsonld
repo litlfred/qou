@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exclusion-channel-exterior-square",
+  "kind": "proposition",
+  "title": "Exclusion-channel exchange places a strand pair in the exterior square $\\Lambda^2 R^5$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique"
+  ],
+  "tags": [
+    "exterior-algebra",
+    "exclusion-channel",
+    "levi-grading",
+    "split-bundle"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge",
+  "text": "exclusion-channel-exterior-square.md",
+  "provenance": "authored"
+}

@@ -90,8 +90,10 @@ theorem closure_sub : closure Uᶜ ⊆ interior ({x}ᶜ : Set X) := by
 
 /-- **Local homology is local.** A chart `h : U ≃ₜ E` around `x` gives
 `H_i(X, X ∖ x) ≅ H_i(E, E ∖ h x)`. -/
-def localIso (i : ℕ) : relHS k X {x}ᶜ i ≅ relHS k E {h ⟨x, hx⟩}ᶜ i := by
-  haveI := MathlibExt.SingularExcision.excision k (closure_sub hU hx)
+def localIso (hU : IsOpen U) (hx : x ∈ U) (h : U ≃ₜ E) (i : ℕ) : relHS k X {x}ᶜ i ≅ relHS k E {h ⟨x, hx⟩}ᶜ i := by
+  haveI : QuasiIso (relMap (le_inf_left (k := k) (inS ({x}ᶜ : Set X)) (inS Uᶜᶜ))
+      (onSet_le_top (inS Uᶜᶜ))) :=
+    MathlibExt.SingularExcision.excision k (closure_sub hU hx)
   have hP : ∀ n, (onSetCpx k ((inS ({x}ᶜ : Set X)).inf (inS Uᶜᶜ))).N n =
       (onSetCpx k (inS (U ∩ {x}ᶜ))).N n :=
     two_sets_eq k fun σ => by rw [compl_compl, subset_inter_iff, and_comm]

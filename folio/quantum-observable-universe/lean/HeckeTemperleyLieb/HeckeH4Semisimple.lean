@@ -332,8 +332,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `chiNF₄ q y`
     refine ⟨wedderburnInvV₄ q 1 0 0 0 0, ?_⟩
     have hcomp : chiNF₄ q y ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -351,7 +350,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
     refine ⟨wedderburnInvV₄ q 0 1 0 0 0, ?_⟩
     have hcomp : chiNF₄ (-(Ring.inverse q)) y ≠ 0 := by
       simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      Matrix.head_cons, Matrix.cons_val, Fin.isValue, Fin.mk_one, Fin.zero_eta] using hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -368,8 +367,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf22 q y 0 0`
     refine ⟨wedderburnInvV₄ q 0 0 (Matrix.of ![![(1 : K), 0], ![0, 0]]) 0 0, ?_⟩
     have hcomp : blockOf22 q y 0 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -391,8 +389,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf22 q y 0 1`
     refine ⟨wedderburnInvV₄ q 0 0 (Matrix.of ![![(0 : K), 0], ![1, 0]]) 0 0, ?_⟩
     have hcomp : blockOf22 q y 0 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -414,8 +411,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf22 q y 1 0`
     refine ⟨wedderburnInvV₄ q 0 0 (Matrix.of ![![(0 : K), 1], ![0, 0]]) 0 0, ?_⟩
     have hcomp : blockOf22 q y 1 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -437,8 +433,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf22 q y 1 1`
     refine ⟨wedderburnInvV₄ q 0 0 (Matrix.of ![![(0 : K), 0], ![0, 1]]) 0 0, ?_⟩
     have hcomp : blockOf22 q y 1 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -460,8 +455,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 0 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(1 : K), 0, 0], ![0, 0, 0], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 0 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -483,8 +477,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 0 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![1, 0, 0], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 0 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -506,8 +499,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 0 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![1, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 0 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -529,8 +521,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 1 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 1, 0], ![0, 0, 0], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 1 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -552,8 +543,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 1 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 1, 0], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 1 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -575,8 +565,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 1 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![0, 1, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 1 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -598,8 +587,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 2 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 1], ![0, 0, 0], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 2 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -621,8 +609,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 2 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 1], ![0, 0, 0]]) 0, ?_⟩
     have hcomp : blockOf31 q y 2 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -644,8 +631,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf31 q y 2 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![0, 0, 1]]) 0, ?_⟩
     have hcomp : blockOf31 q y 2 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -667,8 +653,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 0 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(1 : K), 0, 0], ![0, 0, 0], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 0 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -690,8 +675,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 0 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![1, 0, 0], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 0 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -713,8 +697,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 0 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![1, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 0 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -736,8 +719,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 1 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 1, 0], ![0, 0, 0], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 1 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -759,8 +741,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 1 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 1, 0], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 1 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -782,8 +763,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 1 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![0, 1, 0]]), ?_⟩
     have hcomp : blockOf211 q y 1 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -805,8 +785,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 2 0`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 1], ![0, 0, 0], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 2 0 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -828,8 +807,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 2 1`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 1], ![0, 0, 0]]), ?_⟩
     have hcomp : blockOf211 q y 2 1 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),
@@ -851,8 +829,7 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `blockOf211 q y 2 2`
     refine ⟨wedderburnInvV₄ q 0 0 0 0 (Matrix.of ![![(0 : K), 0, 0], ![0, 0, 0], ![0, 0, 1]]), ?_⟩
     have hcomp : blockOf211 q y 2 2 ≠ 0 := by
-      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
+      exact hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),

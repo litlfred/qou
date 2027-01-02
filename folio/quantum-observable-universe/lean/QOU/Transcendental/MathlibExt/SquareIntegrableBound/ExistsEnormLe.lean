@@ -59,15 +59,15 @@ theorem exists_enorm_le {β : Type*} [Fintype β] (b : Module.Basis β ℝ (Herm
     rw [h₁, Finset.sum_mul]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => ?_)
     rw [norm_smul, norm_prod, mul_right_comm, ← Finset.prod_mul_distrib]
-    exact mul_le_mul_of_nonneg_right (Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ =>
+    exact mul_le_mul_of_nonneg_right (Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ =>
       ((c (x i)).comp S).le_opNorm (v i)) (norm_nonneg _)
   have h₃ : ‖ζ (square g)‖₊ ≤ ∑ x : Fin n → β, M * ‖translate ζ (fun i => b (x i)) (g : A)‖₊ := by
     refine (show ‖ζ (square g)‖₊ ≤ ∑ x : Fin n → β, (∏ i, ‖(c (x i)).comp S‖₊) *
       ‖translate ζ (fun i => b (x i)) (g : A)‖₊ from
         NNReal.coe_le_coe.1 (by push_cast; exact h₂)).trans
-        (Finset.sum_le_sum fun x hx => mul_le_mul_right' ?_ _)
+        (Finset.sum_le_sum fun x hx => mul_le_mul_left ?_ _)
     exact (Finset.single_le_sum (f := fun x : Fin n → β => ∏ i, ‖(c (x i)).comp S‖₊)
-      (fun _ _ => zero_le _) hx).trans (hM (mem_image_of_mem N hg))
+      (fun _ _ => zero_le) hx).trans (hM (mem_image_of_mem N hg))
   rw [← Finset.mul_sum] at h₃
   simp only [enorm_eq_nnnorm]
   exact_mod_cast h₃

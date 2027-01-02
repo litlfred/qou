@@ -1,7 +1,7 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T13:43:29.722854+00:00",
+  "computedAt": "2027-01-02T14:34:51.934235+00:00",
   "computation": "kl-betti-cell-dependence",
   "scriptFile": "kl_betti_cell_dependence_probe.py",
   "description": "KL left-cell Betti sum B_\u03bb = \u03a3_{w\u2208\u0393_\u03bb} P_{e,w}(1) is NOT cell-invariant: distinct left cells of the same shape \u03bb over S_6 give different Betti sums (e.g. (3,3): 6..23). Hence B_\u03bb is not a function of \u03bb and cannot canonically supply |\u0394_\u03bb|=f^\u03bb. Hooks ARE cell-invariant and equal f^\u03bb. (a)-scope negative; reinforces the PROBE-4 KL-positivity sign prune. Pure-Python KL, literature-validated.",
@@ -196,9 +196,9 @@
     }
   ],
   "allPassed": false,
-  "scriptHash": "67f1b51e1e05",
-  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
-  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "scriptHash": "d5429cf9975a",
+  "scriptCommitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
+  "commitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

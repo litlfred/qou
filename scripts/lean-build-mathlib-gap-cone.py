@@ -36,7 +36,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PKG = ROOT / "folio/quantum-observable-universe/lean"
-MATHLIB = PKG / ".lake/packages/mathlib"
+# The paper package's own mathlib checkout is absent in a container that only
+# restored the root workspace cache; fall back to the root one in that case.
+MATHLIB = next((m for m in (PKG / ".lake/packages/mathlib", ROOT / ".lake/packages/mathlib")
+                if (m / "Mathlib").is_dir()), PKG / ".lake/packages/mathlib")
 
 
 def imports_of(mod):
@@ -96,7 +99,7 @@ def main():
     env = dict(os.environ)
     env["LEAN_PATH"] = os.pathsep.join(
         [str(dest)] + [str(p / ".lake/build/lib/lean")
-                       for p in (PKG / ".lake/packages").iterdir() if p.is_dir()])
+                       for p in MATHLIB.parent.iterdir() if p.is_dir()])
     opts = ["-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-s", "65536"]  # mirror Mathlib lakefile mathlibLeanOptions
     t0, ok, red = time.time(), 0, {}
 

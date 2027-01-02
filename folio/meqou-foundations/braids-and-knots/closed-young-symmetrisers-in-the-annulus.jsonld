@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-closed-young-symmetrisers-in-the-annulus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-young-symmetrisers-in-the-annulus",
+  "kind": "proposition",
+  "title": "Closed Young symmetrisers are eigenvectors of the meridian map",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus",
+    "papers/meqou-foundations/blocks/prop-hadji-morton-basis",
+    "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-closed-young-symmetrisers-in-the-annulus"
+  ],
+  "cites": [
+    "references/lukac-2001",
+    "references/aiston-morton-1997"
+  ],
+  "tags": [
+    "homfly",
+    "skein-module",
+    "annulus",
+    "young-symmetrizer",
+    "meridian"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.lukac_idempotent_meridian",
+  "text": "closed-young-symmetrisers-in-the-annulus.md",
+  "provenance": "authored"
+}

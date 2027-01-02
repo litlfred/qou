@@ -1,6 +1,9 @@
 import BraidKnotOctonion.BMWAlgebra
 import BraidKnotOctonion.KohnoBCDRMatrixBraid
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The BMW algebra acts on tensor powers
 

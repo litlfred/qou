@@ -35,7 +35,7 @@ theorem wave_add (t x y : ℝ) : wave t (x + y) = wave t x * wave t y := by
   rw [wave, wave, wave, ← Complex.exp_add]; congr 1; push_cast; ring
 
 theorem fourier_eq (h : ℝ → ℂ) (x : ℝ) : 𝓕 h x = ∫ t, wave t x * h t := by
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul]; rfl
+  rw [Real.fourier_real_eq_integral_exp_smul]; rfl
 
 variable {a : ℕ → ℝ} {h : ℝ → ℂ} {R : ℝ}
 
@@ -66,7 +66,7 @@ theorem smoothed_eq (hs : ∀ s : ℂ, 1 < s.re → LSeriesSummable (fun n => (a
   let F : ℕ → ℝ → ℂ := fun n t => b n * (wave t (R * (Real.log n - y)) * h t)
   have hFi : ∀ n, Integrable (F n) := fun n =>
     ((hi.norm.mono' (((continuous_wave.comp (continuous_id.prodMk continuous_const)).mul hc).aestronglyMeasurable)
-      (Eventually.of_forall fun t => by rw [norm_mul]; simp [norm_wave])).const_mul (b n))
+      (Eventually.of_forall fun t => by rw [Pi.mul_apply, norm_mul]; simp [norm_wave])).const_mul (b n))
   have hFn : ∀ n, ∫ t, ‖F n t‖ = ‖b n‖ * ∫ t, ‖h t‖ := fun n => by
     rw [← integral_const_mul]
     exact integral_congr_ae (Eventually.of_forall fun t => by simp [F, norm_wave])
@@ -226,7 +226,7 @@ omit hG in
 /-- The regular part vanishes in the limit `y → ∞`, by the lemma of Riemann and Lebesgue. -/
 theorem tendsto_regular_atTop (hR : 0 < R) :
     Tendsto (fun y => ∫ t, h t * wave t (-(R * y)) * G (vline R 0 t)) atTop (𝓝 0) := by
-  have h1 := (Real.zero_at_infty_fourierIntegral fun t => h t * G (vline R 0 t)).comp
+  have h1 := (Real.zero_at_infty_fourier fun t => h t * G (vline R 0 t)).comp
     ((tendsto_neg_atTop_atBot.comp (tendsto_id.const_mul_atTop hR)).mono_right atBot_le_cocompact)
   refine h1.congr fun y => ?_
   show 𝓕 (fun t => h t * G (vline R 0 t)) (-(R * y)) = _
@@ -260,8 +260,8 @@ theorem tendsto_pole_atTop (hc : Continuous h) (hi : Integrable h) (hFi : Integr
   have e : ∫ v, 𝓕 h (R * v) = (R⁻¹ : ℝ) * h 0 := by
     rw [Measure.integral_comp_mul_left (fun v => 𝓕 h v), abs_of_pos (inv_pos.2 hR), real_smul]
     congr 1
-    have h2 := congrFun (hc.fourier_inversion hi hFi) 0
-    rw [← h2, Real.fourierIntegralInv_eq]
+    have h2 := congrFun (hc.fourierInv_fourier_eq hi hFi) 0
+    rw [← h2, Real.fourierInv_eq]
     simp
   have h3 := (aecover_Ioi (μ := volume) tendsto_neg_atTop_atBot).integral_tendsto_of_countably_generated hFs
   rw [e] at h3

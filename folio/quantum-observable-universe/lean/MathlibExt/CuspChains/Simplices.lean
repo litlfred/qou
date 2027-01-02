@@ -52,7 +52,8 @@ def str (st : Straight Γ Y) (p : C(Y, M)) (n : ℕ) : C R Y (n + 1) →ₗ[R] S
   lmapDomain R R fun v => p.comp (st.S n v)
 
 theorem str_single (st : Straight Γ Y) (p : C(Y, M)) {n : ℕ} (v : Fin (n + 1) → Y) (a : R) :
-    str R st p n (single v a) = single (α := (singular M).S n) (p.comp (st.S n v)) a := by simp [str]
+    str R st p n (single v a) = single (α := (singular M).S n) (p.comp (st.S n v)) a :=
+  Finsupp.mapDomain_single
 
 theorem sbd_str (st : Straight Γ Y) (p : C(Y, M)) {n : ℕ} (c : C R Y (n + 2)) :
     sbd n (str R st p (n + 1) c) = str R st p n (d R Y (n + 1) c) := by
@@ -60,8 +61,7 @@ theorem sbd_str (st : Straight Γ Y) (p : C(Y, M)) {n : ℕ} (c : C R Y (n + 2))
     LinearMap.congr_fun h c
   refine chain_ext fun v => ?_
   simp only [LinearMap.comp_apply, str_single, d_single, dS, map_sum, map_smul]
-  rw [sbd_single]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  refine (sbd_single _ _).trans (Finset.sum_congr rfl fun i _ => ?_)
   congr 2
   exact ContinuousMap.ext fun t => congrArg p (st.face n i v t)
 
@@ -114,6 +114,8 @@ theorem exists_cusp {n : ℕ} (τ : C(Δ n, Y)) (h : ∀ t, p (τ t) ∉ K) : �
     exact isOpen_iUnion fun a => (Q.isOpen a).preimage τ.continuous
   exact ⟨c, fun t => Q.κ_U c _ (hcl.eq_univ ⟨vert n 0, hc⟩ ▸ mem_univ t : t ∈ τ ⁻¹' U c)⟩
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 variable (R) in
 include Q in
 /-- **Back to the cusps.** Every singular simplex of `M` gives a tuple of cusps, the cusps of the vertices of a
@@ -128,7 +130,7 @@ theorem exists_back (n : ℕ) : ∃ v : C(Δ (n + 1), M) → Fin (n + 2) → S,
   let v : ∀ n, C(Δ n, M) → Fin (n + 1) → S := fun n σ => H.κ ∘ vts (l n σ)
   let bk : ∀ n, SC (singular M) R n →ₗ[R] C R S (n + 1) := fun n => lmapDomain R R (v n)
   have hbk : ∀ n (σ : C(Δ n, M)), bk n (single (α := (singular M).S n) σ 1) = single (v n σ) 1 :=
-    fun n σ => by simp [bk]
+    fun n σ => Finsupp.mapDomain_single
   have hv : ∀ n (τ : C(Δ n, Y)), ∃ g : Γ, v n (p.comp τ) = g • (H.κ ∘ vts τ) := fun n τ => by
     obtain ⟨g, hg⟩ := Q.exists_smul (hl n (p.comp τ)).symm
     exact ⟨g, funext fun i => (congrArg H.κ (hg _)).trans (H.κ_smul g _)⟩

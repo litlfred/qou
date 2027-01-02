@@ -3,7 +3,7 @@ Readings and predictions P1-P5 in PREREGISTRATION.md (committed before this ran)
 No AME value is used. All arithmetic in mpmath."""
 from __future__ import annotations
 import itertools, json, os, sys
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default, WitnessBuilder as _WB
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -115,7 +115,7 @@ def main():
     ref["{1 1 1; 1/2 1/2 1/2}"] = mp.nstr(sixj(2, 2, 2, 1, 1, 1), 12)
     out["P5_reference"] = ref
     # P4 bound: T_eff/A = 0.37 + (n/4)*0.69 <= 1
-    out["P4_n_eff_max_208Pb"] = 4 * (1 - 0.37) / 0.69
-    json.dump(q0_stamped(f64_repr_strings(out), "proton"), open(os.path.join(HERE, "octahedral-tv.witness.json"), "w"), indent=1, default=_mpf_json_default)
+    out["P4_n_eff_max_208Pb"] = 4 * (1 - 0.37) / 0.69  # float64-ok: frozen witness f64_repr_strings float field
+    json.dump(_WB.stamp_staleness_metadata(q0_stamped(f64_repr_strings(out), "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), open(os.path.join(HERE, "octahedral-tv.witness.json"), "w"), indent=1, default=_mpf_json_default)
     print(json.dumps(out, indent=1, default=_mpf_json_default))
 main()

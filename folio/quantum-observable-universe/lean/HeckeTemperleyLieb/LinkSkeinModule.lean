@@ -44,7 +44,7 @@ theorem isLinkSkein_iff {M : Type*} [AddCommGroup M] [Module R M] (f : LinkType 
     exact h m β γ i
 
 /-- The skein relations in the free module on the link types. -/
-def linkSkeinRelations : Submodule R (LinkType →₀ R) :=
+noncomputable def linkSkeinRelations : Submodule R (LinkType →₀ R) :=
   Submodule.span R {r | ∃ x y z, SkeinTypes x y z ∧
     r = a • Finsupp.single x 1 - a⁻¹ • Finsupp.single y 1 - (q - qi) • Finsupp.single z 1}
 

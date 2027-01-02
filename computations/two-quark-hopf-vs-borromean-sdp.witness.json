@@ -1,4 +1,5 @@
 {
+  "scriptFile": "two_quark_hopf_vs_borromean_sdp.py",
   "description": "Two-quark Hopf-class vs three-quark Borromean SDP-cost-proxy comparison across the metallic ladder.  Hopf, trefoil 3_1, and 5_1 are all torus links with V_hyp = 0, so their cost contribution to any SDP weighted by V_hyp vanishes identically \u2014 they're 'free' to form.  The Borromean carries the full V_hyp = 8\u00b7G \u2248 7.33 floor.  This is the structural reason 2-quark Hopf-class states are systematically cheaper than the 3-quark Borromean: NOT a metallic-piecewise effect, but a topological-volume effect at the ground state.",
   "computed_at": "2026-08-24T14:28:01.491520+00:00",
   "anchors": {

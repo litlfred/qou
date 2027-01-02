@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/braid-closure-quantum-trace",
+    "path": "folio/meqou-foundations/quantum-observable-universes/braid-closure-quantum-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "15c75ea50148",
+          "ts": "6216d5840623",
+          "lean": "32313d03e67e",
+          "lean_statement": "d05d75cb98a2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6d70241a6c876f2d5af32647b99f57c16ffa38b4",
+        "evidence": "Read against BraidClosureQuantumTrace.braid_closure_is_quantum_trace: state sum = trace, stabilisations, Markov trace."
+      },
+      {
+        "field_hash": {
+          "md": "f223bd6b176f",
+          "ts": "6216d5840623",
+          "lean": "32313d03e67e",
+          "lean_statement": "d05d75cb98a2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against BraidKnotOctonion/BraidClosureQuantumTrace.lean :: braid_closure_is_quantum_trace over [CommRing R]: quantum dimension sum on V = R^d and equality of Hecke Markov trace with quantum trace of Cartan-weighted Jimbo braiding action.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
+      }
+    ]
+  }
+}

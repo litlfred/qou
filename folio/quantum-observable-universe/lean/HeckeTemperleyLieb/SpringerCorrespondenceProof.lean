@@ -37,7 +37,7 @@ For the Garsia–Procesi rings, the algebraic model of the cohomology of the Spr
 holds with no counting hypothesis (`springer_gp` in `SpringerGarsiaProcesi.lean`). Theorem 2.1 itself, about
 étale cohomology, stays cited.
 
--- Ref: [borho1983partial] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
+-- Ref: [borho-macpherson1983] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
 -/
 
 open scoped BigOperators
@@ -433,7 +433,7 @@ theorem dim_eq_nStat {S : SpringerData k n C} (hS : PointCounts S) {x : Unipoten
 
 omit [IsAlgClosed C] in
 lemma specht_irreducible {μ : YoungDiagram} (h : nOf μ = n) :
-    IsIrreducibleRep (spechtRepAt (k := C) h) := by
+    IsIrreducibleRep (C := C) (G := Perm (Fin n)) (V := SpechtSubmodule (k := C) μ) (spechtRepAt (k := C) h) := by
   refine ⟨?_, fun U hU => spechtRepAt_stable h U hU⟩
   obtain ⟨t, _⟩ := exists_tableau h
   exact ⟨⟨polytabloid t, polytabloid_mem_specht t⟩, 0, fun hz =>
@@ -474,7 +474,9 @@ theorem springer_of_topCounts (S : TopData k n C) (hS : TopCounts S) :
   have hr := springer_of_topCounts_ring hC S hS
   refine ⟨fun x => ?_, hr.2.1, ?_, hr.1⟩
   · obtain ⟨μ, hμ⟩ := exists_hasJordanType x
-    exact irreducible_of_equiv (top_iso_specht hC hS hμ hμ.1) (specht_irreducible hμ.1)
+    obtain ⟨e, he⟩ := top_iso_specht hC hS hμ hμ.1
+    exact irreducible_of_equiv (W := SpechtSubmodule (k := C) μ) (σ := spechtRepAt (k := C) hμ.1) ⟨e, he⟩
+      (specht_irreducible hμ.1)
   · intro V _ _ _ ρ hρ
     haveI := hρ.1
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
@@ -487,7 +489,8 @@ theorem springer_of_topCounts (S : TopData k n C) (hS : TopCounts S) :
     have hran : LinearMap.range θ = ⊤ := (spechtRepAt_stable (k := C) h _ (by
       rintro g _ ⟨u, rfl⟩; exact ⟨ρ g u, hθ g u⟩)).resolve_left fun hb =>
         hθv (LinearMap.congr_fun (LinearMap.range_eq_bot.1 hb) v)
-    let e := LinearEquiv.ofBijective θ ⟨LinearMap.ker_eq_bot.1 hker, LinearMap.range_eq_top.1 hran⟩
+    let e := LinearEquiv.ofBijective θ
+      ⟨(injective_iff_map_eq_zero θ).2 fun u hu => (Submodule.eq_bot_iff _).1 hker u hu, LinearMap.range_eq_top.1 hran⟩
     refine ⟨x, e.trans a.symm, fun g u => ?_⟩
     rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.symm_apply_eq, ha,
       LinearEquiv.apply_symm_apply]

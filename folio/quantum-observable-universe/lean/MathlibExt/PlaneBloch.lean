@@ -149,7 +149,7 @@ theorem bdClass_eq_std {v : Fin 4 → Fin 2 → R} (hv : ∀ i j, i ≠ j → Is
 /-- The boundary of the boundary of five points is zero. -/
 theorem sum_bdClass {G V : Type u} [Group G] [MulAction G V] {X : Config G V} {n : ℕ} {x : Fin (n + 2) → V}
     (hx : x ∈ X.S (n + 2)) : ∑ i : Fin (n + 2), (-1 : k) ^ (i : ℕ) • bdClass k X (X.face_mem i hx) = 0 := by
-  let F : X.chains k (n + 1) →ₗ[k] groupHomology (X.Z k n) 0 := (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.hom
+  let F : X.chains k (n + 1) →ₗ[k] groupHomology (X.Z k n) 0 := (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.toLinearMap
   have e : ∑ i : Fin (n + 2), (-1 : k) ^ (i : ℕ) • (⟨wedge k (x ∘ i.succAbove), wedge_mem k (X.face_mem i hx)⟩ :
       X.chains k (n + 1)) = ⟨bd k (wedge k x), X.bd_mem k (n + 1) _ (wedge_mem k hx)⟩ := Subtype.ext (by
     rw [Submodule.coe_sum]; exact (bd_wedge k x).symm)
@@ -274,7 +274,7 @@ theorem toBloch_ofBloch (y) : toBloch R k (ofBloch R k y) = y := by
     rw [ofBloch_tmul]
     refine (toBloch_bdClass k (pairwise_of_gen (gen_std u))).trans ?_
     rw [cr_std]
-  induction y with
+  induction y using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
   | tmul c x =>

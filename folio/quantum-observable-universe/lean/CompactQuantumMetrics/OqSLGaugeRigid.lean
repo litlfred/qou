@@ -148,7 +148,10 @@ theorem sl_not_isTerminal [Nontrivial R] (hq : IsUnit ((q : R) ^ 2 - 1)) (hn : 2
   rw [heq] at he
   simp only [co_diagEquiv, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
     if_true] at he
-  have he' : t c • slx R q n b c = t b • slx R q n b c := he
+  have he' : t c • slx R q n b c = t b • slx R q n b c := by
+    rw [Finset.sum_eq_single c (fun x _ hx => by rw [if_neg hx]; exact zero_smul _ _) (by simp),
+      if_pos rfl] at he
+    exact he
   have hr := congrArg (fun a => (rep q 1 hcb a (0, 1)).1) he'
   simp only [map_smul, rep_slx, LinearMap.smul_apply, Prod.smul_fst] at hr
   have hv : (repArray (R := R) q 1 c b b c (0, 1)).1 = 1 := by simp [repArray, hne, shift]

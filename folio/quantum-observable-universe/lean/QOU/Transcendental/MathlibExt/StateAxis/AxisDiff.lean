@@ -19,7 +19,7 @@ open Complex.Faddeev in
 /-- For `b² = it` the integrand is holomorphic at `w` if `Re w > 0` or if `Im z ≥ 0`, where `z = 2bw − 1 − it`. -/
 theorem axis_diff (A D : ℕ) {t : ℝ} (ht : 0 < t) {b : ℂ} (hb : b ^ 2 = t * I) (hr : 0 < b.re) {w : ℂ}
     (hw : 0 < w.re ∨ 0 ≤ 2 * b.re * (w.re + w.im) - t) : DifferentiableAt ℂ (powKernel A D b 0) w := by
-  refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
+  refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
     (f := fun w : ℂ => (0, b, w)) (powKernel_analyticAt hr fun m n e => ?_)
     (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
   -- a pole has `Im z = −(2n + 1)t`

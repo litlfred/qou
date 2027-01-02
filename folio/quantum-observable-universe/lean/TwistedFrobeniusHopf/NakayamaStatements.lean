@@ -41,7 +41,6 @@ theorem nakayama_twist_properties : (∀ a, τ (ν a) = τ a) ∧
 theorem tmulLeft_eq_smul {N : Type*} [AddCommGroup N] [Module R N] (a : A) (z : A ⊗[R] N) :
     tmulLeft (R := R) a z = a • z := by
   induction z with
-  | zero => rw [map_zero, smul_zero]
   | tmul y n => rw [tmulLeft_tmul, TensorProduct.smul_tmul', smul_eq_mul]
   | add y z hy hz => rw [map_add, smul_add, hy, hz]
 
@@ -82,7 +81,6 @@ theorem twisted_induction_coinduction (M N : Type*) [AddCommGroup M] [Module R M
     have h1 : ∀ (a : A) (z : A ⊗[R] N), LinearMap.lTensor A w (tmulLeft (R := R) a z)
         = tmulLeft (R := R) a (LinearMap.lTensor A w z) := fun a z => by
       induction z with
-      | zero => simp only [map_zero]
       | tmul y n => simp only [tmulLeft_tmul, LinearMap.lTensor_tmul]
       | add y z hy hz => simp only [map_add, hy, hz]
     refine ⟨fun a m => ?_, fun m => ?_⟩
@@ -90,7 +88,6 @@ theorem twisted_induction_coinduction (M N : Type*) [AddCommGroup M] [Module R M
       rw [u.map_smul, Φ.2, h1]; rfl
     · generalize Φ.1 (u m) = z
       induction z with
-      | zero => simp only [map_zero]
       | tmul y n => simp only [LinearMap.lTensor_tmul, tauEval_tmul, map_smul]
       | add y z hy hz => simp only [map_add, hy, hz]
   · intro hs
@@ -113,7 +110,6 @@ theorem twisted_induction_coinduction (M N : Type*) [AddCommGroup M] [Module R M
     exact LinearMap.ext fun m => LinearMap.congr_fun (congrArg Subtype.val h4) m
   · refine ⟨TensorProduct.congr ν.toLinearEquiv (LinearEquiv.refl R N), fun y n => rfl, fun a z => ?_⟩
     induction z with
-    | zero => simp only [map_zero, smul_zero]
     | tmul y n =>
       rw [tmulLeft_tmul]
       show ν (ν.symm a * y) ⊗ₜ[R] n = a • (ν y ⊗ₜ[R] n)

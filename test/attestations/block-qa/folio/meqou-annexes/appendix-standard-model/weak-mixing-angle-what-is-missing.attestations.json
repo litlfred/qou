@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/weak-mixing-angle-what-is-missing",
+    "path": "folio/meqou-annexes/appendix-standard-model/weak-mixing-angle-what-is-missing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "713043c1f1e3",
+          "ts": "d9522f6359fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-agent:claude-opus-4-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f4e8d4bb0b5b7087140007b8ad99a1c5c9d7506a",
+        "evidence": "PR #22342 merge with origin/main: re-verified repointed cross-volume references to Vol 1 climax-volume-mass moved blocks."
+      }
+    ]
+  }
+}

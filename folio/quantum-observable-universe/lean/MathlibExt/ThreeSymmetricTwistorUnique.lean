@@ -27,6 +27,8 @@ up to a scale and a sign. The proof is the one for the flag manifold, because th
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section Abstract
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]

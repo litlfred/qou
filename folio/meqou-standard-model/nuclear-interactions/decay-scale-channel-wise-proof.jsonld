@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-decay-scale-channel-wise",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:decay-scale-channel-wise",
+  "kind": "proof",
+  "title": "Proof that the decay scale and literal premise H disagree",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-decay-scale-channel-wise"
+  ],
+  "text": "decay-scale-channel-wise-proof.md",
+  "provenance": "authored"
+}

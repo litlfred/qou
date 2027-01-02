@@ -3,8 +3,8 @@
   "description": "States the alpha_EM 1/pi wall as a precise two-clause conjecture (A: per-mode weight = universal heat-kernel unit a0=|chi|/(2*Area); B: multiplicity = 2 = Hecke channels) and machine-checks the exact skeleton: GB identity all-genus (b1 only at g=4), McKean-Singer constant chi/6=-1 on Bring, multiplicity discriminant m=2. Clauses A+B stay conjectural (the wall). Dilog implication runs dilog->wall, not conversely. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-perloop-conjecture-statement.md",
   "tier": "symbolic-exact skeleton (sympy) + literature anchors (McKean-Singer 1967; D'Hoker-Phong 1986 / Sarnak 1987 in the audit); Clauses A/B conjectural",
-  "computedAt": "2026-12-20T21:33:21.201777+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T12:57:59.331519+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_perloop_conjecture_statement_probe.py",
@@ -41,7 +41,7 @@
     "literature": "McKean-Singer 1967 (a1=chi/6); D'Hoker-Phong CMP 1986 + Sarnak CMP 1987 (det'Delta on hyperbolic surfaces = exp(c*chi)*Z'(1): established spectral normalizations are chi-objects, corroborating the GB adjudication); Wilms arXiv:1605.00847 / Faltings delta / Bost (the polarized-Jacobian theta determinant framework for the deferred genus-4 Epstein piece); Zagier/ Bloch-Wigner (the dilog regulator side of R3)",
     "scope_guard": "states + checks the skeleton; does NOT derive Clause A or B; no fit; nothing wired; 1/(8pi) stays phase-4 (R1 canonical)"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

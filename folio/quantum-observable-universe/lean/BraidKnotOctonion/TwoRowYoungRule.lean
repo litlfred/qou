@@ -100,7 +100,7 @@ theorem eq_zero_of_faces {j : ℕ} (hj : 2 * j < N) (w : Finset (Fin N) → ℚ)
           exact fun h => mem_compl.1 hx (mem_inter.1 h).1
         · rw [insert_inter_of_notMem hxs, if_neg hxs]
       rw [filter_congr fun x hx => by rw [h1 x hx]]
-      rw [← filter_card_add_filter_neg_card_eq_card
+      rw [← card_filter_add_card_filter_not
         (s := {x ∈ tᶜ | (if x ∈ s then #(t ∩ s) + 1 else #(t ∩ s)) = i})
         (p := fun x => x ∉ s), filter_filter, filter_filter]
       congr 1
@@ -145,7 +145,7 @@ theorem eq_zero_of_faces {j : ℕ} (hj : 2 * j < N) (w : Finset (Fin N) → ℚ)
       have h := step (i + 1)
       simp only [add_left_inj] at h
       rw [ih (by omega), mul_zero, add_zero] at h
-      exact (mul_eq_zero.1 h).resolve_left (by norm_cast; omega)
+      exact (mul_eq_zero.1 h).resolve_left (by norm_cast <;> omega)
   have h := hA j le_rfl
   rwa [show ({t ∈ powersetCard j (univ : Finset (Fin N)) | #(t ∩ s) = j}) = {s} by
     ext t
@@ -180,7 +180,8 @@ def row1 : Tabloid μ → Finset (Fin (nOf μ)) :=
     simp only [e]
 
 theorem mem_row1 (t : Tableau μ) (l) : l ∈ row1 (Tabloid.mk t) ↔ rowPattern t l = 1 := by
-  simp [row1, Tabloid.mk]
+  show l ∈ univ.filter (fun l => rowPattern t l = 1) ↔ _
+  simp
 
 theorem mem_row1_smul (σ : Perm (Fin (nOf μ))) (d : Tabloid μ) (l) :
     l ∈ row1 (σ • d) ↔ σ.symm l ∈ row1 d := by
@@ -227,7 +228,7 @@ theorem card_row1 (d : Tabloid μ) : #(row1 d) = j + 1 := by
       exact Subtype.ext (Prod.ext hl.symm rfl)
     · intro c hc
       have hc : c < j + 1 := by simpa using hc
-      simp [dif_pos hc, colPattern]
+      simp only [dif_pos hc, colPattern, Equiv.apply_symm_apply]
 
 theorem exists_row1 (X : Finset (Fin (nOf μ))) (hX : #X = j + 1) :
     ∃ d : Tabloid μ, row1 d = X := by

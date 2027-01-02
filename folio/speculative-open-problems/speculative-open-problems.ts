@@ -5,7 +5,7 @@ import { paper, chapterRef } from "../schema/builders";
  *
  * Companion document recording the six-rung relational obstruction hierarchy,
  * interpretive dictionary identifications, and classical bridge walls connecting
- * the proved algebra of The Mechanics, Elements, and Empirics of Quantum Observable Universes
+ * the proved algebra of Models and Empirics of Quantum Observable Universes
  * to the Collatz, P versus NP, Riemann, Birch--Swinnerton-Dyer, figure-eight
  * transcendence, q-geometric Langlands, Yang--Mills, and Navier--Stokes problems.
  */
@@ -56,7 +56,13 @@ export default paper({
     chapterRef({ dir: "birch-swinnerton-dyer-framing" }),
     chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "exceptional-divisor-framing" }),
     chapterRef({ dir: "yang-mills-framing" }),
+    chapterRef({ dir: "solitons-framing" }),
+    chapterRef({ dir: "confinement-phases" }),
+    chapterRef({ dir: "nuclear-questions" }),
+    chapterRef({ dir: "dark-sector-questions" }),
+    chapterRef({ dir: "genus-two-quintic" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

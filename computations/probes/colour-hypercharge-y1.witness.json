@@ -43,5 +43,13 @@
     "deps_over_eps_p_to_n": "-1/9",
     "asymmetry_2Y": "2/3",
     "note": "requires Y = B - L with L = 0 for quarks; the identification Y <-> B is NOT derived here"
-  }
+  },
+  "scriptFile": "colour_hypercharge_y1_probe.py",
+  "scriptHash": "595adb1d4a59",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T10:58:36.366279+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

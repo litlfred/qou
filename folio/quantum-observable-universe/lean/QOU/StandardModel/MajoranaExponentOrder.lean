@@ -31,7 +31,7 @@ Ring-first, no fractions, no measured values.
 - [birman-lin-1993] J. Birman, X.-S. Lin, *Knot polynomials and Vassiliev's invariants*,
   Invent. Math. 111 (1993) 225–270 (a quantum invariant on `m` double points is divisible by the
   `m`-th power of the deformation parameter)
-- [leitner2026] `conj:majorana-condensate-scale`
+- [leitner2026] `def:majorana-condensate-scale`, `prop:majorana-exponent-free`
 -/
 
 namespace QOU.StandardModel.MajoranaExponentOrder
@@ -90,5 +90,19 @@ theorem exponent_eq_zero_of_specialisation {R S : Type*} [CommRing R] [CommRing 
   apply hZ
   rw [← hP.scale_lock, map_mul, map_pow, map_sub, map_pow, hq, map_one, one_pow, sub_self,
     zero_pow hk, mul_zero]
+
+/-- The ring relations do not fix the exponent. If `q² - 1` and `MZ` are invertible, every `k` has
+a heavy mass and a light mass satisfying the scale relation and the seesaw relation. If `q` is sent
+to `1` and `MZ` stays nonzero, only `k = 0` satisfies the scale relation. -/
+theorem majorana_exponent_free {R : Type*} [CommRing R] (q MZ mD : R) :
+    (∀ ri MZi : R, (q ^ 2 - 1) * ri = 1 → MZ * MZi = 1 → ∀ k : ℕ, ∃ MR mν : R,
+      MR * (q ^ 2 - 1) ^ k = MZ ∧ MR * mν = mD ^ 2) ∧
+    (∀ {S : Type*} [CommRing S] (φ : R →+* S) (MR : R) (k : ℕ), φ q = 1 → φ MZ ≠ 0 →
+      MR * (q ^ 2 - 1) ^ k = MZ → k = 0) := by
+  refine ⟨fun ri MZi hr hZ k => ?_, fun {S} _ φ MR k hq hZ h => ?_⟩
+  · obtain ⟨h1, h2⟩ := seesaw_scale_exponent_free q ri MZ MZi mD hr hZ k
+    exact ⟨_, _, h1.scale_lock, h2⟩
+  · have : MajoranaCondensateScalePremise R q MZ MR k := ⟨h⟩
+    exact exponent_eq_zero_of_specialisation φ q MZ MR k hq hZ
 
 end QOU.StandardModel.MajoranaExponentOrder

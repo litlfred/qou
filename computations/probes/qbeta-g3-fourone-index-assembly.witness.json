@@ -1,8 +1,8 @@
 {
   "engine": "python-int+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:09:13.226244+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:24:31.900558+00:00",
+  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "assertions": [
     {
       "name": "anchor_420_reproduced_bare_418",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "qbeta-g3-fourone-index-assembly",
   "scriptFile": "qbeta_g3_fourone_index_assembly.py",
-  "scriptHash": "8dbb3e75451d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "57cd9a9107cb",
+  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -88,5 +88,8 @@
       "stable_digits": 40
     },
     "verdict": "4₁ TOTAL 3d-index CERTIFIED from the in-repo DGG source (library/arxiv-1112.5179v1/1112.5179v1.pdf, eq 4.18 read glyph-verified): the assembly is the BARE flux sum Σ_{e₂} I_Δ(m−e₂,m+e−e₂)·I_Δ(e−e₂,−e₂) with NO prefactor — it reproduces the printed anchor (4.20) I_41(1,1)=−q−q²+2q³+7q⁴+11q⁵+11q⁶+3q⁷ exactly, and the (4.19) amphichirality/Weyl symmetries hold exactly over a 7-charge battery. The prior 'assembly-not-certified' open state is RESOLVED: the 'divergent flat wing' was a truncation artifact of rebasing each tetrahedron factor to its (un-cancelled) minimum exponent; computing I_Δ at absolute degree instead makes the flux sum converge, exactly as DGG state. The earlier q^{−e₂} near-miss was eq (4.17)'s pre-U(1)-breaking prefactor mistakenly applied to (4.18). Zero-charge series I_41(0,0) = +1·q^0 -2·q^1 -3·q^2 +2·q^3 +8·q^4 +18·q^5… converges at the substrate. The certified index is annihilated by the DGG quantum A-polynomial L̂_4₁ (eq C.7) — the SAME q-difference operator whose fundamental solution W_m(q) yields the GGM Stokes matrix S⁺ (and thence A_ω), so this index face and the already-Lean-proved A_ω=3 route (QOU.QBeta.StokesQZeroDTCount via W₋₁, thm:aomega-fourone-dt-count) are descendants of one operator. This probe does NOT itself feed A_ω (that read-off goes through W_m, not the index); A_ω=3 is a separate, already-derived result. Scope-(a); no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates certified 3D index I_{4_1} at canonical proton pin t = log(q_at(50))",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

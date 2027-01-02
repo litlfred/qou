@@ -48,6 +48,8 @@ for A in (6, 8, 10, 12, 14, 16):
                  for r in sorted(rows, key=lambda r: r["Z"]) if r["A"] == A]
 out["isobar_chains"] = chains
 print(json.dumps(out, indent=1, default=str))
-L.atomic_write_json(os.path.join(HERE, "light-band-isospin-posthoc.witness.json"),
-                    {"description": "POST-HOC isospin decomposition of light-band overbinding (diagnostic counterfactuals only).",
-                     "exploratory": True, "posthoc": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": out})
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"description": "POST-HOC isospin decomposition of light-band overbinding (diagnostic counterfactuals only).",
+            "exploratory": True, "posthoc": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": out}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+L.atomic_write_json(os.path.join(HERE, "light-band-isospin-posthoc.witness.json"), _payload)

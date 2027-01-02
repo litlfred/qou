@@ -11,8 +11,9 @@ Sources, fixed before any result was looked at:
 * M_Z, v, 1/alpha_EM(M_Z), y_t(M_t) and the top pole mass: the block
   `calibration_and_electroweak_scales` of `higgs-quartic-plancherel-rg.witness.json`.
 * alpha_s(M_Z): the two-loop end of the published arm of
-  `strong-coupling-upward-rg-audit.witness.json` (thresholds at m_tau and [3]_q m_tau,
-  no measured quark mass). Two loops, because the runs that use this module are two-loop.
+  `strong-coupling-upward-rg-audit.witness.json` (thresholds at the corpus's own m_c(m_c)
+  and m_b(m_b) since the owner's 2026-12-29 ruling, before that m_tau and [3]_q m_tau; no
+  measured quark mass). Two loops, because the runs that use this module are two-loop.
 * sin^2 theta_W(M_Z), MS-bar: `sin2-thetaw-kappa-hat-dgg.witness.json`, the Standard
   Model image of the paper's own on-shell ratio M_W/M_Z. The number 0.21056 in the first
   witness is not used: it is the single-desert value at the rung k = 20, one of four

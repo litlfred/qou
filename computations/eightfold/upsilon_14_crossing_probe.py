@@ -223,7 +223,7 @@ def main() -> int:
     out = WitnessBuilder.wrap_legacy(
         "upsilon-14-crossing-probe", payload, script_path=__file__,
         engine="mpmath", output_dir=HERE,
-    ).save()
+    ).save({"q0Anchor": "proton"})
     print(f"witness: {out}")
     return 0 if payload["allPassed"] else 1
 

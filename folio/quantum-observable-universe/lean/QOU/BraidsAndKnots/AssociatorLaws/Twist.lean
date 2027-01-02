@@ -1,5 +1,8 @@
 import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The twist of the deformed braided category
 
@@ -32,7 +35,7 @@ structure InfTwist (I : InfBraiding C) where
   /-- The endomorphism `c_X`. -/
   c : ∀ X : C, End X
   /-- Naturality. -/
-  natural : ∀ {X Y : C} (f : X ⟶ Y), (show X ⟶ X from c X) ≫ f = f ≫ (show Y ⟶ Y from c Y)
+  natural : ∀ {X Y : C} (f : X ⟶ Y), (c X).asHom ≫ f = f ≫ (c Y).asHom
   /-- `c_{X⊗Y} = c_X ⊗ 1 + 1 ⊗ c_Y + 2 t_{X,Y}`. -/
   tensor : ∀ X Y : C, c (X ⊗ Y) =
     whiskerRightHom X Y (c X) + whiskerLeftHom X Y (c Y) + (I.t X Y + I.t X Y)
@@ -53,13 +56,14 @@ theorem braid_braid (X Y : C) : (braid F X Y).hom ≫ (braid F Y X).hom =
 def twist (X : C) : X ≅ X where
   hom := E Ψ (-T.c X)
   inv := E Ψ (T.c X)
-  hom_inv_id := Ψ.mul_neg (X := X) (hT X)
-  inv_hom_id := Ψ.neg_mul (X := X) (hT X)
+  hom_inv_id := congrArg End.asHom (Ψ.mul_neg (X := X) (hT X))
+  inv_hom_id := congrArg End.asHom (Ψ.neg_mul (X := X) (hT X))
 
 /-- The twist is natural. -/
 theorem twist_natural {X Y : C} (f : X ⟶ Y) :
     (twist T hT X).hom ≫ f = f ≫ (twist T hT Y).hom :=
-  Ψ.e_comp f (-(T.c X : X ⟶ X)) (-(T.c Y : Y ⟶ Y)) (neg_mem (hT X)) (neg_mem (hT Y)) (by
+  Ψ.e_comp f (-T.c X) (-T.c Y) (neg_mem (hT X)) (neg_mem (hT Y)) (by
+    change (-(T.c X).asHom) ≫ f = f ≫ (-(T.c Y).asHom)
     rw [Preadditive.neg_comp, Preadditive.comp_neg]; exact congrArg _ (T.natural f))
 
 /-- **The twist is balanced**: `θ_{X⊗Y}` is the double braiding followed by `θ_X ⊗ θ_Y`. -/
@@ -69,15 +73,15 @@ theorem twist_tensor (X Y : C) : (twist T hT (X ⊗ Y)).hom =
   set a := whiskerRightHom X Y (T.c X) with ha
   set b := whiskerLeftHom X Y (T.c Y) with hb
   set t := I.t X Y with ht
-  have hab : Commute a b := whisker_exchange (T.c X) (T.c Y)
+  have hab : Commute a b := End.ext (whisker_exchange (T.c X).asHom (T.c Y).asHom)
   have hat : Commute a t := by
-    have := I.natural (T.c X) (𝟙 Y)
+    have := I.natural (T.c X).asHom (𝟙 Y)
     rw [tensorHom_id] at this
-    exact this.symm
+    exact End.ext this.symm
   have hbt : Commute b t := by
-    have := I.natural (𝟙 X) (T.c Y)
+    have := I.natural (𝟙 X) (T.c Y).asHom
     rw [id_tensorHom] at this
-    exact this.symm
+    exact End.ext this.symm
   have da : a ∈ Ψ.Dom (X ⊗ Y) := Ψ.dom_map (X := X) (Y := X ⊗ Y) _ (.right X Y) (hT X)
   have db : b ∈ Ψ.Dom (X ⊗ Y) := Ψ.dom_map (X := Y) (Y := X ⊗ Y) _ (.left X Y) (hT Y)
   have dt : t ∈ Ψ.Dom (X ⊗ Y) := F.dom (F.t_mem X Y)
@@ -93,14 +97,16 @@ theorem twist_tensor (X Y : C) : (twist T hT (X ⊗ Y)).hom =
     · have h := hbt.neg_left.neg_right.add_left hat.neg_left.neg_right
       exact h.add_right h
   have wa : E Ψ (-T.c X) ▷ Y = E Ψ (-a) :=
-    (Ψ.map (X := X) (Y := X ⊗ Y) _ (.right X Y) (-T.c X) (neg_mem (hT X))).trans
+    (congrArg End.asHom
+      (Ψ.map (X := X) (Y := X ⊗ Y) _ (.right X Y) (-T.c X) (neg_mem (hT X)))).trans
       (congrArg (E Ψ) (map_neg (whiskerRightHom X Y) (T.c X)))
   have wb : X ◁ E Ψ (-T.c Y) = E Ψ (-b) :=
-    (Ψ.map (X := Y) (Y := X ⊗ Y) _ (.left X Y) (-T.c Y) (neg_mem (hT Y))).trans
+    (congrArg End.asHom
+      (Ψ.map (X := Y) (Y := X ⊗ Y) _ (.left X Y) (-T.c Y) (neg_mem (hT Y)))).trans
       (congrArg (E Ψ) (map_neg (whiskerLeftHom X Y) (T.c Y)))
   rw [braid_braid, MonoidalCategory.tensorHom_def]
   change E Ψ (-T.c (X ⊗ Y)) = _ ≫ E Ψ (-T.c X) ▷ Y ≫ X ◁ E Ψ (-T.c Y)
   rw [wa, wb]
-  exact e1
+  exact congrArg End.asHom e1
 
 end QOU.KZ.AssociatorLaws

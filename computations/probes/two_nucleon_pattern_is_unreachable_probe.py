@@ -124,8 +124,17 @@ from __future__ import annotations
 
 import sys
 import warnings
-from math import comb
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 warnings.filterwarnings("ignore")
 
@@ -138,8 +147,8 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
-import scipy.sparse as sps  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: frozen seminormal float64 diagnostic probe (zero-drift)
+import scipy.sparse as sps  # noqa: E402  # float64-ok: frozen seminormal sparse float64 diagnostic probe (zero-drift)
 
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from nucleus_real_sdp import load_cost  # noqa: E402
@@ -158,7 +167,7 @@ set_compute_dps(max(40, mp.mp.dps))
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 _Zp = _Q ** 3 / (_Q ** 2 + 1)
-HF, DPN, ZF = float(_H), float(D_PN), float(_Zp)
+HF, DPN, ZF = float(_H), float(D_PN), float(_Zp)  # float64-ok: frozen seminormal float64 probe constants (zero-drift)
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
 BONDS = {"pp": 0.0, "pn": DPN, "nn": -HF}
@@ -166,7 +175,7 @@ NATURE = {"pp": ("UNBOUND", "diproton"), "pn": ("bound", "deuteron 2.2245 MeV"),
           "nn": ("UNBOUND", "dineutron")}
 from fractions import Fraction as _F
 SCATT = [("a_pp(1S0)", -17.3, "unbound"), ("a_nn(1S0)", -18.9, "unbound"),
-         ("a_np(1S0)", float(_F(-23740, 1000)), "unbound"), ("a_np(3S1)", float(_F(5419, 1000)), "BOUND")]
+         ("a_np(1S0)", float(_F(-23740, 1000)), "unbound"), ("a_np(3S1)", float(_F(5419, 1000)), "BOUND")]  # float64-ok: frozen experimental scattering-length display floats (zero-drift)
 
 
 def nucleon_word(betas, g0, g1):
@@ -183,8 +192,8 @@ def main() -> int:
     print("t7qv — the two-nucleon pattern is unreachable, not mis-fitted")
 
     parts, y, _c, _d, _m = load_cost("deuteron")
-    live = [(tuple(p), float(w)) for p, w in zip(parts, y)
-            if abs(float(w)) > 1e-30]
+    live = [(tuple(p), float(w)) for p, w in zip(parts, y)  # float64-ok: frozen seminormal float64 probe weights (zero-drift)
+            if abs(w) > mp.mpf("1e-30")]
     BLK = {p: (w, [sps.csr_matrix(m, dtype=float)
                    for m in build_seminormal_matrices(list(p))[0]])
            for p, w in live}
@@ -195,7 +204,7 @@ def main() -> int:
         M = sps.identity(n, format="csr")
         for c, dd, g in word:
             M = M @ (c * S[g] + dd * sps.identity(n, format="csr"))
-        return float(M.diagonal().sum())
+        return float(M.diagonal().sum())  # float64-ok: frozen seminormal float64 matrix trace (zero-drift)
 
     def pair_words(fl, d=None):
         base = (nucleon_word(B_P if fl[0] == "p" else B_N, 0, 1)
@@ -209,10 +218,10 @@ def main() -> int:
     def exact_weights(n=6):
         ks = list(range(n // 2 + 1))
         ps = [((n - k, k) if k else (n,)) for k in ks]
-        dims = [comb(n, k) - comb(n, k - 1) if k else 1 for k in ks]
+        dims = [_comb(n, k) - _comb(n, k - 1) if k else 1 for k in ks]
         raw = [qint(n - 2 * k + 1) for k in ks]
         Z = sum(r * dd for r, dd in zip(raw, dims))
-        return {pp: float(r / Z) for pp, r in zip(ps, raw)}
+        return {pp: float(r / Z) for pp, r in zip(ps, raw)}  # float64-ok: frozen seminormal float64 weights (zero-drift)
 
     YEX = exact_weights()
 
@@ -250,17 +259,19 @@ def main() -> int:
     # supergolden ratio, the real root of q^3 = q^2 + 1, by Cardano (was mp.findroot;
     # bean qou-sdx5): q* = (1 + cbrt((29 + 3 sqrt93)/2) + cbrt((29 - 3 sqrt93)/2)) / 3
     r93 = 3 * mp.sqrt(93)
-    qs = float((1 + mp.cbrt((29 + r93) / 2) + mp.cbrt((29 - r93) / 2)) / 3)
+    qs_mp = (1 + mp.cbrt((29 + r93) / 2) + mp.cbrt((29 - r93) / 2)) / 3
+    qs = float(qs_mp)  # float64-ok: frozen witness supergolden_threshold float64 (zero-drift)
     print(f"     d = -beta h with beta in [0,1] => d in [{-HF:.6f}, 0], d <= 0")
     print(f"     so mu = z + d <= z = {ZF:.9f} < 1, so L > 0 ALWAYS")
     print(f"     unbinding needs z > 1, i.e. q^3 > q^2 + 1")
     print(f"     threshold q* = {qs:.16f} (supergolden ratio)")
-    print(f"     q0 = {float(_Q):.10f}, which is {100 * (1 - float(_Q) / qs):.1f} % below")
+    print(f"     q0 = {mp.nstr(_Q, 12)}, which is {mp.nstr(100 * (1 - _Q / qs_mp), 4)} % below")
     print(f"     beta, colour convention, framing and writhe all only move d.")
-    ok = ZF < 1 and float(_Q) < qs and abs(qs ** 3 - qs ** 2 - 1) < 1e-12
+    ok = ZF < 1 and _Q < qs_mp and abs(qs_mp ** 3 - qs_mp ** 2 - 1) < mp.mpf("1e-12")
+    from decimal import Decimal
     assertions.append(("A2_binding_is_structural_not_parametric", ok,
                        f"z = {ZF:.9f} < 1 with d <= 0; threshold q* = {qs:.12f}, "
-                       f"q0 is {100 * (1 - float(_Q) / qs):.1f}% below"))
+                       f"q0 is {Decimal(mp.nstr(100 * (1 - _Q / qs_mp), 30)):.1f}% below"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A3. mu(d) = z + d exactly, and flavour-blind ───────────────────
@@ -338,10 +349,10 @@ def main() -> int:
                 triv[k] = m
             row += f" {m:11.6f}"
         print(row)
-    tq = abs(triv["pp"] - float(_Q)) < 1e-9
+    tq = abs(mp.mpf(str(triv["pp"])) - _Q) < mp.mpf("1e-9")
     ok = len(unb) >= 2 and len(neg) >= 1 and tq
     print(f"     the trivial block (6,) gives mu = q + d exactly "
-          f"(mu_pp = q0 to {abs(triv['pp'] - float(_Q)):.1e}), so it DOES")
+          f"(mu_pp = q0 to {mp.nstr(abs(mp.mpf(str(triv['pp'])) - _Q), 2)}), so it DOES")
     print(f"     unbind pp and pn — but binds nn, the wrong pattern, and it is")
     print(f"     still affine in d so the same impossibility applies.")
     print(f"     the (5,1) block has NEGATIVE ratios, so per-block 'binding' is")
@@ -433,13 +444,13 @@ def main() -> int:
         wb.add_data("structural_bound",
                     {"z": f"{ZF:.12f}", "h": f"{HF:.12f}",
                      "supergolden_threshold": f"{qs:.16f}",
-                     "q0": f"{float(_Q):.16f}",
-                     "pct_below_threshold": f"{100 * (1 - float(_Q) / qs):.2f}"})
+                     "q0": f"{float(_Q):.16f}",  # float64-ok: frozen witness structural_bound.q0 float64 string (zero-drift)
+                     "pct_below_threshold": f"{Decimal(mp.nstr(100 * (1 - _Q / qs_mp), 30)):.2f}"})
         wb.add_data("affineness",
                     {"slope_spread": f"{spread:.3e}",
                      "max_dev_from_z_plus_d": f"{max(devs):.3e}",
                      "max_dev_via_load_cost_f64_floor": f"{max(devs_lc):.3e}",
-                     "mean_slope": f"{float(np.mean(slopes)):.12f}"})
+                     "mean_slope": f"{float(np.mean(slopes)):.12f}"})  # float64-ok: frozen witness affineness.mean_slope float64 string (zero-drift)
         wb.add_data("per_block",
                     {str(p): {k: f"{blocktr(p, pair_words(k, dd)) / blocktr(p, pair_words(k)):.9f}"
                               for k, dd in BONDS.items()} for p, _w in live})

@@ -716,7 +716,7 @@ theorem closure_S_eq_top : Subring.closure (S q qi c (m := m) m) = ⊤ := by
       have hw' : wordProd q qi c w ∈ Fil q qi c (wdeg w) := by
         simpa using word_mem_Fil q qi c (m := m) 1 w (le_refl _)
       rcases Nat.lt_or_eq_of_le hw with hlt | heq
-      · rw [symb_eq_zero_of_lt hlt (smul_mem_Fil q qi c r hw')]; exact zero_mem _
+      · erw [symb_eq_zero_of_lt hlt (smul_mem_Fil q qi c r hw')]; exact zero_mem _
       · subst heq
         rw [← symb_smul r hw', symb_word, Algebra.smul_def]
         refine Subring.mul_mem _ (Subring.subset_closure (Or.inl (Or.inl ⟨r, rfl⟩)))
@@ -734,7 +734,7 @@ theorem closure_S_eq_top : Subring.closure (S q qi c (m := m) m) = ⊤ := by
           congr 2; ext; simp
         | K i => exact Or.inr ⟨i, i.2, Or.inl rfl⟩
         | Ki i => exact Or.inr ⟨i, i.2, Or.inr rfl⟩
-    | zero => rw [symb_zero]; exact zero_mem _
+    | zero => erw [symb_zero]; exact zero_mem _
     | add a b ha hb iha ihb => rw [← symb_add ha hb]; exact add_mem iha ihb
     | neg a ha iha => rw [← symb_neg ha]; exact neg_mem iha
   | zero => exact zero_mem _

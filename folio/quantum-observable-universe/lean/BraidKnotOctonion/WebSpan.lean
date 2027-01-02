@@ -61,7 +61,7 @@ def word (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) : Fin (m + 1) → Fin 
 
 @[simp] theorem word_right (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) :
     word a r i j a.succ = j := by
-  rw [word, dif_neg (Fin.castSucc_lt_succ a).ne', dif_pos rfl]
+  rw [word, dif_neg (Fin.castSucc_lt_succ (i := a)).ne', dif_pos rfl]
 
 @[simp] theorem word_rest (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) :
     (fun k : Rest a => word a r i j k) = r := funext fun k => by
@@ -350,11 +350,11 @@ theorem span_threeWebs [NeZero d] (hq : GenericUnits q) :
     rintro _ ⟨i, rfl⟩
     fin_cases i
     · exact m []
-    · simpa using m [0]
-    · simpa using m [1]
-    · simpa using m [0, 1]
-    · simpa using m [1, 0]
-    · simpa [mul_assoc] using sub_mem (m [0, 1, 0]) (m [0])
+    · simpa [threeWebs] using m [0]
+    · simpa [threeWebs] using m [1]
+    · simpa [threeWebs] using m [0, 1]
+    · simpa [threeWebs] using m [1, 0]
+    · simpa [threeWebs, mul_assoc] using sub_mem (m [0, 1, 0]) (m [0])
   · rintro _ ⟨w, rfl⟩
     induction w with
     | nil => exact Submodule.subset_span ⟨0, rfl⟩

@@ -60,6 +60,7 @@ theorem logSeries_mul {f : K → K} (hf : ∀ x, ‖x‖ < 1 → HasSum (fun j =
       have : x = -1 := by linear_combination h
       rw [this, norm_neg, norm_one] at hx; exact lt_irrefl _ hx
     convert h3 using 1
+    all_goals try (funext w; rfl)
     rw [show 1 + (y + (1 + y) * x) = (1 + y) * (1 + x) by ring, mul_inv]
     field_simp
     ring

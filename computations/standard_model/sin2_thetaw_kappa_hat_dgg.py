@@ -19,14 +19,16 @@ Conversion (one-loop vector gamma-Z top vacuum polarisation, q^2 << m_t^2):
 Inputs and their status (recorded in the witness):
   * M_W, M_Z, s^2_OS, alpha(0): QOU (weinberg-two-stage-chiral-threshold witness).
   * M_t pole: QOU top row arm y_t(M_R) = g_U, N_H = 2 (heavy-quark-unification-rg witness).
-  * m_H: QOU 2-loop H3-mean pole mass (higgs-quartic-plancherel-rg witness).
+  * m_H: QOU tree (on-shell) reading of the Plancherel premise, 124.9034 GeV, key
+    m_H_plancherel_bare_GeV_85dps (higgs-quartic-plancherel-rg witness); owner tap 2027-01-01 23:46:20Z,
+    "Yes, use the tree value", the same reading as the Higgs row.
   * alpha_s(M_Z): QOU 2L-4L bracket midpoint (strong-coupling-upward-rg-audit witness); its row is
     Selected because measured charm and bottom masses enter as thresholds.
   * m_b: QOU MS-bar m_b(m_b), Pati-Salam k = 7 threshold arm (heavy-quark-unification-rg witness).
   * EXTERNAL (not QOU): Delta alpha_had^(5)(M_Z^2) = 0.02783 +- 0.00006 (PDG 2024), entering only the
     alpha-hat prefactor of Y1 through the DGG eq. (43) fit; the DGG fit constants and CODATA alpha(0)
     used to rescale that fit to QOU's alpha(0).
-The comparison value (PDG s-hat^2_Z = 0.23122 +- 0.00004) is read only after the value is computed.
+The comparison value (PDG s-hat^2_Z = 0.23129 +- 0.00004) is read only after the value is computed.
 
 Port of the preregistered scripts kappa_dgg.py / kappa_route.py (2026-12-18), at 60 working digits,
 with one change: B0 is evaluated in closed form instead of by quadrature. The preregistered quadrature
@@ -37,6 +39,9 @@ reported value.
 Usage: python3 computations/standard_model/sin2_thetaw_kappa_hat_dgg.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -62,6 +67,7 @@ set_compute_dps(WORK_DPS)
 
 from mpmath import mp, mpc, mpf, log, pi, sqrt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
 SM = "computations/standard_model"
 W_TWO_STAGE = f"{SM}/weinberg-two-stage-chiral-threshold.witness.json"
@@ -199,6 +205,19 @@ def run(mW, mZ, mH, mt, mb, als, ahat, mu=None, ho=True):
                 Y1f=y1[2], Yho=yh, dec=s_d - s_nd)
 
 
+def two_p(m, hv):
+    """2 P_m(h) = sum_j C(m+j, 2j) h^(2j), the two-strand Plancherel trace (exact integer binomials)."""
+    return sum(mp.binomial(m + j, 2 * j) * hv ** (2 * j) for j in range(m + 1))
+
+
+def twist_ratio(f, qv):
+    """M_Z/M_W for the carriers read with f extra full twists: 2P_(f+2) [2]_q^2 / (4 * 2P_(f+1)).
+    f = 1 is StepFromHeckeTrace (the value shown); f = 0 is the leptons' bit. The bit is free
+    (QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent)."""
+    hv = qv - 1 / qv
+    return two_p(f + 2, hv) * (qv + 1 / qv) ** 2 / (4 * two_p(f + 1, hv))
+
+
 def _get(d, path):
     for k in path.split("/"):
         d = d[k]
@@ -221,8 +240,9 @@ def main() -> int:
     inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_c_85dps"])  # Form C (owner tap 2026-12-27)
     mt = _get(hvy, MT_POLE_PATH)
     mb = _get(hvy, MB_MSBAR_PATH)
-    mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/single_sheet_h3_plancherel_mean_variant/"
-                   "m_H_h3_pole_2loop_at_Mt_GeV_85dps")
+    # Owner tap 2027-01-01 23:46:20Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM9VPDU7MM6vvZKL11DJRwr1, "Yes, use the
+    # tree value"): the tree reading of the Plancherel premise, as on the Higgs row.
+    mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/m_H_plancherel_bare_GeV_85dps")
     als = _get(als_w, ALPHA_S_PATH)
     # External inputs (not QOU)
     da5, da5_err = mpf(DA5_HAD_EXTERNAL), mpf(DA5_HAD_EXTERNAL_UNC)
@@ -239,6 +259,16 @@ def main() -> int:
     # 1. headline
     R = run(MW, MZ, mH, mt, mb, als, ah)
     base = R["s_d"]
+
+    # 1b. both twist readings (owner tap 2027-01-01 23:46:13Z "Name it free, show both";
+    # PREREGISTRATION_sin2_kappa_hat_twist_readings.md). The f = 0 pair keeps the QOU M_Z and puts
+    # M_W = M_Z / ratio; every other input is the headline's.
+    q0 = q_at(WORK_DPS)
+    h0 = q0 - 1 / q0
+    r1, r0f = twist_ratio(1, q0), twist_ratio(0, q0)
+    ratio_check = r1 - MZ / MW
+    cassini = two_p(3, h0) * two_p(1, h0) - two_p(2, h0) ** 2 - h0 ** 2
+    R0 = run(MZ / r0f, MZ, mH, mt, mb, als, ah)
 
     # 2. sensitivities (alternatives shown, never selected)
     def shift(**kw):
@@ -283,6 +313,22 @@ def main() -> int:
                      tolerance="0.0000051", source="DGG 2015 eq. (44), fit accuracy 5.1e-6")
     wb.add_assertion("s2os_witness_equals_masses", computed=f(R["s2os"] - s2os_w), expected="0",
                      tolerance="1e-45", source=W_TWO_STAGE)
+    wb.add_assertion("twist_f1_ratio_equals_witness_MZ_over_MW", computed=f(ratio_check), expected="0",
+                     tolerance="1e-45", source=W_TWO_STAGE + "; PREREGISTRATION_sin2_kappa_hat_twist_readings.md")
+    wb.add_assertion("plancherel_cassini_h2", computed=f(cassini), expected="0", tolerance="1e-45",
+                     source="QOU.StandardModel.WZFibreSurfaceChoiceIndependence.plancherelTwoP_cassini")
+    wb.add_data("twist_readings", {
+        "status": "the twist bit is free, proved independent "
+                  "(QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent); both readings "
+                  "shown, f = 1 is the value shown (owner tap 2027-01-01 23:46:13Z, 'Name it free, show both')",
+        "preregistration": "computations/standard_model/PREREGISTRATION_sin2_kappa_hat_twist_readings.md",
+        "f1_shown": {"MZ_over_MW": f(r1), "s2_OS": f(1 - 1 / r1 ** 2), "s2hat_Z_MSbar_decoupled": f(base),
+                     "trace_factor": "2P_k (StepFromHeckeTrace)"},
+        "f0_leptons_bit": {"MZ_over_MW": f(r0f), "s2_OS": f(R0["s2os"]), "MW_GeV_at_QOU_MZ": f(MZ / r0f),
+                           "s2hat_Z_MSbar_decoupled": f(R0["s_d"]), "kappa_hat_Z": f(R0["k_d"]),
+                           "trace_factor": "2P_(k-1) (the leptons' bit)",
+                           "convention": "QOU M_Z fixed, M_W = M_Z / ratio; other inputs as the headline"},
+    })
     wb.add_data("conditional_on", {
         "conjectures": ["conj:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
         "premises": ["CarrierMassOnFibreSurface", "StepFromHeckeTrace", "MassLinear"],
@@ -296,7 +342,7 @@ def main() -> int:
         "inv_alpha_0": {"value": f(inv_a0_qou), "status": "QOU Form B", "source": W_TWO_STAGE},
         "mt_pole_GeV": {"value": f(mt), "status": "QOU top row arm y_t(M_R) = g_U, N_H = 2 (row is Selected)",
                         "source": W_HEAVY},
-        "mH_pole_GeV": {"value": f(mH), "status": "QOU 2-loop H3-mean pole (the only QOU pole-mass Higgs value)",
+        "mH_pole_GeV": {"value": f(mH), "status": "QOU tree (on-shell) reading of the Plancherel premise 6m = [3]_q v, as on the Higgs row (owner tap 2027-01-01 23:46:20Z, 'Yes, use the tree value')",
                         "source": W_HIGGS},
         "alpha_s_MZ": {"value": f(als), "status": "QOU 2L-4L bracket midpoint; its row is Selected (measured "
                        "charm and bottom masses enter as thresholds)", "source": W_ALPHA_S},

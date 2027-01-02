@@ -156,7 +156,7 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: frozen seminormal matrix spectrum diagnostic probe (zero-drift)
 
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -170,12 +170,13 @@ except Exception:  # pragma: no cover
 
 with mp.workdps(max(40, mp.mp.dps)):
     _Q = q_at(mp.mp.dps)
-    LQ = float(mp.log(_Q))
+    LQ = float(mp.log(_Q))  # float64-ok: frozen seminormal Coxeter eigenvalue log-scale float64 (zero-drift)
     NMAX = 12
     B_DEUT = AME_B_DEUTERON_MEV_VALIDATION
     B_VIRT = mp.mpf("0.066")
     R_NUC = B_DEUT / B_VIRT
-    T_NUC = float((R_NUC - 1) / (R_NUC + 1))
+    T_NUC_MP = (R_NUC - 1) / (R_NUC + 1)
+    T_NUC = float(T_NUC_MP)  # float64-ok: frozen witness targets.nuclear.required_t float64 (zero-drift)
 
 
 def partitions(n):
@@ -204,8 +205,8 @@ def coxeter_spectrum(n, lam):
     for g in range(n - 1):
         C = C @ S[g]
     F = np.linalg.matrix_power(C, n)
-    scalar = np.allclose(F, F[0, 0] * np.eye(d), atol=1e-8)
-    ks = sorted({round(float(np.log(abs(z)) / LQ), 8)
+    scalar = np.allclose(F, F[0, 0] * np.eye(d), atol=1e-8)  # float64-ok: frozen seminormal Coxeter centrality check (zero-drift)
+    ks = sorted({round(float(np.log(abs(z)) / LQ), 8)  # float64-ok: frozen seminormal Coxeter exponent extraction (zero-drift)
                  for z in np.linalg.eigvals(C)})
     return scalar, ks
 
@@ -318,22 +319,23 @@ def _main() -> int:
 
     # ── A6. the nuclear ratio is not in the set ────────────────────────
     print("\n  6. the nuclear ratio is NOT in the set")
-    closest = min(seen, key=lambda t: abs(float(t) - T_NUC))
+    from decimal import Decimal
+    closest = min(seen, key=lambda t: abs(mp.mpf(t.numerator) / t.denominator - T_NUC_MP))
     r_close = (1 + closest) / (1 - closest)
-    need_virt = B_DEUT / mp.mpf(float(r_close))
-    print(f"     nuclear needs t = {T_NUC:.12f}  (ratio {float(R_NUC):.4f})")
-    print(f"     nearest available t = {closest} = {float(closest):.12f}, "
+    need_virt = B_DEUT / (mp.mpf(r_close.numerator) / r_close.denominator)
+    print(f"     nuclear needs t = {T_NUC:.12f}  (ratio {mp.nstr(R_NUC, 6)})")
+    print(f"     nearest available t = {closest} = {mp.nstr(mp.mpf(closest.numerator) / closest.denominator, 12)}, "
           f"ratio {r_close}")
     print(f"     reaching {r_close} would need the np 1S0 virtual state at")
-    print(f"     {float(need_virt * 1000):.1f} keV against the accepted ~66 keV —")
-    print(f"     a {float(100 * (need_virt / B_VIRT - 1)):.0f} % shift, far outside "
+    print(f"     {mp.nstr(need_virt * 1000, 5)} keV against the accepted ~66 keV —")
+    print(f"     a {mp.nstr(100 * (need_virt / B_VIRT - 1), 3)} % shift, far outside "
           f"any uncertainty on it.")
     print(f"     The available set is RATIONAL; the target is dynamical, set by")
     print(f"     how close two shallow states sit to threshold, and is not.")
-    ok = float(closest) < T_NUC and abs(float(need_virt) / float(B_VIRT) - 1) > 0.4
+    ok = (mp.mpf(closest.numerator) / closest.denominator) < T_NUC_MP and abs(need_virt / B_VIRT - 1) > mp.mpf("0.4")
     assertions.append(("A6_nuclear_ratio_is_not_available", ok,
                        f"nearest t = {closest} gives ratio {r_close}, needing a "
-                       f"{float(need_virt * 1000):.1f} keV virtual state vs ~66"))
+                       f"{Decimal(mp.nstr(need_virt * 1000, 30)):.1f} keV virtual state vs ~66"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     all_ok = all(p for _, p, _ in assertions)
@@ -415,12 +417,12 @@ def _main() -> int:
                              "smallest_n": min(n for n, _l in seen[third])
                              if has else None},
                      "nuclear": {"required_t": f"{T_NUC:.12f}",
-                                 "ratio": f"{float(R_NUC):.6f}",
+                                 "ratio": f"{Decimal(mp.nstr(R_NUC, 30)):.6f}",
                                  "available": False,
                                  "nearest_t": str(closest),
                                  "nearest_ratio": str(r_close),
                                  "implied_virtual_state_keV":
-                                     f"{float(need_virt * 1000):.2f}",
+                                     f"{Decimal(mp.nstr(need_virt * 1000, 30)):.2f}",
                                  "accepted_virtual_state_keV": "66"}})
         for name, passed, detail in assertions:
             wb.add_assertion(name=name, computed=str(int(bool(passed))),

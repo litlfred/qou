@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-exclusion",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-exclusion",
+  "kind": "prose",
+  "title": "Crossing and exclusion",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force"
+  ],
+  "text": "pieces-exclusion.md",
+  "provenance": "authored"
+}

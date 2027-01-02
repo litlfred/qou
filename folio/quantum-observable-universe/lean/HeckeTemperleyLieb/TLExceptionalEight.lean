@@ -142,7 +142,7 @@ theorem dim_eight (hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1))) (h0 : qint δ 30
 theorem isUnit_eight (hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1))) (h0 : qint δ 30 = 0) :
     IsUnit (qint δ 11 - 1) := by
   have hp := poly_eight hg h0
-  refine isUnit_of_mul_eq_one _ (-δ ^ 4 + 5 * δ ^ 2 - 4) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (-δ ^ 4 + 5 * δ ^ 2 - 4) ?_
   rw [(qint_eight hg h0).1]
   linear_combination -hp
 

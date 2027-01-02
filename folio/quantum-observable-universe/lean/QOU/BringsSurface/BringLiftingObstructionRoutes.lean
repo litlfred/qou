@@ -383,8 +383,7 @@ theorem one_sub_mul_qIntegerPoly (q : Int) (k : Nat) :
     (1 - q) * qIntegerPoly q k = 1 - q ^ k := by
   induction k with
   | zero =>
-    dsimp [qIntegerPoly]
-    omega
+    simp [qIntegerPoly]
   | succ m ih =>
     dsimp [qIntegerPoly]
     rw [Int.mul_add, ih, Int.pow_succ]

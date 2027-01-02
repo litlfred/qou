@@ -21,7 +21,6 @@ variable {K : SSet.{u}} {n m : ℕ}
 variable {D : Type u}
 
 theorem continuous_coords (i : Fin (n + 1)) : Continuous fun t : simplex.{u} n => coords t i :=
-  NNReal.continuous_coe.comp ((continuous_apply i).comp
-    (continuous_subtype_val.comp continuous_uliftDown))
+  continuous_simplex_iff.mp continuous_id i
 
 end SSet

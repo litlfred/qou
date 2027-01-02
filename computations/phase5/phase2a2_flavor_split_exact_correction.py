@@ -139,10 +139,10 @@ def main():
     # Is c_exact a simple rational?
     for num in range(1, 30):
         for den in range(1, 30):
-            if abs(c_exact - mp.mpf(num)/den) < 0.005:
-                print(f"    c ≈ {num}/{den} = {float(mp.mpf(num)/den):.6f} (off by {mp.nstr(abs(c_exact - mp.mpf(num)/den), 5)})")
-            if abs(c_exact + mp.mpf(num)/den) < 0.005:
-                print(f"    c ≈ −{num}/{den} = {float(-mp.mpf(num)/den):.6f} (off by {mp.nstr(abs(c_exact + mp.mpf(num)/den), 5)})")
+            if abs(c_exact - mp.mpf(num)/den) < mp.mpf("0.005"):
+                print(f"    c ≈ {num}/{den} = {mp.nstr(mp.mpf(num)/den, 7)} (off by {mp.nstr(abs(c_exact - mp.mpf(num)/den), 5)})")
+            if abs(c_exact + mp.mpf(num)/den) < mp.mpf("0.005"):
+                print(f"    c ≈ −{num}/{den} = {mp.nstr(-mp.mpf(num)/den, 7)} (off by {mp.nstr(abs(c_exact + mp.mpf(num)/den), 5)})")
     print()
 
     # Try (1 + ℏ_q³ + c₄·ℏ⁴ + c₅·ℏ⁵)

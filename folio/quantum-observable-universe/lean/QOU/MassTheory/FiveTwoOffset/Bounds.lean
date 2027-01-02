@@ -59,7 +59,7 @@ theorem ball_mul {x y a b r s : F} (A B : F) (hA : |a| ≤ A) (hB : |b| ≤ B)
   rw [e]
   calc |a * (y - b) + b * (x - a) + (x - a) * (y - b)|
       ≤ |a * (y - b)| + |b * (x - a)| + |(x - a) * (y - b)| :=
-        le_trans (abs_add_le _ _) (add_le_add_right (abs_add_le _ _) _)
+        le_trans (abs_add_le _ _) (add_le_add_left (abs_add_le _ _) _)
     _ = |a| * |y - b| + |b| * |x - a| + |x - a| * |y - b| := by simp only [abs_mul]
     _ ≤ A * s + B * r + r * s := by
         have h1 : |a| * |y - b| ≤ A * s :=
@@ -197,7 +197,7 @@ theorem abs_pk_le {k : ℕ} (hk : k ≤ 2) {b e1 e2 c B : F} (hb : |b| ≤ B) (h
     have hsq : |(b - 3 * e1) ^ 2| ≤ (B + 1) ^ 2 := by
       rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) hp1 2
     calc |(b - 3 * e1) ^ 2 - 3 * e2 - c| ≤ |(b - 3 * e1) ^ 2| + |3 * e2| + |c| :=
-          le_trans (abs_sub _ _) (add_le_add_right (abs_sub _ _) _)
+          le_trans (abs_sub _ _) (add_le_add_left (abs_sub _ _) _)
       _ = |(b - 3 * e1) ^ 2| + 3 * |e2| + |c| := by rw [abs_mul]; norm_num
       _ ≤ (B + 1) ^ 2 + 3 := by linarith
 

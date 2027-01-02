@@ -1,6 +1,9 @@
 import QOU.Observations.SurrealLimitTransfer
 import Mathlib.Analysis.Real.Hyperreal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Algebraic half of `QOU.Transcendental.HyperrealLimitTransfer`
 
@@ -46,7 +49,7 @@ noncomputable def flatBirthday (x : ℝ*) : Ordinal.{0} := if x = 0 then 0 else 
 theorem flatBirthday_le_one (x : ℝ*) : flatBirthday x ≤ 1 := by
   unfold flatBirthday
   split
-  · exact Ordinal.zero_le 1
+  · exact zero_le
   · exact le_refl 1
 
 theorem flatBirthday_zero : flatBirthday 0 = 0 := by simp [flatBirthday]
@@ -82,7 +85,7 @@ there at least one of `x, y` is nonzero, so the right-hand side is already `≥ 
 theorem flatBirthday_add_le (x y : ℝ*) :
     flatBirthday (x + y) ≤ Ordinal.nadd (flatBirthday x) (flatBirthday y) := by
   by_cases hxy : x + y = 0
-  · rw [hxy, flatBirthday_zero]; exact Ordinal.zero_le _
+  · rw [hxy, flatBirthday_zero]; exact zero_le
   · have hne : x ≠ 0 ∨ y ≠ 0 := by
       by_contra hc
       push_neg at hc
@@ -102,7 +105,7 @@ theorem flatBirthday_avg_le (x y : ℝ*) :
   refine (flatBirthday_le_one _).trans ?_
   calc (1 : Ordinal) = 0 + 1 := (zero_add 1).symm
     _ ≤ Ordinal.nadd (flatBirthday x) (flatBirthday y) + 1 :=
-        add_le_add_right (Ordinal.zero_le _) 1
+        add_le_add zero_le le_rfl
 
 /-- **`birthday_ofReal_le_omega` holds**, for the same bounded-by-`1` reason. -/
 theorem flatBirthday_ofReal_le_omega (r : ℝ) :

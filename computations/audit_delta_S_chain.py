@@ -49,6 +49,12 @@ This script verifies the chain numerically at 50 dps.
 Output: `delta-S-chain-audit.witness.json`
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -181,7 +187,7 @@ def main() -> int:
                    "1015 ppm ΔS residual is the Q_β closed-form residual "
                    "damped by Q_β/(Q_β+m_e) ≈ 0.605. NOT a coincidence.")
     else:
-        verdict = (f"Chain match imperfect (rel err {float(chain_match):.4e}) — "
+        verdict = (f"Chain match imperfect (rel err {_df(chain_match):.4e}) — "
                    f"there is some additional residual not captured by ε_Q.")
     print(f"  VERDICT: {verdict}")
 
@@ -189,12 +195,12 @@ def main() -> int:
     print()
     print(f"  ΔS precision if Q_β closed form is tightened:")
     for tighter_eps_Q_ppm in [1000, 100, 10, 1, 0.1, 0.01]:
-        predicted_eps_dS_ppm = float(damping) * tighter_eps_Q_ppm
+        predicted_eps_dS_ppm = _df(damping * _mp_fmt.mpf(str(tighter_eps_Q_ppm)))
         print(f"    ε_Q = {tighter_eps_Q_ppm:>8.2f} ppm  →  "
               f"ε_ΔS ≈ {predicted_eps_dS_ppm:>8.4f} ppm")
     print()
     print(f"  ⇒ For 1 ppb on ΔS (10⁻³ ppm), need Q_β closed form to "
-          f"~{float(1e-3 / damping):.4f} ppm precision.")
+          f"~{_df(_mp_fmt.mpf('1e-3') / damping):.4f} ppm precision.")
 
     from witness_base import WitnessBuilder
     builder = WitnessBuilder.wrap_legacy(
@@ -214,18 +220,18 @@ def main() -> int:
                 "Vol_Borromean_over_hbar_q_squared": fmt(V),
                 "Q_beta_AME_MeV": fmt(Q_beta_AME),
                 "Q_beta_predicted_closed_form_MeV": fmt(Q_beta_pred),
-                "eps_Q_pct": float(eps_Q * 100),
-                "eps_Q_ppm": float(eps_Q * 1e6),
+                "eps_Q_pct": float(eps_Q * 100),  # float64-ok: frozen witness JSON float field
+                "eps_Q_ppm": float(eps_Q * 1e6),  # float64-ok: frozen witness JSON float field
                 "delta_S_target_dimensionless": fmt(delta_S_target),
                 "delta_S_derived_dimensionless": fmt(delta_S_derived),
-                "eps_delta_S_pct": float(eps_delta_S * 100),
-                "eps_delta_S_ppm": float(eps_delta_S * 1e6),
+                "eps_delta_S_pct": float(eps_delta_S * 100),  # float64-ok: frozen witness JSON float field
+                "eps_delta_S_ppm": float(eps_delta_S * 1e6),  # float64-ok: frozen witness JSON float field
                 "damping_factor_Q_beta_over_Q_beta_plus_m_e": fmt(damping),
                 "predicted_eps_delta_S_from_damping_x_eps_Q": fmt(eps_delta_S_predicted),
-                "predicted_eps_delta_S_ppm": float(eps_delta_S_predicted * 1e6),
+                "predicted_eps_delta_S_ppm": float(eps_delta_S_predicted * 1e6),  # float64-ok: frozen witness JSON float field
                 "chain_match_relative_error": fmt(chain_match),
                 "verdict": verdict,
-                "Q_beta_precision_for_1_ppb_on_delta_S": float(1e-3 / damping),
+                "Q_beta_precision_for_1_ppb_on_delta_S": float(1e-3 / damping),  # float64-ok: frozen witness JSON float field
             },
         },
         script_path=__file__,

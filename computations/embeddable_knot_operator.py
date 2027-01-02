@@ -167,5 +167,8 @@ if __name__ == "__main__":
         expected=True,
         source="multiple_bond builds order operators regardless of w_perp",
     )
-    w.save()
+    w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Reads proton-pinned upstream witness co-bond-order-active-set.witness.json.",
+    })
     print("\nDone. Witness saved.")

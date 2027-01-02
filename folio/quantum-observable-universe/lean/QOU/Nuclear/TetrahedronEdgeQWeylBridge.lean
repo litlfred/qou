@@ -3,6 +3,9 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import QOU.Nuclear.TetBlockFactorisation
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tetrahedral Edge `q`-Weyl Algebra `𝒲_q(Δ)`, Tangent Heisenberg Shadow, Block Annihilation, & Symplectic Gluing
 
@@ -155,7 +158,7 @@ theorem z_mul_zpp_eq (T : QWeylTetrahedron R A qHalf) :
       _ = (T.z : A) * T.zp * T.zpp := by rw [← T.comm_z_zp]
       _ = - ((qHalf : R) • (1 : A)) := T.prod_cyclic
   have h2 := congrArg (fun x : A => (((qHalf⁻¹ ^ 2 : Rˣ) : R) • (↑T.zp⁻¹ * x))) h1
-  dsimp only at h2
+  try dsimp only at h2
   have hq1 : ((qHalf⁻¹ ^ 2 : Rˣ) : R) * ((qHalf ^ 2 : Rˣ) : R) = 1 := by
     have hu : qHalf⁻¹ ^ 2 * qHalf ^ 2 = 1 := by rw [inv_pow, inv_mul_cancel]
     rw [← Units.val_mul, hu, Units.val_one]
@@ -213,14 +216,14 @@ theorem ahatOp_smul_eq_zero_iff {M : Type*} [AddCommGroup M] [Module A M]
     (T.ahatOp • B = 0 ↔ T.ahatOp' • B = 0) ∧
       (T.ahatOp' • B = 0 ↔ T.ahatOp'' • B = 0) := by
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · rw [T.ahatOp'_eq_neg_z_mul_ahatOp, MulAction.mul_smul, h, smul_zero]
+  · rw [T.ahatOp'_eq_neg_z_mul_ahatOp, mul_smul, h, smul_zero]
   · have h'' : T.ahatOp'' • B = 0 := by
-      rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', MulAction.mul_smul, h, smul_zero]
-    rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', MulAction.mul_smul, h'', smul_zero]
-  · rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', MulAction.mul_smul, h, smul_zero]
+      rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', mul_smul, h, smul_zero]
+    rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', mul_smul, h'', smul_zero]
+  · rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', mul_smul, h, smul_zero]
   · have h0 : T.ahatOp • B = 0 := by
-      rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', MulAction.mul_smul, h, smul_zero]
-    rw [T.ahatOp'_eq_neg_z_mul_ahatOp, MulAction.mul_smul, h0, smul_zero]
+      rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', mul_smul, h, smul_zero]
+    rw [T.ahatOp'_eq_neg_z_mul_ahatOp, mul_smul, h0, smul_zero]
 
 /-- At `qHalf = 1` (`q = 1`), `Â'_Δ = z + (z')⁻¹ - 1` and `Â''_Δ = z' + (z'')⁻¹ - 1` recover
 classical cross-ratio triality `1 - (z')⁻¹ = z`, `1 - (z'')⁻¹ = z'`. -/
@@ -585,7 +588,7 @@ noncomputable def tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] : Powe
 /-- **3D-Bulk → 2D-Boundary Hamilton–Jacobi Generating Identity (`dS_bulk = ln z'' d ln z`):**
 `X · d/dX (-Li₂(X)) = ln(1 - X)` in `PowerSeries R` over every `ℚ`-algebra `R`. -/
 theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    X * d⁄dX R (tetBulkDilog R) = tetBoundaryLog R := by
+    X * d⁄dX (tetBulkDilog R) = tetBoundaryLog R := by
   ext (_ | m)
   · simp [tetBoundaryLog]
   · rw [mul_comm, coeff_succ_mul_X, coeff_derivative, tetBulkDilog, tetBoundaryLog,
@@ -605,7 +608,7 @@ theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
 
 /-- Differential form of the 2D boundary locus `z'' = 1 - z⁻¹` (`(1 - X) · d/dX ln(1 - X) = -1`). -/
 theorem one_sub_X_mul_deriv_tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    (1 - X) * d⁄dX R (tetBoundaryLog R) = -1 := by
+    (1 - X) * d⁄dX (tetBoundaryLog R) = -1 := by
   ext (_ | m)
   · rw [sub_mul, one_mul, map_sub, mul_comm X, coeff_zero_mul_X, sub_zero, coeff_derivative,
       tetBoundaryLog, coeff_mk]
@@ -642,29 +645,32 @@ def sympPair {ι : Type*} [Fintype ι] {S : Type*} [CommRing S]
     (a b a' b' : ι → S) : S :=
   ∑ j, (a j * b' j - b j * a' j)
 
+section SymplecticPairHelper
+variable {m ι S : Type*} [Fintype ι] [CommRing S] (A B : Matrix m ι S)
+
 /-- Entrywise identity `(A * Bᵀ - (A * Bᵀ)ᵀ) i k = sympPair (A i) (B i) (A k) (B k)`. -/
-theorem mul_transpose_sub_apply_eq_sympPair {m ι S : Type*} [Fintype ι] [CommRing S]
-    (A B : Matrix m ι S) (i k : m) :
+theorem mul_transpose_sub_apply_eq_sympPair (i k : m) :
     (A * Bᵀ - (A * Bᵀ)ᵀ) i k = sympPair (A i) (B i) (A k) (B k) := by
-  simp only [sub_apply, transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
+  simp only [sub_apply (A := _), transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- **Algebraic Neumann–Zagier Matrix Criterion:**
 all rows of `(A, B)` are pairwise symplectically orthogonal (`sympPair = 0`) if and only if
 `A * Bᵀ` is symmetric. -/
-theorem all_sympPair_eq_zero_iff_isSymm {m ι S : Type*} [Fintype ι] [CommRing S]
-    (A B : Matrix m ι S) :
+theorem all_sympPair_eq_zero_iff_isSymm :
     (∀ i k, sympPair (A i) (B i) (A k) (B k) = 0) ↔ (A * Bᵀ).IsSymm := by
-  unfold Matrix.IsSymm
+  unfold IsSymm
   constructor
   · intro h
     ext i k
     have hik := mul_transpose_sub_apply_eq_sympPair A B i k
     rw [h i k] at hik
-    simp only [sub_apply] at hik
+    simp only [sub_apply (A := _)] at hik
     exact (sub_eq_zero.mp hik).symm
   · intro h i k
-    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, zero_apply]
+    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, zero_apply (m := _)]
+
+end SymplecticPairHelper
 
 /-- Concrete `n`-tetrahedron Weyl monomial `M_q(a, b)` acting on `n`-lattice functions
 `ψ : (ι → ℤ) → R` by `(M_q(a, b) ψ)(k) = q^{∑_j a_j k_j} · ψ(k - b)`. -/
@@ -777,18 +783,95 @@ theorem clearedNahmForm_symm_of_commuting_glued_monomials {ι R : Type*}
   det_smul_clearedNahmForm_isSymm
     ((glued_weylMonomials_commute_iff_isSymm hq_tf A B).mp hcomm)
 
+/-- Complete Item-4 package combining Weyl monomial braiding, `m × n` Neumann–Zagier gluing,
+and the `m = n` adjugate/determinant Nahm symmetry corollary. -/
+theorem neumann_zagier_gluing_and_nahm_symmetry_complete :
+    (∀ (n : ℕ) (R : Type) [CommRing R] (q : Rˣ) (a b a' b' : Fin n → ℤ),
+      weylMonomial q a b * weylMonomial q a' b' =
+        ((q ^ sympPair a b a' b' : Rˣ) : R) • (weylMonomial q a' b' * weylMonomial q a b)) ∧
+    (∀ (m n : ℕ) (R : Type) [CommRing R] [Nontrivial R] (q : Rˣ),
+      (∀ d : ℤ, q ^ d = 1 → d = 0) →
+      ∀ (A B : Matrix (Fin m) (Fin n) ℤ),
+        ((∀ i k, weylMonomial q (A i) (B i) * weylMonomial q (A k) (B k) =
+          weylMonomial q (A k) (B k) * weylMonomial q (A i) (B i)) ↔ (A * Bᵀ).IsSymm)) ∧
+    (∀ (n : ℕ) (R : Type) [CommRing R] [Nontrivial R] (q : Rˣ),
+      (∀ d : ℤ, q ^ d = 1 → d = 0) →
+      ∀ (A B : Matrix (Fin n) (Fin n) ℤ),
+        (∀ i k, weylMonomial q (A i) (B i) * weylMonomial q (A k) (B k) =
+          weylMonomial q (A k) (B k) * weylMonomial q (A i) (B i)) →
+        clearedNahmForm A B = -B.adjugate * A ∧
+        (B.det • clearedNahmForm A B).IsSymm) :=
+  ⟨fun _ _ _ q a b a' b' => weylMonomial_braiding q a b a' b',
+    fun _ _ _ _ _ _ hq A B => glued_weylMonomials_commute_iff_isSymm hq A B,
+    fun _ _ _ _ _ hq A B hcomm => ⟨rfl, clearedNahmForm_symm_of_commuting_glued_monomials hq hcomm⟩⟩
+
 end SymplecticGluing
 
 /-! ## 5. Master Package for `prop:tetrahedron-edge-q-weyl-bridge` -/
 
+/-- Equality of principal left ideals `A · Â_Δ = A · Â'_Δ = A · Â''_Δ` in any `R`-algebra `A`,
+since `-ẑ`, `-u • ẑ'`, and `-ẑ''` are invertible in `A`. -/
+theorem QWeylTetrahedron.ahatOp_leftIdeal_equiv
+    {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {u : Rˣ}
+    (T : QWeylTetrahedron R A u) (x : A) :
+    ((∃ u1 : A, x = u1 * T.ahatOp) ↔ (∃ v1 : A, x = v1 * T.ahatOp')) ∧
+      ((∃ v1 : A, x = v1 * T.ahatOp') ↔ (∃ w1 : A, x = w1 * T.ahatOp'')) := by
+  have hcyc : ∀ (a b c : A),
+      (∃ u1 : A, b = u1 * a) → (∃ u2 : A, c = u2 * b) → (∃ u3 : A, a = u3 * c) →
+      ((∃ u1 : A, x = u1 * a) ↔ (∃ v1 : A, x = v1 * b)) := by
+    intro a b c ⟨u1, hb⟩ ⟨u2, hc⟩ ⟨u3, ha⟩
+    constructor
+    · rintro ⟨u0, rfl⟩
+      exact ⟨u0 * u3 * u2, by rw [ha, hc]; simp [mul_assoc]⟩
+    · rintro ⟨v0, rfl⟩
+      exact ⟨v0 * u1, by rw [hb]; simp [mul_assoc]⟩
+  have h1 : ∃ u1 : A, T.ahatOp' = u1 * T.ahatOp := ⟨-(T.z : A), T.ahatOp'_eq_neg_z_mul_ahatOp⟩
+  have h2 : ∃ u2 : A, T.ahatOp'' = u2 * T.ahatOp' :=
+    ⟨-((u : R) • (T.zp : A)), T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp'⟩
+  have h3 : ∃ u3 : A, T.ahatOp = u3 * T.ahatOp'' := ⟨-(T.zpp : A), T.ahatOp_eq_neg_zpp_mul_ahatOp''⟩
+  exact ⟨hcyc _ _ _ h1 h2 h3, hcyc _ _ _ h2 h3 h1⟩
+
+/-- Complete Item-1 bundle for `prop:tetrahedron-edge-q-weyl-bridge`: non-vacuity on
+`Module.End R (ℤ → R)`, `ℤ/3ℤ` triality, left-unit `Â`-operator relations, principal left-ideal
+equivalence, left-module annihilator equivalence across every left `A`-module `M`, and `u = 1`
+specialization across every `R`-algebra `A`. -/
+theorem qweyl_tetrahedron_item1_complete :
+    (∀ (R : Type) [CommRing R] (u : Rˣ),
+      Nonempty (QWeylTetrahedron R (Module.End R (ℤ → R)) u)) ∧
+    (∀ (R : Type) [CommRing R] (u : Rˣ) (A : Type) [Ring A] [Algebra R A]
+        (T : QWeylTetrahedron R A u),
+      T.rotate.rotate.rotate = T ∧
+      (T.zp : A) * T.zpp * T.z = -((u : R) • (1 : A)) ∧
+      (T.zpp : A) * T.z * T.zp = -((u : R) • (1 : A)) ∧
+      T.ahatOp' = -(T.z : A) * T.ahatOp ∧
+      T.ahatOp'' = -((u : R) • (T.zp : A)) * T.ahatOp' ∧
+      T.ahatOp = -(T.zpp : A) * T.ahatOp'' ∧
+      (∀ x : A,
+        ((∃ u1 : A, x = u1 * T.ahatOp) ↔ (∃ v1 : A, x = v1 * T.ahatOp')) ∧
+        ((∃ v1 : A, x = v1 * T.ahatOp') ↔ (∃ w1 : A, x = w1 * T.ahatOp''))) ∧
+      (∀ (M : Type) [AddCommGroup M] [Module A M] (B : M),
+        (T.ahatOp • B = 0 ↔ T.ahatOp' • B = 0) ∧
+        (T.ahatOp' • B = 0 ↔ T.ahatOp'' • B = 0))) ∧
+    (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A]
+        (T1 : QWeylTetrahedron R A 1),
+      T1.ahatOp' = (T1.z : A) + ↑T1.zp⁻¹ - 1 ∧
+      T1.ahatOp'' = (T1.zp : A) + ↑T1.zpp⁻¹ - 1) :=
+  ⟨nonempty_qWeylTetrahedron,
+    fun _ _ _ _ _ _ T =>
+      ⟨T.rotate_three, T.prod_cyclic_rot1, T.prod_cyclic_rot2,
+        T.ahatOp'_eq_neg_z_mul_ahatOp, T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp',
+        T.ahatOp_eq_neg_zpp_mul_ahatOp'', T.ahatOp_leftIdeal_equiv,
+        fun _ _ _ B => T.ahatOp_smul_eq_zero_iff B⟩,
+    fun _ _ _ _ _ T1 => T1.classical_triality_at_one⟩
+
 /-- Master four-part package certifying `prop:tetrahedron-edge-q-weyl-bridge` over `[CommRing R]`. -/
 theorem tetrahedron_edge_q_weyl_bridge_package :
-    (∀ (R : Type) [CommRing R] (qHalf : Rˣ),
-      Nonempty (QWeylTetrahedron R (Module.End R (ℤ → R)) qHalf) ∧
-      ∀ (T : QWeylTetrahedron R (Module.End R (ℤ → R)) qHalf),
+    (∀ (R : Type) [CommRing R] (u : Rˣ),
+      Nonempty (QWeylTetrahedron R (Module.End R (ℤ → R)) u) ∧
+      ∀ (T : QWeylTetrahedron R (Module.End R (ℤ → R)) u),
         T.rotate.rotate.rotate = T ∧
         T.ahatOp' = -(T.z : Module.End R (ℤ → R)) * T.ahatOp ∧
-        T.ahatOp'' = - ((qHalf : R) • (T.zp : Module.End R (ℤ → R))) * T.ahatOp' ∧
+        T.ahatOp'' = - ((u : R) • (T.zp : Module.End R (ℤ → R))) * T.ahatOp' ∧
         T.ahatOp = -(T.zpp : Module.End R (ℤ → R)) * T.ahatOp'') ∧
     (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A] (Z Z' Z₂ Z'₂ : A) (q₁ ħ : R),
       ((⟨1, Z, Z₂⟩ : Jet2 A) * ⟨1, Z', Z'₂⟩ =
@@ -803,8 +886,8 @@ theorem tetrahedron_edge_q_weyl_bridge_package :
       ∀ (A B : Matrix (Fin m) (Fin n) ℤ),
         ((∀ i k, weylMonomial q (A i) (B i) * weylMonomial q (A k) (B k) =
           weylMonomial q (A k) (B k) * weylMonomial q (A i) (B i)) ↔ (A * Bᵀ).IsSymm)) :=
-  ⟨fun R _ qHalf =>
-    ⟨nonempty_qWeylTetrahedron R qHalf, fun T =>
+  ⟨fun R _ u =>
+    ⟨nonempty_qWeylTetrahedron R u, fun T =>
       ⟨T.rotate_three, T.ahatOp'_eq_neg_z_mul_ahatOp,
         T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', T.ahatOp_eq_neg_zpp_mul_ahatOp''⟩⟩,
    fun _ _ _ _ _ Z Z' Z₂ Z'₂ q₁ ħ => jet2_qweyl_iff_heisenberg Z Z' Z₂ Z'₂ q₁ ħ,

@@ -30,6 +30,6 @@ lemma exists_countable_mdiff {b : ℝ → M} (hb : PiecewiseC1 I b 1) :
   rw [mem_union, not_or] at hsC
   have h1 : p.1 < s := lt_of_le_of_ne h.1 fun h => hsC.1 ⟨p, hp, h⟩
   have h2 : s < p.2 := lt_of_le_of_ne h.2 fun h => hsC.2 ⟨p, hp, h.symm⟩
-  exact ((hF1 p hp).2.2.2.contMDiffAt (Icc_mem_nhds h1 h2)).mdifferentiableAt le_rfl
+  exact ((hF1 p hp).2.2.2.contMDiffAt (Icc_mem_nhds h1 h2)).mdifferentiableAt one_ne_zero
 
 end MathlibExt.KhesinClosed

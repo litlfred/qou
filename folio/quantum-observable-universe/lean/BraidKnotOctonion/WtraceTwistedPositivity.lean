@@ -2,6 +2,9 @@ import BraidKnotOctonion.MarkovTraceInstance
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.OcneanuWeightTwoRowPositive
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.SchurWeyl.WtraceTwistedPositivity — the Markov trace at `z_D` is positive on `X·X†`, and its null cone
 
@@ -442,7 +445,7 @@ theorem trace_repOf_dag (hq : 1 < q) (x : Hecke K q qi n) :
   unfold Matrix.trace
   refine Finset.sum_congr rfl fun T _ => ?_
   have h := pairW_mul_repOf_dag_apply q qi hqi hq2 n hN x T T
-  have hp := (pairW_pos_of_isUnit q hq (isUnit_of_mul_eq_one q qi hqi) hq2 T).ne'
+  have hp := (pairW_pos_of_isUnit q hq (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 T).ne'
   simp only [Matrix.diag_apply]
   rw [mul_comm (seminormalRepOf q qi hqi hq2 n hN x T T)] at h
   exact mul_left_cancel₀ hp h
@@ -453,7 +456,7 @@ theorem repOf_mul_dag_term_nonneg (hq : 1 < q) (x : Hecke K q qi n)
     (T T' : StandardYoungTableau μ) :
     0 ≤ seminormalRepOf q qi hqi hq2 n hN x T T'
       * seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x) T' T := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   have h := pairW_mul_repOf_dag_apply q qi hqi hq2 n hN x T' T
   have hp' := pairW_pos_of_isUnit q hq hu hq2 T'
   have hp := pairW_pos_of_isUnit q hq hu hq2 T
@@ -479,7 +482,7 @@ theorem trace_repOf_mul_dag_eq_zero_iff (hq : 1 < q) (x : Hecke K q qi n) :
     (seminormalRepOf q qi hqi hq2 n hN x
         * seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x)).trace = 0
       ↔ seminormalRepOf q qi hqi hq2 n hN x = 0 := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   set A := seminormalRepOf q qi hqi hq2 n hN x
   set B := seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x)
   have hnn : ∀ T T' : StandardYoungTableau μ, 0 ≤ A T T' * B T' T :=
@@ -573,7 +576,11 @@ otherwise. -/
 theorem ocneanuWeight_conventionD_nonneg (hq : 1 < q) (ν : YoungDiagram) :
     0 ≤ ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν := by
   rcases Nat.eq_zero_or_pos (ν.rowLen 2) with h | h
-  · exact (ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν h).le
+  · have hpos := ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν h
+      (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr
+        (ne_of_gt (one_lt_pow₀ hq (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos.le
   · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q (by positivity) ν h]
 
 end FieldOrder
@@ -662,7 +669,11 @@ theorem wtrace_mul_dag_eq_zero_iff (hq : 1 < q) (hq0 : q ≠ 0)
     (fun ν => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1)
     (fun ν => ocneanuWeight_conventionD_nonneg q hq ν.1) x).trans ?_
   refine forall_congr' fun ν => ⟨fun h h2 => h ?_, fun h hpos => h ?_⟩
-  · exact ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν.1 h2
+  · have hpos := ocneanuWeight_conventionD_pos_of_two_rows q (by linarith) (ne_of_gt hq) ν.1 h2
+      (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr
+        (ne_of_gt (one_lt_pow₀ hq (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos
   · rcases Nat.eq_zero_or_pos (ν.1.rowLen 2) with h2 | h3
     · exact h2
     · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q (by positivity) ν.1 h3] at hpos

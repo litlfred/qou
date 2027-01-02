@@ -1,0 +1,7 @@
+Replacing exactly one of the two integrations over $\Delta_z$ by its symmetric Jackson version gives the symmetric $q$-dilogarithm $\mathrm{Li}_2^q(z) = \sum_{n \ge 1} z^n / (n\,[n]_q)$ of [the disambiguation](#def:quantum-dilogarithm-disambiguation), in either order. Let $q > 1$, $h = q - q^{-1}$, $\ln_q(1+t) = \sum_{n \ge 1} (-1)^{n+1} t^n / [n]_q$, and $|z| < q$. Then
+$$
+-\mathrm{Li}_2^q(-z) = h \sum_{m \ge 0} \ln\bigl(1 + z q^{-(2m+1)}\bigr) = \int_0^z \frac{\ln_q(1+t)}{t}\, dt = \sum_{n \ge 1} \frac{(-1)^{n+1} z^n}{n\,[n]_q}.
+$$
+These are identities of convergent series, and they are proved. The first equality is part 1 of [the log-product proposition](#prop:symmetric-dilogarithm-log-product) with $-z$ in place of $z$: the outer integral is made Jackson, with nodes $q^{-(2m+1)} z$ and weights $h$, and the inner one stays ordinary. The second equality is termwise integration of the series of $\ln_q(1+t)$, which converges for $|t| < q$ because $[n]_q$ grows like $q^{n-1}$: here the outer integral is ordinary and the inner one is the $q$-logarithm.
+
+Reading the mixed sum as a multiplicative integral is an analogy. In the Jackson direction the factors are central, so their order does not matter, but no Stokes theorem for a region that is discrete in one direction and continuous in the other is stated or proved here. As in the classical case, $z$ is a free endpoint, and the identity is not a mass.

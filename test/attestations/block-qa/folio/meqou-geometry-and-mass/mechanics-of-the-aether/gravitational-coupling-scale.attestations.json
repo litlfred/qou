@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-coupling-scale",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-coupling-scale"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "90ea7707082e",
+          "ts": "4d7457244c10",
+          "lean": "fed7b52f908d",
+          "lean_statement": "0b2b205dd410"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "951608bdf44f88756d035ac47c8740345fc253ab",
+        "evidence": "Independent review agent, 2026-12-26 (second round, after wording fixes): weights R, f -> 1/mu and volume -> mu^2 rederived; coupling_is_scale carries both items and the invariance of kappa/c, compiles, axioms propext and Quot.sound; the weights and the square root are stated as narrative-only."
+      },
+      {
+        "field_hash": {
+          "md": "a11b3d5443d2",
+          "ts": "6f493612c1cd"
+        },
+        "result": "pass",
+        "evidence": "The Lean proves the algebra, with the rescaling rules of R, f and the integrals as input. Those rules are in the page's proof, the curvature one by citation. The page's author note says so.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:53:03.000Z",
+        "reviewed_sha": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

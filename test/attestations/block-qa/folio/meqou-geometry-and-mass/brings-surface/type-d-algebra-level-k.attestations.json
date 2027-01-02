@@ -1,0 +1,140 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/type-d-algebra-level-k",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/type-d-algebra-level-k"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f58d33fcb77",
+          "ts": "1783643f8ad1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
+        "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
+        "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "299cf3fc5dfe",
+          "lean": "e0c9d8e8afbc",
+          "lean_statement": "58d9b72a0d02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
+        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "d35e9cb544cd",
+          "lean": "8e4d292217e1",
+          "lean_statement": "fc7b843e22f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7dde70d4b820a4e2f5e545bda3d0ae5fc4ce6523",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "d35e9cb544cd",
+          "lean": "fe4cfc40a3bb",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c3a24e572dc6b57d1d22058c37a446b163cc5be",
+        "evidence": "The theorem named in lean.ref states each item of the page, now with the twist of V_k and with the symmetric form of (n)_q; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "8c39bef72987",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Added delta=A^2+A^-2 is [2]_q at q=A^2; Lean hδ and qint δ match."
+      },
+      {
+        "field_hash": {
+          "md": "fb4bd42ab5da",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md a9828ce1c8b1) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "1a0b18dfbf6e",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "e36aeada946221f69d53e6efbf13966cf3386c15",
+        "evidence": "Carried over, not a fresh review. The pass of agent:rt3-rank4-review-2026-12-29 at None (md 8c39bef72987) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ]
+  }
+}

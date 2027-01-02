@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-coherent-roots-and-turns",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:coherent-roots-and-turns",
+  "kind": "remark",
+  "title": "Full turns and roots of $q$ for coherent strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-coherent-strands",
+    "papers/meqou-foundations/blocks/prop-coherent-strands",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q"
+  ],
+  "tags": [
+    "hecke",
+    "crossing",
+    "full-turn",
+    "kummer"
+  ],
+  "leanRef": "qou:QOU.StandardModel.coherent_turns",
+  "text": "coherent-roots-and-turns.md",
+  "provenance": "authored"
+}

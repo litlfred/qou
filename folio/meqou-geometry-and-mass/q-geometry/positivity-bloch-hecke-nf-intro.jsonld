@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-positivity-bloch-hecke-nf-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:positivity-bloch-hecke-nf-intro",
+  "kind": "remark",
+  "title": "Reflection positivity, Bloch groups, polylogarithms, and Hecke normal forms",
+  "tags": [
+    "reflection-positivity",
+    "bloch-group",
+    "polylogarithm",
+    "hecke-algebra",
+    "foundations"
+  ],
+  "text": "positivity-bloch-hecke-nf-intro.md",
+  "provenance": "authored"
+}

@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic
 
 /-!
@@ -62,10 +61,10 @@ discharge.
 
 The nucleon/electron indices and mass numbers are `ℕ`. The scalars are
 Hecke-trace quantities — the `Φ₁` cost, and the certificate's `tr_alt(q₀)`,
-`net(q₀)` and `F_Pauli = |tr_alt / net|`. They are compared, divided and
-taken in absolute value, which needs an ordered field but nothing
-archimedean; so they stay a generic `R` and the substrate certificate is the
-instantiation `R := ℝ`.
+`net(q₀)` and `F_Pauli = |tr_alt * Ring.inverse net|`. They are compared,
+multiplied by `Ring.inverse net`, and taken in absolute value, which needs
+only an ordered commutative ring and nothing archimedean; so they stay a
+generic `R` and the substrate certificate is the instantiation `R := ℝ`.
 
 Bean `qou-z9ws`.
 
@@ -74,7 +73,7 @@ Bean `qou-z9ws`.
 
 namespace QOU.ParticleInteractions
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **The claim of `rem:atomic-nf-witness`**, as a proposition over
 caller-supplied data — sub-claims 1–4 of the `.md`:
@@ -89,7 +88,7 @@ caller-supplied data — sub-claims 1–4 of the `.md`:
 the module docstring: it is a statement about this repository, not about
 `H_{A+Z}(q)`. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/atomic-nf-witness.md
-def atomic_nf_witness
+noncomputable def atomic_nf_witness
     (Phi_1 Phi_1_electron : ℕ → R) (pi_star electron_pos_star : ℕ)
     (gb_converges NF_no_strip : ℕ → Prop)
     (F_Pauli trAlt net : R) : Prop :=
@@ -97,7 +96,7 @@ def atomic_nf_witness
   (∀ p : ℕ, Phi_1_electron electron_pos_star ≤ Phi_1_electron p) ∧
   (∀ k : ℕ, gb_converges k) ∧
   (∀ a : ℕ, a ≤ 9 → NF_no_strip a) ∧
-  F_Pauli = |trAlt / net|
+  F_Pauli = |trAlt * Ring.inverse net|
 
 /-- **The Pauli character is non-negative** — derived.
 
@@ -142,6 +141,6 @@ theorem not_atomic_nf_witness_of_free_data :
     ¬ atomic_nf_witness (R := ℝ) (fun _ => 0) (fun _ => 0) 0 0
         (fun _ => True) (fun _ => True) 1 0 1 := by
   rintro ⟨-, -, -, -, h⟩
-  norm_num at h
+  simp at h
 
 end QOU.ParticleInteractions

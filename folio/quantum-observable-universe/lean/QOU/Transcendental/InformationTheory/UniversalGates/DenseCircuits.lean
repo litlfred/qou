@@ -1,6 +1,9 @@
 import QOU.Transcendental.InformationTheory.UniversalGates.CircuitOperator
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Circuits are dense in the closed group
 
@@ -49,6 +52,6 @@ theorem exists_circuit_near {G : Set (RealGate ℝ)} (hG : ∀ g ∈ G, IsOrthog
   have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
   rw [mul_pow, norm_sq_wire, norm_sq_wire] at h2
   refine le_trans (le_of_eq (congrArg normSq (funext fun x => ?_))) h2
-  rw [ContinuousLinearMap.sub_apply, prod_gateU'_apply]; rfl
+  exact congrArg (· - (u : WireOp n) v x) (congrFun (prod_gateU'_apply hG C v) x).symm
 
 end QOU.InformationTheory.ToffoliHadamard.Universal

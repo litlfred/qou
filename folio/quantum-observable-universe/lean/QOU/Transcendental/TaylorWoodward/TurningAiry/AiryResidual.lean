@@ -41,7 +41,7 @@ theorem airy_residual {f g : ℝ → ℝ} (hf : ∀ x, HasDerivAt f (g x) x) (hg
       (f (x + -δ) - f x - -δ * g x - (-δ) ^ 2 / 2 * (-x * f x)) - 2 * (b - (1 - δ ^ 2 * x / 2)) * f x := by
     rw [← sub_eq_add_neg]; ring
   rw [e]
-  refine (abs_sub _ _).trans ((add_le_add_right (abs_add_le _ _) _).trans ?_)
+  refine (abs_sub _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
   linarith
 
 end

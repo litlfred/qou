@@ -48,6 +48,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -78,6 +79,10 @@ OBSERVED_DEG = mp.mpf(OBSERVED_DEG_STR)
 
 def _fmt(v) -> str:
     return fmt(v, strip_zeros=True)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def _clamp_pm1(x: mp.mpf) -> mp.mpf:
@@ -129,16 +134,16 @@ def main() -> None:
     print("=" * 70)
     print("H₂O bond-angle knot-hierarchy correction — Reeb rotation")
     print("=" * 70)
-    print(f"  q₀={float(q0):.6f}  h={float(h):.6f}  dim V_(2,1)={dim}")
+    print(f"  q₀={_d(q0):.6f}  h={_d(h):.6f}  dim V_(2,1)={dim}")
     print(f"  leading (first knot) ≈ {LEADING_DEG_STR}°  observed {OBSERVED_DEG_STR}°  "
-          f"residual {float(residual):.2f}°")
-    print(f"  θ_4₁ (figure-eight Reeb rotation) = {float(theta41):.3f}°  "
+          f"residual {_d(residual):.2f}°")
+    print(f"  θ_4₁ (figure-eight Reeb rotation) = {_d(theta41):.3f}°  "
           f"(rotation channel: {rot41})")
-    print(f"  bond σ  |λ|={[round(float(m), 4) for m in modb]}  rotation={rotb}  "
+    print(f"  bond σ  |λ|={[f'{_d(m):.4f}' for m in modb]}  rotation={rotb}  "
           f"(growth → no Reeb phase)")
-    print(f"  lone e⁻ |λ|={[round(float(m), 4) for m in modl]}  rotation={rotl}")
-    print(f"  → θ_4₁ ({float(theta41):.1f}°) is the lepton-mixing rotation, NOT the "
-          f"{float(residual):.1f}° correction; correction = bond↔lone Reeb-phase Δ "
+    print(f"  lone e⁻ |λ|={[f'{_d(m):.4f}' for m in modl]}  rotation={rotl}")
+    print(f"  → θ_4₁ ({_d(theta41):.1f}°) is the lepton-mixing rotation, NOT the "
+          f"{_d(residual):.1f}° correction; correction = bond↔lone Reeb-phase Δ "
           f"at the alternating level (H₄⁺, Rust-kernel-blocked here).")
 
     w.set_description(
@@ -177,8 +182,8 @@ def main() -> None:
     )
     w.add_data(
         "finding",
-        f"θ_4₁ = {float(theta41):.2f}° (figure-eight Reeb rotation, lepton-mixing) is "
-        f"NOT the {float(residual):.2f}° bond-angle residual and no clean ratio "
+        f"θ_4₁ = {_d(theta41):.2f}° (figure-eight Reeb rotation, lepton-mixing) is "
+        f"NOT the {_d(residual):.2f}° bond-angle residual and no clean ratio "
         "yields it without fitting. The bond σ is growth (|λ|≠1, no phase); "
         "the rotation channel opens only for alternating sub-braids, so the "
         "angular correction is the bond↔lone Reeb-PHASE DIFFERENCE at the 4₁ "

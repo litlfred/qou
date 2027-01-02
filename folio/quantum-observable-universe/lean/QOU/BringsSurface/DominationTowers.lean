@@ -214,9 +214,9 @@ theorem pnp_simulation_exceeds_budget (twoPowN ε δ : K) (hpos : 0 < twoPowN)
 standard-scale singular deviation exceeds the dissipation budget.
 
 Proves the remark's *inference step* only; the q-NS conjecture cone
-(`conj:q-aubin-lions`, `conj:ns-counterexample`, `conj:critical-exponent`,
+(`conj:q-aubin-lions`, `conj:ns-counterexample`,
 `conj:blowup-yekutieli`, `conj:regularity-breakdown`) is its premise set and is
-untouched. Note those five classes are *not* hypotheses of this lemma — the
+untouched. Note those classes are *not* hypotheses of this lemma — the
 inequality never depended on them; see the rewrite note in
 `appendix-surreals/surreal-squeeze.lean`. -/
 theorem ns_enstrophy_exceeds_dissipation (ε δ : K)

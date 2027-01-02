@@ -17,10 +17,10 @@
     "papers/speculative-open-problems/blocks/rem-six-rung-obstruction-hierarchy",
     "papers/speculative-open-problems/blocks/rem-ym-ns-gm-torsion-coupling",
     "papers/speculative-open-problems/blocks/rem-rh-kummer-padic-lim1",
-    "papers/quantum-observable-universe/blocks/def-qns-unit-layers",
-    "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness",
-    "papers/quantum-observable-universe/blocks/conj-regularity-breakdown",
-    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/def-qns-unit-layers",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-ns-wellposedness",
+    "papers/meqou-geometry-and-mass/blocks/conj-regularity-breakdown",
+    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/leitner2026"

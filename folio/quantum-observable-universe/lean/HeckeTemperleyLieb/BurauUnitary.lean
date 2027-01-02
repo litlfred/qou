@@ -3,6 +3,9 @@ import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A bound for the Alexander polynomial of a closed braid on the unit circle
 
@@ -157,7 +160,10 @@ theorem formFn_diff (i : Fin m) (y : Sp ℂ (Fin (m + 1))) :
       = -(↑s⁻¹ : ℂ) * ((if b = i.castSucc then y b else 0) - if b = i.succ then y b else 0) := fun b => by
     rw [← mul_assoc, ← sub_mul, h1]; split_ifs <;> ring
   rw [Finset.sum_congr rfl fun b _ => h2 b, ← Finset.mul_sum, Finset.sum_sub_distrib]
-  simp [burauFun_apply]
+  simp only [burauFun_apply]
+  congr 1
+  rw [Finset.sum_eq_single i.castSucc (fun b _ hb => if_neg hb) (by simp),
+    Finset.sum_eq_single i.succ (fun b _ hb => if_neg hb) (by simp), if_pos rfl, if_pos rfl]
 
 theorem conj_s (hs : ‖(s : ℂ)‖ = 1) : conj (s : ℂ) = ↑s⁻¹ := by
   rw [Units.val_inv_eq_inv_val, Complex.inv_def, Complex.normSq_eq_norm_sq, hs]; simp
@@ -216,8 +222,10 @@ theorem form_ne_zero (hs : ‖(s : ℂ)‖ = 1) (hq : ∀ k ≤ m + 1, 0 < k →
   let X : ℕ → ℂ := fun a => if h : a < m + 1 then x ⟨a, h⟩ else 0
   let F : ℕ → ℂ := fun a => if h : a < m + 1 then formFn s x ⟨a, h⟩ else 0
   let C : ℕ → ℂ := fun k => -((↑s⁻¹ : ℂ) ^ 2) ^ k * ∑ a ∈ Finset.range k, ((s : ℂ) ^ 2) ^ a * X a
-  have hXx : ∀ a : Fin (m + 1), X a = x a := fun a => by simp [X]
-  have hFx : ∀ a : Fin (m + 1), F a = formFn s x a := fun a => by simp [F]
+  have hXx : ∀ a : Fin (m + 1), X a = x a := fun a => by
+    simp [X, not_lt.mpr (Nat.lt_succ_iff.mp a.isLt)]
+  have hFx : ∀ a : Fin (m + 1), F a = formFn s x a := fun a => by
+    simp [F, not_lt.mpr (Nat.lt_succ_iff.mp a.isLt)]
   have C0 : C 0 = 0 := by simp [C]
   have Cm : C (m + 1) = 0 := by
     have : ∑ a ∈ Finset.range (m + 1), ((s : ℂ) ^ 2) ^ a * X a = 0 := by
@@ -274,7 +282,7 @@ theorem form_ne_zero (hs : ‖(s : ℂ)‖ = 1) (hq : ∀ k ≤ m + 1, 0 < k →
 theorem norm_det_one_sub_le {V : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] (U : Module.End ℂ V)
     (h : ∀ (c : ℂ) (x : V), x ≠ 0 → U x = c • x → ‖c‖ ≤ 1) : ‖(1 - U : Module.End ℂ V).det‖ ≤ 2 ^ Module.finrank ℂ V := by
   have h1 : (1 - U : Module.End ℂ V).det = U.charpoly.eval 1 := by rw [LinearMap.eval_charpoly, map_one]
-  have h2 := Polynomial.eval_eq_prod_roots_sub_of_monic_of_splits_id U.charpoly_monic (IsAlgClosed.splits U.charpoly) 1
+  have h2 := (IsAlgClosed.splits U.charpoly).eval_eq_prod_roots_of_monic U.charpoly_monic 1
   have hr : ∀ c ∈ U.charpoly.roots, ‖1 - c‖ ≤ 2 := fun c hc => by
     obtain ⟨x, hx⟩ := ((Module.End.hasEigenvalue_iff_isRoot_charpoly U c).2 (Polynomial.isRoot_of_mem_roots hc)).exists_hasEigenvector
     have := h c x hx.2 hx.apply_eq_smul

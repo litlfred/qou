@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:32:05.212386+00:00",
-  "commitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T23:52:37.155798+00:00",
+  "commitSha": "ad928dd34184fb8d632925a518f446abd71e263d",
   "assertions": [
     {
       "name": "sweedler_k12_and_ew_alpha_v3_land_strictly_inside_pdg_oscillation_band",
@@ -26,7 +26,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "(q^2 - 1)^8 m_e = 4.296 eV and alpha_v^2 m_e = 7.420 eV both exceed Planck 0.12 eV and KATRIN 0.45 eV, uniquely selecting k=12 (Sweedler) and k=3 (alpha_v^3 m_e)"
+      "source": "(q^2 - 1)^8 m_e = 4.296 eV and alpha_v^2 m_e = 7.420 eV both exceed Planck 0.12 eV and KATRIN 0.45 eV; k=12 (Sweedler) and k=3 (alpha_v^3 m_e) are kept by this comparison with data, so they are a fit, not a derivation"
     },
     {
       "name": "unknot_stabilization_markov_chiral_split_and_jones_writhe_collapse",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 963,
+  "durationMs": 299,
   "computation": "neutrino-unknot-sweedler-lift-probe",
   "scriptFile": "neutrino_unknot_sweedler_lift_probe.py",
-  "scriptHash": "40aae29ff268",
-  "scriptCommitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
+  "scriptHash": "21dcbebaeeb6",
+  "scriptCommitSha": "ad928dd34184fb8d632925a518f446abd71e263d",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -58,8 +58,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -74,7 +74,8 @@
   "description": "80-dps cross-anchor adjudication probe for Q-Gap-10 (qou-nu01): evaluates zero-parameter radiative & see-saw neutrino mass lifts above Vol(0_1) = 0 across proton and muon q_0 pins ((q_0^2 - 1)^k m_e, W_{T(3,5)}^2 (q_0^2 - 1)^12 m_e, hbar_{q_0}^k m_e, m_e^3 / v_weak^2, alpha_v^k m_e = m_e / N_v^k, and Weinberg v_weak^2 / M_UV scales), verifies 2-strand 0_1 stabilization Markov framing parity (Dirac vs Majorana 0nu2beta selection), and checks analytic q-elasticities and CODATA-2022 / PDG-2024 uncertainty propagation.",
   "parameters": {
     "working_dps": 80,
-    "zero_fitting": true,
+    "zero_fitting": false,
+    "fitted_choices": "integer powers k = 12 (Sweedler) and k = 3 (alpha_v^3 m_e), kept by comparison with measured mass windows",
     "cal1_me_MeV": "0.51099895069",
     "cal1_me_unc_MeV": "0.00000000016"
   },

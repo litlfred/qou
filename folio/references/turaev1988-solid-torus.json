@@ -1,0 +1,12 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "turaev1988-solid-torus",
+  "type": "article-journal",
+  "title": "The Conway and Kauffman modules of a solid torus",
+  "author": [{ "family": "Turaev", "given": "V. G." }],
+  "issued": { "date-parts": [[1988]] },
+  "container-title": "Zapiski Nauchnykh Seminarov LOMI",
+  "volume": "167",
+  "page": "79-89",
+  "note": "Issledovaniya po Topologii 6. Data taken from the reference lists of Hadji and Morton (arXiv:math/0408078v2, [22]) and Morton (arXiv:math/0102098v1, [16]); the article itself was not read."
+}
