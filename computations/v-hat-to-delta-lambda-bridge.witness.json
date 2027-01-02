@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T20:01:50.001698+00:00",
-  "commitSha": "8f6e1f188ab1e3c6e7ccbb735b4e3d76c3bf745d",
+  "computedAt": "2027-01-01T16:38:10.535817+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "one_dim_universal_product_formula_closes",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1623,
+  "durationMs": 1815,
   "computation": "v-hat-to-delta-lambda-bridge",
   "scriptFile": "v_hat_to_delta_lambda_bridge.py",
-  "scriptHash": "076025d3ec3a",
-  "scriptCommitSha": "cd3b5cac19b6ffd06ab36947924cf3dc95a660bb",
+  "scriptHash": "7e2fc1af2d94",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "a6049e98cf53fd91"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -312,5 +312,8 @@
     "n_one_dim_channels_total": 12,
     "universal_formula": "χ^{1-dim}(β_K) = ∏_i V̂_i^{1-dim}  for any A (any number of generators).  Multiplicative property of 1-dim Wedderburn irreps.  Verified at A=1 (proton, neutron sym + alt) and A=2 (deuteron sym, alt) to ~1e-14 precision.  An earlier Σ_pair form was a degenerate special case at A=1 (only 2 generators → 1 pair → sum coincides with product); the product formula is the universal one.",
     "two_dim_status": "2-dim and higher-dim Wedderburn channels (std at H_3, the 9 multi-dim irreps at H_6, etc.) do NOT factor as a scalar V̂_i product.  The trace is intrinsically tr(∏ M_i) where M_i are the Hoefsmit matrices.  A bridge for these channels would require either: (a) recognizing that χ^{multi-dim}(β_K) = tr(M_full) directly (no factorisation; just call Hoefsmit), or (b) discovering a per-pair Markov-trace decomposition that wedderburn_pair_volumes already partially provides for the z·M_12 + M_22 std combination.  This is open work."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates symbolic Wedderburn characters chi^lambda(beta_K) at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

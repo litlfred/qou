@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:37:49.873139+00:00",
-  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T00:19:04.550505+00:00",
+  "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
   "assertions": [
     {
       "name": "delta_tau_M_canonical_explicit_vanish_at_one",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 5,
   "computation": "qbeta-delta-tau-m-canonical-explicit-instance",
   "scriptFile": "qbeta_delta_tau_M_canonical_explicit_instance.py",
-  "scriptHash": "3c61bee4b772",
-  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "scriptHash": "bf36b246ef2a",
+  "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,12 +31,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

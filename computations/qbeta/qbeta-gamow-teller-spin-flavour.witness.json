@@ -59,5 +59,13 @@
       "expr": "-1",
       "at_q0": "-1.0"
     }
-  }
+  },
+  "scriptFile": "qbeta_gamow_teller_spin_flavour_probe.py",
+  "scriptHash": "89a4189ce488",
+  "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:49:04.209106+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

@@ -52,9 +52,12 @@
  "twist_ratio_exponent_is_4_l_dot_s": true,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T18:56:31.213693+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:49.290187+00:00",
  "scriptFile": "framing_grading_probe.py",
- "scriptHash": "809811827874",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "6a3af6062ebe",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

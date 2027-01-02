@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:11:58.515127+00:00",
-  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:01:26.499507+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "five_charge_blocks",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 6,
   "computation": "charge-slambda-reeb-phase-crack",
   "scriptFile": "charge_slambda_reeb_phase_crack.py",
-  "scriptHash": "3834f61718ff",
-  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "scriptHash": "152d2d5736cb",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -52,12 +52,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

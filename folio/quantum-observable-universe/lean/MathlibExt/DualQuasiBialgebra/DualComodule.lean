@@ -2,6 +2,8 @@ import MathlibExt.DualQuasiBialgebra.OfBialgebra
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 import Mathlib.RingTheory.Finiteness.Projective
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The dual of a finitely generated projective comodule
 
@@ -43,12 +45,10 @@ noncomputable def evL : (V →ₗ[R] R) ⊗[R] H →ₗ[R] V →ₗ[R] H :=
   LinearMap.flip (LinearMap.mk₂ R (fun (w : V) (u : (V →ₗ[R] R) ⊗[R] H) => evM H w u)
     (fun w w' u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]; abel
       | tmul g a => simp [add_smul])
     (fun c w u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb, smul_add]
       | tmul g a => simp [mul_smul])
     (fun _ _ _ => map_add _ _ _) (fun _ _ _ => map_smul _ _ _))
@@ -68,7 +68,6 @@ variable {n : ℕ} (e : Fin n → V) (e' : Fin n → V →ₗ[R] R)
 theorem eq_sum_evM {M : Type*} [AddCommGroup M] [Module R M] (he : ∀ v, ∑ k, e' k v • e k = v)
     (t : (V →ₗ[R] R) ⊗[R] M) : t = ∑ k, e' k ⊗ₜ evM M (e k) t := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib, ← ha, ← hb]
   | tmul g m =>
     simp only [evM_tmul, ← TensorProduct.smul_tmul, ← TensorProduct.sum_tmul]
@@ -108,19 +107,16 @@ noncomputable def dualCoaction (hS : IsAntipode R S) (he : ∀ v, ∑ k, e' k v 
         (TensorProduct.map (dualρ S e e' X) .id u)) = TensorProduct.comm R H H
           (TensorProduct.map (evL u) S (X.ρ v)) := fun u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb, map_add evL, TensorProduct.map_add_left, LinearMap.add_apply]
       | tmul g a =>
         have h2 : ∀ x : (V →ₗ[R] R) ⊗[R] H, evM (H ⊗[R] H) v (TensorProduct.assoc R _ H H (x ⊗ₜ a)) = evM H v x ⊗ₜ a :=
           fun x => by
             induction x with
-            | zero => simp
             | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, hx, hy]
             | tmul f b => rfl
         rw [TensorProduct.map_tmul, LinearMap.id_apply, h2, evM_dualρ e e' he]
         generalize X.ρ v = z
         induction z with
-        | zero => simp
         | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, hx, hy]
         | tmul w b =>
           change (g w • S b) ⊗ₜ[R] a = S b ⊗ₜ[R] (g w • a)
@@ -134,13 +130,11 @@ noncomputable def dualCoaction (hS : IsAntipode R S) (he : ∀ v, ∑ k, e' k v 
     rw [h4, X.coassoc]
     generalize X.ρ v = z
     induction z with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul w a =>
       rw [pairS_tmul, map_smul, hS.comul_S, TensorProduct.map_tmul]
       generalize comul (R := R) a = y
       induction y with
-      | zero => simp
       | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, smul_add, hx, hy]
       | tmul b c =>
         change S c ⊗ₜ[R] (f w • S b) = f w • (S c ⊗ₜ[R] S b)
@@ -149,14 +143,12 @@ noncomputable def dualCoaction (hS : IsAntipode R S) (he : ∀ v, ∑ k, e' k v 
     have h1 : ∀ u : (V →ₗ[R] R) ⊗[R] H, (TensorProduct.rid R _ (TensorProduct.map .id counit u) : V →ₗ[R] R) v =
         counit (R := R) (evM H v u) := fun u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
       | tmul g a => simp [mul_comm]
     rw [h1, evM_dualρ e e' he]
     have h2 : ∀ z : V ⊗[R] H, counit (R := R) (pairS S f z) = f (TensorProduct.rid R V (TensorProduct.map .id counit z)) :=
       fun z => by
         induction z with
-        | zero => simp
         | add a b ha hb => simp only [map_add, ha, hb]
         | tmul w a => simp [hS.counit_S, mul_comm]
     rw [h2, X.rid_counit]
@@ -166,12 +158,10 @@ theorem ev_aux (u : (V →ₗ[R] R) ⊗[R] H) (x : V ⊗[R] H) :
       (TensorProduct.tensorTensorTensorComm R (V →ₗ[R] R) H V H (u ⊗ₜ x))) =
         (1 : R) ⊗ₜ[R] LinearMap.mul' R H (TensorProduct.map (evL u) .id x) := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb, TensorProduct.map_add_left,
       LinearMap.add_apply, TensorProduct.tmul_add]
   | tmul g a =>
     induction x with
-    | zero => simp
     | add a b ha hb => simp only [TensorProduct.tmul_add, map_add, ha, hb]
     | tmul v b =>
       change g v ⊗ₜ[R] (a * b) = (1 : R) ⊗ₜ[R] ((g v • a) * b)
@@ -190,14 +180,12 @@ theorem ev_colinear (hS : IsAntipode R S) (he : ∀ v, ∑ k, e' k v • e k = v
       ((TensorProduct.assoc R V H H).symm (TensorProduct.map .id comul z))) =
         f (TensorProduct.rid R V (TensorProduct.map .id counit z)) • (1 : H) := fun z => by
     induction z with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, add_smul]
     | tmul w a =>
       have h6 : ∀ y : H ⊗[R] H, LinearMap.mul' R H (TensorProduct.map (pairS S f) .id
           ((TensorProduct.assoc R V H H).symm (w ⊗ₜ y))) = f w • LinearMap.mul' R H (TensorProduct.map S .id y) :=
         fun y => by
           induction y with
-          | zero => simp
           | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, smul_add, hx, hy]
           | tmul b c => exact smul_mul_assoc _ _ _
       rw [TensorProduct.map_tmul, LinearMap.id_apply, h6, hS.left, TensorProduct.map_tmul, TensorProduct.rid_tmul, map_smul,
@@ -214,11 +202,9 @@ theorem ext_evR (he : ∀ v, ∑ k, e' k v • e k = v) {t t' : (V ⊗[R] (V →
   have h1 : ∀ t : (V ⊗[R] (V →ₗ[R] R)) ⊗[R] H,
       t = ∑ k, TensorProduct.map ((TensorProduct.mk R V (V →ₗ[R] R)).flip (e' k)) .id (evR (e k) t) := fun t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, Finset.sum_add_distrib, ← ha, ← hb]
     | tmul x a =>
       induction x with
-      | zero => simp
       | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, Finset.sum_add_distrib, ← hx, ← hy]
       | tmul w g =>
         change (w ⊗ₜ[R] g) ⊗ₜ[R] a = ∑ k, ((g (e k) • w) ⊗ₜ[R] e' k) ⊗ₜ[R] a
@@ -238,12 +224,10 @@ theorem coev_aux (x : V ⊗[R] H) (u : (V →ₗ[R] R) ⊗[R] H) (v : V) :
     evR v (TensorProduct.map .id (LinearMap.mul' R H) (TensorProduct.tensorTensorTensorComm R V H (V →ₗ[R] R) H
       (x ⊗ₜ u))) = TensorProduct.map .id (LinearMap.mulRight R (evM H v u)) x := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [TensorProduct.tmul_add, map_add, ha, hb, mulRight_add',
       TensorProduct.map_add_right, LinearMap.add_apply]
   | tmul g a =>
     induction x with
-    | zero => simp
     | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb]
     | tmul w b =>
       change (g v • w) ⊗ₜ[R] (b * a) = w ⊗ₜ[R] (b * (g v • a))
@@ -254,7 +238,6 @@ theorem coev_aux₂ (he : ∀ v, ∑ k, e' k v • e k = v) (X : Coaction R H V)
       TensorProduct.map .id (LinearMap.mul' R H ∘ₗ TensorProduct.map .id S)
         (TensorProduct.assoc R V H H (TensorProduct.map X.ρ .id z)) := by
   induction z with
-  | zero => simp
   | add a b ha hb => simp only [map_add, mulRight_add', TensorProduct.map_add_right, LinearMap.add_apply,
       Finset.sum_add_distrib, ha, hb]
   | tmul w a =>
@@ -265,7 +248,6 @@ theorem coev_aux₂ (he : ∀ v, ∑ k, e' k v • e k = v) (X : Coaction R H V)
     rw [TensorProduct.map_tmul]
     generalize X.ρ w = y
     induction y with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul x b => rfl
 
@@ -283,7 +265,6 @@ theorem coev_colinear (hS : IsAntipode R S) (he : ∀ v, ∑ k, e' k v • e k =
       (TensorProduct.map .id comul z) = TensorProduct.rid R V (TensorProduct.map .id counit z) ⊗ₜ[R] (1 : H) :=
     fun z => by
       induction z with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul w a =>
         change w ⊗ₜ[R] LinearMap.mul' R H (TensorProduct.map .id S (comul a)) = (counit (R := R) a • w) ⊗ₜ[R] (1 : H)

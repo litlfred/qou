@@ -126,7 +126,11 @@ theorem groupLike_δ (g : G) : GroupLike R (δ R g) := by
 
 omit [Monoid G] in
 theorem δ_ext {M : Type*} [AddCommGroup M] [Module R M] {f f' : MonoidAlgebra R G →ₗ[R] M}
-    (h : ∀ g, f (δ R g) = f' (δ R g)) : f = f' := Finsupp.lhom_ext' fun g => LinearMap.ext_ring (h g)
+    (h : ∀ g, f (δ R g) = f' (δ R g)) : f = f' := by
+  have h1 : f ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap =
+      f' ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap :=
+    Finsupp.lhom_ext' fun g => LinearMap.ext_ring (h g)
+  exact LinearMap.ext fun x => LinearMap.congr_fun h1 x.coeff
 
 omit [Monoid G] in
 theorem δ_ext₂ {M V : Type*} [AddCommGroup M] [Module R M] [AddCommGroup V] [Module R V]
@@ -160,36 +164,41 @@ noncomputable def groupMul (R G : Type*) [CommRing R] [Monoid G] :
   change LinearMap.mul' R (MonoidAlgebra R G) (δ R g ⊗ₜ δ R h) = _
   simp [δ, MonoidAlgebra.single_mul_single]
 
+/-- The linear extension of a function on `G` to `R[G]`. -/
+noncomputable def linExt {M : Type*} [AddCommGroup M] [Module R M] (F : G → M) :
+    MonoidAlgebra R G →ₗ[R] M :=
+  Finsupp.linearCombination R F ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
+
 /-- The trilinear extension of a function on `G × G × G`. -/
 noncomputable def functional₃ (f : G → G → G → R) :
     Functional R (MonoidAlgebra R G ⊗[R] (MonoidAlgebra R G ⊗[R] MonoidAlgebra R G)) :=
-  Convolution.of (TensorProduct.lift (Finsupp.linearCombination R fun g =>
-    TensorProduct.lift (Finsupp.linearCombination R fun h => Finsupp.linearCombination R (f g h))))
+  Convolution.of (TensorProduct.lift (linExt fun g =>
+    TensorProduct.lift (linExt fun h => linExt (f g h))))
 
 /-- The bilinear extension of a function on `G × G`. -/
 noncomputable def functional₂ (f : G → G → R) :
     Functional R (MonoidAlgebra R G ⊗[R] MonoidAlgebra R G) :=
-  Convolution.of (TensorProduct.lift (Finsupp.linearCombination R fun g =>
-    Finsupp.linearCombination R (f g)))
+  Convolution.of (TensorProduct.lift (linExt fun g =>
+    linExt (f g)))
 
 omit [Monoid G] in
 theorem linearCombination_δ {M : Type*} [AddCommGroup M] [Module R M] (F : G → M) (g : G) :
-    Finsupp.linearCombination R F (δ R g) = F g :=
+    linExt F (δ R g) = F g :=
   (Finsupp.linearCombination_single R 1 g).trans (one_smul R _)
 
 omit [Monoid G] in
 @[simp] theorem functional₃_δ (f : G → G → G → R) (g h k : G) :
     functional₃ f (δ R g ⊗ₜ (δ R h ⊗ₜ δ R k)) = f g h k := by
   refine (LinearMap.congr_fun (linearCombination_δ (fun g => TensorProduct.lift
-    (Finsupp.linearCombination R fun h => Finsupp.linearCombination R (f g h))) g) _).trans ?_
+    (linExt fun h => linExt (f g h))) g) _).trans ?_
   exact (LinearMap.congr_fun (linearCombination_δ
-    (fun h => Finsupp.linearCombination R (f g h)) h) _).trans (linearCombination_δ _ k)
+    (fun h => linExt (f g h)) h) _).trans (linearCombination_δ _ k)
 
 omit [Monoid G] in
 @[simp] theorem functional₂_δ (f : G → G → R) (g h : G) :
     functional₂ f (δ R g ⊗ₜ δ R h) = f g h := by
   exact (LinearMap.congr_fun (linearCombination_δ
-    (fun g => Finsupp.linearCombination R (f g)) g) _).trans (linearCombination_δ _ h)
+    (fun g => linExt (f g)) g) _).trans (linearCombination_δ _ h)
 
 omit [Monoid G] in
 theorem groupLike₂ (g h : G) : GroupLike R (δ R g ⊗ₜ[R] δ R h) := (groupLike_δ g).tmul (groupLike_δ h)

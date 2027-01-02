@@ -37,7 +37,7 @@ theorem Averageable.apply_fderiv_integral [CompleteSpace V] [CompleteSpace W] {U
   obtain ⟨s, hs, B, hB, hb⟩ := h.bound x hx
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hs (hU.mem_nhds hx))
   have h₁ : HasFDerivAt (fun z => ∫ y, f y z ∂μ) (∫ y, fderiv ℝ (f y) x ∂μ) x := by
-    refine hasFDerivAt_integral_of_dominated_of_fderiv_le (F' := fun z y => fderiv ℝ (f y) z) hε
+    refine hasFDerivAt_integral_of_dominated_of_fderiv_le (F' := fun z y => fderiv ℝ (f y) z) (Metric.ball_mem_nhds x hε)
       ?_ (h.integrable x hx) (h.measurable x hx) ?_ hB
       (Filter.Eventually.of_forall fun y z hz => (hf y z (hball hz).2).hasFDerivAt)
     · filter_upwards [hU.mem_nhds hx] with z hz using (h.integrable z hz).aestronglyMeasurable

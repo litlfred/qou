@@ -6,7 +6,7 @@ Per `rem:frobenius-packing-density`, the QOU binding-energy law is
     E_binding(K)  =  ρ_F(K) · V_hyp(K),
 
 with ρ_F ∈ {m_e, 2 m_e} from Type-B fold-orbit closure of the
-populated Wedderburn blocks (`prop:cpt-orbit-closure-density`)
+populated Wedderburn blocks (`cpt-orbit-closure-density` (retired; record docs/audits/2026-10-11-retired-label-records.md §F))
 and V_hyp the Thurston volume of the atomic-link complement.
 
 This script does **not** compute V_hyp from QOU primitives — the
@@ -34,7 +34,7 @@ Output: `rho-f-volume-binding-gap.witness.json`.
 References
 ----------
 - rem:frobenius-packing-density
-- prop:cpt-orbit-closure-density
+- `cpt-orbit-closure-density` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
 - def:topological-mass-formula
 - ame-2020-binding-energies.witness.json — empirical binding source
 - experimental_constants.VOL_* — SnapPy 3.3.2 volumes

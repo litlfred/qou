@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:44:22.383505+00:00",
-  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T00:48:44.310861+00:00",
+  "commitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
   "assertions": [
     {
       "name": "self_conjugate_chi_over_h_are_integers",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 26,
   "computation": "symbolic-character-table-probe",
   "scriptFile": "symbolic_character_table_probe.py",
-  "scriptHash": "98375cdf8443",
-  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "scriptHash": "efd431265c18",
+  "scriptCommitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,12 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

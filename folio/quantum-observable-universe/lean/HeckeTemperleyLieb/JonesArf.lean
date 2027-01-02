@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.JonesKnotModEight
 import HeckeTemperleyLieb.JonesFourBraid
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Jones 1985, Theorem 19 and Corollary 20: the Arf invariant of a knot is `W_K(i)`
 

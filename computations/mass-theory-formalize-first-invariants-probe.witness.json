@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:28:48.199789+00:00",
-  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:44:40.804789+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "mass_theory_formalize_first_invariants_matrix_executed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 619,
+  "durationMs": 184,
   "computation": "mass-theory-formalize-first-invariants-probe",
   "scriptFile": "mass_theory_formalize_first_invariants_probe.py",
-  "scriptHash": "6ca1b00d1948",
-  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+  "scriptHash": "ed6a109b12ff",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -126,5 +129,8 @@
       }
     },
     "conclusion": "Mass-theory linking_weight candidates pass §4(a), §4(b), §4(d) for the two bar-symmetric forms (Family A, via-Jones); Bring color-tube fails §4(b) (existing finding). §4(c) q=1 shadow is structurally UNCLEAR for all three — no registry-level anchor exists for linking_weight at q=1, unlike Q_β's c_2 → −1 (PR #1786) or c_3 → J_Hopf(1) = −2 (registry §3). This is the open gap on the mass-side §4 chain."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 4x3 mass-theory linking-weight formalize-first invariants at canonical proton pin Q_PROTON",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

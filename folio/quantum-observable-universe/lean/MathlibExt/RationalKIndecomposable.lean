@@ -74,8 +74,9 @@ theorem toRationalKInd_surjective (hn : n ≠ 0) : Function.Surjective (toRation
     (stableBlocks R).additivity_sup_primitive ℚ hn ▸ Submodule.mem_top
   obtain ⟨a, ha, z, hz, rfl⟩ := Submodule.mem_sup.1 hx
   refine ⟨⟨z, hz⟩, ?_⟩
-  rw [map_add, (decomposable R n).mkQ_apply a,
-    (Submodule.Quotient.mk_eq_zero _).2 (Submodule.mem_sup_left ha), zero_add]
+  have h0 : (decomposable R n).mkQ a = 0 :=
+    (Submodule.Quotient.mk_eq_zero _).2 (Submodule.mem_sup_left ha)
+  rw [map_add, h0, zero_add]
   rfl
 
 /-- `H_n(GL_N(R); ℚ) → K_n^ind(R)_ℚ`. -/

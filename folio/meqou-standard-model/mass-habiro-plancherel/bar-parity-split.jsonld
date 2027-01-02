@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-bar-parity-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bar-parity-split",
+  "kind": "proposition",
+  "title": "A common element with prescribed even and odd parts exists exactly when the two targets are even and odd",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-bar-involution-parity-decomposition"
+  ],
+  "tags": [
+    "bar-parity",
+    "involution",
+    "parity-decomposition"
+  ],
+  "leanRef": "qou:QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff",
+  "text": "bar-parity-split.md",
+  "provenance": "authored"
+}

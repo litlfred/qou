@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hu2025-skein-pentagon",
+  "type": "article-journal",
+  "title": "A Proof of the Pentagon Relation for Skeins",
+  "author": [
+    {
+      "family": "Hu",
+      "given": "Mingyuan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "container-title": "Advances in Theoretical and Mathematical Physics",
+  "volume": "29",
+  "issue": "7",
+  "page": "1991-2004",
+  "number": "arXiv:2401.10817",
+  "DOI": "10.4310/ATMP.251120042629",
+  "URL": "https://arxiv.org/abs/2401.10817",
+  "note": "arXiv:2401.10817. Theorem 2.12 and Remark 2.13 were read in arXiv version 2; the journal reference and DOI are from the arXiv record."
+}

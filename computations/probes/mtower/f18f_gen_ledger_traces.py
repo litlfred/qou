@@ -76,8 +76,8 @@ def main():
             "def Einv : SpecialLinearGroup (Fin 2) ℤ := (R * Li * R)⁻¹",
             "",
             "macro \"sl2_tr\" : tactic =>",
-            "  `(tactic| simp [Matrix.trace_fin_two, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,",
-            "      SpecialLinearGroup.coe_pow, adjugate_fin_two_of, Matrix.mul_fin_two, pow_succ, R, Li, Einv])",
+            "  `(tactic| (simp only [Matrix.trace_fin_two, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,",
+            "      SpecialLinearGroup.coe_pow, Einv]; simp [adjugate_fin_two_of, Matrix.mul_fin_two, pow_succ, R, Li]))",
             ""]
     by_cls = {"words": {}, "connectors": {}}
     for name, ln, w, src in WORDS:

@@ -102,7 +102,7 @@ theorem wordPerm_runWord (c : ℕ → Bool) : ∀ m, wordPerm (runWord c m) = fi
           (fun h => (Fin.castSucc_lt_last k).ne (Fin.castSucc_injective _ h))
           (by rw [Fin.succ_last]; exact (Fin.castSucc_lt_last _).ne),
           wordPerm_up_castSucc, ih, finRotate_of_lt (by simp),
-          finRotate_of_lt (by simp; omega)]
+          finRotate_of_lt (by simp)]
         simp
 
 /-- **The closure has one component**: all strands lie in one cycle of the permutation. -/

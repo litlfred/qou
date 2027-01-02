@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-braid-order-zero",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-order-zero",
+  "kind": "remark",
+  "title": "At order zero in the Planck factor a braid is its permutation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "observation",
+    "braid",
+    "planck-constant",
+    "permutation",
+    "interpretation"
+  ],
+  "text": "braid-order-zero.md",
+  "provenance": "authored"
+}

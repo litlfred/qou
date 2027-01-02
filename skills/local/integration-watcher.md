@@ -1665,6 +1665,15 @@ queues the violation as `critical`, and asks the author.
   explicitly requested (still requires per-commit user approval
   per AGENTS.md "Executing actions with care").
 
+## Filing a finding as a bean: name the block (owner, 2026-12-27)
+
+Every watcher that turns a finding about a content block into a bean
+lists the block's label in the bean's `targets:` front matter
+(`targets:\n    - 'prop:foo'`). That is what puts the finding in the
+block's 🐞 Bugs tab and its count badge on the site. Format and reason:
+platform `todo-manager` §"A work item about a content block names it in
+`targets:`".
+
 ## Anti-patterns (shared across all children)
 
 - ❌ Re-implement scanner/analyser logic here. Always delegate

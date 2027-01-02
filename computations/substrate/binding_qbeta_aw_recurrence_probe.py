@@ -3,7 +3,7 @@
 
 Numerical counterpart of the Lean theorem `recurrence_invol_descent`
 (`qou:QOU.MassEndomorphism` in
-folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.lean):
+folio/meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.lean):
 IF the complex ladder 𝔙_A satisfies ONE three-term recurrence
 𝔙_{A+1} = c·𝔙_A − 𝔙_{A−1} with a BAR-EVEN multiplier c (σc = c), THEN the
 bar-even (binding) and bar-odd (𝔔_β) ladders each satisfy the SAME recurrence.
@@ -333,7 +333,7 @@ def main() -> int:
         "lean_counterpart": (
             "qou:QOU.MassEndomorphism.recurrence_invol_descent + "
             "AWDeformationPath.channel_ladders "
-            "(folio/quantum-observable-universe/mass-endomorphism/"
+            "(folio/meqou-geometry-and-mass/mass-endomorphism/"
             "binding-qbeta-complex-volume.lean)"
         ),
         "predecessor": "docs/audits/2026-06-30-complex-volume-bar-parity-binding-probe.md",
@@ -343,7 +343,7 @@ def main() -> int:
         "precision": {"compute_dps": COMPUTE_DPS, "output_sig_digits": OUTPUT_DPS},
         "constants": {
             "q_0": s(q0), "q_inv": s(qi), "eta_0": s(eta0), "E0_MeV": s(E0),
-            "Q_beta_codata_MeV": str(float(Q_NEUTRON_MEV)),
+            "Q_beta_codata_MeV": str(Q_NEUTRON_MEV),
             "ref_2cosh_10eta0": s(2 * mp.cosh(10 * eta0)),
             "ref_2cosh_668eta0": s(2 * mp.cosh(mp.mpf("6.68") * eta0)),
         },

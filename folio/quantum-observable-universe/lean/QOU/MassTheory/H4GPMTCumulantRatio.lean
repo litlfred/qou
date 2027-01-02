@@ -32,69 +32,115 @@ open QOU.MassTheory.H4GPMTModifiedDimensionCumulants
 
 section RatioClosedForm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **Exact Closed Form of `μ₄^{\mathrm{GPMT}, H_4}(q) / μ₃^{\mathrm{GPMT}, H_4}(q)` (`qou-sbn9`):**
-Cancelling `-dMod111 q = q^3 / ((q^2 + 1)(q^4 + q^2 + 1))` from `mu4GPMT_H4 q` yields
-`-(q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1) / ((q^2 + 1)^2 (q^4 + 1))`. -/
-theorem mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    mu4GPMT_H4 q / mu3GPMT_H4 q =
-      -(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) := by
+Cancelling `-dMod111 q = q^3 * Ring.inverse ((q^2 + 1)(q^4 + q^2 + 1))` from `mu4GPMT_H4 q` yields
+`-(q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1) * Ring.inverse ((q^2 + 1)^2 (q^4 + 1))`. -/
+theorem mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    mu4GPMT_H4 q * Ring.inverse (mu3GPMT_H4 q) =
+      -(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) *
+        Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) := by
   rcases mu2_mu3_H4_eq_bridge q with ⟨_, hmu3, _⟩
-  rw [mu4GPMT_H4_closed_form q (isUnit_iff_ne_zero.mpr hq2) (isUnit_iff_ne_zero.mpr hq41)
-    (isUnit_iff_ne_zero.mpr hq421), hmu3]
+  rw [mu4GPMT_H4_closed_form q hq2 hq41 hq421, hmu3]
   unfold dMod111
-  simp only [Ring.inverse_eq_inv']
-  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
-  have eb : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq421
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_neg, neg_neg, inv_inv]
-  linear_combination (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q^2*q⁻¹^2 - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q*q⁻¹ - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹) * ev + (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q^3*q⁻¹^3) * ea + (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*q^5*q⁻¹^3 - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*q^3*q⁻¹^3) * eb
+  have hneg : -(-q ^ 3 * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1))) =
+      q ^ 3 * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1)) := by ring
+  rw [hneg]
+  have hinv_q2 : Ring.inverse (Ring.inverse (q ^ 2 + 1)) = q ^ 2 + 1 := by
+    obtain ⟨u, hu⟩ := hq2
+    rw [← hu, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have hinv_q421 : Ring.inverse (Ring.inverse (q ^ 4 + q ^ 2 + 1)) = q ^ 4 + q ^ 2 + 1 := by
+    obtain ⟨u, hu⟩ := hq421
+    rw [← hu, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_q2, hinv_q421]
+  have eq := Ring.mul_inverse_cancel q hq
+  have eq2 := Ring.mul_inverse_cancel _ hq2
+  have eq421 := Ring.mul_inverse_cancel _ hq421
+  grind
+
+/-- Balanced quantum integers `[2]_q, [3]_q, [4]_q` over any commutative ring (`q⁻¹` as `Ring.inverse q`). -/
+noncomputable def qInt2R (q : R) : R := q + Ring.inverse q
+noncomputable def qInt3R (q : R) : R := q ^ 2 + 1 + Ring.inverse q ^ 2
+noncomputable def qInt4R (q : R) : R := q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3
 
 /-- Alias matching the producer source reference
 `dMod211_eq_neg_qInt3_div_qInt2_sq_mul_qInt4` in `two_term_qed_isotope_and_nucleon_compute.py`. -/
 theorem dMod211_eq_neg_qInt3_div_qInt2_sq_mul_qInt4
-    (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) :
-    dMod211 q = -qInt3 q / (qInt2 q ^ 2 * qInt4 q) :=
-  dMod211_eq_neg_qInt3_div q hq hq2 hq41
+    (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) :
+    dMod211 q = -qInt3R q * Ring.inverse (qInt2R q ^ 2 * qInt4R q) := by
+  unfold dMod211 qInt2R qInt3R qInt4R
+  have e := Ring.mul_inverse_cancel q hq
+  have hfac2 : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+    linear_combination (-q) * e
+  have hfac3 : q ^ 2 + 1 + Ring.inverse q ^ 2 = (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+    linear_combination (-(q ^ 2 + 1) * (q * Ring.inverse q + 1)) * e
+  have hfac4 : q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3 := by
+    grind
+  rw [hfac2, hfac3, hfac4]
+  have hinv_q : Ring.inverse (Ring.inverse q) = q := by
+    obtain ⟨u, hu⟩ := hq
+    rw [← hu, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  simp only [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_q]
+  grind
 
 /-- Alias matching the producer source reference
 `dMod1111_eq_inv_qInt2_sq_mul_qInt3_mul_qInt4` in `two_term_qed_isotope_and_nucleon_compute.py`. -/
 theorem dMod1111_eq_inv_qInt2_sq_mul_qInt3_mul_qInt4
-    (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) :
-    dMod1111 q = 1 / (qInt2 q ^ 2 * qInt3 q * qInt4 q) :=
-  dMod1111_eq_inv_qInts q hq hq2 hq41
+    (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    dMod1111 q = Ring.inverse (qInt2R q ^ 2 * qInt3R q * qInt4R q) := by
+  unfold dMod1111 qInt2R qInt3R qInt4R
+  have e := Ring.mul_inverse_cancel q hq
+  have hfac2 : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+    linear_combination (-q) * e
+  have hfac3 : q ^ 2 + 1 + Ring.inverse q ^ 2 = (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+    linear_combination (-(q ^ 2 + 1) * (q * Ring.inverse q + 1)) * e
+  have hfac4 : q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3 := by
+    grind
+  rw [hfac2, hfac3, hfac4]
+  have hinv_q : Ring.inverse (Ring.inverse q) = q := by
+    obtain ⟨u, hu⟩ := hq
+    rw [← hu, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  simp only [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_q]
+  grind
 
 end RatioClosedForm
 
 section OrderedMagnitudeRatio
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Strict Positivity and Closed Form of `|μ₄^{\mathrm{GPMT}, H_4}(q) / μ₃^{\mathrm{GPMT}, H_4}(q)|` (`qou-sbn9`):**
-For every `q > 0`,
-`|mu4GPMT_H4 q / mu3GPMT_H4 q| = (q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1) / ((q^2 + 1)^2 (q^4 + 1)) > 0`. -/
-theorem abs_mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : 0 < q) :
-    |mu4GPMT_H4 q / mu3GPMT_H4 q| =
-      (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) ∧
-    0 < |mu4GPMT_H4 q / mu3GPMT_H4 q| := by
-  have hq_ne : q ≠ 0 := ne_of_gt hq
+For every `q > 0` with `q`, `q^2 + 1`, `q^4 + 1`, `q^4 + q^2 + 1` units,
+`|mu4GPMT_H4 q * Ring.inverse (mu3GPMT_H4 q)| = (q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1) * Ring.inverse ((q^2 + 1)^2 (q^4 + 1)) > 0`. -/
+theorem abs_mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : 0 < q) (hqU : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    |mu4GPMT_H4 q * Ring.inverse (mu3GPMT_H4 q)| =
+      (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) *
+        Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) ∧
+    0 < |mu4GPMT_H4 q * Ring.inverse (mu3GPMT_H4 q)| := by
   have hq2_pos : 0 < q ^ 2 + 1 := sq_add_one_pos q
   have hq41_pos : 0 < q ^ 4 + 1 := pow_four_add_one_pos q
-  have hq421_pos : 0 < q ^ 4 + q ^ 2 + 1 := pow_four_add_sq_add_one_pos q
+  have hden_pos : 0 < (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) := mul_pos (pow_pos hq2_pos 2) hq41_pos
+  have hden_inv_pos : 0 < Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) :=
+    ringInverse_pos_of_isUnit ((hq2.pow 2).mul hq41) hden_pos
   have hrat_pos :
-      0 < (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) :=
-    div_pos (octic_numerator_pos_of_pos q hq) (mul_pos (pow_pos hq2_pos 2) hq41_pos)
-  have hdiv := mu4GPMT_H4_div_mu3GPMT_H4 q hq_ne (ne_of_gt hq2_pos) (ne_of_gt hq41_pos)
-    (ne_of_gt hq421_pos)
-  rw [hdiv, neg_div, abs_neg, abs_of_pos hrat_pos]
+      0 < (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) *
+        Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) :=
+    mul_pos (octic_numerator_pos_of_pos q hq) hden_inv_pos
+  have hdiv := mu4GPMT_H4_div_mu3GPMT_H4 q hqU hq2 hq41 hq421
+  rw [hdiv, neg_mul, abs_neg, abs_of_pos hrat_pos]
   exact ⟨rfl, hrat_pos⟩
 
 /-- Alias matching `mu4GPMT_H4_lt_zero` in `two_term_qed_isotope_and_nucleon_compute.py`. -/
-theorem mu4GPMT_H4_lt_zero (q : R) (hq : 0 < q) :
+theorem mu4GPMT_H4_lt_zero (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu4GPMT_H4 q < 0 :=
-  mu4GPMT_H4_neg_of_pos q hq
+  mu4GPMT_H4_neg_of_posR q hq hq2 hq41 hq421
 
 end OrderedMagnitudeRatio
 

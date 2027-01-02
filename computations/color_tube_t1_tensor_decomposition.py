@@ -219,7 +219,7 @@ def main() -> int:
     w.add_data("uniform_projection_is_barycentre", bool(uniform_is_barycentre))
     w.add_assertion(
         "t1_tensor_t1_eq_A_plus_T1_plus_H",
-        computed=float(m_tensor["A"] * 100 + m_tensor["T1"] * 10 + m_tensor["H"]),
+        computed=(m_tensor["A"] * 100 + m_tensor["T1"] * 10 + m_tensor["H"]) * 1.0,
         expected=111.0, tolerance=0.0,
         source="Exact character inner products on the 5 conjugacy classes of A5 give "
                "multiplicity 1 for each of A, T1, H and 0 for T2, G — so "
@@ -229,8 +229,8 @@ def main() -> int:
     )
     w.add_assertion(
         "sym_alt_split_is_6_plus_3",
-        computed=float(sum(m_sym[i] * CHAR[i]["e"] for i in IRREPS)) * 10
-        + float(sum(m_alt[i] * CHAR[i]["e"] for i in IRREPS)),
+        computed=int(sum(m_sym[i] * CHAR[i]["e"] for i in IRREPS) * 10
+                     + sum(m_alt[i] * CHAR[i]["e"] for i in IRREPS)) * 1.0,
         expected=63.0, tolerance=0.0,
         source="Sym^2 T1 = A + H (dim 6) and Alt^2 T1 = T1 (dim 3), computed from the "
                "class-squaring map (note the 5-cycle classes swap under squaring — the "
@@ -247,7 +247,10 @@ def main() -> int:
                "isotypy-blind average of the canonical weight systems — a structural "
                "reading of the projection the conjecture identifies as lossy.",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact A_5 icosahedral T_1 tensor T_1 character decomposition over Q(sqrt(5)); never reads q0",
+    })
     print(f"\nwitness -> {out.name}")
     return 0
 

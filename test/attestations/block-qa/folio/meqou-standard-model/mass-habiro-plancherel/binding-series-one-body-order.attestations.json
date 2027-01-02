@@ -1,0 +1,173 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/binding-series-one-body-order",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/binding-series-one-body-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "126d64c9082b",
+          "ts": "077ea604ca71"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: field, q non-zero, no positive power equal to 1, finite-dimensional space, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (coprime fraction, Q(0) non-zero), denominator_const and at_most_one_coeff. The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:40:31.000Z",
+        "reviewed_sha": "cb09da4322bac483d8c36ac1937219e25e1cfd7f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "126d64c9082b",
+          "ts": "a4fbde3a52ef"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: field, q non-zero, no positive power equal to 1, finite-dimensional space, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:41:05.000Z",
+        "reviewed_sha": "d8e59da21e7806ae125a07352d6353c544ce8010",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "31b02141a2e0",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: integral domain, q non-zero, no positive power equal to 1, finitely generated module, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:50:49.000Z",
+        "reviewed_sha": "1ac6ba21d8f3a52577acc610b37d2e3e51937095",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1e8cfc2720f6",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: integral domain, q non-zero, no positive power equal to 1, finitely generated module, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:59:17.000Z",
+        "reviewed_sha": "3eee86d9076fa7a60632e008901ba831579b620a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "b07682d3537a",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QCalculus.PolynomialKernel.periods_monomial over [CommRing K] [IsDomain K] with q != 0 not a root of unity: finite-rank operator periods B_n = m phi(M^n v_0) satisfying G(qx) = R(x) G(x) for R in K[x] have at most one non-zero term; q-Pochhammer counterexample stated over Frac(K).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "126d64c9082b",
+          "ts": "077ea604ca71"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: field, q non-zero, no positive power equal to 1, finite-dimensional space, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (coprime fraction, Q(0) non-zero), denominator_const and at_most_one_coeff. The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:40:31.000Z",
+        "reviewed_sha": "cb09da4322bac483d8c36ac1937219e25e1cfd7f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "126d64c9082b",
+          "ts": "a4fbde3a52ef"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: field, q non-zero, no positive power equal to 1, finite-dimensional space, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:41:05.000Z",
+        "reviewed_sha": "d8e59da21e7806ae125a07352d6353c544ce8010",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "31b02141a2e0",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: integral domain, q non-zero, no positive power equal to 1, finitely generated module, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:50:49.000Z",
+        "reviewed_sha": "1ac6ba21d8f3a52577acc610b37d2e3e51937095",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1e8cfc2720f6",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. periods_monomial has the same hypotheses: integral domain, q non-zero, no positive power equal to 1, finitely generated module, B n = m phi(M^n v0) for n >= N, rescaled generating series equal to a polynomial times the series; conclusion: two non-zero terms have the same index. The narrative follows const_rel_monomial (rationality), rational_solution_monomial (degree comparison gives constant R, then q^n B_n = r B_n). The example B_n = 1/((1-q)...(1-q^n)) with R = 1-x satisfies (1-q^n)B_n = B_{n-1}, which is G(x)-G(qx) = xG(x). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T14:59:17.000Z",
+        "reviewed_sha": "3eee86d9076fa7a60632e008901ba831579b620a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "b07682d3537a",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of QCalculus/PolynomialKernelMonomial.lean :: periods_monomial over any integral domain K: substantive proof combining rational generating-function recurrence const_rel_monomial and degree-comparison rational_solution_monomial.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T09:48:37.535249+00:00",
+  "commitSha": "f83032901a1000a9c091382790c9e40e5e13fb30",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Root5KKDispersionAndFaddeevDilogAttackBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "dual_engine_flint_mpmath_128dps_parity",
+      "computed": "2.59918e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "44 quantities dual-engine parity (worst: E_H_LO_Bethe_MHz)"
+    },
+    {
+      "name": "attack5A_two_branch_K_lit_sum_exact",
+      "computed": "0e-128",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "kk_real_state_cutoff_invariance_and_a50_closure (I1_const + I2_const = K_lit)"
+    },
+    {
+      "name": "attack5A_A50_SE_from_K_lit_exact",
+      "computed": "0e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "kk_real_state_cutoff_invariance_and_a50_closure (A50_SE = 16pi/3 - 8 K_lit)"
+    },
+    {
+      "name": "attack5A_A50_SE_plus_VP_exact",
+      "computed": "0e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "kk_real_state_cutoff_invariance_and_a50_closure (96(A50_SE + A50_VP) = (427 - 192 ln 2)pi)"
+    },
+    {
+      "name": "attack5A_TRK_discrete_oscillator_sum_below_unity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "trk_sum_rule_and_bethe_log_jensen_strangulation (2S -> 3P..24P sum < 1, continuum > 0)"
+    },
+    {
+      "name": "attack5A_bethe_log_2S_2P_sign_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "trk_sum_rule_and_bethe_log_jensen_strangulation (ln k0(2P) < 0 < ln k0(2S))"
+    },
+    {
+      "name": "attack5A_LO_Bethe_matches_upstream_witness",
+      "computed": "3.98705e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-check against bound-state-qed-positronium-lamb-bridge.witness.json"
+    },
+    {
+      "name": "attack5B_five_rung_pade_harmonic_ladder_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "kashaev_pade_harmonic_and_bernoulli_strangulation_envelope (hbar_q < Pade[1/1] < ln q < (q-1)/sqrt(q) < q-1 < h_A)"
+    },
+    {
+      "name": "attack5B_kashaev_action_two_sided_strangulation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "kashaev_pade_harmonic_and_bernoulli_strangulation_envelope (action ladder)"
+    },
+    {
+      "name": "attack5B_faddeev_self_dual_Q_b_above_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "faddeev_dilog_self_duality_and_jacobian_series (b0 + b0^{-1} > 2)"
+    },
+    {
+      "name": "attack5B_jacobian_squared_vanishing_x3_accuracy",
+      "computed": "4.93647e-7",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-6",
+      "source": "faddeev_dilog_self_duality_and_jacobian_series ((hbar_q/lam)^2 = 1 - hbar_q + hbar_q^2/12 + O(hbar_q^4))"
+    },
+    {
+      "name": "attack5B_jacobian_squared_order6_accuracy",
+      "computed": "3.57134e-10",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-9",
+      "source": "Exact Gregory/Cauchy O(hbar_q^6) asymptotic bridge for (hbar_q/ln q)^2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 62,
+  "computation": "root5-kk-dispersion-and-faddeev-dilog-attack",
+  "scriptFile": "root5_kk_dispersion_and_faddeev_dilog_attack_probe.py",
+  "scriptHash": "e6814616cd97",
+  "scriptCommitSha": "f83032901a1000a9c091382790c9e40e5e13fb30",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/root5_kk_dispersion_and_faddeev_dilog_attack_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/root5_kk_dispersion_and_faddeev_dilog_attack_probe.py"
+  },
+  "description": "128-dps internal (100-dps output) dual-engine FLINT+mpmath+SymPy certification of Root 5 Direct Mathematical Attack (Attacks 5A + 5B): Kramers-Kronig real-state dispersion (K = K_lit), TRK/Bethe-log strangulation, Faddeev quantum dilogarithm self-duality, and Kashaev Pade-Bernoulli strangulation envelope.",
+  "data": {
+    "protocol": {
+      "mission": "Wave-2 Five-Root Attack — Root 5 Direct Mathematical Attack (Attacks 5A + 5B)",
+      "lean_module": "QOU.StandardModel.Root5KKDispersionAndFaddeevDilogAttackBridge",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "work_dps": 128,
+      "output_dps": 100,
+      "dual_engine_quantities": 44,
+      "dual_engine_max_rel_diff": "2.59918e-121",
+      "dual_engine_worst_quantity": "E_H_LO_Bethe_MHz"
+    },
+    "sympy_exact_stage_t2_defects": {
+      "kk_two_branch_cutoff_invariance": 0,
+      "a50_se_from_k_lit": 0,
+      "a50_total_se_plus_vp": 0,
+      "jacobian_first_order_O_x4": 0,
+      "jacobian_squared_vanishing_x3": 0,
+      "bernoulli_lam_lt_q_minus_1": 0,
+      "bernoulli_implies_pade_lower": 0,
+      "bernoulli_implies_geom_mean_upper": 0,
+      "gregory_squared_o_x6_exact": 0
+    },
+    "attack5A_kk_dispersion_and_lamb_shift_100dps": {
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374890967767950659918",
+      "I1_const_7pi_over_24": "0.9162978572970230278849376534565216745575077414844058644510255060897797851668109579331768240581174782",
+      "I2_const_64ln2_minus_43_pi_over_256": "0.01670713154323994960215009377417448675465262754103426771456358880937360030079882886927951583348203000",
+      "K_lit_exact": "0.9330049888402629774870877472306961613121603690254401321655890948991533854676097868024563398915995082",
+      "A50_SE_lit_exact": "9.291120908423460118570729399645112758554287177797043321208325066448460416452236364929868349358494964",
+      "A50_VP_exact": "0.3272492347489367956731920190916148837705384791015735230182233950320642089881467706904202943064705279",
+      "A50_total_exact": "9.618370143172396914243921418736727642324825656898616844226548461480524625440383135620288643664965492",
+      "TRK_2S_discrete_oscillator_sum_3_to_24": "0.260279824378903185052520830287",
+      "TRK_2S_continuum_plus_tail_weight": "0.739720175621096814947479169713",
+      "TRK_2S_discrete_weighted_energy_Ry": "0.0403647123104686585176243784433",
+      "E_H_LO_Bethe_MHz": "1050.55914543429190876927826824",
+      "E_H_A50_SE_MHz": "6.88628862005315186294702691267",
+      "E_H_A50_VP_MHz": "0.242546911549673375071169987871",
+      "E_H_derived_chain_MHz": "1057.68798096589473400729646514",
+      "E_H_derived_chain_resid_vs_exp_MHz": "-0.1570190341",
+      "r_p_CloudyBag_mid_fm": "0.841433323607679457356608524527"
+    },
+    "attack5B_faddeev_dilog_and_kashaev_strangulation_100dps": {
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137138257183674609",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704127844871313927",
+      "sqrt_q0": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656210097957321983",
+      "Vol_4_1_exact": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044272940708456513390",
+      "five_rung_ladder": {
+        "rung1_hbar_q": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122958721551286860730",
+        "rung2_pade_11_lower": "0.1042461602695230823398440395829261115620078587126759650828532264725368590655961465945530985752915703",
+        "exact_lambda_ln_q0": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061220816087496488",
+        "rung3_geom_mean_upper": "0.1043880582591816378331171593498066026336608612502418764560106353271153304806388208995723283711716780",
+        "rung4_q0_minus_1": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371382571836746087",
+        "rung5_h_A": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667254726965432160",
+        "pade_11_bracket_rel_width": "0.00135994834255"
+      },
+      "kashaev_action_ladder": {
+        "Vol_over_qm1_sq": "167.824288382681840099931475763",
+        "Vol_over_geom_hi_sq": "186.281365770268211569749328532",
+        "Vol_over_lam_sq": "186.4504306639774384771169455307681471978979736639755352556880869635939053505123858494975575344328869",
+        "Vol_over_pade_lo_sq": "186.788836573473038382259929809",
+        "Vol_over_hbar_q_sq": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748543609149429298616",
+        "action_pade_bracket_rel_width": "0.00272174647920"
+      },
+      "gregory_bernoulli_jacobian_bridge": {
+        "hbar_q_over_lam_exact": "0.9495977767916829527573679159794211542162492829896938556288920515030700861093566967819268707132933406",
+        "hbar_q_over_lam_poly3": "0.949600513786655488934829726564",
+        "hbar_q_over_lam_sq_exact": "0.9017359376877069190977811789422512191411650657745623308130245357864605380232911281585276443253049307",
+        "hbar_q_over_lam_sq_poly2_no_x3": "0.901736382826931081645036970579",
+        "hbar_q_over_lam_sq_poly4": "0.901735981255473256636720762192",
+        "hbar_q_over_lam_sq_poly6": "0.901735938009747931747936089523",
+        "rel_err_poly2_no_x3": "4.936469820e-7",
+        "rel_err_poly4": "4.831543750e-8",
+        "rel_err_poly6": "3.571344993e-10",
+        "exact_shift_lam_vs_hbar_pct": "-9.82640623123"
+      },
+      "faddeev_modular_duality": {
+        "b0_sqrt_lam_over_pi": "0.1822434712390021136592284019395404756621292611394500996481162951234489706737209514706415238347265164",
+        "b0_inv": "5.487165017223338348766665645037805151403291022492361059107324641492796918208070129243365054986413453",
+        "Q_b0_self_dual_sum": "5.669408488462340462425894046977345627065420283631811158755440936616245888881791080714006578821139969",
+        "c_b0_central_charge_param": "2.834704244231170231212947023488672813532710141815905579377720468308122944440895540357003289410569985"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "External experimental and literature comparison benchmarks only; never fitted or used as model selections.",
+      "H_2S12_2P12_Lamb_shift_CODATA2022_LundeenPipkin1981": {
+        "exp_MHz": "1057.845",
+        "exp_unc_MHz": "0.009",
+        "QOU_derived_chain_LO_plus_A50_MHz": "1057.68798097",
+        "QOU_derived_chain_residual_MHz": "-0.15701903",
+        "QOU_all_orders_upstream_MHz": "1057.83811500",
+        "QOU_all_orders_residual_MHz": "-0.0068850000",
+        "QOU_all_orders_pull_sigma": "-0.765000"
+      },
+      "Drake_Swainson_1990_Bethe_logarithms": {
+        "ln_k0_2S": "2.811769893120563",
+        "ln_k0_2P": "-0.030016708630213",
+        "ln_k0_2S_over_k0_2P": "2.841786601750776",
+        "k0_2S_over_k0_2P": "17.14637192639356"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads proton-pinned q_0 through q_at(128) (qou_substrate / q_parameter)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

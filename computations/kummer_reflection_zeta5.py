@@ -139,7 +139,7 @@ def main() -> None:
         },
         "closed_vs_direct_residual": str(CLOSED_VS_DIRECT_RESIDUAL),
         "closed_vs_direct_below_1e_40":
-            float(CLOSED_VS_DIRECT_RESIDUAL) < 1e-40,
+            bool(CLOSED_VS_DIRECT_RESIDUAL < RESID_TOL),
         "kummer_formula_check": {
             "log_neg_zeta5_principal_str": str(LOG_NEG_ZETA5),
             "lhs_str": str(LHS_KUMMER),
@@ -205,7 +205,10 @@ def main() -> None:
             "mpmath evaluation (two independent routes)"
         ),
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Kummer trilogarithm reflection identity Im Li_3(zeta_5) = 4*pi^3/125; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

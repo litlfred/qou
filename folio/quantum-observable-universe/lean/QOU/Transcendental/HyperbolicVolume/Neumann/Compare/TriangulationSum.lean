@@ -73,7 +73,11 @@ theorem VertexLabels.sum_tiles [Countable Γ] {D : Set (Fin 3 → ℝ)} (hD : Is
       · exact congrArg Sum.inl ((hq _).trans (by rw [hF]; rfl))
       · exact congrArg Sum.inl (hq _)
     · rw [l3, hE, hF]; rfl
-  simp only [hx, smul_add, Finset.sum_add_distrib] at key
+  simp only [hx] at key
+  replace key := (Finset.sum_congr rfl fun (x : TetFlag n) _ => smul_add (sgn x)
+    (cls (-wint κ (lift ∘ R x.1 ∘ ![v (x.2 0), e s(x.2 0, x.2 1), f (x.2 3), o])))
+    (rogQuad (labelP (L.x x.1)) (L.c x.1) (v (x.2 0)) (e s(x.2 0, x.2 1)) (f (x.2 3)) o)).symm.trans key
+  rw [Finset.sum_add_distrib] at key
   have e1 : ∑ x : TetFlag n, sgn x • cls (-wint κ (lift ∘ R x.1 ∘ ![v (x.2 0), e s(x.2 0, x.2 1), f (x.2 3), o])) =
       -∑ i, cls (wint κ (lift ∘ fun a => .inr (pt (Y.v i a)))) := by
     rw [Fintype.sum_prod_type, ← map_sum]

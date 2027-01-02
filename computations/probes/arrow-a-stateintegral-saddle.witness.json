@@ -1,11 +1,11 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:08:21.692131+00:00",
-  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T23:00:36.426494+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "scriptFile": "computations/probes/arrow_a_stateintegral_saddle.py",
-  "scriptHash": "1728dfd31d70",
-  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "scriptHash": "0c72e3a46ef5",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "description": "W1 arrow (A): the index\u2194tr_M volume-route resummation is the state-integral saddle (Bloch-Wigner dilog at the shapes), not the index q-series (two series routes ruled out). Audit-only; no fit.",
   "auditOnly": true,
   "parameters": {

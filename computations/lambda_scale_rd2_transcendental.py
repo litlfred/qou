@@ -110,18 +110,20 @@ def main() -> int:
         "1 + Bloch_Wigner(i)/G": 1 + bloch_wigner(mp.mpc(0, 1))/G,
     }
     print("Testing transcendental candidates for Σ_geom h² coefficient:")
+    from decimal import Decimal as _Dec
+    _df = lambda x: _Dec(mp.nstr(mp.mpf(x), 18))
     matches = []
     for name, val in candidates.items():
-        diff = float(val - sigma_implied_h2)
-        rel_diff = float(abs(val - sigma_implied_h2) / sigma_implied_h2)
+        diff = _df(val - sigma_implied_h2)
+        rel_diff = float(abs(val - sigma_implied_h2) / sigma_implied_h2)  # float64-ok: frozen witness JSON float field
         marker = " *MATCH*" if rel_diff < 1e-4 else ""
-        print(f"  {name:35s} = {float(val):+.8f}  (Δ = {diff:+.2e}{marker})")
+        print(f"  {name:35s} = {_df(val):+.8f}  (Δ = {diff:+.2e}{marker})")
         if rel_diff < 1e-3:
-            matches.append((name, float(val), rel_diff))
+            matches.append((name, float(val), rel_diff))  # float64-ok: frozen witness JSON float field
 
     w.add_data("Sigma_geom_h2_implied", mp.nstr(sigma_implied_h2, 25))
     w.add_data("Sigma_geom_h2_candidates", {
-        name: {"value": float(val), "rel_diff": float(abs(val - sigma_implied_h2)/sigma_implied_h2)}
+        name: {"value": float(val), "rel_diff": float(abs(val - sigma_implied_h2)/sigma_implied_h2)}  # float64-ok: frozen witness JSON float field
         for name, val in candidates.items()
     })
     w.add_data("close_matches_below_1ppm", matches[:5])
@@ -158,7 +160,11 @@ def main() -> int:
     except Exception as e:
         print(f"  PSLQ error: {e}")
 
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates implied Sigma_geom h^2 coefficient for lambda_scale at proton-pinned Q_MP",
+        "q0Value": mp.nstr(Q, 50),
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 

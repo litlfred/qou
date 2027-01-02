@@ -209,23 +209,23 @@ section Ribbon
 variable [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C]
 
 /-- `n` exchanges of two strands of the same object. -/
-def exchanges (X : C) (n : ℤ) : Aut (X ⊗ X) := (show Aut (X ⊗ X) from β_ X X) ^ n
+def exchanges (X : C) (n : ℤ) : Aut (X ⊗ X) := Aut.of (β_ X X) ^ n
 
 omit [RightRigidCategory C] [RibbonCategory C] in
 /-- `2n` exchanges are `n` meetings. -/
 theorem exchange_zpow (n : ℤ) (X : C) :
-    (show Aut (X ⊗ X) from β_ X X) ^ (2 * n) = meetingAut X X ^ n := by
-  have h : (show Aut (X ⊗ X) from β_ X X) ^ (2 : ℤ) = meetingAut X X := zpow_two _
+    Aut.of (β_ X X) ^ (2 * n) = meetingAut X X ^ n := by
+  have h : Aut.of (β_ X X) ^ (2 : ℤ) = meetingAut X X := zpow_two _
   rw [zpow_mul, h]
 
 omit [RightRigidCategory C] [RibbonCategory C] in
 /-- An odd number of exchanges carries a process on the second strand to the first. -/
 theorem exchanges_odd_right (n : ℤ) {X : C} (f : X ⟶ X) :
-    (exchanges X (2 * n + 1)).hom ≫ X ◁ f = f ▷ X ≫ (exchanges X (2 * n + 1)).hom := by
+    (exchanges X (2 * n + 1)).asIso.hom ≫ X ◁ f = f ▷ X ≫ (exchanges X (2 * n + 1)).asIso.hom := by
   have hm := meetings_naturality n f (𝟙 X)
-  have h : exchanges X (2 * n + 1) = (show Aut (X ⊗ X) from β_ X X) * meetingAut X X ^ n := by
+  have h : exchanges X (2 * n + 1) = Aut.of (β_ X X) * meetingAut X X ^ n := by
     rw [exchanges, add_comm, zpow_add, zpow_one, exchange_zpow]
-  have h' : (exchanges X (2 * n + 1)).hom = (meetingAut X X ^ n).hom ≫ (β_ X X).hom := by
+  have h' : (exchanges X (2 * n + 1)).asIso.hom = (meetingAut X X ^ n).asIso.hom ≫ (β_ X X).hom := by
     rw [h]; rfl
   rw [tensorHom_id] at hm
   rw [h', Category.assoc, ← braiding_naturality_left, ← Category.assoc, hm, Category.assoc]
@@ -233,17 +233,17 @@ theorem exchanges_odd_right (n : ℤ) {X : C} (f : X ⟶ X) :
 omit [RightRigidCategory C] [RibbonCategory C] in
 /-- An odd number of exchanges carries a process on the first strand to the second. -/
 theorem exchanges_odd_left (n : ℤ) {X : C} (f : X ⟶ X) :
-    (exchanges X (2 * n + 1)).hom ≫ f ▷ X = X ◁ f ≫ (exchanges X (2 * n + 1)).hom := by
+    (exchanges X (2 * n + 1)).asIso.hom ≫ f ▷ X = X ◁ f ≫ (exchanges X (2 * n + 1)).asIso.hom := by
   have hm := meetings_naturality n (𝟙 X) f
-  have h : exchanges X (2 * n + 1) = (show Aut (X ⊗ X) from β_ X X) * meetingAut X X ^ n := by
+  have h : exchanges X (2 * n + 1) = Aut.of (β_ X X) * meetingAut X X ^ n := by
     rw [exchanges, add_comm, zpow_add, zpow_one, exchange_zpow]
-  have h' : (exchanges X (2 * n + 1)).hom = (meetingAut X X ^ n).hom ≫ (β_ X X).hom := by
+  have h' : (exchanges X (2 * n + 1)).asIso.hom = (meetingAut X X ^ n).asIso.hom ≫ (β_ X X).hom := by
     rw [h]; rfl
   rw [id_tensorHom] at hm
   rw [h', Category.assoc, ← braiding_naturality_right, ← Category.assoc, hm, Category.assoc]
 
 /-- The central factor of an odd number of exchanges. -/
-noncomputable def oddFactor (X : C) (n : ℤ) : X ⟶ X := ptrR (exchanges X (2 * n + 1)).hom
+noncomputable def oddFactor (X : C) (n : ℤ) : X ⟶ X := ptrR (exchanges X (2 * n + 1)).asIso.hom
 
 /-- The factor of one exchange is the twist. -/
 theorem oddFactor_zero (X : C) : oddFactor X 0 = twist X := by
@@ -256,7 +256,7 @@ theorem oddFactor_central (n : ℤ) {X : C} (f : X ⟶ X) : oddFactor X n ≫ f 
 
 /-- **Odd exchanges multiply the two processes**, up to a central factor. -/
 theorem along_odd (n : ℤ) {X : C} (P Q : X ⟶ X) :
-    along (exchanges X (2 * n + 1)).hom P Q = (Q ≫ P) ≫ oddFactor X n := by
+    along (exchanges X (2 * n + 1)).asIso.hom P Q = (Q ≫ P) ≫ oddFactor X n := by
   rw [along, tensorHom_def', ← Category.assoc, exchanges_odd_right,
     ptrR_comp_whiskerRight, ptrR_whiskerRight_comp, ← oddFactor, Category.assoc,
     oddFactor_central, Category.assoc]
@@ -264,20 +264,20 @@ theorem along_odd (n : ℤ) {X : C} (P Q : X ⟶ X) :
 /-- **Even exchanges do not multiply them**: the second process enters only through a factor
 that commutes with everything and depends only on its conjugacy class. -/
 theorem along_even (n : ℤ) {X : C} (P Q : X ⟶ X) :
-    along (exchanges X (2 * n)).hom P Q = P ≫ along (exchanges X (2 * n)).hom (𝟙 X) Q ∧
-    (∀ f : X ⟶ X, along (exchanges X (2 * n)).hom (𝟙 X) Q ≫ f
-      = f ≫ along (exchanges X (2 * n)).hom (𝟙 X) Q) ∧
-    (∀ e : X ≅ X, along (exchanges X (2 * n)).hom (𝟙 X) (e.hom ≫ Q ≫ e.inv)
-      = along (exchanges X (2 * n)).hom (𝟙 X) Q) := by
+    along (exchanges X (2 * n)).asIso.hom P Q = P ≫ along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q ∧
+    (∀ f : X ⟶ X, along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q ≫ f
+      = f ≫ along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q) ∧
+    (∀ e : X ≅ X, along (exchanges X (2 * n)).asIso.hom (𝟙 X) (e.hom ≫ Q ≫ e.inv)
+      = along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q) := by
   have hE : exchanges X (2 * n) = meetingAut X X ^ n := exchange_zpow n X
-  have key : ∀ f : X ⟶ X, f ▷ X ≫ (exchanges X (2 * n)).hom
-      = (exchanges X (2 * n)).hom ≫ f ▷ X := by
+  have key : ∀ f : X ⟶ X, f ▷ X ≫ (exchanges X (2 * n)).asIso.hom
+      = (exchanges X (2 * n)).asIso.hom ≫ f ▷ X := by
     intro f
     have hm := meetings_naturality n f (𝟙 X)
     rw [tensorHom_id] at hm
     rw [hE]; exact hm.symm
-  have key' : ∀ f : X ⟶ X, X ◁ f ≫ (exchanges X (2 * n)).hom
-      = (exchanges X (2 * n)).hom ≫ X ◁ f := by
+  have key' : ∀ f : X ⟶ X, X ◁ f ≫ (exchanges X (2 * n)).asIso.hom
+      = (exchanges X (2 * n)).asIso.hom ≫ X ◁ f := by
     intro f
     have hm := meetings_naturality n (𝟙 X) f
     rw [id_tensorHom] at hm
@@ -308,13 +308,13 @@ theorem absorb {X : C} (P Q S : X ⟶ X) :
 theorem exchange_statement {X : C} (P Q : X ⟶ X) :
     (along (β_ X X).hom P Q = Q ≫ twist X ≫ P ∧
       name Xᘁ (along (β_ X X).hom P Q) = pairOf Xᘁ P Q ≫ twist X ▷ Xᘁ) ∧
-    (∀ n : ℤ, along (exchanges X (2 * n + 1)).hom P Q = (Q ≫ P) ≫ oddFactor X n ∧
+    (∀ n : ℤ, along (exchanges X (2 * n + 1)).asIso.hom P Q = (Q ≫ P) ≫ oddFactor X n ∧
       ∀ f : X ⟶ X, oddFactor X n ≫ f = f ≫ oddFactor X n) ∧
-    (∀ n : ℤ, along (exchanges X (2 * n)).hom P Q = P ≫ along (exchanges X (2 * n)).hom (𝟙 X) Q ∧
-      (∀ f : X ⟶ X, along (exchanges X (2 * n)).hom (𝟙 X) Q ≫ f
-        = f ≫ along (exchanges X (2 * n)).hom (𝟙 X) Q) ∧
-      (∀ e : X ≅ X, along (exchanges X (2 * n)).hom (𝟙 X) (e.hom ≫ Q ≫ e.inv)
-        = along (exchanges X (2 * n)).hom (𝟙 X) Q)) :=
+    (∀ n : ℤ, along (exchanges X (2 * n)).asIso.hom P Q = P ≫ along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q ∧
+      (∀ f : X ⟶ X, along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q ≫ f
+        = f ≫ along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q) ∧
+      (∀ e : X ≅ X, along (exchanges X (2 * n)).asIso.hom (𝟙 X) (e.hom ≫ Q ≫ e.inv)
+        = along (exchanges X (2 * n)).asIso.hom (𝟙 X) Q)) :=
   ⟨⟨along_exchange P Q, pair_along_exchange P Q⟩,
     fun n => ⟨along_odd n P Q, oddFactor_central n⟩, fun n => along_even n P Q⟩
 

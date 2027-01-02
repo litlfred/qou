@@ -50,7 +50,11 @@ Audit: docs/audits/2026-07-13-w12-w13-resolution.md.
 """
 from __future__ import annotations
 
-import math
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 import sys
 from pathlib import Path
 
@@ -93,7 +97,7 @@ def hooks(lam):
 
 def f_lambda(lam):
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     for h in hooks(lam):
         num //= h
     return num
@@ -156,7 +160,7 @@ def exact_checks():
         okQ1 &= q1
         q2 = sp.expand(C_closed - C_closed.subs(q, 1 / q)) == 0
         okQ2 &= q2
-        q3 = (C_closed.subs(q, 1) == math.factorial(n))
+        q3 = (C_closed.subs(q, 1) == _factorial(n))
         okQ3 &= q3
         # (Q4) first moment Σ (f^λ)² content(λ) = 0 (the bar-even O((q-1)^2) rigidity)
         moment = sum(f_lambda(l) ** 2 * content(l) for l in partitions(n))
@@ -192,7 +196,7 @@ def growth_compare():
         r_all = mp.log(ca) / (n * (n - 1) / 2)
         r_inv = mp.log(ci) / (n * (n - 1) / 2)
         rows.append((n, r_all, r_inv))
-        fact_ok = "✓" if math.factorial(n) > 0 else "?"
+        fact_ok = "✓" if _factorial(n) > 0 else "?"
         print(f"  {n:>3} {fact_ok + ' n!':>16} {'I=' + str(Ivals[n])[:8]:>14} "
               f"{mp.nstr(r_all, 6):>15} {mp.nstr(r_inv, 6):>10} "
               f"{mp.nstr(r_all/lnq0, 5):>12}")
@@ -256,7 +260,13 @@ def main() -> int:
                     "palindromic, C(1)=n!, first moment 0); same anti-invariant "
                     "involution as the involution object, so the Δ_ω bar-even rigidity "
                     "is weight-independent. Both q-Gevrey, → ln q_0."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": (
+                "evaluates Plancherel content-weighted partition sums at canonical "
+                "proton pin q_parameter.q_str"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

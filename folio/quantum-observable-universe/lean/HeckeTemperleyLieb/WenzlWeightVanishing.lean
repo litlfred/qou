@@ -50,12 +50,13 @@ vanishing set for `n = 1 … 8`; and PR #5207's coranks `1, 10, 78, 588`.
 
 ## Base ring
 
-Generic `[Field R]` throughout — no ordering, no `ℝ`, no archimedean
+Generic `[CommRing R]` throughout (with explicit `IsUnit` hypotheses) — no ordering, no `ℝ`, no archimedean
 construct (AGENTS.md §7c). The only hypothesis on `Q` is that it is not a
 root of unity, which is exactly the genericity under which the Hecke algebra
 is semisimple and the weights are defined.
 -/
 import Mathlib.Combinatorics.Young.YoungDiagram
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -80,6 +81,7 @@ open Finset
 0-indexed, matching `YoungDiagram`). Contents in the first column are
 `0, −1, −2, …`, so a cell of content `−r` exists exactly when the diagram has
 more than `r` rows — the fact the whole file turns on. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (x : ℕ × ℕ) : ℤ := (x.2 : ℤ) - (x.1 : ℤ)
 
 /-- The **hook length** `h(i, j) = arm + leg + 1` of a cell of `μ`. Matches
@@ -298,22 +300,23 @@ theorem inv_two_bracket_not_wenzl_level_two {Q z : R}
   rcases mul_eq_zero.mp hfac with h12 | h3
   · rcases mul_eq_zero.mp h12 with h1 | h2
     · exact hQ0 h1
-    · exact hQ1 (sub_eq_zero.mp (pow_eq_zero h2))
+    · exact hQ1 (sub_eq_zero.mp (eq_zero_of_pow_eq_zero h2))
   · exact hQm1 h3
 
 end DomainForm
 
-section FieldForm
+section RingInverseForm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Over a field `schurPrincipal` is the displayed hook-content quotient (owner card
-2026-12-04: the weight is defined over a commutative ring through `Ring.inverse` and
-`ringZpow`, with this as its field form). -/
-theorem schurPrincipal_def (r : ℕ) (Q : R) (μ : YoungDiagram) :
+/-- Over any commutative ring with division matching `Ring.inverse`, `schurPrincipal` is the
+displayed hook-content quotient (owner card 2026-12-04). -/
+theorem schurPrincipal_def [Div R] (hdiv : ∀ a b : R, a / b = a * Ring.inverse b)
+    (r : ℕ) (Q : R) (μ : YoungDiagram) :
     schurPrincipal r Q μ
-      = Q ^ nPart μ * ∏ x ∈ μ.cells, (1 - Q ^ ((r : ℤ) + content x)) / (1 - Q ^ hook μ x) := by
-  simp only [schurPrincipal, QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', div_eq_mul_inv]
+      = Q ^ nPart μ * ∏ x ∈ μ.cells,
+          (1 - QOU.QInteger.ringZpow Q ((r : ℤ) + content x)) / (1 - Q ^ hook μ x) := by
+  simp only [schurPrincipal, hdiv]
 
 /-- **Convention D is Wenzl level `r = 2`.**
 
@@ -321,15 +324,15 @@ Wenzl's parameter relation `z_W = Q^r(1−Q)/(1−Q^r)` inverts to
 `Q^r = z_W/(1 − Q + z_W)`. Convention D sits at `Q = q²` and `z_W = q·z_D`
 (the factor `q` is the Hecke-normalisation shift between
 `g² = (Q−1)g + Q` and `σ² = (q − q⁻¹)σ + 1`, under which `σ = g/q` and
-`Q = q²`). Substituting `z_D = q³/(q²+1)` gives `Q^r = q⁴ = Q²`, so `r = 2`
+`Q = q²`). Substituting `z_D = q³·(q²+1)⁻¹` gives `Q^r = q⁴ = Q²`, so `r = 2`
 on the nose — the SU(2) level, whose row cap is the Temperley–Lieb one.
 
 Not cited: this is an algebraic identity in `q`, so it is proved. -/
-theorem wenzlLevel_conventionD (q : R) (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q * (q ^ 3 / (q ^ 2 + 1)) / (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)))
-      = (q ^ 2) ^ 2 := by
-  have h := wenzlLevel_conventionD_ring q (Ne.isUnit hq2)
-  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+theorem wenzlLevel_conventionD (q : R) (hq2 : IsUnit (q ^ 2 + 1)) :
+    q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) *
+        Ring.inverse (1 - q ^ 2 + q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+      = (q ^ 2) ^ 2 :=
+  wenzlLevel_conventionD_ring q hq2
 
 /-! ## The vanishing criterion -/
 
@@ -338,20 +341,12 @@ theorem wenzlLevel_conventionD (q : R) (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 The level-`r` principal specialisation vanishes exactly when `λ` has more than
 `r` rows:
 
-`s_λ(1, Q, …, Q^{r−1}) = 0 ⟺ ℓ(λ) > r`.
-
-`Q` is assumed not to be a root of unity — precisely the genericity under
-which `H_n(Q)` is semisimple and the weights are defined. Without it the
-statement is false, so the hypothesis is doing real work rather than
-decorating the signature: at a root of unity a *hook length* can also kill a
-denominator and further numerator factors can vanish off content `−r`. -/
-theorem schurPrincipal_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (r : ℕ) (μ : YoungDiagram) :
+`s_λ(1, Q, …, Q^{r−1}) = 0 ⟺ ℓ(λ) > r`. -/
+theorem schurPrincipal_eq_zero_iff [IsDomain R] {Q : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (r : ℕ) (μ : YoungDiagram) :
     schurPrincipal r Q μ = 0 ↔ r < μ.colLen 0 :=
-  schurPrincipal_eq_zero_iff_ring (Ne.isUnit hQ0)
-    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
-    (fun i hi => Ne.isUnit fun hc => hQ i (by exact_mod_cast hi.ne') (by
-      rw [zpow_natCast]; linear_combination -hc)) r μ
+  schurPrincipal_eq_zero_iff_ring hQ0 hQ hden r μ
 
 /-! ## The Temperley–Lieb corollary -/
 
@@ -361,60 +356,64 @@ formula.**
 At convention D — equivalently, by `wenzlLevel_conventionD`, at Wenzl level
 `r = 2` — the normalised level-2 principal specialisation of `λ` vanishes
 **iff** `λ` has at least three rows. `Z` is the normaliser `Σ_μ f^μ s_μ`
-enforcing `Σ_λ f^λ y_λ = tr(1) = 1`; only its non-vanishing is used, so the
-statement is independent of which normalisation convention is in force.
-
-**Unconditional, and about `schurPrincipal` — not about the Ocneanu weight.**
-This says nothing about the Markov trace on `H_n(Q)`; it is a fact about the
-hook-content product. The corresponding statement about the actual weight is
-`SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff`, unconditional (see *The weights
-themselves* below).
-
-This is the statement PR #5207 named. It holds for every `n` and every `λ`,
-and it is the reason `radical = ⟨E⁽³⁾⟩`: the blocks the trace annihilates are
-exactly the `≥ 3`-row ones, whose dimensions sum to `n! − Catalan(n)`. -/
-theorem conventionD_weight_eq_zero_iff {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram) :
-    schurPrincipal 2 Q μ / Z = 0 ↔ 2 < μ.colLen 0 := by
-  rw [div_eq_zero_iff]
-  simp only [hZ, or_false]
-  exact schurPrincipal_eq_zero_iff hQ0 hQ 2 μ
+enforcing `Σ_λ f^λ y_λ = tr(1) = 1`; only `IsUnit Z` is used. -/
+theorem conventionD_weight_eq_zero_iff [IsDomain R] {Q Z : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hZ : IsUnit Z) (μ : YoungDiagram) :
+    schurPrincipal 2 Q μ * Ring.inverse Z = 0 ↔ 2 < μ.colLen 0 := by
+  have hZi : Ring.inverse Z ≠ 0 := by
+    intro h
+    have e := Ring.mul_inverse_cancel Z hZ
+    rw [h, mul_zero] at e
+    exact zero_ne_one e
+  rw [mul_eq_zero]
+  simp only [hZi, or_false]
+  exact schurPrincipal_eq_zero_iff hQ0 hQ hden 2 μ
 
 /-- The same statement with "at least three rows" spelled as the length of the
 row-length list, which is how `λ`'s number of rows is usually written. -/
-theorem conventionD_weight_eq_zero_iff_rowLens {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram) :
-    schurPrincipal 2 Q μ / Z = 0 ↔ 3 ≤ μ.rowLens.length := by
-  rw [conventionD_weight_eq_zero_iff hQ0 hQ hZ, YoungDiagram.length_rowLens]
+theorem conventionD_weight_eq_zero_iff_rowLens [IsDomain R] {Q Z : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hZ : IsUnit Z) (μ : YoungDiagram) :
+    schurPrincipal 2 Q μ * Ring.inverse Z = 0 ↔ 3 ≤ μ.rowLens.length := by
+  rw [conventionD_weight_eq_zero_iff hQ0 hQ hden hZ, YoungDiagram.length_rowLens]
   omega
 
 /-- The surviving side, stated positively: a diagram with at most two rows has
-nonzero weight. This is the half that makes the criterion sharp — without it
-"the `≥ 3`-row blocks die" would be compatible with everything dying. -/
-theorem conventionD_weight_ne_zero_of_two_rows {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram)
-    (h : μ.rowLens.length ≤ 2) : schurPrincipal 2 Q μ / Z ≠ 0 := by
-  rw [Ne, conventionD_weight_eq_zero_iff_rowLens hQ0 hQ hZ]
+nonzero weight. -/
+theorem conventionD_weight_ne_zero_of_two_rows [IsDomain R] {Q Z : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hZ : IsUnit Z) (μ : YoungDiagram)
+    (h : μ.rowLens.length ≤ 2) : schurPrincipal 2 Q μ * Ring.inverse Z ≠ 0 := by
+  rw [Ne, conventionD_weight_eq_zero_iff_rowLens hQ0 hQ hden hZ]
   omega
 
-/-! ## The hypothesis is satisfiable, and the criterion is not vacuous
+/-! ## The hypothesis is satisfiable, and the criterion is not vacuous -/
 
-An `iff` guarded by an unsatisfiable hypothesis proves nothing. The two
-results below rule that out: the first exhibits a broad class of `Q` meeting
-the root-of-unity hypothesis — including the substrate value `Q = q₀² ≈ 1.232`
-— and the second evaluates the criterion on the smallest diagram that
-discriminates, checking that it returns *different* answers on the two sides.
--/
-
-/-- **The genericity hypothesis holds at every positive `Q ≠ 1`**, hence in
-particular at the substrate `Q = q₀²` (`q₀ ≈ 1.10998`, so `Q ≈ 1.232`). This
-is the archimedean instantiation: it lives after the substrate→archimedean
-wall and is not used by any statement above it. -/
+/-- **The genericity hypothesis holds at every positive unit `Q ≠ 1`** over any strictly ordered
+commutative ring `R`. -/
 theorem not_root_of_unity_of_pos_ne_one [LinearOrder R]
-    [IsStrictOrderedRing R] {Q : R} (hpos : 0 < Q) (hne : Q ≠ 1) :
-    ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1 := by
+    [IsStrictOrderedRing R] {Q : R} (hpos : 0 < Q) (hQ0 : IsUnit Q) (hne : Q ≠ 1) :
+    ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1 := by
+  have hpow : ∀ n : ℕ, 0 < n → Q ^ n ≠ 1 := fun n hn => by
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · exact (pow_lt_one₀ hpos.le hlt hn.ne').ne
+    · exact (one_lt_pow₀ hgt hn.ne').ne'
   intro k hk hcon
-  exact hk ((zpow_eq_one_iff_right₀ hpos.le hne).mp hcon)
+  cases k with
+  | ofNat n =>
+    have hn : 0 < n := Nat.pos_of_ne_zero (fun h0 => hk (by simp [h0]))
+    rw [Int.ofNat_eq_natCast, QOU.QInteger.ringZpow_natCast] at hcon
+    exact hpow n hn hcon
+  | negSucc n =>
+    simp only [QOU.QInteger.ringZpow] at hcon
+    rw [if_neg (by omega)] at hcon
+    have htn : (-Int.negSucc n).toNat = n + 1 := rfl
+    rw [htn] at hcon
+    have hmul : Q ^ (n + 1) * Ring.inverse Q ^ (n + 1) = 1 := by
+      rw [← mul_pow, Ring.mul_inverse_cancel Q hQ0, one_pow]
+    rw [hcon, mul_one] at hmul
+    exact hpow (n + 1) (Nat.succ_pos n) hmul
 
 /-- `(1,1,1)` — three rows — has `colLen 0 = 3`. -/
 theorem colLen_ofRowLens_one_one_one :
@@ -432,81 +431,42 @@ theorem colLen_ofRowLens_two_one :
 
 /-- **The criterion discriminates.** At `n = 3` over `ℚ` with `Q = 2`, the
 three-row diagram `(1³)` has weight zero and the two-row diagram `(2,1)` does
-not. These are the two blocks PR #5185 measured — `y₍₁³₎ = 0`,
-`y₍₂,₁₎ = q²/(q²+1)² ≠ 0` — so the Lean returns the measured verdict on the
-measured case, and it is not returning "zero" for everything. -/
+not. -/
 theorem discriminates_at_n_three :
     schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) / 1 = 0
       ∧ schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [2, 1] (by decide)) / 1 ≠ 0 := by
-  have hQ : ∀ k : ℤ, k ≠ 0 → (2 : ℚ) ^ k ≠ 1 :=
-    not_root_of_unity_of_pos_ne_one (by norm_num) (by norm_num)
+  have hQ0 : IsUnit (2 : ℚ) := (by norm_num : (2 : ℚ) ≠ 0).isUnit
+  have hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (2 : ℚ) k ≠ 1 :=
+    not_root_of_unity_of_pos_ne_one (by norm_num) hQ0 (by norm_num)
+  have hden : ∀ i : ℕ, 0 < i → IsUnit (1 - (2 : ℚ) ^ i) := fun i hi =>
+    (sub_ne_zero.mpr (one_lt_pow₀ (by norm_num : (1 : ℚ) < 2) hi.ne').ne).isUnit
+  simp only [div_eq_mul_inv, ← Ring.inverse_eq_inv']
   constructor
-  · rw [conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_one_one_one]
     norm_num
-  · rw [Ne, conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [Ne, conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_two_one]
     norm_num
 
-/-! ## The weights themselves: proved, not assumed
-
-This file once carried Wenzl (1988) as a hypothesis, the class `IsOcneanuWeightSystem Q z r y`,
-asserting `y μ = schurPrincipal r Q μ / Z` for a **single** normaliser `Z`.  That class was deleted
-on 2026-11-15 (owner ruling, bean `qou-gld2`), for two reasons:
-
-* no per-size-normalised weight family could inhabit it, because the correct normaliser depends
-  on the size `|μ|`;
-* what it carried is now a theorem.  `SchurWeyl.wenzlMarkovTrace` is a Markov trace with weights
-  `wenzlWeight r Q = schurPrincipal r Q / [r]_Q^{|μ|}`; `SchurWeyl.JimboGL.jimboTrace_eq_wenzl`
-  realises it on `(K^r)^{⊗n}`; and `SchurWeyl.JimboGL.markov_tr_blockE` / `normaliser_eq` show that
-  every Markov trace at Wenzl's level-`r` parameter has exactly these weights, with the
-  normaliser `[r]_Q^n` forced.
-
-The vanishing criterion for the actual weights is `SchurWeyl.wenzlWeight_eq_zero_iff` (any `r`)
-and `SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff` (convention D), both unconditional.
--/
-
 /-! ### Recovering the level from the Markov parameter (unconditional) -/
 
-/-- **`Q^r` is determined by the Markov parameter, and hence so is `r`.**
-
-If two levels `r` and `s` sit at the same parameter `z` then `r = s`, for `Q`
-not a root of unity. So "which Wenzl level is this trace at?" has at most one
-answer — which is what lets `level_eq_two_of_conventionD` below turn convention
-D's parameter into the *integer* 2 rather than merely into `Q^r = Q²`. -/
-theorem level_unique_of_markovParameter {Q z : R} {r s : ℕ} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1)
+/-- **`Q^r` is determined by the Markov parameter, and hence so is `r`.** -/
+theorem level_unique_of_markovParameter [IsDomain R] {Q z : R} {r s : ℕ} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
     (hr : z * (1 - Q ^ r) = Q ^ r * (1 - Q))
     (hs : z * (1 - Q ^ s) = Q ^ s * (1 - Q)) : r = s :=
-  level_unique_of_markovParameter_ring (Ne.isUnit hQ0) (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk) hr hs
+  level_unique_of_markovParameter_ring hQ0 hQ hr hs
 
-/-- **Convention D pins the level to the integer `r = 2`.**
-
-Given that a trace's Markov parameter is Wenzl's at level `r`, and that the
-parameter is convention D's (`Q = q²`, `z = q·z_D`, the factor `q` being the
-Hecke-normalisation shift of `wenzlLevel_conventionD`), the level *is* `2`.
-
-Unconditional: this is `wenzlLevel_conventionD`'s algebra plus
-`level_unique_of_markovParameter`. -/
-theorem level_eq_two_of_conventionD {q z : R} {r : ℕ} (hq0 : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → (q ^ 2) ^ k ≠ 1)
-    (hz : z = q * (q ^ 3 / (q ^ 2 + 1)))
+/-- **Convention D pins the level to the integer `r = 2`.** -/
+theorem level_eq_two_of_conventionD [IsDomain R] {q z : R} {r : ℕ} (hq0 : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1))
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (q ^ 2) k ≠ 1)
+    (hz : z = q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
     (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 :=
-  level_eq_two_of_conventionD_ring (Ne.isUnit hq0) (Ne.isUnit hq2) (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
-    (by rw [hz, Ring.inverse_eq_inv', div_eq_mul_inv]) h
+  level_eq_two_of_conventionD_ring hq0 hq2 hQ hz h
 
-/-! ### Conjugate-pair survival at level 2: `n = 2` vs `n = 6` (`qou-8zjc`)
-
-At `n = 2`, the two partitions `(2)` and `(1,1)` are conjugate to each other and
-both have at most `2` rows, so both carry non-zero Wenzl level-2 weight.
-
-At `n ≥ 5` (and specifically `n = 6` in the two-nucleon `H₆(q)` trace), any
-two-row partition `r₀ + r₁ = n` with `r₁ ≤ r₀` satisfies `r₀ ≥ 3` by pigeonhole,
-so its transpose has `colLen 0 = r₀ ≥ 3` rows and is annihilated at Wenzl level
-`r = 2`. Thus **no conjugate pair survives at `n = 6`**: the four two-row
-survivors `(6)`, `(5,1)`, `(4,2)`, `(3,3)` all have vanishing conjugate weights
-`y_{(1⁶)} = y_{(2,1⁴)} = y_{(2,2,1,1)} = y_{(2,2,2)} = 0`. -/
+/-! ### Conjugate-pair survival at level 2: `n = 2` vs `n = 6` (`qou-8zjc`) -/
 
 /-- `(2)` — one row — has `colLen 0 = 1`. -/
 theorem colLen_ofRowLens_two :
@@ -527,13 +487,17 @@ Wenzl level 2 (`qou-8zjc`).** -/
 theorem conjugate_pair_survives_at_n_two :
     schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [2] (by decide)) / 1 ≠ 0
       ∧ schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [1, 1] (by decide)) / 1 ≠ 0 := by
-  have hQ : ∀ k : ℤ, k ≠ 0 → (2 : ℚ) ^ k ≠ 1 :=
-    not_root_of_unity_of_pos_ne_one (by norm_num) (by norm_num)
+  have hQ0 : IsUnit (2 : ℚ) := (by norm_num : (2 : ℚ) ≠ 0).isUnit
+  have hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (2 : ℚ) k ≠ 1 :=
+    not_root_of_unity_of_pos_ne_one (by norm_num) hQ0 (by norm_num)
+  have hden : ∀ i : ℕ, 0 < i → IsUnit (1 - (2 : ℚ) ^ i) := fun i hi =>
+    (sub_ne_zero.mpr (one_lt_pow₀ (by norm_num : (1 : ℚ) < 2) hi.ne').ne).isUnit
+  simp only [div_eq_mul_inv, ← Ring.inverse_eq_inv']
   constructor
-  · rw [Ne, conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [Ne, conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_two]
     norm_num
-  · rw [Ne, conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [Ne, conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_one_one]
     norm_num
 
@@ -548,11 +512,13 @@ theorem three_le_first_row_of_two_rows_of_five_le {r₀ r₁ n : ℕ}
 Whenever `μ.transpose` has at least `3` rows (`2 < μ.transpose.colLen 0`), its
 convention-D weight vanishes, so `(μ, μ.transpose)` cannot survive as a live
 conjugate pair. -/
-theorem conjugate_weight_eq_zero_of_two_lt_colLen_transpose
-    {Q Z : R} (hQ0 : Q ≠ 0) (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+theorem conjugate_weight_eq_zero_of_two_lt_colLen_transpose [IsDomain R]
+    {Q Z : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hden : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hZ : IsUnit Z)
     (μ : YoungDiagram) (ht : 2 < μ.transpose.colLen 0) :
-    schurPrincipal 2 Q μ.transpose / Z = 0 :=
-  (conventionD_weight_eq_zero_iff hQ0 hQ hZ μ.transpose).mpr ht
+    schurPrincipal 2 Q μ.transpose * Ring.inverse Z = 0 :=
+  (conventionD_weight_eq_zero_iff hQ0 hQ hden hZ μ.transpose).mpr ht
 
 /-- `(3,3)` — the minimal-width two-row diagram at `n = 6` — has `colLen 0 = 2`. -/
 theorem colLen_ofRowLens_three_three :
@@ -573,26 +539,20 @@ weight while its conjugate `(2,2,2)` is annihilated (`qou-8zjc`).** -/
 theorem n_six_three_three_survives_but_conjugate_dies :
     schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [3, 3] (by decide)) / 1 ≠ 0
       ∧ schurPrincipal 2 (2 : ℚ) (YoungDiagram.ofRowLens [2, 2, 2] (by decide)) / 1 = 0 := by
-  have hQ : ∀ k : ℤ, k ≠ 0 → (2 : ℚ) ^ k ≠ 1 :=
-    not_root_of_unity_of_pos_ne_one (by norm_num) (by norm_num)
+  have hQ0 : IsUnit (2 : ℚ) := (by norm_num : (2 : ℚ) ≠ 0).isUnit
+  have hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (2 : ℚ) k ≠ 1 :=
+    not_root_of_unity_of_pos_ne_one (by norm_num) hQ0 (by norm_num)
+  have hden : ∀ i : ℕ, 0 < i → IsUnit (1 - (2 : ℚ) ^ i) := fun i hi =>
+    (sub_ne_zero.mpr (one_lt_pow₀ (by norm_num : (1 : ℚ) < 2) hi.ne').ne).isUnit
+  simp only [div_eq_mul_inv, ← Ring.inverse_eq_inv']
   constructor
-  · rw [Ne, conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [Ne, conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_three_three]
     norm_num
-  · rw [conventionD_weight_eq_zero_iff (by norm_num) hQ one_ne_zero,
+  · rw [conventionD_weight_eq_zero_iff hQ0 hQ hden isUnit_one,
       colLen_ofRowLens_two_two_two]
     norm_num
 
-/-! ### The third live `z` spelling `1/[2]_q = q/(q²+1)` sits at no Wenzl level (`qou-niah`)
-
-In Hecke-shifted Wenzl coordinates (`Q = q²`, `z_W = q · z`), the spelling
-`z = q/(q²+1)` becomes `z_W = q²/(q²+1) = Q/(Q+1)`. Substituting `z_W(Q+1) = Q`
-into Wenzl's parameter relation `z_W(1 − Q^r) = Q^r(1 − Q)` forces the golden
-polynomial constraint `Q^r(1 + Q − Q²) = Q`. That relation fails at `r = 1` and
-`r = 2` for every generic `Q`, and fails for **every** `r : ℕ` whenever
-`1 + Q < Q²` (e.g. `Q = 2`), certifying that `q/(q²+1)` sits at no integer
-Wenzl level in `ℚ(q)`. -/
-
-end FieldForm
+end RingInverseForm
 
 end QOU.QBeta.WenzlWeight

@@ -46,7 +46,7 @@ noncomputable def closed (b : Basis J R Y) (K : End R Y) (M : End R (X ⊗[R] Y)
 theorem cap_strand (K : End R Y) (z : X ⊗[R] Y) (f : Dual R Y) :
     TensorProduct.rid R X ((cap K).lTensor X (TensorProduct.assoc R X Y (Dual R Y) (z ⊗ₜ f)))
       = TensorProduct.rid R X (f.lTensor X (K.lTensor X z)) := by
-  induction z with
+  induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul x y => simp [cap]
   | add z w hz hw => simp only [add_tmul, map_add, hz, hw]
@@ -67,7 +67,7 @@ theorem closed_weight (b : Basis J R Y) (K Q : End R Y) (P : End R X) (T : End R
   refine Finset.sum_congr rfl fun j _ => ?_
   have h : ∀ z : X ⊗[R] Y, K.lTensor X (TensorProduct.map P Q z)
       = (1 : End R Y).lTensor X (TensorProduct.map P (K ∘ₗ Q) z) := fun z => by
-    induction z with
+    induction z using TensorProduct.induction_on with
     | zero => simp
     | tmul x y => simp
     | add z w hz hw => simp only [map_add, hz, hw]
@@ -76,7 +76,7 @@ theorem closed_weight (b : Basis J R Y) (K Q : End R Y) (P : End R X) (T : End R
 omit [Fintype I] [Fintype J] in
 theorem repr_strand (a : Basis I R X) (b : Basis J R Y) (z : X ⊗[R] Y) (i : I) (j : J) :
     a.repr (TensorProduct.rid R X ((b.coord j).lTensor X z)) i = (a.tensorProduct b).repr z (i, j) := by
-  induction z with
+  induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul x y => simp [mul_comm]
   | add z w hz hw => simp only [map_add, Finsupp.add_apply, hz, hw]
@@ -122,7 +122,7 @@ theorem reading (a : Basis I R X) (b : Basis J R Y) (K Q : End R Y) (P L : End R
     have h2 : ∀ z : X ⊗[R] Y, L (TensorProduct.rid R X ((b.coord j).lTensor X
         (K.lTensor X (TensorProduct.map P Q z)))) = TensorProduct.rid R X ((b.coord j).lTensor X
         (K.lTensor X (TensorProduct.map (L ∘ₗ P) Q z))) := fun z => by
-      induction z with
+      induction z using TensorProduct.induction_on with
       | zero => simp
       | tmul x y => simp
       | add z w hz hw => simp only [map_add, hz, hw]

@@ -23,7 +23,7 @@ zero.** -/
 theorem exists_exp_eq_of_det_eq_one [CompleteSpace E] {u : E →L[ℂ] E}
     (hu : u ∈ unitary (E →L[ℂ] E)) (hdet : LinearMap.det (u : E →ₗ[ℂ] E) = 1) :
     ∃ X : E →L[ℂ] E, star X = -X ∧ LinearMap.trace ℂ E (X : E →ₗ[ℂ] E) = 0 ∧
-      NormedSpace.exp ℂ X = u := by
+      NormedSpace.exp X = u := by
   obtain ⟨b, θ, hb⟩ := exists_eigenbasis hu
   have hdet' := det_of_eigenbasis b hb
   rw [hdet, ← Complex.exp_sum, eq_comm, Complex.exp_eq_one_iff] at hdet'

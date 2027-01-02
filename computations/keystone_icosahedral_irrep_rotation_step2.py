@@ -110,7 +110,7 @@ def main() -> int:
         "form": ARGMAX_CHI_DEG,
         "status": "heuristic-lead; refuted-as-canonical-by-tower-disagreement; not wired",
     })
-    w.add_assertion("argmax_chi_not_canonical", float(not converge), 1.0,
+    w.add_assertion("argmax_chi_not_canonical", 1.0 if not converge else 0.0, 1.0,
                     source="argmax-χ angle order ≠ SO(3)-tower appearance order")
     w.add_caveat(
         "Negative/structural result: no convergent canonical irrep→angle map from "

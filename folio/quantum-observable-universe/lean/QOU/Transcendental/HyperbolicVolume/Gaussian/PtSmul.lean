@@ -15,6 +15,8 @@ namespace QOU.HyperbolicVolume
 
 open Mat2 SLtwo
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The point of a vector is equivariant.** -/
 theorem pt_smul (g : SLtwo GaussianInt) {v : Vec GaussianInt} (hv : v ≠ ⟨0, 0⟩) :
     pt (g • v) = smulB (toSL g) (pt v) := by

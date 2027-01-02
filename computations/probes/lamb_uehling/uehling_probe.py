@@ -2,6 +2,13 @@
 
 Exact sympy rationals; m = 1 units; alpha/pi factored out. No measured value enters.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sympy as sp
 
@@ -58,5 +65,5 @@ out["P2_held"] = (out["routes_agree"] and out["bracket_spinor"] == "-1/5"
 out["P3_held"] = out["scalar_over_spinor"] == "1/8" and out["bracket_scalar"] == "-1/40"
 print(json.dumps(out, indent=2))
 with open(__file__.replace("uehling_probe.py", "uehling.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=2)
+    json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False, q0_anchor_reason='exact sympy rationals in m=1 units with alpha/pi factored out; never reads q0'), fh, indent=2)
     fh.write("\n")

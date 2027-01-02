@@ -96,7 +96,8 @@ theorem Geom.Marks.exists_unit_smul [T1Space M] {R k : Type} [CommRing R] [CommR
   convert this using 2
   show sg k (p.comp τ) - φ a • sg k (p'.comp τ') = coeffChain φ _ (sg R (p.comp τ) - a • sg R (p'.comp τ'))
   rw [map_sub, coeffChain_smul]
-  simp only [sg, coeffChain_single, map_one]
+  exact congrArg₂ (fun u v => u - φ a • v) (by rw [sg, sg]; erw [coeffChain_single]; rw [map_one])
+    (by rw [sg, sg]; erw [coeffChain_single]; rw [map_one])
 
 /-- **The orientations of a connected manifold by two geometries agree up to one sign**, over every commutative ring. -/
 theorem eq_or_eq_neg_of_marks [T2Space M] [PreconnectedSpace M] [Nonempty M] {k : Type} [CommRing k] (hg : g.Full) (hg' : g'.Full)

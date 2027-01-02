@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-branch-points-have-one-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:branch-points-have-one-symmetry",
+  "kind": "proposition",
+  "title": "The branch points of the colour curve have one Möbius symmetry besides the identity",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
+    "papers/meqou-geometry-and-mass/blocks/prop-colour-cubic-inversion-symmetry"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-branch-points-have-one-symmetry"
+  ],
+  "tags": [
+    "brings-surface",
+    "discriminant",
+    "symmetry",
+    "invariant-theory"
+  ],
+  "leanRef": "qou:QOU.Mass.BranchLocusStabiliser.sextic_stabiliser",
+  "text": "branch-points-have-one-symmetry.md",
+  "provenance": "authored"
+}

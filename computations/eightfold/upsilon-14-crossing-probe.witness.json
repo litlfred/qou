@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:22:03.120348+00:00",
-  "commitSha": "f603607f097ad30e397038d5345d39e2fe740ba0",
+  "computedAt": "2027-01-02T03:00:03.421056+00:00",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
   "assertions": [
     {
       "name": "",
@@ -44,8 +44,8 @@
   "durationMs": 0,
   "computation": "upsilon-14-crossing-probe",
   "scriptFile": "upsilon_14_crossing_probe.py",
-  "scriptHash": "56cc025ca05c",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "4d43f352ba36",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -53,14 +53,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -126,5 +127,6 @@
       }
     }
   },
-  "verdict": "scope-(a): the dictionary's meson construction, alone and as-is, does not reproduce m_Upsilon/m_pi. Under the only zero-choice reading (n=7) it returns the phi value, -89 % against Upsilon; the 14-crossing reading is undefined in the corpus."
+  "verdict": "scope-(a): the dictionary's meson construction, alone and as-is, does not reproduce m_Upsilon/m_pi. Under the only zero-choice reading (n=7) it returns the phi value, -89 % against Upsilon; the 14-crossing reading is undefined in the corpus.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

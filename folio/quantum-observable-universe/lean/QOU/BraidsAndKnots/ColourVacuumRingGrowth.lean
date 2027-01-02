@@ -189,7 +189,7 @@ theorem subexp_iff_eq_three (h : CubicHilbert n a) (hd : ∀ k, 0 ≤ a k)
 
 Stephenson–Zhang subexponential growth already fixes the weak rank: the
 polynomial-growth hypothesis of `FibreRankGrowth` can be replaced by the
-weaker one, so condition 3(b) gives `n = 2` through a cited theorem about
+weaker one, so axiom N0 gives `n = 2` through a cited theorem about
 Noetherian rings, with no growth premise of its own. -/
 
 /-- For non-negative cup ranks, "some `d k < 2 ^ k`" holds exactly at `n = 2`. -/
@@ -283,7 +283,7 @@ prove `P_Λ` is reciprocal, so at rank three `P_Λ(t) = 1 + n t + n t² + t³` w
 colour Hilbert series and, if Noetherian, `n = 3`. By Hai (*On matrix quantum
 groups of type Aₙ*, Theorem 3.2.1) the comodules of an even Hecke symmetry of
 rank `r` form, as a braided category, the representations of `GL_q(r)`. At rank
-two the same identity is `1/(1 − n t + t²)`, the cup algebras of condition 3(b)
+two the same identity is `1/(1 − n t + t²)`, the cup algebras of axiom N0
 (Gurevich's even rank-two Hecke symmetries exist in every dimension `n ≥ 2`). -/
 
 section Hecke
@@ -315,7 +315,7 @@ theorem eq_three_of_hecke {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul3 n n a) (
 def HeckeKoszul2 (n : ℤ) (a : ℕ → ℤ) : Prop :=
   a 0 = 1 ∧ a 1 - n * a 0 = 0 ∧ ∀ k, a (k + 2) - n * a (k + 1) + a k = 0
 
-/-- **At rank two the Hecke identity is the cup recurrence** of condition 3(b). -/
+/-- **At rank two the Hecke identity is the cup recurrence** of axiom N0. -/
 theorem fibreRanks_of_heckeKoszul2 {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul2 n a) :
     FibreRanks n a := by
   obtain ⟨h0, h1, h2⟩ := h
@@ -434,7 +434,7 @@ theorem sum_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a
   two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
 
 /-- With at most six relations on `V ⊕ W`, the ranks are not subexponential in
-the weak sense `∃ k, a k < 2 ^ k` used for condition 3(b). -/
+the weak sense `∃ k, a k < 2 ^ k` used for axiom N0. -/
 theorem sum_strand_not_subexp {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 5)
     (hp : ∀ k, ((5 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 6) :
     ¬ NotTwoPowGrowth (fun k => (a k : ℤ)) := by

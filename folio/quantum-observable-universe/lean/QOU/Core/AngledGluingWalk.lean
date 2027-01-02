@@ -1,5 +1,8 @@
 import QOU.Core.AngledGluing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Normal curves as walks on the sides of the vertex links
 

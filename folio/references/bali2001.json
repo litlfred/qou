@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bali2001",
+  "type": "article-journal",
+  "title": "QCD forces and heavy quark bound states",
+  "author": [
+    {
+      "family": "Bali",
+      "given": "Gunnar S."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "343",
+  "issue": "1-2",
+  "page": "1-136",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1016/s0370-1573(00)00079-x",
+  "note": "Checked against Crossref (doi:10.1016/s0370-1573(00)00079-x) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -34,6 +34,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -74,20 +75,20 @@ def main() -> int:
         print("PROTON m_e ANOMALY AUDIT (diagnostic-only, no fix)")
         print("=" * 90)
         print(f"  Placeholder literals (derivation_chain.py:73-76):")
-        print(f"    M_HECKE_PIPELINE_AT_Q0['e'] = {float(M_E_HECKE)}")
-        print(f"    M_HECKE_PIPELINE_AT_Q0['p'] = {float(M_P_HECKE)}")
-        print(f"  Predicted m_p_Hecke / m_e_Hecke = {float(ratio_predicted):.10f}")
-        print(f"  CODATA  m_p / m_e               = {float(ratio_codata):.10f}")
-        print(f"  CODATA (m_p - m_e) / m_e        = {float(ratio_codata_minus_one):.10f}")
+        print(f"    M_HECKE_PIPELINE_AT_Q0['e'] = {mp.nstr(M_E_HECKE, 16)}")
+        print(f"    M_HECKE_PIPELINE_AT_Q0['p'] = {mp.nstr(M_P_HECKE, 16)}")
+        print(f"  Predicted m_p_Hecke / m_e_Hecke = {Decimal(mp.nstr(ratio_predicted, 20)):.10f}")
+        print(f"  CODATA  m_p / m_e               = {Decimal(mp.nstr(ratio_codata, 20)):.10f}")
+        print(f"  CODATA (m_p - m_e) / m_e        = {Decimal(mp.nstr(ratio_codata_minus_one, 20)):.10f}")
         print()
-        print(f"  Ratio diff to CODATA m_p/m_e          = {float(ratio_diff_to_codata):+.6f}")
-        print(f"  Ratio diff to CODATA (m_p-m_e)/m_e    = {float(ratio_diff_to_codata_minus_one):+.6f}")
+        print(f"  Ratio diff to CODATA m_p/m_e          = {Decimal(mp.nstr(ratio_diff_to_codata, 20)):+.6f}")
+        print(f"  Ratio diff to CODATA (m_p-m_e)/m_e    = {Decimal(mp.nstr(ratio_diff_to_codata_minus_one, 20)):+.6f}")
         print()
-        print(f"  Predicted m_p (MeV)             = {float(m_p_predicted):.10f}")
-        print(f"  CODATA m_p (MeV)                = {float(M_P_MEV)}")
-        print(f"  CODATA m_p - m_e (MeV)          = {float(M_P_MEV - M_E_MEV):.10f}")
-        print(f"  Predicted ppb vs CODATA m_p     = {float(ppb_vs_codata):+.0f}")
-        print(f"  Predicted ppb vs (m_p - m_e)    = {float(ppb_vs_minus_m_e):+.0f}")
+        print(f"  Predicted m_p (MeV)             = {Decimal(mp.nstr(m_p_predicted, 20)):.10f}")
+        print(f"  CODATA m_p (MeV)                = {mp.nstr(M_P_MEV, 16)}")
+        print(f"  CODATA m_p - m_e (MeV)          = {Decimal(mp.nstr(M_P_MEV - M_E_MEV, 20)):.10f}")
+        print(f"  Predicted ppb vs CODATA m_p     = {Decimal(mp.nstr(ppb_vs_codata, 20)):+.0f}")
+        print(f"  Predicted ppb vs (m_p - m_e)    = {Decimal(mp.nstr(ppb_vs_minus_m_e, 20)):+.0f}")
         print()
         print("FINDING:")
         print("  The placeholder literals give a Hecke ratio sitting at exactly")
@@ -147,7 +148,10 @@ def main() -> int:
             computed=bool(mp.fabs(ppb_vs_codata) > 100_000),
             expected=True,
         )
-        w.save()
+        w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "diagnostic audit of legacy derivation_chain placeholder literals vs CODATA m_p/m_e, independent of live q0",
+        })
         return 0
 
 

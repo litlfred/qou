@@ -256,8 +256,8 @@ lemma exists_invt_dual {V : Type u} [AddCommGroup V] [Module K V] [FiniteDimensi
     (TensorProduct.comm K V (Module.Dual K V)).trans
       (dualTensorHomEquiv K V V)
   have hΦ : ∀ v φ x, Φ (v ⊗ₜ φ) x = φ x • v := fun v φ x => by
-    change dualTensorHomEquiv K V V (φ ⊗ₜ v) x = _
-    rw [dualTensorHomEquiv, dualTensorHomEquivOfBasis_apply, dualTensorHom_apply]
+    change dualTensorHom K V V (φ ⊗ₜ v) x = _
+    rw [dualTensorHom_apply]
   set θ := ρ.tensor (ρ.dual hs hl) hs hd hl
   have hE : ∀ i t, Φ (θ.E i t) = ρ.E i * Φ t * ρ.Kz i (-1) - Φ t * (ρ.E i * ρ.Kz i (-1)) := by
     intro i t

@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gaitsgory-lysenko2018-metaplectic",
+  "type": "article",
+  "title": "Parameters and duality for the metaplectic geometric Langlands theory",
+  "author": [
+    {
+      "family": "Gaitsgory",
+      "given": "Dennis"
+    },
+    {
+      "family": "Lysenko",
+      "given": "Sergey"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "container-title": "Selecta Mathematica (N.S.)",
+  "volume": "24",
+  "page": "227-301",
+  "URL": "https://arxiv.org/abs/1608.00284",
+  "DOI": "10.1007/s00029-017-0360-4"
+}

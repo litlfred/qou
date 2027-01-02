@@ -226,7 +226,7 @@ def analyse(label: str, cross: dict, n_strands: int) -> dict:
 
     # Cross-check the mpmath re-run against the producer's own f64 output at D.
     prod_vols = ME.additive_wedderburn_volumes(n_strands, cross)
-    prod_full = [mpf(str(float(v["full"]))) for v in prod_vols]
+    prod_full = [mpf(str(float(v["full"]))) for v in prod_vols]  # float64-ok: explicit float64 producer value readout
     mine_D = [mpf(g["at"]["D_q3_over_q2_plus_1"]["V_hat_full"]) for g in gens]
     worst = max((abs(a - b) for a, b in zip(prod_full, mine_D)), default=mpf(0))
 

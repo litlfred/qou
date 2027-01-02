@@ -130,8 +130,8 @@ theorem coeff_atExp_qInt {g : ℤ[T;T⁻¹]} {b : ℤ} (hg : g * (𝐓 1 - 1) = 
     exact mem_filter.2 ⟨mem_range.2 (show 2 * m + 1 < n + 2 by omega), m, rfl⟩
   · intro j hj
     obtain ⟨-, k, rfl⟩ := mem_filter.1 hj
-    simp only; omega
-  · intro m _; simp only; omega
+    omega
+  · intro m _; omega
   · intro j hj
     obtain ⟨-, k, rfl⟩ := mem_filter.1 hj
     beta_reduce

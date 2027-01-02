@@ -92,7 +92,7 @@ theorem jones_ordered_ne_banded {V : BraidClosure → ℤ[T;T⁻¹]} (hV : IsJon
   have e2 : (T 9 : ℤ[T;T⁻¹]) = T 3 := by
     rw [e1, T_pow, T_pow] at h1
     exact (sub_eq_zero.mp h1.symm).symm
-  exact absurd (Finsupp.single_left_injective one_ne_zero e2) (by decide)
+  exact absurd ((AddMonoidAlgebra.single_left_inj (one_ne_zero (α := ℤ))).1 e2) (by decide)
 
 /-- **No factor of `(Z, N)`.** No table is the Jones polynomial of the quotient braid for both
 orders of the pairs of three nucleons. -/

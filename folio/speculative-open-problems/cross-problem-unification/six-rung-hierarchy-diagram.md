@@ -30,7 +30,7 @@ flowchart TD
   Proved on q(x) > 1 patches (n >= 2): Madelung pressure P(q(x)) > 0 derives
   2*Delta_q(x) = q(x)*h_q(x)*P(q(x)) > 0; Bogomolny c_2 = 0 flatness; simplicial 2-Stokes
   WALLS to Clay q = 1 on R^4 (all simple G): tower transport, physical q(x) > 1 & 16 doublers,
-  Bichon coamenability (TL -> SU_q(2)), and Delta_q / hbar_q^2 -> 0 dimensional transmutation"]
+  Bichon coamenability (of SU_q(2) reconstructed from TL, not of TL), and Delta_q / hbar_q^2 -> 0 dimensional transmutation"]
 
   R3B["Rung 3b (q-Navier-Stokes Bridge, Main Monograph Ch 18):
   Proved: q(x) > 1 cutoff regularity; curve H^2(Sigma) = 0 vs surface Euler e(xi) = -6;

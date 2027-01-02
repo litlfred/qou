@@ -21,6 +21,8 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [CompactSpace M] in
 /-- The potential on the field is continuous. -/
 lemma continuous_form_field (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))

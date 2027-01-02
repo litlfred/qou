@@ -53,15 +53,15 @@ open Polynomial QOU.Core.CutLimit QOU.Core.QGaussianMoments
 def evalAt {K : Type*} [CommRing K] (q : K) (p : ℤ[X]) : K :=
   p.eval₂ (Int.castRingHom K) q
 
-/-- The normalised `2k`-th moment `ω(S_n^{2k}) / n^k` of a sum sequence under a
-state. -/
-def evenMoment {K A : Type*} [Field K] [Ring A] [Algebra K A]
+/-- The normalised `2k`-th moment `ω(S_n^{2k}) / n^k` (written with `Ring.inverse`) of a sum
+sequence under a state. -/
+noncomputable def evenMoment {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     (state : A →ₗ[K] K) (sum : ℕ → A) (k n : ℕ) : K :=
-  state (sum n ^ (2 * k)) / (n : K) ^ k
+  state (sum n ^ (2 * k)) * Ring.inverse ((n : K) ^ k)
 
 section OrderedClt
 
-variable (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   (A : Type*) [Ring A] [Algebra K A]
 
 /-- **Conditional q-CLT, cut form.** Under a tracial normalised state, the
@@ -90,7 +90,7 @@ abbrev ClassicalClt := QCltCut K A (1 : K)
 variable {K A} {q : K}
 
 /-- The limit of each even-moment sequence is unique. -/
-theorem QCltCut.limit_eq [h : QCltCut K A q] (k : ℕ) {L : K}
+theorem QCltCut.limit_eq [DenselyOrdered K] [h : QCltCut K A q] (k : ℕ) {L : K}
     (hL : ConvergesTo (evenMoment h.state h.sum k) L) :
     L = h.variance ^ k * evalAt q (qGaussMoment (2 * k)) :=
   hL.unique (h.evenMomentConverges k)
@@ -111,7 +111,7 @@ theorem QCltCut.fourth_moment_converges [h : QCltCut K A q] :
 
 /-- **The q-pin fails off `q = 1`.** If the normalised fourth moment converges to
 the classical Gaussian value `3 v²`, then `q = 1`. -/
-theorem QCltCut.q_eq_one_of_fourth_limit [h : QCltCut K A q]
+theorem QCltCut.q_eq_one_of_fourth_limit [DenselyOrdered K] [h : QCltCut K A q]
     (h4 : ConvergesTo (evenMoment h.state h.sum 2) (3 * h.variance ^ 2)) : q = 1 := by
   have e := h4.unique h.fourth_moment_converges
   have hv : h.variance ^ 2 ≠ 0 := pow_ne_zero 2 h.variance_ne_zero
@@ -122,7 +122,7 @@ theorem QCltCut.q_eq_one_of_fourth_limit [h : QCltCut K A q]
 
 /-- Contrapositive: at `q ≠ 1` a state whose fourth moment has the classical
 limit admits no instance of the class. -/
-theorem not_qCltCut_of_classical_fourth (hq : q ≠ 1) (state : A →ₗ[K] K)
+theorem not_qCltCut_of_classical_fourth [DenselyOrdered K] (hq : q ≠ 1) (state : A →ₗ[K] K)
     (sum : ℕ → A) (v : K)
     (h4 : ConvergesTo (evenMoment state sum 2) (3 * v ^ 2)) :
     ¬ ∃ h : QCltCut K A q, h.state = state ∧ h.sum = sum ∧ h.variance = v := by

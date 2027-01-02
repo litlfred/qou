@@ -32,7 +32,7 @@ lemma coord_inChart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {x�
   have k2 : ∀ w (_ : w = z) (v : R3), (mfderiv 𝓘(ℝ, R3) I k.symm w v : KhesinCorrected.E3) =
       mfderiv 𝓘(ℝ, R3) I k.symm z v := by
     rintro w rfl v; rfl
-  rw [fderiv_inChart hk hx]
+  refine Eq.trans ?_ (fderiv_inChart hk hx _ _).symm
   refine (k1 _ ((extChartAt I x₀).left_inv (hx.mem z))).trans ?_
   have h1 := hk.symm_comp (hk.symm_mem z) (ξ (k.symm z))
   exact (congrArg (fun v => (mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z) v :

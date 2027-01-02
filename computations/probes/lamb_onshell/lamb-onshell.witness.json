@@ -129,5 +129,13 @@
   }
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "QED bound-state constant in exact sympy rationals (units m = 1, per alpha/pi); no q_0 is read"
+ "q0AnchorReason": "QED bound-state constant in exact sympy rationals (units m = 1, per alpha/pi); no q_0 is read",
+ "scriptFile": "lamb_onshell.py",
+ "scriptHash": "8ebf44bc27a6",
+ "scriptCommitSha": "8f1f7267383d192b488053602cad837062967f95",
+ "commitSha": "8f1f7267383d192b488053602cad837062967f95",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T15:28:41.329004+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

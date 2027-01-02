@@ -53,15 +53,52 @@ namespace QOU.QuarkState.LeftLine
 open QOU.QuarkState.Helicity QOU.QuarkState.OneSidedWeakVertex
   QOU.QuarkState.WeakChiralityRootLabel
 
-variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   [Ring A] [Algebra K A]
 variable {q : K} {σ : A}
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_pos_of_pos {a : K} (ha : 0 < a) (hu : IsUnit a) : 0 < ri a := by
+  rcases lt_trichotomy (ri a) 0 with h | h | h
+  · exfalso
+    have hm : a * ri a < 0 := mul_neg_of_pos_of_neg ha h
+    rw [Ring.mul_inverse_cancel _ hu] at hm
+    exact not_lt.mpr zero_le_one hm
+  · exfalso
+    have hm : a * ri a = 0 := by rw [h, mul_zero]
+    rw [Ring.mul_inverse_cancel _ hu] at hm
+    exact one_ne_zero hm
+  · exact h
+
+private theorem abs_ri_mul_abs {a : K} (hu : IsUnit a) : |a| * |ri a| = 1 := by
+  rw [← abs_mul, Ring.mul_inverse_cancel _ hu, abs_one]
+
+private theorem abs_ri_lt_one_of_one_lt {a : K} (hu : IsUnit a) (h : 1 < |a|) : |ri a| < 1 := by
+  have ha : 0 < |a| := lt_trans zero_lt_one h
+  have hri : 0 < |ri a| := by
+    have hm := abs_ri_mul_abs hu
+    exact pos_of_mul_pos_right (by rw [hm]; exact zero_lt_one) ha.le
+  by_contra hge
+  push_neg at hge
+  have : 1 < |a| * |ri a| := by nlinarith
+  rw [abs_ri_mul_abs hu] at this
+  exact lt_irrefl _ this
+
+private theorem one_lt_abs_ri_of_lt_one {a : K} (hu : IsUnit a) (ha : a ≠ 0) (h : |a| < 1) :
+    1 < |ri a| := by
+  have hpos : 0 < |a| := abs_pos.mpr ha
+  by_contra hle
+  push_neg at hle
+  have : |a| * |ri a| < 1 := by nlinarith
+  rw [abs_ri_mul_abs hu] at this
+  exact lt_irrefl _ this
 
 /-- **Owner ruling 2026-11-15 (definition).** The left line is the eigenline on which the
 positive-crossing generator `σ` (a letter at parameter `q`) acts with eigenvalue of size
 `> 1`. At `|q| = 1` neither eigenvalue qualifies; the `else` branch is then only a
 default, and the label-independence lemma below excludes that case. -/
-noncomputable def leftLine (q : K) (σ : A) : A := modLine q σ
+noncomputable def leftLine (q : K) (σ : A) : A := if 1 < |q| then Pp q σ else Pm q σ
 
 /-- The complementary (right) line. -/
 noncomputable def rightLine (q : K) (σ : A) : A := if 1 < |q| then Pm q σ else Pp q σ
@@ -78,54 +115,61 @@ theorem rightLine_of_one_lt (h : 1 < |q|) : rightLine q σ = Pm q σ := if_pos h
 
 theorem rightLine_of_not_one_lt (h : ¬ 1 < |q|) : rightLine q σ = Pp q σ := if_neg h
 
-theorem leftLine_add_rightLine (hq2 : q + q⁻¹ ≠ 0) :
+theorem leftLine_add_rightLine (hq2 : IsUnit (q + ri q)) :
     leftLine q σ + rightLine q σ = 1 := by
   by_cases h : 1 < |q|
-  · rw [leftLine_of_one_lt h, rightLine_of_one_lt h, Pp_add_Pm hq2]
-  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, add_comm, Pp_add_Pm hq2]
+  · rw [leftLine_of_one_lt h, rightLine_of_one_lt h, Pp_add_PmR hq2]
+  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, add_comm, Pp_add_PmR hq2]
 
 /-- **0. Label independence.** -/
-theorem leftLine_neg_inv (hq : q ≠ 0) (h1 : |q| ≠ 1) :
-    leftLine (-q⁻¹) σ = leftLine q σ :=
-  modLine_neg_inv hq h1
+theorem leftLine_neg_inv (hq : IsUnit q) (h1 : |q| ≠ 1) :
+    leftLine (-ri q) σ = leftLine q σ := by
+  have hne : q ≠ 0 := hq.ne_zero
+  unfold leftLine
+  rw [abs_neg]
+  rcases lt_or_gt_of_ne h1 with h | h
+  · have hlt : 1 < |ri q| := one_lt_abs_ri_of_lt_one hq hne h
+    rw [if_pos hlt, if_neg (not_lt.mpr h.le), Pp_neg_invR (Or.inl hq)]
+  · have hgt : ¬ 1 < |ri q| := not_lt.mpr (abs_ri_lt_one_of_one_lt hq h).le
+    rw [if_neg hgt, if_pos h, Pm_neg_invR (Or.inl hq)]
 
 /-- **1. Flavour-blind**: the left line of `σ` is an eigenline of `σ⁻¹`. -/
-theorem flip_eigenline_left :
-    leftLine q σ = Pp q⁻¹ (flip q σ) ∨ leftLine q σ = Pm q⁻¹ (flip q σ) := by
+theorem flip_eigenline_left (hq : IsUnit q ∨ q = 0) :
+    leftLine q σ = Pp (ri q) (flip q σ) ∨ leftLine q σ = Pm (ri q) (flip q σ) := by
   by_cases h : 1 < |q|
-  · left; rw [leftLine_of_one_lt h, flip_Pp]
-  · right; rw [leftLine_of_not_one_lt h, flip_Pm]
+  · left; rw [leftLine_of_one_lt h, flip_PpR hq]
+  · right; rw [leftLine_of_not_one_lt h, flip_PmR hq]
 
 /-- **3. Universality**, generator: `σ` acts on the left line by a scalar. -/
-theorem leftLine_eigen_sigma (hq : q ≠ 0) (hs : IsLetter q σ) :
+theorem leftLine_eigen_sigma (hq : IsUnit q) (hs : IsLetter q σ) :
     ∃ c : K, σ * leftLine q σ = c • leftLine q σ := by
   by_cases h : 1 < |q|
-  · exact ⟨q, by rw [leftLine_of_one_lt h, eigen_plus hq hs]⟩
-  · exact ⟨-q⁻¹, by rw [leftLine_of_not_one_lt h, eigen_minus hq hs]⟩
+  · exact ⟨q, by rw [leftLine_of_one_lt h, eigen_plusR hq hs]⟩
+  · exact ⟨-ri q, by rw [leftLine_of_not_one_lt h, eigen_minusR hq hs]⟩
 
 /-- **3. Universality**, other flavour: `σ⁻¹` acts on the same line by a scalar. -/
-theorem leftLine_eigen_flip (hq : q ≠ 0) (hs : IsLetter q σ) :
+theorem leftLine_eigen_flip (hq : IsUnit q) (hs : IsLetter q σ) :
     ∃ c : K, flip q σ * leftLine q σ = c • leftLine q σ := by
   by_cases h : 1 < |q|
-  · exact ⟨q⁻¹, by rw [leftLine_of_one_lt h, flip_eigen_plus hq hs]⟩
-  · exact ⟨-q, by rw [leftLine_of_not_one_lt h, flip_eigen_minus hq hs]⟩
+  · exact ⟨ri q, by rw [leftLine_of_one_lt h, flip_eigen_plusR hq hs]⟩
+  · exact ⟨-q, by rw [leftLine_of_not_one_lt h, flip_eigen_minusR hq hs]⟩
 
 /-- **2. On the left line the weak vertex acts as `σ⁻¹`** (it changes flavour there). -/
-theorem weakVertex_mul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
+theorem weakVertex_mul_leftLine (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
     weakVertex q σ * leftLine q σ = flip q σ * leftLine q σ := by
   unfold weakVertex
   by_cases h : 1 < |q|
-  · rw [if_pos h, leftLine_of_one_lt h, oneSidedL_mul_Pp hq hq2 hs, flip_eigen_plus hq hs]
-  · rw [if_neg h, leftLine_of_not_one_lt h, oneSidedR_mul_Pm hq hq2 hs,
-      flip_eigen_minus hq hs]
+  · rw [if_pos h, leftLine_of_one_lt h, oneSidedL_mul_PpR hq hq2 hs, flip_eigen_plusR hq hs]
+  · rw [if_neg h, leftLine_of_not_one_lt h, oneSidedR_mul_PmR hq hq2 hs,
+      flip_eigen_minusR hq hs]
 
 /-- **2. On the right line the weak vertex acts as `σ`** (no flavour change). -/
-theorem weakVertex_mul_rightLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
+theorem weakVertex_mul_rightLine (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
     weakVertex q σ * rightLine q σ = σ * rightLine q σ := by
   unfold weakVertex
   by_cases h : 1 < |q|
-  · rw [if_pos h, rightLine_of_one_lt h, oneSidedL_mul_Pm hq hq2 hs, eigen_minus hq hs]
-  · rw [if_neg h, rightLine_of_not_one_lt h, oneSidedR_mul_Pp hq hq2 hs, eigen_plus hq hs]
+  · rw [if_pos h, rightLine_of_one_lt h, oneSidedL_mul_PmR hq hq2 hs, eigen_minusR hq hs]
+  · rw [if_neg h, rightLine_of_not_one_lt h, oneSidedR_mul_PpR hq hq2 hs, eigen_plusR hq hs]
 
 /-- **4. Regime dependence**: `leftLine = P₊` iff `|q| > 1`. -/
 theorem leftLine_eq_Pp_iff (hne : Pp q σ ≠ Pm q σ) : leftLine q σ = Pp q σ ↔ 1 < |q| := by
@@ -136,29 +180,27 @@ theorem leftLine_eq_Pp_iff (hne : Pp q σ ≠ Pm q σ) : leftLine q σ = Pp q σ
 
 /-- **5. Mirror**: with `σ⁻¹` as the positive crossing (parameter `q⁻¹`), the left line
 is the original right line. -/
-theorem leftLine_mirror (h1 : |q| ≠ 1) (hq : q ≠ 0) :
-    leftLine q⁻¹ (flip q σ) = rightLine q σ := by
-  have hpos : 0 < |q| := abs_pos.mpr hq
+theorem leftLine_mirror (h1 : |q| ≠ 1) (hq : IsUnit q) :
+    leftLine (ri q) (flip q σ) = rightLine q σ := by
+  have hne : q ≠ 0 := hq.ne_zero
   by_cases h : 1 < |q|
-  · have : ¬ 1 < |q⁻¹| := by
-      rw [abs_inv]; exact not_lt.mpr (inv_lt_one_of_one_lt₀ h).le
-    rw [leftLine_of_not_one_lt this, rightLine_of_one_lt h, flip_Pm]
+  · have : ¬ 1 < |ri q| := not_lt.mpr (abs_ri_lt_one_of_one_lt hq h).le
+    rw [leftLine_of_not_one_lt this, rightLine_of_one_lt h, flip_PmR (Or.inl hq)]
   · have hlt : |q| < 1 := lt_of_le_of_ne (not_lt.mp h) h1
-    have : 1 < |q⁻¹| := by rw [abs_inv]; exact (one_lt_inv₀ hpos).mpr hlt
-    rw [leftLine_of_one_lt this, rightLine_of_not_one_lt h, flip_Pp]
+    have : 1 < |ri q| := one_lt_abs_ri_of_lt_one hq hne hlt
+    rw [leftLine_of_one_lt this, rightLine_of_not_one_lt h, flip_PpR (Or.inl hq)]
 
 /-! ### 6. `−σ⁻¹` is not the image of any braid word -/
 
 /-- An index character sends `σ⁻¹` to `q⁻¹`. -/
-theorem index_flip (χ : A →ₐ[K] K) (hχ : χ σ = q) : χ (flip q σ) = q⁻¹ := by
+theorem index_flip (χ : A →ₐ[K] K) (hχ : χ σ = q) : χ (flip q σ) = ri q := by
   unfold Helicity.flip
-  simp only [Ring.inverse_eq_inv']
   rw [map_sub, hχ, map_smul, map_one, smul_eq_mul, mul_one]
   ring
 
 /-- Every product of letters valued `q` or `q⁻¹` by the index character is positive. -/
-theorem index_prod_pos (χ : A →ₐ[K] K) (hq : 0 < q) (l : List A)
-    (hl : ∀ y ∈ l, χ y = q ∨ χ y = q⁻¹) : 0 < χ l.prod := by
+theorem index_prod_pos (χ : A →ₐ[K] K) (hq : 0 < q) (hqu : IsUnit q) (l : List A)
+    (hl : ∀ y ∈ l, χ y = q ∨ χ y = ri q) : 0 < χ l.prod := by
   induction l with
   | nil => simp
   | cons a t ih =>
@@ -166,16 +208,16 @@ theorem index_prod_pos (χ : A →ₐ[K] K) (hq : 0 < q) (l : List A)
     have ht : 0 < χ t.prod := ih fun y hy => hl y (List.mem_cons_of_mem a hy)
     rcases hl a List.mem_cons_self with h | h <;> rw [h]
     · exact mul_pos hq ht
-    · exact mul_pos (inv_pos.mpr hq) ht
+    · exact mul_pos (ri_pos_of_pos hq hqu) ht
 
 /-- **Well-posedness.** Given an index character with `χ σ = q > 0`, no braid word
 (a product of letters each sent to `q` or `q⁻¹`) equals `−σ⁻¹`. -/
-theorem neg_flip_ne_braid_image (χ : A →ₐ[K] K) (hq : 0 < q) (hχ : χ σ = q) (l : List A)
-    (hl : ∀ y ∈ l, χ y = q ∨ χ y = q⁻¹) : l.prod ≠ -flip q σ := by
+theorem neg_flip_ne_braid_image (χ : A →ₐ[K] K) (hq : 0 < q) (hqu : IsUnit q) (hχ : χ σ = q)
+    (l : List A) (hl : ∀ y ∈ l, χ y = q ∨ χ y = ri q) : l.prod ≠ -flip q σ := by
   intro h
-  have hp := index_prod_pos χ hq l hl
+  have hp := index_prod_pos χ hq hqu l hl
   rw [h, map_neg, index_flip χ hχ] at hp
-  have : 0 < q⁻¹ := inv_pos.mpr hq
+  have : 0 < ri q := ri_pos_of_pos hq hqu
   linarith
 
 end QOU.QuarkState.LeftLine

@@ -1,5 +1,8 @@
 import MathlibExt.QMat.GlSplit
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The splitting of a quantum matrix into columns, or into rows, as comodules
 
@@ -69,10 +72,10 @@ noncomputable abbrev coactR [Fintype J] := comulQ R q qi I J J
 
 /-- The comultiplication is coassociative. -/
 theorem comulQ_coassoc {L : Type} [LinearOrder L] [Fintype K] [Fintype L] (x : Alg R q qi I J) :
-    Algebra.TensorProduct.assoc R R _ _ _
+    Algebra.TensorProduct.assoc R R R _ _ _
       (Algebra.TensorProduct.map (comulQ R q qi I L K) (AlgHom.id R _) (comulQ R q qi I J L x)) =
       Algebra.TensorProduct.map (AlgHom.id R _) (comulQ R q qi K J L) (comulQ R q qi I J K x) := by
-  have h : ((Algebra.TensorProduct.assoc R R _ _ _).toAlgHom.comp
+  have h : ((Algebra.TensorProduct.assoc R R R _ _ _).toAlgHom.comp
       (Algebra.TensorProduct.map (comulQ R q qi I L K) (AlgHom.id R _))).comp
         (comulQ R q qi I J L) =
       (Algebra.TensorProduct.map (AlgHom.id R _) (comulQ R q qi K J L)).comp

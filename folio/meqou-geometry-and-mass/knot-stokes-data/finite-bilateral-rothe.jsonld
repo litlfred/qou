@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/lem-finite-bilateral-rothe",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:finite-bilateral-rothe",
+  "kind": "lemma",
+  "title": "The finite form of the triple product",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-finite-bilateral-rothe"
+  ],
+  "cites": [
+    "references/andrews1976",
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "rothe-identity",
+    "jacobi-triple-product",
+    "q-binomial"
+  ],
+  "leanRef": "qou:MathlibExt.JacobiTripleProduct.bilateral_rothe_gw_laurent",
+  "text": "finite-bilateral-rothe.md",
+  "provenance": "authored"
+}

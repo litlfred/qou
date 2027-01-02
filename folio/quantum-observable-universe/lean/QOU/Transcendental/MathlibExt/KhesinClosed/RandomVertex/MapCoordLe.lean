@@ -52,7 +52,7 @@ theorem map_coord_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     exact (norm_le_nrm _).trans (le_trans hx.2 hr)
   refine h2.trans ((hπ.le _ h1).trans ?_)
   rw [mul_assoc]
-  exact mul_le_mul_left' (h _ hB) _
+  exact mul_le_mul_right (h _ hB) _
 
 end
 

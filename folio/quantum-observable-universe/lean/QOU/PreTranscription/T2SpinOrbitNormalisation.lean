@@ -519,7 +519,11 @@ theorem lift_independent {k : Type*} [CommRing k] (δ : k) :
   · intro l m h
     rw [source, source, smul_eq, smul_eq] at h
     have h1 := congrArg (fun x => (AetherExt.snd (Op2.c x)).snd) h
-    simpa [dir, well, gam, eps, const, modelKin, kin, qRoot, ofBase] using h1
+    have hof : ∀ c, ofBase (DualNumber k) (algebraMap k (DualNumber k) δ) c = ⟨c, 0⟩ :=
+      fun _ => rfl
+    simp [dir, well, gam, eps, const, modelKin, kin, qRoot, hof,
+      -TrivSqZeroExt.algebraMap_eq_inl] at h1
+    simpa [TrivSqZeroExt.algebraMap_eq_inl] using h1
   · intro hk
     exact lift_not_poly (bar k δ) (eps k δ) (eps_mul_eps δ) (eps_ne_zero δ)
 

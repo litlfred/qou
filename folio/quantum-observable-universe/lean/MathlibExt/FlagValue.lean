@@ -66,6 +66,8 @@ variable {Y S F : Type u} [SMul Γ Y] [SMul Γ S] [Fintype F] {ε : F → ℤ} {
   [∀ n, SMul Γ (A.S n)] {str : ∀ {n : ℕ}, (Fin (n + 1) → Y) → A.S n} {G : Type*} [AddCommGroup G] [Module k G]
   {I : SC A k 3 →ₗ[k] G} {K : SC (coneOver S A) k 2 →ₗ[k] G}
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **Moving the points of the flags.** The sum of `K` over the flags does not change. -/
 theorem sum_move (h : Flags Γ ε v p q) (hs : ∀ (γ : Γ) {n : ℕ} (w : Fin (n + 1) → Y), str (fun j => γ • w j) = γ • str w)
     (hf : ∀ {n : ℕ} (w : Fin (n + 2) → Y) i, A.act (fv n i) (str w) = str (w ∘ i.succAbove))

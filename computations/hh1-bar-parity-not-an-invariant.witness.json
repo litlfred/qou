@@ -29,10 +29,10 @@
   "fit_performed": false,
   "scriptFile": "hh1_bar_parity_is_not_an_invariant.py",
   "scriptHash": "999c248815ab",
-  "scriptCommitSha": "unknown",
-  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "python",
-  "computedAt": "2026-12-22T18:50:18.054661+00:00",
+  "computedAt": "2027-01-02T12:59:29.555605+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

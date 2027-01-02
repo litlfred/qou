@@ -36,8 +36,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:38.192506+00:00",
+ "computedAt": "2027-01-02T11:33:17.632441+00:00",
  "scriptFile": "rn_ra_probe.py",
- "scriptHash": "3054f8d468af",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "85e23218c4ab",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

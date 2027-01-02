@@ -1,0 +1,404 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T08:47:15.882301+00:00",
+  "commitSha": "63517b466992c7546c507aa906f59ec097ff81da",
+  "assertions": [
+    {
+      "name": "Dual-engine FLINT 150-dps vs mpmath 140-dps max discrepancy across all 50 certified quantities",
+      "computed": "2.80941578818455651599898180929898498558635056377361858400383e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "python-flint 150-dps arb vs mpmath 140-dps"
+    },
+    {
+      "name": "All 9 Stage-T2 SymPy symbolic identities have zero defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge"
+    },
+    {
+      "name": "Exact Hecke H_3(q_0) 3D nucleon character identity |tr_W(V^3) + tracePoly(q_0)*q_0^-6| < 1e-130",
+      "computed": "1.57450221271103642620100755991020948349306770297570984128622e-140",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-130",
+      "source": "QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge.nucHeckeTrace_borromeanV3"
+    },
+    {
+      "name": "Pathway A1 cross-check against merged #21754 witness < 1e-80 MeV",
+      "computed": "1.61926610798560492394286584359557883590155332443812422135635e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "computations/standard_model/np-two-sector-pathway-a.witness.json"
+    },
+    {
+      "name": "Neutron lifetime tau_n cross-check against merged lifetime witness < 1e-75 s",
+      "computed": "2.23489818816991964810308470137251018553591983318918023159431e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json"
+    },
+    {
+      "name": "Pathway A1 collapses R2 free-neutron splitting residual > 480x and tau_n sits within 0.3 sigma of PDG bottle",
+      "computed": "0.27838892175599615957",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.3",
+      "source": "PDG 2024 bottle tau_n = 878.4 +/- 0.5 s; CODATA 2022 Delta m_np"
+    },
+    {
+      "name": "Type-B strong split / QOU #21770 (m_d - m_u) implied scalar charge g_S agrees with FLAG 2024 within 0.5 sigma",
+      "computed": "0.30366393063825329176",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "FLAG 2024 g_S^{u-d}(2 GeV) = 1.02 +/- 0.10"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 477,
+  "computation": "neutron-split-c3-weak-trace-and-two-sector-closure",
+  "scriptFile": "neutron_split_c3_weak_trace_and_two_sector_closure_probe.py",
+  "scriptHash": "9bb62569999f",
+  "scriptCommitSha": "63517b466992c7546c507aa906f59ec097ff81da",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 60,
+    "guard_digits": 80,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/neutron_split_c3_weak_trace_and_two_sector_closure_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/neutron_split_c3_weak_trace_and_two_sector_closure_probe.py --write"
+  },
+  "description": "Certified 100-dps proton-pinned dual-engine (FLINT 150-dps arb + mpmath 140-dps, 0 quadrature, 0 float64) closure of free-neutron split Delta m_np, C3 (NucleonSplitScale), and WeakAmplitudeIsWeightTrace: unconditionally discharges all 6/6 WeakAmplitudeIsWeightTrace fields on Hecke H_3(q) V^3 and both NucleonSplitScale fields for Two-Sector Pathway A1 (487.5x collapse: -17,243 eV -> +35.37 eV, tau_n = 878.26 s [-0.278 sigma]), links Type-B strong split to #21770 m_d - m_u via g_S^{u-d} = 1.050 (+0.30 sigma FLAG), and certifies the complete zero-fit sub-leading budget (2-loop QED -> +27.80 eV / -0.211 sigma; selected='none', fitted_parameters=0, fake_retirements=0).",
+  "parameters": {
+    "flint_dps": 150,
+    "work_dps": 140,
+    "output_dps": 100,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "protocol": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "flint_dps": 150,
+      "work_dps": 140,
+      "output_dps": 100,
+      "quadrature_calls": 0,
+      "lean_bridge": "QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge",
+      "audit_doc": "docs/audits/2026-12-31-neutron-split-c3-weak-trace-and-two-sector-closure-audit.md"
+    },
+    "upstream_witness_sha256": {
+      "np_two_sector_pathway_a": "717462d741d747e423cfec78d1498d1b48b0c6cc52e5bb3354a7419a4e683c19",
+      "neutron_lifetime_pathway_a_closure": "aae59fa2375ff02463897c82d2b153aec45970db75582ff3ceff26f8dc7a79fc",
+      "nucleon_polarizabilities_and_baldin_sum_rule": "535cb874e4dcb67d7580dc47645679a3af593b5c1e7659104c62fec039500d04",
+      "light_top_quark_and_neutrino_mass_bridge": "875211fc65f2e145467e66fd251b090ded135b386797506d0997d8ac51a7f788"
+    },
+    "lean_hypothesis_class_discharge_ledger": {
+      "WeakAmplitudeIsWeightTrace": {
+        "target_class": "QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
+        "conjecture_ref": "conj:weak-amplitude-weight-trace",
+        "fields_total": 6,
+        "fields_algebraically_discharged": 6,
+        "discharge_theorem_generic": "weakAmplitudeIsWeightTrace_of_normalized_tracial",
+        "discharge_theorem_heckeH3": "weakAmplitudeIsWeightTrace_on_heckeH3_borromeanV3",
+        "minimal_isolated_leaf": "PhysicalWeakAmplitudeReadingLeaf",
+        "status": "all_6_fields_unconditionally_discharged_on_H3q_V3_single_physical_reading_leaf_isolated"
+      },
+      "NucleonSplitScale": {
+        "target_class": "QOU.Nuclear.SplitScale.NucleonSplitScale",
+        "conjecture_ref": "conj:decay-energy-scale (C3 under R2)",
+        "fields_total": 2,
+        "fields_algebraically_discharged": 2,
+        "discharge_theorem_pathwayA1": "nucleonSplitScale_of_pathwayA1",
+        "discharge_theorem_radiative_ext": "nucleonSplitScale_of_two_sector_radiative_extension",
+        "minimal_isolated_leaf": "TwoSectorCottinghamAnalyticLeaf",
+        "status": "both_fields_unconditionally_discharged_for_Pathway_A1_and_extensions_single_continuum_leaf_isolated"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "all_zero_defect": true,
+      "defects": {
+        "hecke_h3_nuc_trace_borromeanV3_eq_neg_tracePoly": "0",
+        "weak_amplitude_hecke_closed_form": "0",
+        "cartan_three_quark_proton_weight": "0",
+        "cartan_three_quark_neutron_weight": "0",
+        "geometric_recoil_cleared_excess": "0",
+        "cottingham_cm_mass_prefactor_shift": "0",
+        "schwinger_one_loop_magnetic_shift": "0",
+        "qbeta_residual_amplification": "0",
+        "lifetime_phase_space_transfer": "0"
+      }
+    },
+    "pillar1_hecke_h3_weak_amplitude_realization": {
+      "q0_100dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137138257183674609",
+      "alpha_inv_form_c_100dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374890967767950659918",
+      "form_c_cubic_residual": "0.0",
+      "tr_W_V3_hecke_100dps": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740448748467134510",
+      "tr_W_V3_tracePoly_100dps": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740448748467134510",
+      "tr_W_identity_residual": "1.57450221271e-140",
+      "eps_hecke_100dps": "0.2086551269037518368376085194998147893662547553832065225690205253226547521323879065745760305196972267",
+      "R2_baseline_dm_np_MeV": "1.27608943584",
+      "R2_baseline_rel_err_pct": "-1.333228232",
+      "R2_baseline_m_n_rel_ppm": "-18.35218329",
+      "R2_baseline_Q_beta_rel_pct": "-2.204056563",
+      "R2_baseline_tau_n_s": "959.0287164"
+    },
+    "pillar2_pathway_a1_c3_closure_and_isospin_check": {
+      "dm_strong_TypeB_MeV_100dps": "2.720654922507247926922073370523504273235937901322499233140705068391794738957761377870526531393627157",
+      "dm_strong_pull_vs_BMW2015_sigma": "0.68224720",
+      "qou_21770_md_minus_mu_MeV": "2.59019608822",
+      "implied_gS_u_minus_d_100dps": "1.050366393063825329176341712902953647776983144009214912328019916624829284516677464307998697869838297",
+      "implied_gS_short": "1.050366393",
+      "implied_gS_pull_vs_FLAG2024_sigma": "0.30366393",
+      "dm_em_WL_MeV_100dps": "-1.416258725477000381535943099206381016474177804315067804340915691646317319056150102043180306143524186",
+      "dm_em_WL_electric_MeV": "-0.767344552110",
+      "dm_em_WL_magnetic_MeV": "-0.648914173367",
+      "dm_em_GL_MeV": "-0.793860175610",
+      "dm_em_WL_minus_GL_MeV": "-0.622398549867",
+      "dm_em_WL_pull_vs_WLCM2012_sigma": "-0.24735899",
+      "dm_static_MeV_100dps": "1.304396197030247545386130271317123256761760097007431428799789376745477419901611275827346225250102971",
+      "foldy_darwin_recoil_eV": "-11028.31323",
+      "dm_np_A1_MeV_100dps": "1.293367883795872363179643112620248136714914189330672229925259983272380864286837750337161926610798560",
+      "eps_A1_dimensionless_100dps": "0.001378457164366128973589723946564851387861092711490870994343378796617350589126639770974467967395897142",
+      "m_n_A1_MeV_100dps": "939.5654573111201197271196431126202481367149141893306722299252599832723808642868377503371619266107986",
+      "Q_beta_A1_MeV_100dps": "0.7823689331058723631796431126202481367149141893306722299252599832723808642868377503371619266107985605",
+      "residual_A1_eV": "35.37379587",
+      "R2_to_A1_error_collapse_factor": "487.4533178",
+      "upstream_pathway_a_cross_check_MeV": "1.61926610799e-85",
+      "upstream_tau_n_cross_check_s": "2.23489818817e-84"
+    },
+    "pillar3_first_principles_subleading_budget_35eV": {
+      "selected": "none",
+      "arms": [
+        {
+          "arm": "R2_single_scale_baseline",
+          "dm_np_MeV_100dps": "1.276089435839249790793450339633060718126421813608166112240122810158706812558987588063838563129245355",
+          "dm_np_MeV_short": "1.27608943584",
+          "shift_from_A1_eV": "-17278.44796",
+          "residual_vs_CODATA_eV": "-17243.07416",
+          "dm_np_rel_ppm": "-13332.28232",
+          "m_n_rel_ppm": "-18.35218329",
+          "Q_beta_MeV_short": "0.765090485149",
+          "Q_beta_rel_ppm": "-22040.56563",
+          "pull_sigma_vs_CODATA_dm_np": "-45376.511",
+          "tau_n_s": "959.0287164",
+          "tau_n_pull_sigma_PDG_bottle": "161.25743"
+        },
+        {
+          "arm": "Pathway_A1_baseline",
+          "dm_np_MeV_100dps": "1.293367883795872363179643112620248136714914189330672229925259983272380864286837750337161926610798560",
+          "dm_np_MeV_short": "1.29336788380",
+          "shift_from_A1_eV": "0.0",
+          "residual_vs_CODATA_eV": "35.37379587",
+          "dm_np_rel_ppm": "27.35089051",
+          "m_n_rel_ppm": "0.03764625570",
+          "Q_beta_MeV_short": "0.782368933106",
+          "Q_beta_rel_ppm": "45.21574647",
+          "pull_sigma_vs_CODATA_dm_np": "93.088937",
+          "tau_n_s": "878.2608055",
+          "tau_n_pull_sigma_PDG_bottle": "-0.27838892"
+        },
+        {
+          "arm": "Arm1_A1_plus_2loop_QED_scale",
+          "dm_np_MeV_100dps": "1.293360306991742283523890359745866402862273837170149773841385504218644628283752826087223016458395233",
+          "dm_np_MeV_short": "1.29336030699",
+          "shift_from_A1_eV": "-7.576804130",
+          "residual_vs_CODATA_eV": "27.79699174",
+          "dm_np_rel_ppm": "21.49253307",
+          "m_n_rel_ppm": "0.02958209757",
+          "Q_beta_MeV_short": "0.782361356302",
+          "Q_beta_rel_ppm": "35.53086968",
+          "pull_sigma_vs_CODATA_dm_np": "73.149978",
+          "tau_n_s": "878.2943446",
+          "tau_n_pull_sigma_PDG_bottle": "-0.21131074"
+        },
+        {
+          "arm": "Arm2_A1_mN_in_FoldyDarwin",
+          "dm_np_MeV_100dps": "1.293383070151153088242489911008893426679664227250726555990454087706549446180287671788828281591006645",
+          "dm_np_MeV_short": "1.29338307015",
+          "shift_from_A1_eV": "15.18635528",
+          "residual_vs_CODATA_eV": "50.56015115",
+          "dm_np_rel_ppm": "39.09292526",
+          "m_n_rel_ppm": "0.05380942532",
+          "Q_beta_MeV_short": "0.782384119461",
+          "Q_beta_rel_ppm": "64.62735818",
+          "pull_sigma_vs_CODATA_dm_np": "133.05303"
+        },
+        {
+          "arm": "Arm3_A1_exact_geometric_recoil",
+          "dm_np_MeV_100dps": "1.293460343448133995333029345364307659463440836095830495509992959419643402830901847814004322686080752",
+          "dm_np_MeV_short": "1.29346034345",
+          "shift_from_A1_eV": "92.45965226",
+          "residual_vs_CODATA_eV": "127.8334481",
+          "dm_np_rel_ppm": "98.84035787",
+          "m_n_rel_ppm": "0.1360530830",
+          "Q_beta_MeV_short": "0.782461392758",
+          "Q_beta_rel_ppm": "163.4001848",
+          "pull_sigma_vs_CODATA_dm_np": "336.40381",
+          "tau_n_s": "877.8516555",
+          "tau_n_pull_sigma_PDG_bottle": "-1.0966889"
+        },
+        {
+          "arm": "Arm4_A1_mN_in_Cottingham_pref_and_kappa",
+          "dm_np_MeV_100dps": "1.293562561551226600882365924537133023671811167500423679128098616640459303535629335373568959782803756",
+          "dm_np_MeV_short": "1.29356256155",
+          "shift_from_A1_eV": "194.6777554",
+          "residual_vs_CODATA_eV": "230.0515512",
+          "dm_np_rel_ppm": "177.8750240",
+          "m_n_rel_ppm": "0.2448460428",
+          "Q_beta_MeV_short": "0.782563610861",
+          "Q_beta_rel_ppm": "294.0581399",
+          "pull_sigma_vs_CODATA_dm_np": "605.39882"
+        },
+        {
+          "arm": "Arm5_A1_asymmetric_mn_neutron_Cottingham",
+          "dm_np_MeV_100dps": "1.292871490915550201940935081649702982922439936576633379763655797634469605870737141902092401154729686",
+          "dm_np_MeV_short": "1.29287149092",
+          "shift_from_A1_eV": "-496.3928803",
+          "residual_vs_CODATA_eV": "-461.0190844",
+          "dm_np_rel_ppm": "-356.4582819",
+          "m_n_rel_ppm": "-0.4906755287",
+          "Q_beta_MeV_short": "0.781872540226",
+          "Q_beta_rel_ppm": "-589.2871128",
+          "pull_sigma_vs_CODATA_dm_np": "-1213.2081"
+        },
+        {
+          "arm": "Arm6a_A1_1loop_Schwinger_anomalous_only",
+          "dm_np_MeV_100dps": "1.292868753615272160404271694937632647700869805782305135563692664277421496875763681440674431140850018",
+          "dm_np_MeV_short": "1.29286875362",
+          "shift_from_A1_eV": "-499.1301806",
+          "residual_vs_CODATA_eV": "-463.7563847",
+          "dm_np_rel_ppm": "-358.5747525",
+          "m_n_rel_ppm": "-0.4935888972",
+          "Q_beta_MeV_short": "0.781869802925",
+          "Q_beta_rel_ppm": "-592.7860044",
+          "pull_sigma_vs_CODATA_dm_np": "-1220.4115"
+        },
+        {
+          "arm": "Arm6b_A1_1loop_Schwinger_full_GM2",
+          "dm_np_MeV_100dps": "1.291872449319222742533682315506996424698636972130714304342144834350782733474300209757942011801323679",
+          "dm_np_MeV_short": "1.29187244932",
+          "shift_from_A1_eV": "-1495.434477",
+          "residual_vs_CODATA_eV": "-1460.060681",
+          "dm_np_rel_ppm": "-1128.913616",
+          "m_n_rel_ppm": "-1.553977320",
+          "Q_beta_MeV_short": "0.780873498629",
+          "Q_beta_rel_ppm": "-1866.289211",
+          "pull_sigma_vs_CODATA_dm_np": "-3842.2649"
+        },
+        {
+          "arm": "Arm7_A1_mN_in_Cottingham_pref_only",
+          "dm_np_MeV_100dps": "1.292400010680916296170315495489304932534979603811789219652351451177207848150272687864619273749483017",
+          "dm_np_MeV_short": "1.29240001068",
+          "shift_from_A1_eV": "-967.8731150",
+          "residual_vs_CODATA_eV": "-932.4993191",
+          "dm_np_rel_ppm": "-721.0050871",
+          "m_n_rel_ppm": "-0.9924822403",
+          "Q_beta_MeV_short": "0.781401059991",
+          "Q_beta_rel_ppm": "-1191.945952",
+          "pull_sigma_vs_CODATA_dm_np": "-2453.9456"
+        }
+      ],
+      "inelastic_polarizability_scale_from_21941": {
+        "beta_p_minus_beta_n_1e4fm3": "-1.795442025",
+        "dm_inel_dip4_m0_LambdaD_keV": "-118.6776448",
+        "dm_inel_dip4_m0_mrho_keV": "-83.98771022",
+        "ratio_inelastic_mrho_over_A1_residual": "2374.2917"
+      },
+      "tau_n_endpoint_comparison": {
+        "R2_tau_n_s": "959.0287164",
+        "Pathway_A1_tau_n_s": "878.2608055",
+        "Pathway_A1_pull_PDG_bottle_sigma": "-0.27838892",
+        "Arm1_2loop_QED_tau_n_s": "878.2943446",
+        "Arm1_2loop_QED_pull_PDG_bottle_sigma": "-0.21131074",
+        "Arm3_geom_recoil_tau_n_s": "877.8516555",
+        "Arm3_geom_recoil_pull_PDG_bottle_sigma": "-1.0966889",
+        "CODATA_endpoint_tau_n_s": "878.4174029",
+        "CODATA_endpoint_pull_PDG_bottle_sigma": "0.034805741",
+        "A1_minus_CODATA_tau_n_shift_s": "-0.1565973313"
+      },
+      "honest_physical_conclusion": "Two-Sector Pathway A1 collapses the R2 free-neutron splitting error 487.5x (-17,243 eV -> +35.37 eV, +27.35 ppm on Delta m_np, +0.03765 ppm on m_n, +45.21 ppm on Q_beta, tau_n = 878.26 s [-0.278 sigma vs PDG bottle]). Zero-fit 2-loop QED radiative scaling shifts this cleanly to +27.80 eV (tau_n = 878.29 s [-0.211 sigma]), while every O(alpha/(2pi)) Schwinger (-1.50 keV), inelastic polarizability (-84..-119 keV), and lattice/dispersive continuum uncertainty (+/-160..470 keV) exceeds +35.37 eV by 42x-13,300x; no continuous parameter is fitted."
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python_flint_150dps_arb",
+        "mpmath_140dps"
+      ],
+      "num_certified_quantities": 50,
+      "max_abs_discrepancy": "2.80941578818e-135",
+      "max_arb_ball_radius": "1.31050422350e-145",
+      "tolerance": "1e-120",
+      "all_passed": true
+    },
+    "comparison_boundary_experimental": {
+      "codata2022_dm_np_MeV": {
+        "value": "1.29333251",
+        "uncertainty": "3.8e-7"
+      },
+      "codata2022_m_n_MeV": {
+        "value": "939.56542052",
+        "uncertainty": "5.4e-7"
+      },
+      "bmw2015_dm_qcd_MeV": {
+        "value": "2.52",
+        "uncertainty": "0.2941088233970548"
+      },
+      "wlcm2012_dm_em_MeV": {
+        "value": "-1.30",
+        "uncertainty": "0.47"
+      },
+      "glr2020_dm_em_MeV": {
+        "value": "-0.58",
+        "uncertainty": "0.16"
+      },
+      "flag2024_gS_u_minus_d": {
+        "value": "1.02",
+        "uncertainty": "0.10"
+      },
+      "pdg2024_md_minus_mu_MeV": {
+        "value": "2.54",
+        "uncertainty": "0.10"
+      },
+      "pdg2024_beta_p_minus_n_1e4fm3": {
+        "value": "-1.2",
+        "uncertainty": "1.3"
+      },
+      "pdg2024_tau_n_bottle_s": {
+        "value": "878.4",
+        "uncertainty": "0.5"
+      },
+      "pdg2024_tau_n_beam_s": {
+        "value": "887.7",
+        "uncertainty": "2.2"
+      }
+    },
+    "elapsed_ms": 5328
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

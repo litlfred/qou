@@ -42,7 +42,7 @@ theorem mean_edge_right (j : Fin K) {R : ℝ} (hR : ρ j ≤ R) (A : ℝ) :
         a,
       (h a ha j).1.const_mul _, ?_, fun v => ?_⟩⟩
   · rw [lintegral_const_mul _ (h a ha j).1]
-    exact mul_le_mul_left' (h a ha j).2 _
+    exact mul_le_mul_right (h a ha j).2 _
   · beta_reduce
     rw [dbl_symm _ _ (continuousOn_of_piecewise (N.edge_smooth v j)) ha]
     exact absGauss_le_kap ha hA (fun t ht => ⟨(N.edge_in v j t ht).1,

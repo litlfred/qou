@@ -1,0 +1,1 @@
+Multiplying $c\,q^2 = 1$ by $q^{-2}$ gives $c = q^{-2}$, while multiplying $c\,q^{-2} = 1$ by $q^2$ gives $c = q^2$. Hence $q^2 = q^{-2}$, and multiplying both sides by $q^2$ yields $q^4 = 1$. Equivalently, $q^4 - 1 = q^4(1 - c q^{-2}) - (1 - c q^2) + c q^2(q q^{-1} + 1)(q q^{-1} - 1) = 0$ over any commutative ring $R$. $\square$

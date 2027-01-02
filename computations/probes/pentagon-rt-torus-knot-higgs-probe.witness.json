@@ -6,9 +6,9 @@
     "ratio_m_H": "0.626683802890976707993616121035853421532586831823822541959866",
     "value_MeV": "78398.1437416611861700013767415852630337266126611601999991793"
   },
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "compute": "pentagon_rt_torus_knot_higgs_probe",
-  "computedAt": "2026-12-22T16:25:19.956448+00:00",
+  "computedAt": "2027-01-01T23:00:37.242847+00:00",
   "description": "Q2: Reshetikhin-Turaev colored Jones J_N(T(2,8)) probe for candidate Higgs mass via RT-at-root-of-unity. Tests N = 2..12 at substrate q_0 and at roots of unity exp(2\u03c0i/N), exp(2\u03c0i/(N+2)). Mass-scale candidates: |J_N|\u00b7m_e, log|J_N|\u00b7m_e, etc. Compares to actual m_H/m_e \u2248 244811.",
   "durationMs": 0,
   "engine": "python",
@@ -744,9 +744,9 @@
       }
     }
   ],
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "scriptFile": "pentagon_rt_torus_knot_higgs_probe.py",
-  "scriptHash": "9e741f2f5881",
+  "scriptHash": "57956483bcaf",
   "status": "exploratory",
   "tags": [
     "rt-route",

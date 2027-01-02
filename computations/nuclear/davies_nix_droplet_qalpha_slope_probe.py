@@ -627,12 +627,14 @@ def main() -> int:
         sh_damped = sh0 * mp.exp(-theta2)
 
         c2_stiff = max(mp.mpf(0), (two / five) * a_surf_fcc * (am ** (two / three)) - (one / five) * ec_dn)
-        db_def = half * c2_stiff * (b2 ** 2)
+        # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02).
+        db_def = -(five / (four * mp.pi)) * c2_stiff * (b2 ** 2)
+        db_gain = half * c2_stiff * (b2 ** 2)  # the old plus sign, kept only in the sign-trap control (arm 4)
 
         b_sph_dn_droplet[(zi, ni)] = s_sym + esym_droplet + sh0 + dpair - ec_dn
         b_prol_undamped[(zi, ni)] = s_sym + esym_droplet + sh0 + dpair - ec_dn + db_def
         b_full_w5n1[(zi, ni)] = s_sym + esym_droplet + sh_damped + dpair - ec_dn + db_def
-        b_sign_trap_screened_plus_def[(zi, ni)] = s_sym + esym_vol_k2 + sh0 + dpair - ec_corp + db_def
+        b_sign_trap_screened_plus_def[(zi, ni)] = s_sym + esym_vol_k2 + sh0 + dpair - ec_corp + db_gain
 
     b_exp_56 = mp.mpf(str(ame_by_zn[(26, 30)]["binding_energy_total_keV"])) / thousand
     b_exp_208 = mp.mpf(str(ame_by_zn[(82, 126)]["binding_energy_total_keV"])) / thousand
@@ -734,6 +736,11 @@ def main() -> int:
             "qbeta_median_pct": fmt(_med(qb_rels), OUT_DPS),
         }
 
+    # Shape rule without data: each nucleus takes the one of the two computed shapes (spherical, or the prolate
+    # valence shape with its damped shell term) that has the lower energy, i.e. the larger binding.
+    b_lowest_shape = {zn: max(b_sph_dn_droplet[zn], b_full_w5n1[zn]) for zn in b_full_w5n1}
+    n_prolate_lowest = sum(1 for zn in b_full_w5n1 if b_full_w5n1[zn] > b_sph_dn_droplet[zn])
+
     arms = {
         "arm_1_spherical_davies_nix_droplet": score_arm(
             b_sph_dn_droplet,
@@ -741,19 +748,26 @@ def main() -> int:
         ),
         "arm_2_prolate_undamped_davies_nix_droplet": score_arm(
             b_prol_undamped,
-            "Arm 1 + Bohr-Wheeler prolate quadrupole relaxation +(1/2) C_2(Z, A) [beta_2^{FCC}(Z, N)]^2 (undamped shell).",
+            "Arm 1 + the proved prolate quadrupole cost -(5/4 pi) C_2(Z, A) [beta_2^{FCC}(Z, N)]^2 (undamped shell).",
         ),
         "arm_3_full_w5n1_davies_nix_droplet_ms_prolate": score_arm(
             b_full_w5n1,
-            "Primary Wave-5 zero-fit qou-w5n1 closure: Davies-Nix Eq. (2.16) 1/r Coulomb + droplet neutron-skin stiffening + Bohr-Wheeler prolate relaxation + Myers-Swiatecki (1969) geometric exp(-theta^2) shell damping.",
+            "Primary Wave-5 zero-fit qou-w5n1 closure: Davies-Nix Eq. (2.16) 1/r Coulomb + droplet neutron-skin stiffening + the proved prolate quadrupole cost + Myers-Swiatecki (1969) geometric exp(-theta^2) shell damping.",
         ),
         "arm_4_sign_trap_control_screened_plus_prolate": score_arm(
             b_sign_trap_screened_plus_def,
             "Adversarial sign-trap control: adding +Delta B_def > 0 without unscreening corpus q_0^2 Coulomb or droplet stiffening severely overbinds 238U and collapses exothermic Q_alpha.",
         ),
+        "arm_5_lowest_energy_shape": score_arm(
+            b_lowest_shape,
+            "Each nucleus takes the lower-energy shape of Arm 1 (spherical) and Arm 3 (prolate); the same shape rule for binding, Q_beta and Q_alpha. No measured value enters the rule.",
+        ),
     }
+    arms["arm_5_lowest_energy_shape"]["n_nuclides_evaluated"] = len(b_full_w5n1)
+    arms["arm_5_lowest_energy_shape"]["n_prolate_is_lowest"] = n_prolate_lowest
 
     # ── 6. End-to-End Prolate Actinide WKB Half-Lives T_{1/2}^alpha(Q_alpha^der) ──
+    # Q_alpha is taken from the lowest-energy-shape table (arm 5), the rule of production.
     seniority_factors: dict[str, tuple[mp.mpf, str]] = {
         "210Po": (one / mp.mpf(20), "S_MJ(9,1)*S_MJ(1,1) = 1/20 (closed N=126)"),
         "212Po": (mp.mpf(25) / mp.mpf(81), "Racah S_mid = 25/81 (1h_9/2^2 x 2g_9/2^2)"),
@@ -764,9 +778,9 @@ def main() -> int:
     }
     ea_he4 = ame_by_za[(2, 4)]
     polar_208 = polar_by_core[208]
-    ba4_full = b_full_w5n1[(2, 2)]
+    ba4_lowest = b_lowest_shape[(2, 2)]
     with mp.workdps(WORK_DPS):
-        m_alpha_qou = two * m_p_pred + two * m_n_pred - ba4_full
+        m_alpha_qou = two * m_p_pred + two * m_n_pred - ba4_lowest
 
     wkb_derived_rows: dict[str, dict[str, str | int]] = {}
     abs_dex_all6: list[mp.mpf] = []
@@ -783,9 +797,9 @@ def main() -> int:
             - mp.mpf(str(ed["mass_excess_keV"]))
             - mp.mpf(str(ea_he4["mass_excess_keV"]))
         ) / thousand
-        q_der = b_full_w5n1[(zd, nd)] + ba4_full - b_full_w5n1[(zp, np_)]
+        q_der = b_lowest_shape[(zd, nd)] + ba4_lowest - b_lowest_shape[(zp, np_)]
         with mp.workdps(WORK_DPS):
-            m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - b_full_w5n1[(zd, nd)]
+            m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - b_lowest_shape[(zd, nd)]
             mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
         t_exp_s = mp.mpf(str(row["T_half_exp_s"]))
         b2_d = cluster_inertia_quadrupole_85dps(polar_208[:ad])["beta2_FCC"]
@@ -838,12 +852,10 @@ def main() -> int:
         "stiffening (kappa_SS = (9/4) q_0^{-1}), Davies & Nix (1976, Eq. 2.16) double-Yukawa-folded "
         "massless Maxwell 1/r Coulomb across 36 T = 1/2 mirror pairs (2.657% median vs 23.16% "
         "corpus) and heavy 208Pb -> 238U saturation, adversarial deformation sign-trap audit, "
-        "2,542-nuclide binding (1.051% median / 1.411% mean; 0.649% / 0.940% spherical), "
-        "1,051-emitter self-consistent derived Q_alpha (cutting heavy A >= 150 median error from "
-        "159.4% down to 16.37% and all-1,051 median error to 18.58%, with 208Pb alpha-stable at "
-        "-3.468 MeV and 238U Q_alpha = 4.322 MeV vs 4.270 MeV AME [+1.22%]), and first end-to-end "
-        "zero-fit Froman prolate WKB half-lives T_{1/2}^alpha(Q_alpha^der) (0.982 dex 6-emitter "
-        "median, 0.567 dex 5-open-shell-emitter median)."
+        "2,542-nuclide binding, "
+        "1,051-emitter self-consistent derived Q_alpha, and end-to-end "
+        "zero-fit Froman prolate WKB half-lives T_{1/2}^alpha(Q_alpha^der). The prolate deformation "
+        "energy enters as its proved cost; arm 4 keeps the old plus sign as the sign-trap control."
     )
 
     wb.add_assertion(
@@ -891,17 +903,30 @@ def main() -> int:
         source="QOU.Nuclear.DropletIsobaricAndSlopeLaws.deformation_sign_trap_and_unscreened_resolution",
     )
     wb.add_assertion(
-        "derived_qalpha_heavy_median_under_18pct_and_end_to_end_wkb_under_1dex",
+        "derived_qalpha_208pb_alpha_stable",
         1
         if (
             mp.mpf(str(arms["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]["Q_alpha_208Pb_MeV"])) < mp.mpf(0)
-            and mp.mpf(str(arms["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"])) < mp.mpf(18)
-            and _med(abs_dex_all6) < one
         )
         else 0,
         1,
         0,
         source="QOU.Nuclear.DropletIsobaricAndSlopeLaws & QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb",
+    )
+    # Conditions set while the deformation energy still carried a plus sign. They compare misses or a sign
+    # with data, so they are reported here with their values and are not required (owner card 2027-01-02).
+    wb.add_data(
+        "conditions_reported_not_required",
+        {
+            "arm_3 heavy Q_alpha median % below 18": {
+                "holds": bool(mp.mpf(str(arms["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"])) < mp.mpf(18)),
+                "value": fmt(mp.mpf(str(arms["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"]))),
+            },
+            "arm_5 six-emitter half-life median dex below 1": {
+                "holds": bool(_med(abs_dex_all6) < one),
+                "value": fmt(_med(abs_dex_all6)),
+            },
+        },
     )
 
     wb.add_data(
@@ -923,7 +948,8 @@ def main() -> int:
             "derived_a_kin_fcc_MeV": fmt(a_kin_fcc, OUT_DPS),
             "derived_thomas_dirac_scale_MeV": fmt(e_td_mev, OUT_DPS),
             "u238_beta2_FCC": fmt(b2_u238, OUT_DPS),
-            "u238_prolate_relaxation_MeV": fmt(db_def_u238, OUT_DPS),
+            "u238_deformation_cost_MeV": fmt((five / (two * mp.pi)) * db_def_u238, OUT_DPS),
+            "u238_sign_trap_control_gain_MeV": fmt(db_def_u238, OUT_DPS),
             "deformation_sign_trap_verified": sign_trap_verified,
         },
     )

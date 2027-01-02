@@ -276,11 +276,14 @@ def main():
         Qcod = mp.mpf(str(C.Q_BETA_MEV))
         ratioA_f = sp.lambdify(q, sp.cancel(dnet / counit), "mpmath")
         Q_A = me * abs(q0 ** 2 - 2 * q0 - 1) * (q0 + 1) / (2 * q0 ** 3)
-        err_N0 = float((Q_A / Qcod - 1) * 100)
-        err_GS = float((Q_A * abs(ratioA_f(q0)) / Qcod - 1) * 100)
+        from decimal import Decimal
+        err_N0 = (Q_A / Qcod - 1) * 100
+        err_GS = (Q_A * abs(ratioA_f(q0)) / Qcod - 1) * 100
+        err_N0_d = Decimal(mp.nstr(err_N0, 30))
+        err_GS_d = Decimal(mp.nstr(err_GS, 30))
         check("W2_full_gs_worse_than_N0_truncation",
               abs(err_GS) > abs(err_N0),
-              f"N=0 Q_A err={err_N0:.3f}%  vs  full-GS err={err_GS:.3f}% (worse)")
+              f"N=0 Q_A err={err_N0_d:.3f}%  vs  full-GS err={err_GS_d:.3f}% (worse)")
     except Exception as e:  # pragma: no cover
         skip("W2_full_gs_worse_than_N0_truncation",
              f"mpmath/constants unavailable ({type(e).__name__}); symbolic W2 stands")

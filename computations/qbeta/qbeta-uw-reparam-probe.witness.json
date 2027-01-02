@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-30T09:34:54.339058+00:00",
-  "commitSha": "458f17211f5d1442dc573b3c24685bdcfb3e4f66",
+  "computedAt": "2027-01-02T13:19:01.701757+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "assertions": [
     {
       "name": "u-leading-eps-coefficient-is-zero",
@@ -31,7 +31,7 @@
       "computed": "4.408167791e-24",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-08",
+      "tolerance": "1e-8",
       "source": "Σ c_k^(v) v^k truncated at order 6, reconstruct f(1.001)"
     },
     {
@@ -39,16 +39,16 @@
       "computed": "5.446930939e-26",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-08",
+      "tolerance": "1e-8",
       "source": "Σ c_k^(w) w^k truncated at order 6, reconstruct f(1.001)"
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 19,
   "computation": "qbeta-uw-reparam-probe",
   "scriptFile": "qbeta_uw_reparam_probe.py",
-  "scriptHash": "f73202a91ab3",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "d94dc9696f57",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -56,14 +56,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -112,5 +113,7 @@
       "verdict": "v-simpler",
       "verdict_text": "v strictly simpler at 3/7 orders. On this reference function, the eigenphase-argument coordinate v gives a simpler expansion than w. The c_k cross-anchor swing in u is likely a u-vs-v half-integer-packaging effect, not a Habiro-variable choice."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic Taylor reparameterisation of f(q)=4q/(q+1)^2 in u, v, w around q=1; no q0 calibration pin enters the computation."
 }

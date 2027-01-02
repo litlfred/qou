@@ -129,15 +129,17 @@ theorem closeLast_left (n : ℕ) (f : obj δ n ⟶ obj δ n) (g : obj δ (n + 1)
   rw [closeLast_eq, closeLast_eq]; exact ptr_comp_left _ _ f g
 
 /-- A polynomial in the ring, as a morphism. -/
-noncomputable abbrev pr (n : ℕ) (p : K[X]) : obj δ n ⟶ obj δ n := (aeval (ringE A hδ n) p : End (obj δ n))
+noncomputable abbrev pr (n : ℕ) (p : K[X]) : obj δ n ⟶ obj δ n := (aeval (ringE A hδ n) p : End (obj δ n)).asHom
 
 theorem pr_mul_X (n : ℕ) (p : K[X]) : pr A hδ n (p * X) = pr A hδ n p ≫ ring A hδ n := by
   unfold pr
   rw [map_mul, aeval_X, End.mul_def]
   exact aeval_natural A hδ p (ring A hδ n)
 
-theorem pr_smul (n : ℕ) (c : K) (p : K[X]) : pr A hδ n (c • p) = c • pr A hδ n p := map_smul _ _ _
-theorem pr_add (n : ℕ) (p q : K[X]) : pr A hδ n (p + q) = pr A hδ n p + pr A hδ n q := map_add _ _ _
+theorem pr_smul (n : ℕ) (c : K) (p : K[X]) : pr A hδ n (c • p) = c • pr A hδ n p :=
+  congrArg End.asHom (map_smul (aeval (ringE A hδ n)) c p)
+theorem pr_add (n : ℕ) (p q : K[X]) : pr A hδ n (p + q) = pr A hδ n p + pr A hδ n q :=
+  congrArg End.asHom (map_add (aeval (ringE A hδ n)) p q)
 theorem pr_C (n : ℕ) (c : K) : pr A hδ n (C c) = c • 𝟙 _ := by
   unfold pr; rw [aeval_C, Algebra.algebraMap_eq_smul_one]; rfl
 
@@ -156,7 +158,7 @@ theorem exists_pair (p : K[X]) : ∃ α β : K[X],
         α.eval (sVal A k) + β.eval (sVal A k) * ((A⁻¹ : Kˣ) : K) ^ (2 * k + 4) = (C c).eval (sPred A k) := by
     intro c
     refine ⟨C c, 0, fun n => ?_, fun k => by simp⟩
-    have h0 : pr A hδ n (0 : K[X]) = 0 := map_zero _
+    have h0 : pr A hδ n (0 : K[X]) = 0 := congrArg End.asHom (map_zero (aeval (ringE A hδ n)))
     rw [h0, pr_C, pr_C, MonoidalPreadditive.zero_whiskerRight]
     erw [Limits.zero_comp]
     rw [add_zero, MonoidalLinear.smul_whiskerRight, MonoidalCategory.id_whiskerRight]; rfl
@@ -294,7 +296,7 @@ theorem closure_pr : ∀ (N : ℕ) (p : K[X]), (∀ k < N, k % 2 = N % 2 → wt 
         have : low δ 0 = ⊥ := by
           rw [low, Submodule.span_eq_bot]; rintro x ⟨k, hk, -⟩; omega
         rw [this, Submodule.mem_bot, sub_eq_zero] at h
-        rw [Algebra.algebraMap_eq_smul_one]; exact h
+        rw [Algebra.algebraMap_eq_smul_one]; exact End.ext h
       unfold pr; rw [hr, aeval_algebraMap_apply, Algebra.algebraMap_eq_smul_one]; rfl
     rw [h, closure_smul]
     have : closure 0 (𝟙 (obj δ 0)) = 1 := by

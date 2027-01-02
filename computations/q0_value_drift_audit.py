@@ -60,6 +60,8 @@ mp.dps = 65
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if str(ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 BASELINE = HERE / "q0-drift-baseline.json"
 
 # Documented anchors. Canonical is the CAL-2 muon pin carried by

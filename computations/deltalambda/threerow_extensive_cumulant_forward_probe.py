@@ -37,9 +37,30 @@ from __future__ import annotations
 import json
 import hashlib
 import datetime
+from decimal import Decimal
 from fractions import Fraction
-from math import comb, factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _frac_dec(x: Fraction) -> Decimal:
+    return Decimal(x.numerator) / Decimal(x.denominator)
 
 # --------------------------------------------------------------------------- #
 # Exact partition combinatorics (no floats)
@@ -338,9 +359,9 @@ def main() -> dict:
             "miss_factor": str(Fraction(9751, 1000) / x_ratio_43),
         },
         "ame_ratio_test_He4_over_T": {
-            "AME": f"{float(ame_ratio_43):.4f}",
-            "reading_Y_extensive": f"{float(y_ratio_43):.4f}",
-            "reading_X_single": f"{float(x_ratio_43):.4f}",
+            "AME": f"{_frac_dec(ame_ratio_43):.4f}",
+            "reading_Y_extensive": f"{_frac_dec(y_ratio_43):.4f}",
+            "reading_X_single": f"{_frac_dec(x_ratio_43):.4f}",
             "verdict": "brackets AME (Y +80%, X −40%); no q₀-free convention lands "
                        "on it; interpolating is the forbidden fit.",
         },

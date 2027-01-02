@@ -34,15 +34,15 @@ theorem div_poleField {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) {k : SL2C} (h
     linear_combination -h2
   have h4 : div (sphereField ψ fun q => quat (k * ((σ q)⁻¹ * β q))) p =
       -((radialFactor ψ (quat (k * ((σ p)⁻¹ * β p)) 0) : ℝ) : ℂ) / 2 * density (fun q => (σ q)⁻¹ * β q) p := by
-    rw [div_sphereField (hψ.differentiable le_rfl _) hX (hwu.mono fun q hq => hq.dot_quat), ← density_mul_left k hv,
+    rw [div_sphereField (hψ.differentiable one_ne_zero _) hX (hwu.mono fun q hq => hq.dot_quat), ← density_mul_left k hv,
       (density_eq_sig (fun i j => (hw.contDiffAt i j).differentiableAt (by norm_num)) hwu).2, radialFactor]
     push_cast; ring
   have h5 : div (poleField ψ k β σ) p = div (mixedField β fun q => (σ q)⁻¹ * β q) p +
       4 * div (sphereField ψ fun q => quat (k * ((σ q)⁻¹ * β q))) p := by
     simp only [div, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
-    have a1 := ((contDiffAt_mixedField hβ.contDiffAt hv.contDiffAt i).differentiableAt le_rfl).hasFDerivAt
-    have a2 := ((IsLift.contDiffAt_sphereField hψ hw i).differentiableAt le_rfl).hasFDerivAt
+    have a1 := ((contDiffAt_mixedField hβ.contDiffAt hv.contDiffAt i).differentiableAt one_ne_zero).hasFDerivAt
+    have a2 := ((IsLift.contDiffAt_sphereField hψ hw i).differentiableAt one_ne_zero).hasFDerivAt
     refine (congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℂ => T (Pi.single i 1)) (a1.add (a2.const_mul 4)).fderiv).trans ?_
     simp
   rw [h5, h1, h4]

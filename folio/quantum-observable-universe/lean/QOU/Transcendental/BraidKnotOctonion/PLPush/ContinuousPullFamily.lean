@@ -54,7 +54,7 @@ lemma continuous_pull_family {v : E} (hv : gauge S v < 1) :
       pullTime S ((p'.1 : ℝ) • v) p'.2| < (1 - gauge S v) * ε := by
     have h1 : (1 - gauge S v) * |pullTime S ((p.1 : ℝ) • v) p.2 -
         pullTime S ((p'.1 : ℝ) • v) p'.2| ≤ C * (dist p'.2 p.2 + dist (p'.1 : ℝ) p.1 * ‖v‖) := by
-      refine le_trans ?_ (hb.trans (mul_le_mul_of_nonneg_left (add_le_add_left hnw _) hC0))
+      refine le_trans ?_ (hb.trans (mul_le_mul_of_nonneg_left (add_le_add_right hnw _) hC0))
       exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _)
     have hδ : C * (dist p'.2 p.2 + dist (p'.1 : ℝ) p.1 * ‖v‖) <
         (1 - gauge S v) * ε := by

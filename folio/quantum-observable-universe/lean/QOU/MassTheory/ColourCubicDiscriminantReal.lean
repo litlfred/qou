@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # No real branch point — the archimedean consequence of the sum of squares
 
-Chip on `conj:hecke-monodromy-step-two`. The probe
+Chip on `prop:hecke-monodromy-step-two`. The probe
 `computations/probes/colour_cubic_branch_monodromy_probe.py` reports, as its fourth assertion,
 *"its six roots are complex, none real"* — measured numerically at 40 dps. This file proves it:
 by `ColourCubicDiscriminant.colourDiscriminant_sos`,

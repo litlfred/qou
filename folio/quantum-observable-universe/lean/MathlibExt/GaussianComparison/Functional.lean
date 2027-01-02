@@ -113,7 +113,7 @@ theorem C_factorial_ne_zero (k : ℕ) : (C (k.factorial : ℚ) : ℚ[X]) ≠ 0 :
 theorem factorial_mul_binP (k : ℕ) (v : ℚ) :
     C (k.factorial : ℚ) * binP k v = ∏ i ∈ range k, (X - C (v + i)) := by
   have h1 := Ring.descPochhammer_eq_factorial_smul_choose (X - C v : ℚ[X]) k
-  rw [← aeval_eq_smeval, aeval_def, eval₂_eq_eval_map, algebraMap_int_eq, descPochhammer_map,
+  rw [← aeval_eq_smeval, aeval_def, eval₂_eq_eval_map, descPochhammer_map,
     descPochhammer_eval_eq_prod_range, nsmul_eq_mul] at h1
   rw [binP, C_eq_natCast, ← h1]
   exact prod_congr rfl fun i _ => by rw [C_add, C_eq_natCast, sub_sub]

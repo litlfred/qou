@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-super-time-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:super-time-square",
+  "kind": "proposition",
+  "title": "The square of super time is the Casimir plus one",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-super-time"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-super-time-square"
+  ],
+  "cites": [
+    "references/kostant1999"
+  ],
+  "tags": [
+    "time",
+    "dirac",
+    "twist",
+    "casimir",
+    "sl2"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.SuperTime.super_time_square",
+  "text": "super-time-square.md",
+  "provenance": "authored"
+}

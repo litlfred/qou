@@ -42,7 +42,7 @@ theorem lintegral_green :
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
       ← ENNReal.ofReal_mul (by positivity), green_half_angle]
   rw [s1, ← lintegral_const_mul' _ _ ofReal_ne_top]
-  haveI : NoAtoms (volume : Measure (ℝ × ℝ)) := by
+  haveI : NullSingletonClass (volume : Measure (ℝ × ℝ)) := by
     rw [Measure.volume_eq_prod]; infer_instance
   have hf : ({0} : Set (ℝ × ℝ))ᶜ ∈ ae (volume : Measure (ℝ × ℝ)) :=
     compl_mem_ae_iff.2 (measure_singleton _)

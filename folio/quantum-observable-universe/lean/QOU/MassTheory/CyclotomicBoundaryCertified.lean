@@ -93,7 +93,7 @@ def qb2 (k : ℕ) : K := ∑ i ∈ Finset.range k, q ^ (2 * i)
 noncomputable def qbal (k : ℕ) : K := qb2 q k * Ring.inverse (q ^ (k - 1))
 
 private theorem inverse_eq_of_mul_eq_one' {x y : K} (h : x * y = 1) : Ring.inverse x = y := by
-  have hx : IsUnit x := isUnit_of_mul_eq_one _ _ h
+  have hx : IsUnit x := IsUnit.of_mul_eq_one _ h
   calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
     _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
 
@@ -1379,6 +1379,13 @@ theorem not_isCycloProduct_of_witness (P : ℤ[X]) (d : ℕ) {p : ℕ} [Fact p.P
 
 /-! ## Part 3 — the cleared tails and their certificates -/
 
+/-- In this part `X` is the variable of `ℤ[X]`, and numeral coefficients and exponents are read as
+`ℤ[X]` and `ℕ` at once.  The terms are the same as without this rule; it spares Lean a pass over
+all pending numerals for each numeral, which makes the long explicit polynomials below slow. -/
+local macro_rules
+  | `(X ^ $n:num) => `(HPow.hPow (X : ℤ[X]) ($n : ℕ))
+  | `($c:num * X ^ $n:num) => `(HMul.hMul ($c : ℤ[X]) (HPow.hPow (X : ℤ[X]) ($n : ℕ)))
+
 set_option maxHeartbeats 4000000 in
 /-- The cleared tail `P_4 = q^2·D(4)` as an integer polynomial (degree 4). -/
 noncomputable def P4 : ℤ[X] :=
@@ -1841,25 +1848,25 @@ cyclotomic polynomials exactly when `n ≤ 5`. -/
 theorem cyclotomic_boundary (n : ℕ) (h2 : 2 ≤ n) (hN : n ≤ 20) :
     IsCycloProduct (tailPoly n) ↔ n ≤ 5 := by
   interval_cases n
-  all_goals first
-    | (simp only [tailPoly]; exact iff_of_true zero_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_true P4_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_true P5_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P6_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P7_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P8_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P9_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P10_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P11_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P12_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P13_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P14_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P15_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P16_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P17_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P18_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P19_not_cyclo (by norm_num))
-    | (simp only [tailPoly]; exact iff_of_false P20_not_cyclo (by norm_num))
+  · simp only [tailPoly]; exact iff_of_true zero_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_true zero_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_true P4_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_true P5_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P6_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P7_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P8_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P9_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P10_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P11_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P12_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P13_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P14_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P15_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P16_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P17_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P18_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P19_not_cyclo (by norm_num)
+  · simp only [tailPoly]; exact iff_of_false P20_not_cyclo (by norm_num)
 
 /-- `tailPoly n` really is the cleared tail of the definition, for `2 ≤ n ≤ 9`. -/
 theorem tailPoly_spec {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) (n : ℕ) (h2 : 2 ≤ n)

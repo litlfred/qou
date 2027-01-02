@@ -67,7 +67,7 @@ theorem rung_left {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
           rw [hUe s hs, gauss_symm]
           exact h a q m hq hm A s (h2 hs) (hin s hs) (h1 hs) t ht htl'
         · beta_reduce
-          rw [indicator_of_notMem htl]; exact zero_le _
+          rw [indicator_of_notMem htl]; exact zero_le
     _ = ∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ t in Icc (0 : ℝ) 1, U s t :=
         lintegral_lintegral_swap (hU.comp measurable_swap).aemeasurable
     _ = _ := by

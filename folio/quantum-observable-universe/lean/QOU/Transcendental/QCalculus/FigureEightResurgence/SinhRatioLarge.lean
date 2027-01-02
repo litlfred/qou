@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # The kernel for `s ≥ 1`

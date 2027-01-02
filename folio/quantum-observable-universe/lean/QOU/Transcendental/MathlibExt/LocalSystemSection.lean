@@ -21,7 +21,7 @@ open Topology
 
 /-- **A local system on a simply connected space has a global section through each element.** -/
 theorem exists_section_of_localSystem {X ι F : Type*} {S : X → Type*} [TopologicalSpace X]
-    [SimplyConnectedSpace X] [LocPathConnectedSpace X] (U : ι → Set X) (hU : ∀ i, IsOpen (U i))
+    [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] (U : ι → Set X) (hU : ∀ i, IsOpen (U i))
     (at' : X → ι) (hat : ∀ x, x ∈ U (at' x)) (e : ∀ (_ : ι) (x : X), F ≃ S x)
     (loc : ∀ i j x, x ∈ U i → x ∈ U j → ∀ᶠ y in 𝓝 x, ∀ v,
       (e j y).symm (e i y v) = (e j x).symm (e i x v)) (x₀ : X) (s₀ : S x₀) :

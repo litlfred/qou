@@ -51,7 +51,13 @@ theorem len_mul_of_preserves (x y : Perm (Fin n))
     univ.filter fun p => p.1 < p.2 ∧ y p.1 < y p.2 ∧ x (y p.2) < x (y p.1) with hB
   have hU : invPairs (x * y) = invPairs y ∪ B := by
     ext ⟨i, j⟩
-    simp only [invPairs, hB, mem_union, mem_filter, mem_univ, true_and, Perm.mul_apply]
+    have m1 : (i, j) ∈ invPairs (x * y) ↔ i < j ∧ x (y j) < x (y i) :=
+      mem_filter.trans (and_iff_right (mem_univ _))
+    have m2 : (i, j) ∈ invPairs y ↔ i < j ∧ y j < y i :=
+      mem_filter.trans (and_iff_right (mem_univ _))
+    have m3 : (i, j) ∈ B ↔ i < j ∧ y i < y j ∧ x (y j) < x (y i) :=
+      mem_filter.trans (and_iff_right (mem_univ _))
+    rw [mem_union, m1, m2, m3]
     constructor
     · rintro ⟨hij, hx⟩
       rcases lt_trichotomy (y i) (y j) with hy | hy | hy
@@ -222,7 +228,7 @@ theorem word_injOn {u u' x x' v v' : Perm (Fin n)} (hu : IsLeft c u) (hu' : IsLe
       ∃ i, c.b ≤ i ∧ (u * c.s * v) i ≤ c.a := by
     intro u v hu hv
     refine ⟨v⁻¹ c.b, hv.inv.le_apply le_rfl, ?_⟩
-    rw [Perm.mul_apply, Perm.apply_inv_self, left_swap_apply c hu le_rfl, if_pos rfl]
+    rw [Perm.mul_apply, show v (v⁻¹ c.b) = c.b from v.apply_symm_apply _, left_swap_apply c hu le_rfl, if_pos rfl]
     exact hu.apply_le le_rfl
   have hxx : x = x' := by
     rcases hx with rfl | rfl <;> rcases hx' with rfl | rfl
@@ -435,9 +441,10 @@ noncomputable def groupAlgebra (R : Type*) [CommRing R] (n : ℕ) :
         MonoidAlgebra R (Perm (Fin n))) * MonoidAlgebra.single w 1)
         = fun w r => MonoidAlgebra.single w r := by
       funext w r
-      rw [MonoidAlgebra.singleOneRingHom_apply, MonoidAlgebra.single_mul_single, one_mul,
-        mul_one]
+      exact (MonoidAlgebra.single_mul_single 1 w r 1).trans (by rw [one_mul, mul_one])
     rw [hfun] at hF
-    exact (Finsupp.sum_single F).symm.trans hF
+    have h := congrArg (MonoidAlgebra.coeffLinearEquiv R) hF
+    rw [map_finsuppSum, map_zero] at h
+    exact (Finsupp.sum_single F).symm.trans h
 
 end QOU.Interactions.SeparatedSupportCount

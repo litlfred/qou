@@ -1585,21 +1585,16 @@ def main() -> int:
     wb.add_data("staggering_over_smooth_cost", stag_out)
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     base_kev = b0["_raw_qb1009_kev"]
+    # Outcomes are a verdict, not assertions: a failed P1 is a scope-(a) negative,
+    # a successful probe (witness_failed_assertion_audit category 3; bean qou-ad4t).
+    outcomes = {}
     for nm, arm in (("B1", b1), ("B2", b2)):
-        wb.add_assertion(
-            f"{nm}_beats_control_median_abs_keV_1009",
-            1 if arm["_raw_qb1009_kev"] < base_kev else 0,
-            1,
-            0,
-            source="preregistered primary criterion P1 (reported either way; failure is a scope-(a) negative)",
-        )
-        wb.add_assertion(
-            f"{nm}_meets_200_keV_target",
-            1 if arm["_raw_qb1009_kev"] < mp.mpf(200) else 0,
-            1,
-            0,
-            source="bean qou-ik28 done-when target (reported either way)",
-        )
+        outcomes[f"{nm}_beats_control_median_abs_keV_1009"] = arm["_raw_qb1009_kev"] < base_kev  # P1
+        outcomes[f"{nm}_meets_200_keV_target"] = arm["_raw_qb1009_kev"] < mp.mpf(200)  # qou-ik28 done-when
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "probes"))
+    from preregistered_outcome import record_outcomes  # noqa: E402
+    record_outcomes(wb, outcomes, Path(__file__).resolve().parent / "PREREGISTRATION_blocked_quasiparticle_qbeta.md", ["P1"],
+                    source="PREREGISTRATION_blocked_quasiparticle_qbeta.md primary criterion P1; arm outcomes reported either way")
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for arm_name, *_ in arm_specs:

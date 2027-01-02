@@ -37,7 +37,7 @@ theorem quad {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {G G' :
   · intro σ s0 sr _ sn
     obtain ⟨-, -, p, -, -, an, -⟩ := csq_spec s0 sr
     have h1 : DifferentiableAt ℂ (fun σ => st G m (csq σ)) σ :=
-      ((st_conj hAD hA hD hG hG' m p (sm sn s0 sr)).1.comp' an).differentiableAt
+      ((st_conj hAD hA hD hG hG' m p (sm sn s0 sr)).1.fun_comp an).differentiableAt
     have h2 : DifferentiableAt ℂ (fun σ : ℂ => w / σ) σ := (differentiableAt_const _).div differentiableAt_id s0
     exact (differentiableAt_id.pow N).mul (h1.mul h2.cexp)
   · intro t t0 t1
@@ -69,7 +69,6 @@ theorem quad {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {G G' :
       rw [norm_div]
       exact div_le_div_of_nonneg_left (norm_nonneg _) si (im_le_norm σ)
     have k3 : ‖σ ^ N‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (sn.trans r1.le)
-    simp only
     rw [norm_mul, norm_mul, add_div, Real.exp_add]
     calc _ ≤ 1 * (Real.exp (C₁ / σ.im) * Real.exp (‖w‖ / σ.im)) := by gcongr
       _ = _ := one_mul _

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nielsen1981",
+  "type": "article-journal",
+  "title": "Asymptotic freedom as a spin effect",
+  "author": [
+    {
+      "family": "Nielsen",
+      "given": "N. K."
+    }
+  ],
+  "container-title": "American Journal of Physics",
+  "volume": "49",
+  "issue": "12",
+  "page": "1171-1178",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1119/1.12565",
+  "note": "Reading of the sign of the one-loop beta function through the spin of the particle in the loop. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+}

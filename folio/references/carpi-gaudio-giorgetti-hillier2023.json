@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "carpi-gaudio-giorgetti-hillier2023",
-  "type": "article",
+  "type": "article-journal",
   "title": "Haploid algebras in C*-tensor categories and the Schellekens list",
   "author": [
     {
@@ -22,6 +22,9 @@
     }
   ],
   "container-title": "Communications in Mathematical Physics",
+  "volume": "402",
+  "issue": "1",
+  "page": "169-212",
   "issued": {
     "date-parts": [
       [
@@ -29,7 +32,7 @@
       ]
     ]
   },
-  "number": "arXiv:2211.12790",
   "DOI": "10.1007/s00220-023-04722-9",
-  "URL": "https://arxiv.org/abs/2211.12790"
+  "URL": "https://arxiv.org/abs/2211.12790",
+  "note": "Commun. Math. Phys. 402(1) (2023), 169-212, DOI 10.1007/s00220-023-04722-9; arXiv:2211.12790. Volume, issue and pages verified 2026-12-30."
 }

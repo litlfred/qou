@@ -90,7 +90,6 @@ theorem act_mul (A : Coaction R C V) (u w : Functional R C) (v : V) :
   rw [act_apply A u, ρ_act, act_apply]
   generalize A.ρ v = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp [mul_eq_actR]
 
@@ -140,7 +139,6 @@ noncomputable def tensor (A : Coaction R C V) (B : Coaction R D W) :
           (TensorProduct.map LinearMap.id comul) := by
       ext; rfl
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul v w =>
       refine (LinearMap.congr_fun h1 (A.ρ v ⊗ₜ B.ρ w)).trans
@@ -156,7 +154,6 @@ noncomputable def tensor (A : Coaction R C V) (B : Coaction R D W) :
         (counit (R := R) c • v) ⊗ₜ[R] (counit (R := R) d • w)
       rw [TensorProduct.counit_tmul, TensorProduct.smul_tmul_smul, smul_eq_mul, mul_comm]
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul v w =>
       refine (LinearMap.congr_fun h (A.ρ v ⊗ₜ B.ρ w)).trans ?_
@@ -176,7 +173,6 @@ theorem Covariant.map_act {A : Coaction R C V} {B : Coaction R D W} {f : V →�
   rw [act_apply, act_apply, h]
   generalize A.ρ v = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -188,11 +184,9 @@ theorem act_tmul (A : Coaction R C V) (B : Coaction R D W) (f : Functional R C)
   generalize A.ρ v = s
   generalize B.ρ w = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
   | tmul d₁ d₂ =>
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul c₁ c₂ =>
       change h (c₂ ⊗ₜ d₂) • (c₁ ⊗ₜ[R] d₁) = (f c₂ • c₁) ⊗ₜ[R] (g d₂ • d₁)
@@ -218,18 +212,15 @@ theorem Covariant.tensor {C' D' V' W' : Type*} [AddCommGroup C'] [Module R C'] [
     (A.tensor B).Covariant (A'.tensor B') (TensorProduct.map f f') (tmap g g') := by
   intro t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul v w =>
     rw [TensorProduct.map_tmul, tensor_ρ_tmul, tensor_ρ_tmul, h, h']
     generalize A.ρ v = s
     generalize B.ρ w = t
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
     | tmul d₁ d₂ =>
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul c₁ c₂ => rfl
 
@@ -356,7 +347,6 @@ noncomputable def twist (hF₁ : ∀ a, F.1 (Q.one ⊗ₜ a) = counit (R := R) a
       rw [Coaction.tensor_ρ_tmul, 𝒜.coaction_one]
       generalize 𝒜.coaction.ρ v = t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
       | tmul a b =>
         change (𝒜.one ⊗ₜ a) ⊗ₜ (Q.one ⊗ₜ b) = (𝒜.one ⊗ₜ a) ⊗ₜ Q.oneTensor H b
@@ -373,7 +363,6 @@ noncomputable def twist (hF₁ : ∀ a, F.1 (Q.one ⊗ₜ a) = counit (R := R) a
       rw [Coaction.tensor_ρ_tmul, 𝒜.coaction_one]
       generalize 𝒜.coaction.ρ v = t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul a b =>
         change (a ⊗ₜ 𝒜.one) ⊗ₜ (b ⊗ₜ Q.one) = (a ⊗ₜ 𝒜.one) ⊗ₜ Q.tensorOne b

@@ -184,5 +184,12 @@
   }
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python+scipy",
+ "computedAt": "2027-01-02T02:37:31.402130+00:00",
+ "scriptFile": "capacity_probe.py",
+ "scriptHash": "aaf446860934",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "durationMs": 0
 }

@@ -26,8 +26,10 @@ theorem relIso_of_iso (q : X' ⟶ X) {V' U' : Set X'} {V U : Set X} (hV' : IsOpe
     (e : of U' ≅ of U) (he : e.hom ≫ subι U = subι U' ≫ q) (pre : ∀ x ∈ U', q x ∈ V → x ∈ V') :
     RelIso ((chains k).map (subι V')) ((chains k).map (subι V)) ((chains k).map r)
       ((chains k).map q) (by rw [← Functor.map_comp, hr, Functor.map_comp]) := by
-  have he' (x : U') : (e.hom x : X) = q x := ConcreteCategory.congr_hom he x
-  have hr' (x : V') : q x = r x := ConcreteCategory.congr_hom hr x
+  have he' (x : U') : (e.hom x : X) = q x := by
+    exact ConcreteCategory.congr_hom he x
+  have hr' (x : V') : q x = r x := by
+    exact ConcreteCategory.congr_hom hr x
   have hi (x : U) : q (e.inv x) = x := by
     rw [← he', ← ConcreteCategory.comp_apply, e.inv_hom_id]; rfl
   let s : of (V' ∩ U' : Set X') ≅ of (V ∩ U : Set X) :=

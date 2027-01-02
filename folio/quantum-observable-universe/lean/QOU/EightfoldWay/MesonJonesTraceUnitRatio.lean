@@ -114,26 +114,16 @@ theorem trace_reading_ne_p34 (k : ℕ) (a b : ℤ) (ε₁ ε₂ : ℚ) (h₁ : �
 
 open QOU.Eightfold.GellMannOkuboIdentity in
 /-- **The first-order octet operator selects no kaon/pion ratio.** For every `P` in a
-field of characteristic zero there are `a, c` (with `b = 0`) such that the pion value is
+commutative ring of characteristic zero there are `a, c` (with `b = 0`) such that the pion value is
 nonzero and both kaon values are `P` times it. -/
-theorem first_order_octet_realises_every_ratio {K : Type*} [Field K] [CharZero K] (P : K) :
+theorem first_order_octet_realises_every_ratio {K : Type*} [CommRing K] [CharZero K] (P : K) :
     ∃ a c : K, pionMassSq a 0 c ≠ 0 ∧ kaonPlusMassSq a 0 c = P * pionMassSq a 0 c ∧
       kaonMinusMassSq a 0 c = P * pionMassSq a 0 c := by
   unfold pionMassSq kaonPlusMassSq kaonMinusMassSq massSqQuadrupled
-  by_cases hP : P = 1
-  · subst hP
-    refine ⟨1, 0, by norm_num, by ring, by ring⟩
-  · have h1 : (1 : K) - P ≠ 0 := sub_ne_zero.mpr (Ne.symm hP)
-    refine ⟨(8 * P - 2) / (4 * (1 - P)), 1, ?_, ?_, ?_⟩
-    · intro h
-      have e := mul_inv_cancel₀ h1
-      simp only [div_eq_mul_inv, mul_inv] at h
-      have h6 : (6 : K) = 0 := by linear_combination (1 - P) * h - (8 * P - 2) * e
-      norm_num at h6
-    · simp only [div_eq_mul_inv, mul_inv]
-      linear_combination (8 * P - 2) * mul_inv_cancel₀ h1
-    · simp only [div_eq_mul_inv, mul_inv]
-      linear_combination (8 * P - 2) * mul_inv_cancel₀ h1
+  refine ⟨4 * P - 1, 2 * (1 - P), ?_, by ring, by ring⟩
+  have h12 : (12 : K) ≠ 0 := by exact_mod_cast (by decide : (12 : ℕ) ≠ 0)
+  convert h12 using 1
+  ring
 
 /-- Classical kaon/pion ratios of the branching functionals `dim` (`2/3`), `I(I+1)`
 (`3/8`) and `I(I+1) − Y²/4` (`1/4`), and their inverses: none is `12` or `1/12`, and no

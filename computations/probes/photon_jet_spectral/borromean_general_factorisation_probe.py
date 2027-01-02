@@ -8,6 +8,13 @@ CORRECTED 2026-11-25: sympy's solve returns only the solutions it can express, h
 rational ones, so `solutions` is NOT the full solution set. Compare its length with vdim.
 Singular (symbolic h): the ideal is radical, 8 points = the corpus pair + an irreducible
 degree-6 component. Never reads q0."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 from pathlib import Path
 import sympy as sp
@@ -37,5 +44,5 @@ def run(qv):
 
 out = {'q0Anchor': 'independent', 'q0AnchorReason': 'rational q; never reads q0',
        'runs': [run(sp.Rational(3, 2)), run(sp.Rational(7, 5))]}
-Path(__file__).with_name('borromean-general-factorisation.witness.json').write_text(json.dumps(out, indent=1))
+Path(__file__).with_name('borromean-general-factorisation.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1))
 print(json.dumps(out, indent=1))

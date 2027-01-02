@@ -387,9 +387,9 @@ def main():
     print(f"  {'-'*4}  {'-'*16}  {'-'*14}  {'-'*60}")
     for rank, (label, pred, miss) in enumerate(scored[:20], 1):
         # float() here is DISPLAY ONLY (AGENTS.md permits it in an f-string).
-        miss_str = (f"{float(miss):>14.3e}" if miss >= 1
-                    else f"{float(miss * 1000):>11.3f} ppb")
-        print(f"  {rank:>4}  {float(pred):>16.6f}  {miss_str}  {label}")
+        miss_str = (f"{miss:>14.3e}" if miss >= 1
+                    else f"{miss * 1000:>11.3f} ppb")
+        print(f"  {rank:>4}  {pred:>16.6f}  {miss_str}  {label}")
     print()
 
     best_label, best_pred, best_miss_ppm = scored[0]
@@ -401,8 +401,8 @@ def main():
     print(f"  Formula: {best_label}")
     print(f"  Pred:    {mp.nstr(best_pred, 14)} MeV")
     print(f"  PDG:     {mp.nstr(M_PI_PDG_MEV, 14)} MeV")
-    print(f"  Miss:    {float(best_miss_ppm):.3e} ppm  "
-          f"({float(best_miss_ppb):.3e} ppb)")
+    print(f"  Miss:    {best_miss_ppm:.3e} ppm  "
+          f"({best_miss_ppb:.3e} ppb)")
     print(f"  PDG exp: ±1.3 ppb")
     print()
 
@@ -412,19 +412,19 @@ def main():
         cal3_status = "m_π is NOT a CAL-3 candidate (reduces to CAL-1+CAL-2)"
     elif best_miss_ppm < mpf(100):
         verdict = (
-            f"NEARLY-DERIVABLE — best candidate within {float(best_miss_ppm):.1f} ppm. "
+            f"NEARLY-DERIVABLE — best candidate within {best_miss_ppm:.1f} ppm. "
             "Likely indicates a formula correction is needed, not new physics."
         )
         cal3_status = "m_π is a WEAK CAL-3 candidate (close match suggests derivable)"
     elif best_miss_ppm < mpf(10000):
         verdict = (
-            f"PARTIAL — best candidate within {float(best_miss_ppm):.0f} ppm. "
+            f"PARTIAL — best candidate within {best_miss_ppm:.0f} ppm. "
             "Order of magnitude correct but no exact formula found."
         )
         cal3_status = "m_π is a MODERATE CAL-3 candidate"
     else:
         verdict = (
-            f"NOT DERIVABLE from tried formulas — best miss {float(best_miss_ppm):.0f} ppm. "
+            f"NOT DERIVABLE from tried formulas — best miss {best_miss_ppm:.0f} ppm. "
             "Suggests m_π carries information beyond (m_e, q_0)."
         )
         cal3_status = (

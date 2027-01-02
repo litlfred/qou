@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0510534v4",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Finite type invariants and Milnor invariants for Brunnian links",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page (https://arxiv.org/abs/math/0510534, read through export.arxiv.org on 2026-12-31), licence link. Assumed arXiv licence for 1991-2003-style submissions: arXiv may distribute, others may not; referenced (fair-use) entry. PDF not committed here (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "filtration worker, bean qou-q64u (2026-12-31)"
+  },
+  "meta": {
+    "doc_id": "arxiv-math-0510534v4",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-math-0510534v4.pdf",
+    "source_sha256": "0497642766edfad4cf9d13abd4b26124b48a2be6790f545b70a5dcfe6281bfe0",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

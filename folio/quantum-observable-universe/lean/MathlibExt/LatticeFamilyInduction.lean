@@ -325,8 +325,7 @@ theorem bijective_finite (hN : 0 < N) (h0 : Claim (R := R) N k n ∅) {S : Set (
     Function.Bijective (KTheory.homologyMap k
       (Subgroup.inclusion (Γ₀_mono (Set.empty_subset S) (def0 N))) t) := by
   induction S, hS using Set.Finite.induction_on with
-  | empty => simpa using (_root_.homologyMap_equiv_bijective k
-      (MulEquiv.refl (Γ₀ R ∅ (def0 N))) t)
+  | empty => exact _root_.homologyMap_equiv_bijective k (MulEquiv.refl (Γ₀ R ∅ (def0 N))) t
   | @insert p s hp hs ih =>
     have h1 := bijective_insert hflat hp hN (claim_of_finite hflat hN h0 hs) (def0 N)
       std_def0 (good_def0 _) (def0_subset p) ht

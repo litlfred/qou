@@ -72,8 +72,8 @@ theorem getD_eq_getElem' (l : List ℕ) (i : ℕ) (hi : i < l.length) :
 /-- **Decrementing a removable corner preserves weak decrease.**  The new length `l[i]−1` still sits
 between its neighbours: `l[i−1] ≥ l[i] ≥ l[i]−1` and `l[i]−1 ≥ l[i+1]` (the latter because a corner has
 `l[i+1] < l[i]`). -/
-theorem sorted_set_corner (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l) (hc : IsCorner l i) :
-    List.Sorted (· ≥ ·) (l.set i (l.getD i 0 - 1)) := by
+theorem sorted_set_corner (l : List ℕ) (i : ℕ) (hl : List.Pairwise (· ≥ ·) l) (hc : IsCorner l i) :
+    List.Pairwise (· ≥ ·) (l.set i (l.getD i 0 - 1)) := by
   obtain ⟨hi, hnext⟩ := hc
   have hgi : l.getD i 0 = l[i] := getD_eq_getElem' l i hi
   have hlg := List.pairwise_iff_getElem.mp hl
@@ -101,8 +101,8 @@ theorem sorted_set_corner (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·)
       exact hlg p q hp hq hpq
 
 /-- **`removeCorner` preserves weak decrease** (filtering a sorted list keeps it sorted). -/
-theorem sorted_removeCorner (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l) (hc : IsCorner l i) :
-    List.Sorted (· ≥ ·) (removeCorner l i) :=
+theorem sorted_removeCorner (l : List ℕ) (i : ℕ) (hl : List.Pairwise (· ≥ ·) l) (hc : IsCorner l i) :
+    List.Pairwise (· ≥ ·) (removeCorner l i) :=
   (List.Pairwise.sublist List.filter_sublist (sorted_set_corner l i hl hc))
 
 /-- **`removeCorner` is positive** — every surviving row has length `≥ 1` (zeros were filtered out). -/
@@ -125,7 +125,7 @@ theorem list_prod_pos : ∀ (L : List ℕ), (∀ x ∈ L, 0 < x) → 0 < L.prod
 /-- **The hook product is positive** on a weakly-decreasing positive shape: every cell `(i, j)` with
 `j < λ_i` has hook `(λ_i − j) + (colLen j − i) − 1 ≥ 1`, since `λ_i − j ≥ 1` and `colLen j > i` (the
 column through an existing cell is at least `i + 1` tall, by `colLen_duality`). -/
-theorem prodHooks_pos (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
+theorem prodHooks_pos (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
     0 < prodHooks l := by
   unfold prodHooks
   apply list_prod_pos

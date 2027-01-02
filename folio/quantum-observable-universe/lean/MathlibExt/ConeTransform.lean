@@ -103,8 +103,8 @@ theorem act_prod_box {w : Fin m → W} (hg : ∀ x k, p (x - g k) = p x - w k) {
 omit [AddCommGroup A] in
 /-- A function with finite support, as an element of the group ring. -/
 theorem exists_coe_of_finite {f : A → ℤ} (h : {x | f x ≠ 0}.Finite) :
-    ∃ N : AddMonoidAlgebra ℤ A, f = fun x => N x :=
-  ⟨Finsupp.ofSupportFinite f h, rfl⟩
+    ∃ N : AddMonoidAlgebra ℤ A, f = fun x => N.coeff x :=
+  ⟨AddMonoidAlgebra.ofCoeff (Finsupp.ofSupportFinite f h), rfl⟩
 
 /-- Lattice points of the zonotope `Σₖ [0, 1] wₖ` over `J`. -/
 def InZonotope (w : Fin m → W) (J : Finset (Fin m)) (y : W) : Prop :=
@@ -143,8 +143,8 @@ of the lattice points of the cone finitely supported, with support in the zonoto
 theorem exists_numerator {w : Fin m → W} (hg : ∀ x k, p (x - g k) = p x - w k)
     (hfin : {x | InZonotope w univ (p x)}.Finite) :
     ∃ N : AddMonoidAlgebra ℤ A,
-      act (∏ k, (1 - mon (g k))) (fun x => ind (InCone w) (p x)) = (fun x => N x) ∧
-        ∀ x, N x ≠ 0 → InZonotope w univ (p x) := by
+      act (∏ k, (1 - mon (g k))) (fun x => ind (InCone w) (p x)) = (fun x => N.coeff x) ∧
+        ∀ x, N.coeff x ≠ 0 → InZonotope w univ (p x) := by
   obtain ⟨c, G, -, hG, hcov⟩ := exists_cover w
   choose! e he using fun F hF => (hG F hF).2
   have hsum : (fun x => ind (InCone w) (p x)) =

@@ -28,7 +28,7 @@ theorem exists_dChartSymm (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) :
   have h0 : h • C.o = C.o := by
     rw [hh, mul_smul, D.hσ u hu, mul_smul]
     change (C.sec y)⁻¹ • C.sec x • (C.φ.symm u : C.Space) = C.base
-    rw [hy', C.sec_inv_smul]
+    rw [hy']; erw [C.sec_inv_smul]
   refine ⟨h, h0, ?_⟩
   have e1 : dChartSymm x u = fderiv ℝ (C.move ((C.sec y)⁻¹ * C.sec x)) u :=
     (C.hasMFDerivAt_symm x hu).mfderiv

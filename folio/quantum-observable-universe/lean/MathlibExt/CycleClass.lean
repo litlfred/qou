@@ -125,7 +125,7 @@ theorem relMk_surjective (n : ℕ) : Function.Surjective (relMk P n) := fun y =>
 theorem d_relMk (n : ℕ) (c : SC Y k (n + 1)) :
     ((relCpx P (topCpx k Y)).d (n + 1) n).hom (relMk P (n + 1) c) = relMk P n (sbd n c) := by
   have h : (relCpx P (topCpx k Y)).d (n + 1) n = ModuleCat.ofHom (relD P (topCpx k Y) n) :=
-    ChainComplex.of_d _ _ _ _
+    relCpx_d P (topCpx k Y) n
   rw [h]
   rfl
 
@@ -187,8 +187,8 @@ theorem toRelHS_absCls (A : Set X) (z : absCyc (X := X) (k := k) n) :
       relCls (onSetCpx k (inS Aᶜ)) n ⟨z.1, by
         show sbd n z.1 ∈ (onSetCpx k (inS Aᶜ)).N n
         rw [LinearMap.mem_ker.1 z.2]; exact Submodule.zero_mem _⟩ := by
-  rw [toRelHS, absCls, LinearMap.comp_apply, homologyMap_cls]
-  rfl
+  rw [toRelHS, absCls]
+  exact homologyMap_cls _ _ _
 
 end global
 

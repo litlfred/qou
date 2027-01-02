@@ -20,7 +20,7 @@ theorem contDiffAt_mv (g : G2) (u : E6) (h : G2.lin g (aff u) 0 ≠ 0) : ContDif
   have h1 : ContDiff ℝ ∞ fun u => G2.lin g (aff u) :=
     (LinearMap.toContinuousLinearMap (G2.lin g)).contDiff.comp
       (contDiff_const.add (LinearMap.toContinuousLinearMap ins).contDiff)
-  exact (((contDiff_apply ℝ ℝ (0 : Fin 7)).comp h1).contDiffAt.inv h).smul
+  exact (((contDiff_apply ℝ (fun _ => ℝ) (0 : Fin 7)).comp h1).contDiffAt.inv h).smul
     ((LinearMap.toContinuousLinearMap tl).contDiff.comp h1).contDiffAt
 
 end QOU.Eightfold.ButruilleNK.S6

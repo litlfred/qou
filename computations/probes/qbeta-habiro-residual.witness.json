@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T16:42:23.546942+00:00",
-  "commitSha": "3368248bd47d125046d976cbc9b29739048bde9a",
+  "computedAt": "2027-01-01T15:40:56.096877+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "Q_A_witness_matches_live_single_wrap",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "qbeta-habiro-residual",
   "scriptFile": "qbeta_habiro_residual_probe.py",
-  "scriptHash": "f52638c60469",
-  "scriptCommitSha": "20e31af6c6c6aebb92b02443d7c141047e89b19f",
+  "scriptHash": "874e257171d5",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -73,19 +73,19 @@
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "sha256": "d61e8b48f11dffdf3c79a78f0f5f9ef8b375ae4b7b6103bfadbf483ef9ddb3ea",
         "size_bytes": 6301,
-        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "computedAt": "2026-11-24T09:08:52.109433+00:00"
+        "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "computedAt": "2026-12-22T23:47:59.702747+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "a65ee97c3a62454a7d308d533dd2c611078a53d0a18da0190bf89201aee03dbb",
-        "size_bytes": 6577,
-        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "computedAt": "2026-12-16T08:02:04.137282+00:00"
+        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
+        "size_bytes": 6809,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
+        "computedAt": "2026-12-20T11:11:06.481445+00:00"
       }
     ]
   },

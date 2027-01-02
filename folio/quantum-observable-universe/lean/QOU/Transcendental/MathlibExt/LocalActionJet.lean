@@ -41,9 +41,9 @@ theorem field_mixed (hA : ContDiffAt ℝ 2 A (0, o)) (h0 : ∀ᶠ u in 𝓝 o, A
   have ho : A (0, o) = o := h0.self_of_nhds
   have hm00 : m (0, 0) = 0 := hm0.self_of_nhds
   have hAd : ∀ᶠ p in 𝓝 ((0, o) : V × E), DifferentiableAt ℝ A p :=
-    (hA.eventually (by simp)).mono fun p hp => hp.differentiableAt one_le_two
+    (hA.eventually (by simp)).mono fun p hp => hp.differentiableAt two_ne_zero
   have hmd : ∀ᶠ p in 𝓝 ((0, 0) : V × V), DifferentiableAt ℝ m p :=
-    (hm.eventually (by simp)).mono fun p hp => hp.differentiableAt one_le_two
+    (hm.eventually (by simp)).mono fun p hp => hp.differentiableAt two_ne_zero
   have horb : Tendsto (fun h : V => A (h, o)) (𝓝 0) (𝓝 o) := by
     have := (hasFDerivAt_orbit hA).continuousAt.tendsto
     rwa [ho] at this
@@ -76,7 +76,7 @@ theorem field_mixed (hA : ContDiffAt ℝ 2 A (0, o)) (h0 : ∀ᶠ u in 𝓝 o, A
   have hmu : ∀ a, fderiv ℝ m (0, 0) (a, 0) = a := fun a => by
     have h1 : HasFDerivAt (fun h : V => m (h, 0))
         ((fderiv ℝ m (0, 0)).comp (ContinuousLinearMap.inl ℝ V V)) 0 :=
-      HasFDerivAt.comp (0 : V) (hm.differentiableAt one_le_two).hasFDerivAt
+      HasFDerivAt.comp (0 : V) (hm.differentiableAt two_ne_zero).hasFDerivAt
         ((hasFDerivAt_id 0).prodMk (hasFDerivAt_const 0 0))
     exact DFunLike.congr_fun (h1.unique ((hasFDerivAt_id 0).congr_of_eventuallyEq hm1)) a
   -- the derivative in the second group variable

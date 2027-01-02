@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-macdonald-hook-content-telescope",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:macdonald-hook-content-telescope",
+  "kind": "proof",
+  "title": "Proof of the Macdonald hook-content telescope for $Z_n$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
+  ],
+  "cites": [
+    "references/stanley1999"
+  ],
+  "leanVerified": true,
+  "text": "macdonald-hook-content-telescope-proof.md",
+  "provenance": "authored"
+}

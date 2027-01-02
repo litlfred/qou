@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagTensor.ToCMove
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # The invariant tensors of the flag manifold, step 24 of 31: `line_toC`

@@ -27,6 +27,8 @@ namespace MathlibExt.ThreeSymmetric
 open Module So3
 open LieModule (toEnd)
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- `nearlyKahler_standard_of_lie` for a bracket on a vector space. -/
 theorem nearlyKahler_standard_of_bracket {V : Type*} [AddCommGroup V] [Module ℝ V]
     (h6 : finrank ℝ V = 6) {br : V →ₗ[ℝ] V →ₗ[ℝ] V} (anti : ∀ x y, br x y = -br y x)
@@ -276,9 +278,9 @@ theorem IsHermitianPair.commutator_ne_top (hp : IsHermitianPair g J Λ ι π)
     | mem x hx =>
       obtain ⟨x, y, rfl⟩ := hx
       rw [LieHom.map_lie, Ring.lie_def, map_sub, LinearMap.trace_mul_comm, sub_self]
-    | zero => rw [LieHom.map_zero, map_zero]
-    | add x y _ _ hx hy => rw [LieHom.map_add, map_add, hx, hy, add_zero]
-    | smul c x _ hx => rw [LieHom.map_smul, map_smul, hx, smul_zero]
+    | zero => rw [map_zero, map_zero]
+    | add x y _ _ hx hy => rw [map_add, map_add, hx, hy, add_zero]
+    | smul c x _ hx => rw [map_smul, map_smul, hx, smul_zero]
   have hu : ∑ s, Λ (b s) (b s) = 0 := hb.bijective.1 (by
     rw [map_zero]
     refine LinearMap.ext fun v => ?_

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy(exact over Q(q))",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T09:33:07.997999+00:00",
-  "commitSha": "a28252450767486fadd8e3273f745ef2d91914bd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:53:10.476833+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "transcription_matches_lean_closed_form",
@@ -57,8 +57,8 @@
   "durationMs": 0,
   "computation": "h3-gram-degeneracy-block-identification",
   "scriptFile": "h3_gram_degeneracy_block_identification_probe.py",
-  "scriptHash": "9396f78dc6de",
-  "scriptCommitSha": "a28252450767486fadd8e3273f745ef2d91914bd",
+  "scriptHash": "1ae0f02eae5a",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,12 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -159,5 +162,7 @@
     ],
     "scope": "(b) structural: the corank of an explicit matrix over Q(q) and the dimension of an S_3 irrep are both exact invariants, so 'dim 2 cannot produce corank 1' is a proved exclusion, not a probe result.",
     "arithmetic": "exact over Q(q); no float64 anywhere"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy identification of H_3 Gram degeneracy blocks over Q(q); never evaluates numerical q0"
 }

@@ -122,7 +122,9 @@ def main() -> int:
         else:
             mev = E0 * nld
             ratio = mev / b4_target
-            status = f"{float(ratio):.3f}× of b₄ (={float(mev):.3f} MeV)"
+            from decimal import Decimal, ROUND_HALF_EVEN
+            _q3 = lambda v: Decimal(mp.nstr(v, 30)).quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN)
+            status = f"{_q3(ratio):.3f}× of b₄ (={_q3(mev):.3f} MeV)"
         rows.append({
             "w_pn": w_pn,
             "det_I_plus_G": mp.nstr(d, 8),
@@ -232,7 +234,7 @@ def main() -> int:
     out = wb.save(extra={"auditOnly": True})
 
     print("=== [1⁴] complete-graph exchange matrix — read-off writhe signs ===")
-    print(f"  q₀={float(q):.6f}  z={float(z):.6f}  E₀={float(E0):.4f} MeV  b₄_target=9.243 MeV")
+    print(f"  q₀={mp.nstr(q, 7)}  z={mp.nstr(z, 7)}  E₀={mp.nstr(E0, 6)} MeV  b₄_target=9.243 MeV")
     print("  DERIVED signs (from atom_braid_word_3A): pp=+1 (σ), nn=−1 (σ⁻¹)")
     print("  OPEN sign: w_pn (set by the [1⁴] framing; chain word averages to 0 → decouples pn)")
     print("  " + "-" * 66)

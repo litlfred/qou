@@ -12,12 +12,12 @@
   },
   {
    "witness": "chirality-weighted-3body-cluster.witness.json",
-   "scriptHash": "e3c28980673d",
+   "scriptHash": "3c66ad7ac71a",
    "q0Anchor": "proton"
   },
   {
    "witness": "structured-combiner-and-triangle.witness.json",
-   "scriptHash": "3d63a17f3cf2"
+   "scriptHash": "18c62b891dd9"
   }
  ],
  "parameters": {
@@ -193,9 +193,9 @@
  ],
  "allPassed": false,
  "durationMs": 0,
- "scriptHash": "f11b5f4cfe8d",
- "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
- "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
- "computedAt": "2026-12-27T19:15:48.297490+00:00",
+ "scriptHash": "b90946fc5be5",
+ "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+ "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
+ "computedAt": "2027-01-02T13:29:42.378277+00:00",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

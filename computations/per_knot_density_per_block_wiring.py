@@ -228,7 +228,7 @@ def main() -> int:
         "discipline_gate_per_block_reproduces_production",
         computed=mp.nstr(ratio_p, 20),
         expected="1.0",
-        tolerance=1e-6,
+        tolerance="1e-06",
         source="ratio linking_weight / tr_M(proton) — PASS iff == 1",
     )
     out = w.save()

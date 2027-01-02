@@ -112,12 +112,8 @@ is Arakelov's: the factor 2 counts the real modes, and it is not a convention.
 - It does not show that the readout must use μ_Ar. That is the premise, now stated as one
   standard object, not as a weight. The Round 3 note that the value depends on the readout
   (−∂_t against −∂_A) still stands.
-- The 1/π is not settled. Arakelov's Green function is normalised so that log G(P, Q) behaves
-  like log|z(P) − z(Q)| near the diagonal, and its curvature equation carries a π from the
-  Poincaré–Lelong formula, (i/π) ∂∂̄ log|z|² = δ. Taking log|z|² as the local model in place of
-  log|z| changes that constant by 2. This is the factor 2 already recorded for the Cauchy kernel.
-  Arakelov's normalisation picks one of the two; it does not explain why the vev readout should
-  use that one. `ArakelovCauchyPairing` stays open on this point.
+- The 1/π is not settled by the measure alone; see the next section, which fixes the
+  Green-function constant from a source.
 
 **Status.** Scope (a): this narrows a premise and excludes nothing. `JacobianModeEquipartition`
 becomes "the readout uses μ_Ar", which is a sharper premise but still a premise.
@@ -125,3 +121,44 @@ becomes "the readout uses μ_Ar", which is a sharper premise but still a premise
 statement would need harmonic forms on compact Riemann surfaces, which Mathlib does not have; the
 finite-dimensional part (Step 2 as a fact about a Hermitian form and its real part) could be
 stated, but that is not done in this pass.
+
+## Follow-up: the Arakelov–Green normalisation from a source (2026-12-29)
+
+**Source.** de Jong, *Arakelov invariants of Riemann surfaces*, arXiv:math/0312357v2, §2,
+pp. 4–5, ingested as the referenced entry `library/arxiv-math-0312357v2/` (no text held; the
+arXiv licence allows arXiv distribution only). It restates the definitions from Arakelov (1974)
+and Faltings (1984), so the two papers themselves are no longer needed for this step. With
+holomorphic forms orthonormal for (i/2)∫ω∧η̄, μ = (i/2g) Σ ω_k ∧ ω̄_k, and G is the unique
+non-negative function with:
+(i) G² smooth, and G vanishing to order one exactly on the diagonal;
+(ii) ∂_Q ∂̄_Q log G(P, Q)² = 2πi μ(Q) for Q ≠ P;
+(iii) ∫ log G(P, Q) μ(Q) = 0.
+
+**Correction to the previous section.** That section quoted Poincaré–Lelong as
+(i/π) ∂∂̄ log|z|² = δ. That is off by a factor 2. With dd^c = (i/2π) ∂∂̄ (d^c = (i/4π)(∂̄ − ∂)),
+the correct forms are (i/2π) ∂∂̄ log|z|² = δ, equivalently (i/π) ∂∂̄ log|z| = δ. Check: for
+real f, (i/2π) ∂∂̄ f = (Δf/4π) dA, and Δ log|z|² = 4π δ. The error was mine; nothing else used
+the wrong constant.
+
+**What (i)–(iii) fix.** Applying dd^c to (ii) gives dd^c log G² = δ − μ as currents. The
+diagonal term comes from (i). In real form, Δ log G = 2π (δ − μ/dA). So Arakelov's normalisation:
+- uses the multiplicity-one local model, G ~ |z|;
+- states its curvature equation on log G²;
+- in Poincaré–Lelong units, has a unit source and the canonical measure with weight exactly 1.
+
+The Cauchy kernel that inverts ∂̄ on this normalisation is K(P, Q) = (1/π) ∂_Q log G(P, Q)². Near
+the diagonal it is (1/π) dz/z, the standard Cauchy kernel, since ∂̄(1/(πz)) = δ. Its ∂̄ is
+δ − μ, up to the factor 2i from dz̄ ∧ dz = 2i dA. So on Arakelov's normalisation, the Cauchy
+pairing carries exactly 1/π, and the zero mode it subtracts is μ_Ar with unit weight. The other
+choice, (1/2π) ∂ log G², is not Arakelov's: it would give weight 1/2 to both the source and μ.
+
+**What it gives.** The open slot `ArakelovCauchyPairing` asked whether Arakelov's normalisation
+picks 1/π or 1/(2π). It picks 1/π, with μ_Ar at unit weight. With the previous section, each
+real harmonic mode then carries (1/π)·(1/b₁) = 1/(8π) for Bring (g = 4), the μ₁ in the
+2026-12-18 table.
+
+**What it does not give.** It does not show that the v_weak readout is the Arakelov Cauchy
+pairing. That stays the premise, now stated as a standard object rather than as a constant. The
+2026-12-18 note that −∂_t and −∂_A readouts differ still stands. `BringZeroModeScaleIdentification`
+stays Conditional, and so does v_weak. Nothing is wired, and no number moves. Scope (a). The
+conjecture bean qou-vewd stays open (Rule 13a).

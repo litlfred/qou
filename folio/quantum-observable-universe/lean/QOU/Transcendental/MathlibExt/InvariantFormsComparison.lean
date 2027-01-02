@@ -29,22 +29,20 @@ variable {Γ E : Type} [Group Γ] [NormedAddCommGroup E] [NormedSpace ℝ E] {U 
 namespace SmoothAction
 
 /-- The exterior derivative as a map of representations. -/
-noncomputable def dHom (n : ℕ) : A.formsRep σ n ⟶ A.formsRep σ (n + 1) where
-  hom := ModuleCat.ofHom d
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun η => A.d_formsρ σ g η)
+noncomputable def dHom (n : ℕ) : A.formsRep σ n ⟶ A.formsRep σ (n + 1) :=
+  Rep.ofHom ⟨d, fun g => LinearMap.ext fun η => A.d_formsρ σ g η⟩
 
 /-- The de Rham complex of `U` as a complex of representations of `Γ`. -/
 noncomputable def formsComplex : CochainComplex (Rep ℝ Γ) ℕ :=
   CochainComplex.of (A.formsRep σ) (A.dHom σ) fun _ =>
-    Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext d_d))
+    Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext d_d))
 
 /-- The inclusion of the constants into the forms of degree zero. -/
-noncomputable def constHom : coeffRep σ ⟶ (A.formsComplex σ).X 0 where
-  hom := ModuleCat.ofHom (const U)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun v => (A.formsρ_const σ g v).symm)
+noncomputable def constHom : coeffRep σ ⟶ (A.formsComplex σ).X 0 :=
+  Rep.ofHom (σ := A.formsρ σ 0) ⟨const U, fun g => LinearMap.ext fun v => (A.formsρ_const σ g v).symm⟩
 
 theorem formsComplex_d (n : ℕ) : (A.formsComplex σ).d n (n + 1) = A.dHom σ n :=
-  CochainComplex.of_d _ _ _ n
+  CochainComplex.of_d _ _ n
 
 end SmoothAction
 
@@ -67,7 +65,7 @@ noncomputable def invariantFormsIso (hU : (U : Set E).Nonempty)
     (const_injective hU)
     (by
       rw [A.formsComplex_d]
-      exact Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext d_const)))
+      exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext d_const)))
     (by
       rw [A.formsComplex_d]
       exact fun η h => exists_const_eq hp η h) n

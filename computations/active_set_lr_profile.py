@@ -25,10 +25,16 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
 import argparse  # noqa: E402
-import math  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -48,7 +54,7 @@ def dim_syt(lam: tuple[int, ...]) -> int:
     for i, l in enumerate(lam):
         for j in range(l):
             prod *= (l - j) + (conj[j] - i) - 1
-    return math.factorial(n) // prod
+    return _factorial(n) // prod
 
 
 _DIM3 = {p: dim_syt(p) for p in P3}  # {(3):1,(2,1):2,(1,1,1):1}
@@ -113,7 +119,7 @@ def main() -> int:
         maxblk = max((_block(t) for tup in ml.values() for t in tup),
                      default=1)
         lrcost = sum(_block(t) ** 2 for tup in ml.values() for t in tup)
-        fact = math.factorial(n)
+        fact = _factorial(n)
         speedup_mp = mp.mpf(fact) / mp.mpf(max(lrcost, 1))
         rows.append({
             "A": A, "n": n, "p_n": len(ml),
@@ -151,7 +157,13 @@ def main() -> int:
         unit="block dim",
         source="multi_lr enumeration (this script)",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure combinatorial Littlewood-Richardson active-set tuple count "
+            "and hook-length dimension scaling; never evaluates q0"
+        ),
+    })
     return 0
 
 

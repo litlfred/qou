@@ -38,7 +38,7 @@ theorem exists_drawn_triangle {D : (Fin 3 → ℝ) → ℝ × ℝ} (cD : Continu
   have hc : (𝒰.map coord : Filter (Fin 3 → ℝ)) ≤ Filter.principal (stdSimplex ℝ (Fin 3)) := by
     rw [Filter.le_principal_iff]
     exact Filter.mem_map.2 (Filter.univ_mem' fun a => ⟨a.nonneg, a.sum_eq⟩)
-  obtain ⟨b, ⟨b0, b1⟩, hb⟩ := (isCompact_stdSimplex (Fin 3)).ultrafilter_le_nhds (𝒰.map coord) hc
+  obtain ⟨b, ⟨b0, b1⟩, hb⟩ := (isCompact_stdSimplex ℝ (Fin 3)).ultrafilter_le_nhds (𝒰.map coord) hc
   have hb' : Filter.Tendsto (coord : Point (Fin 3) ℝ 2 → Fin 3 → ℝ) 𝒰 (𝓝 b) := hb
   have e : Pillowcase.mk (D b) = y.1 := tendsto_nhds_unique (((cm.comp cD).tendsto b).comp hb')
     ((continuous_subtype_val.tendsto y).comp hy)

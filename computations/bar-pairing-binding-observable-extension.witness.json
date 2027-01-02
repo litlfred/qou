@@ -61,10 +61,10 @@
   ],
   "scriptFile": "bar_pairing_binding_observable.py",
   "scriptHash": "525dd8895428",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptCommitSha": "8463936fcb354b86b56ad45faa7646b1418bdaae",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "python",
-  "computedAt": "2026-12-16T00:55:06.470298+00:00",
+  "computedAt": "2027-01-02T13:38:12.807061+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

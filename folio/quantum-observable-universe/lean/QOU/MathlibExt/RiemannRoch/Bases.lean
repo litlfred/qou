@@ -55,17 +55,17 @@ theorem mem_U₂_zero {f : F} :
   simp only [U₂, Prod.snd_zero, chartIdeal, Finsupp.prod_zero_index, Submodule.restrictScalars_mem,
     FractionalIdeal.coe_one, Submodule.mem_one]
 
-instance : NoZeroSMulDivisors k[X] F := NoZeroSMulDivisors.trans_faithfulSMul k[X] (RatFunc k) F
+instance : Module.IsTorsionFree k[X] F := Module.IsTorsionFree.trans_faithfulSMul k[X] (RatFunc k) F
 
-instance : NoZeroSMulDivisors (RatFunc.inftyRing k) F :=
-  NoZeroSMulDivisors.trans_faithfulSMul (RatFunc.inftyRing k) (RatFunc k) F
+instance : Module.IsTorsionFree (RatFunc.inftyRing k) F :=
+  Module.IsTorsionFree.trans_faithfulSMul (RatFunc.inftyRing k) (RatFunc k) F
 
-instance : NoZeroSMulDivisors k[X] (chart₁ k F) := IsIntegralClosure.noZeroSMulDivisors k[X] F
+instance : Module.IsTorsionFree k[X] (chart₁ k F) := IsIntegralClosure.isTorsionFree k[X] F
 
 set_option synthInstance.maxHeartbeats 100000 in
-instance : NoZeroSMulDivisors (RatFunc.inftyRing k) (chart₂ k F) :=
-  (IsIntegralClosure.noZeroSMulDivisors (RatFunc.inftyRing k) F :
-    NoZeroSMulDivisors (RatFunc.inftyRing k) (chart₂ k F))
+instance : Module.IsTorsionFree (RatFunc.inftyRing k) (chart₂ k F) :=
+  (IsIntegralClosure.isTorsionFree (RatFunc.inftyRing k) F :
+    Module.IsTorsionFree (RatFunc.inftyRing k) (chart₂ k F))
 
 instance : Module.Free k[X] (chart₁ k F) := Module.free_of_finite_type_torsion_free'
 

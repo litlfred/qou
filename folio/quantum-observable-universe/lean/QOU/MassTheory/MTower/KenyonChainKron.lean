@@ -1,6 +1,5 @@
 import MathlibExt.Electrical.KronSchur
 import MathlibExt.Electrical.LadderContinuedFraction
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -42,7 +41,7 @@ coupling `2 tan² θ` (K2). The angle has `cos² θ = 2/[2] = sech(ln q)` (`cos_
 `KenyonChainKronReal.lean`).
 
 The identities of K3 are over a commutative ring; K1, K2 and K4 are about networks with nonnegative
-conductances, over an ordered field.
+conductances, over a strict ordered commutative ring.
 -/
 
 set_option linter.unusedSectionVars false
@@ -56,18 +55,23 @@ open Finset MathlibExt.Electrical MathlibExt.Electrical.Ladder
 section Network
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The Dirichlet Laplacian matrix entry of a network over any ordered commutative ring:
+degree on the diagonal minus conductance (identical to `Network.lapM` over a field). -/
+def lapEntry (N : Network V K) (x y : V) : K :=
+  (if x = y then ∑ z, N.c x z else 0) - N.c x y
 
 /-- Every network Laplacian has zero row sums. -/
-theorem lapM_row_sum (N : Network V K) (x : V) : ∑ y, N.lapM x y = 0 := by
-  simp [Network.lapM, sum_sub_distrib]
+theorem lapM_row_sum (N : Network V K) (x : V) : ∑ y, lapEntry N x y = 0 := by
+  simp [lapEntry, sum_sub_distrib]
 
 /-- The row sum over a vertex set `S` is the conductance to its complement. -/
 theorem lapM_partial_row_sum (N : Network V K) (S : Finset V) {a : V} (ha : a ∈ S) :
-    ∑ y ∈ S, N.lapM a y = ∑ z ∈ Sᶜ, N.c a z := by
+    ∑ y ∈ S, lapEntry N a y = ∑ z ∈ Sᶜ, N.c a z := by
   have hsplit : ∑ z, N.c a z = ∑ z ∈ S, N.c a z + ∑ z ∈ Sᶜ, N.c a z :=
     (sum_add_sum_compl S _).symm
-  simp only [Network.lapM, sum_sub_distrib, sum_ite_eq, ha, if_true]
+  simp only [lapEntry, sum_sub_distrib, sum_ite_eq, ha, if_true]
   rw [hsplit]; ring
 
 /-- The `n + 2`-site ladder: diagonal `d`, off-diagonal `−1` between neighbours. -/
@@ -91,24 +95,25 @@ theorem ladder_row_zero_sum (d : K) (n : ℕ) : ∑ j, ladder d n 0 j = d - 1 :=
 /-- **K1.** If the ladder's diagonal is not `1`, it is not the Laplacian of any network; in
 particular it is not the Kron reduction of any network without a Dirichlet vertex. -/
 theorem ladder_ne_lapM (d : K) (hd : d ≠ 1) (n : ℕ) (N : Network (Fin (n + 2)) K) :
-    ladder d n ≠ N.lapM := by
+    ladder d n ≠ lapEntry N := by
   intro h
   have := ladder_row_zero_sum d n
   rw [h, lapM_row_sum] at this
   exact hd (by linear_combination -this)
 
-/-- For `q > 0`, `[2] = q + q⁻¹ ≠ 1` (indeed `q + q⁻¹ ≥ 2`). -/
-theorem two_ne_one_of_pos (q : K) (hq : 0 < q) : q + q⁻¹ ≠ 1 := by
+/-- For a positive unit `q > 0`, `[2] = q + q⁻¹ ≠ 1` (indeed `q + q⁻¹ ≥ 2`). -/
+theorem two_ne_one_of_pos (q : K) (hq : 0 < q) (huq : IsUnit q) : q + Ring.inverse q ≠ 1 := by
   intro h
-  have hqi : 0 < q⁻¹ := inv_pos.mpr hq
-  have hmul : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
-  nlinarith [sq_nonneg (q - q⁻¹)]
+  have hmul : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q huq
+  have hqi : 0 < Ring.inverse q := (pos_iff_pos_of_mul_pos (by rw [hmul]; exact one_pos)).mp hq
+  nlinarith [sq_nonneg (q - Ring.inverse q)]
 
-/-- **K1 for the colour ladder.** For `q > 0` the unknot ladder (diagonal `[2] = q + q⁻¹`) is not
-the Laplacian of any network on its sites. -/
-theorem colour_ladder_ne_lapM (q : K) (hq : 0 < q) (n : ℕ) (N : Network (Fin (n + 2)) K) :
-    ladder (q + q⁻¹) n ≠ N.lapM :=
-  ladder_ne_lapM _ (two_ne_one_of_pos q hq) n N
+/-- **K1 for the colour ladder.** For a positive unit `q > 0` the unknot ladder
+(diagonal `[2] = q + q⁻¹`) is not the Laplacian of any network on its sites. -/
+theorem colour_ladder_ne_lapM (q : K) (hq : 0 < q) (huq : IsUnit q) (n : ℕ)
+    (N : Network (Fin (n + 2)) K) :
+    ladder (q + Ring.inverse q) n ≠ lapEntry N :=
+  ladder_ne_lapM _ (two_ne_one_of_pos q hq huq) n N
 
 end Network
 
@@ -185,7 +190,7 @@ interior vertex. -/
 
 section Strip
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Square-grid conductances on the `(n+4) × 3` box. -/
 def stripC (n : ℕ) (a b : K) (x y : Fin (n + 4) × Fin 3) : K :=
@@ -261,24 +266,25 @@ theorem stripC_keep_keep (n : ℕ) (a b : K) (k l : Fin (n + 2)) :
 /-- **K4.** The Dirichlet Laplacian of the square-grid box on its middle row, scaled by `t`,
 is the ladder with diagonal `t (2a + 2b)` and coupling `t a`. With `a = t⁻¹`, `b = t` and
 `2t² = [2] − 2` it is the colour ladder `T` (diagonal `[2] = q + q⁻¹`, off-diagonal `−1`). -/
-theorem strip_dirichlet_eq_ladder (n : ℕ) (q t : K) (ht : 0 < t)
-    (hmass : 2 * t ^ 2 = q + q⁻¹ - 2) (k l : Fin (n + 2)) :
-    t * (strip n t⁻¹ t (inv_nonneg.mpr ht.le) ht.le).lapM (keep n k) (keep n l) =
-      ladder (q + q⁻¹) n k l := by
-  have ht0 : t ≠ 0 := ht.ne'
-  simp only [Network.lapM, strip, stripC_sum_keep, stripC_keep_keep, ladder]
+theorem strip_dirichlet_eq_ladder (n : ℕ) (q t : K) (ht : 0 < t) (hut : IsUnit t)
+    (hmass : 2 * t ^ 2 = q + Ring.inverse q - 2) (k l : Fin (n + 2)) :
+    t * lapEntry (strip n (Ring.inverse t) t
+        ((pos_iff_pos_of_mul_pos (by rw [Ring.mul_inverse_cancel t hut]; exact one_pos)).mp ht).le
+        ht.le) (keep n k) (keep n l) =
+      ladder (q + Ring.inverse q) n k l := by
+  have ht0 : t * Ring.inverse t = 1 := Ring.mul_inverse_cancel t hut
+  simp only [lapEntry, strip, stripC_sum_keep, stripC_keep_keep, ladder]
   by_cases hkl : k = l
   · subst hkl
     simp only [if_true]
     rw [if_neg (by omega)]
-    linear_combination hmass + 2 * mul_inv_cancel₀ ht0
+    linear_combination hmass + 2 * ht0
   · have hne : keep n k ≠ keep n l := by
       intro h; apply hkl; ext
       have := congrArg (fun x => (x.1 : ℕ)) h
       simp [keep] at this; exact this
     rw [if_neg hne, if_neg hkl]
-    split_ifs <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ ht0))
+    split_ifs <;> first | ring1 | (linear_combination (norm := ring1) (-1) * ht0)
 
 /-- Kenyon's criticality at a middle-row vertex: two horizontal rhombi of angle `π − 2θ` and two
 vertical rhombi of angle `2θ` fill `2π`. -/

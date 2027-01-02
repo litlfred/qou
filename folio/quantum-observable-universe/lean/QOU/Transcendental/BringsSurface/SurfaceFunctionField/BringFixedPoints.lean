@@ -80,7 +80,7 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
     exact Hyperelliptic.IsBring.transcendental hz (by norm_num) (by norm_num) hj (by
       rw [h0, zero_div]; exact isAlgebraic_zero)
   have hord : ∀ (φ : biholo X.X) p f, MeroFun.ordAt (φ • p) (Ψ φ f) = MeroFun.ordAt p f := fun φ p f => by
-    rw [← hpt, ← hpt, h, smul_apply, AlgEquiv.symm_apply_apply]
+    rw [← hpt, ← hpt, h, RiemannRoch.smul_apply, AlgEquiv.symm_apply_apply]
   have hsurf : ∀ (H : Subgroup (biholo X.X)) [Finite H] {g' : ℕ}, IsQuotientGenus ℂ (H.map Ψ.toMonoidHom) 4 g' →
       ∃ (Y : CompactRiemannSurface) (q : X.X → Y.X) (Θ : MeroFun Y.X →ₐ[ℂ] MeroFun X.X), MDifferentiable 𝓘(ℂ) 𝓘(ℂ) q ∧
         Function.Surjective q ∧ (∀ p p', q p = q p' ↔ p ∈ orbit H p') ∧ (∀ f, f ∈ Set.range Θ ↔ ∀ φ ∈ H, Ψ φ f = f) ∧
@@ -107,7 +107,8 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
     rw [e] at h3
     exact (hv p).unique (hn p) (hc p) h3 (hF0 p) fun e => hF0 q (funext fun i => by
       have := congrFun e (π⁻¹ i)
-      rwa [Perm.apply_inv_self] at this)
+      have hπ : π (π⁻¹ i) = i := π.apply_symm_apply i
+      rwa [hπ] at this)
   · have hm : (r.1, r.2.1) ∈ ([({2}, 10), ({3}, 20), ({2, 2}, 15), ({4}, 30), ({3, 2}, 20), ({5}, 24)] : List (Multiset ℕ × ℕ)) := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
       rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> simp

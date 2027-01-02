@@ -108,5 +108,13 @@
   "inside": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:11.582575+00:00",
+ "scriptFile": "chordal_probe.py",
+ "scriptHash": "1c421b9cbd99",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -54,14 +54,16 @@ variable {Y : AffineSimplicial.{u}}
 
 /-- `a ↦ (a, 0)`. -/
 def inlHom (A B : Sieve Y) : (onSetCpx k A).cpx ⟶ prodCpx k A B :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (LinearMap.inl k _ _)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (LinearMap.inl k (onSet (k := k) A n) (onSet (k := k) B n))) (fun n => by
+    rw [prodCpx_d, SubCpx.cpx_d]
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     refine Prod.ext (Subtype.ext rfl) (Subtype.ext ?_)
     exact (map_zero (sbd (k := k) (A := Y) n)).symm)
 
 /-- `(a, b) ↦ b`. -/
 def sndHom (A B : Sieve Y) : prodCpx k A B ⟶ (onSetCpx k B).cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (LinearMap.snd k _ _)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (LinearMap.snd k (onSet (k := k) A n) (onSet (k := k) B n))) (fun n => by
+    rw [prodCpx_d, SubCpx.cpx_d]
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext rfl))
 
 variable (k) in
@@ -78,8 +80,9 @@ theorem prodSC_shortExact (A B : Sieve Y) : (prodSC k A B).ShortExact := by
     intro y hy
     refine ⟨y.1, Prod.ext rfl ?_⟩
     exact hy.symm
-  · exact (ModuleCat.mono_iff_injective _).2 LinearMap.inl_injective
-  · exact (ModuleCat.epi_iff_surjective _).2 LinearMap.snd_surjective
+  · exact (ModuleCat.mono_iff_injective _).2 (LinearMap.inl_injective (R := k) (M := onSet (k := k) A n) (M₂ := onSet (k := k) B n))
+  · exact (ModuleCat.epi_iff_surjective _).2
+      (LinearMap.snd_surjective (R := k) (M := onSet (k := k) A n) (M₂ := onSet (k := k) B n))
 
 local notation "χ" => EulerCharExactSequence.eulerChar
 
@@ -137,7 +140,8 @@ theorem eulerChar_prod (A B : Sieve Y)
   haveI : ∀ n, IsArtinian k ((prodSC k A B).X₃.homology n) := fun n =>
     (inferInstance : IsArtinian k ((onSetCpx k B).cpx.homology n))
   haveI : Epi ((prodSC k A B).g.f 0) :=
-    (ModuleCat.epi_iff_surjective _).2 LinearMap.snd_surjective
+    (ModuleCat.epi_iff_surjective _).2
+      (LinearMap.snd_surjective (R := k) (M := onSet (k := k) A 0) (M₂ := onSet (k := k) B 0))
   exact eulerChar_add (prodSC k A B) (prodSC_shortExact A B) N hB
 
 /-- **The Mayer–Vietoris formula** `χ(Y) = χ(A) + χ(B) − χ(A ∩ B)`. -/

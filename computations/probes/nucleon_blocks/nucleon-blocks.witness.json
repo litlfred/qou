@@ -1,4 +1,5 @@
 {
+ "scriptFile": "nucleon_blocks_bench.py",
  "schema": "qou-probe-witness",
  "probe": "nucleon_blocks_bench.py",
  "bean": "qou-brng",

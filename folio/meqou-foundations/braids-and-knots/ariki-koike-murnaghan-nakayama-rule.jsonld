@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-murnaghan-nakayama-rule",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-murnaghan-nakayama-rule",
+  "kind": "proposition",
+  "title": "The Murnaghan–Nakayama rule for the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-murnaghan-nakayama-rule"
+  ],
+  "cites": [
+    "references/halverson_ram_1998",
+    "references/ram1991"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "character",
+    "murnaghan-nakayama-rule",
+    "border-strip"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_15",
+  "text": "ariki-koike-murnaghan-nakayama-rule.md",
+  "provenance": "authored"
+}

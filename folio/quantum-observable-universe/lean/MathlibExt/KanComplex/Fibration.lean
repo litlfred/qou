@@ -49,7 +49,7 @@ theorem face_pt (x : X _⦋0⦌) (n i : ℕ) : face i (pt x (n + 1)) = pt x n :=
 def fibre (p : X ⟶ Y) (y : Y _⦋0⦌) : X.Subcomplex where
   obj Δ := {z | p.app Δ z = Y.map (SimplexCategory.const Δ.unop ⦋0⦌ 0).op y}
   map {Δ Δ'} g z hz := by
-    refine (congrFun (p.naturality g) z).trans ((congrArg (Y.map g) hz).trans ?_)
+    refine (ConcreteCategory.congr_hom (p.naturality g) z).trans ((congrArg (Y.map g) hz).trans ?_)
     change (Y.map _ ≫ Y.map _) y = _
     rw [← Y.map_comp]
     rfl
@@ -277,7 +277,9 @@ theorem exact_fibre : (KanPi.map p x n).ker = (fibreMap p x n).range := by
       rw [if_pos rfl]
       rfl
     · rw [if_neg h₁, h j hj h₁]
-      split_ifs <;> rfl
+      split_ifs with h2
+      · first | rfl | (rw [if_pos h2]; rfl) | simp [h2]
+      · first | rfl | (rw [if_neg h2]; rfl) | (simp [h2]; done) | (simp [h2, fibreVertex]; done) | (simp [h2]; rfl) | (simp [h2]; simp [fibreVertex]; done) | (simp [h2]; exact congrArg _ rfl) | (erw [Sphere.one_val]; rfl) | (simp [Sphere.one_val]; rfl) | (simp [Sphere.one_val, pt, h2]) | (simp [Sphere.one_val, pt, h2]; rfl)
   · rintro ⟨b, rfl⟩
     obtain ⟨b, rfl⟩ := KanPi.mk_surjective b
     exact congrArg KanPi.mk (Subtype.ext (mem_fibre.mp b.1.2))

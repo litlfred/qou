@@ -42,8 +42,9 @@ def main():
     w.set_description("D19: Z-N odd-even signature residual, |N-Z|<=2 versus rest; nothing wired.")
     for b, r in out.items():
         w.add_data(b, {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in r.items()})
-    for k, v in chk.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION_ZN.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, chk, Path(__file__).resolve().parent / "PREREGISTRATION_ZN.md", source="PREREGISTRATION_ZN.md")
     w.save({"q0Anchor": "independent", "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"})
 
 if __name__ == "__main__":

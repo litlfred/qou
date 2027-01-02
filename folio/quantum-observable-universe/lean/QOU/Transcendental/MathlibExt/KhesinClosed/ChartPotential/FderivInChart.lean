@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.CurlPullCovApply
 
 /-!
@@ -28,7 +29,7 @@ lemma fderiv_inChart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {x�
   haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (one_le_two.trans two_le_infty)
   have h1 : MDifferentiableAt I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z) :=
     mdifferentiableAt_extChartAt (by simpa [extChartAt_source] using hx.mem z)
-  rw [← mfderiv_eq_fderiv]
+  rw [← mfderiv_eq_fderiv_model]
   exact congrArg (fun T => T v) (mfderiv_comp z h1 (hk.mdiff_symm z))
 
 end

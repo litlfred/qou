@@ -269,14 +269,14 @@ theorem strands_le_of_scalar (hT : ∀ m, Positive T (star_loop hs) m) (hε : lo
   simp only [traceInvariant_close, star_mul', hsp, hτ] at e
   -- the two sides are `δ^{2m'} |τ'|²` and `δ^{2m}`
   have hle : (loop s ^ 2) ^ m ≤ (loop s ^ 2) ^ m' := by
-    have := conjugate_le_conjugate
+    have := star_left_conjugate_le_conjugate
       ((hT m').star_mul_self_le_one (star_eps hs hε) (rev_jonesRep_mul hs b')) ((-loop s) ^ m')
     rw [hsp, mul_one, hsq] at this
     convert this using 1
     rw [← hsq]
     linear_combination -e - ((-loop s) ^ m * (-loop s) ^ m) * hc
   have hstep (k : ℕ) : (loop s ^ 2) ^ k ≤ (loop s ^ 2) ^ (k + 1) := by
-    have := conjugate_le_conjugate h1.le ((-loop s) ^ k)
+    have := star_left_conjugate_le_conjugate h1.le ((-loop s) ^ k)
     rw [hsp, mul_one, hsq] at this
     convert this using 1
     rw [pow_succ, ← hsq]; ring

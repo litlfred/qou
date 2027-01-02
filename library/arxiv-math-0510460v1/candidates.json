@@ -1,0 +1,109 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0510460v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "sha256": "ddb5298d32e917aa33653750d76802dd28e225aa839eb3815e98c10052fc62d2",
+  "file": "arxiv-math-0510460v1.pdf"
+ },
+ "provenance": {
+  "title": "Brunnian links, claspers and Goussarov-Vassiliev finite type invariants",
+  "authors": "Kazuo Habiro",
+  "arxiv": {
+   "id": "math/0510460",
+   "version": "1",
+   "primary_class": "math.GT",
+   "stamp_date": "21 Oct 2005"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (arXiv assumed licence, arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-q64u, 2026-12-31.",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "theorem": 3,
+   "definition": 1
+  },
+  "formalization_candidates": 2
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1",
+   "name": null,
+   "statement": "Goussarov; Habiro: two knots in the 3-sphere are C_n-equivalent exactly when their difference lies in J_n, that is, when no Goussarov-Vassiliev invariant of degree < n separates them. The paper notes this does not extend to links.",
+   "section_file": null,
+   "section_title": "§1",
+   "pages": [
+    1
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Quoted in docs/audits/2026-12-31-habiro-clasper-plan.md. Not formalised.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2",
+   "name": null,
+   "statement": "For n >= 1, every (n+1)-component Brunnian link in a connected, oriented 3-manifold is C_n-equivalent to an unlink.",
+   "section_file": null,
+   "section_title": "§1",
+   "pages": [
+    2
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Target of bean qou-q64u, stages S4-S5. Group-level model of C_k-equivalence: `QOU.BraidsAndKnots.Clasper.CkRel` (PR #22249). Not proved.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3",
+   "name": null,
+   "statement": "For n >= 2 and every (n+1)-component Brunnian link L with unlink U of the same number of components, L - U lies in J_{2n}; so no Goussarov-Vassiliev invariant of degree < 2n separates them.",
+   "section_file": null,
+   "section_title": "§1",
+   "pages": [
+    2
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Target of bean qou-q64u, stage S6. Cited by the instance-less class `QOU.KnotTheory.Vassiliev.BrunnianVassilievBridge` (field `vassiliev_trivial_below`). Ring-level shadow proved: `MathlibExt.FlipCommutator.exact_order_jones`.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "4",
+   "name": null,
+   "statement": "A C_k^a-tree for a tangle is a C_k-tree each of whose disk-leaves meets strands of one component only and which meets every component of the tangle.",
+   "section_file": null,
+   "section_title": "§3.1",
+   "pages": [
+    3
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Quoted in the audit. Not formalised.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  }
+ ]
+}

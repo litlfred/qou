@@ -133,5 +133,13 @@ with mp.workdps(max(70, mp.mp.dps)):
     all_equal = all(v[1] and v[2] for v in words.values())
     print("\nnine words equal on 1-up and 2-up spaces:", all_equal)
     out["nine_words_equal_on_1up_and_2up"] = all_equal
+    from pathlib import Path as _P
+    for _anc in _P(__file__).resolve().parents:
+        if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+            break
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor="proton")
     with open(os.path.join(here, "c9fh-principles.witness.json"), "w") as f:
         json.dump(out, f, indent=2, default=str)

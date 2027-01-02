@@ -39,17 +39,17 @@ open DerivationRankNullity
 
 section Generic
 
-variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+variable {K : Type*} [CommRing K] {V : Type*} [AddCommGroup V] [Module K V]
 
 /-- **Derivations are closed under the commutator** (generic): for any
 bilinear multiplication `m`, if `D₁, D₂` satisfy the Leibniz rule then so
 does `D₁ ∘ D₂ − D₂ ∘ D₁` — the second-order cross terms cancel. -/
 theorem bracket_mem_ker_leibnizDefect {m : V →ₗ[K] V →ₗ[K] V}
     {D₁ D₂ : V →ₗ[K] V}
-    (h₁ : D₁ ∈ LinearMap.ker (leibnizDefect m))
-    (h₂ : D₂ ∈ LinearMap.ker (leibnizDefect m)) :
-    D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁ ∈ LinearMap.ker (leibnizDefect m) := by
-  rw [mem_ker_leibnizDefect_iff] at h₁ h₂ ⊢
+    (h₁ : ∀ x y, D₁ (m x y) = m (D₁ x) y + m x (D₁ y))
+    (h₂ : ∀ x y, D₂ (m x y) = m (D₂ x) y + m x (D₂ y)) :
+    ∀ x y, (D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁) (m x y) =
+      m ((D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁) x) y + m x ((D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁) y) := by
   intro x y
   simp only [LinearMap.sub_apply, LinearMap.comp_apply, h₁, h₂, map_add,
     map_sub]
@@ -61,7 +61,10 @@ end Generic
 theorem bracket_mem_Der𝕆 {D₁ D₂ : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)}
     (h₁ : D₁ ∈ Der𝕆) (h₂ : D₂ ∈ Der𝕆) :
     D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁ ∈ Der𝕆 :=
-  bracket_mem_ker_leibnizDefect h₁ h₂
+  mem_ker_leibnizDefect_iff.mpr <|
+    bracket_mem_ker_leibnizDefect
+      (mem_ker_leibnizDefect_iff.mp h₁)
+      (mem_ker_leibnizDefect_iff.mp h₂)
 
 /-- The commutator bracket on the derivation algebra `Der𝕆 = 𝔤₂`. -/
 def bracketDer (D₁ D₂ : Der𝕆) : Der𝕆 :=

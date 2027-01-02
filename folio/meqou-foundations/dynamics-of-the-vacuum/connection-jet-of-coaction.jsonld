@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-connection-jet-of-coaction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:connection-jet-of-coaction",
+  "kind": "proposition",
+  "title": "The connection defect is the jet of the coaction defect",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-coaction-defect-composition",
+    "papers/meqou-foundations/blocks/def-quantum-universe"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-connection-jet-of-coaction"
+  ],
+  "cites": [
+    "references/woronowicz1989",
+    "references/beggs-majid2020"
+  ],
+  "tags": [
+    "coaction",
+    "connection",
+    "first-order-calculus",
+    "jet",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.connection_jet_of_coaction",
+  "text": "connection-jet-of-coaction.md",
+  "provenance": "authored"
+}

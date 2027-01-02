@@ -1,7 +1,7 @@
 {
   "engine": "mpmath+flint.arb_mat",
   "engineVersion": "mpmath85dps/arb120dps-sparse-chi",
-  "computedAt": "2026-12-16T00:08:30.555358+00:00",
+  "computedAt": "2027-01-02T15:26:17.584421+00:00",
   "computation": "su4-1111-markov-trace",
   "scriptFile": "su4_1111_markov_trace_probe.py",
   "description": "PROBE 2b: GENUINE Schur-Weyl [1^4]-flavour-projected 3A-strand Markov trace. e_A[h_3] antisymmetric SU(4) plethysm (exact power-sum + Murnaghan-Nakayama) → Schur mult m_λ, y_λ-normalised (Wenzl bridge) sum of exact Hoefsmit characters χ_λ(β_atom), gated by C(4,A). Replaces the PROBE-2 Mayer-cluster stand-in. Audit-only, no fit, single canonical operator.",
@@ -223,7 +223,7 @@
   },
   "allPassed": true,
   "scriptHash": "af11fdec58f4",
-  "scriptCommitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
-  "commitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
+  "scriptCommitSha": "709ec68ebd0e3c1fc781b4d669041150a7662a21",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "durationMs": 0
 }

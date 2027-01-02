@@ -18,7 +18,7 @@ open TopCat
 
 variable {F K : SSet.{u}} {n m l : ℕ}
 
-theorem continuous_minCoord : Continuous (minCoord (m := m) : simplex.{u} m → NNReal) :=
+theorem continuous_minCoord : Continuous (minCoord (m := m) : simplex.{u} m → ℝ) :=
   Continuous.finset_inf'_apply _ fun i _ => continuous_coord i
 
 end SSet

@@ -44,7 +44,7 @@ theorem Φt_congr {S T U V S' T' U' V' : Finset L} (h1 : tB ℂ 2 S T = tB ℂ 2
 omit [Fintype L] [DecidableEq L] in
 theorem expi_eq_eπ {L : Type*} [Fintype L] [DecidableEq L] (M : EndL L) :
     expi M = KZHexagon.eπ (-M) := by
-  unfold expi KZHexagon.eπ; rw [neg_smul_neg]
+  unfold expi KZHexagon.eπ; rw [neg_smul_neg]; (try rfl)
 
 /-- The block hexagon with the `𝔤𝔩₂` residues. -/
 theorem hexagon_gl {X1 X2 X3 : Finset L} (d12 : Disjoint X1 X2) (d13 : Disjoint X1 X3)
@@ -170,17 +170,17 @@ theorem Φt_mul_reidx (e : L ≃ L') (S T U V : Finset L') :
           Matrix.mul_one]
 
 theorem kron_expi_one (M : EndL L) : kron (expi M) (1 : EndL L') = expi (kron M 1) := by
-  have h := NormedSpace.map_exp ℂ (whL L L')
+  have h := NormedSpace.map_exp_of_mem_ball (𝕂 := ℂ) (whL L L')
     (LinearMap.continuous_of_finiteDimensional (whL L L').toLinearMap)
-    (((Real.pi : ℂ) * Complex.I) • M)
+    (((Real.pi : ℂ) * Complex.I) • M) (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
   unfold expi
   rw [← kron_smul_left]
   exact h
 
 theorem one_kron_expi (M : EndL L') : kron (1 : EndL L) (expi M) = expi (kron 1 M) := by
-  have h := NormedSpace.map_exp ℂ (whR L L')
+  have h := NormedSpace.map_exp_of_mem_ball (𝕂 := ℂ) (whR L L')
     (LinearMap.continuous_of_finiteDimensional (whR L L').toLinearMap)
-    (((Real.pi : ℂ) * Complex.I) • M)
+    (((Real.pi : ℂ) * Complex.I) • M) (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
   unfold expi
   rw [← kron_smul_right]
   exact h

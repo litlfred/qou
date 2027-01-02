@@ -49,19 +49,19 @@ theorem reception_statement {X Y : C} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X))
     (diracPairing b' Q R = filter b' R ≫ Q ∧ ∀ f : Y ⟶ Y, filter b' R ≫ f = f ≫ filter b' R) ∧
     (∀ {X' : C} (b'' : BinaryBicone (Y ⊗ X') (X' ⊗ Y)) (R' : X' ⟶ X'),
       diracPairing b'' (diracPairing b' Q R) R' = diracPairing b' (diracPairing b'' Q R') R) ∧
-    ∀ n : ℤ, diracPairing b' ((turns n Y).hom ≫ Q) R = (turns n Y).hom ≫ diracPairing b' Q R ∧
-      (turns (-n) Y).hom ≫ diracPairing b' ((turns n Y).hom ≫ Q) R = diracPairing b' Q R := by
-  have ht : ∀ n : ℤ, diracPairing b' ((turns n Y).hom ≫ Q) R
-      = (turns n Y).hom ≫ diracPairing b' Q R := fun n => by
+    ∀ n : ℤ, diracPairing b' ((turns n Y).asIso.hom ≫ Q) R = (turns n Y).asIso.hom ≫ diracPairing b' Q R ∧
+      (turns (-n) Y).asIso.hom ≫ diracPairing b' ((turns n Y).asIso.hom ≫ Q) R = diracPairing b' Q R := by
+  have ht : ∀ n : ℤ, diracPairing b' ((turns n Y).asIso.hom ≫ Q) R
+      = (turns n Y).asIso.hom ≫ diracPairing b' Q R := fun n => by
     rw [(reception_eq b' R _).2, (reception_eq b' R Q).2, Category.assoc]
   refine ⟨(pairing_forms b R Q).2.2.2.2.2 b', ⟨(reception_eq b' R Q).1, filter_comm b' R⟩,
     fun b'' R' => ?_, fun n => ⟨ht n, ?_⟩⟩
   · rw [(reception_eq b'' R' _).2, (reception_eq b' R Q).2, (reception_eq b' R _).2,
       (reception_eq b'' R' Q).2, Category.assoc, Category.assoc, filter_comm b' R]
-  · have h1 : (turns (-n) Y).hom ≫ (turns n Y).hom = 𝟙 Y := by
+  · have h1 : (turns (-n) Y).asIso.hom ≫ (turns n Y).asIso.hom = 𝟙 Y := by
       have h : turns n Y * turns (-n) Y = 1 := by
         rw [turns_eq_zpow, turns_eq_zpow, ← zpow_add, add_neg_cancel, zpow_zero]
-      exact congrArg Iso.hom h
+      exact congrArg (fun u => u.asIso.hom) h
     rw [ht, ← Category.assoc, h1, Category.id_comp]
 
 /-- **A tuned receptor** (`def:tuned-receptor`): its filter is the channel `e`, a projection. -/

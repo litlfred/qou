@@ -6,6 +6,7 @@ import MathlibExt.JetModuleSplitting
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Algebra.Polynomial.Derivative
 
+
 /-!
 # The jet module `(S ⊗ S)/I²` does not inherit a bialgebra structure
 
@@ -138,9 +139,11 @@ theorem derivFunctional_eq_zero_of_mem_sq (D : S →ₗ[R] S)
   · intro m hm n hn
     have hm' : LinearMap.mul' R S m = 0 := by
       have := (RingHom.mem_ker).mp hm
+      rw [← Algebra.TensorProduct.lmul'_toLinearMap]
       simpa using this
     have hn' : LinearMap.mul' R S n = 0 := by
       have := (RingHom.mem_ker).mp hn
+      rw [← Algebra.TensorProduct.lmul'_toLinearMap]
       simpa using this
     rw [derivFunctional_mul D hD, hm', hn']; ring
   · intro a b ha hb; rw [map_add, ha, hb, add_zero]
@@ -163,9 +166,11 @@ theorem X_tmul_sub_not_mem_sq [CommRing k] [Nontrivial k] :
   simp [derivFunctional] at this
 
 /-- **No bialgebra structure on `J¹(k[X])` is compatible with both jet sections**, when `X`
-is primitive. Over a field here; `JetGroupLikeNoBialgebra.jet_polynomial_no_bialgebra_ring` needs only
-`2 ≠ 0` in a commutative ring. -/
-theorem jet_polynomial_no_bialgebra [Field k] [CharZero k]
+is primitive over a nontrivial reduced commutative ring in which `2` is not a zero divisor and
+`J¹(k[X])` is projective. (`JetGroupLikeNoBialgebra.jet_polynomial_no_bialgebra_ring` also removes
+the projectivity hypothesis.) -/
+theorem jet_polynomial_no_bialgebra [CommRing k] [IsReduced k] [Nontrivial k]
+    [Module.Projective k (jetModule k k[X])] (hk : (2 : k) ∈ nonZeroDivisors k)
     (Δ : jetModule k k[X] →ₗ[k] jetModule k k[X] ⊗[k] jetModule k k[X])
     (hmul : ∀ a b, Δ (a * b) = Δ a * Δ b)
     (ΔS : k[X] →ₗ[k] k[X] ⊗[k] k[X]) (hX : ΔS X = X ⊗ₜ 1 + 1 ⊗ₜ X)
@@ -174,8 +179,7 @@ theorem jet_polynomial_no_bialgebra [Field k] [CharZero k]
     (hr : ∀ a, Δ (jetSectionRight k k[X] a) =
       TensorProduct.map (jetSectionRight k k[X]).toLinearMap
         (jetSectionRight k k[X]).toLinearMap (ΔS a)) : False :=
-  X_tmul_sub_not_mem_sq k (primitive_mem_sq_of_sections k k[X]
-    (mem_nonZeroDivisors_of_ne_zero two_ne_zero) Δ hmul ΔS hl hr X hX)
+  X_tmul_sub_not_mem_sq k (primitive_mem_sq_of_sections k k[X] hk Δ hmul ΔS hl hr X hX)
 
 end Polynomial
 

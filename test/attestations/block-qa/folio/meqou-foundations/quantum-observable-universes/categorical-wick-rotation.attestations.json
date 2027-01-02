@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/categorical-wick-rotation",
+    "path": "folio/meqou-foundations/quantum-observable-universes/categorical-wick-rotation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5974ba286ee0",
+          "ts": "239181e10cf3",
+          "lean": "35d9a45137c2",
+          "lean_statement": "f4fdd52527bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6adccdcdee0e35325e6276ba003b5e2b400efd0d",
+        "notes": "Read statement, proof and Lean. categorical_wick_rotation states, for a family with IsRealFamily (exp 0 = 1, additive, conjugation), i*i = -1, tau i = -i and tau xi = xi, the three clauses for every group-algebra element and every pair of strand counts. The narrative steps are conj_transform, IsRealFamily.exp_mul_neg and map_var, loop_real and loop_imag, coeffHom_brIso, bK_unique, bK_inv and crossing_neg. Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "42a0412b158b",
+          "ts": "239181e10cf3",
+          "lean": "acb9f5b7c954",
+          "lean_statement": "533aa2d03f88"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave3-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad46b8877c22d3de9dbfca9f0ba3911b5014a1ad",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 3 items (5 equations) of categorical-wick-rotation.md match QOU.WickRotation.categorical_wick_rotation under IsRealFamily L σ τ, i*i = -1, τ(i) = -i, τ(ξ) = ξ: Laplace transform & crossing invariance at ξ, Fourier transform conjugation F[f](ξ) -> F[f_bar](-ξ) and reverse-braiding crossing inversion at i*ξ, and double-rotation crossing inversion at i*(i*ξ); -proof.md matches conj_transform, conj_crossing_real, conj_crossing_imag, and crossing_neg (0 sorry)."
+      }
+    ]
+  }
+}

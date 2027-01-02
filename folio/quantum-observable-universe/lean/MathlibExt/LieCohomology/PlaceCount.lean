@@ -1,6 +1,8 @@
 import MathlibExt.LieCohomology.PartitionSeries
 import MathlibExt.LieCohomology.SemilinearInvolution
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # The count at one place
 

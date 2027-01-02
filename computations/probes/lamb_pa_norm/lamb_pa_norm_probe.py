@@ -63,4 +63,6 @@ for k_, v in out.items():
 from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
 out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
              "q0AnchorReason": "evaluates kappa at q0 = Q_50_DIGIT_STR (proton pin)"})
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
 atomic_write_json(Path(__file__).with_name("lamb-pa-norm.witness.json"), out)

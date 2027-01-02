@@ -36,7 +36,11 @@ def binned(rows, rt, key):
     return {d: P.mean(v) for d, v in sorted(b.items())}
 
 
+REGISTERED_INPUTS = "51f4e795303b764c5fc189b9ecff777f1bf80708"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    P.pin_inputs(REGISTERED_INPUTS)
     rows = P.load_rows()
     heavy = [r for r in rows if r["A"] >= 16]
     acc = defaultdict(list)
@@ -89,9 +93,9 @@ def main():
                       "diagnostic only, nothing wired.")
     for k, v in P._fmt(out).items():
         w.add_data(k, v)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D13")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D13")
     w.save()
 
 

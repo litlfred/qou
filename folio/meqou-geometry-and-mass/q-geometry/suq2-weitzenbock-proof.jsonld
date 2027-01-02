@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-suq2-weitzenbock",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:suq2-weitzenbock",
+  "kind": "proof",
+  "title": "Proof of the Weitzenböck identity on quantum $SU(2)$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-suq2-weitzenbock",
+    "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.SUq2Weitzenbock.casimir_lower",
+  "text": "suq2-weitzenbock-proof.md",
+  "provenance": "authored"
+}

@@ -1,5 +1,6 @@
 {
-  "script_hash": "892e4e7a9a11",
+  "scriptFile": "qou-mass/src/qou_mass/wenzl_qpoch.py",
+  "script_hash": "dc3ba41c9827",
   "q0": "1.1099785827513808075916690956107688798744991218736",
   "results": {
     "N=2": {
@@ -36,6 +37,13 @@
     }
   },
   "conclusion": "NEGATIVE, exact: c_2 > 0 for every real q > 0, q != 1, so it is never -1 (N = 2..5)",
+  "scriptHash": "dc3ba41c9827",
+  "scriptCommitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "commitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "engine": "python+mpmath",
+  "computedAt": "2026-12-31T15:30:04.597309+00:00",
+  "durationMs": 0,
+  "engineVersion": "python 3.12 + mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

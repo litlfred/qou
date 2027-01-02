@@ -56,7 +56,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
     -- the function is affine in `ζ`
     have hk : ∀ s : ℂ, |s.re| < (b + b⁻¹).re / 2 →
         AnalyticAt ℂ (fun p : ℂ × ℂ => deriv (stateNumer p.2 s) 0) (ζ, b) := fun s hs =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0)
         (f := fun p : ℂ × ℂ => (s, p.2)) (key s hs) (analyticAt_const.prod analyticAt_snd)
     have a0 := hk 0 (by rw [zero_re, abs_zero]; linarith)
     have aI := hk I (by rw [I_re, abs_zero]; linarith)
@@ -73,7 +73,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
       have hbi : 0 < b⁻¹.re := by rw [inv_re]; have := normSq_pos.2 hb0; positivity
       exact not_pole h1 (by linarith) (by linarith) h1.ne'
     have hE : AnalyticAt ℂ (fun b => extension b b) b :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => extension p.2 p.1) (f := fun b => (b, b))
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => extension p.2 p.1) (f := fun b => (b, b))
         (analyticAt_extension hb.1 hne) (analyticAt_id.prod analyticAt_id)
     exact (((hE.differentiableAt.pow 2).const_mul I).div differentiableAt_id
       (nz b hb)).differentiableWithinAt
@@ -93,7 +93,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
     obtain ⟨A, B⟩ := differentiableOn_gA_gB oQ q1 y1 fun b hb => (norm_q_lt hb.1 hb.2).1
     obtain ⟨A', B'⟩ := differentiableOn_gA_gB oQ q2 y2 fun b hb => (norm_q_lt hb.1 hb.2).2
     have P : DifferentiableOn ℂ (fun b => deriv (stateNumer b ζ) 0) Q := fun b hb =>
-      (AnalyticAt.comp' (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0) (f := fun b => (ζ, b))
+      (AnalyticAt.comp (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0) (f := fun b => (ζ, b))
         (pole ζ b hb.1) (analyticAt_const.prod analyticAt_id)).differentiableAt.differentiableWithinAt
     exact (kapA.mul ((A'.mul B).sub (i2.mul (B'.mul A)))).add ((P.const_mul _).mul (A'.mul A))
   have rz : DifferentiableOn ℂ (fun ζ => residueSeries ζ b) Set.univ := by
@@ -108,7 +108,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
     obtain ⟨A', B'⟩ := differentiableOn_gA_gB isOpen_univ (α := fun _ => e (-1 / b ^ 2))
       (differentiableOn_const _) y2 fun _ _ => hq'
     have P : DifferentiableOn ℂ (fun ζ => deriv (stateNumer b ζ) 0) Set.univ := fun ζ _ =>
-      (AnalyticAt.comp' (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0) (f := fun ζ => (ζ, b))
+      (AnalyticAt.comp (g := fun p : ℂ × ℂ => deriv (stateNumer p.2 p.1) 0) (f := fun ζ => (ζ, b))
         (pole ζ b hb) (analyticAt_id.prod analyticAt_const)).differentiableAt.differentiableWithinAt
     exact (((A'.mul B).sub ((B'.mul A).const_mul _)).const_mul _).add
       ((P.const_mul _).mul (A'.mul A))
@@ -134,7 +134,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
   have small : ∀ ζ : ℂ, |ζ.re| < 1 / 5 → ∀ b ∈ Q, G ζ b = residueSeries ζ b := by
     intro ζ hζ b hb
     have h1 : AnalyticOnNhd ℂ (fun b => G ζ b) Q := fun b hb =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b => (ζ, b)) (ha ζ b hb.1)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b => (ζ, b)) (ha ζ b hb.1)
         (analyticAt_const.prod analyticAt_id)
     have h0 : γ (Real.pi / 4) ∈ Q := ⟨near.self_of_nhds.1, near.self_of_nhds.2.1⟩
     refine h1.eqOn_of_preconnected_of_frequently_eq ((rb ζ).analyticOnNhd oQ) cQ h0 ?_ hb
@@ -145,7 +145,7 @@ theorem state_eq_residueSeries {G : ℂ → ℂ → ℂ}
     exact tγ.frequently (((near.filter_mono nhdsWithin_le_nhds).mono fun t ht =>
       state_eq_near ha hG ht hζ).frequently)
   have h1 : AnalyticOnNhd ℂ (fun ζ => G ζ b) Set.univ := fun ζ _ =>
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun ζ => (ζ, b)) (ha ζ b hb)
+    AnalyticAt.comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun ζ => (ζ, b)) (ha ζ b hb)
       (analyticAt_id.prod analyticAt_const)
   refine h1.eqOn_of_preconnected_of_eventuallyEq (rz.analyticOnNhd isOpen_univ)
     isPreconnected_univ (Set.mem_univ 0) ?_ (Set.mem_univ ζ)

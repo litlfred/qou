@@ -134,12 +134,12 @@ theorem amp_mem (K m : ℕ) : ∀ (w : List Cr), (∀ c ∈ w, c.1 + 1 < m) → 
     · by_cases hk : f (src c) + n < K
       swap
       · refine mem_of_eq r (zero_mem _) fun ν => ?_
-        dsimp only; rw [if_neg hk]; rfl
+        rw [if_neg hk]; rfl
       have hn' : n ≤ f (tgt c) := by have := mem_range.1 hn; omega
       refine mem_of_eq r (mul_mem (mul_mem (mono_mem r (e := fun ν => 4 * (sgn c * f (src c) + -(sgn c * f (src c)) * ν))
         (sgn c * f (src c)) (-(sgn c * f (src c))) fun _ => rfl) (co_rs_mem r c (f (src c)) (f (tgt c)) n))
         (amp_mem K m w (fun c hc => hw c (List.mem_cons_of_mem _ hc)) (mv (src c) (tgt c) n f) g hg)) fun ν => ?_
-      dsimp only; rw [if_pos hk]
+      rw [if_pos hk]
       simp only [Pi.mul_apply]
       have h : zp r (-(ν - 1) ^ 2 * wr (c :: w) + 2 * (ν - 1) * th m f) =
           zp r (4 * (sgn c * f (src c) + -(sgn c * f (src c)) * ν)) *
@@ -151,7 +151,7 @@ theorem amp_mem (K m : ℕ) : ∀ (w : List Cr), (∀ c ∈ w, c.1 + 1 < m) → 
       rw [h]; ring
     · rw [amp, mul_sum]
       refine sum_congr rfl fun n _ => ?_
-      dsimp only; split_ifs
+      split_ifs
       · rfl
       · exact mul_zero _
 
@@ -166,11 +166,10 @@ theorem amp_dl_mem (K m : ℕ) (w : List Cr) (hw : ∀ c ∈ w, c.1 + 1 < m) (f 
     by_cases h : ∀ j < m, f' j = f j
     · refine mem_of_eq r (one_mem _) fun ν => ?_
       have : th m f' = th m f := sum_congr rfl fun j hj => by rw [h j (mem_range.1 hj)]
-      dsimp only; rw [if_pos h, this, mul_one, ← zp_add, add_neg_cancel, zp_zero]; rfl
+      rw [if_pos h, this, mul_one, ← zp_add, add_neg_cancel, zp_zero]; rfl
     · refine mem_of_eq r (zero_mem _) fun ν => ?_
-      dsimp only; rw [if_neg h, mul_zero, mul_zero]; rfl
-  · dsimp only
-    rw [amp_smul, ← mul_assoc, ← zp_add]; congr 2; ring
+      rw [if_neg h, mul_zero, mul_zero]; rfl
+  · rw [amp_smul, ← mul_assoc, ← zp_add]; congr 2; ring
 
 /-! ### Closed paths -/
 
@@ -200,11 +199,11 @@ theorem nF_mem (K n : ℕ) (w : List Cr) (hw : ∀ c ∈ w, c.1 < n) (hp : Even 
   · by_cases hs : (s 0 : ℕ) = a
     swap
     · refine mem_of_eq r (zero_mem _) fun ν => ?_
-      dsimp only; rw [if_neg hs]; rfl
+      rw [if_neg hs]; rfl
     refine mem_of_eq r (mul_mem (mono_mem r (e := fun ν => 4 * ((∑ j : Fin n, ((s j.succ : ℕ) : ℤ) + b) + -b * ν))
       (∑ j : Fin n, ((s j.succ : ℕ) : ℤ) + b) (-b) fun _ => rfl)
       (amp_dl_mem r K (n + 1) w (fun c hc => by have := hw c hc; omega) (ext d s))) fun ν => ?_
-    dsimp only; rw [if_pos hs, Pi.mul_apply, prod_zp, ← mul_assoc, ← mul_assoc, ← zp_add, ← zp_add]
+    rw [if_pos hs, Pi.mul_apply, prod_zp, ← mul_assoc, ← mul_assoc, ← zp_add, ← zp_add]
     congr 2
     have h : ∑ j : Fin n, 2 * wz ν (s j.succ) = 4 * ∑ j : Fin n, ((s j.succ : ℕ) : ℤ) - n * (2 * (ν - 1)) := by
       rw [mul_sum, eq_sub_iff_add_eq, show (n : ℤ) * (2 * (ν - 1)) = ∑ _j : Fin n, 2 * (ν - 1) by simp,
@@ -214,7 +213,7 @@ theorem nF_mem (K n : ℕ) (w : List Cr) (hw : ∀ c ∈ w, c.1 < n) (hp : Even 
     linear_combination (-2 * (ν - 1)) * hb
   · rw [nF, cF, mul_sum]
     refine sum_congr rfl fun s _ => ?_
-    dsimp only; split_ifs
+    split_ifs
     · rfl
     · exact mul_zero _
 

@@ -159,10 +159,10 @@ theorem one_add_cos {R : Type*} [CommRing R] (Q : R) (k : ℕ) :
 noncomputable def cosBeta (Q : K) (k : ℕ) : K :=
   (Q - 1) * (Q ^ (k + 1) + 1) * Ring.inverse ((Q + 1) * (Q ^ (k + 1) - 1))
 
-/-- Over a field `cosBeta` is the quotient. -/
-theorem cosBeta_eq_div {F : Type*} [Field F] (Q : F) (k : ℕ) :
-    cosBeta Q k = (Q - 1) * (Q ^ (k + 1) + 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
-  simp only [cosBeta, Ring.inverse_eq_inv', div_eq_mul_inv]
+/-- Cleared-denominator specification of `cosBeta` over any commutative ring. -/
+theorem cosBeta_mul_denom (Q : K) (k : ℕ) (hD : IsUnit ((Q + 1) * (Q ^ (k + 1) - 1))) :
+    cosBeta Q k * ((Q + 1) * (Q ^ (k + 1) - 1)) = (Q - 1) * (Q ^ (k + 1) + 1) := by
+  rw [cosBeta, mul_assoc, Ring.inverse_mul_cancel _ hD, mul_one]
 
 /-- **Coupling = Kenyon rhombus weight.** `tan²(β_k/2) = (1 − cos β_k)/(1 + cos β_k)` equals
 `Q(Qᵏ − 1)/(Q^{k+2} − 1)`. -/

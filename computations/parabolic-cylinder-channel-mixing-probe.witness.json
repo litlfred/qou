@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:05:29.035425+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T15:34:57.648227+00:00",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "durationMs": 0,
   "computation": "parabolic-cylinder-channel-mixing-probe",
   "scriptFile": "parabolic_cylinder_channel_mixing_probe.py",
   "scriptHash": "8910fd1c2d6a",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptCommitSha": "78665acf8583adeeb3b14408fd0a4c23fb3ac8fc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -64,7 +64,7 @@
     "nu_spread_across_N_classes": "0.055707283954402109821",
     "nu_is_N_organized": null
   },
-  "timestamp": "2026-12-15T23:05:28+00:00",
+  "timestamp": "2027-01-02T15:34:55+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

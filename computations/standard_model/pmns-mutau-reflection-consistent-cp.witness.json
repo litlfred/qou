@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pmns_mutau_reflection_probe.py",
  "grid_sin2_th13": [
   "0.005",
   "0.010",

@@ -26,7 +26,7 @@ lemma isClosedForm_sub {μ : ThreeForm I M} {ξ : Field I M} {α α' : OneForm I
   refine ⟨fun x₀ v => (h.1 x₀ v).sub (h'.1 x₀ v), fun x₀ u hu v w => ?_⟩
   have hd : ∀ {γ : OneForm I M} (_ : SmoothOne γ) (v : E3),
       DifferentiableWithinAt ℝ (coeff1 γ x₀ v) (range I) u := fun hγ v =>
-    ((hγ x₀ v u hu).differentiableWithinAt le_rfl).mono_of_mem_nhdsWithin
+    ((hγ x₀ v u hu).differentiableWithinAt one_ne_zero).mono_of_mem_nhdsWithin
       (extChartAt_target_mem_nhdsWithin_of_mem hu)
   have hU : UniqueDiffWithinAt ℝ (range I) u :=
     I.uniqueDiffOn u (extChartAt_target_subset_range x₀ hu)

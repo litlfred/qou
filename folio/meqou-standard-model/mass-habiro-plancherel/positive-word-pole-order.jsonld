@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-positive-word-pole-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:positive-word-pole-order",
+  "kind": "proposition",
+  "title": "Pole order at $q = 0$ of a positive braid word: at most its length, attained on $V_{(1^n)}$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-positive-word-pole-order"
+  ],
+  "tags": [
+    "pole-order",
+    "positive-braid",
+    "wedderburn-channel",
+    "lattice",
+    "alpha-shift"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.PositiveWordPoleOrder.trace_scaled_prod_mem",
+  "text": "positive-word-pole-order.md",
+  "provenance": "authored"
+}

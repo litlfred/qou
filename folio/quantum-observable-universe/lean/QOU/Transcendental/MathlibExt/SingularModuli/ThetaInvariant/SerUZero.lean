@@ -22,7 +22,7 @@ variable {A : Subring ℂ}
 theorem serU_zero : serU 0 = 1 := by
   have h := hasSum_single (f := fun n : ℕ => (0 : ℂ) ^ (n * (n + 1))) 0 fun n hn => by
     simp [hn]
-  simpa using h.tsum_eq
+  simpa [serU] using h.tsum_eq
 
 end
 

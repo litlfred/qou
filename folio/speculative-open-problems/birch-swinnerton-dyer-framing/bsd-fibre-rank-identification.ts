@@ -5,8 +5,8 @@ export default identification({
   title: "Representation-fibre invariant rank versus arithmetic Mordell--Weil and Selmer rank",
   uses: [
     "rem:bsd-bring-h1-and-kummer-torsion-wall",
-    "quantum-observable-universe:def:categorical-mordell-weil",
-    "quantum-observable-universe:prop:descartes-elliptic-curve",
+    "meqou-foundations:def:categorical-invariant-hom-group",
+    "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
   ],
   cites: ["tate1974"],
   authorNotes: [

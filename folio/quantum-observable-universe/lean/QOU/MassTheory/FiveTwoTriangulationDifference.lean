@@ -39,16 +39,16 @@ include hy
 
 omit [Nontrivial F] [DecidableEq F] in
 theorem isUnit_shape : IsUnit y ∧ IsUnit (1 - y) ∧ IsUnit (y ^ 2 - y + 1) :=
-  ⟨isUnit_of_mul_eq_one _ (y ^ 2 - 2 * y + 3) (by linear_combination hy),
-    isUnit_of_mul_eq_one _ (y ^ 2 - y + 2) (by linear_combination -hy),
-    isUnit_of_mul_eq_one _ (y ^ 2 - 2 * y + 2) (by linear_combination (y - 1) * hy)⟩
+  ⟨IsUnit.of_mul_eq_one (a := _) (y ^ 2 - 2 * y + 3) (by linear_combination hy),
+    IsUnit.of_mul_eq_one (a := _) (y ^ 2 - y + 2) (by linear_combination -hy),
+    IsUnit.of_mul_eq_one (a := _) (y ^ 2 - 2 * y + 2) (by linear_combination (y - 1) * hy)⟩
 
 /-- `2⟨y⟩ = 0`. -/
 theorem two_smul_invSum_shape : (2 : ℕ) • invSum y = 0 := by
   obtain ⟨h0, h1, he⟩ := isUnit_shape hy
   have e : (y ^ 2 - y + 1) * (y ^ 2 - 2 * y + 2) = 1 := by linear_combination (y - 1) * hy
   refine two_smul_invSum_of_aux (a := y ^ 2 - 2 * y + 2)
-    (isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans e)) h0 ?_ h1 ?_
+    (IsUnit.of_mul_eq_one (a := _) _ ((mul_comm _ _).trans e)) h0 ?_ h1 ?_
   · rw [show 1 - (y ^ 2 - 2 * y + 2) = -((1 - y) * (1 - y)) by ring]
     exact (h1.mul h1).neg
   · rw [show 1 - (y ^ 2 - 2 * y + 2) * y = y by linear_combination -hy]
@@ -62,10 +62,10 @@ theorem layeredClass_eq_add :
   have hθ : -((y ^ 2 - y + 1) + (y ^ 2 - y + 1) ^ 2) = 1 - (y ^ 2 - 2 * y + 3) := by
     linear_combination (-y) * hy
   have hadm : Admissible (1 - (y ^ 2 - 2 * y + 3)) y := by
-    refine ⟨isUnit_of_mul_eq_one _ (-y ^ 2 + y - 1) (by linear_combination (y - 1) * hy), ?_,
-      h0, h1, isUnit_of_mul_eq_one _ (y - 1) (by linear_combination -hy)⟩
+    refine ⟨IsUnit.of_mul_eq_one (a := _) (-y ^ 2 + y - 1) (by linear_combination (y - 1) * hy), ?_,
+      h0, h1, IsUnit.of_mul_eq_one (a := _) (y - 1) (by linear_combination -hy)⟩
     rw [sub_sub_cancel]
-    exact isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hi)
+    exact IsUnit.of_mul_eq_one (a := _) _ ((mul_comm _ _).trans hi)
   have r1 := reflSum_eq hadm
   rw [reflSum_one_sub] at r1
   have r2 := two_smul_invSum_shape hy
@@ -93,8 +93,8 @@ omit [Nontrivial F] [DecidableEq F] in
 theorem admissible_phi6 {ζ : F} (hζ : ζ ^ 2 - ζ + 1 = 0) : Admissible y ζ := by
   obtain ⟨h0, h1, he⟩ := isUnit_shape hy
   have hz : ζ * (1 - ζ) = 1 := by linear_combination -hζ
-  refine ⟨h0, h1, isUnit_of_mul_eq_one _ _ hz,
-    isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hz),
+  refine ⟨h0, h1, IsUnit.of_mul_eq_one (a := _) _ hz,
+    IsUnit.of_mul_eq_one (a := _) _ ((mul_comm _ _).trans hz),
     isUnit_of_mul_isUnit_left (y := y - 1 + ζ) ?_⟩
   rwa [show (y - ζ) * (y - 1 + ζ) = y ^ 2 - y + 1 by linear_combination -hζ]
 
@@ -171,8 +171,12 @@ instance : CharZero ShapeOrder := by
 
 theorem shapeOrder_root : (AdjoinRoot.root shapeCubic) ^ 3 - 2 * (AdjoinRoot.root shapeCubic) ^ 2 +
     3 * (AdjoinRoot.root shapeCubic) - 1 = 0 := by
-  have h := AdjoinRoot.eval₂_root shapeCubic
-  simpa [shapeCubic, eval₂_sub, eval₂_add] using h
+  have h : AdjoinRoot.mk shapeCubic shapeCubic = 0 := AdjoinRoot.mk_self
+  have e : AdjoinRoot.mk shapeCubic shapeCubic = (AdjoinRoot.root shapeCubic) ^ 3 -
+      2 * (AdjoinRoot.root shapeCubic) ^ 2 + 3 * (AdjoinRoot.root shapeCubic) - 1 := by
+    conv_lhs => arg 2; rw [shapeCubic]
+    simp only [map_sub, map_add, map_mul, map_pow, AdjoinRoot.mk_X, map_one, map_ofNat]
+  rw [← e, h]
 
 /-- Reduction `ℤ[y] → ℤ/5`, `y ↦ 2`. -/
 noncomputable def shapeResidue : ShapeOrder →+* ZMod 5 :=

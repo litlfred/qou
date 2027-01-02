@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bipyramid-pachner-stiffening",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bipyramid-pachner-stiffening",
+  "kind": "proof",
+  "title": "Holonomy cancellation, tracial invariance, and an explicit unit-current potential",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening",
+    "papers/meqou-geometry-and-mass/blocks/prop-kron-apex-fold-stokes"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement",
+  "text": "bipyramid-pachner-stiffening-proof.md",
+  "provenance": "authored"
+}

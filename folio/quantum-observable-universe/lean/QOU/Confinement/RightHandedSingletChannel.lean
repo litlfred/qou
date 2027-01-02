@@ -85,7 +85,7 @@ local notation "ri" => Ring.inverse
 
 /-- `Ring.inverse a = b` from `a * b = 1`. -/
 private theorem inv_of_mul_eq_one {a b : K} (h : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc ri a = ri a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
@@ -139,7 +139,7 @@ theorem functional_eq_of_rightLine (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 +
   have hq2 : IsUnit (q + ri q) := by
     have e := Ring.mul_inverse_cancel q hq
     have e2 := Ring.mul_inverse_cancel _ h2
-    refine isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1)) ?_
+    refine IsUnit.of_mul_eq_one (q * ri (q ^ 2 + 1)) ?_
     · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
   have z0 : φ 0 = 0 := by
     have : (q + ri q) * φ 0 = 0 := by linear_combination e0

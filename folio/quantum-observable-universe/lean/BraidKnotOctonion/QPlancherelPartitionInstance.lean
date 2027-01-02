@@ -66,10 +66,10 @@ theorem mem_levelSet {k : ℕ} (p : Nat.Partition k) : (⟨k, p⟩ : Partitions)
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The hook-length q-dimension on partitions**: `p ⊢ n ↦ qDim q (toList p)`.
-    Generic `[Field R]` (§7c). Supplied as a `def` because it depends on `q`. -/
+    Generic `[CommRing R]` (§7c). Supplied as a `def` because it depends on `q`. -/
 noncomputable def partitionQDimension (q : R) : QDimension Partitions R :=
   ⟨fun p => qDim q (toList p.2)⟩
 
@@ -83,6 +83,7 @@ theorem qPlancherelZ_eq_on (q : R) (k : ℕ) :
     qPartitionFunctionOn (Λ' := Partitions) (R' := R) (levelSet k) = qPlancherelZ q k := by
   letI := partitionQDimension q
   simp [qPartitionFunctionOn, levelSet, qPlancherelZ, partitionQDimension]
+  rfl
 
 end Generic
 

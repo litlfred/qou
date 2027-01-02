@@ -38,7 +38,7 @@ theorem betaVec_eq_natCast (l : List ℕ) (i : Fin l.length) :
 
 /-- **The β-vector is strictly antitone**: `i < i'` gives `βᵢ > β_{i'}` — the row length is weakly
 decreasing while the staircase shift `k−1−i` strictly decreases. -/
-theorem betaVec_strictAnti (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem betaVec_strictAnti (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     StrictAnti (betaVec l) := by
   intro a b hab
   unfold betaVec
@@ -54,7 +54,7 @@ theorem betaVec_strictAnti (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
   linarith
 
 /-- **The β-vector has distinct entries** (strictly antitone ⟹ injective). -/
-theorem betaVec_injective (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem betaVec_injective (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     Function.Injective (betaVec l) :=
   (betaVec_strictAnti l hl).injective
 
@@ -124,7 +124,7 @@ theorem betaVec_eq_betaNat (l : List ℕ) (i : Fin l.length) : betaVec l i = bet
 /-- **Per-row Vandermonde factor.** The corpus' recursive gap factor at row `i` is the column
 `∏_{i<j}(βᵢ − βⱼ)` of the Vandermonde: `betaGapProd (l[i]) (l.drop (i+1)) = ∏_{m<k−1−i}(βᵢ − β_{i+1+m})`
 (reindex `j = i+1+m`). -/
-theorem betaGapProd_row_cast (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i : ℕ) (hi : i < l.length) :
+theorem betaGapProd_row_cast (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (i : ℕ) (hi : i < l.length) :
     (betaGapProd (l.getD i 0) (l.drop (i + 1)) : ℚ)
       = ∏ m ∈ Finset.range (l.length - 1 - i), (betaNat l i - betaNat l (i + 1 + m)) := by
   have hlen : (l.drop (i + 1)).length = l.length - 1 - i := by
@@ -143,7 +143,7 @@ theorem betaGapProd_row_cast (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i 
 
 /-- **`betaProdGap` as the Vandermonde double-product.** `(betaProdGap l : ℚ) = ∏_{i<k} ∏_{i<j}(βᵢ−βⱼ)`,
 assembling the per-row casts. This is `∏_{i<j}(βᵢ − βⱼ)` organised by lower-triangular column `i`. -/
-theorem betaProdGap_cast (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem betaProdGap_cast (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     ((QOU.Mathlib.SYTEnum.betaProdGap l : ℕ) : ℚ)
       = ∏ i ∈ Finset.range l.length, ∏ m ∈ Finset.range (l.length - 1 - i),
           (betaNat l i - betaNat l (i + 1 + m)) := by

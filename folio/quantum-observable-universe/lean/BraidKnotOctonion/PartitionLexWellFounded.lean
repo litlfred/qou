@@ -52,7 +52,7 @@ abbrev PartOf (n : ℕ) := {μ : YoungDiagram // μ.cells.card = n}
 inducts along. -/
 def lexGtOn (n : ℕ) (a b : PartOf n) : Prop := partitionLexGt a.1 b.1
 
-instance instIsIrreflLexGtOn (n : ℕ) : IsIrrefl (PartOf n) (lexGtOn n) :=
+instance instIsIrreflLexGtOn (n : ℕ) : Std.Irrefl (lexGtOn n) :=
   ⟨fun a => partitionLexGt_irrefl a.1⟩
 
 instance instIsTransLexGtOn (n : ℕ) : IsTrans (PartOf n) (lexGtOn n) :=

@@ -31,7 +31,7 @@ lemma Dom.const_mul {F : P → Q → X × X → ℝ≥0∞} (h : Dom ν F) {c : 
   obtain ⟨C, hC, h1⟩ := h
   refine ⟨c * C, ENNReal.mul_ne_top hc hC, fun p q => ⟨(h1 p q).1.const_mul c, ?_⟩⟩
   rw [lintegral_const_mul _ (h1 p q).1]
-  exact mul_le_mul_left' (h1 p q).2 _
+  exact mul_le_mul_right (h1 p q).2 _
 
 end dom
 

@@ -49,7 +49,7 @@ theorem offset_zero_in_cut :
       Ball (eVals q l n) (∑ s ∈ Finset.range 19, eTerm l n s q) (25 / 18 * (1 / 5) ^ 20) := by
     intro q hq l n _ hl _
     have h := ((eSum_facts hl n).2 q hq).2.2.1 19
-    simpa only [Nat.reduceAdd] using h
+    first | exact h | simpa only [Nat.reduceAdd, Ball] using h
   have hpb : ∀ q ∈ I, ∀ k j, k ≤ 2 → j ≤ 2 →
       Ball ((fun k j => towerP k j q) k j) (∑ n ∈ Finset.range 6, termP (eVals q) q k j n)
         (1 / 10 ^ 12) := fun q hq k j hk hj => ((tf hk hj).2.2.2 q hq).1

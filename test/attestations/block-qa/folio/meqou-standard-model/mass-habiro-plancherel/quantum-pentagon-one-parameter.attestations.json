@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "538ed44b1f91",
+          "ts": "ea7771fa7a55",
+          "lean": "725b59048c61",
+          "lean_statement": "7644029e0398"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-two-three-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "aed0eaa69a7782a3b962043b5c7bf6754e33510a",
+        "evidence": "All items match mixed_pentagon. IsPentagon is (P) with H in normal order; coefficients of b a^(n+1) and the cleared equation (1-l)(1-p)(l-p) = 0 checked by hand; (P) tested in exact rationals to degree 5 for l = p = r = 2, for l = 2, p = 3, r = 5 (fails) and for l = 1.",
+        "notes": "Third reading, after two rounds of corrections. The reviewer did not write the block. The Lean was read, not recompiled."
+      }
+    ]
+  }
+}

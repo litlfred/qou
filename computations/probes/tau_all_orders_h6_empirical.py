@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Empirical h⁶ test for conj:tau-all-orders-bridge.
+"""Empirical h⁶ test for `tau-all-orders-bridge` (retired; record docs/audits/2026-10-11-retired-label-records.md §F).
 
 Extends phi0_normalization_disproof.py (which showed the −64 normalization
 is an h²-only coincidence) to orders h⁶, h⁸ and asks the dichotomy of
-conj:tau-all-orders-bridge: is the fibre functor τ an order-mixing linear
+`tau-all-orders-bridge` (retired; record docs/audits/2026-10-11-retired-label-records.md §F): is the fibre functor τ an order-mixing linear
 map between the algebraic (Q₈ crossed-module) and Markov-trace (Borromean
 Jones) h-expansions, or are they distinct invariants sharing only h²?
 
@@ -227,9 +227,9 @@ def main() -> int:
     # though the braid has 6 crossings; the order-6 product traces to 0).
     w.add_assertion(
         "alpha_is_degree_4_in_h",
-        computed=float(abs(alpha[6]) + abs(alpha[8])),
+        computed=mp.nstr(abs(alpha[6]) + abs(alpha[8]), 20),
         expected=0.0,
-        tolerance=1e-9,
+        tolerance="1e-9",
         unit="|α₆|+|α₈| (must be 0: algebraic side is degree-4 in h)",
         source="alg multiplicative integral over 6 Q₈ crossings; "
                "order-6 full product is traceless ⇒ α₆=0",

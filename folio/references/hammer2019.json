@@ -1,16 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "hammer2019",
-  "library": {
-    "docId": "arxiv-1906.12122v2",
-    "dir": "library/arxiv-1906.12122v2",
-    "pdf": "library/arxiv-1906.12122v2/1906.12122v2.pdf",
-    "stage": "candidates",
-    "pages": 76,
-    "sections": 82,
-    "arxiv": "1906.12122v2"
-  },
-  "type": "article",
+  "type": "article-journal",
   "title": "Nuclear effective field theory: status and perspectives",
   "author": [
     {
@@ -29,10 +20,25 @@
   "issued": {
     "date-parts": [
       [
-        2019
+        2020
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1906.12122",
-  "note": "PDF library/arxiv-1906.12122v2/ Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "PDF library/arxiv-1906.12122v2/ Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year).",
+  "container-title": "Reviews of Modern Physics",
+  "volume": "92",
+  "issue": "2",
+  "page": "025004",
+  "publisher": "American Physical Society",
+  "DOI": "10.1103/RevModPhys.92.025004",
+  "library": {
+    "docId": "arxiv-1906.12122v2",
+    "dir": "library/arxiv-1906.12122v2",
+    "pdf": "library/arxiv-1906.12122v2/1906.12122v2.pdf",
+    "stage": "candidates",
+    "pages": 76,
+    "sections": 82,
+    "arxiv": "1906.12122v2"
+  }
 }

@@ -71,6 +71,6 @@ theorem exists_functional {T : Type} (W : Submodule ℝ (T →₀ ℝ)) (x : T �
   · have := h1 (-u)
     rw [map_neg, l1_neg] at this; linarith
   · have := hφ ⟨x, Submodule.mem_span_singleton_self x⟩
-    exact ((LinearPMap.mkSpanSingleton_apply ℝ hx b).symm.trans this.symm).le
+    exact ((LinearPMap.mkSpanSingleton_apply ℝ ℝ hx b).symm.trans this.symm).le
 
 end MathlibExt.AmenableCollapse

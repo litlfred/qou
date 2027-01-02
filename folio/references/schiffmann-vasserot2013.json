@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schiffmann-vasserot2013",
+  "type": "article-journal",
+  "title": "The elliptic Hall algebra and the K-theory of the Hilbert scheme of A^2",
+  "author": [
+    {
+      "family": "Schiffmann",
+      "given": "Olivier"
+    },
+    {
+      "family": "Vasserot",
+      "given": "Eric"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "container-title": "Duke Mathematical Journal",
+  "volume": "162",
+  "issue": "2",
+  "page": "279-366",
+  "number": "arXiv:0905.2555",
+  "DOI": "10.1215/00127094-1961849",
+  "URL": "https://arxiv.org/abs/0905.2555",
+  "note": "The embedding of the positive part in the shuffle algebra is stated as Theorem 3.3 of A. Negut, The shuffle algebra revisited, arXiv:1209.3349, which credits it to this paper."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dipper-james1989",
+  "type": "article-journal",
+  "title": "The q-Schur algebra",
+  "author": [
+    {
+      "family": "Dipper",
+      "given": "Richard"
+    },
+    {
+      "family": "James",
+      "given": "Gordon"
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "volume": "s3-59",
+  "issue": "1",
+  "page": "23-50",
+  "DOI": "10.1112/plms/s3-59.1.23",
+  "URL": "https://doi.org/10.1112/plms/s3-59.1.23",
+  "publisher": "Wiley"
+}

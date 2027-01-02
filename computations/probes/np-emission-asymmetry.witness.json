@@ -64,5 +64,12 @@
    "eps_pn_at_q0": "-0.212873993739",
    "ratio_at_q0": "1.03534694705"
   }
- ]
+ ],
+ "scriptHash": "e93e4542d5ab",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:21.972125+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

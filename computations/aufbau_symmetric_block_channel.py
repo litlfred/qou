@@ -53,7 +53,11 @@ earlier aufbau probes left open:
              semi-empirical input (owner STRICT) — it is the open derivation
              target, now correctly framed as "why would the angular domain be the
              scalar-block projection (q^ℓ) and not the non-scalar V_ℓ action
-             (q^{2ℓ})?", tied to conj:palindromicity-orbital-type.
+             (q^{2ℓ})?".
+
+Note (2027-01-01): reading s-type and p-type off palindromic words is a choice.
+prop:palindromicity-orbital-type no longer supports it (the rule "l is half the
+palindromic defect" is withdrawn). No number changes.
 """
 from __future__ import annotations
 import sympy as sp
@@ -148,8 +152,9 @@ def main() -> int:
     print("    LOAD-BEARING; without it everything overshoots.")
     print("  • OPEN (NOT accepted, owner STRICT): the ordering. Correct framing —")
     print("    'why would the angular domain be the scalar-block projection (q^ℓ)")
-    print("    and not the non-scalar V_ℓ action (q^{2ℓ})?' — tied to")
-    print("    conj:palindromicity-orbital-type (ℓ = ½·palindromic-defect).")
+    print("    and not the non-scalar V_ℓ action (q^{2ℓ})?' The rule")
+    print("    ℓ = ½·palindromic-defect is withdrawn and gives no support here")
+    print("    (prop:palindromicity-orbital-type).")
     return 0
 
 

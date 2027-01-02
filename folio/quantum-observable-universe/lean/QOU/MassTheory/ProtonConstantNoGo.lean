@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.ProtonBlochRelation
+import QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
+import QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge
+import QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 
 /-!
@@ -112,5 +115,61 @@ theorem offset_eq_iff {c c' q mE fBor : K} {ζ : F} {ι : PreBloch F →+ E} {π
   rw [← hU.mul_right_inj, h.relation, h'.relation, ← hU.mul_right_inj (b := algebraMap K E (c * mE))]
   simp only [map_mul]
   constructor <;> intro e <;> linear_combination -e
+
+/-! ## Welding the Zero-Volume No-Go to the Degree-0 Koszul Cusp-Neutrality Augmentation Kernel -/
+
+section KoszulAugmentationResolution
+
+open QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge
+open QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
+open QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge
+
+/-- **Cusp-neutral Koszul augmentation resolves `twelve_eq_zero_of_rule`.**
+Whereas `twelve_eq_zero_of_rule` forbids any rule `G` with `G 0 = 0`, projecting a 2-letter
+Koszul-dressed bulk state `b_bulk : B` onto the cusp-neutral kernel
+`cuspNeutralProj ε₀ σ b_bulk ∈ ε₀.ker` (`CuspNeutralityAndCrossSectorKoszulBridge`) supplies an
+exact zero-volume degree-0 boundary subtraction `m (σ (ε₀ b_bulk)) = algebraMap K E (c * mE)`,
+producing `OffsetRelation c q mE fBor ζ ι (m (cuspNeutralProj ε₀ σ b_bulk))` over every
+commutative ring. -/
+theorem offsetRelation_of_cusp_neutral_augmentation
+    {B Z : Type*} [AddCommGroup B] [AddCommGroup Z]
+    (ε₀ : B →+ Z) (σ : Z →+ B) (hsec : ∀ z, ε₀ (σ z) = z)
+    (m : B →+ E) {c q mE fBor : K} {ζ : F} (ι : PreBloch F →+ E) (bBulk : B)
+    (hu : IsUnit (hbarQ q)) (hζ : ζ ^ 2 - ζ + 1 = 0)
+    (hBulk : algebraMap K E (hbarQ q ^ 2) * m bBulk =
+      algebraMap K E mE * (algebraMap K E fBor * ι (letterClass ζ)))
+    (hBdry : m (σ (ε₀ bBulk)) = algebraMap K E (c * mE)) :
+    cuspNeutralProj ε₀ σ bBulk ∈ ε₀.ker ∧
+      OffsetRelation c q mE fBor ζ ι (m (cuspNeutralProj ε₀ σ bBulk)) := by
+  have hker := (cusp_neutral_canonical_decomposition ε₀ σ hsec bBulk).1
+  have hsub2 := (cusp_neutral_mass_subtraction_forced ε₀ σ m bBulk).2
+  refine ⟨hker, ⟨hu, hζ, ?_⟩⟩
+  rw [hsub2, hBdry, mul_sub, hBulk]
+  simp only [map_mul]
+  ring
+
+/-- **Specialization to `c = 12` via `F31UnitWeightPremise` (`φ 1 = m_e → φ 12 = 12 m_e`).**
+Pairing the unital simplicial augmentation `φ : ℤ →+ K` (`φ 1 = mE`) on the `12` Rule-M ideal
+tetrahedra (`tetUnitAugmentation_unique`) with `offsetRelation_of_cusp_neutral_augmentation`
+produces `ProtonBlochRelation q mE fBor ζ ι (m (cuspNeutralProj ε₀ σ b_bulk))`, whose value at
+zero Bloch readout (`ι = 0`) is `-12 m_e`. -/
+theorem protonBlochRelation_of_cusp_neutral_unit_weight
+    {B Z : Type*} [AddCommGroup B] [AddCommGroup Z]
+    (ε₀ : B →+ Z) (σ : Z →+ B) (hsec : ∀ z, ε₀ (σ z) = z)
+    (m : B →+ E) {q mE fBor : K} {ζ : F} (ι : PreBloch F →+ E) (bBulk : B)
+    (φ : ℤ →+ K) (hφ1 : φ 1 = mE)
+    (hu : IsUnit (hbarQ q)) (hζ : ζ ^ 2 - ζ + 1 = 0)
+    (hBulk : algebraMap K E (hbarQ q ^ 2) * m bBulk =
+      algebraMap K E mE * (algebraMap K E fBor * ι (letterClass ζ)))
+    (hBdry : m (σ (ε₀ bBulk)) = algebraMap K E (φ 12)) :
+    ProtonBlochRelation q mE fBor ζ ι (m (cuspNeutralProj ε₀ σ bBulk)) := by
+  have hφ12 : φ 12 = 12 * mE := by
+    rw [tetUnitAugmentation_unique mE φ hφ1 12]
+    simp [tetUnitAugmentation]
+  rw [hφ12] at hBdry
+  exact offsetRelation_twelve_iff.mp
+    (offsetRelation_of_cusp_neutral_augmentation ε₀ σ hsec m ι bBulk hu hζ hBulk hBdry).2
+
+end KoszulAugmentationResolution
 
 end QOU.MassTheory.ProtonRelation

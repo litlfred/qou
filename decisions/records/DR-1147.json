@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L18"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L18",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L18"
     }
   ],
   "history": [
@@ -42,7 +42,7 @@
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 13,
     "groupCell": "Nuclear shell and bond",
     "group": "Nuclear shell and bond",
@@ -60,7 +60,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L18",
   "tags": {
     "roles": [
       "adjudicator",

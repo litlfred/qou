@@ -307,5 +307,13 @@
    "chi_21": "(q**8 - 2*q**6 + q**4 - 2*q**2 + 1)*(q**16 - 4*q**14 + 6*q**12 - 8*q**10 + 8*q**8 - 8*q**6 + 6*q**4 - 4*q**2 + 1)/q**12",
    "chi_21_at_q1": "2"
   }
- }
+ },
+ "scriptFile": "gg_quark_letters_h1_probe.py",
+ "scriptHash": "9918a40bc215",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:43.986186+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

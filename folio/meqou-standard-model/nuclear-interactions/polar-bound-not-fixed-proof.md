@@ -1,0 +1,7 @@
+The idea is to choose $D'$ so large that the first $N$ steps do not feel it. Then those steps follow the rule without a bound, which [runs off to infinity](#prop:polar-placement-needs-bound).
+
+*How far $n$ steps can reach.* Write $d(p)$ for $(2x-1)^2 + (2y-1)^2 + (2z-1)^2$ and $k(p)$ for the quantity the rule makes least. A site bonded to $p$ has $d$ at most $2\,d(p) + 16$. Let $B$ be the largest $d$ in $C$, and put $r_0 = B$ and $r_{n+1} = 2 r_n + 16$. By induction every site occupied after $n$ steps has $d \le r_n$, and every free site that touches one of them has $d \le r_{n+1}$.
+
+*The bound is not felt.* Take $D' = r_N$. In each of the first $N$ steps every free site that touches an occupied one satisfies the bound $D'$. So a sequence made by the rule without a bound also obeys the rule with bound $D'$ for $N$ steps. Such a sequence exists, and this gives (a).
+
+*The sites leave the ball of $D$.* Every site has a neighbour with a smaller $k$. Take the occupied site with the least $k$. Its neighbour with a smaller $k$ is free, and it satisfies the bound $D'$, so the site chosen next has a smaller $k$ than every occupied one. Since $k$ is an integer, it drops by at least one in each step. After $N$ steps it is at most $k(c) - N$ for any $c$ in $C$. But $k \ge -2d$, so the last site has $d \ge (N - k(c))/2$. Choosing $N > k(c) + 2\lvert D\rvert + 1$ makes this larger than $D$, which is (b). Since that site also has $d \le D'$, the bound $D'$ is larger than $D$.

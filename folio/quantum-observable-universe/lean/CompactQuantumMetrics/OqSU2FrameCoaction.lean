@@ -1,6 +1,8 @@
 import CompactQuantumMetrics.OqSU2HopfObject
 import MathlibExt.BraidedComoduleFlip
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The coaction of the braided Hopf algebra on every comodule, and the Haar functional
 

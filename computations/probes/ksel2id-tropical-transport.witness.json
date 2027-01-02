@@ -2,10 +2,10 @@
   "schema": "witness/v1",
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "scriptFile": "ksel2id_tropical_transport_probe.py",
   "scriptHash": "7ca5800a54a9",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "144e4cec9a12b22a61a9a1e01bd9e916cf656f38",
   "computation": "ksel2id-tropical-transport",
   "description": "KSel-2-ID tropical transport: the E-shift of the lattice class is exact algebra on moment ratios, dissolving the perturbation lemma",
   "auditOnly": "docs/audits/2026-08-01-ksel2id-tropical-transport.md",
@@ -137,7 +137,7 @@
       "scope": "scope-(a) throughout; nothing wired; the target conjecture is unchanged in kind"
     }
   },
-  "computedAt": "2026-12-16T06:43:57.790204+00:00",
+  "computedAt": "2027-01-02T13:49:03.791485+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

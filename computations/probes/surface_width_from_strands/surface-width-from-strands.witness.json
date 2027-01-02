@@ -192,5 +192,12 @@
   "P5_k2_helm_sigma_le_1p0fm_range": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2027-01-02T11:33:21.860160+00:00",
+ "scriptFile": "surface_width_probe.py",
+ "scriptHash": "24a162874eb3",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

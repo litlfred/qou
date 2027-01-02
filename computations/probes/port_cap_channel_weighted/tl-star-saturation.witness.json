@@ -1,4 +1,5 @@
 {
+ "scriptFile": "tl_star_saturation_probe.py",
  "arms": {
   "positive_band": [
    {

@@ -19,18 +19,26 @@
     "B2 q^j([j+1]_q - (j+1)) = sum of squares (q^{2a} - q^j)^2 / q^{2a}, j = 1..20": true,
     "contrast k = 4: theta_4 exponent j(j+2)/2 = 12 = 2(k+2)": true
   },
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "computedAt": "2027-01-02T10:50:28.811157+00:00",
   "conformal_levels_l_upto_200": [
     1
   ],
+  "durationMs": 0,
   "dynkin_indices_3dim": {
     "0 + 0 + 0": "0",
     "spin 1": "4",
     "spin 1/2 + 0": "1"
   },
+  "engine": "sympy",
+  "engineVersion": "sympy 1.14.0",
   "fitted_parameters": 0,
   "preregistration": "computations/eightfold_way/PREREGISTRATION_flavour_level_four.md",
   "producer": "computations/eightfold_way/flavour_level_four_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "exact Fraction and sympy rational arithmetic for level-four flavour fusion; no q0 evaluation",
-  "schema": "witness/v1"
+  "schema": "witness/v1",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "scriptFile": "flavour_level_four_probe.py",
+  "scriptHash": "74fd3ac7511d"
 }

@@ -44,8 +44,8 @@ theorem exists_turn_function {T Y : ℝ} (hT : 0 < T) (hY : 0 < Y) : ∃ w : (Fi
       Complex.exp_int_mul_two_pi_mul_I, mul_one]
   have hφ0 : ∀ t, 0 < t → 0 ≤ φ t := fun t ht => mul_nonneg (Real.smoothTransition.nonneg _) (by positivity)
   refine ⟨w, ?_, fun p hp => ?_, fun p hp ht => ?_, fun p ht => ?_, ?_⟩
-  · have hc1 : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => p 1 := contDiff_apply ℝ ℝ 1
-    have hc2 : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => p 2 := contDiff_apply ℝ ℝ 2
+  · have hc1 : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => p 1 := contDiff_apply ℝ (fun _ => ℝ) 1
+    have hc2 : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => p 2 := contDiff_apply ℝ (fun _ => ℝ) 2
     have hφ : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : Fin 3 → ℝ => φ (p 2)) upperHalfSpace :=
       (Real.smoothTransition.contDiff.comp (contDiff_const.sub (hc2.div_const _))).contDiffOn.mul
         (contDiffOn_const.div hc2.contDiffOn fun p hp => ne_of_gt hp)

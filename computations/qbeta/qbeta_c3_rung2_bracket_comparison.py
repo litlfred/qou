@@ -241,7 +241,13 @@ def main() -> int:
                 "bracket is structurally a 3-candidate bracket."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates rung-2 bracket candidates numerically at "
+            "canonical proton pin q_parameter.Q_50_DIGIT_STR"
+        ),
+    })
     print(f"  Witness: qbeta-c3-rung2-bracket-comparison.witness.json")
     return 0
 

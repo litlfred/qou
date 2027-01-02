@@ -40,7 +40,7 @@ formula is a separate structural problem.
 - [leitner2026] prop:beta-decay-energy-scale §"calibration cross-check"
   (cites the 0.75% brane-tower correction as the gap between N=0
    single-tick and the convergent infinite product)
-- [leitner2026] per-braid-mass-tower.md §"remainder bound"
+- [leitner2026] per-braid-mass-tower.md (Recycle Bin since 2027-01-01) §"remainder bound"
   (gives |R_N| ≤ ℏ_q^{2(N+1)}/(1-ℏ_q²) — the per-N bound this
    convergence theorem implicitly underpins)
 

@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.AssociatorLaws.ExactPairing
 import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Duals in the deformed category
 
@@ -30,10 +33,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
 /-- The identity plus an element of a nilpotent tensor ideal is an isomorphism. -/
 theorem NilIdeal.isIso (N : NilIdeal C) {X : C} (f : X ⟶ X) (h : f - 𝟙 X ∈ N.J X X) : IsIso f := by
-  have hu : IsUnit (show End X from f) := by
+  have hu : IsUnit (End.of f) := by
     have := (N.nil h).isUnit_one_add
-    rwa [show (1 : End X) + (show End X from f - 𝟙 X) = f from add_sub_cancel (𝟙 X) f] at this
-  exact (isUnit_iff_isIso _).1 hu
+    rwa [show (1 : End X) + End.of (f - 𝟙 X) = End.of f from End.ext (add_sub_cancel (𝟙 X) f)] at this
+  exact (isUnit_iff_isIso (End.of f)).1 hu
 
 /-- The unit of a dual pair, as a morphism of `C`. -/
 def unitC (X Y : C) [ExactPairing X Y] : 𝟙_ C ⟶ X ⊗ Y := η_ X Y
@@ -43,13 +46,13 @@ def counitC (X Y : C) [ExactPairing X Y] : Y ⊗ X ⟶ 𝟙_ C := ε_ X Y
 
 /-- The endomorphisms of `X` in a nilpotent tensor ideal, as an ideal of `End X`. -/
 def NilIdeal.ideal (N : NilIdeal C) (X : C) : Ideal (End X) where
-  carrier := {f | (show X ⟶ X from f) ∈ N.J X X}
+  carrier := {f | f.asHom ∈ N.J X X}
   add_mem' := (N.J X X).add_mem
   zero_mem' := (N.J X X).zero_mem
-  smul_mem' g _ h := N.comp_right (show X ⟶ X from g) h
+  smul_mem' g _ h := N.comp_right g.asHom h
 
 instance NilIdeal.ideal_isTwoSided (N : NilIdeal C) (X : C) : (N.ideal X).IsTwoSided where
-  mul_mem_of_left g h := N.comp_left (show X ⟶ X from g) h
+  mul_mem_of_left g h := N.comp_left g.asHom h
 
 variable [MonoidalPreadditive C] [SymmetricCategory C] {Ψ : CatAssociator C} {I : InfBraiding C}
 
@@ -64,7 +67,7 @@ theorem AssociatorOn.map_Φ_eq_one {𝒞 : RingClass} (Ψ : AssociatorOn 𝒞) {
 /-- `Φ` is the identity up to morphisms of the nilpotent tensor ideal `N`. -/
 def AdmFamily.Unipotent (F : AdmFamily Ψ I) (N : NilIdeal C) : Prop :=
   ∀ {X : C} (A B : End X) (hA : A ∈ F.S X) (hB : B ∈ F.S X),
-    (show X ⟶ X from F.Φ A B hA hB) - 𝟙 X ∈ N.J X X
+    (F.Φ A B hA hB).asHom - 𝟙 X ∈ N.J X X
 
 variable (F : AdmFamily Ψ I) {N : NilIdeal C}
 

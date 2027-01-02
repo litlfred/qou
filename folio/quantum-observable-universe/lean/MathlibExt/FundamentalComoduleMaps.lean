@@ -422,7 +422,7 @@ theorem exists_point_ofHopfAlgebra (A : Type v) [Ring A] [HopfAlgebra R A] (V : 
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [charAntipode]
+    | tmul a b => (simp [charAntipode]) <;> rfl
     | add s t hs ht => simp only [map_add, hs, ht]
   have k2 : ∀ t : A ⊗[R] A, TensorProduct.lid R R
       (TensorProduct.map (charAntipode χ).toLinearMap χ.toLinearMap t) =
@@ -430,7 +430,7 @@ theorem exists_point_ofHopfAlgebra (A : Type v) [Ring A] [HopfAlgebra R A] (V : 
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [charAntipode]
+    | tmul a b => (simp [charAntipode]) <;> rfl
     | add s t hs ht => simp only [map_add, hs, ht]
   refine ⟨⟨χ, charAntipode (A := A) χ, AlgHom.ext fun (a : A) => ?_, AlgHom.ext fun (a : A) => ?_⟩, rfl⟩
   · refine (k1 (Coalgebra.comul (R := R) a)).trans ?_

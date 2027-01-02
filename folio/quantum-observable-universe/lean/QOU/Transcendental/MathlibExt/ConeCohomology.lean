@@ -73,7 +73,7 @@ theorem unitaryInvariantsMap_eq_zero_iff (n : ℕ)
 /-- The representation underlying the trivial homomorphism is the trivial representation. -/
 noncomputable def coeffRepOneIso :
     coeffRep ((1 : Aˣ →* (F →L[ℝ] F)).comp f) ≅ Rep.trivial ℝ Γ F :=
-  Action.mkIso (Iso.refl (ModuleCat.of ℝ F)) fun _ => rfl
+  Rep.mkIso { LinearEquiv.refl ℝ F with isIntertwining' := fun _ => rfl }
 
 /-- The map from the alternating forms fixed by the unitary group to the `F`-valued functionals
 on the homology of `Γ` with real coefficients. -/

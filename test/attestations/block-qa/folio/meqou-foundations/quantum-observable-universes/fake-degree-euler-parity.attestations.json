@@ -1,0 +1,87 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80789e6c8082",
+          "ts": "42231e72cf58",
+          "lean": "0ff670f831b2",
+          "lean_statement": "8d2d5d70adb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ecb993aec733279e66e1d3771531aa39ce9843aa",
+        "notes": "Narrative matches FakeDegreeParity.lean: three opposite-parity prefix cases, completion by row filling, sign-sum bound, (2,2) by decide."
+      },
+      {
+        "field_hash": {
+          "md": "80789e6c8082",
+          "ts": "041508a99a76",
+          "lean": "0ff670f831b2",
+          "lean_statement": "8d2d5d70adb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7735ce7fd8dfedf6676cfba8bfba339370a4afab",
+        "notes": "Narrative matches FakeDegreeParity.lean / its Lean ref after the qou-8tjd update."
+      },
+      {
+        "field_hash": {
+          "md": "9a2d44fad9aa",
+          "ts": "88919598a2b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated: matches |f_lambda(-1)| < f_lambda(1) for dim V_lambda > 1 with lambda != (2,2), and f_{(2,2)}(-1) = 2."
+      },
+      {
+        "field_hash": {
+          "md": "6c9480854c5c",
+          "ts": "477469b1401c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6c9480854c5c",
+          "ts": "477469b1401c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

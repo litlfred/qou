@@ -210,7 +210,6 @@ theorem trace_act_std (q : Rˣ) (x : Fin d → Rˣ) {h : ℕ} {l l' : List ℕ} 
       (l'.map fun m => ramPoly ((q⁻¹ : Rˣ) : R) (q : R) (m + 1) (cowt fun i => (x i : R))).prod =
       ((∏ i, x i : Rˣ) : R) ^ size l' * (l'.map ((fun k => power (q ^ 2) k x) ∘ fun k : ℕ => -((k : ℤ) + 1))).prod := by
     rw [prod_map_scale (g := fun k => ((∏ i, x i : Rˣ) : R) ^ (k + 1) * power (q ^ 2) (-((k : ℤ) + 1)) x) _ (fun k => by
-      simp only
       rw [ramPoly_scale hqi', power_neg, ← ramPoly_smul, ← inv_pow, Units.val_pow_eq_pow_val]
       exact congrArg _ (funext (cowt_units x))) l']
     clear hn
@@ -360,7 +359,7 @@ theorem trace_act_eq (hgen : NotRootOfUnity (q : K)) (x : Fin d → Kˣ) (a : Tw
       · refine (sum_le_sum (g := fun x => (content a x : ℤ)) fun x _ => ?_).trans (by
           rw [← Nat.cast_sum, sum_content])
         have := h2 x
-        simp only; omega
+        omega
       · simp only [wtOf]; omega
     have h3 : hwEnd (mixed (d := d) (q : K) ((q⁻¹ : Kˣ) : K) m n) μ (act d q m n a) = 0 :=
       LinearMap.ext fun v => by
@@ -386,6 +385,7 @@ theorem laurent_eq_zero (F : LaurentOver K d)
     (hF : ∀ (f : LaurentOver K d →+* K), (∀ c, f (algebraMap K _ c) = c) → f F = 0) : F = 0 := by
   obtain ⟨⟨P, s⟩, hP⟩ := IsLocalization.surj (Submonoid.powers (∏ i : Fin d, (MvPolynomial.X i : MvPolynomial (Fin d) K))) F
   have h1 : P * ∏ i : Fin d, MvPolynomial.X i = 0 := by
+    haveI : Infinite K := Infinite.of_injective ((↑) : ℕ → K) Nat.cast_injective
     refine MvPolynomial.funext fun x => ?_
     rw [map_mul, map_prod, map_zero]
     simp only [MvPolynomial.eval_X]
