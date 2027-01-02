@@ -27,16 +27,17 @@ Owner, verbatim, relayed: "keep pushing, try V and W bound together as one stran
 
 ## 2. Answer
 
-1. **The premise does real work.** If the curves are the crossings of neighbouring like strands, the action V + tV^T of the last notes is *forced*. It is the crossing itself, read on states with one different letter. t = q² is then the crossing ratio of the book. The chain is given and E8 is excluded.
-2. **The count does not become smaller: eight choices, as before, but better ones.** Gone: "light follows the charged curves" and "the field takes the difference". New: the owner's premise, and full exchange as a principle of its own.
-3. **Nine is not explained by the strands.** Any number of copies is allowed. Nine comes from the surface, which has room for eight curves that reach every loop.
-4. **Bound and joined are two cases with nothing between them.** Bound V and W have no Hecke crossing with each other, and the factor q is then lost for curves between V and W. Joined to one strand of degree 5 they have it. This costs axiom S0 and brings the twelve carriers X and Y.
-5. **Five letters give genus 4** by a general formula: N letters give genus N − 1.
-6. Not a derivation of the coupling.
+1. **The premise does real work.** If the curves are the crossings of neighbouring like strands, they form a chain, and E8 is excluded. Two more choices then give the form V + tV^T of the last notes: the states with one different letter, and the scale of the crossing. The form is the crossing itself on these states, and t = q² is the crossing ratio of the book. The relations fix 1 + t on the diagonal and the product t for neighbours, and with them the response at the end.
+2. **Taken word for word, the premise gives [9][10] but not the factor 1/q.** It speaks of strands that are *bound*, and bound strands have a fixed scale, s^5 = q^-1. With it the change is q^(1/5)/([9][10]). The factor 1/q needs the scale −1 on antisymmetric states, and this is a convention.
+3. **The count does not become smaller: nine choices, one more than before, but better founded ones.** Gone: "light follows the charged curves" and "the field takes the difference". New: the owner's premise, and full exchange as a principle of its own.
+4. **Nine is not explained by the strands.** Any number of copies is allowed. Nine comes from the surface, which has room for eight curves that reach every loop.
+5. **Bound and joined are two cases with nothing between them.** Bound V and W have no Hecke crossing with each other, and the factor q is then lost for curves between V and W. Joined to one strand of degree 5 they have it. This costs axiom S0 and brings the twelve carriers X and Y.
+6. **Five letters fit genus 4.** If the loops of a closed surface are spanned by the arrows of N letters, its genus is N − 1.
+7. Not a derivation of the coupling.
 
 | Rule | Result |
 |---|---|
-| Q1, the premise gives A | **holds** up to the scale of single curves |
+| Q1, the premise gives A | **holds** after the choice of the states and of the scale |
 | Q2, "strands" excludes E8, not the relation | **holds**: E8 satisfies the same relations |
 | Q3, which strand | V or W or joined Z: ratio q². Bound V with W: ratio 1. Connecting strand: three factors |
 | Q4, nine copies | **fails** |
@@ -45,19 +46,19 @@ Owner, verbatim, relayed: "keep pushing, try V and W bound together as one stran
 | R2, joined as a deformation of bound | **fails** |
 | R3, a probe round a point | formula below, but no strand does it |
 | R4, with Z | chain and no E8 follow; nine does not |
-| R5, five letters and genus 4 | **holds** as a formula |
+| R5, five letters and genus 4 | a formula with a condition; it fits |
 
 ## 3. The crossing is the action (Q1)
 
 **Lean**: `QOU/Electromagnetism/CoherentCrossings.lean`. Script: `coherent_crossings.py`.
 
-Scale the crossing as in `def:coherent-strands`: −1 on antisymmetric states, t on symmetric ones. Take m like strands, and the states in which **one strand has another letter than the rest**. For V and for W these states exist for every m. Call p_i the state that is antisymmetric in the strands i and i+1. Then the crossing S_i of these two strands does
+Scale the crossing so that it is −1 on antisymmetric states and t on symmetric ones. This is the rescaled crossing S_i = −c_i^-1 β of `def:coherent-strands`. The page uses it to name the algebra H_m(t). It does not say that the crossing has this scale: its definition fixes only the ratio t, and "the scales c_i may differ". Take m like strands, and the states in which **one strand has another letter than the rest**. This is a choice. It is the smallest block on which the crossings are not one number. In larger blocks the antisymmetric part of a crossing has more than one dimension, and the form below does not apply. For V and for W these states exist for every m. Call p_i the state that is antisymmetric in the strands i and i+1. Then the crossing S_i of these two strands does
 
 > S_i p_j = t p_j − A_ij p_i, with A_ii = 1 + t, A_i,i+1 = −1, A_i+1,i = −t, and 0 otherwise
 
 (`cross_pair`, `cross_next`, `cross_prev`, `cross_pair_far`). **This A is V + tV^T for the chain**, with V_ii = 1 and V_i,i+1 = −1. So a curve of the chain is a neighbouring pair in the antisymmetric state, nine strands have eight of them, and the response A^-1 belongs to these states.
 
-*Conversely*, two crossings of the form x ↦ tx − a_i(x)e_i satisfy the relations only with a_i(e_i) = 1 + t and a_i(e_j)a_j(e_i) = t, up to zero divisors (`quadratic_forces`, `braid_forces`, `braid_of_product`). That is all that the response at the end uses (page `chain-free-end-response`, which asks only for the product on neighbours).
+*Conversely*, two crossings of the form x ↦ tx − a_i(x)e_i satisfy the relations only with a_i(e_i) = 1 + t (or 0, where the crossing is only a number) and a_i(e_j)a_j(e_i) = t, up to zero divisors (`quadratic_forces`, `braid_forces`, `braid_of_product`). That is all that the response at the end uses (page `chain-free-end-response`, which asks only for the product on neighbours). For curves that do not meet the crossings commute. Then a_j(x)a_i(e_j)e_i = a_i(x)a_j(e_i)e_j for all x, and since e_i and e_j are independent, both entries are 0 (by hand).
 
 *What is left open.* Another scale of the single states p_i moves a factor between A_i,i+1 and A_i+1,i. So the splitting of A into V and tV^T is not in the relations. The response at the end does not see this. The *share* of the note before does.
 
@@ -79,7 +80,7 @@ The tree E8 satisfies the same quadratic relation with the same t, the braid rel
 
 - **Bound.** The braid relation holds, the quadratic one fails on V with W (**Lean** `bound_turn`, `bound_not_hecke`, `unlike_not_hecke`). If the curves of the chain are crossings of a V with a W, as the arrows suggest, then t = 1 and the change is 1/(9 · 10), without q.
 - **Joined.** Both relations hold on all pairs (script, all letters; **Lean** `joined_hecke` on two unlike letters). Then the change has t = q².
-- **Nothing between.** Put u(q − q^-1) for the extra term. The braid relation forces u(u − 1) = 0 (script; **Lean** `bound_or_joined`, up to zero divisors). So joined is not a deformation of bound, and there is no path between them on which the strands can be braided. "Joined at one length and bound after a choice of the vacuum" needs another mechanism than a changing crossing. Coherence holds on both sides. For Z it is automatic.
+- **Nothing between.** Put u(q − q^-1) for the extra term. The braid relation forces u(u − 1) = 0 (script; **Lean** `bound_or_joined`, up to zero divisors). So joined is not a deformation of bound, and there is no path between them on which the strands can be braided. *Wider family* (checker, exact): let the extra term k and the two swaps a and b all be free. For k ≠ 0 the braid relation forces k = s(q − q^-1) and ab = s². So there is nothing between in this family either. "Joined at one length and bound after a choice of the vacuum" needs another mechanism than a changing crossing. Coherence holds on both sides. For Z it is automatic.
 - **One scale.** If Z has trivial determinant, its scale satisfies s^5 = q^-1. This is the scale that bound V and W have by `prop:strength-of-the-line`. So bound strands already have the scale of Z, and lack only the extra term.
 
 **A tension that the premise brings.** In the notes before, the chain of eight was named by arrows between V and W. The crossing of two like strands V does not change a V into a W. So for V or W alone the two pictures cannot both be meant literally. Only with Z do they fit: the crossing of Z exchanges a letter v with a letter w, and the carrier for this is an arrow. That the crossing number i goes with the arrow number i is still not derived.
@@ -94,22 +95,22 @@ The tree E8 satisfies the same quadratic relation with the same t, the braid rel
 
 | Scale of the crossing | Change from 8 to 9 |
 |---|---|
-| −1 on antisymmetric states (`def:coherent-strands`) | **1/(q[9][10])** |
+| −1 on antisymmetric states (S_i on the page) | **1/(q[9][10])** |
 | +1 on symmetric states | q/([9][10]) |
 | factors q and −q^-1 (`def:hecke-strand`, r = 1) | 1/([9][10]) |
 | the real crossing of bound strands, s q and −s q^-1, s^5 = q^-1 | q^(1/5)/([9][10]) |
 
-(In the second and fourth row the whole crossing is scaled, and the response scales with the inverse.) So the page that defines coherent strands uses just the scale that gives the book's form. It uses it to define the ratio, and not because of light. One choice is left: which scale, or for the share, which order.
+(In the second and fourth row the whole crossing is scaled, and the response scales with the inverse.) The first scale is a convention: it makes the relation (S − t)(S + 1) = 0. It is not a reason for the factor q. The premise speaks of bound strands, and for them the fourth row is the real crossing. So one choice is left: which scale, or for the share, which order.
 
 *A probe that goes round a point.* If every point gave the number T, then t = T and the change is 1/(T^(1/2)[9][10]) with the brackets taken at T^(1/2). For T = s² with s^5 = q^-1 this is an expression in q^(1/5). But no strand does this. For a probe V, a turn round another V is not a number. A charged line gives V_y and W_x two different numbers, since their charges have opposite signs.
 
-## 7. Five letters and genus 4 (R5)
+## 7. Five letters fit genus 4 (R5)
 
 The computed table of the 20 curves has a closed form (**Lean** `cross_letters`): for a → b and c → d
 
 > crossing number = ± (δ_ad − δ_bc), with the signs of the note before.
 
-Write this for N letters. The form on the N(N−1) arrows has rank 2(N − 1) for N ≥ 3 (by hand: an arrow is a pair (e_a, e_b), the two sums are equal, and the sum over all letters is in the kernel; script for N up to 7). So a closed surface whose loops are given by such arrows has **genus N − 1**, the rank of SU(N). For N = 5 this is 4, with 20 arrows. So Z, with its 20 charged carriers, fits Bring's surface for a reason. For other N it is not shown here that a surface exists on which the arrows are the shortest curves.
+Write this for N letters. The form on the N(N−1) arrows has rank 2(N − 1) for N ≥ 3 (by hand: an arrow is a pair (e_a, e_b), the two sums are equal, and the sum over all letters is in the kernel; script for N up to 7). So **if** the loops of a closed surface are spanned by such arrows, its genus is **N − 1**, the rank of SU(N). For N = 5 this is 4, with 20 arrows. That Bring's surface is such a surface is the computed table and not a consequence. So Z, with its 20 charged carriers, fits Bring's surface. For other N it is not shown here that a surface exists on which the arrows are the shortest curves.
 
 ## 8. What Z costs (R4, R6)
 
@@ -121,15 +122,16 @@ Write this for N letters. The form on the N(N−1) arrows has rank 2(N − 1) fo
 
 1. The surface is Bring's with its tiling.
 2. Every loop is reached (full exchange; the owner's principle). This gives eight curves.
-3. The curves are the crossings of like coherent strands (**the owner's premise**; new). This gives the chain, t, and the form of A.
-4. The scale of the crossing, or the crossing against its inverse. The page on coherent strands has the one that gives q.
-5. What counts is the response, that is, the inverse of A.
-6. It is read at an end and not inside.
-7. It is the change from eight to nine curves.
-8. This number is the coupling.
+3. The curves are the crossings of like coherent strands (**the owner's premise**; new). This gives the chain and t.
+4. The states have one different letter (new). This gives the form of A.
+5. The scale of the crossing, or the crossing against its inverse.
+6. What counts is the response, that is, the inverse of A.
+7. It is read at an end and not inside.
+8. It is the change from eight to nine curves.
+9. This number is the coupling.
 
-**Eight.** With curves between V and W taken literally there is a ninth: Z instead of S0. Numbers 2 and 3 are principles of the owner and not choices of a number. Numbers 5 to 8 are the part without any reason so far.
+**Nine.** With curves between V and W taken literally there is a tenth: Z instead of S0. Numbers 2 and 3 are principles of the owner and not choices of a number. Numbers 5 to 9 are the part without any reason so far.
 
 ## 10. Limits
 
-The Lean file treats the states with one different letter, not the whole tensor power, and two or three strands for the relations between unlike ones. That the curves of Bring's surface *are* crossings is the premise and not a result. No measured value was used. The target was known.
+The Lean file treats the states with one different letter, not the whole tensor power, and two or three strands for the relations between unlike ones. That the curves of Bring's surface *are* crossings is the premise and not a result. The independent reader found that the scale −1 is not a property of coherent strands, that the block was a hidden choice, and that "forced" and "give genus 4" were too strong; the text is corrected. No measured value was used. The target was known.
