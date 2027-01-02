@@ -6888,6 +6888,7 @@ import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWChoicesOverSMModel
+import QOU.StandardModel.QuarkLocksAndWeakAmplitudeOverSMModel
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 import QOU.StandardModel.EWQuotientFibreTilingN12
