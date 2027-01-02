@@ -16,8 +16,9 @@ powers of the vector module, in which only the quantum integers `[1]`, `[0]`, `[
 indicator function of `(1, …, 1, 0, …, 0)`, with `r` ones, is killed by all `E_i` and has the `r`-th
 fundamental weight.
 
-**Theorem** (`exists_highest`). Over a field `K`, for every unit `q` and every dominant weight `λ`
-there is a finite-dimensional highest-weight module of highest weight `λ`, not zero.
+**Theorem** (`exists_highest`). Over a nontrivial commutative ring `K`, for every unit `q` and every
+dominant weight `λ` there is a finitely generated highest-weight module of highest weight `λ`, not
+zero.
 
 *Proof.* A tensor product of vectors killed by all `E_i` is killed by all `E_i`. Take a product of
 fundamental vectors and the submodule that it generates. ∎
@@ -331,7 +332,7 @@ end Fock
 
 section Existence
 
-variable {K : Type u} [Field K] (q : Kˣ)
+variable {K : Type u} [CommRing K] [Nontrivial K] (q : Kˣ)
 
 /-- A tensor product of vectors killed by all `E_i` is killed by all `E_i`, and weights add. -/
 lemma tensor_primitive {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
@@ -358,15 +359,15 @@ lemma tensor_primitive {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → 
     change ρ.E i v ⊗ₜ σ.Kz i 1 w + v ⊗ₜ σ.E i w = 0
     rw [hvE, hwE, zero_tmul, tmul_zero, add_zero]
 
-/-- **Existence of `L_q(λ)`** for `𝔰𝔩_{n+1}`: for every unit `q` of a field and every dominant weight
-there is a finite-dimensional nonzero module with this highest weight. -/
+/-- **Existence of `L_q(λ)`** for `𝔰𝔩_{n+1}`: for every unit `q` of a nontrivial commutative ring and
+every dominant weight there is a finitely generated nonzero module with this highest weight. -/
 theorem exists_highest {n : ℕ} (lam : Fin n → ℕ) :
-    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V) (_ : FiniteDimensional K V)
+    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V) (_ : Module.Finite K V)
       (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End K V)) (v : V),
       v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v := by
   -- first a vector killed by all `E_i`, in a tensor product of Fock modules
   have key : ∀ (m : ℕ) (lam : Fin n → ℕ), ∑ i, lam i = m →
-      ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V) (_ : FiniteDimensional K V)
+      ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V) (_ : Module.Finite K V)
         (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End K V)) (v : V),
         v ≠ 0 ∧ ρ.P (fun i => (lam i : ℤ)) v = v ∧ ∀ i, ρ.E i v = 0 := by
     intro m
@@ -400,15 +401,14 @@ theorem exists_highest {n : ℕ} (lam : Fin n → ℕ) :
       refine ⟨_, inferInstance, inferInstance, inferInstance, _, v ⊗ₜ fundVec K n (j + 1), ?_, ?_,
         h3⟩
       · intro h4
-        obtain ⟨ψ, hψ⟩ : ∃ ψ : Module.Dual K ((Fin (n + 1) → Bool) → K),
-            ψ (fundVec K n (j + 1)) ≠ 0 := by
-          by_contra h5
-          push_neg at h5
-          exact fundVec_ne_zero _ ((Module.forall_dual_apply_eq_zero_iff K _).mp h5)
+        let ψ : Module.Dual K ((Fin (n + 1) → Bool) → K) :=
+          LinearMap.proj (R := K) (φ := fun _ : Fin (n + 1) → Bool => K)
+            (fun p : Fin (n + 1) => decide ((p : ℕ) < j + 1))
+        have hψ : ψ (fundVec K n (j + 1)) = 1 := by simp [ψ, fundVec]
         have h6 := congrArg (fun t => TensorProduct.rid K V (ψ.lTensor V t)) h4
         try dsimp only at h6
-        rw [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, map_zero, map_zero, smul_eq_zero] at h6
-        exact h6.elim hψ hv0
+        rw [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, hψ, one_smul, map_zero, map_zero] at h6
+        exact hv0 h6
       · have h7 : (fun i => (lam i : ℤ)) = (fun i => ((Function.update lam j (lam j - 1) i : ℕ) : ℤ))
             + Pi.single j 1 := ?_
         · rw [h7]; exact h2
@@ -418,8 +418,11 @@ theorem exists_highest {n : ℕ} (lam : Fin n → ℕ) :
         · subst hi; rw [Function.update_self, Pi.single_eq_same]; omega
         · rw [Function.update_of_ne hi, Pi.single_eq_of_ne hi, add_zero]
   obtain ⟨V, _, _, _, ρ, v, hv0, hv, hvE⟩ := key _ lam rfl
-  exact ⟨_, inferInstance, inferInstance, inferInstance, ρ.restrict (stable_span ρ hv hvE), _,
-    fun h => hv0 (congrArg Subtype.val h), restrict_isHighest hv hvE⟩
+  have hH := restrict_isHighest hv hvE
+  have hfin : Module.Finite K (Submodule.span K (Set.range (ρ.word v))) :=
+    Module.finite_def.mpr (hH.span ▸ Submodule.fg_span (finite_words hH.P_v (htA n) htA_pos))
+  exact ⟨_, inferInstance, inferInstance, hfin, ρ.restrict (stable_span ρ hv hvE), _,
+    fun h => hv0 (congrArg Subtype.val h), hH⟩
 
 end Existence
 

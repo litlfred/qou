@@ -2,7 +2,7 @@ This section lists which periods appear, where, how they relate, and whether the
 
 A relation $R(\alpha_1, \ldots, \alpha_m) = 0$ in $\mathbb{Z}[q^{\pm 1}]$ on the algebraic side survives under the :refterm[archimedean realization functor]{#meqou-standard-model:archimedean-realization-functor} $\tau_{\mathrm{arch}}$ if and only if it is a $q$-polynomial identity. A relation that holds only among the archimedean values $\tau_{\mathrm{arch}}(\alpha_i) \in \mathbb{R}$ but not among the $\alpha_i \in \mathbb{Z}[q^{\pm 1}]$ is an archimedean accident. The 5-term Bloch–Wigner relation among hyperbolic volumes is a typical example.
 
-The graded-Mikusiński correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#meqou-standard-model:conj:gb-depth-period-correspondence)) predicts the origin of each relation by depth. The table below operationalises this for every period in the QOU paper.
+The [depth dictionary](#meqou-standard-model:def:depth-dictionary) sorts the periods by depth. The table below does this for every period in the paper.
 
 See [Table](#tbl:transcendental-accounting-table-data).
 

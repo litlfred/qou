@@ -137,16 +137,17 @@ theorem quartic_ne_zero (hgen : NotRootOfUnity q) : q ^ 4 + q ^ 2 + 1 ≠ 0 := b
   apply hgen 6 (by norm_num)
   linear_combination (q ^ 2 - 1) * h
 
-theorem chi_symm3_eq_qFact (hq : q ≠ 0) : chi q hq (symm3 q) = qFactThreeBalanced q := by
+theorem chi_symm3_eq_qFact (hq : q ≠ 0) : chi q q⁻¹ (symm3 q q⁻¹) = qFactThreeBalanced q := by
   rw [chi_symm3]; unfold qFactThreeBalanced qFactThreeBalancedR
   simp only [Ring.inverse_eq_inv']
   linear_combination (2*(q + q⁻¹)) * (mul_inv_cancel₀ hq)
 
 theorem qFact_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : qFactThreeBalanced q ≠ 0 := by
   rw [← chi_symm3_eq_qFact hq]
-  exact chi_symm3_ne_zero q hq (sq_add_one_ne_zero' hgen) (quartic_ne_zero hgen)
+  exact chi_symm3_ne_zero q q⁻¹ (mul_inv_cancel₀ hq) (sq_add_one_ne_zero' hgen).isUnit
+    (quartic_ne_zero hgen).isUnit
 
-theorem symm3_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : symm3 q ≠ 0 := by
+theorem symm3_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : symm3 q q⁻¹ ≠ 0 := by
   intro h
   apply qFact_ne_zero hq hgen
   rw [← chi_symm3_eq_qFact hq, h, map_zero]
@@ -174,12 +175,12 @@ theorem bar_smul (hbar : IsBar q 2 τ bar) (c : K) (y : H) : bar (c • y) = τ 
   IsBar.map_smul q 2 hbar c y
 
 /-- `a_i = σ_i + q⁻¹` is bar-fixed: it is the Kazhdan–Lusztig element `C'_{s_i}`. -/
-theorem a_bar_fixed (hbar : IsBar q 2 τ bar) (i : Fin 2) : bar (a q i) = a q i := by
+theorem a_bar_fixed (hbar : IsBar q 2 τ bar) (i : Fin 2) : bar (a q q⁻¹ i) = a q q⁻¹ i := by
   rw [a, map_add, hbar.map_sigma, bar_smul hbar, map_one, tau_inv hbar.tau_q, Hecke.σInv]
   module
 
 /-- **The `q`-symmetriser is bar-fixed.** -/
-theorem symm3_bar_fixed (hbar : IsBar q 2 τ bar) : bar (symm3 q) = symm3 q := by
+theorem symm3_bar_fixed (hbar : IsBar q 2 τ bar) : bar (symm3 q q⁻¹) = symm3 q q⁻¹ := by
   rw [symm3, map_sub, map_mul, map_mul, a_bar_fixed hbar, a_bar_fixed hbar]
 
 /-- A multiple `λ·y` of a bar-fixed `y ≠ 0` is bar-fixed iff `τ λ = λ`. -/
@@ -196,12 +197,12 @@ section Trivial
 
 /-- **`x·x = [3]_q!·x`.** The Schur normaliser of the trivial block, read off the bar-fixed
 symmetriser, is `[3]_q!` with no power of `q`. -/
-theorem symm3_mul_self (hq : q ≠ 0) : symm3 q * symm3 q = qFactThreeBalanced q • symm3 q := by
-  rw [symm3_mul q hq, chi_symm3_eq_qFact hq]
+theorem symm3_mul_self (hq : q ≠ 0) : symm3 q q⁻¹ * symm3 q q⁻¹ = qFactThreeBalanced q • symm3 q q⁻¹ := by
+  rw [symm3_mul q q⁻¹ (mul_inv_cancel₀ hq), chi_symm3_eq_qFact hq]
 
 /-- The square constant of `c·x` is `c·[3]_q!`. -/
 theorem smul_symm3_mul_self (hq : q ≠ 0) (c : K) :
-    (c • symm3 q) * (c • symm3 q) = (c * qFactThreeBalanced q) • (c • symm3 q) := by
+    (c • symm3 q q⁻¹) * (c • symm3 q q⁻¹) = (c * qFactThreeBalanced q) • (c • symm3 q q⁻¹) := by
   rw [smul_mul_smul_comm, symm3_mul_self hq, smul_smul, smul_smul]
   ring_nf
 
@@ -210,7 +211,7 @@ variable {τ : K →+* K} {bar : Hecke K q q⁻¹ 2 →+* Hecke K q q⁻¹ 2}
 /-- **`k = 0` on the trivial line.** `ε q^m·x` (`ε = ±1`) is bar-fixed iff `m = 0`. -/
 theorem trivial_line_bar_fixed_iff (hq : q ≠ 0) (hbar : IsBar q 2 τ bar) (hgen : NotRootOfUnity q) {ε : K}
     (hε : ε = 1 ∨ ε = -1) (m : ℤ) :
-    bar ((ε * q ^ m) • symm3 q) = (ε * q ^ m) • symm3 q ↔ m = 0 := by
+    bar ((ε * q ^ m) • symm3 q q⁻¹) = (ε * q ^ m) • symm3 q q⁻¹ ↔ m = 0 := by
   rw [smul_bar_fixed_iff hbar (symm3_bar_fixed hbar) (symm3_ne_zero hq hgen)]
   exact tau_unit_fixed_iff hq hbar.tau_q hgen hε m
 
@@ -221,14 +222,14 @@ end Trivial
 section Sign
 
 /-- The sign-line generator `x' = #x`. -/
-noncomputable def hashSymm3 (hq : q ≠ 0) : H := hashMap q hq 2 (symm3 q)
+noncomputable def hashSymm3 (hq : q ≠ 0) : H := hashMap q hq 2 (symm3 q q⁻¹)
 
 theorem hash_σ (hq : q ≠ 0) (i : Fin 2) :
     hashMap q hq 2 (Hecke.σ K q q⁻¹ 2 i) = -Hecke.σInv K q q⁻¹ 2 i := by
   simp [hashMap]
 
 /-- `#a_i = q − σ_i`. -/
-theorem hash_a (hq : q ≠ 0) (i : Fin 2) : hashMap q hq 2 (a q i) = q • 1 - Hecke.σ K q q⁻¹ 2 i := by
+theorem hash_a (hq : q ≠ 0) (i : Fin 2) : hashMap q hq 2 (a q q⁻¹ i) = q • 1 - Hecke.σ K q q⁻¹ 2 i := by
   rw [a, map_add, hash_σ, map_smul, map_one, Hecke.σInv]
   module
 
@@ -242,7 +243,7 @@ noncomputable def chiSign (hq : q ≠ 0) : H →ₐ[K] K :=
   Hecke.lift_σ K q q⁻¹ 2 _ _ _ _ i
 
 /-- `χ_sign ∘ # = χ`. -/
-theorem chiSign_comp_hash (hq : q ≠ 0) : (chiSign hq).comp (hashMap q hq 2) = chi q hq := by
+theorem chiSign_comp_hash (hq : q ≠ 0) : (chiSign hq).comp (hashMap q hq 2) = chi q q⁻¹ := by
   apply Hecke.hom_ext
   intro i
   rw [AlgHom.comp_apply, hash_σ, chi_σ, map_neg, Hecke.σInv, map_sub, map_smul, map_one,
@@ -250,7 +251,7 @@ theorem chiSign_comp_hash (hq : q ≠ 0) : (chiSign hq).comp (hashMap q hq 2) = 
   ring
 
 theorem chiSign_hashSymm3 (hq : q ≠ 0) : chiSign hq (hashSymm3 hq) = qFactThreeBalanced q := by
-  rw [hashSymm3, ← AlgHom.comp_apply, chiSign_comp_hash, chi_symm3_eq_qFact]
+  rw [hashSymm3, ← AlgHom.comp_apply, chiSign_comp_hash, chi_symm3_eq_qFact hq]
 
 theorem hashSymm3_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : hashSymm3 hq ≠ 0 := by
   intro h
@@ -260,7 +261,7 @@ theorem hashSymm3_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : hashSymm3 h
 /-- **`x'` lies in the sign line**: `σ_i x' = −q⁻¹ x'`. -/
 theorem sign_line (hq : q ≠ 0) (i : Fin 2) :
     Hecke.σ K q q⁻¹ 2 i * hashSymm3 hq = -q⁻¹ • hashSymm3 hq := by
-  have h := congrArg (hashMap q hq 2) (σ_mul_symm3 q hq i)
+  have h := congrArg (hashMap q hq 2) (σ_mul_symm3 q q⁻¹ (mul_inv_cancel₀ hq) i)
   rw [map_mul, map_smul, hash_σ, Hecke.σInv] at h
   change (-(Hecke.σ K q q⁻¹ 2 i - (q - q⁻¹) • 1)) * hashSymm3 hq = q • hashSymm3 hq at h
   rw [neg_sub, sub_mul, smul_mul_assoc, one_mul] at h
@@ -283,7 +284,7 @@ variable {τ : K →+* K} {bar : Hecke K q q⁻¹ 2 →+* Hecke K q q⁻¹ 2}
 
 /-- **`x'` is bar-fixed**: `bar(q − σ_i) = q − σ_i`. -/
 theorem hashSymm3_bar_fixed (hq : q ≠ 0) (hbar : IsBar q 2 τ bar) : bar (hashSymm3 hq) = hashSymm3 hq := by
-  have hc : ∀ i : Fin 2, bar (hashMap q hq 2 (a q i)) = hashMap q hq 2 (a q i) := by
+  have hc : ∀ i : Fin 2, bar (hashMap q hq 2 (a q q⁻¹ i)) = hashMap q hq 2 (a q q⁻¹ i) := by
     intro i
     rw [hash_a, map_sub, bar_smul hbar, map_one, hbar.map_sigma, hbar.tau_q, Hecke.σInv]
     module

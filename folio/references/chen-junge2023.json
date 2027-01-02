@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-junge2023",
+  "type": "article",
+  "title": "Noncommutative Poisson Random Measure and Its Applications",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Yidong"
+    },
+    {
+      "family": "Junge",
+      "given": "Marius"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "note": "arXiv:2303.14580. Poissonization of a von Neumann algebra with a weight: moment formula over set partitions with ordered products (Lemma 3.5 for functionals, Section 3.5 for weights), compatibility with the modular automorphism group and the symmetric Fock space (Theorem 1.1).",
+  "URL": "https://arxiv.org/abs/2303.14580"
+}

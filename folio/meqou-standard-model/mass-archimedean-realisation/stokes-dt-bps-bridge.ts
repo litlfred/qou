@@ -42,6 +42,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "The page now says that the dimension is a graded one (an Euler characteristic) and what is not defined. Lean: QOU.QBeta.StokesBridgeSign (not_dimension, eulerCharacteristic, bridge_of_any: the class StokesDTBPSBridge has an instance for every assignment of integers). (owner card tap 2027-01-02 15:48:21Z, \"Yes, all four and the pull request\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM5aHWVJ8GyTSqefnXKmRzDP; verdicts in docs/audits/2027-01-02-six-open-archimedean-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/open-mass-conjectures-2027-01-02/." },
     {
       kind: "note",
       date: "2026-11-28",

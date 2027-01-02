@@ -89,6 +89,22 @@
         },
         "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
         "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "85f0fc036d91",
+          "ts": "b9a5514b89e3",
+          "lean": "03464fc14253",
+          "lean_statement": "cea013d41c83"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "19070a1e4a621b507ab0e4fb8e1efdac22cc9f30",
+        "evidence": "Independent agent found that (C1), the proof and QOU.Archimedean.archimedean_functor_uniqueness_complex agree on uniqueness up to a real scalar on C minus 0 and 1. The wording of (C1) and of the constant c = 1 was corrected as it asked: c = 1 needs the extra limit assumption, which is now stated as such."
       }
     ],
     "milnor-amalgamated-flow": [

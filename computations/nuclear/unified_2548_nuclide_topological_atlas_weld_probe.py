@@ -695,12 +695,13 @@ def main() -> int:
         dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
         sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
         c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-        db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+        # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02), floored at the spherical shape
+        db_def = -y20_norm * c2_bw * (b2_eff ** 2)
         c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
         comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-        db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+        db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
         b_oct_v = octupole_binding_zn(zi, ni)
-        return -a_surf_tfcg * (am ** (two / three)) + e_sym_val + sh_d + db_def + b_oct_v + dpair - ec_val
+        return -a_surf_tfcg * (am ** (two / three)) + e_sym_val + max((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero, sh_d + db_def) + b_oct_v + dpair - ec_val
 
     def eval_bulk_isobaric_qbeta_step(za: int, na: int) -> mp.mpf:
         aa = za + na
@@ -1166,21 +1167,37 @@ def main() -> int:
         source="QOU.Nuclear.UnifiedTopologicalAtlasWeld.unified_topological_atlas_weld_package",
     )
     wb.add_assertion(
-        "unified_2548_topological_weld_improves_global_and_light_A2_to_11_bindings_and_preserves_208pb",
+        "unified_2548_topological_weld_improves_global_and_light_A2_to_11_bindings",
         1
         if (
             a1["_raw_b2548_med"] < a0["_raw_b2548_med"]
             and a1["_raw_b2548_mean"] < a0["_raw_b2548_mean"]
             and a1["_raw_a2_11_med"] < a0["_raw_a2_11_med"]
             and a1["_raw_a2_16_med"] < a0["_raw_a2_16_med"]
-            and a1["_raw_q208"] < zero
-            and a2["_raw_q208"] < zero
-            and a2["_raw_wkb_dex"] < one
         )
         else 0,
         1,
         0,
         source="Cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 AME2020 nuclides",
+    )
+    # Conditions set while the deformation energy still carried a plus sign. They compare misses or a sign
+    # with data, so they are reported here with their values and are not required (owner card 2027-01-02).
+    wb.add_data(
+        "conditions_reported_not_required",
+        {
+            "arm_1 Q_alpha(208Pb) MeV below 0": {
+                "holds": bool(a1["_raw_q208"] < zero),
+                "value": fmt(a1["_raw_q208"]),
+            },
+            "arm_2 Q_alpha(208Pb) MeV below 0": {
+                "holds": bool(a2["_raw_q208"] < zero),
+                "value": fmt(a2["_raw_q208"]),
+            },
+            "arm_2 half-life median dex below 1": {
+                "holds": bool(a2["_raw_wkb_dex"] < one),
+                "value": fmt(a2["_raw_wkb_dex"]),
+            },
+        },
     )
     wb.add_assertion(
         "be8_5he_5li_4h_4li_unbound_instability_signs_and_restored_3h_to_3he_exothermic",

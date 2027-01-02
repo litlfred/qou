@@ -30,8 +30,11 @@
    }
   }
  },
- "computedAt": "2026-12-23T05:19:42.410318+00:00",
  "scriptFile": "sequential_capture_quadruple_probe.py",
- "scriptHash": "14407fc7be47",
- "commitSha": "c30100697f07bbae157cedbfcd18109aba629585"
+ "scriptHash": "46a4a78d3d29",
+ "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "computedAt": "2027-01-02T15:59:00.233953+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

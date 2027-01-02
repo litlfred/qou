@@ -16,7 +16,9 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta",
     "papers/meqou-standard-model/blocks/def-isobaric-qbeta-wigner-tfs",
-    "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade"
+    "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors",
+    "papers/meqou-foundations/blocks/prop-hexadecapole-axisymmetric-jet-shape-factors"
   ],
   "cites": [
     "references/bohr-wheeler1939",

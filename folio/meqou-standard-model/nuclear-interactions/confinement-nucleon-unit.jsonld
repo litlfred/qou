@@ -14,7 +14,6 @@
   "kind": "remark",
   "title": "Nucleon-as-unit justification from LP confinement proof",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-topological",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-confinement-lp",

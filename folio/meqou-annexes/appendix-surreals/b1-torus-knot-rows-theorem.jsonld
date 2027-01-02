@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Period depths at the torus-knot rows",
   "uses": [
+    "papers/meqou-standard-model/blocks/def-depth-dictionary",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-links-not-hyperbolic",
     "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero"

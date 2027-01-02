@@ -1,5 +1,6 @@
 import QOU.StandardModel.FreeLineCrossing
 import QOU.StandardModel.MatterWithoutRoots
+import MathlibExt.ElementaryStrand
 
 /-!
 # Strands bound to a line
@@ -13,7 +14,9 @@ import QOU.StandardModel.MatterWithoutRoots
   nothing left over.
 * `strength_of_bound_line`: the same from `BoundToLine`, in any braided linear category. It needs that the two factors fix the scale
   (`scale_unique`).
-* `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` has infinite order and `q ^ 2 ≠ 1`.
+* `three_bound`, in units: three strands with trivial volumes are never bound, whatever their charges are, if `u` has infinite order and
+  `q ^ 2 ≠ 1`.
+* `at_most_two_bound`: the same from `BoundToLine`. Among elementary strands with trivial volumes at most two are bound to one line.
 * `bound_of_one_scale`: in the Standard Model, one scale for the two self-crossings is enough.
 * `BoundAxioms`: the axioms of the Standard Model with the clause that `V` and `W` are bound to `L`.
 * `exists_bound_model`: the clause can be met, for every unit `u` of a field that is not a root of unity, with `q = u ^ (30 k²)`. The other
@@ -120,38 +123,36 @@ theorem bound_iff_connecting [IsMulTorsionFree G] {r r' q u : G} {d e : ℕ} (m 
     rw [x', show d * (d + e) = d * e + d ^ 2 by ring, pow_add, mul_inv, inv_mul_cancel_right]
   exact ⟨y.trans y'.symm, by rw [y]⟩
 
-/-- **Three strands are never bound** to a line, if their volumes are trivial and their whole charge is zero. Here `d i`, `r i`, `y i` are the
-degrees, the scales and the charges, `u` has infinite order, and `q ^ 2 ≠ 1`. -/
-theorem three_bound {u s q : G} (r : Fin 3 → G) (d : Fin 3 → ℕ) (y : Fin 3 → ℤ) (hu : ∀ n : ℤ, u ^ n = 1 → n = 0) (hq : q ^ 2 ≠ 1)
-    (hd : ∀ i, 0 < d i) (neutral : d 0 * y 0 + d 1 * y 1 + d 2 * y 2 = 0) (volume : ∀ i, r i ^ d i * q = 1)
+/-- **Three strands are never bound** to a line, if their volumes are trivial. Here `d i`, `r i`, `y i` are the degrees, the scales and the
+charges, `u` has infinite order, and `q ^ 2 ≠ 1`. Nothing is asked of the charges. -/
+theorem three_bound {u s q : G} (r : Fin 3 → G) (d : Fin 3 → ℕ) (y : Fin 3 → ℤ)
+    (hu : ∀ n : ℤ, u ^ n = 1 → n = 0) (hq : q ^ 2 ≠ 1)
+    (volume : ∀ i, r i ^ d i * q = 1)
     (like : ∀ i, r i * u ^ (y i ^ 2) = s) (unlike : ∀ i j, i ≠ j → (u ^ (y i * y j)) ^ 2 = s ^ 2) : False := by
   have inj : ∀ a b : ℤ, (u ^ a) ^ 2 = (u ^ b) ^ 2 → a = b := fun a b h => by
     have : u ^ (2 * (a - b)) = 1 := by
       rw [mul_comm, zpow_mul, zpow_sub, zpow_ofNat, mul_pow, inv_pow, h, mul_inv_cancel]
     have := hu _ this
     omega
+  -- a strand whose scale has square one gives `q ^ 2 = 1`
+  have fin : ∀ i, (u ^ (y i ^ 2)) ^ 2 = s ^ 2 → False := fun i h => hq <| by
+    have h1 : (r i) ^ 2 = 1 := by
+      have := congrArg (· ^ 2) (like i)
+      simp only [mul_pow] at this
+      rw [h] at this
+      exact mul_eq_right.1 this
+    have h2 := congrArg (· ^ 2) (volume i)
+    simp only [mul_pow, one_pow] at h2
+    rwa [← pow_mul, mul_comm, mul_comm (d i) 2, pow_mul, h1, one_pow, mul_one] at h2
   have t01 := unlike 0 1 (by decide)
-  have a := inj _ _ (t01.trans (unlike 1 2 (by decide)).symm)
-  have b := inj _ _ ((unlike 1 2 (by decide)).trans (unlike 0 2 (by decide)).symm)
-  have p0 : y 0 * y 1 = 0 := by
-    by_contra hne
-    have n1 : y 1 ≠ 0 := right_ne_zero_of_mul hne
-    have n2 : y 2 ≠ 0 := right_ne_zero_of_mul (a ▸ hne)
-    have c : y 0 = y 2 := mul_left_cancel₀ n1 (by linear_combination a)
-    have c' : y 1 = y 0 := mul_right_cancel₀ n2 b
-    rw [← c, c'] at neutral
-    have h0 : ((d 0 + d 1 + d 2 : ℕ) : ℤ) * y 0 = 0 := by push_cast; linear_combination neutral
-    rcases mul_eq_zero.1 h0 with h | h
-    · have := hd 0
-      omega
-    · exact left_ne_zero_of_mul hne h
-  rw [p0, zpow_zero, one_pow] at t01
-  obtain ⟨i, hi⟩ : ∃ i, y i = 0 := (mul_eq_zero.1 p0).elim (fun h => ⟨0, h⟩) fun h => ⟨1, h⟩
-  have rs : r i = s := by simpa [hi] using like i
-  apply hq
-  calc q ^ 2 = (r i ^ d i * q) ^ 2 * ((s ^ 2) ^ d i)⁻¹ := by
-        rw [rs, mul_pow, ← pow_mul, ← pow_mul, mul_comm (d i) 2, mul_comm, inv_mul_cancel_left]
-    _ = 1 := by rw [volume, ← t01, one_pow, one_pow, inv_one, mul_one]
+  have t12 := unlike 1 2 (by decide)
+  have t02 := unlike 0 2 (by decide)
+  have a := inj _ _ (t01.trans t12.symm)
+  have b := inj _ _ (t01.trans t02.symm)
+  by_cases h1 : y 1 = 0
+  · exact fin 1 (by rw [← t01, h1]; simp)
+  · have c : y 0 = y 2 := mul_left_cancel₀ h1 (by linear_combination a)
+    exact fin 0 (by rw [← t02, ← c, pow_two (y 0)])
 
 end Units
 
@@ -230,6 +231,57 @@ theorem strength_of_bound_line {V W L L' : C} {v w q u : Rˣ} {d e : ℕ} {m : �
   have T := turn_of_charged hVW (hVL _) (transparent_symm (hWL _)) (hLL (e * m) (-(d * m)))
   have eT := Units.ext (iVW _ _ (T.symm.trans (ht 0 1 (by decide))))
   exact ⟨s, eV, eW, bound_scales hv hw eV eW eT⟩
+
+omit [MonoidalPreadditive C] [MonoidalLinear R C] in
+/-- An elementary strand with trivial volume has `q ^ 2 ≠ 1`. For `q ^ 2 = 1` a full turn of the strand around itself would be the number
+`r ^ 2`, and its power `d` would be `1`. -/
+theorem q_sq_ne_one {Y : C} {r q : Rˣ} {d : ℕ} (hd : 0 < d) (hr : r ^ d * q = 1) (hY : InfiniteOrder Y)
+    (h : TwoEigenvalues ((r : R) * q) ((r : R) * ((q⁻¹ : Rˣ) : R)) Y) : q ^ 2 ≠ 1 := fun hq => by
+  have hi : q⁻¹ = q := inv_eq_of_mul_eq_one_left (by rw [← pow_two, hq])
+  have hM : doubleBraiding Y Y = ((r ^ 2 : Rˣ) : R) • 𝟙 _ := by
+    have e := h
+    unfold TwoEigenvalues at e
+    rw [hi, sub_self, zero_smul, zero_add] at e
+    refine Eq.trans e (congrArg (· • 𝟙 _) ?_)
+    rw [← Units.val_mul, ← Units.val_mul, mul_mul_mul_comm, ← pow_two, ← pow_two, hq, mul_one]
+  have hp : ∀ n : ℕ, turns Y n = (((r ^ 2) ^ n : Rˣ) : R) • 𝟙 _ := fun n => by
+    induction n with
+    | zero => rw [pow_zero, Units.val_one, one_smul]; rfl
+    | succ n ih =>
+      change turns Y n ≫ doubleBraiding Y Y = _
+      rw [ih, hM, Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul, ← Units.val_mul, ← pow_succ]
+  refine hY d hd ?_
+  rw [hp, ← pow_mul, mul_comm, pow_mul, eq_inv_of_mul_eq_one_left hr, inv_pow, hq, inv_one, Units.val_one, one_smul]
+
+/-- **At most two strands** (`def:bound-to-a-line`). Strands `Y i` of degrees `d i` cross themselves with the scales `r i` and one `q`, and
+their volumes are trivial. They have infinite order, the line crosses itself by `u` of infinite order, and the strands and the line do not see
+each other. If the strands are bound to the line, there are no three different ones, whatever the charges `y i` are. `hq`, `ind` and `faithful`
+say that the two factors fix the scale and that a full turn fixes its number, as in `strength_of_bound_line`. -/
+theorem at_most_two_bound {I : Type*} {Y : I → C} {L L' : C} {r : I → Rˣ} {q u : Rˣ} {d : I → ℕ} {y : I → ℤ} (hd : ∀ i, 0 < d i)
+    (hr : ∀ i, r i ^ d i * q = 1) (hu : ∀ n : ℤ, u ^ n = 1 → n = 0) (hY : ∀ i, InfiniteOrder (Y i))
+    (h2 : ∀ i, TwoEigenvalues ((r i : R) * q) ((r i : R) * ((q⁻¹ : Rˣ) : R)) (Y i))
+    (hL : ∀ z : ℤ, (β_ (linePower L L' z) (linePower L L' z)).hom = ((u ^ (z ^ 2) : Rˣ) : R) • 𝟙 _)
+    (hLL : ∀ x y : ℤ, doubleBraiding (linePower L L' x) (linePower L L' y) = (((u ^ (x * y)) ^ 2 : Rˣ) : R) • 𝟙 _)
+    (hYY : ∀ i j, i ≠ j → Transparent (Y i) (Y j)) (hYL : ∀ i z, Transparent (Y i) (linePower L L' z))
+    (hq : ∀ a : R, a * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 0 → a = 0)
+    (ind : ∀ i, ∀ a b : R, a • (β_ (Y i ⊗ linePower L L' (y i)) (Y i ⊗ linePower L L' (y i))).hom = b • 𝟙 _ → a = 0)
+    (faithful : ∀ i j, ∀ a b : R, a • 𝟙 ((Y i ⊗ linePower L L' (y i)) ⊗ (Y j ⊗ linePower L L' (y j))) = b • 𝟙 _ → a = b)
+    (h : BoundToLine q Y L L' y) : IsEmpty (Fin 3 ↪ I) := by
+  obtain ⟨s, hs, ht⟩ := h
+  have f : ∀ {a t : Rˣ}, ((t : R) * ((a : R) * q)) = ((a * t : Rˣ) : R) * q ∧
+      ((t : R) * ((a : R) * ((q⁻¹ : Rˣ) : R))) = ((a * t : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) := fun {a t} => by
+    constructor <;> push_cast <;> ring
+  have like : ∀ i, r i * u ^ (y i ^ 2) = s := fun i => by
+    have c := twoEigenvalues_tensor_line (hL (y i)) (hYL i _) (h2 i)
+    rw [f.1, f.2] at c
+    have c' := hs i
+    rw [Units.val_mul, Units.val_mul] at c'
+    exact scale_unique hq (ind i) c c'
+  have unlike : ∀ i j, i ≠ j → (u ^ (y i * y j)) ^ 2 = s ^ 2 := fun i j hij =>
+    Units.ext (faithful i j _ _
+      ((turn_of_charged (hYY i j hij) (hYL i _) (transparent_symm (hYL j _)) (hLL (y i) (y j))).symm.trans (ht i j hij)))
+  exact ⟨fun e => three_bound (r ∘ e) (d ∘ e) (y ∘ e) hu (q_sq_ne_one (hd (e 0)) (hr _) (hY _) (h2 _)) (fun i => hr (e i))
+    (fun i => like (e i)) fun i j hij => unlike _ _ (e.injective.ne hij)⟩
 
 /-- **In the Standard Model one scale for the two self-crossings is enough.** Then the unlike strands have it too. -/
 theorem bound_of_one_scale {V W L L' : C} {v w q μ : Rˣ} {m : ℤ} (hv : v ^ 2 * q = 1) (hw : w ^ 3 * q = 1)

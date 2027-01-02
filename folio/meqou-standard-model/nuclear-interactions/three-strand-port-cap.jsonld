@@ -15,7 +15,8 @@
   "title": "Port cap and cell weight of the production binding",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-port-cap-network-saturation",
-    "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons"
+    "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons",
+    "papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action"
   ],
   "tags": [
     "nuclear-binding"

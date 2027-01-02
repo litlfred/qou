@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-action-sector-hecke-relations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:action-sector-hecke-relations",
+  "kind": "proposition",
+  "title": "Hecke relations on the $n$-body sector of the action",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-standard-model/blocks/def-bridge-a-factorizable-action",
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-action-sector-hecke-relations"
+  ],
+  "tags": [
+    "hecke-quadratic",
+    "monodromy",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BridgeATensorPowerSector.sector",
+  "text": "action-sector-hecke-relations.md",
+  "provenance": "authored"
+}
