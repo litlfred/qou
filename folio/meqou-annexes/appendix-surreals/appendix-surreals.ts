@@ -181,6 +181,8 @@ export default chapter({
       blocks: [
         "intro-surreals-archimedean-positivity",
         "os-reflection-positivity-from-reeb",
+        "os-reflection-positivity-from-reeb-proof",
+        "thermal-field-on-space",
         "surreal-appendix-conclusion",
       ],
     }),

@@ -144,9 +144,12 @@
       }
     }
   },
-  "engine": "python",
-  "computedAt": "2026-12-24T11:18:44.063344+00:00",
   "scriptFile": "layer_vs_radial_compare.py",
-  "scriptHash": "b44bbff2c18b",
-  "commitSha": "c1fcaca02569c35399006f6b4325630e3943aa53"
+  "scriptHash": "0b9ad2736bbe",
+  "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "engine": "python",
+  "computedAt": "2027-01-02T15:59:41.829600+00:00",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
