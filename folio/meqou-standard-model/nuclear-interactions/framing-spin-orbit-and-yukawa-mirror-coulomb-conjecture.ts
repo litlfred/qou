@@ -23,6 +23,7 @@ export default definition({
     "yukawa-potential",
   ],
   authorNotes: [
+    { kind: "note", date: "2027-01-02", body: "Symbol corrected on the owner's card tap of 2027-01-02 09:05Z: the scale squares q - 1/q (Lean `hSkeinUnit`, the next proposition and the computation), not hbar_q = 1 - 1/q. No computed value changed. The scale is free of the theorem's premises: `QOU.Nuclear.LateChoicesFree.magic_pattern_every_scale`." },
     { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FramingSpinOrbitAndYukawaMirrorCoulombClass" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [strong charge symmetry](#conj:strong-charge-symmetric) | forward-link [packed $\\Lambda_{\\mathrm{FCC}}$ sites](#conj:site-packed-charge)" },

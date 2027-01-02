@@ -13,6 +13,9 @@
   "label": "conj:three-strand-port-cap",
   "kind": "conjecture",
   "title": "Three-strand port cap of the production binding",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-port-cap-network-saturation"
+  ],
   "tags": [
     "nuclear-binding"
   ],

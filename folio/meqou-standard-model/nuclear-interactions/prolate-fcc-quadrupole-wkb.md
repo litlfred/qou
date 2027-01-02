@@ -11,7 +11,7 @@ $$
 $$
 For $\alpha$ decay the model puts the deformation of the daughter into Fröman's formula for the penetration of a spheroidal barrier [@rasmussen-segall1956; @froman1957; @gamow1928]. A deformation that is zero or negative counts as spherical there. The result is multiplied by a preformation factor: either that of [the seniority proposition](#prop:seniority-alpha-preformation-and-qalpha-split), or the pair occupation computed from a spectrum of 30 subshells.
 
-Three things are chosen here, and none is derived: that the added nucleons go to the poles, the bound $135$, and the product form of the decay rate. The bound matters. [Without it the added sites run off to infinity](#prop:polar-placement-needs-bound), and with it the deformation still depends on its value:
+Three things are chosen here, and none is derived: that the added nucleons go to the poles, the bound $135$, and the product form of the decay rate. The bound matters. [Without it the added sites run off to infinity](#prop:polar-placement-needs-bound), [no bound is singled out](#prop:polar-bound-not-fixed), and the deformation depends on its value:
 
 | Bound | $A = 218$ | $A = 222$ | $A = 234$ |
 |---|---:|---:|---:|

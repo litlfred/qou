@@ -6,6 +6,8 @@ export default remark({
   tags: ["leptons", "generations", "symmetry", "s5", "torus-knot"],
   uses: [
     "meqou-geometry-and-mass:prop:s5-equivariant-torus-knots",
+    "def:standard-model",
+    "prop:three-generations-even-ladder",
   ],
   interprets: "meqou-geometry-and-mass:prop:s5-equivariant-torus-knots",
   authorNotes: [

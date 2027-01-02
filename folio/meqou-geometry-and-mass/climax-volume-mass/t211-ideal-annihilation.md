@@ -89,7 +89,7 @@ This is a **crystallographic obstruction at the group level**: $11$-fold rotatio
 | $T_{2,9}$  |   $\mathbb{Z}_9$  |        No        |   Yes ($g=4$)   | Embeds (sym broken) |
 | $T_{2,11}$ | $\mathbb{Z}_{11}$ |      **No**      |  **No** ($g=5$) | **Doubly excluded** |
 
-For $T_{2,7}$ and $T_{2,9}$: the cyclic symmetry exceeds $S_5$ yet the Seifert genus fits within $g(\Sigma_4) = 4$, so their cyclic symmetries break upon embedding into $\Sigma_4$. For $T_{2,11}$: **both** criteria fail, leaving the fourth-generation candidate algebraically well-defined in $H_2(q)$ yet topologically annihilated on $\Sigma_4$.
+For $T_{2,7}$ and $T_{2,9}$: the cyclic symmetry exceeds $S_5$ yet the Seifert genus fits within $g(\Sigma_4) = 4$, so their cyclic symmetries break upon embedding into $\Sigma_4$. For $T_{2,11}$: **both** criteria fail. The link is well-defined in $H_2(q)$, but its minimal Seifert surface does not fit on $\Sigma_4$. This concerns the odd torus links $T(2,n)$ only, and says nothing about the number of generations.
 
 ***
 
