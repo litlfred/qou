@@ -37,7 +37,7 @@ export default table({
     "meqou-standard-model:rem:weinberg-angle-categorical",
     "meqou-empirics:def:weak-axial-cabibbo-cayley",
     "meqou-empirics:conj:heavy-quark-yukawa-boundary-locks",
-    "meqou-empirics:conj:chiral-light-quark-mass-laws",
+    "meqou-empirics:def:chiral-light-quark-mass-laws",
     "meqou-empirics:conj:baryon-number-superselection",
     "prop:odd-rank-exterior-chirality",
     "meqou-empirics:prop:tau-leptonic-universality",
