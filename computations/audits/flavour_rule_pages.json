@@ -223,10 +223,6 @@
 "iii",
 "question c"
 ],
-"folio/meqou-empirics/observations/edge-share-unknown-mechanism.md": [
-"iii",
-"mention, link or false hit"
-],
 "folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.md": [
 "iii",
 "mention, link or false hit"
@@ -314,6 +310,12 @@
 "folio/meqou-empirics/observations/two-ended-share-half-proof.md": [
 "iii",
 "mention, link or false hit"
+],
+"folio/meqou-empirics/predicted-spectra/beta-decay-skein-properties.md": [
+"ii",
+"states the three signs by flavour; Q from the change of crossing types",
+"the factorisation of the T(3,5) word, its trace, and the pair-mass identity",
+"shorten"
 ],
 "folio/meqou-empirics/predicted-spectra/groebner-nf-computation.md": [
 "ii",
@@ -492,6 +494,10 @@
 "mention, link or false hit"
 ],
 "folio/meqou-geometry-and-mass/mechanics-of-the-aether/braid-group-n-strand-table3-data.md": [
+"iii",
+"mention, link or false hit"
+],
+"folio/meqou-geometry-and-mass/mechanics-of-the-aether/gibbs-weight.md": [
 "iii",
 "mention, link or false hit"
 ],
@@ -698,6 +704,10 @@
 "folio/meqou-standard-model/mass-archimedean-realisation/borromean-baryon-mass-formula.md": [
 "i",
 "\"orientation partition\"; the Skein term of p and n"
+],
+"folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-bridge-upper-bound.md": [
+"iii",
+"holds for every choice of signs"
 ],
 "folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-nucleon-chain-proof.md": [
 "i",
@@ -1091,6 +1101,10 @@
 "iii",
 "question c"
 ],
+"folio/meqou-standard-model/mass-theory/quarks-borromean-picture.md": [
+"i",
+"\"crossing-orientation partition\""
+],
 "folio/meqou-standard-model/mass-theory/skein-polynomial-sign-proof.md": [
 "i",
 "as its companion page"
@@ -1155,14 +1169,6 @@
 "iii",
 "mention, link or false hit"
 ],
-"folio/meqou-standard-model/measurement-observation/bundle-observation-intro.md": [
-"i",
-"\"differ by crossing orientation\""
-],
-"folio/meqou-standard-model/measurement-observation/quarks-borromean-picture.md": [
-"i",
-"\"crossing-orientation partition\""
-],
 "folio/meqou-standard-model/molecular-construction/co-molecular-braid-carbon-monoxide.md": [
 "iii",
 "mention, link or false hit"
@@ -1180,10 +1186,6 @@
 "mention, link or false hit"
 ],
 "folio/meqou-standard-model/molecular-construction/molecular-crossing-table.md": [
-"iii",
-"mention, link or false hit"
-],
-"folio/meqou-standard-model/nuclear-interactions/archimedean-remainder-exponential-decay.md": [
 "iii",
 "mention, link or false hit"
 ],
@@ -1548,13 +1550,5 @@
 "folio/meqou-standard-model/particles-defined/strange-quark.md": [
 "iii",
 "in line with the ruling"
-],
-"folio/meqou-standard-model/particles-defined/weak-triplet-vertex.md": [
-"iii",
-"in line with the ruling"
-],
-"folio/meqou-standard-model/stochastic-mechanics/gibbs-weight.md": [
-"iii",
-"mention, link or false hit"
 ]
 }

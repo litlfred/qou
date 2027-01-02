@@ -2,7 +2,7 @@
 
 Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 computations/audits/flavour_rule_page_scan.py --write`; the entries are in `computations/audits/flavour_rule_pages.json`.
 
-## (i) Theorem on given letters: only the sentence naming them changes: 72 pages
+## (i) Theorem on given letters: only the sentence naming them changes: 71 pages
 
 | Page | What |
 |---|---|
@@ -52,6 +52,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/mass-theory/interface-knot-markov-z](../../folio/meqou-standard-model/mass-theory/interface-knot-markov-z.md) | sigma^-1 read as the n-n interface |
 | [standard-model/mass-theory/mass-algebraic-consolidated-intro](../../folio/meqou-standard-model/mass-theory/mass-algebraic-consolidated-intro.md) | "one universal matrix" sentence |
 | [standard-model/mass-theory/no-free-scale](../../folio/meqou-standard-model/mass-theory/no-free-scale.md) | cites the three calibration lengths |
+| [standard-model/mass-theory/quarks-borromean-picture](../../folio/meqou-standard-model/mass-theory/quarks-borromean-picture.md) | "crossing-orientation partition" |
 | [standard-model/mass-theory/skein-polynomial-sign-proof](../../folio/meqou-standard-model/mass-theory/skein-polynomial-sign-proof.md) | as its companion page |
 | [standard-model/mass-theory/skein-polynomial-sign](../../folio/meqou-standard-model/mass-theory/skein-polynomial-sign.md) | product named by protons and neutrons |
 | [standard-model/mass-theory/skein-polynomial-transfer-matrix-proof](../../folio/meqou-standard-model/mass-theory/skein-polynomial-transfer-matrix-proof.md) | as its companion page |
@@ -60,8 +61,6 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/mass-theory/transfer-identities-ground-state-skein-intro](../../folio/meqou-standard-model/mass-theory/transfer-identities-ground-state-skein-intro.md) | one sentence on the letters |
 | [standard-model/mass-theory/transfer-matrix-operator-properties](../../folio/meqou-standard-model/mass-theory/transfer-matrix-operator-properties.md) | "flavours distinguished by crossing orientation"; the uu/dd/ud rows; the two beta rows |
 | [standard-model/mass-theory/transfer-matrix-operator](../../folio/meqou-standard-model/mass-theory/transfer-matrix-operator.md) | the three letters named pp, nn, mixed |
-| [standard-model/measurement-observation/bundle-observation-intro](../../folio/meqou-standard-model/measurement-observation/bundle-observation-intro.md) | "differ by crossing orientation" |
-| [standard-model/measurement-observation/quarks-borromean-picture](../../folio/meqou-standard-model/measurement-observation/quarks-borromean-picture.md) | "crossing-orientation partition" |
 | [standard-model/nuclear-interactions/atomic-nf-witness](../../folio/meqou-standard-model/nuclear-interactions/atomic-nf-witness.md) | orderings compared with typed letters |
 | [standard-model/nuclear-interactions/averaged-crossing-is-not-a-braid](../../folio/meqou-standard-model/nuclear-interactions/averaged-crossing-is-not-a-braid.md) | the average read as the p-n crossing |
 | [standard-model/nuclear-interactions/confinement-nucleon-unit](../../folio/meqou-standard-model/nuclear-interactions/confinement-nucleon-unit.md) | "uses strand types p, n with coefficients ..." is a choice, not a consequence |
@@ -79,7 +78,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/transfer-beta-decay-intro](../../folio/meqou-standard-model/nuclear-interactions/transfer-beta-decay-intro.md) | announces the p/n computations |
 | [standard-model/particles-defined/atom-word](../../folio/meqou-standard-model/particles-defined/atom-word.md) | q-letter for protons, q^-1-letter for neutrons |
 
-## (ii) The content is the difference itself: 127 pages
+## (ii) The content is the difference itself: 128 pages
 
 | Page | What | Left if like pairs are equal and mixed pairs averaged | Advice |
 |---|---|---|---|
@@ -119,6 +118,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [empirics/observations/qbeta-counit-descending-comparison](../../folio/meqou-empirics/observations/qbeta-counit-descending-comparison.md) | as its companion page | other numbers, which depend only on the number and place of mixed pairs | Recycle Bin |
 | [empirics/observations/qvalue-observation](../../folio/meqou-empirics/observations/qvalue-observation.md) | discusses the same bare chain | other numbers, which depend only on the number and place of mixed pairs | Recycle Bin |
 | [empirics/observations/recomputed-low-isotope-mass-table](../../folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.md) | 0.9294 and 0.9386 MeV | the rows that do not use these letters | shorten |
+| [empirics/predicted-spectra/beta-decay-skein-properties](../../folio/meqou-empirics/predicted-spectra/beta-decay-skein-properties.md) | states the three signs by flavour; Q from the change of crossing types | the factorisation of the T(3,5) word, its trace, and the pair-mass identity | shorten |
 | [empirics/predicted-spectra/groebner-nf-computation](../../folio/meqou-empirics/predicted-spectra/groebner-nf-computation.md) | Pauli factor and chi ratio from the letters | other numbers, which depend only on the number and place of mixed pairs | Recycle Bin |
 | [empirics/predicted-spectra/nf-computation-strategy](../../folio/meqou-empirics/predicted-spectra/nf-computation-strategy.md) | as its companion page | the parts without the bare chain value | shorten |
 | [empirics/predicted-spectra/shell-construction-rules](../../folio/meqou-empirics/predicted-spectra/shell-construction-rules.md) | uses the bare chain value | the parts without the bare chain value | shorten |
@@ -211,7 +211,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/typed-garside-element-adjacent-comparison](../../folio/meqou-standard-model/nuclear-interactions/typed-garside-element-adjacent-comparison.md) | as its companion page | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 | [standard-model/nuclear-interactions/typed-garside-element](../../folio/meqou-standard-model/nuclear-interactions/typed-garside-element.md) | the typed letters | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 
-## (iii) Nothing to change under this ruling: 127 pages
+## (iii) Nothing to change under this ruling: 125 pages
 
 | Page | What |
 |---|---|
@@ -224,7 +224,6 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [empirics/observations/bond-energy-counts-both-ends](../../folio/meqou-empirics/observations/bond-energy-counts-both-ends.md) | mention, link or false hit |
 | [empirics/observations/bond-share-is-contact-count](../../folio/meqou-empirics/observations/bond-share-is-contact-count.md) | mention, link or false hit |
 | [empirics/observations/dressed-quark-numerology-at-q0](../../folio/meqou-empirics/observations/dressed-quark-numerology-at-q0.md) | question c |
-| [empirics/observations/edge-share-unknown-mechanism](../../folio/meqou-empirics/observations/edge-share-unknown-mechanism.md) | mention, link or false hit |
 | [empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison](../../folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.md) | mention, link or false hit |
 | [empirics/observations/gibbs-vertex-state](../../folio/meqou-empirics/observations/gibbs-vertex-state.md) | mention, link or false hit |
 | [empirics/observations/higgs-t28](../../folio/meqou-empirics/observations/higgs-t28.md) | mention, link or false hit |
@@ -252,6 +251,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [geometry-and-mass/brings-surface/colour-weighted-channel-collapse](../../folio/meqou-geometry-and-mass/brings-surface/colour-weighted-channel-collapse.md) | mention, link or false hit |
 | [geometry-and-mass/mechanics-of-the-aether/braid-group-n-strand-table1-data](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/braid-group-n-strand-table1-data.md) | mention, link or false hit |
 | [geometry-and-mass/mechanics-of-the-aether/braid-group-n-strand-table3-data](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/braid-group-n-strand-table3-data.md) | mention, link or false hit |
+| [geometry-and-mass/mechanics-of-the-aether/gibbs-weight](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/gibbs-weight.md) | mention, link or false hit |
 | [standard-model/eightfold-way/dictionary-flavor-layer](../../folio/meqou-standard-model/eightfold-way/dictionary-flavor-layer.md) | mention, link or false hit |
 | [standard-model/information-theory/bounded-width-trace-cost](../../folio/meqou-standard-model/information-theory/bounded-width-trace-cost.md) | mention, link or false hit |
 | [standard-model/information-theory/p-bandwidth-bound](../../folio/meqou-standard-model/information-theory/p-bandwidth-bound.md) | mention, link or false hit |
@@ -272,6 +272,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/knots-particles-confinement/nucleon-hecke-element-normal-form](../../folio/meqou-standard-model/knots-particles-confinement/nucleon-hecke-element-normal-form.md) | mention, link or false hit |
 | [standard-model/knots-particles-confinement/two-particle-sufficiency](../../folio/meqou-standard-model/knots-particles-confinement/two-particle-sufficiency.md) | mention, link or false hit |
 | [standard-model/knots-particles-confinement/up-quark-properties](../../folio/meqou-standard-model/knots-particles-confinement/up-quark-properties.md) | already says every quark carries positive crossings |
+| [standard-model/mass-archimedean-realisation/canonical-closure-bridge-upper-bound](../../folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-bridge-upper-bound.md) | holds for every choice of signs |
 | [standard-model/mass-archimedean-realisation/canonical-nuclear-word-components-proof](../../folio/meqou-standard-model/mass-archimedean-realisation/canonical-nuclear-word-components-proof.md) | mention, link or false hit |
 | [standard-model/mass-archimedean-realisation/canonical-nuclear-word-components](../../folio/meqou-standard-model/mass-archimedean-realisation/canonical-nuclear-word-components.md) | mention, link or false hit |
 | [standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic](../../folio/meqou-standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic.md) | mention, link or false hit |
@@ -314,7 +315,6 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/molecular-construction/h2-molecular-braid-remark](../../folio/meqou-standard-model/molecular-construction/h2-molecular-braid-remark.md) | mention, link or false hit |
 | [standard-model/molecular-construction/ilp-covalent-bond](../../folio/meqou-standard-model/molecular-construction/ilp-covalent-bond.md) | mention, link or false hit |
 | [standard-model/molecular-construction/molecular-crossing-table](../../folio/meqou-standard-model/molecular-construction/molecular-crossing-table.md) | mention, link or false hit |
-| [standard-model/nuclear-interactions/archimedean-remainder-exponential-decay](../../folio/meqou-standard-model/nuclear-interactions/archimedean-remainder-exponential-decay.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/atomic-lp-stability-dressing](../../folio/meqou-standard-model/nuclear-interactions/atomic-lp-stability-dressing.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/atomic-lp-stability](../../folio/meqou-standard-model/nuclear-interactions/atomic-lp-stability.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/c-from-color-flavor-swap](../../folio/meqou-standard-model/nuclear-interactions/c-from-color-flavor-swap.md) | mention, link or false hit |
@@ -340,5 +340,3 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/particles-defined/particle-knot-notation](../../folio/meqou-standard-model/particles-defined/particle-knot-notation.md) | in line with the ruling |
 | [standard-model/particles-defined/sector-labelled-mass](../../folio/meqou-standard-model/particles-defined/sector-labelled-mass.md) | flavour is the weight on F; gives the scored value |
 | [standard-model/particles-defined/strange-quark](../../folio/meqou-standard-model/particles-defined/strange-quark.md) | in line with the ruling |
-| [standard-model/particles-defined/weak-triplet-vertex](../../folio/meqou-standard-model/particles-defined/weak-triplet-vertex.md) | in line with the ruling |
-| [standard-model/stochastic-mechanics/gibbs-weight](../../folio/meqou-standard-model/stochastic-mechanics/gibbs-weight.md) | mention, link or false hit |

@@ -39,6 +39,8 @@ WORDS = {
     "orient": r"(?i)(?:up|down|proton|neutron|flavou?r|nucleon).{0,90}(?:crossing[- ]orientation|orientation partition|"
               r"positive[- ]orientation|negative[- ]orientation|crossing sign|mirror knot)|"
               r"(?:crossing[- ]orientation|orientation partition).{0,90}(?:up|down|proton|neutron|flavou?r)",
+    "type": r"(?i)crossing types?.{0,80}(?:flavou?r|isospin)|(?:flavou?r|isospin).{0,80}crossing types?|"
+            r"\\mathfrak\{?d\}?\\text\{-\}\\mathfrak\{?d.{0,60}(?:negative|inverse)",
     "census": r"n_\{?\\?(?:mathrm\{)?nn|p_-|\\Delta_\\beta",
 }
 NUMBERS = (r"width-length|S_\{16\}|(?<!\d)0\.(?:9386|9294|4491|4447|7836|78174|6293|4751|24730|1515|03675|14379|0855|0548|15314|5231)"

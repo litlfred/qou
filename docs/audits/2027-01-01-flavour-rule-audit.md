@@ -87,9 +87,13 @@ Under M the neutron word has the **larger** trace, so "the down quark carries le
 
 ## 4. Pages
 
-312 pages are found by wording, by number, or by link. The list has every one:
-72 in class (i), a theorem on given letters with a wrong reading sentence; 127 in class (ii), the content is the difference itself; 127 in class (iii), nothing to change.
+The list has 324 pages, found by wording, by number, or by link (updated 2027-01-02 at main `db46c690d6`, after pages had moved and left):
+71 in class (i), a theorem on given letters with a wrong reading sentence; 128 in class (ii), the content is the difference itself; 125 in class (iii), nothing to change.
 I read 101 of them in full, the strongest candidates. The others I sorted from their opening and the passages that matched, so a class there can be wrong; each page is read in full before its batch.
+
+**Not in the list: the partner knots.** At least nine more pages give an up quark the trefoil and a down quark its mirror as "lepton partner", for example `strangelet-witten-stability` and `lepton-meson-torus-knot-dictionary`. By the same ruling a mirror word belongs to an antiparticle. That is a second reading with its own numbers (Jones values), and it is not sorted here.
+
+Texts and numbers quoted in this audit were read at main `768ec7cac1`, 2027-01-01.
 
 Ten pages already follow the ruling and contradict the old rule, for example `up-quark-properties` ("every quark carries positive crossings"). `prop:colour-factor-nucleon-blind` already proves that proton and neutron differ only by the pivot.
 
