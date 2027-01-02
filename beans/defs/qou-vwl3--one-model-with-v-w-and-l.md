@@ -790,3 +790,7 @@ OPTION P (pressure), #22927 at 28e3cec1ef, with the checker: binding V and W to 
 ## 2027-01-02, about 21:20Z, swarm manager #2
 
 LANDED: cut 10, #22920 at 85dbdb08b4 (owner card "Yes, move it (Recommended)"; second reader PASS at c6411f9411, the last commit only enters that verdict; preflight green). Dark sector: two theorems disagree on the content, generic-qou-supertrace-diophantine-and-veltman needs one flavour (sum 0), koszul-uv-cutoff-and-all-six-unwanted-terms has none (+28 or +34). The page names both and decides nothing. #22925 waits for three small changes. #22927: PASS after small corrections; no alpha from pressure.
+
+## 2027-01-02, about 21:30Z, swarm manager #2
+
+OWNER CARD, eleventh cut (13 pages, nuclear section "Semidefinite selection, shell closure, and level sufficiency"): "Yes, close it (Recommended)". Reason checked by hand: each step keeps the old constraints and adds new ones, so the maximum cannot grow, and the page proves that it cannot fall; the index is constant and the assumed peak is empty. By session_01EucfRoTHPt78uvVaWdj8Qg, then the second reader.
