@@ -40,6 +40,13 @@ None leaves. The open point of the section, an operator on the quark strands who
 
 The block files move with their pages. The library files under `QOU/Nuclear/` stay where they are. No Lean build was run.
 
+No file outside these pages imports the five library files, apart from the index file `QOU.lean`. Two results in them have a use outside physics and are candidates for the mathlib contribution. I have not yet compared them with Mathlib:
+
+- the discrete Green identity with weights, `sturm_liouville_summation_by_parts`, with symmetry and positivity as consequences, over any commutative ring;
+- the identity of Hall and Post for three momenta, `hall_post_k3_kinetic_decomposition`, in a form for $n$ of them, which would still have to be written.
+
+The determinants for two, three and four ports are special cases, too small for a contribution.
+
 ## Literature
 
 Determinants of small networks, the pairwise bound for three particles (Hall and Post) and the force of Fujita and Miyazawa are classical and cited on the pages. The move makes no new claim.
