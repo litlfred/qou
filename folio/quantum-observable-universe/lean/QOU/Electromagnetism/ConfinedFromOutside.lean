@@ -22,6 +22,14 @@ times, and processes `T : X ⟶ X` happen in between. Nothing is assumed about w
 * `charge_from_outside`: if `M` goes around `X` by a scalar `a`, then `n` turns give `a ^ n`. No
   confinement is needed.
 * `mixed_charge_iff`: with two charges inside, the weights drop out only if the charges are equal.
+* `natural_history`: the same for any kind of probe that is one map on every object and commutes with
+  every process, for bodies on several strands at once.
+* `photon`, `photon_natural`, `photon_on_bodies`: the four-term element `1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ σ₀ σ₁⁻¹`
+  on three equal bodies is such a probe, so it sees of a body only how the whole body crosses.
+* `conj_outside_blind`, `conj_beside`: conjugating inside a body, or beside it, changes nothing that
+  an outside probe reads.
+* `choice_of_insertion`: a process inside two strands gives one of two numbers, according to the way
+  the body is inserted, so the number is not fixed by the label alone.
 * `part_once`, `part_twice`: a probe of one part sees a mean the first time. The second time it sees
   whether the parts were exchanged, by the square of the difference.
 -/
@@ -70,6 +78,89 @@ theorem history_eq (M : C) {X : C} (l : List (X ⟶ X)) :
     rw [history, ih, inside, List.length_cons, turns, MonoidalCategory.whiskerLeft_comp,
       Category.assoc, ← Category.assoc (doubleBraiding M X), turn_passes_inside, Category.assoc]
 
+section Natural
+
+universe v₁ u₁ v₂ u₂
+
+variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟] {F : 𝒞 ⥤ 𝒟}
+
+/-- A history for a general probe: for each `(T, U)` the process `T` happens inside, then `U` acts.
+`F` says how the probe sees an object: `X` next to a probe, or `X` on three strands. -/
+def naturalHistory {X : 𝒞} : List ((X ⟶ X) × (F ⟶ F)) → (F.obj X ⟶ F.obj X)
+  | [] => 𝟙 _
+  | (T, U) :: l => F.map T ≫ U.app X ≫ naturalHistory l
+
+/-- What the probe does, without the inside. -/
+def probe (X : 𝒞) : List (F ⟶ F) → (F.obj X ⟶ F.obj X)
+  | [] => 𝟙 _
+  | U :: l => U.app X ≫ probe X l
+
+theorem probe_natural {X Y : 𝒞} (T : X ⟶ Y) (l : List (F ⟶ F)) :
+    probe X l ≫ F.map T = F.map T ≫ probe Y l := by
+  induction l with
+  | nil => simp [probe]
+  | cons U l ih => rw [probe, probe, Category.assoc, ih, U.naturality_assoc]
+
+theorem swap_assoc {X Y : 𝒞} {T : X ⟶ Y} {Z : 𝒟} {g : F.obj Y ⟶ Z} (U : F ⟶ F) :
+    U.app X ≫ F.map T ≫ g = F.map T ≫ U.app Y ≫ g := by rw [← U.naturality_assoc]
+
+/-- **Every outside probe sees the body only.** What happens inside `X`, from the way `i` in to the
+way `p` out, is one process of `B`. Then the probe acts on `B` itself. -/
+theorem natural_history {X : 𝒞} {B B' : 𝒞} (i : B ⟶ X) (p : X ⟶ B') (l : List ((X ⟶ X) × (F ⟶ F))) :
+    F.map i ≫ naturalHistory l ≫ F.map p =
+      F.map (i ≫ ((l.map Prod.fst).foldr (fun T S => T ≫ S) (𝟙 X)) ≫ p) ≫ probe B' (l.map Prod.snd) := by
+  have e : ∀ l : List ((X ⟶ X) × (F ⟶ F)), naturalHistory l =
+      F.map ((l.map Prod.fst).foldr (fun T S => T ≫ S) (𝟙 X)) ≫ probe X (l.map Prod.snd) := by
+    intro l
+    induction l with
+    | nil => simp [naturalHistory, probe]
+    | cons a l ih =>
+      simp only [naturalHistory, ih, List.map_cons, List.foldr_cons, probe, F.map_comp, Category.assoc]
+      rw [swap_assoc]
+  rw [e, Category.assoc, probe_natural]
+  simp
+
+/-- **Conjugation inside is not seen from outside.** -/
+theorem conj_outside_blind {X : 𝒞} (u : X ≅ X) (U : F ⟶ F) :
+    F.map u.hom ≫ U.app X ≫ F.map u.inv = U.app X := by
+  rw [← U.naturality, ← F.map_comp_assoc]; simp
+
+end Natural
+
+omit [BraidedCategory C] in
+/-- **Conjugation on other strands does not touch the body.** -/
+theorem conj_beside {M X : C} (u : M ≅ M) (T : X ⟶ X) :
+    u.hom ▷ X ≫ M ◁ T ≫ u.inv ▷ X = M ◁ T := by
+  rw [whisker_exchange, ← comp_whiskerRight_assoc]; simp
+
+/-- The first crossing on three equal strands. -/
+def cross₀ (X : C) : X ⊗ (X ⊗ X) ≅ X ⊗ (X ⊗ X) :=
+  (α_ X X X).symm ≪≫ whiskerRightIso (β_ X X) X ≪≫ α_ X X X
+
+/-- The second crossing. -/
+def cross₁ (X : C) : X ⊗ (X ⊗ X) ≅ X ⊗ (X ⊗ X) := whiskerLeftIso X (β_ X X)
+
+/-- `T` on each of three strands. -/
+abbrev thrice {X Y : C} (T : X ⟶ Y) : X ⊗ (X ⊗ X) ⟶ Y ⊗ (Y ⊗ Y) := T ⊗ₘ (T ⊗ₘ T)
+
+theorem cross₀_natural {X Y : C} (T : X ⟶ Y) :
+    (cross₀ X).hom ≫ thrice T = thrice T ≫ (cross₀ Y).hom := by
+  simp only [cross₀, thrice, Iso.trans_hom, Iso.symm_hom, whiskerRightIso_hom, Category.assoc]
+  rw [← associator_naturality]
+  have h : (β_ X X).hom ▷ X ≫ ((T ⊗ₘ T) ⊗ₘ T) = ((T ⊗ₘ T) ⊗ₘ T) ≫ (β_ Y Y).hom ▷ Y := by
+    simp only [← tensorHom_id, tensorHom_comp_tensorHom, braiding_naturality, Category.id_comp,
+      Category.comp_id]
+  rw [reassoc_of% h, ← reassoc_of% (associator_inv_naturality T T T)]
+
+theorem cross₁_natural {X Y : C} (T : X ⟶ Y) :
+    (cross₁ X).hom ≫ thrice T = thrice T ≫ (cross₁ Y).hom := by
+  simp only [cross₁, thrice, whiskerLeftIso_hom, ← id_tensorHom, tensorHom_comp_tensorHom,
+    braiding_naturality, Category.id_comp, Category.comp_id]
+
+theorem cross₁_inv_natural {X Y : C} (T : X ⟶ Y) :
+    (cross₁ X).inv ≫ thrice T = thrice T ≫ (cross₁ Y).inv := by
+  rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, cross₁_natural]
+
 variable [Preadditive C] [MonoidalPreadditive C]
 variable {R : Type w} [CommRing R] [Linear R C] [MonoidalLinear R C]
 
@@ -116,6 +207,48 @@ theorem charge_from_outside (M : C) {X : C} {a : R} (h : doubleBraiding M X = a 
     | succ n ih => rw [turns, ih, h, pow_succ]; simp [smul_smul]
   rw [history_eq, e]
   simp
+
+section Photon
+
+/-- The four-term element on three copies of `X`. Words are read in the order in which they act. -/
+def photon (φ₀ φ₁ φ₂ : R) (X : C) : X ⊗ (X ⊗ X) ⟶ X ⊗ (X ⊗ X) :=
+  𝟙 _ + φ₀ • (cross₀ X).hom + φ₁ • (cross₁ X).hom + φ₂ • ((cross₀ X).hom ≫ (cross₁ X).inv)
+
+omit [MonoidalPreadditive C] [MonoidalLinear R C] in
+/-- **It commutes with every process that happens alike on the three strands.** -/
+theorem photon_natural (φ₀ φ₁ φ₂ : R) {X Y : C} (T : X ⟶ Y) :
+    photon φ₀ φ₁ φ₂ X ≫ thrice T = thrice T ≫ photon φ₀ φ₁ φ₂ Y := by
+  have h : ((cross₀ X).hom ≫ (cross₁ X).inv) ≫ thrice T =
+      thrice T ≫ (cross₀ Y).hom ≫ (cross₁ Y).inv := by
+    rw [Category.assoc, cross₁_inv_natural, ← Category.assoc, cross₀_natural, Category.assoc]
+  simp only [photon, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul,
+    Category.id_comp, Category.comp_id, cross₀_natural, cross₁_natural, h]
+
+/-- **On three bodies it sees each body as one strand.** The insides `T₁`, `T₂`, `T₃` come to the
+numbers `c₁`, `c₂`, `c₃`. -/
+theorem photon_on_bodies (φ₀ φ₁ φ₂ : R) {X B : C} (i : B ⟶ X) (p : X ⟶ B) (T₁ T₂ T₃ : X ⟶ X)
+    {c₁ c₂ c₃ : R} (h₁ : i ≫ T₁ ≫ p = c₁ • 𝟙 B) (h₂ : i ≫ T₂ ≫ p = c₂ • 𝟙 B)
+    (h₃ : i ≫ T₃ ≫ p = c₃ • 𝟙 B) :
+    thrice i ≫ photon φ₀ φ₁ φ₂ X ≫ (T₁ ⊗ₘ (T₂ ⊗ₘ T₃)) ≫ thrice p =
+      (c₁ * c₂ * c₃) • photon φ₀ φ₁ φ₂ B := by
+  rw [← reassoc_of% (photon_natural φ₀ φ₁ φ₂ i)]
+  have e : thrice i ≫ (T₁ ⊗ₘ (T₂ ⊗ₘ T₃)) ≫ thrice p = (c₁ * c₂ * c₃) • 𝟙 _ := by
+    simp only [thrice, tensorHom_comp_tensorHom, h₁, h₂, h₃]
+    simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
+      id_whiskerRight, whiskerLeft_id, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
+      smul_smul]
+    congr 1; ring
+  rw [e]
+  simp
+
+end Photon
+
+/-- **The number of an inner process depends on how the body is inserted.** For a crossing `s` with
+`(s - a) (s - b) = 0`, the two ways in `s - b` and `s - a` give the numbers `a` and `b`. -/
+theorem choice_of_insertion {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {s : A} {a b : R}
+    (h : s * s = (a + b) • s - (a * b) • (1 : A)) :
+    s * (s - b • (1 : A)) = a • (s - b • (1 : A)) ∧ s * (s - a • (1 : A)) = b • (s - a • (1 : A)) := by
+  constructor <;> simp only [mul_sub, h, mul_smul_comm, mul_one] <;> module
 
 /-- **Two charges inside one body.** If the inside gives the weight `x` to the charge `a` and `y` to
 `b`, the weights drop out for all `x`, `y` exactly when both charges are the same. -/
