@@ -1,7 +1,7 @@
 {
   "computation": "brunnian-triple-exhaustion",
   "scriptFile": "probes/brunnian_triple_exhaustion_probe.py",
-  "computedAt": "2026-09-07T10:11:39.452175+00:00",
+  "computedAt": "2027-01-01T00:48:39.503185+00:00",
   "contentBlock": "qou-brng",
   "description": "The A=3 count-channel carrier space collapses to a single integer M = m1+m2+m3, and is exhausted: b3/b2 = M - 3 is a non-negative integer while the measured ratio is 950815/1483044, strictly between 0 and 1. Every carrier misses by at least 532229/1483044 (55.98%), attained at M=4, and the gap grows monotonically beyond -- so the exclusion is complete over every crossing number. This closes the 'search the 20 triples' step by proving there is nothing to search.",
   "measured_b3_over_b2": "950815/1483044",
@@ -114,9 +114,9 @@
     "probes/enumerator-selection-criterion-audit.witness.json"
   ],
   "source": "AME2020 total nuclear binding energies; integer crossing counts",
-  "scriptHash": "ffdfce1c88ef",
-  "scriptCommitSha": "39253e6c27dec14718e31369140caf5cabc993d0",
-  "commitSha": "7de9832e84479c812c246253d7eb05c164b0a0a1",
+  "scriptHash": "abf88b208173",
+  "scriptCommitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
+  "commitSha": "97cdb20ef608cc5f35b016b9ff63f683adfe3a33",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "independent",

@@ -1,0 +1,335 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:36:42.256197+00:00",
+  "commitSha": "0f2fd82ac604a5957a51a72f87957cb8269ae5e0",
+  "assertions": [
+    {
+      "name": "sympy_all_six_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 6 Stage-T2 ring identities in GenericChannelSpaceDimensionAndN18PullbackBridge.lean"
+    },
+    {
+      "name": "channel_addition_step_recursions_d1_to_d5_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact step recursions D->D+1, N->N+1, Z->Z+2, F->2F+2 verified across d = 1..5"
+    },
+    {
+      "name": "five_fold_physical_selection_unique_d3_N5_bring",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique integer spatial dimension passing photon=graviton, propagating graviton, ambient knotting, non-abelian SO(d), and Ehrenfest stability is d = 3 (N = 5)"
+    },
+    {
+      "name": "n18_classical_vs_quantum_trace_gap_and_hook_weights_exact",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Cleared 2(q^2+q^{-2}) - [2]_q^2 = h^2 > 0 and hook weights w0 + w1 = 1 certified at q0"
+    },
+    {
+      "name": "n18_d_channel_fock_and_green_extensivity_d1_to_d5_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact N18 log-Fock extensivity, HY product decay additivity, and 12-cleared quartic dispersion across d = 1..5"
+    },
+    {
+      "name": "dual_engine_flint160_vs_mpmath150_parity_sub_1e140",
+      "computed": "2.63542e-149",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "Independent FLINT arb (160 dps) vs mpmath (150 dps) across 43 quantities (worst=N18_trace_gap)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 93,
+  "computation": "generic-channel-space-dimension-and-n18-pullback",
+  "scriptFile": "generic_channel_space_dimension_and_n18_pullback_probe.py",
+  "scriptHash": "fb4347188ed5",
+  "scriptCommitSha": "0f2fd82ac604a5957a51a72f87957cb8269ae5e0",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 120,
+    "guard_digits": 40,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_channel_space_dimension_and_n18_pullback_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_channel_space_dimension_and_n18_pullback_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/Foundations/GenericChannelSpaceDimensionAndN18PullbackBridge.lean",
+  "user_question_80_answer": {
+    "question": "For other QOUs, not SM, is Bring's still the correct surface, or do we start with one space coordinate and then add channels for other coordinates?",
+    "answer": "Space is constructed incrementally channel-by-channel (d = 1 -> 2 -> 3 -> 4 -> 5 spatial coordinates + 1 Reeb clock = D = d+1 spacetime, N = d+2 permutohedral A_{d+1}^* coordinates). Bring's curve (N = 5, g = 4) is NOT universal for generic d != 3 QOUs; it is uniquely the d = 3 slice locked by five independent algebraic/physical obstructions (photon=graviton helicity equality, propagating gravitons, ambient 1-loop knotting, non-abelian SO(d) spin, and Ehrenfest-Kepler stability)."
+  },
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_derived_for_all_d": [
+      "Incremental channel-addition recursions D->D+1, N->N+1, Z(A_{d+1}^*)->Z+2, F->2F+2 and exact Bring lock N=5 <-> d=3",
+      "Five-fold algebraic uniqueness of d=3 (photon=graviton helicities, propagating gravitons, ambient knotting, non-abelian SO(d), Ehrenfest stability)",
+      "Generic d-channel N18 exclusion-Fock product factorization and additive log-cost extensivity for ALL d >= 1",
+      "Exact N18 classical-vs-quantum normalised trace gap 2(q^2+q^{-2}) - [2]_q^2 = h^2 > 0 for every chiral QOU",
+      "Dimension-independent lift of the N18 (2,1) mixed-cable recoupling defect -(delta^2 - 2)(a0 - a1)(b0 - b1) * Z_other",
+      "Isotropic d-channel causal-cone speed c, exact O(a^2 k^4) lattice dispersion defect, and Helmholtz-Yukawa product decay additivity"
+    ],
+    "tier2_quarantined_irreducible_premises": [
+      "N18SlotLogDetAndClassicalTracePremise: choosing classical undeformed adjoint trace [2]_q/2 & log-det cost over slot levels vs quantum trace (q^2+q^{-2})/[2]_q (exact gap +1.0808% at q0)",
+      "GenericDChannelContinuumLimitPremise: continuum refinement limit a -> 0 removing the O(a^2 k^4) lattice dispersion defect across d channels"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "photon_graviton_helicity_equality_poly": "0",
+    "ehrenfest_kepler_stiffness_identity": "0",
+    "n18_classical_vs_quantum_trace_gap": "0",
+    "n18_multichannel_hook_defect_lift": "0",
+    "helmholtz_yukawa_bulk_gap_factorization": "0",
+    "d_channel_quartic_dispersion_defect": "0"
+  },
+  "pillar1_incremental_channel_ladder_d1_to_d5": {
+    "step_recursions_verified": true,
+    "dimensions_passing_all_five_physical_locks": [
+      3
+    ],
+    "channel_table": {
+      "d1_D2_N3": {
+        "d_space": 1,
+        "D_spacetime": 2,
+        "N_permutohedral_coords": 3,
+        "A_dplus1_star_coordination": 6,
+        "permutohedral_facets": 6,
+        "photon_polarizations": 0,
+        "graviton_polarizations": 0,
+        "so_d_lie_dim": 0,
+        "ehrenfest_stiffness_factor_4_minus_d": 3,
+        "kepler_attraction_factor_d_minus_2": -1,
+        "is_bring_N5_slice": false,
+        "photon_equals_graviton_helicities": false,
+        "has_propagating_graviton": false,
+        "supports_ambient_1loop_knots": false,
+        "has_nonabelian_so_d_spin": false,
+        "ehrenfest_kepler_stable": false
+      },
+      "d2_D3_N4": {
+        "d_space": 2,
+        "D_spacetime": 3,
+        "N_permutohedral_coords": 4,
+        "A_dplus1_star_coordination": 8,
+        "permutohedral_facets": 14,
+        "photon_polarizations": 1,
+        "graviton_polarizations": 0,
+        "so_d_lie_dim": 1,
+        "ehrenfest_stiffness_factor_4_minus_d": 2,
+        "kepler_attraction_factor_d_minus_2": 0,
+        "is_bring_N5_slice": false,
+        "photon_equals_graviton_helicities": false,
+        "has_propagating_graviton": false,
+        "supports_ambient_1loop_knots": false,
+        "has_nonabelian_so_d_spin": false,
+        "ehrenfest_kepler_stable": false
+      },
+      "d3_D4_N5": {
+        "d_space": 3,
+        "D_spacetime": 4,
+        "N_permutohedral_coords": 5,
+        "A_dplus1_star_coordination": 10,
+        "permutohedral_facets": 30,
+        "photon_polarizations": 2,
+        "graviton_polarizations": 2,
+        "so_d_lie_dim": 3,
+        "ehrenfest_stiffness_factor_4_minus_d": 1,
+        "kepler_attraction_factor_d_minus_2": 1,
+        "is_bring_N5_slice": true,
+        "photon_equals_graviton_helicities": true,
+        "has_propagating_graviton": true,
+        "supports_ambient_1loop_knots": true,
+        "has_nonabelian_so_d_spin": true,
+        "ehrenfest_kepler_stable": true
+      },
+      "d4_D5_N6": {
+        "d_space": 4,
+        "D_spacetime": 5,
+        "N_permutohedral_coords": 6,
+        "A_dplus1_star_coordination": 12,
+        "permutohedral_facets": 62,
+        "photon_polarizations": 3,
+        "graviton_polarizations": 5,
+        "so_d_lie_dim": 6,
+        "ehrenfest_stiffness_factor_4_minus_d": 0,
+        "kepler_attraction_factor_d_minus_2": 2,
+        "is_bring_N5_slice": false,
+        "photon_equals_graviton_helicities": false,
+        "has_propagating_graviton": true,
+        "supports_ambient_1loop_knots": false,
+        "has_nonabelian_so_d_spin": true,
+        "ehrenfest_kepler_stable": false
+      },
+      "d5_D6_N7": {
+        "d_space": 5,
+        "D_spacetime": 6,
+        "N_permutohedral_coords": 7,
+        "A_dplus1_star_coordination": 14,
+        "permutohedral_facets": 126,
+        "photon_polarizations": 4,
+        "graviton_polarizations": 9,
+        "so_d_lie_dim": 10,
+        "ehrenfest_stiffness_factor_4_minus_d": -1,
+        "kepler_attraction_factor_d_minus_2": 3,
+        "is_bring_N5_slice": false,
+        "photon_equals_graviton_helicities": false,
+        "has_propagating_graviton": true,
+        "supports_ambient_1loop_knots": false,
+        "has_nonabelian_so_d_spin": true,
+        "ehrenfest_kepler_stable": false
+      }
+    }
+  },
+  "pillar2_n18_generic_d_channel_pullback_at_q0": {
+    "delta_q2_120dps": "2.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755104167080600135261939172282947355",
+    "h_q_minus_qi_120dps": "0.209060298795639315430846213129674943859757495263024555381696054458975898918249902366725472696543215956885906644358150094",
+    "N18_classical_normalised_trace_mean_120dps": "1.00544843335356114987624598904593140794462037424206645838196621295231101411535806995377552083540300067630969586141473678",
+    "N18_quantum_normalised_trace_mean_120dps": "1.01631577549729118776081351476212355219285928782710496406687731574940639765132527332957754738659372973960266569257998040",
+    "N18_quantum_minus_classical_gap_120dps": "0.0108673421437300378845675257161921442482389135850385056849111027970953835359672033758020265511907290632929698311652436198",
+    "N18_quantum_minus_classical_rel_pct": "1.08084530079",
+    "N18_cleared_trace_gap_residual": "0e-159",
+    "N18_hook_weight_w0_120dps": "0.247297886748034598406220648379763862169824401125095318673971842897675203009518793468374550593461421955637039413360711531",
+    "N18_hook_weight_w1_120dps": "0.752702113251965401593779351620236137830175598874904681326028157102324796990481206531625449406538578044362960586639288469",
+    "N18_hook_generator_defect_120dps": "-8.26414748385942023436245258867128976100066226293665678282918261929509608582914412177830554845277354801129499526481330071",
+    "bulk_quantum_pressure_gap_Q0_120dps": "0.0108968667071222997524919780918628158892407484841329167639324259046220282307161399075510416708060013526193917228294735549",
+    "inverse_correlation_length_ln_q0_120dps": "0.104340720319519512315906279973072397053744280828984303250862258952001297575835345406122081608749648785765495709551786157",
+    "HY_lattice_over_continuum_disp_ratio_120dps": "1.00090757813058836198596409793119699630504608435184603378340034443182730202582941661725541954107382403899521506474695748",
+    "max_fock_extensivity_residual_d1_to_d5": "0",
+    "max_HY_green_extensivity_residual_d1_to_d5": "0",
+    "per_dimension_d1_to_d5": {
+      "d1_N3": {
+        "Z_single_channel_120dps": "8.94321522584620399764790146434227926492936127568799503379684647034747261135679383265366086571584679680269509011324820395",
+        "Z_d_channel_product_120dps": "8.94321522584620399764790146434227926492936127568799503379684647034747261135679383265366086571584679680269509011324820395",
+        "log_Z_d_channel_ext_120dps": "2.19089516947791968717058553884509881987167015202190201645690860505701974860477534896865256788356697970971130815876691004",
+        "w_cont_sq_at_ka_0p1": "0.01000000000000000",
+        "w_lat_exact_sq_at_ka_0p1": "0.009991669443948468",
+        "w_lat_quartic_sq_at_ka_0p1": "0.009991666666666667",
+        "rel_lattice_dispersion_defect_at_ka_0p1": "0.000833055605153",
+        "HY_green_prod_site_1_to_d_120dps": "0.900918283955741492160822882481093936014741626610554180691118185722823064656233118770412784487131392697866742539235661731"
+      },
+      "d2_N4": {
+        "Z_single_channel_120dps": "6.34787037355023972515847933075546635372909586484199978018545911051749161591057702350862854478667525277149864580716768027",
+        "Z_d_channel_product_120dps": "56.7703709764325344990860183348755557155792287408897852546183714221668487521071222377773686266410583797912056454707577569",
+        "log_Z_d_channel_ext_120dps": "4.03901455188794444057573347375021276923872702161627557773822305659074788038332489479293938470095842994504172025314336365",
+        "w_cont_sq_at_ka_0p1": "0.02000000000000000",
+        "w_lat_exact_sq_at_ka_0p1": "0.01998333888789694",
+        "w_lat_quartic_sq_at_ka_0p1": "0.01998333333333333",
+        "rel_lattice_dispersion_defect_at_ka_0p1": "0.000833055605153",
+        "HY_green_prod_site_1_to_d_120dps": "0.731233707549433674041352781095106426763989809329482224065059965750152598991319778783623456513079005637302433106979379801"
+      },
+      "d3_N5": {
+        "Z_single_channel_120dps": "4.71487041609138251329328035697559810640532726638763091160888530695162582531464403447408543081232996222583405655754354461",
+        "Z_d_channel_product_120dps": "267.664942627314609310058350329429282995958979423731229897020661020385268756206833591932403330205450530789293247771027845",
+        "log_Z_d_channel_ext_120dps": "5.58973598426406538914027784057287151465188311799587721666646445233217406536082766380159473031889377792071723647040234022",
+        "w_cont_sq_at_ka_0p1": "0.03000000000000000",
+        "w_lat_exact_sq_at_ka_0p1": "0.02997500833184540",
+        "w_lat_quartic_sq_at_ka_0p1": "0.02997500000000000",
+        "rel_lattice_dispersion_defect_at_ka_0p1": "0.000833055605153",
+        "HY_green_prod_site_1_to_d_120dps": "0.534702735056490693741653493000447880900426752232642437348683456591750293202543621686720718223306934345433710324895554895"
+      },
+      "d4_N6": {
+        "Z_single_channel_120dps": "3.65081637439231209943453427581069352980493672278200323736063601481109794419406623289302174574765565979626850977310146204",
+        "Z_d_channel_product_120dps": "977.195555394578950905719829394373639763970571001682298836983350778352768606704177817001469657396854377706262233208982109",
+        "log_Z_d_channel_ext_120dps": "6.88468679106642535982457244535882750653932347054465945164965578910654356804014101413895409874135084658535697677946411941",
+        "w_cont_sq_at_ka_0p1": "0.04000000000000000",
+        "w_lat_exact_sq_at_ka_0p1": "0.03996667777579387",
+        "w_lat_quartic_sq_at_ka_0p1": "0.03996666666666667",
+        "rel_lattice_dispersion_defect_at_ka_0p1": "0.000833055605153",
+        "HY_green_prod_site_1_to_d_120dps": "0.352252439342567882348926820513303597408754696214055178199635213362729403592179629505938803955920571038542132819468351693"
+      },
+      "d5_N7": {
+        "Z_single_channel_120dps": "2.93511507470623792551327126520589539173382164957616951672380554709700553256119776741526369264649104348527119686906080468",
+        "Z_d_channel_product_120dps": "2868.18140557456325854914061768341997775458023042511745318528178545498522307144845575662495443832880374089964462545321577",
+        "log_Z_d_channel_ext_120dps": "7.96143345131424919114437672329545668093358620869906393446600226489523793491500892528210394660851561152994178895375415938",
+        "w_cont_sq_at_ka_0p1": "0.05000000000000000",
+        "w_lat_exact_sq_at_ka_0p1": "0.04995834721974234",
+        "w_lat_quartic_sq_at_ka_0p1": "0.04995833333333333",
+        "rel_lattice_dispersion_defect_at_ka_0p1": "0.000833055605153",
+        "HY_green_prod_site_1_to_d_120dps": "0.209064846502820594807266912401664459968639942449179213669363715331817773289965631750524964169587064485176262768185888094"
+      }
+    }
+  },
+  "dual_engine_cross_check_160_150_dps": {
+    "engine_1": "python-flint arb (160 dps)",
+    "engine_2": "mpmath (150 dps, scoped with mp.workdps)",
+    "quantities_checked": 43,
+    "max_relative_difference": "2.63542e-149",
+    "worst_quantity": "N18_trace_gap",
+    "per_quantity_relative_differences": {
+      "q0_proton": "1.23851e-150",
+      "delta_q2": "4.55757e-151",
+      "h_q_minus_qi": "2.37456e-150",
+      "N18_mean_classical": "4.55757e-150",
+      "N18_mean_quantum": "1.20236e-150",
+      "N18_trace_gap": "2.63542e-149",
+      "N18_trace_gap_exact_h2_over_2delta": "7.68665e-151",
+      "N18_hook_weight_w0": "9.26495e-151",
+      "N18_hook_weight_w1": "3.04397e-151",
+      "N18_hook_generator_defect": "2.95729e-151",
+      "Q_bulk_quantum_pressure_gap": "1.27034e-149",
+      "ln_q0_inverse_corr_length": "2.37888e-150",
+      "HY_lattice_vs_continuum_disp_ratio": "1.58713e-149",
+      "d1_Fock_Z_prod": "4.09911e-151",
+      "d1_Fock_logZ_ext": "5.57751e-151",
+      "d1_disp_w_cont_sq": "1.19333e-151",
+      "d1_disp_w_lat_sq": "5.97165e-151",
+      "d1_disp_w_lat_quartic_sq": "3.58299e-151",
+      "d1_HY_green_prod": "8.47728e-152",
+      "d2_Fock_Z_prod": "2.15249e-150",
+      "d2_Fock_logZ_ext": "9.07628e-151",
+      "d2_disp_w_cont_sq": "1.19333e-151",
+      "d2_disp_w_lat_sq": "5.97165e-151",
+      "d2_disp_w_lat_quartic_sq": "1.55263e-150",
+      "d2_HY_green_prod": "4.17778e-151",
+      "d3_Fock_Z_prod": "2.33744e-150",
+      "d3_Fock_logZ_ext": "1.20236e-150",
+      "d3_disp_w_cont_sq": "7.95556e-152",
+      "d3_disp_w_lat_sq": "5.57354e-151",
+      "d3_disp_w_lat_quartic_sq": "7.9622e-152",
+      "d3_HY_green_prod": "8.57e-151",
+      "d4_Fock_Z_prod": "3.04119e-150",
+      "d4_Fock_logZ_ext": "1.77492e-151",
+      "d4_disp_w_cont_sq": "1.19333e-151",
+      "d4_disp_w_lat_sq": "5.97165e-151",
+      "d4_disp_w_lat_quartic_sq": "9.55464e-151",
+      "d4_HY_green_prod": "1.08407e-151",
+      "d5_Fock_Z_prod": "4.3627e-150",
+      "d5_Fock_logZ_ext": "3.06973e-151",
+      "d5_disp_w_cont_sq": "9.54668e-152",
+      "d5_disp_w_lat_sq": "5.73278e-151",
+      "d5_disp_w_lat_quartic_sq": "5.73278e-151",
+      "d5_HY_green_prod": "4.56637e-151"
+    }
+  }
+}

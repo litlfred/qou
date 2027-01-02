@@ -10,18 +10,30 @@
     "sections": 40,
     "arxiv": "1507.03238v3"
   },
-  "type": "article",
-  "title": "TRIANGULATION INDEPENDENT PTOLEMY VARIETIES",
+  "type": "article-journal",
+  "title": "Triangulation independent Ptolemy varieties",
   "author": [
     {
-      "family": "GOERNER",
-      "given": "MATTHIAS"
+      "family": "Goerner",
+      "given": "Matthias"
     },
     {
-      "family": "ZICKERT",
-      "given": "CHRISTIAN K."
+      "family": "Zickert",
+      "given": "Christian K."
     }
   ],
   "URL": "https://arxiv.org/abs/1507.03238",
-  "note": "PDF library/arxiv-1507.03238v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-1507.03238v3/ — registered from library intake; journal reference Math. Z. 289 (2018) 663-693, verified 2026-12-29 against the arXiv record and the DOI record.",
+  "container-title": "Mathematische Zeitschrift",
+  "volume": "289",
+  "issue": "1-2",
+  "page": "663-693",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00209-017-1970-4"
 }

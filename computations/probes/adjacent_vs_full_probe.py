@@ -33,9 +33,22 @@ regularization variants:
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+def _comb(n, k):
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = (r * (n - k + i)) // i
+    return r
+
+
 import argparse
 import json
-import math
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -307,7 +320,7 @@ def _sum_subsets_by_multiplicity(
         max_take = min(cnt, rem)
         min_take = max(0, rem - (rem_cap - cnt))
         for take in range(min_take, max_take + 1):
-            c_ways = math.comb(cnt, take)
+            c_ways = _comb(cnt, take)
             next_prod = prod_val * (val ** take) if take else prod_val
             _rec(idx + 1, rem - take, mult * c_ways, next_prod)
 
@@ -507,7 +520,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n  {'Atom':>6} {'A':>3} {'B_AME':>8}  " + "  ".join(f"{h:>9}" for h in headers))
     print("  " + "-" * 90)
     for r in all_results:
-        line = f"  {r['atom']:>6} {r['A']:>3} {float(mp.mpf(r['B_AME'])):>8.3f}  "
+        line = f"  {r['atom']:>6} {r['A']:>3} {_df(mp.mpf(r['B_AME'])):>8.3f}  "
         for k in keys:
             v_str = r.get(k)
             if v_str is None:
@@ -517,7 +530,7 @@ def main(argv: list[str] | None = None) -> int:
                 if not mp.isfinite(v_mp):
                     line += f"{'inf':>9}  "
                 else:
-                    line += f"{float(v_mp):>8.3f}%  "
+                    line += f"{_df(v_mp):>8.3f}%  "
         print(line)
 
     print("\n|Δm/m|% mean by variant (finite entries only):")
@@ -527,9 +540,9 @@ def main(argv: list[str] | None = None) -> int:
         if vals:
             mean_val = mp.fsum(vals) / mp.mpf(len(vals))
             print(
-                f"  {hdr:>10}: min={float(min(vals)):.3f}% "
-                f"max={float(max(vals)):.3f}% "
-                f"mean={float(mean_val):.3f}% "
+                f"  {hdr:>10}: min={_df(min(vals)):.3f}% "
+                f"max={_df(max(vals)):.3f}% "
+                f"mean={_df(mean_val):.3f}% "
                 f"(n={len(vals)}/{len(all_results)})"
             )
         else:

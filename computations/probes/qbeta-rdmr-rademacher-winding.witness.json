@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:01:26.374938+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2026-12-30T23:20:57.187315+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "map_and_formula_gate",
@@ -33,8 +33,8 @@
   "durationMs": 6,
   "computation": "qbeta-rdmr-rademacher-winding",
   "scriptFile": "qbeta_rdmr_rademacher_winding_probe.py",
-  "scriptHash": "be17982cf657",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "7e0c9c1b922d",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -100,5 +100,8 @@
     "method_note": "the gate earned its keep: the first run had sigma2^-1 bound to L^-1 rather than L (i.e. to sigma2), which sent sigma1 sigma2^-1 to ((0,1),(-1,1)) instead of RL and produced a spurious Phi = -2 for 4_1 that the RL-count and homogeneity cross-checks contradicted. A single-method computation would have reported that -2 as a signal.",
     "no_fit_note": "T4 theta values are A_omega-conditioned (circularity note); used for comparison only, never as a fit target",
     "verdict": "SCOPE-(a) REFUTATION of the naive Rademacher route. Both canonical words are (σ₁σ₂⁻¹)ⁿ — 4₁ at n=2, Borromean at n=3 — whose SL(2,ℤ) image is (RL)ⁿ. An RL-balanced word has Rademacher Φ = n − n = 0, confirmed three independent ways (Dedekind-sum formula, RL-word count, and homogeneity Φ(Aⁿ)=n·Φ(RL) with Φ(RL)=0). So Φ VANISHES for both knots: it predicts ϑ = 0 where the targets are 0.0589 and 0.2032, and it cannot even DISTINGUISH the two anchors, which is the minimum any word→ϑ map must do. The braid word does carry independent information (the binary precondition passed: the two anchors are two different words), but the Rademacher symbol is not the functional that extracts it — it is blind to the (RL)ⁿ family by construction. SCOPE: this refutes the symbol as the ϑ source, NOT the Ghys word→winding programme; a different quasimorphism (or the full linking datum rather than its Rademacher shadow) is not excluded. Nothing fitted; the T4 values were used for comparison only and are themselves A_ω-conditioned."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates lattice unit (sqrt(3)/2)*log(q_at(50)) and T4 comparison targets at canonical proton pin",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

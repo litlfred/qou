@@ -131,7 +131,7 @@ def main():
         if not passes:
             all_tiers_pass = False
         print(f"  {tier:>11d}  {producer_value_str[:40]:>40}  "
-              f"{float(delta):>22.3e}")
+              f"{mp.nstr(delta, 4):>22}")
         cross_check_results.append({
             "tier_dps": tier,
             "producer_value": producer_value_str,

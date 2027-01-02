@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-strand-volume-form",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:strand-volume-form",
+  "kind": "prose",
+  "title": "The volume form",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
+    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
+  ],
+  "text": "strand-volume-form.md",
+  "provenance": "authored"
+}

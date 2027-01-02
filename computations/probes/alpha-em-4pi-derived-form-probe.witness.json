@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:51:30.976407+00:00",
-  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:59:41.157979+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "all_candidates_evaluated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 9,
   "computation": "alpha-em-4pi-derived-form-probe",
   "scriptFile": "alpha_em_4pi_derived_form_probe.py",
-  "scriptHash": "2fa9662bb37e",
-  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "scriptHash": "1b838dce79bc",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

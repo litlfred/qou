@@ -1,5 +1,6 @@
 import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.GroupAlgebraQuantumUniverse
+import QOU.Core.UniverseFromStrands
 import Mathlib.CategoryTheory.Action.Monoidal
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
@@ -9,7 +10,7 @@ set_option autoImplicit false
 # A quantum observable universe with an invariant Haar integral
 
 For a commutative Noetherian ring `R` and a unit `q` of `R` with `q² ≠ 1`, `exists_qouModel` gives a
-quantum observable universe in the full sense of `QOU.Core.FunctorialModels.QOUModel`: the Hopf–Haar
+quantum observable universe with a chosen frame, `QOU.Core.FunctorialModels.QOUModel`: the Hopf–Haar
 object carries a two-sided invariant integral with value `1` at the unit.
 
 * The category is `Action (CartanCat R q) G`: finite free modules graded by weights, braided by
@@ -21,6 +22,10 @@ object carries a two-sided invariant integral with value `1` at the unit.
   a zero divisor in `R` (`fixed_eq_zero`).
 * The fundamental object is the doublet in weights `(±1, 0)`, with trivial action.
 
+Axiom N1 of the paper speaks of each fundamental strand, and this doublet fails it: `diag(1, -1)` keeps
+the weights and has loop value `0`.  So the model is the example of what N1 rules out.  The adjoint
+fields here state the former N1, on the aether.
+
 `GoodClass` records what is needed of the group and the class.  The reflections of the dihedral group
 of order `2p`, `p` an odd prime that is not a zero divisor in `R`, have it (`reflections`), and a
 Noetherian ring has such a prime (`exists_odd_prime`).
@@ -28,11 +33,11 @@ Noetherian ring has such a prime (`exists_odd_prime`).
 The matrix algebra `M₂(R)` of `QOU.QFaithfulWitness.unitQOU` cannot be used here: its trace is a
 Frobenius form, but not an invariant integral.
 
-LaTeX: `prop:quantum-observable-universe-exists`.
+LaTeX: `prop:weight-model`.
 
 ## References
 
-- [leitner2026] prop:quantum-observable-universe-exists
+- [leitner2026] prop:weight-model
 - [kassel1995] Quantum Groups (Springer GTM 155)
 -/
 
@@ -150,7 +155,31 @@ instance actionBalanced : MathlibExt.BalancedCategory (Action C Γ) where
     apply Action.Hom.ext
     exact MathlibExt.BalancedCategory.twist_tensor X.V Y.V
 
+/-- If a turn moves across every pairing of the underlying objects, it does so for objects with an action. -/
+theorem timeMoves_action (h : TimeMoves C) : TimeMoves (Action C Γ) := fun {X Y} e => Action.Hom.ext (by
+  have h1 := h (X := X.V) (Y := Y.V) e.hom
+  exact h1)
+
 end ActionTwist
+
+/-- **One turn moves across every pairing of weight-graded modules.** A pairing is zero on weights `a` and `b` unless
+`a + b = 0`, and then the turns of the two are the same power of `q`. -/
+theorem timeMoves_cartan {R : Type w} [CommRing R] (u : Rˣ) : TimeMoves (CartanCat R u) := fun {X Y} e => by
+  apply Hom.ext
+  change (twistRaw u X ⊗ₘ 𝟙 Y.V) ≫ e.hom = (𝟙 X.V ⊗ₘ twistRaw u Y) ≫ e.hom
+  apply eq_of_pair_proj; intro a _ b _
+  have h0 : a + b ≠ 0 → (X.wtProj a ⊗ₘ Y.wtProj b) ≫ e.hom = 0 := fun hab => by
+    have h1 : X.wtProj a ⊗ₘ Y.wtProj b = (X.wtProj a ⊗ₘ Y.wtProj b) ≫ (X ⊗ Y).wtProj (a + b) := by
+      rw [proj_pair_comp_tensorProj, if_pos rfl]
+    have h2 : (X ⊗ Y).wtProj (a + b) ≫ e.hom = 0 := by
+      rw [e.comm (a + b), isWtZero_unit (a + b), if_neg hab, Limits.comp_zero]
+    rw [h1, Category.assoc, h2, Limits.comp_zero]
+  rw [← Category.assoc, ← Category.assoc, tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, Category.comp_id,
+    Category.comp_id, twistRaw_on_proj, twistRaw_on_proj, tensorHom_smul_left, tensorHom_smul_right,
+    Linear.smul_comp, Linear.smul_comp]
+  by_cases hab : a + b = 0
+  · rw [eq_neg_of_add_eq_zero_left hab, show quadForm (-b) = quadForm b by simp [quadForm, lorentzForm]]
+  · rw [h0 hab, smul_zero, smul_zero]
 
 /-! ### Kernels of maps between permutation modules -/
 
@@ -1079,6 +1108,21 @@ theorem exists_qouModel (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ)
   haveI : Fact (1 < p) := ⟨hp.one_lt⟩
   let c : GoodClass R (DihedralGroup p) := reflections p hodd hR
   exact ⟨qouModel q c hq, rfl, ⟨truncation q c hq⟩, fun α _ _ => ⟨causal q c hq α 0⟩⟩
+
+/-- **The finite model.** The model of `exists_qouModel`, with one more property: one turn moves across every pairing of its
+category, so an antiparticle keeps the time of its particle. -/
+theorem exists_qouModel_timeMoves (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ)
+    (hq : (q : R) ^ 2 ≠ 1) :
+    ∃ M : QOUModel.{w + 1, w, w + 1, w, w} R, M.twistScalar = (q : R) ∧ TimeMoves M.base.C ∧
+      Nonempty (PeterWeylFrobeniusTruncation M.transcribedHopfHaar) ∧
+      ∀ (α : Type) [DistribLattice α] [OrderBot α],
+        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M.toQUModel α) := by
+  obtain ⟨p, hp, hodd, hR⟩ := exists_odd_prime R
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  haveI : Fact (1 < p) := ⟨hp.one_lt⟩
+  let c : GoodClass R (DihedralGroup p) := reflections p hodd hR
+  exact ⟨qouModel q c hq, rfl, timeMoves_action _ (timeMoves_cartan q), ⟨truncation q c hq⟩,
+    fun α _ _ => ⟨causal q c hq α 0⟩⟩
 
 end Extra
 

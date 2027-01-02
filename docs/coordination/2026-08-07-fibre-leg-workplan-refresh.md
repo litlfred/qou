@@ -113,4 +113,4 @@ whole document, title included, as an unverified lead.
 - [`2026-08-01-ksel2id-tropical-transport.md`](../audits/2026-08-01-ksel2id-tropical-transport.md)
 - [`2026-08-01-awzero-asymptotics.md`](../audits/2026-08-01-awzero-asymptotics.md)
 - [`2026-08-01-fvk-selection-framing.md`](../audits/2026-08-01-fvk-selection-framing.md)
-- Conjecture block: [`schwinger-measure-computational-time.md`](../../folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.md)
+- Conjecture block: [`schwinger-measure-computational-time.md`](../../folio/meqou-empirics/predicted-spectra/schwinger-measure-computational-time.md)

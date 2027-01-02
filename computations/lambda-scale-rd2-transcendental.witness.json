@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:43.663268+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 38,
+  "computedAt": "2027-01-01T22:54:16.140161+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+  "durationMs": 82,
   "computation": "lambda-scale-rd2-transcendental",
   "scriptFile": "lambda_scale_rd2_transcendental.py",
-  "scriptHash": "07190b2e23bc",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "710db303744b",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -105,5 +105,8 @@
         0.00019697300053618793
       ]
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates implied Sigma_geom h^2 coefficient for lambda_scale at proton-pinned Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

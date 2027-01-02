@@ -58,8 +58,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T14:11:30.651199+00:00",
+ "computedAt": "2027-01-01T23:23:43.474600+00:00",
  "scriptFile": "tjon_band_position_probe.py",
- "scriptHash": "0ec76af9d6fc",
- "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
+ "scriptHash": "d0f547555f08",
+ "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a"
 }

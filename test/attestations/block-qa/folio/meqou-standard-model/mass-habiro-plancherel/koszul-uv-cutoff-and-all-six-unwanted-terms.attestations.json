@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/koszul-uv-cutoff-and-all-six-unwanted-terms",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/koszul-uv-cutoff-and-all-six-unwanted-terms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e8995f72259c",
+          "ts": "8b7047bf635c",
+          "lean": "3ca6c546eef7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k13-review-response",
+          "version": "v1"
+        },
+        "reviewed_tree": "6b15fa8b7678fbb4af61a3e969d84c856505617d",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Algebra.KoszulUVCutoffAndAllSixUnwantedTermsBridge.koszul_uv_cutoff_and_all_six_unwanted_terms_package: retitled strictly to alternating binomial and Cauchy q-product moment vanishing, syzygy multiplicity balance, and non-vanishing physical DOF supertrace counts; explicitly noted physical a_0 and a_2 remain open per the annex and removed the hypothesis-restating S-record conjuncts (e_3=-e_3 => e_3=0, assumed 6*xi_H=1, trivial 0<=T_spec^2) from both narrative and Lean package."
+      },
+      {
+        "field_hash": {
+          "md": "91708a7ab402",
+          "ts": "e7ea36493774",
+          "lean": "3ca6c546eef7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "88b7fc79c4341adc8b5f44ccfb784704ff6a763c",
+        "evidence": "PR #22366 Move-don-t-copy: repointed prop:graded-trace-residue-vanishing -> meqou-foundations:prop:graded-trace-additive-cutoff; Lean unchanged."
+      }
+    ]
+  }
+}

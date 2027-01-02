@@ -110,7 +110,7 @@ theorem exists_insertMax_of_cellOf_top (c : ℕ × ℕ) (hc : IsCornerCell μ c)
 
 Compression to the block is multiplicative on block-preserving matrices — the sum over `SYT μ`
 collapses to the block, and the block is exactly `insertMax`'s image.  With `genMat_insertMax` for
-the generators and `seminormalRep_heckeIncl_mem_blockSubalgebra` for the block-preservation, an
+the generators and `seminormalRepOf_heckeIncl_mem_blockSubalgebra` for the block-preservation, an
 adjoin-induction lifts the block equality to every element of `H_{m+1}(q)`.
 -/
 

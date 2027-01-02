@@ -173,13 +173,13 @@ def main() -> int:
     tau_re_err = abs(mp.re(tau_lead))
     tau_mod_err = abs(abs(tau_lead) - SQRT3)
     print(f"\n[0] longitude leading coeff τ = v(u)/u|_0 = {mp.nstr(tau_lead, 8)}")
-    print(f"    |Re τ| = {float(tau_re_err):.2e}  (→0, purely imaginary);"
-          f"  ||τ|−√3| = {float(tau_mod_err):.2e}  (ℚ(√−3) cusp modulus)")
+    print(f"    |Re τ| = {mp.nstr(tau_re_err, 3)}  (→0, purely imaginary);"
+          f"  ||τ|−√3| = {mp.nstr(tau_mod_err, 3)}  (ℚ(√−3) cusp modulus)")
     print(f"    S(muon)  = {mp.nstr(S_MUON,8)}   S(proton) = {mp.nstr(S_PROTON,8)}")
     sign_flip = S_MUON > 0 > S_PROTON
     assertions.append({
         "name": "tau_purely_imaginary_modulus_sqrt3",
-        "computed": mp.nstr(tau_re_err + tau_mod_err, 30), "expected": "0", "tolerance": _tol(1e-6),
+        "computed": mp.nstr(tau_re_err + tau_mod_err, 30), "expected": "0", "tolerance": "1e-06",
         "passed": bool(tau_re_err < mp.mpf("1e-6") and tau_mod_err < mp.mpf("1e-6")),
         "source": "closed-form longitude v(u)/u: Re→0, |τ|=√3 (±i√3 ℚ(√−3) cusp "
                   "modulus; sign is a log-branch convention)"})
@@ -204,20 +204,20 @@ def main() -> int:
         max_dev_lead = max(max_dev_lead, dev)
         if abs(phi - mp.pi / 4) < mp.mpf("1e-9"):
             diag_vanish = abs(iv_int)
-        print(f"    φ={float(phi):.4f}: Im𝔙_int={mp.nstr(iv_int,6):>12} "
+        print(f"    φ={mp.nstr(phi, 5)}: Im𝔙_int={mp.nstr(iv_int,6):>12} "
               f" κ(Re²−Im²)={mp.nstr(iv_lead,6):>12}  √3ReIm={mp.nstr(heuristic,6):>12}")
-    print(f"    max |Im𝔙_int − κ(Re²−Im²)| over the ray = {float(max_dev_lead):.2e}"
+    print(f"    max |Im𝔙_int − κ(Re²−Im²)| over the ray = {mp.nstr(max_dev_lead, 3)}"
           f"  (O(u⁴) even tail)")
-    print(f"    Im𝔙 at the diagonal φ=π/4 (Re u = Im u) = {float(diag_vanish):.2e}"
+    print(f"    Im𝔙 at the diagonal φ=π/4 (Re u = Im u) = {mp.nstr(diag_vanish, 3)}"
           f"  → vanishes on the DIAGONAL, not the axis")
     assertions.append({
         "name": "leading_form_matches_integrated_to_O_u4",
-        "computed": mp.nstr(max_dev_lead, 30), "expected": "0", "tolerance": _tol(1e-3),
+        "computed": mp.nstr(max_dev_lead, 30), "expected": "0", "tolerance": "0.001",
         "passed": bool(max_dev_lead < mp.mpf("1e-3")),
         "source": "Im 𝔙₄₁ = κ(Re²u−Im²u), κ=√3/4 (integrated closed form, r=0.1)"})
     assertions.append({
         "name": "imV_vanishes_on_diagonal_not_axis",
-        "computed": mp.nstr(diag_vanish, 30), "expected": "0", "tolerance": _tol(1e-4),
+        "computed": mp.nstr(diag_vanish, 30), "expected": "0", "tolerance": "0.0001",
         "passed": bool(diag_vanish < mp.mpf("1e-4")),
         "source": "Im 𝔙₄₁(Re u = Im u) = 0 (harmonic quadratic form Re(u²))"})
 

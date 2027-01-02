@@ -1,9 +1,9 @@
 {
  "schema": "witness/v1",
- "computedAt": "2026-12-23T09:57:32.707596+00:00",
+ "computedAt": "2027-01-02T02:59:50.426584+00:00",
  "engine": "mpmath",
  "scriptFile": "rho_pp_kind_weight_does_not_close_b3_probe.py",
- "commitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
+ "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
  "q0Anchor": "proton",
  "q0AnchorReason": "seeded from Q_50_DIGIT_STR; the bond series are in eps = q - 1",
  "description": "Takes over qou-qqm4's unanswered target from #7097 and computes rho_pp INDEPENDENTLY from the corpus's derived kind-dependent bond factors, then compares. The answer is NO under all four identifications tried, and the PRINCIPLED one (log/additive, which the binding law B = E0*log(tr ratio) implies) misses worst at 55.9%. No carrier m in 1..6 closes it. The escape from BrunnianTripleExhaustion is real structurally and far too weak quantitatively. Nothing is fitted; the closest identification is reported as such and NOT adopted as the answer.",
@@ -110,5 +110,9 @@
   }
  ],
  "allPassed": true,
- "scriptHash": "6f97ae069def"
+ "scriptHash": "67331f3755d2",
+ "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

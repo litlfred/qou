@@ -74,7 +74,6 @@ def _ser(o):
 
 
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 

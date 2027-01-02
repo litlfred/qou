@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.QPartitionCombinatorics
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 
 /-!
 # QOU.MathlibExt.WenzlSchurElement
@@ -37,6 +38,7 @@ open QOU.MathlibExt.QPartitionCombinatorics
 /-! ## Content of a partition cell -/
 
 /-- Per-cell content `c(i, j) = j − i` for cell `(i, j)`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- The **content sum** `n(λ) = Σ_x c(x)` for partition `λ`.

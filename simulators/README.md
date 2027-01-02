@@ -9,6 +9,8 @@ Every value a simulator draws is computed, by the page or by an engine it
 loads. Nothing is fitted, and a page that uses a measured value says so in
 `empiricalInputs` (such a figure never supports a proof).
 
+> **Local build & verification (no AI tooling required):** To serve the simulators locally or build the full HTML site, WebAssembly engines, Lean 4 formalization, and PDFs from scratch, see **[`../docs/HOW-TO-BUILD.md`](../docs/HOW-TO-BUILD.md)** (web view: [`litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/)).
+
 ## The pieces
 
 | Piece | File | Runs in | What it is for |

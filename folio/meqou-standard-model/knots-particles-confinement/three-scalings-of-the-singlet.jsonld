@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-scalings-of-the-singlet",
+  "kind": "proposition",
+  "title": "Three scalings of the colour singlet",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-standard-model/blocks/rem-proton-normaliser-colour-closure"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-three-scalings-of-the-singlet"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "proton-mass",
+    "colour",
+    "hecke",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2SingletScale.singlet_scales",
+  "text": "three-scalings-of-the-singlet.md",
+  "provenance": "authored"
+}

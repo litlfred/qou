@@ -29,7 +29,13 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import time
 from datetime import datetime, timezone
-from math import factorial
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 
 from mpmath import mp, mpf, mpc, pi, exp, polylog, re, im, zeta, bernpoly
 from mpmath import fabs as mpabs
@@ -119,7 +125,7 @@ def main() -> None:
                 "closed_form_str": str(closed),
                 "direct_str": str(direct),
                 "residual_str": str(residual),
-                "residual_below_1e_45": float(residual) < 1e-45,
+                "residual_below_1e_45": bool(residual < mpf("1e-45")),
             })
             print(f"{n:>2} {K:>3}  {mp.nstr(closed, 8):>40s}  {mp.nstr(residual, 4):>13s}  ({parity} → {part})")
 
@@ -147,7 +153,7 @@ def main() -> None:
                 "predicted_str": str(predicted),
                 "direct_sum_str": str(direct),
                 "residual_str": str(residual),
-                "residual_below_1e_45": float(residual) < 1e-45,
+                "residual_below_1e_45": bool(residual < mpf("1e-45")),
             })
             print(f"{n:>2} {N:>3}  {mp.nstr(predicted, 8):>40s}  {mp.nstr(residual, 4):>13s}  ({parity})")
 
@@ -155,7 +161,7 @@ def main() -> None:
     print(f"Max Tate-rationality residual: {max_tate_residual}")
     print(f"Max orbit-sum residual: {max_orbit_residual}")
     print(f"Both below 1e-45: "
-          f"{float(max_tate_residual) < 1e-45 and float(max_orbit_residual) < 1e-45}")
+          f"{bool(max_tate_residual < mpf('1e-45') and max_orbit_residual < mpf('1e-45'))}")
 
     witness = {
         "computation": "jonquiere-cyclotomic-general",
@@ -183,7 +189,7 @@ def main() -> None:
             ),
             "rows": tate_rows,
             "max_residual_str": str(max_tate_residual),
-            "all_below_1e_45": float(max_tate_residual) < 1e-45,
+            "all_below_1e_45": bool(max_tate_residual < mpf("1e-45")),
         },
         "theorem_f_orbit_sum": {
             "claim": (
@@ -192,7 +198,7 @@ def main() -> None:
             ),
             "rows": orbit_rows,
             "max_residual_str": str(max_orbit_residual),
-            "all_below_1e_45": float(max_orbit_residual) < 1e-45,
+            "all_below_1e_45": bool(max_orbit_residual < mpf("1e-45")),
         },
     }
     builder = WitnessBuilder.wrap_legacy(
@@ -226,7 +232,10 @@ def main() -> None:
             f"else 0]| over n in {DEPTHS}, N in {KS}"
         ),
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Jonquiere polylogarithm Bernoulli-polynomial inversion and Clausen orbit-sum identities; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

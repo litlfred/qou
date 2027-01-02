@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:44:06.743381+00:00",
-  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:42:16.591752+00:00",
+  "commitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "assertions": [
     {
       "name": "intra_pn_difference_is_bar_odd_exact_h",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 18,
   "computation": "he3-tritium-cosh-asymmetry-diagnosis",
   "scriptFile": "he3_tritium_cosh_asymmetry_diagnosis.py",
-  "scriptHash": "11bb9a71f892",
-  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "scriptHash": "19fb7e8c31b9",
+  "scriptCommitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -36,12 +36,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

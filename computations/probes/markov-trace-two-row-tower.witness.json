@@ -576,9 +576,9 @@
   }
  ],
  "scriptFile": "markov_trace_two_row_tower_probe.py",
- "scriptHash": "286d1ccef7e8",
- "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
- "commitSha": "5a3f6bce04c70d1e63de6037c7acf77a6e6a37c3",
+ "scriptHash": "f9260e6419b2",
+ "scriptCommitSha": "dcaaf0df55df10d08378bb933519a17935a4bb2e",
+ "commitSha": "dcaaf0df55df10d08378bb933519a17935a4bb2e",
  "engine": "mpmath 1.3.0",
  "computedAt": "2026-12-27T18:40:55.131454+00:00",
  "durationMs": 0,

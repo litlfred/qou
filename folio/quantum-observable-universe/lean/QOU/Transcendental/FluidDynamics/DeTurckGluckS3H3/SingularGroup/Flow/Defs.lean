@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Group.Integral
 
 Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SingularGroup.Flow`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §§5–7 (the integrations by parts; the reduction to one point by translation is ours).
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §§5–7 (the integrations by parts; the reduction to one point by translation is ours).
 -/
 
 set_option autoImplicit false

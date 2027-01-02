@@ -1,7 +1,7 @@
 {
  "q0Anchor": "proton",
  "description": "receiver_unit_bound_probe.py: signs of the connected cumulants, the k = 3 receiver unit, the\nbounded-degree Kotecky-Preiss window, and the complete-graph superextensive count (exploratory;\npreregistered in /mnt/project-files/receiver-unit-bound/preregistration.md, 2026-12-04, U1-U5).\n\nCumulants as in sequential_capture_smallness_probe.py: A = 4, ppnn, over and under, exact rational\nvalues at the proton-pin q0 with z = z_D. Every numerical input is a measured cumulant at A = 4;\nthe A-dependence is pure counting (Lean: QOU.MassTheory.ReceiverUnitCount).",
- "engine": "python-flint exact rational, logs in mpmath 60 dps",
+ "engine": "python-flint",
  "exploratory": true,
  "checks": {
   "U1_pair_triangle_positive": false,
@@ -128,8 +128,11 @@
    "K_minus_1": "-7.98731047637e-7"
   }
  ],
- "computedAt": "2026-12-23T06:24:12.339379+00:00",
  "scriptFile": "receiver_unit_bound_probe.py",
- "scriptHash": "7bda6de64e5d",
- "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace"
+ "scriptHash": "8b33037741ac",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "computedAt": "2027-01-02T02:38:35.211592+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -439,7 +439,7 @@ in this checkout and `lake` was not run.
 
 ## 2026-11-24 — Compact 9-Block $\mathcal{L}_0\text{--}\mathcal{L}_4$ Algorithms Annex Overhaul (`qou-mba8`, `qou-nmjd`)
 
-Rebuilt `folio/quantum-observable-universe/appendix-mass-binding-algorithms/` from 22 sprawling blocks (4 sections, 1,527 `.md` lines) and 5 scattered procedural blocks in Chapters 7 and 12 into a single cohesive 9-block section (`sec:mba-canonical-chain`, `"Multi-Layer Computational and Dual-Certificate Procedures"`) organized across the five discrete confinement layers $\mathcal{L}_0\text{--}\mathcal{L}_4$:
+Rebuilt `folio/meqou-annexes/appendix-mass-binding-algorithms/` from 22 sprawling blocks (4 sections, 1,527 `.md` lines) and 5 scattered procedural blocks in Chapters 7 and 12 into a single cohesive 9-block section (`sec:mba-canonical-chain`, `"Multi-Layer Computational and Dual-Certificate Procedures"`) organized across the five discrete confinement layers $\mathcal{L}_0\text{--}\mathcal{L}_4$:
 
 - **Retained/standardized 9 blocks in `appendix-mass-binding-algorithms/`:**
   1. `mba-intro` (`prose:mba-intro`, absorbing `mba-chain-map`): 2-paragraph scope, $\mathcal{L}_0\text{--}\mathcal{L}_4$ architecture, and 80-dps certification contract.
@@ -517,7 +517,7 @@ its `paperRef` are removed. Its extracted content is held by the library entry
 
 ## 2026-12-09 — `mass-theory` Four-Tier Archimedean-Wall Reorganization, Lab-Log Retirement & Story-Lead Closure (`qou-aajn`: `qou-ylm8`, `qou-r8nu` Phase 1, `qou-6dtd`)
 
-Reorganized `folio/quantum-observable-universe/mass-theory/` under strict `DO-NOT-TOUCH-DERIVATIONS` discipline (`0` alterations to mathematical definition, lemma, proposition, theorem, corollary, conjecture, or proof statements):
+Reorganized `folio/meqou-standard-model/mass-theory/` under strict `DO-NOT-TOUCH-DERIVATIONS` discipline (`0` alterations to mathematical definition, lemma, proposition, theorem, corollary, conjecture, or proof statements):
 
 ### 1. Construction-History, Lab-Log & Superseded Sketch Retirement (`qou-ylm8` → `fsh-guts/retired-blocks/mass-theory/`)
 
@@ -566,3 +566,16 @@ Retired `9` zero-dependent blocks (`36` tracked files, pushed to `cat/cat-harnes
   - `sec:mass-physical-face` (`25`) $\to$ `sec:mass-physical-face` (`8`) with child comparison subsections `sec:meson-seifert-ratios-muon-connector` (`14`, lead `meson-seifert-ratios-muon-connector-intro`) and `sec:three-channel-binding-atomic-mass-atlas` (`5`, lead `three-channel-binding-atomic-mass-atlas-intro`).
 - **Additional headless spine sections closed with opening `prose` leads (`qou-6dtd`):**
   `sec:hoefsmit-qdifference-prolongation` (`hoefsmit-qdifference-prolongation-intro`), `sec:phi-q-lepton-mass-tower` (`phi-q-lepton-mass-tower-intro`), `sec:phi-q-schur-weyl-positivity` (`phi-q-schur-weyl-positivity-intro`), and `sec:canonical-closure-as-link` (`canonical-closure-as-link-intro`).
+
+## 2027-01-01 — Measurement and Observation to Volume 0; general results to Volumes 0 and 1
+
+66 blocks change volume. Labels stay; only the volume in front of the label changes. The section `sec:observation-intention` is now called *The Cost of Observation*.
+
+| Old address | New address | Labels |
+|---|---|---|
+| Volume 2, `meqou-standard-model:`, chapter `measurement-observation` | Volume 0, `meqou-foundations:`, chapter `measurement-observation` | `sec:measurement-observation-prose-intro`, `prose:measurement-observation-chapter-thread`, `sec:bundle-observation-intro`, `def:bundle-initial-conditions`, `rem:bundle-initial-conditions-remark`, `rem:observation-braid`, `def:double-slit-q-phase`, `prop:curved-hodge-dirac-square`, `prop:twisted-plaquette-curvature`, `prop:double-slit-aharonov-bohm`, `thm:ghz-peres-mermin-and-su2-braid`, `prf:ghz-peres-mermin-and-su2-braid`, `sec:observation-intention-prose`, `rem:observation-braid-not-predetermined`, `def:sorting-color-energy-gap`, `prop:sorting-color-energy`, `tbl:sorting-color-energy-table-data`, `prf:sorting-color-energy`, `def:bundle-isotopy-equivalence`, `rem:bundle-isotopy-equivalence-remark`, `def:torsion-knot-flow`, `rem:torsion-knot-flow-remark`, `rem:bundle-category`, `thm:adiabatic-boundary-observational-uncertainty`, `prf:adiabatic-boundary-observational-uncertainty`, `sec:cell-expansion-prose-intro`, `def:cell-term`, `thm:cell-expansion-exhaustive`, `prf:cell-expansion-exhaustive`, `thm:cell-expansion-connected`, `prf:cell-expansion-connected`, `rem:cell-expansion-catalogue`, `prose:outro-measurement-observation` |
+| Volume 2, `meqou-standard-model:`, chapter `mass-habiro-plancherel` | Volume 1, `meqou-geometry-and-mass:`, chapter `brings-surface` | `rem:reeb-exceptional-divisor` |
+| Volume 2, `meqou-standard-model:`, chapter `mass-theory` | Volume 1, `meqou-geometry-and-mass:`, chapter `mass-endomorphism` | `def:hq-bi-filtration`, `thm:joint-galois-braid-cells`, `prf:joint-galois-braid-cells` |
+| Volume 2, `meqou-standard-model:`, chapter `gravity-spacetime` | Volume 1, `meqou-geometry-and-mass:`, chapter `mechanics-of-the-aether` | `prose:intro-gravity-spacetime-lqg-comparison`, `rem:lqg-adm-ashtekar-comparison`, `rem:lqg-quantum-group-hyperbolic-observables-prior-art`, `rem:q-holography-two-regime-prior-art`, `prose:cr-structure-lorentzian-lift`, `prose:gravitational-coupling-routes-intro`, `prop:gravitational-coupling-scale`, `prf:gravitational-coupling-scale`, `prop:scalar-curvature-coupling-no-source`, `prf:scalar-curvature-coupling-no-source` |
+| Volume 2, `meqou-standard-model:`, chapter `stochastic-mechanics` | Volume 1, `meqou-geometry-and-mass:`, chapter `mechanics-of-the-aether` | `def:gibbs-weight`, `def:vertex-factor`, `prose:c5-leibniz-decomposition-intro`, `prop:c5-involution-leibniz-decomposition`, `prf:c5-involution-leibniz-decomposition`, `prose:markov-closure-ck-extraction-intro`, `rem:F3-eps6-leading-eq-neg-2b-cubed`, `rem:markov-closure-map-axiomatic`, `prose:reeb-infinitesimal-galois-braid-commutation-intro`, `prop:joint-galois-braid-figure-8-verified`, `prf:joint-galois-braid-figure-8-verified`, `rem:joint-galois-braid-figure-8-verified-interpretation`, `prose:canonical-basis-reverse-limits-intro`, `prop:lusztig-canonical-basis-q-eq-1`, `prf:lusztig-canonical-basis-q-eq-1`, `prop:reverse-crystal-bar-image`, `def:jackson-depth-filtration`, `prop:jackson-depth-baer-star` |
+| Volume 2, `meqou-standard-model:`, chapter `measurement-observation` | Volume 3, `meqou-empirics:`, chapter `observations` | `rem:ghz-peres-mermin-and-su2-braid-comparison` |

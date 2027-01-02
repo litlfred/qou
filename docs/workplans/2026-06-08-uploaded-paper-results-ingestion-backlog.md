@@ -23,7 +23,7 @@ paper-ingestion skills (`local/paper-importer`, `local/document-intake`), with t
    it. Where the paper is not formalized, QOU states it as an `axiom`/`class` with
    a `-- Ref:` to the paper (per the §3b conjectural-class convention) and wraps
    that. This is the same move as the KS algebraic-shortcut remarks
-   ([`ks-multiplicativity-via-markov`](../../folio/quantum-observable-universe/mass-theory/ks-multiplicativity-via-markov.md))
+   ([`ks-multiplicativity-via-markov`](../../folio/meqou-standard-model/mass-theory/ks-multiplicativity-via-markov.md))
    — cite the heavy original, give the QOU specialisation.
 
 ## Seed (item 1): the DLM papers — just uploaded, already used

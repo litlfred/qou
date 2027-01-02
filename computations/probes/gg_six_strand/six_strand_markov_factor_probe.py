@@ -63,6 +63,8 @@ def main():
         "checks": checks,
         "all_pass": ok,
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine="sympy", q0_anchor="proton")
     OUT.write_text(json.dumps(w, indent=1) + "\n")
     print("tr_M(V^3) =", trM, "  at q0:", w["trM_V3_at_q0"])
     sys.exit(0 if ok else 1)

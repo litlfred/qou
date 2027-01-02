@@ -174,7 +174,10 @@ def main() -> int:
     wb.add_assertion("principal_specialization_is_covariant_not_symmetric", str(bool(p2)), "True")
     wb.add_assertion("convention_pinned_to_single_survivor", str(bool(p3)), "True")
     wb.add_assertion("survivor_still_misses_magnitudes_scope_a", str(bool(p4)), "True")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "S_6 partition hook-multiset conjugation invariance vs fake-degree n(lambda); never reads q0",
+    })
     print("\nwitness → qdim-convention-pinned-by-conjugation.witness.json")
     ok = all([p1, p2, p3, p4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

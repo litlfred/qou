@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blunden-iqbal1987",
+  "type": "article-journal",
+  "title": "Contribution of charge symmetry breaking forces to energy differences in mirror nuclei",
+  "author": [
+    {
+      "family": "Blunden",
+      "given": "P.G."
+    },
+    {
+      "family": "Iqbal",
+      "given": "M.J."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "198",
+  "issue": "1",
+  "page": "14-18",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(87)90148-1",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(87)90148-1) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

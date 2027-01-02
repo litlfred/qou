@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:19:50.317317+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-29T19:37:22.385099+00:00",
+  "commitSha": "7bdb5d2590eee2a8e3f664be4bcdcce49e6b820c",
   "assertions": [
     {
       "name": "stage_t2_symbolic_seesaw_tbm_and_pmns_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "seesaw-pmns-weinberg-lock",
   "scriptFile": "seesaw_pmns_weinberg_lock_probe.py",
-  "scriptHash": "00a73cb17de4",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "a549f4883854",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,

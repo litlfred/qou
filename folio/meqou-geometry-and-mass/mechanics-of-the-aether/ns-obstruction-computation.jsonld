@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ns-obstruction-computation",
+  "kind": "remark",
+  "title": "Local Euler-index and jet-divergence data at a collision locus",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-tower"
+  ],
+  "cites": [
+    "references/hartshorne-1977"
+  ],
+  "tags": [
+    "computation",
+    "obstruction",
+    "descartes",
+    "euler-characteristic",
+    "brings-surface"
+  ],
+  "text": "ns-obstruction-computation.md",
+  "provenance": "authored"
+}

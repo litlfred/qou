@@ -314,53 +314,46 @@ theorem ocneanuWeight_twoRow_branching_diag_ring {R : Type*} [CommRing R] (q : R
   linear_combination (norm := ring1) Ring.inverse (q ^ 2 + 1) ^ (m + m + 1) * hpieri
     - schurPrincipal 2 (q ^ 2) (twoRow m m le_rfl) * Ring.inverse (q ^ 2 + 1) ^ (m + m) * hv
 
-/-! ### Field corollaries -/
+/-! ### Direct aliases of the commutative-ring forms -/
 
-section FieldForm
+section RingAliases
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 theorem schurPrincipal_twoRow (Q : F)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (h : k ≤ m) :
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (h : k ≤ m) :
     schurPrincipal 2 Q (twoRow m k h) = Q ^ k * ∑ i ∈ range (m - k + 1), Q ^ i :=
-  schurPrincipal_twoRow_ring Q
-    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) h
+  schurPrincipal_twoRow_ring Q hgen h
 
 theorem schurPrincipal_twoRow_pieri (Q : F)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (hk : k < m) :
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hk : k < m) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m k hk.le)
       = schurPrincipal 2 Q (twoRow (m + 1) k (by omega))
         + schurPrincipal 2 Q (twoRow m (k + 1) (by omega)) :=
-  schurPrincipal_twoRow_pieri_ring Q
-    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
+  schurPrincipal_twoRow_pieri_ring Q hgen hk
 
 theorem schurPrincipal_twoRow_pieri_diag (Q : F)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (m : ℕ) :
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (m : ℕ) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m m le_rfl)
       = schurPrincipal 2 Q (twoRow (m + 1) m (by omega)) :=
-  schurPrincipal_twoRow_pieri_diag_ring Q
-    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
+  schurPrincipal_twoRow_pieri_diag_ring Q hgen m
 
-theorem ocneanuWeight_twoRow_branching (q : F) (hq : q ≠ 0)
-    (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : F) ^ i ≠ 1) (hk : k < m) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k hk.le)
-      = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
-        + ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) := by
-  have h := ocneanuWeight_twoRow_branching_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
-    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
-  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+theorem ocneanuWeight_twoRow_branching (q : F) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : F) ^ i)) (hk : k < m) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k hk.le)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
+        + ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) :=
+  ocneanuWeight_twoRow_branching_ring q hq hq21 hgen hk
 
 /-- **Branching at the diagonal `k = m`.**  `twoRow m (m+1)` is not a partition, so `(1,k)` is not
 an addable corner here and only one term survives.  The third addable corner `(2,0)` again
 contributes zero, by `ocneanuWeight_conventionD_eq_zero_of_three_rows`. -/
-theorem ocneanuWeight_twoRow_branching_diag (q : F) (hq : q ≠ 0)
-    (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : F) ^ i ≠ 1) (m : ℕ) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m m le_rfl)
-      = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) := by
-  have h := ocneanuWeight_twoRow_branching_diag_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
-    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
-  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+theorem ocneanuWeight_twoRow_branching_diag (q : F) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : F) ^ i)) (m : ℕ) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m m le_rfl)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) :=
+  ocneanuWeight_twoRow_branching_diag_ring q hq hq21 hgen m
 
-end FieldForm
+end RingAliases
 
 end QOU.SchurWeyl

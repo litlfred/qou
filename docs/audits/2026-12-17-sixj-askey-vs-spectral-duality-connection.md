@@ -112,6 +112,10 @@ that lets either side name the two operators: Jucys–Murphy elements of two dif
   `midP = −(coefUp + coefDn)` up to the Casimir eigenvalue, so the operator is the intermediate
   Casimir written as a Laplacian plus a potential. This has not been tested. It is a polynomial
   identity in q-integers and can be checked exactly; it should be preregistered before it is run.
+  **Tested 2026-12-31, negative in the Racah-sum gauge:** with `W(j) = [2j][2j+1][2j+2]`, the row sum
+  `coefUp + midP + coefDn` is not `W(j)` times a function of `j₄` alone (preregistered exact check,
+  `computations/probes/sixj/sg_row_sum_register.md`; every one of 10311 pairs fails at δ = 3, 5, 7).
+  The unitary gauge and the q-Racah polynomial gauge are not tested.
 - `ChannelLeonardDuality` (thread B) is a conjecture class with no global instance beyond the
   Chebyshev case and `finite_d1_leonard_overlap_duality` (diameter 1). The bispectral statement
   for the 6j operator is therefore **cited**, not proved.

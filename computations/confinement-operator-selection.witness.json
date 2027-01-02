@@ -1,8 +1,8 @@
 {
   "name": "confinement-operator-selection",
   "description": "Derives confinement operator from Frobenius dual minimum-action principle",
-  "timestamp": "2026-12-13T06:05:58.464137+00:00",
-  "git_sha": "eb90ceab5b1dbd4c922a0d76acb876b79384fb92",
+  "timestamp": "2027-01-02T01:05:14.193518+00:00",
+  "git_sha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "parameters": {
     "q0": "1.1099785827513808",
     "HA": "0.20906029879563937",
@@ -421,11 +421,11 @@
     }
   },
   "scriptFile": "confinement-operator-selection.py",
-  "scriptHash": "b280a155defa",
-  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
-  "commitSha": "eb90ceab5b1dbd4c922a0d76acb876b79384fb92",
+  "scriptHash": "5f5ee5bde282",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "python",
-  "computedAt": "2026-12-13T06:05:58.543005+00:00",
+  "computedAt": "2027-01-02T01:05:14.237023+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

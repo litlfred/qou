@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-sm-new-observations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-new-observations",
+  "kind": "remark",
+  "title": "What a new observation would change",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-annexes/blocks/rem-sm-term-completeness-by-formula",
+    "papers/meqou-standard-model/blocks/rem-sm-fc-other-forces"
+  ],
+  "tags": [
+    "completeness",
+    "assumptions",
+    "fundamental-strand"
+  ],
+  "text": "sm-new-observations.md",
+  "provenance": "authored"
+}

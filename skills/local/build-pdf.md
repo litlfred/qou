@@ -26,9 +26,9 @@ what is qou's. Where the two differ, the sci skill wins (bean qou-feso Q3,
 
 | sci input | qou value |
 |---|---|
-| `PAPER` | `folio/quantum-observable-universe/` — the paper manifest is `folio/quantum-observable-universe/quantum-observable-universe.ts` (qou's papers live under `folio/`, not `content/`) |
+| `PAPER` | `folio/quantum-observable-universe/` — the paper manifest is `folio/meqou-foundations/meqou-foundations.ts` (qou's papers live under `folio/`, not `content/`) |
 | platform checkout | `scripts/setup-folio-assistant.sh` puts it in place; run it first in a fresh sandbox |
-| notation preamble | `folio/quantum-observable-universe/latex/notation-preamble.tex`, appended after the sci paper template (see `latex-build-cache`) |
+| notation preamble | `folio/meqou-foundations/latex/notation-preamble.tex`, appended after the sci paper template (see `latex-build-cache`) |
 | `BUILDER_IMAGE` | `ghcr.io/litlfred/qou-paper-builder:latest` |
 | artifact branch URL | `https://github.com/litlfred/qou/raw/<branch>/main.pdf` |
 

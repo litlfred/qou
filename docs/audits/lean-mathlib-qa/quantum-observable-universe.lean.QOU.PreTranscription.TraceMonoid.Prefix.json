@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/PreTranscription/TraceMonoid/Prefix.lean",
+  "verdicts": {
+    "bot_eq_one": {
+      "hash": "85580c6e6058",
+      "reuse": {
+        "result": "unsure",
+        "evidence": "Mathlib bot_eq_one needs a canonically ordered monoid structure on Trace I; not checked"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

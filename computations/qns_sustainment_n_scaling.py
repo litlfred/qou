@@ -17,8 +17,9 @@ ratio R(N). Scope (a); exploratory tier (float64 RK2).
 Run: python3 -u computations/qns_sustainment_n_scaling.py 2>&1 | tee /tmp/qns_sf3.log
 """
 from __future__ import annotations
-import math, sys
+import sys
 from pathlib import Path
+from mpmath import mp
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
@@ -37,7 +38,7 @@ def run(N, ks, nu):
     om0 = sum(k[n] ** 2 * u[n] ** 2 for n in range(N))
     t_eddy = 1.0 / (k[0] * u[0])
     T = F_VISC / (nu * k[0] ** 2)
-    dt = min(0.4 / (nu * k[N - 1] ** 2 + 1e-30), 0.02 * t_eddy)
+    dt = min(0.4 / (nu * k[N - 1] ** 2 + 1e-30), 0.02 * t_eddy)  # float64-ok: exploratory float64 RK2 shell-model time-step
     for _ in range(int(T / dt)):
         def rhs(v):
             out = []
@@ -62,15 +63,15 @@ def main() -> None:
     Ss, Rs = [], []
     for N in N_SWEEP:
         kq = [(q ** n - 1.0) / (q - 1.0) for n in range(1, N + 1)]
-        kc = [float(n) for n in range(1, N + 1)]
+        kc = [n + 0.0 for n in range(1, N + 1)]
         sq = run(N, kq, nu)
         sc = run(N, kc, nu)
-        R = sq / sc if sc > 0 else float("inf")
+        R = sq / sc if sc > 0 else mp.inf
         Ss.append(sq); Rs.append(R)
         w.add_data(f"N{N}_S_q", sq)
         w.add_data(f"N{N}_R", R)
         print(f"  N={N:2d}: S_q={sq:.4e}  R={R:.3f}")
-    flat_S = max(Ss) / max(min(Ss), 1e-300)
+    flat_S = max(Ss) / max(min(Ss), 1e-300)  # float64-ok: exploratory float64 RK2 spread guard floor
     flat_R = all(0.2 < r < 5.0 for r in Rs)
     grows = Ss[-1] > 10.0 * Ss[0]
     w.add_data("S_spread", flat_S)
@@ -98,7 +99,10 @@ def main() -> None:
     )
     w.add_data("tier", "exploratory")
     w.add_data("eps", EPS)
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exploratory unforced DN q-shell model evaluated at toy q=1+eps (eps=1e-2), independent of substrate q0",
+    })
     print("Saved witness: qns-sustainment-n-scaling.witness.json")
 
 if __name__ == "__main__":

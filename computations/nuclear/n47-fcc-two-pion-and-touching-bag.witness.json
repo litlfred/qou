@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:11:57.386317+00:00",
-  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T04:07:43.478395+00:00",
+  "commitSha": "ee52e7c7ae6fd90ceafb9a25dbf30bcc938aea43",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_7_defects_zero",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 37,
   "computation": "n47-fcc-two-pion-and-touching-bag",
   "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
-  "scriptHash": "47ad3ed2896b",
-  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
+  "scriptHash": "8222af7470ad",
+  "scriptCommitSha": "ee52e7c7ae6fd90ceafb9a25dbf30bcc938aea43",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -100,12 +100,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

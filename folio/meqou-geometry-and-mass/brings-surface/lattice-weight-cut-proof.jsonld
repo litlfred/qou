@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-lattice-weight-cut",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lattice-weight-cut",
+  "kind": "proof",
+  "title": "Proof of the cut at dimension four",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-lattice-weight-cut"
+  ],
+  "text": "lattice-weight-cut-proof.md",
+  "provenance": "authored"
+}

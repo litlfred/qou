@@ -351,7 +351,13 @@ def main():
         "Only three schedules are measured -- the engine's and the two "
         "lineage-groupings. The space of legal orders is far larger, so a "
         "clash surviving all three is not proved unavoidable.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Hecke prefix-head separation and "
+            "rewrite-order analysis over Z[h]; never evaluates numerical q0"
+        ),
+    })
 
     print("  a   b  steps  head-clash  ctx-fits  ctx-FAILS  hne-ok  |  "
           "L0-first  L1-first")

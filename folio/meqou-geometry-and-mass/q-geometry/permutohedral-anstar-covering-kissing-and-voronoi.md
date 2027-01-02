@@ -1,0 +1,13 @@
+Let $R$ be a strict linearly ordered :refterm[commutative ring]{#commutative-ring} (hereafter the base :refterm[ring]{#ring} $R$). Extending [the generic $A_d^*$ homology and rhombus bounds](#thm:adstar-generic-homology-rhombus-and-small-t-window) at the [aether deformation parameter](#meqou-foundations:def:aether-parameter), **define** for $d \in \mathbb{N}$ the dual kissing formula $K(A_d^*) := 2d$ for $d \le 1$ and $2(d + 1)$ for $d \ge 2$, the primal root kissing formula $K(A_d) := d(d + 1)$, and the permutohedral Voronoi facet count formula $F(A_d^*) := 2^{d+1} - 2$ \cite{conway-sloane1991,conway-sloane1997,conway-torquato2006-tetrahedra}. Let $n_{\mathbb{N}}, m_{\mathbb{N}} \in \mathbb{N}$ with $m_{\mathbb{N}} \ge 3$. Assume as premises elements $n, R_{\mathrm{cov}}^2, R_{\mathrm{pack}}^2, \pi_{\mathrm{sq}}, s_5, \theta_{D_4}, \theta_{A_4^*} \in R$ satisfying $0 < n$, the cleared covering and packing radius relations $12(n + 1) R_{\mathrm{cov}}^2 = n(n + 2)$ and $4(n + 1) R_{\mathrm{pack}}^2 = n$, and the four-dimensional covering thickness relations $0 < s_5$, $s_5^2 = 5$, $0 < \theta_{A_4^*}$, $4 \theta_{D_4} = \pi_{\mathrm{sq}}$, and $5 s_5 \theta_{A_4^*} = 2 \pi_{\mathrm{sq}}$. Then:
+
+1. *Values of the defined $K(A_d^*)$, $K(A_d)$, and $F(A_d^*)$ formulas for $d = 1 \dots 8$ and dual-below-primal strictness.* Across $d = 1, \dots, 8$, the defined formulas evaluate to $K(A_d^*) = 2, 6, 8, 10, 12, 14, 16, 18$, $K(A_d) = 2, 6, 12, 20, 30, 42, 56, 72$, and $F(A_d^*) = 2, 6, 14, 30, 62, 126, 254, 510$. For every $m_{\mathbb{N}} \ge 3$, $K(A_{m_{\mathbb{N}}}^*) < K(A_{m_{\mathbb{N}}})$.
+
+2. *First-principles permutohedral deep-hole sum of squares.* For every $n_{\mathbb{N}} \in \mathbb{N}$, the integer deep-hole coordinate vector $(2k - n_{\mathbb{N}})_{k=0}^{n_{\mathbb{N}}}$ obeys
+
+   $$
+   3 \sum_{k=0}^{n_{\mathbb{N}}} (2k - n_{\mathbb{N}})^2 = n_{\mathbb{N}}(n_{\mathbb{N}} + 1)(n_{\mathbb{N}} + 2).
+   $$
+
+3. *Cleared covering-to-packing ratio and $n = 4$ specialization.* From the radius premises in $R$, one has $3 R_{\mathrm{cov}}^2 = (n + 2) R_{\mathrm{pack}}^2$, which specializes to $R_{\mathrm{cov}}^2 = R_{\mathrm{pack}}^2$ at $n = 1$ and $R_{\mathrm{cov}}^2 = 2 R_{\mathrm{pack}}^2$ at $n = 4$; moreover, whenever $1 < n$, one has $n + 2 < 3n$.
+
+4. *Four-dimensional $A_4^*$ covering advantage over $D_4$ and eight-dimensional kissing hierarchy.* From the four-dimensional thickness premises in $R$, one has $8 \theta_{D_4} = 5 s_5 \theta_{A_4^*}$, $64 \theta_{D_4}^2 = 125 \theta_{A_4^*}^2$, and $\theta_{A_4^*} < \theta_{D_4}$ (so $A_4^*$ has strictly lower, hence better, covering thickness than $D_4$). In dimension $8$, the kissing counts satisfy $K(A_8^*) < K(A_8) < 240$.

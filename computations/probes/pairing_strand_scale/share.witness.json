@@ -19,5 +19,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptFile": "share_probe.py"
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:13.936250+00:00",
+ "scriptFile": "share_probe.py",
+ "scriptHash": "9529730aa88c",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -83,9 +83,11 @@ def main() -> int:
     r_implied = f_der * 2 * a_hc / split   # back-solved: a NUMBER, not an input
 
     print("³He−³H split (AME2020)      ", mp.nstr(split, 10), "MeV")
-    print("derived f, model radius     ", mp.nstr(e_model, 10), f"({float(rel_model)*100:+.2f} %)")
-    print("derived f, measured radius  ", mp.nstr(e_meas, 10), f"({float(rel_meas)*100:+.2f} %)")
-    print("ball 3/5,  measured radius  ", mp.nstr(e_ball, 10), f"({float(rel_ball)*100:+.2f} %)")
+    from decimal import Decimal, ROUND_HALF_EVEN
+    _fmt_pct = lambda v: f"{Decimal(mp.nstr(v * 100, 30)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN):+.2f}"
+    print("derived f, model radius     ", mp.nstr(e_model, 10), f"({_fmt_pct(rel_model)} %)")
+    print("derived f, measured radius  ", mp.nstr(e_meas, 10), f"({_fmt_pct(rel_meas)} %)")
+    print("ball 3/5,  measured radius  ", mp.nstr(e_ball, 10), f"({_fmt_pct(rel_ball)} %)")
     print("r_rms implied by the split  ", mp.nstr(r_implied, 10), "fm  (comparison only, not a fit input)")
 
     if WitnessBuilder is not None:
@@ -115,13 +117,13 @@ def main() -> int:
             computed=str(int(abs(rel_meas) < mp.mpf("0.02") and abs(rel_model) > mp.mpf("0.15"))),
             expected="1", tolerance=0,
             source="With the measured 3He radius the derived f lands within 2 % of the split "
-                   f"({float(rel_meas)*100:+.2f} %), while the model radius misses by "
-                   f"{float(rel_model)*100:+.2f} %: the miss is the length.")
+                   f"({_fmt_pct(rel_meas)} %), while the model radius misses by "
+                   f"{_fmt_pct(rel_model)} %: the miss is the length.")
         wb.add_assertion(
             name="derived_f_beats_ball_at_measured_radius",
             computed=str(int(abs(rel_meas) < abs(rel_ball))), expected="1", tolerance=0,
-            source=f"At the measured radius: derived f {float(rel_meas)*100:+.2f} % vs uniform "
-                   f"ball {float(rel_ball)*100:+.2f} %.")
+            source=f"At the measured radius: derived f {_fmt_pct(rel_meas)} % vs uniform "
+                   f"ball {_fmt_pct(rel_ball)} %.")
         print(f"witness: {wb.save()}")
     return 0
 

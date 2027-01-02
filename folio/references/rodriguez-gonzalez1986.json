@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rodriguez-gonzalez1986",
+  "type": "article-journal",
+  "title": "On automorphisms of compact Riemann surfaces of genus four",
+  "author": [
+    {
+      "family": "Rodríguez",
+      "given": "R."
+    },
+    {
+      "family": "González",
+      "given": "V."
+    }
+  ],
+  "container-title": "Complex Geometry Seminar",
+  "volume": "2",
+  "page": "67-96",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "note": "Fields as given in reference [9] of Riera and Rodríguez, The period matrix of Bring's curve, Pacific J. Math. 154 (1992) 179-200 (library/pjm-v154-n1-p09-s, p. 23), read 2026-12-29; no DOI or zbMATH record was found. Riera and Rodríguez cite it (p. 4) for Bring's curve being the only genus-4 surface admitting S5."
+}

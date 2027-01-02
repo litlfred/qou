@@ -52,6 +52,8 @@ verdict = (
     "CODATA near-match). No fit; nothing tuned."
 )
 out = {
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy q-difference prolongation constraint in formal q, z, X",
   "description": ("z2bn lever-1 τ-derivation second probe: rigorous q-type-consistency constraint that "
                   "the λ_SW prolongation operator must be q-difference, not a classical jet."),
   "color_cubic": "X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) (q-free)",
@@ -87,7 +89,9 @@ def _save_silent_witness(_wb):
     return atomic_write_json(_out_path, _payload)
 
 
-wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
+import mpmath as _mp
+with _mp.workdps(70):
+    wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "z2bn-prolongation-qdifference-constraint", out,
     script_path=__file__, engine="sympy", start_time=_T0,
 ))

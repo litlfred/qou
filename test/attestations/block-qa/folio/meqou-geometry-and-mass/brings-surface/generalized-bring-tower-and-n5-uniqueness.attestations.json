@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "506a0ea0daea",
+          "ts": "3f87b972d456",
+          "lean": "2cd71b330031"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k8-review-response-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "e01fb4a8078458732a7f9028329bc30187259d9e",
+        "evidence": "Re-verified after second merge-lane review pass against QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.generalized_bring_tower_n5_uniqueness_and_hurwitz_package: removed 'uniqueness' from block title (.ts/.jsonld) and narrative Item 3, and aligned all Lean docstrings in both K8 bridges (no 'uniqueness', 'smoothness', or 'exact geometric genus' claims); all 6 items match Lean verbatim."
+      }
+    ]
+  }
+}

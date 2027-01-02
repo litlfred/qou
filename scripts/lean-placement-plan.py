@@ -48,7 +48,10 @@ _EN = ("DiracConeCount DiracConeGoldenRule DiracConeAbsorbance HoneycombGapless 
        "ConstructiveStrataClassification").split()
 PAPER_MODULES = {"MathlibExt.Electrical." + u: "QOU.Electrical." + u for u in _EN}
 PAPER_MODULES["ToricConicOpt.ElectricalCollisionSaddle"] = "QOU.Electrical.ElectricalCollisionSaddle"
-BASE_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
+# MathlibContrib is a base library too: a module that imports an already moved
+# module directly (not through its qou shim) is not held back for it (owner
+# note 2026-12-29 19:02Z).
+BASE_ROOTS = {"Mathlib", "MathlibContrib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
               "ProofWidgets", "ImportGraph", "Plausible", "LeanSearchClient"}
 
 # Theme packages (draft 3 of the hierarchy). First match wins.
@@ -93,6 +96,17 @@ VOCAB = re.compile(
     r"eightfold|colour|color|Q_?β|QBeta|beta.?decay|spacetime|gravity|cosmolog|Planck|particle|"
     r"vacuum|brane|universe|transcription|Standard ?Model|Yukawa|Koide|Weinberg|CKM|isospin|helicity",
     re.I)
+AXIOM = re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\s", re.M)
+# Modules held in qou although the tests call them core, with the reason.
+HOLD = {
+    "QOU.MassTheory.GammaGammaIsospinChannel":
+        "declares six names that QOU.Core.GammaGammaIsospinChannel also declares",
+    "QOU.MassTheory.S5So3WLambdaLift":
+        "declares QOU.MassTheory.reweight_is_coefficient_ratio, as does S5So3GeometricWLambda",
+    "BraidKnotOctonion.spectral_sequence_h3_explicit":
+        "declares QOU.BraidKnot.inversionCount, as does sorting_color_energy with another type; "
+        "the two cannot be imported together until one is renamed",
+}
 COMMENT = re.compile(r"--[^\n]*|/-.*?-/", re.S)
 
 
@@ -121,7 +135,11 @@ def classify(mods, src, imp):
         b = re.sub(r"^(namespace|end|open|section)\b.*$", "", body[m], flags=re.M)
         return not re.search(r"\bsorry\b", body[m]) and not VOCAB.search(b)
     core = {m for m in mods if m.split(".")[0] in CORE_LIBS or m.startswith(CORE_PREFIXES) or clean(m)}
-    core = {m for m in core if not re.search(r"\bsorry\b", body[m])}
+    core = {m for m in core if not re.search(r"\bsorry\b", body[m]) and not AXIOM.search(body[m])}
+    core -= set(HOLD)
+    # An import shim left by a move re-exports MathlibContrib; its target name may carry
+    # words the vocabulary test flags, but nothing in it is model content.
+    core |= {m for m in mods if re.fullmatch(r"\s*import\s+MathlibContrib\.\S+\s*", body[m])}
     changed = True
     while changed:
         changed = False
@@ -142,7 +160,7 @@ def area(m, imp, mods, memo):
     memo[m] = collections.Counter()
     c = collections.Counter()
     for x in imp[m]:
-        if x.startswith("Mathlib."):
+        if x.startswith(("Mathlib.", "MathlibContrib.")):
             a = x.split(".")[1]
             c[a] += 1 if a in WEAK_AREAS else 3
         elif x in mods:
@@ -180,8 +198,15 @@ def plan():
             rows[m] = {"lib": cur_lib, "target": "QOU", "new": PAPER_MODULES[m],
                        "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"}
             continue
+        if "." not in m:
+            rows[m] = {"lib": cur_lib, "target": "QOU", "new": m,
+                       "why": "Lake library root: stays with its package in qou"}
+            continue
+        if m in HOLD:
+            rows[m] = {"lib": cur_lib, "target": "QOU", "new": m, "why": HOLD[m]}
+            continue
         if m not in core:
-            why = "sorry" if re.search(r"\bsorry\b", strip(src[m])) else (
+            why = "axiom" if AXIOM.search(strip(src[m])) else "sorry" if re.search(r"\bsorry\b", strip(src[m])) else (
                 "imports a paper module" if any(x in mods and x not in core for x in imp[m])
                 else "model vocabulary")
             rows[m] = {"lib": cur_lib, "target": "QOU", "new": m, "why": why}
@@ -199,18 +224,25 @@ def plan():
             target = "MathlibContrib"
             new = ".".join(["MathlibContrib", a] + rest)
         else:
-            new = ".".join([target] + rest)
+            # Themes are folders inside the one MathlibContrib package (owner card 2026-12-29).
+            new = ".".join(["MathlibContrib", target] + rest)
+        segs = new.split(".")
+        new = ".".join(x for i, x in enumerate(segs) if i == 0 or x != segs[i - 1])
         rows[m] = {"lib": cur_lib, "target": target, "new": new,
                    "why": "core library" if cur_lib in CORE_LIBS else "model-free closure"}
     # Collisions: two modules proposed the same new name.
     seen = collections.defaultdict(list)
+    shipped = {r["new"] for r in rows.values() if r["target"] == "shim"}
     for m, r in rows.items():
         if r["target"] != "shim":
             seen[r["new"]].append(m)
+    for new in shipped:  # a name already shipped in MathlibContrib is taken
+        if new in seen:
+            seen[new].insert(0, "(shipped)")
     for new, ms in seen.items():
         if len(ms) > 1:
-            for i, m in enumerate(sorted(ms)):
-                if i:
+            for i, m in enumerate(sorted(ms, key=lambda x: x != "(shipped)")):
+                if i and m != "(shipped)":
                     rows[m]["new"] = new + "_" + rows[m]["lib"]
                     rows[m]["collision"] = sorted(ms)
     return rows, imp
@@ -241,7 +273,7 @@ def main():
     print("collisions renamed:", sum("collision" in r for r in rows.values()))
     if a.write:
         json.dump({"$schema": "lean-placement-plan/v1",
-                   "rule": "docs/coordination/owner-rulings.md 2026-12-28; epic qou-tcvs",
+                   "rule": "docs/coordination/owner-rulings.md 2026-12-28, 2026-12-29 (theme folders); epic qou-tcvs",
                    "modules": rows}, open(OUT, "w"), indent=1, ensure_ascii=False)
         print("wrote", os.path.relpath(OUT, REPO))
     return 0

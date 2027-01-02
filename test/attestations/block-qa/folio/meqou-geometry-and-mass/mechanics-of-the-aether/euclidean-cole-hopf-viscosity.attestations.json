@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/euclidean-cole-hopf-viscosity",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/euclidean-cole-hopf-viscosity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a50abefd4d07",
+          "ts": "16904b7626b7",
+          "lean": "341622150b51",
+          "lean_statement": "2b9f196aba62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `EuclideanColeHopf` (`burgers_of_euclidean_madelung`, `density_of_shift`), at the level of jets; the chain rule is applied by hand in the definitions. The remark on the real-time sign is elementary and not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "f8ac553f58f9",
+          "ts": "16904b7626b7",
+          "lean": "341622150b51",
+          "lean_statement": "2b9f196aba62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      }
+    ]
+  }
+}

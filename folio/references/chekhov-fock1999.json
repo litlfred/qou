@@ -2,15 +2,15 @@
   "$schema": "folio-reference/v1",
   "id": "chekhov-fock1999",
   "type": "article-journal",
-  "title": "Quantum Teichmüller spaces",
+  "title": "A quantum Teichmüller space",
   "author": [
-    {
-      "family": "Chekhov",
-      "given": "Leonid O."
-    },
     {
       "family": "Fock",
       "given": "Vladimir V."
+    },
+    {
+      "family": "Chekhov",
+      "given": "Leonid O."
     }
   ],
   "container-title": "Theoretical and Mathematical Physics",

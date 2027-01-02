@@ -1,0 +1,45 @@
+{
+  "schema": "block-qa-attestations/v1",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/gs-confluence",
+    "path": "folio/meqou-foundations/braids-and-knots/gs-confluence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e5c6a5be722e",
+          "ts": "a61ae0d3246d",
+          "lean": "5cfad0911d61",
+          "lean_statement": "17a62e332981"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:25.590Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Both proofs reduce the two reducts to normal forms and apply the diamond lemma (UGB.GrobnerShirshov.confluence)."
+      },
+      {
+        "field_hash": {
+          "md": "513efb80cdac",
+          "ts": "a61ae0d3246d",
+          "lean": "5cfad0911d61",
+          "lean_statement": "17a62e332981"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:gs-confluence (.md inline proof and folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/CompositionLemma.lean): UGB.GrobnerShirshov.confluence proves over [CommRing k] under unit leading coefficients and IsGrobnerShirshovBasis (0 sorry) that any two multi-step reducts g_1, g_2 of f reduce further to normal forms n_1, n_2 satisfying AlgElement.CoeffEq n_1 n_2 via Diamond.reductionUnique."
+      }
+    ]
+  }
+}

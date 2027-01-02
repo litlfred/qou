@@ -1,0 +1,267 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T19:06:15.850664+00:00",
+  "commitSha": "63778276468d4fa60306d8d7f7be9f9cd239713b",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification across all 10 Stage-T2 Cosmic Dawn & DM structure identities"
+    },
+    {
+      "name": "flint_128dps_vs_mpmath_120dps_max_rel_discrepancy",
+      "computed": "4.31978259007e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Dual-engine certification across 36 quantities (0 quadrature)"
+    },
+    {
+      "name": "adiabatic_cooling_strictly_below_cmb_at_z17p2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "T_gas(z_dec=150) < T_gas(RecFast) < T_gas(Bowman) < T_CMB(17.2)"
+    },
+    {
+      "name": "edges_trough_exceeds_standard_adiabatic_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "-500 mK < T_21^std across all three standard thermal-history benchmarks"
+    },
+    {
+      "name": "su7_dark_clears_wdm_structure_bounds_ultra_cold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "m(SU(7)_dark) > 6.7e5 * 6.5 keV and M_hm < 1e-18 * M_hm(6.5 keV)"
+    },
+    {
+      "name": "hyperfine_21cm_elasticity_amplifies_q_drift",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|kappa_21^bare| = 6.337 > 6 and |kappa_21^full| = 8.166 > 8"
+    },
+    {
+      "name": "cosmic_dq_over_q0_ladder_strictly_monotonic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict tightening from z = 1089.9 -> 17.2 -> 5.0 -> 0 (Yb+ & Th-229)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 379,
+  "computation": "cosmic-dawn-21cm-and-dm-structure",
+  "scriptFile": "cosmic_dawn_21cm_and_dm_structure_probe.py",
+  "scriptHash": "b9e4c1b4f72a",
+  "scriptCommitSha": "63778276468d4fa60306d8d7f7be9f9cd239713b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cosmic_dawn_21cm_and_dm_structure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cosmic_dawn_21cm_and_dm_structure_probe.py"
+  },
+  "description": "128/120/85-dps dual-engine (python-flint + mpmath + exact SymPy) zero-fit audit of 21-cm Cosmic Dawn (z = 17.2) adiabatic cooling ceiling vs EDGES/SARAS 3/HERA, SU(7)_dark Lyman-alpha & satellite WDM half-mode mass clearance, and the complete monotonic cosmic |Delta q / q_0|(z) ladder (z = 1090 -> 17 -> 5 -> 0).",
+  "parameters": {
+    "work_dps": 120,
+    "flint_dps": 128,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps_mpmath": 120,
+      "flint_dps": 128,
+      "output_dps": 85,
+      "quadrature_calls": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "epistemic_verdict": "Standard QOU/LCDM adiabatic 21-cm absorption at z = 17.2 is bounded at T_21 in [-264.6, -211.2] mK (-228.3 mK RecFast 6.80 K; -211.2 mK Bowman 7.27 K), consistent with SARAS 3 (95.3% rejection of EDGES) and proving EDGES (-500 mK) requires extra cooling (T_gas <= 3.35 K) or excess radio background (T_rad >= 2.0x T_CMB). Confined SU(7)_dark (4.38-6.29 GeV) clears Lyman-alpha (5.3-5.7 keV) and Milky Way satellite (6.5 keV) WDM bounds by > 6.7e5x in mass and > 19 decades in M_hm (ultra-cold CDM; small-scale dwarf cusp-core diversity honestly requires baryonic feedback or an extra light mediator). The 21-cm hyperfine elasticity kappa_21^full = -8.166 closes the monotonic cosmic |Delta q / q_0|(z) ladder across 10.5 decades (Planck z=1090 -> 21-cm z=17 -> JWST z=5 -> clocks z=0)."
+    },
+    "anchors_loaded_from_merged_witnesses": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "m_p_GeV": "0.9382720881600000000000000000000000000000000000000000000000000000000000000000000000000",
+      "su7_mB_D2_GeV": "4.378603078080000000000000000000000000000000000000000000000000000000000000000000000000",
+      "su7_mB_D3_GeV": "4.701272137276378537075766284902914222911388249802858031572279683924956494124784908811",
+      "su7_mB_D4_GeV": "5.629632528960000000000000000000000000000000000000000000000000000000000000000000000000",
+      "bbn_Yp_QOU_KoszulNative": "0.2461722810160394616453911117414113990936757114949997394448755990807873779823230780330",
+      "bbn_Neff_QOU": "3.04400000000",
+      "kappa_alpha_FormC": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_rydberg_FormC": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+      "kappa_mu_full": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_Xq_TypeB": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "nu_H21_QOU_MHz": "1429.9460246577630478177099320510273",
+      "delta_Zemach_QOU_ppm": "40.34272458983180501530490"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_identities_checked": 10,
+      "defect_count": 0,
+      "defects": {}
+    },
+    "pillar1_cosmic_dawn_21cm_z17p2_85dps": {
+      "z_cosmic_dawn": "17.2",
+      "nu_21_observed_MHz_85dps": "78.04427207516483516483516483516483516483516483516483516483516483516483516483516483516",
+      "T_CMB_z17p2_K_85dps": "49.6041",
+      "T_gas_adiabatic_zdec150_K_85dps": "5.978772317880794701986754966887417218543046357615894039735099337748344370860927152318",
+      "T_gas_RecFast_K": "6.80",
+      "T_gas_Bowman2018_K": "7.27",
+      "C_21_prefactor_QOU_Yp_mK_85dps": "36.32261931790516046228926275434387131188732735949615246469380031298296324957182315061",
+      "T_21_max_adiab_zdec150_mK_85dps": "-265.0353761218574345819787963613662697922328062275323652368866308551723911836889073847",
+      "T_21_max_RecFast_6p80K_mK_85dps": "-228.6407396390506292564523282151780150031112277983248911344117497024932437104407757825",
+      "T_21_max_Bowman_7p27K_mK_85dps": "-211.5110589361937900311691717150851282674785839298000093611545820948902427102748993728",
+      "T_gas_required_for_EDGES_minus500mK_K_85dps": "3.359453388706158226537952829241633365755127690993456846456141441664424447137221266624",
+      "T_rad_required_for_EDGES_at_RecFast_K_85dps": "100.4055841744864747457652442517570201067216430755093178160769198874683094360675527962",
+      "T_rad_edges_over_T_CMB_85dps": "2.024138814623921706991261695137237045057195737358591685285630016217778559354318550205"
+    },
+    "pillar2_su7_dark_structure_floor_vs_wdm_85dps": {
+      "SU7_D2_glueball_M0pp_GeV_85dps": "6.292196246234117015917175510295589323025276750387801294790027723920722655769186655173",
+      "benchmarks": {
+        "WDM_Irsic2017_LyA_5p3keV": {
+          "mass_keV_85dps": "5.3",
+          "mass_GeV_85dps": "0.0000053",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "0.8153846153846153846153846153846153846153846153846153846153846153846153846153846153846",
+          "half_mode_mass_M_hm_Msun_85dps": "38525395.09810740702862621968555635796153678052101145611816153182796213023821286896442",
+          "log10_M_hm_Msun_85dps": "7.58574710133070318122335902790914469101499199568354073135299014741591398314560530371"
+        },
+        "WDM_Villasenor2023_LyA_5p7keV": {
+          "mass_keV_85dps": "5.7",
+          "mass_GeV_85dps": "0.0000057",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "0.8769230769230769230769230769230769230769230769230769230769230769230769230769230769231",
+          "half_mode_mass_M_hm_Msun_85dps": "30228538.32565390729590148035439564512667798871891986679530305299124847160203075051576",
+          "log10_M_hm_Msun_85dps": "7.480417147758362003895462069959851242829139328049355120877718303290066686218987180209"
+        },
+        "WDM_Nadler2021_Satellites_6p5keV": {
+          "mass_keV_85dps": "6.5",
+          "mass_GeV_85dps": "0.0000065",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "1.0",
+          "half_mode_mass_M_hm_Msun_85dps": "19511417.01728263394817484123523203855724196766963177334285624121939869153276804087295",
+          "log10_M_hm_Msun_85dps": "7.290288811190481420024112455940548653128202310250134231697454953765183658814100895598"
+        },
+        "QOU_SU7_D2_baryon_4p38GeV": {
+          "mass_keV_85dps": "4378603.07808",
+          "mass_GeV_85dps": "4.37860307808",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "673631.2427815384615384615384615384615384615384615384615384615384615384615384615384615",
+          "half_mode_mass_M_hm_Msun_85dps": "0.0000000000007281397492709962142760380033453740929793547687092054934226550535534165280036522337573",
+          "log10_M_hm_Msun_85dps": "-12.13778526009267866980481533596817936224355053956461011095202776918736270493034507823"
+        },
+        "QOU_SU7_D3_baryon_4p70GeV": {
+          "mass_keV_85dps": "4701272.137276378537075766284902914222911388249802858031572279683924956494124784908811",
+          "mass_GeV_85dps": "4.701272137276378537075766284902914222911388249802858031572279683924956494124784908811",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "723272.6365040582364731948130619868035248289615081320048572737975269163837115053705863",
+          "half_mode_mass_M_hm_Msun_85dps": "0.0000000000005744894115007958474820549904303122638094091467904541589005609582230012437493626430759",
+          "log10_M_hm_Msun_85dps": "-12.24071797144767826853346442030385680812820562089649742809835372694215695253308937057"
+        },
+        "QOU_SU7_D4_baryon_5p63GeV": {
+          "mass_keV_85dps": "5629632.52896",
+          "mass_GeV_85dps": "5.62963252896",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "866097.3121476923076923076923076923076923076923076923076923076923076923076923076923077",
+          "half_mode_mass_M_hm_Msun_85dps": "0.0000000000003150647685461402635473097211813751589846670172009504384044252688979675335856236292646",
+          "log10_M_hm_Msun_85dps": "-12.50160015817623881606428049569349411196583497975603118813901552549471225714782201163"
+        },
+        "QOU_SU7_D2_glueball_6p29GeV": {
+          "mass_keV_85dps": "6292196.246234117015917175510295589323025276750387801294790027723920722655769186655173",
+          "mass_GeV_85dps": "6.292196246234117015917175510295589323025276750387801294790027723920722655769186655173",
+          "mass_ratio_over_Nadler2021_6p5keV_85dps": "968030.191728325694756488540045475280465427192367354045352311957526265023964490254642",
+          "half_mode_mass_M_hm_Msun_85dps": "0.0000000000002174331723887013132766570950531525552666245025157755102712321678665876672594675378834",
+          "log10_M_hm_Msun_85dps": "-12.66267419766302538357787706560962984905954835080927005411565090687229567748970808306"
+        }
+      }
+    },
+    "pillar3_hyperfine_kappa21_and_cosmic_dq_ladder_85dps": {
+      "kappa_alpha_FormC_85dps": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_mu_full_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_Xq_TypeB_85dps": "20.7870717065365830930145419251633846430521064942839856007658123452839130631421255928",
+      "tier2_Flambaum_K_gp": "-0.088",
+      "kappa_gp_85dps": "-1.829262310175219312185279689414377848588585371496990732867391486384984349556507052166",
+      "kappa_21_bare_85dps": "-6.33657575103786380759503047466203537209492448455763702078786314708523995330400791518",
+      "kappa_21_full_85dps": "-8.165838061213083119780310164076413220683509856054627753655254633470224302860514967346",
+      "cosmic_dq_over_q0_ladder": {
+        "z1089p9_Planck2018_CMB_21919_85dps": "0.0002926804873559295709617867412714456803464192329332017329682413108693371908350587896427",
+        "z1089p9_CMBS4_projected_85dps": "0.00007317012183898239274044668531786142008660480823330043324206032771733429770876469741068",
+        "z17p2_CosmicDawn_21cm_1e_minus_3_85dps": "0.0001224614047576941707148986784219362614266184294706500488258257956609485982391124902593",
+        "z17p2_CosmicDawn_21cm_1e_minus_4_85dps": "0.00001224614047576941707148986784219362614266184294706500488258257956609485982391124902593",
+        "z5p0_JWST_DJA_200spec_21906_85dps": "0.000005506783369601814877646017537022250475717877867638190605797460264006579245561631127128",
+        "z0_Yb_optical_clock_H0inv_21889_85dps": "0.00000000052302",
+        "z0_Th229_nuclear_clock_proj_H0inv_21889_85dps": "0.0000000000000065964",
+        "ladder_span_z1090_over_z0_Yb_85dps": "559597.1231615035198688133174093642314756973594378833179768293963315689473348223579265"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "edges_2018_T21_mK": "-500",
+      "edges_2018_center_MHz": "78.1",
+      "edges_2018_tension_sigma_vs_LCDM": "3.8",
+      "saras3_2022_edges_rejection_pct": "95.3",
+      "hera_2023_Delta2_z7p9_upper_mK2": "457",
+      "hera_2023_Delta2_z10p4_upper_mK2": "3496",
+      "lyman_alpha_irsic_2017_mWDM_keV": "5.3",
+      "lyman_alpha_villasenor_2023_mWDM_keV": "5.7",
+      "mw_satellites_nadler_2021_mWDM_keV": "6.5",
+      "planck_cmb_alpha_bound_z1089": "2.0e-3",
+      "cmbs4_projected_alpha_bound_z1089": "5.0e-4",
+      "hera_skalow_21cm_frac_forecast_cons": "1.0e-3",
+      "skalow_farside_21cm_frac_forecast_opt": "1.0e-4",
+      "jwst_21906_dalpha_z5_bound": "3.763e-5",
+      "yb_clock_21889_dq_dot_per_yr": "3.79e-20",
+      "th229_clock_21889_dq_dot_bal_per_yr": "4.78e-25",
+      "citations": [
+        "J. D. Bowman, A. E. E. Rogers, R. A. Monsalve, T. J. Mozdzen, and N. Mahesh (EDGES), Nature 555 (2018) 67",
+        "S. Singh et al. (SARAS 3), Nature Astronomy 6 (2022) 607 [arXiv:2112.06778]",
+        "HERA Collaboration (Z. Abdurashidova et al.), Astrophys. J. 945 (2023) 124 [arXiv:2210.04912]",
+        "S. R. Furlanetto, S. P. Oh, and F. H. Briggs, Phys. Rep. 433 (2006) 181 [astro-ph/0608032]",
+        "J. R. Pritchard and A. Loeb, Rep. Prog. Phys. 75 (2012) 086901 [arXiv:1109.6012]",
+        "V. Irsic et al., Phys. Rev. D 96 (2017) 023522 [arXiv:1702.01764]",
+        "B. Villasenor et al., Phys. Rev. D 108 (2023) 023502 [arXiv:2209.14220]",
+        "E. O. Nadler et al. (DES), Phys. Rev. Lett. 126 (2021) 091101 [arXiv:2008.00022]",
+        "V. V. Flambaum and A. F. Tedesco, Phys. Rev. C 73 (2006) 055501 [nucl-th/0601050]"
+      ]
+    },
+    "dual_engine_crosscheck": {
+      "certified_quantities_count": 36,
+      "worst_quantity": "T_rad_required_for_EDGES_at_RecFast_K",
+      "max_abs_discrepancy": "4.87284832765e-113",
+      "max_rel_discrepancy": "4.31978259007e-120",
+      "max_flint_arb_rel_radius": "2.30166318586e-128"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873"
+}

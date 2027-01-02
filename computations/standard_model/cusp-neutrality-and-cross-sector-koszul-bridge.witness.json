@@ -1,0 +1,566 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:50:14.113372+00:00",
+  "commitSha": "e91c62435b1be42b342a03359c037aee13dd833f",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification across all 12 Stage-T2 Lean identities"
+    },
+    {
+      "name": "bottomonium_2mb_2L_SO10_45_rel_err_pct",
+      "computed": "0.446892501396",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "SO(10) 45 c_Q=1/sqrt(2) cuts Wave 19 bottomonium error 2.1x (-0.94% -> +0.45% / +0.38% GJ3)"
+    },
+    {
+      "name": "zero_F30_five_charm_hadrons_mean_rel_err_pct",
+      "computed": "1.60336535568",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "2.0",
+      "source": "Zero-F30 charm hadrons (Lambda_c, Sigma_c_bar, Xi_c, Omega_c_bar, D_bar) from #21727 m_c + QOU diquarks"
+    },
+    {
+      "name": "zero_F30_five_bottom_hadrons_mean_rel_err_pct",
+      "computed": "2.04699875429",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "2.5",
+      "source": "Zero-F30 bottom hadrons (Lambda_b, Sigma_b_bar, Xi_b, Omega_b_bar, B_bar) from SO(10) 45 m_b + QOU diquarks"
+    },
+    {
+      "name": "flint_384bit_vs_mpmath_max_abs_discrepancy",
+      "computed": "3.7549092598e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent 384-bit python-flint (arb) vs 100-dps mpmath cross-certification across Pillars 1 & 2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 189,
+  "computation": "cusp-neutrality-and-cross-sector-koszul-bridge",
+  "scriptFile": "cusp_neutrality_and_cross_sector_koszul_bridge_probe.py",
+  "scriptHash": "77c4324b9019",
+  "scriptCommitSha": "e91c62435b1be42b342a03359c037aee13dd833f",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cusp_neutrality_and_cross_sector_koszul_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cusp_neutrality_and_cross_sector_koszul_bridge_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit certified witness (explicit Tier-1 vs Tier-2 separation, zero F30 inputs): (1) Tier-1 cusp-neutrality derivation of ProtonKoszulAugmentationPremise (P = ker(eps_0) forces m_p + 12 m_e = 2 F_Bor m_mu_bare on 3q baryons, 0 on leptons/EW bosons, honest obstruction on q-qbar triality-0 mesons); and (2) SO(10) 45 c_Q=1/sqrt(2) + #21727 m_c + zero-fit QOU diquarks cutting bottomonium error 2.1x-2.5x (+0.38%/+0.45%) and predicting 10 charm/bottom heavy hadrons to 1.6%-2.1% mean error with ZERO F30 external PDG hadron inputs.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "uses_F30_external_PDG_hadrons": false,
+      "q0_anchor": "proton",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "zero_quadrature": true,
+      "zero_float64": true,
+      "explicit_tier1_vs_tier2_separation": true
+    },
+    "symbolic_stage_t2_audit": {
+      "epistemic_tier": "Tier-1 exact closed-form QOU algebra / homological K_0 exact sequence",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/MassTheory/CuspNeutralityAndCrossSectorKoszulBridge.lean",
+      "locally_compiled_lean_v4_35_0": true,
+      "theorems_verified_exact_zero": 12,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "cusp_neutral_mass_subtraction": 0,
+        "cusp_neutral_proton_koszul_sub": 0,
+        "sm_four_sector_lepton_zero": 0,
+        "sm_four_sector_meson_triality_zero": 0,
+        "sm_four_sector_baryon_twelve": 0,
+        "heavy_baryon_diquark_two_thirds_delta_n": 0,
+        "heavy_baryon_diquark_4AB": 0,
+        "heavy_baryon_sigma_lambda_universality": 0,
+        "heavy_baryon_xi_lambda_universality": 0,
+        "heavy_baryon_omega_lambda_universality": 0,
+        "heavy_baryon_bc_split_universality": 0,
+        "heavy_baryon_sextet_savage_curvature": 0
+      }
+    },
+    "pillar1_cusp_neutrality_and_four_sector_koszul": {
+      "epistemic_tier": "Tier-1 exact closed-form QOU algebra / homological K_0 exact sequence",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "proton_cusp_neutral_verification": {
+        "two_F_Bor_85dps": "8.938277471535045058778150261705022255983948194972940641903034360998560141847432760877",
+        "m_p_pred_from_ker_eps0_MeV_85dps": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+        "conserved_sum_mp_plus_12_over_m_mu_bare_85dps": "8.938277471535045058778150261705022255983948194972940641903034360998560141847432760877"
+      },
+      "ew_bosons_zero_cusp_subtraction": {
+        "epistemic_tier_note": "Tier-1 exact closed-form QOU algebra / homological K_0 exact sequence (N_X = 0 from r_W = 0) on corpus QOU M_W, M_Z",
+        "M_W_QOU_MeV": "80239.6723827",
+        "M_W_rel_err_pct": "-0.16116574171",
+        "M_Z_QOU_MeV": "91056.5418018",
+        "M_Z_rel_err_pct": "-0.144161729848"
+      },
+      "cross_sector_ratio_scan": [
+        {
+          "state": "p",
+          "sector": "3q baryon (Rule M, r_W=3, c=4)",
+          "canonical_N_X": 12,
+          "pdg_mass_MeV": "938.27208943",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "8.88024150343",
+            "N_4": "8.89958682614",
+            "N_6": "8.90925948749",
+            "N_8": "8.91893214885",
+            "N_12": "8.93827747156"
+          },
+          "exact_QOU_2_F_Bor_match": "8.938277471535045058778150261705022255983948194972940641903034360998560141847432760877",
+          "proton_conserved_sum_residual": "2.53246e-11"
+        },
+        {
+          "state": "Lambda",
+          "sector": "3q strange baryon (r_W=3)",
+          "canonical_N_X": 12,
+          "pdg_mass_MeV": "1115.683",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "10.5593405078",
+            "N_4": "10.5786858305",
+            "N_6": "10.5883584919",
+            "N_8": "10.5980311532",
+            "N_12": "10.6173764759"
+          }
+        },
+        {
+          "state": "Omega_m",
+          "sector": "3q decuplet baryon (r_W=3)",
+          "canonical_N_X": 12,
+          "pdg_mass_MeV": "1672.45",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "15.8288411962",
+            "N_4": "15.8481865189",
+            "N_6": "15.8578591803",
+            "N_8": "15.8675318416",
+            "N_12": "15.8868771643"
+          }
+        },
+        {
+          "state": "Lambda_c",
+          "sector": "3q charm baryon (r_W=3)",
+          "canonical_N_X": 12,
+          "pdg_mass_MeV": "2286.46",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "21.6401161419",
+            "N_4": "21.6594614646",
+            "N_6": "21.6691341259",
+            "N_8": "21.6788067873",
+            "N_12": "21.69815211"
+          }
+        },
+        {
+          "state": "Lambda_b",
+          "sector": "3q bottom baryon (r_W=3)",
+          "canonical_N_X": 12,
+          "pdg_mass_MeV": "5619.6",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "53.186496449",
+            "N_4": "53.2058417717",
+            "N_6": "53.2155144331",
+            "N_8": "53.2251870944",
+            "N_12": "53.2445324171"
+          }
+        },
+        {
+          "state": "pi_pm",
+          "sector": "q-qbar Goldstone meson (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "139.57039",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "1.32095879638",
+            "N_4": "1.34030411909",
+            "N_6": "1.34997678044",
+            "N_8": "1.3596494418",
+            "N_12": "1.37899476451"
+          }
+        },
+        {
+          "state": "K_pm",
+          "sector": "q-qbar Goldstone meson (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "493.677",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "4.67238771575",
+            "N_4": "4.69173303847",
+            "N_6": "4.70140569982",
+            "N_8": "4.71107836118",
+            "N_12": "4.73042368389"
+          }
+        },
+        {
+          "state": "rho",
+          "sector": "q-qbar vector meson (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "775.26",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "7.33741960941",
+            "N_4": "7.35676493212",
+            "N_6": "7.36643759348",
+            "N_8": "7.37611025483",
+            "N_12": "7.39545557754"
+          }
+        },
+        {
+          "state": "omega",
+          "sector": "q-qbar vector meson (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "782.66",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "7.40745663584",
+            "N_4": "7.42680195855",
+            "N_6": "7.43647461991",
+            "N_8": "7.44614728126",
+            "N_12": "7.46549260397"
+          }
+        },
+        {
+          "state": "phi",
+          "sector": "q-qbar vector meson (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "1019.461",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "9.64865094604",
+            "N_4": "9.66799626876",
+            "N_6": "9.67766893011",
+            "N_8": "9.68734159147",
+            "N_12": "9.70668691418"
+          }
+        },
+        {
+          "state": "Jpsi",
+          "sector": "c-cbar quarkonium (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "3096.9",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "29.3104955607",
+            "N_4": "29.3298408834",
+            "N_6": "29.3395135448",
+            "N_8": "29.3491862061",
+            "N_12": "29.3685315288"
+          }
+        },
+        {
+          "state": "Upsilon",
+          "sector": "b-bbar quarkonium (triality 0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "9460.4",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "89.5376060585",
+            "N_4": "89.5569513812",
+            "N_6": "89.5666240425",
+            "N_8": "89.5762967039",
+            "N_12": "89.5956420266"
+          }
+        },
+        {
+          "state": "M_W",
+          "sector": "Colourless EW boson (r_W=0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "80369.2",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "760.651322231",
+            "N_4": "760.670667554",
+            "N_6": "760.680340215",
+            "N_8": "760.690012876",
+            "N_12": "760.709358199"
+          }
+        },
+        {
+          "state": "M_Z",
+          "sector": "Colourless EW boson (r_W=0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "91188.0",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "863.045454871",
+            "N_4": "863.064800193",
+            "N_6": "863.074472855",
+            "N_8": "863.084145516",
+            "N_12": "863.103490839"
+          }
+        },
+        {
+          "state": "M_H",
+          "sector": "Colourless EW boson (r_W=0)",
+          "canonical_N_X": 0,
+          "pdg_mass_MeV": "125200.0",
+          "ratios_m_plus_N_me_over_m_mu_bare": {
+            "N_0": "1184.95077148",
+            "N_4": "1184.9701168",
+            "N_6": "1184.97978947",
+            "N_8": "1184.98946213",
+            "N_12": "1185.00880745"
+          }
+        }
+      ],
+      "honest_meson_obstruction_verdict": "Testing (m_X + N_X m_e) / m_mu_bare across N_X in {0, 4, 6, 8, 12} confirms that while colourless leptons/EW bosons (N_X = 0) and the 3q proton (N_p = 12, exact 2 F_Bor) obey the cusp-neutral Koszul law, q-qbar mesons (net triality 1 + (-1) = 0) do NOT follow a simple 1/hbar_q^2 hyperbolic volume multiple of m_mu_bare: light pseudoscalars (pi, K) are chiral Goldstone bosons (m_P^2 proportional to m_q Lambda_QCD) and vector/heavy mesons (rho, omega, phi, J/psi, Upsilon) follow constituent/heavy-quark + hyperfine/QCD binding."
+    },
+    "pillar2_zero_F30_heavy_quarkonium_and_baryons": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "uses_F30_external_PDG_hadrons": false,
+      "epistemic_tier_breakdown": {
+        "SO10_45_mixing_and_diquark_sum_rules": "Tier-1 exact closed-form QOU algebra / homological K_0 exact sequence",
+        "BD1_RG_and_GBGS_MvR_pole_conversion": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)"
+      },
+      "qou_zero_fit_diquark_masses_MeV_85dps": {
+        "m_ud0_scalar": "579.3990905713172198711166489676671616202056975050527464843236898109042614680379505942",
+        "m_uu1_axial_vector": "765.5630860066986664115479197636651818060495741515084272136955972339538822625528148838",
+        "m_us0_scalar": "802.5246347518600011046465393987295642926461165491219122490049189798865298832775990806",
+        "m_us1_axial_vector": "927.2589948860058660003712896199777142485694344701520386254685208442931261241395987217",
+        "m_ss1_axial_vector": "1094.022478841279683196335329577589207015439213946568920225386539324021297374535682362",
+        "exact_4AB_diquark_split_MeV": "186.163995435"
+      },
+      "families": {
+        "GJ_norm_qdim3": {
+          "quark_masses_MeV": {
+            "m_b_msbar_SO10_45_85dps": "4153.786608562441615930607761665221513756390389740342243507189208668358301590985596765",
+            "m_b_pole_2L_GBGS_85dps": "4743.591942516856213731926798722345017028911965674938381762859698330007569946943932012",
+            "m_b_pole_3L_MvR_85dps": "4885.207841050681763022250445309217206493824282133328411647791531916782980438264469734",
+            "m_c_msbar_21727_85dps": "1290.017260368369118193816000000000000000000000000000000000000000000000000000000000000",
+            "m_c_pole_2L_GBGS_85dps": "1676.221429085054636323134355181500032687609495356054371450617880165537019734263538770"
+          },
+          "bottomonium_spin_avg": {
+            "two_mb_2L_MeV_85dps": "9487.183885033712427463853597444690034057823931349876763525719396660015139893887864023",
+            "two_mb_2L_rel_err_pct": "0.446892501396",
+            "two_mb_2L_minus_1S_Coul_MeV": "9381.67250768",
+            "two_mb_2L_minus_1S_Coul_rel_err_pct": "-0.670224032593",
+            "wave19_baseline_rel_err_pct": "-0.936927"
+          },
+          "zero_F30_charm_hadrons_5_states": {
+            "mean_abs_rel_err_pct": "1.60336535568",
+            "states": {
+              "Lambda_c": {
+                "pred_MeV_85dps": "2255.620519656371856194251004149167194307815192861107117934941569976441281202301489364",
+                "pdg24_MeV": "2286.46",
+                "rel_err_pct": "-1.3487872232"
+              },
+              "Sigma_c_bar": {
+                "pred_MeV_85dps": "2441.784515091753302734682274945165214493659069507562798664313477399490901996816353654",
+                "pdg24_MeV": "2496.6",
+                "rel_err_pct": "-2.1956054197"
+              },
+              "Xi_c": {
+                "pred_MeV_85dps": "2478.746063836914637427780894580229596980255611905176283699622799145423549617541137850",
+                "pdg24_MeV": "2469.08",
+                "rel_err_pct": "0.391484432943"
+              },
+              "Omega_c_bar": {
+                "pred_MeV_85dps": "2770.243907926334319519469684759089239703048709302623291676004419489558317108799221132",
+                "pdg24_MeV": "2742.5",
+                "rel_err_pct": "1.01162836559"
+              },
+              "D_bar": {
+                "pred_MeV_85dps": "2035.732472658981288711354406213832871067403797851001624966294190354632758266225588176",
+                "pdg24_MeV": "1975.11",
+                "rel_err_pct": "3.06932133699"
+              }
+            }
+          },
+          "zero_F30_bottom_hadrons_5_states": {
+            "mean_abs_rel_err_pct": "2.04699875429",
+            "states": {
+              "Lambda_b": {
+                "pred_MeV_85dps": "5464.606931621998982893367094276884368114029979638381158132115221727687241906302420328",
+                "pdg24_MeV": "5619.6",
+                "rel_err_pct": "-2.7580800836"
+              },
+              "Sigma_b_bar": {
+                "pred_MeV_85dps": "5650.770927057380429433798365072882388299873856284836838861487129150736862700817284618",
+                "pdg24_MeV": "5826.05",
+                "rel_err_pct": "-3.00854048528"
+              },
+              "Xi_b": {
+                "pred_MeV_85dps": "5687.732475802541764126896984707946770786470398682450323896796450896669510321542068814",
+                "pdg24_MeV": "5794.5",
+                "rel_err_pct": "-1.84256664419"
+              },
+              "Omega_b_bar": {
+                "pred_MeV_85dps": "5979.230319891961446218585774886806413509263496079897331873178071240804277812800152096",
+                "pdg24_MeV": "6060.0",
+                "rel_err_pct": "-1.33283300508"
+              },
+              "B_bar": {
+                "pred_MeV_85dps": "5244.718884624608415410470496341550044873618584628275665163467842105878718970226519139",
+                "pdg24_MeV": "5313.42",
+                "rel_err_pct": "-1.29297355329"
+              }
+            }
+          }
+        },
+        "GJ_classical_3": {
+          "quark_masses_MeV": {
+            "m_b_msbar_SO10_45_85dps": "4151.018418519784329850148415130830565197168872656111957218078236095576087940309018706",
+            "m_b_pole_2L_GBGS_85dps": "4740.430691056649648550677504320432107268369382695818929845586120804809299127235943236",
+            "m_b_pole_3L_MvR_85dps": "4881.952213119764062265522382347361128542422419515535030692512988636629187559329009994",
+            "m_c_msbar_21727_85dps": "1316.331899877535469186112000000000000000000000000000000000000000000000000000000000000",
+            "m_c_pole_2L_GBGS_85dps": "1710.414120918741675373294279246650302292187774972691009616718434502676944058799295363"
+          },
+          "bottomonium_spin_avg": {
+            "two_mb_2L_MeV_85dps": "9480.861382113299297101355008640864214536738765391637859691172241609618598254471886472",
+            "two_mb_2L_rel_err_pct": "0.379952113302",
+            "two_mb_2L_minus_1S_Coul_MeV": "9375.42032025",
+            "two_mb_2L_minus_1S_Coul_rel_err_pct": "-0.736419945547",
+            "wave19_baseline_rel_err_pct": "-0.936927"
+          },
+          "zero_F30_charm_hadrons_5_states": {
+            "mean_abs_rel_err_pct": "1.96158195029",
+            "states": {
+              "Lambda_c": {
+                "pred_MeV_85dps": "2289.813211490058895244410928214317463912393472477743756101042124313581205526837245958",
+                "pdg24_MeV": "2286.46",
+                "rel_err_pct": "0.146655156445"
+              },
+              "Sigma_c_bar": {
+                "pred_MeV_85dps": "2475.977206925440341784842199010315484098237349124199436830414031736630826321352110247",
+                "pdg24_MeV": "2496.6",
+                "rel_err_pct": "-0.82603513076"
+              },
+              "Xi_c": {
+                "pred_MeV_85dps": "2512.938755670601676477940818645379866584833891521812921865723353482563473942076894444",
+                "pdg24_MeV": "2469.08",
+                "rel_err_pct": "1.77631974949"
+              },
+              "Omega_c_bar": {
+                "pred_MeV_85dps": "2804.436599760021358569629608824239509307626988919259929842104973826698241433334977726",
+                "pdg24_MeV": "2742.5",
+                "rel_err_pct": "2.25839926199"
+              },
+              "D_bar": {
+                "pred_MeV_85dps": "2069.925164492668327761514330278983140671982077467638263132394744691772682590761344769",
+                "pdg24_MeV": "1975.11",
+                "rel_err_pct": "4.80050045277"
+              }
+            }
+          },
+          "zero_F30_bottom_hadrons_5_states": {
+            "mean_abs_rel_err_pct": "2.1039975156",
+            "states": {
+              "Lambda_b": {
+                "pred_MeV_85dps": "5461.351303691081282136639031315028290162628117020587777176836678447533449027366960588",
+                "pdg24_MeV": "5619.6",
+                "rel_err_pct": "-2.81601352959"
+              },
+              "Sigma_b_bar": {
+                "pred_MeV_85dps": "5647.515299126462728677070302111026310348471993667043457906208585870583069821881824878",
+                "pdg24_MeV": "5826.05",
+                "rel_err_pct": "-3.06442102065"
+              },
+              "Xi_b": {
+                "pred_MeV_85dps": "5684.476847871624063370168921746090692835068536064656942941517907616515717442606609074",
+                "pdg24_MeV": "5794.5",
+                "rel_err_pct": "-1.89875143892"
+              },
+              "Omega_b_bar": {
+                "pred_MeV_85dps": "5975.974691961043745461857711924950335557861633462103950917899527960650484933864692356",
+                "pdg24_MeV": "6060.0",
+                "rel_err_pct": "-1.38655623827"
+              },
+              "B_bar": {
+                "pred_MeV_85dps": "5241.463256693690714653742433379693966922216722010482284208189298825724926091291059400",
+                "pdg24_MeV": "5313.42",
+                "rel_err_pct": "-1.35424535057"
+              }
+            }
+          }
+        }
+      }
+    },
+    "flint_384bit_vs_mpmath_crosscheck": {
+      "flint_prec_bits": 384,
+      "tolerance": "1e-84",
+      "max_abs_discrepancy": "3.75491e-92",
+      "per_observable_discrepancy": {
+        "vol41": "1.33899e-95",
+        "f_bor": "4.27788e-95",
+        "c2_4": "1.58585e-95",
+        "c2_3": "2.24316e-94",
+        "m_ud0": "7.31512e-99",
+        "m_ss1": "3.75491e-92",
+        "ups_2l_gjn": "3.58522e-92",
+        "lam_c_gjn": "2.81431e-92",
+        "om_c_gjn": "9.40596e-93",
+        "lam_b_gjn": "1.31022e-92",
+        "om_b_gjn": "2.44469e-92"
+      }
+    },
+    "headline_summary": {
+      "pillar1_cusp_neutrality": "Split cusp-boundary augmentation 0 -> ker(eps_0) -> B_bulk -> Z_0 -> 0 forces m(p_phys) = m(b_bulk) - 12 m_e on Rule-M 3q baryons, 0 on colourless leptons/EW bosons; honest negative result: q-qbar triality-0 mesons do not follow 1/hbar_q^2 volume law",
+      "pillar2_bottomonium_cut": "Upsilon/eta_b spin-avg 2 m_b^2L: GJ_norm_qdim3 = 9487.1 MeV (0.446%), GJ_classical_3 = 9480.8 MeV (0.379%) vs Wave 19 -0.94% (2.1x-2.5x error cut)",
+      "pillar2_zero_F30_heavy_hadrons": "ZERO F30 PDG hadron inputs: 5 charm hadrons mean |err| = 1.603% (Lambda_c -1.35% / +0.15% GJ3, Xi_c +0.39%, Omega_c_bar +1.01%); 5 bottom hadrons mean |err| = 2.046% (Omega_b_bar -1.33%, B_bar -1.29%)"
+    },
+    "comparison_boundary_experimental": {
+      "codata22_m_e_MeV": "0.51099895069",
+      "codata22_m_p_MeV": "938.27208943",
+      "codata22_mp_over_me": "1836.152673426",
+      "pdg24_pi_pm_MeV": "139.57039",
+      "pdg24_K_pm_MeV": "493.677",
+      "pdg24_rho_MeV": "775.26",
+      "pdg24_omega_MeV": "782.66",
+      "pdg24_phi_MeV": "1019.461",
+      "pdg24_Jpsi_MeV": "3096.900",
+      "pdg24_etac_MeV": "2984.1",
+      "pdg24_Jpsi_spin_avg_MeV": "3068.7",
+      "pdg24_Upsilon_MeV": "9460.40",
+      "pdg24_etab_MeV": "9398.7",
+      "pdg24_Upsilon_spin_avg_MeV": "9444.975",
+      "pdg24_Lambda_MeV": "1115.683",
+      "pdg24_Omega_m_MeV": "1672.45",
+      "pdg24_Lambda_c_MeV": "2286.46",
+      "pdg24_Sigma_c_bar_MeV": "2496.60",
+      "pdg24_Xi_c_MeV": "2469.08",
+      "pdg24_Omega_c_bar_MeV": "2742.50",
+      "pdg24_D_bar_MeV": "1975.11",
+      "pdg24_Lambda_b_MeV": "5619.60",
+      "pdg24_Sigma_b_bar_MeV": "5826.05",
+      "pdg24_Xi_b_MeV": "5794.50",
+      "pdg24_Omega_b_bar_MeV": "6060.00",
+      "pdg24_B_bar_MeV": "5313.42",
+      "pdg24_Lambda_b_minus_Lambda_c_MeV": "3333.14",
+      "pdg24_M_W_MeV": "80369.2",
+      "pdg24_M_Z_MeV": "91188.0",
+      "pdg24_M_H_MeV": "125200.0"
+    },
+    "elapsed_ms": 519
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

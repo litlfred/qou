@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-quantum-pentagon-one-parameter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-pentagon-one-parameter",
+  "kind": "proposition",
+  "title": "The quantum pentagon holds for two quantum exponentials only if they have the same parameter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-faddeev-kashaev-pentagon-quantum-plane"
+  ],
+  "cites": [
+    "references/kirillov1995",
+    "references/faddeev_kashaev1994"
+  ],
+  "tags": [
+    "pentagon",
+    "quantum-dilogarithm",
+    "quantum-torus"
+  ],
+  "leanRef": "qou:QOU.Core.MixedPentagon.mixed_pentagon",
+  "text": "quantum-pentagon-one-parameter.md",
+  "provenance": "authored"
+}

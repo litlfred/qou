@@ -46,9 +46,7 @@ measurements + one exact arithmetic identity; no fit, no anchor.
 import json
 import os
 from datetime import datetime, timezone
-from math import comb, lgamma
-
-from mpmath import mp, mpf, log
+from mpmath import mp, mpf, log, loggamma
 
 M_MAX = 200
 # Q0 is bound BELOW, after the path bridge -- it is read from the anchor now
@@ -163,7 +161,7 @@ def _main():
     # (diagnostic only) s_m = theta_m/C(m,2), polluted by the linear term
     rows = []
     for m in range(4, M_MAX):
-        rows.append((m, theta[m] / comb(m, 2)))
+        rows.append((m, theta[m] / (m * (m - 1) // 2)))
     s_vals = [r[1] for r in rows]
 
     def at(mlo, mhi):
@@ -175,14 +173,14 @@ def _main():
 
     # (C) Gevrey-1/2 effective order o_m = 2 log I(m)/log(m!)
     def lfact(n):
-        return mpf(lgamma(n + 1))
+        return loggamma(n + 1)
     o = [(2 * log(mpf(I[m])) / lfact(m)) if m >= 2 else mpf(0) for m in range(M_MAX)]
     o_lo, _ = window_stats(o, 20, 40)
     o_hi, _ = window_stats(o, 160, 180)
     o_drift = abs(o_hi - o_lo)
 
     # exact arithmetic identity (claim B leading order): C(m,2) = sum_{k=1}^m (k-1)
-    ident_ok = all(comb(m, 2) == sum(k - 1 for k in range(1, m + 1))
+    ident_ok = all((m * (m - 1) // 2) == sum(k - 1 for k in range(1, m + 1))
                    for m in range(2, 50))
 
     print("== theta-order vs jet order vs GS Poincare q-degree ==")

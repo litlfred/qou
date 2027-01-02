@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-tilting-modules-tensor-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tilting-modules-tensor-powers",
+  "kind": "proposition",
+  "title": "The tilting modules of $U_q(\\mathfrak{sl}_2)$ are the direct summands of tensor powers",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
+    "papers/meqou-geometry-and-mass/blocks/prop-truncated-category-every-root"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-tilting-modules-tensor-powers"
+  ],
+  "cites": [
+    "references/andersen1992",
+    "references/bakalovkirillov2001"
+  ],
+  "tags": [
+    "fusion-category",
+    "root-of-unity",
+    "temperley-lieb",
+    "tilting-modules",
+    "weyl-module"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers",
+  "text": "tilting-modules-tensor-powers.md",
+  "provenance": "authored"
+}

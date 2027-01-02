@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-reeb-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-reeb-unique",
+  "kind": "proposition",
+  "title": "When the normalised one-form is unique",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-categorical-reeb-exists",
+    "papers/meqou-foundations/blocks/def-categorical-reeb"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-reeb-unique"
+  ],
+  "tags": [
+    "uniqueness",
+    "reeb",
+    "derivation"
+  ],
+  "leanRef": "qou:InvariantConnectionForm.normalised_unique_iff",
+  "text": "categorical-reeb-unique.md",
+  "leanSource": "categorical-reeb-unique.lean",
+  "provenance": "authored"
+}

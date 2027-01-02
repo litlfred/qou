@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/demazure-standard-columns",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/demazure-standard-columns"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "73f18a90a021",
+          "ts": "a8312af9697d",
+          "lean": "2a3f04036278",
+          "lean_statement": "71418f4b455b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "539452f0ee1413ba9f14fa036303fb5ec67e653f",
+        "evidence": "Independent reading 2026-12-23: PASS, no findings; statement compared item by item with demazure_standard_columns, proof steps checked by hand; the reader's four notes applied."
+      },
+      {
+        "field_hash": {
+          "md": "4215bacdeb56",
+          "ts": "76eb1f3f4c0a",
+          "lean": "2a3f04036278",
+          "lean_statement": "71418f4b455b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      }
+    ]
+  }
+}

@@ -26,6 +26,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder
+from mpmath import mpf
+
+
+def _eig(v):
+    """Upstream witnesses now store eigenvalues as decimal strings; read them exactly."""
+    return mpf(str(v))
 
 
 def transpose(p):
@@ -62,13 +68,13 @@ def main():
                 shape = tuple(v.get("shape", []))
                 me = v.get("min_eig") or v.get("min_eig_lanczos")
                 if shape and me is not None:
-                    all_min_eig[shape] = me
+                    all_min_eig[shape] = _eig(me)
         elif isinstance(items, list):
             for v in items:
                 shape = tuple(v.get("shape", []) or v.get("partition", []))
                 me = v.get("min_eig")
                 if shape and me is not None:
-                    all_min_eig[shape] = me
+                    all_min_eig[shape] = _eig(me)
 
     # Also try probe-4d if witness exists
     p4d = base / "probe-4d-li6-aggressive-scan.witness.json"
@@ -80,7 +86,7 @@ def main():
             shape = tuple(v.get("shape", []))
             me = v.get("min_eig")
             if shape and me is not None:
-                all_min_eig[shape] = me
+                all_min_eig[shape] = _eig(me)
 
     print(f"Aggregated min_eig data for {len(all_min_eig)} partitions at n=18\n")
 

@@ -4,7 +4,7 @@
   "note": "Refresh 2026-11-28: the 15 introduction segments whose English changed in qou#10096. Machine translations, unreviewed by a person.",
   "payloads": [
     {
-      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "block": "folio/meqou-foundations/introduction/chapter-overview.md",
       "line": 14,
       "segment": "N01",
       "locale": "es",
@@ -26,7 +26,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "block": "folio/meqou-foundations/introduction/chapter-overview.md",
       "line": 18,
       "segment": "N02",
       "locale": "es",
@@ -48,7 +48,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "block": "folio/meqou-foundations/introduction/chapter-overview.md",
       "line": 22,
       "segment": "N03",
       "locale": "es",
@@ -70,7 +70,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "block": "folio/meqou-foundations/introduction/chapter-overview.md",
       "line": 26,
       "segment": "N04",
       "locale": "es",
@@ -92,7 +92,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md",
+      "block": "folio/meqou-foundations/introduction/intro-model-and-measurement.md",
       "line": 18,
       "segment": "N05",
       "locale": "es",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md",
+      "block": "folio/meqou-foundations/introduction/intro-particles-as-knots.md",
       "line": 48,
       "segment": "N06",
       "locale": "es",
@@ -144,7 +144,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md",
+      "block": "folio/meqou-foundations/introduction/intro-structure-to-numbers.md",
       "line": 49,
       "segment": "N07",
       "locale": "es",
@@ -166,7 +166,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
+      "block": "folio/meqou-foundations/introduction/intro-substrate-parameter.md",
       "line": 31,
       "segment": "N08",
       "locale": "es",
@@ -188,7 +188,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
+      "block": "folio/meqou-foundations/introduction/intro-substrate-parameter.md",
       "line": 47,
       "segment": "N09",
       "locale": "es",
@@ -210,7 +210,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 1,
       "segment": "N10",
       "locale": "es",
@@ -232,7 +232,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 13,
       "segment": "N11",
       "locale": "es",
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 29,
       "segment": "N12",
       "locale": "es",
@@ -280,7 +280,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 48,
       "segment": "N13",
       "locale": "es",
@@ -302,7 +302,7 @@
       "uncertainties": []
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 93,
       "segment": "N14",
       "locale": "es",
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "block": "folio/meqou-foundations/introduction/intro.md",
       "line": 133,
       "segment": "N15",
       "locale": "es",

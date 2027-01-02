@@ -8,12 +8,12 @@ export default remark({
   uses: [
     "sec:p-vs-np-boundary-intro",
     "conj:qou-p-neq-np",
-    "quantum-observable-universe:prop:block-rigidity",
-    "quantum-observable-universe:prop:bounded-width-trace-cost",
-    "quantum-observable-universe:prop:jvw-tractable-orders",
-    "quantum-observable-universe:def:observation",
-    "quantum-observable-universe:prop:q-game-of-life",
-    "quantum-observable-universe:prop:reeb-turing-completeness-classical",
+    "meqou-geometry-and-mass:prop:block-rigidity",
+    "meqou-standard-model:prop:bounded-width-trace-cost",
+    "meqou-geometry-and-mass:prop:jvw-tractable-orders",
+    "meqou-foundations:def:observation",
+    "meqou-standard-model:prop:q-game-of-life",
+    "meqou-geometry-and-mass:prop:reeb-turing-completeness-classical",
   ],
   cites: [
     "jaeger1990",

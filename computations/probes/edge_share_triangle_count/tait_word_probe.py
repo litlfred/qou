@@ -20,4 +20,7 @@ for i,r in enumerate(rows):
     if i:
         p=rows[i-1]; r["d_e"]=r["n_e"]-p["n_e"]; r["d_t"]=r["n_t"]-p["n_t"]; r["d_tet"]=r["n_tet"]-p["n_tet"]
     print(r)
-json.dump(q0_stamped({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/tait_word_probe.py","audit_only":True,"free_parameters":0,"result":rows}, "proton"),open(Path(__file__).parent/"tait-word.witness.json","w"),indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/tait_word_probe.py","audit_only":True,"free_parameters":0,"result":rows}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="proton")
+json.dump(_payload, open(Path(__file__).parent/"tait-word.witness.json","w"), indent=1)

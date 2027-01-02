@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/thrice-punctured-exceptional-divisor",
+    "path": "folio/meqou-foundations/lifting-and-descent/thrice-punctured-exceptional-divisor"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e03e04ccf1f1",
+          "ts": "b6b85eca8938"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Cold verify: all four items match QOU.MassTheory.ThricePuncturedLineHalf (no_int_points, one_sub_mem, inv_mem, neg_one_mem_iff, two_mem, half_mem, neg_qsq_mem, framed_weight_eq) over pure [CommRing R]; Kim (2005) scope explicitly bounded to finiteness without selecting physical weights."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "e03e04ccf1f1",
+          "ts": "b6b85eca8938"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Clean theorem statement and bounded Kim motivic Chabauty remark; zero overclaims."
+      }
+    ]
+  }
+}

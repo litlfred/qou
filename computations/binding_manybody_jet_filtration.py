@@ -40,6 +40,7 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 import json, sys
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
 
@@ -119,7 +120,7 @@ NUCLEONS = {"D": 2, "T": 3, "3He": 3, "4He": 4}
 
 
 def main() -> int:
-    print(f"  q₀ = {float(q):.6f}   m_e = {float(M_E):.6f} MeV\n")
+    print(f"  q₀ = {Decimal(mp.nstr(q, 20)):.6f}   m_e = {Decimal(mp.nstr(M_E, 20)):.6f} MeV\n")
 
     # ── 1. The super-exponential SW periods a_D^(n) = lw(n−1) ──────────────────
     print("  SW jet-prolongation periods a_D^(n) = lw(n−1) = (1/n)Σ_{λ⊢n} dim_q")
@@ -129,9 +130,9 @@ def main() -> int:
     for n in range(1, 9):
         aD = a_D(n)
         periods[n] = aD
-        ratio = f"{float(aD/prev):.3f}" if prev else "  —  "
+        ratio = f"{Decimal(mp.nstr(aD/prev, 20)):.3f}" if prev else "  —  "
         tag = "  ← EXTENSIVE (ratio grows ⇒ super-exp)" if n >= 5 else ""
-        print(f"     a_D^({n}) = {float(aD):10.4f}   ratio {ratio}{tag}")
+        print(f"     a_D^({n}) = {Decimal(mp.nstr(aD, 20)):10.4f}   ratio {ratio}{tag}")
         prev = aD
     print()
 
@@ -142,16 +143,16 @@ def main() -> int:
         B = mp.fsum(M_E * periods[n] for n in range(2, A + 1))
         Bjet[K] = B
         err = (B - AME_B[K]) / AME_B[K]
-        print(f"     {K:<4} A={A}  B_jet={float(B):8.4f}  AME={float(AME_B[K]):8.4f}"
-              f"  err={float(err)*100:+8.1f}%")
+        print(f"     {K:<4} A={A}  B_jet={Decimal(mp.nstr(B, 20)):8.4f}  AME={Decimal(mp.nstr(AME_B[K], 20)):8.4f}"
+              f"  err={Decimal(mp.nstr(err * 100, 20)):+8.1f}%")
 
     # ── 3. The decisive metric: EXTENSIVE GROWTH ratio vs experiment ──────────
     #     (the intensive arccos-phase probe could NOT track this ~13× growth) ──
     growth_pred = Bjet["4He"] / Bjet["D"]
     growth_exp = AME_B["4He"] / AME_B["D"]
     print(f"\n  ⁴He/D binding-growth ratio:")
-    print(f"     experiment          = {float(growth_exp):6.2f}×")
-    print(f"     jet-filtration (lw) = {float(growth_pred):6.2f}×   "
+    print(f"     experiment          = {Decimal(mp.nstr(growth_exp, 20)):6.2f}×")
+    print(f"     jet-filtration (lw) = {Decimal(mp.nstr(growth_pred, 20)):6.2f}×   "
           f"(intensive arccos-phase was ~flat ⇒ could not grow)")
 
     # single global scale (diagnostic only — reports how close the SHAPE is)
@@ -159,21 +160,21 @@ def main() -> int:
     den = mp.fsum(Bjet[K] ** 2 for K in AME_B)
     scale = num / den
     worst = mp.mpf(0)
-    print(f"\n  Shape check (one global scale {float(scale):.3f}, diagnostic):")
+    print(f"\n  Shape check (one global scale {Decimal(mp.nstr(scale, 20)):.3f}, diagnostic):")
     for K in AME_B:
         Bs = scale * Bjet[K]
         err = (Bs - AME_B[K]) / AME_B[K]
         worst = max(worst, abs(err))
-        print(f"     {K:<4} B={float(Bs):8.4f}  AME={float(AME_B[K]):8.4f}  err={float(err)*100:+7.1f}%")
-    print(f"     worst |err| = {float(worst)*100:.1f}%  (w_n=1; residue-weight ρ·A rule is the open refinement)")
+        print(f"     {K:<4} B={Decimal(mp.nstr(Bs, 20)):8.4f}  AME={Decimal(mp.nstr(AME_B[K], 20)):8.4f}  err={Decimal(mp.nstr(err * 100, 20)):+7.1f}%")
+    print(f"     worst |err| = {Decimal(mp.nstr(worst * 100, 20)):.1f}%  (w_n=1; residue-weight ρ·A rule is the open refinement)")
 
     # ── verdict ───────────────────────────────────────────────────────────────
     print("\n### Reading")
     print("  • The super-exponential SW period a_D^(n)=lw(n−1) (na-Stokes / mean")
     print("    quantum-dim) IS the EXTENSIVE channel — a_D^(n) grows without bound,")
     print("    unlike the bounded arccos-rotation phase that failed to track A-growth.")
-    print(f"  • Unit-weight jet-filtration already produces a {float(growth_pred):.1f}× ⁴He/D")
-    print(f"    growth (exp {float(growth_exp):.1f}×) — the EXTENSIVE mechanism is present;")
+    print(f"  • Unit-weight jet-filtration already produces a {Decimal(mp.nstr(growth_pred, 20)):.1f}× ⁴He/D")
+    print(f"    growth (exp {Decimal(mp.nstr(growth_exp, 20)):.1f}×) — the EXTENSIVE mechanism is present;")
     print("    the residual is the per-body residue weight w_n(K) (the ρ·A scale rule,")
     print("    a q-difference recursion OUTPUT per the conjecture — NOT fitted here).")
     print("  • This closes the *mechanism* half of the θ_λ magnitude gate (extensive")
@@ -196,10 +197,13 @@ def main() -> int:
             wb.add_assertion(
                 name="sw_period_is_extensive_channel",
                 computed=str(int(growth_pred > 3)), expected="1", tolerance=0,
-                source=(f"unit-weight jet-filtration ⁴He/D growth = {float(growth_pred):.2f}× "
-                        f"(exp {float(growth_exp):.2f}×) — the super-exp SW period supplies "
+                source=(f"unit-weight jet-filtration ⁴He/D growth = {Decimal(mp.nstr(growth_pred, 20)):.2f}× "
+                        f"(exp {Decimal(mp.nstr(growth_exp, 20)):.2f}×) — the super-exp SW period supplies "
                         "extensive A-growth the intensive arccos-phase could not."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "evaluates quantum dimensions dim_q and SW jet periods a_D^(n) at proton-anchored Q_MP",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness emit skipped: {e})")

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-embedding-independence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:embedding-independence",
+  "kind": "proposition",
+  "title": "The trace of a hadron does not depend on the embeddings of its constituents",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-standard-model/blocks/def-categorical-transfer-matrix",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-hecke-functional",
+    "papers/meqou-standard-model/blocks/prop-transfer-matrix-level-independence"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-embedding-independence"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hadron",
+    "markov-trace",
+    "pawlei",
+    "embedding",
+    "coloured-braid"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.ColouredHeckeTrace.embedding_independence",
+  "text": "embedding-independence.md",
+  "provenance": "authored"
+}

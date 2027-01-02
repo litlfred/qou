@@ -27,7 +27,6 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -99,7 +98,7 @@ def main():
     for shape, y_val in trace_dominant:
         rows = len(shape)
         kind = "2-row long-string" if rows == 2 else f"{rows}-row"
-        print(f"{str(list(shape)):>30s}  {float(y_val):+13.4e}  {rows:>4d}  {kind}")
+        print(f"{str(list(shape)):>30s}  {_mp.nstr(y_val, 5):>13s}  {rows:>4d}  {kind}")
 
     print()
     print("=== PSD-dominant family at n=18 (deepest min_eig) ===")
@@ -109,18 +108,18 @@ def main():
         rows = len(shape)
         cols = max(shape)
         kind = "rect" if len(set(shape)) == 1 else "multi-step"
-        print(f"{str(list(shape)):>30s}  {float(m):>+10.4f}  "
-              f"{float(y_val):+13.4e}  {rows:>4d}  {cols:>4d}  {kind}")
+        print(f"{str(list(shape)):>30s}  {_mp.nstr(m, 5):>10s}  "
+              f"{_mp.nstr(y_val, 5):>13s}  {rows:>4d}  {cols:>4d}  {kind}")
 
     # Magnitude separation
     max_trace_y = max(abs(y) for _, y in trace_dominant)
     deepest_shape = psd_sorted[0][0]
     deepest_y = abs(ydict[deepest_shape])
-    ratio = max_trace_y / deepest_y if deepest_y > 0 else float("inf")
+    ratio = max_trace_y / deepest_y if deepest_y > 0 else _mp.inf
     print()
     print(f"=== Orthogonality magnitude separation ===")
-    print(f"  Top trace |y_λ|     = {float(max_trace_y):.4e}   at λ = {list(trace_dominant[0][0])}")
-    print(f"  Deepest PSD |y_λ|   = {float(deepest_y):.4e}   at λ = {list(deepest_shape)}")
+    print(f"  Top trace |y_λ|     = {_mp.nstr(max_trace_y, 5)}   at λ = {list(trace_dominant[0][0])}")
+    print(f"  Deepest PSD |y_λ|   = {_mp.nstr(deepest_y, 5)}   at λ = {list(deepest_shape)}")
     # Under convention D the PSD-dominant family is 3+ row, so every y_λ in
     # it is EXACTLY zero and the separation is total rather than large. The
     # ratio is then infinite, and `log10(inf)` raised OverflowError here —
@@ -131,8 +130,8 @@ def main():
         print("  Magnitude ratio     = EXACT SEPARATION "
               "(PSD-dominant y_λ identically 0 under convention D)")
     else:
-        print(f"  Magnitude ratio     = {float(ratio):.4e}  "
-              f"(≈ 10^{int(round(math.log10(ratio)))})")
+        print(f"  Magnitude ratio     = {_mp.nstr(ratio, 5)}  "
+              f"(≈ 10^{int(_mp.nint(_mp.log10(ratio)))})")
 
     out = WitnessBuilder("probe-1b-li6-orthogonality", engine="python")
     out.set_description(
@@ -172,7 +171,7 @@ def main():
         "top_trace_abs_y": max_trace_y,
         "deepest_psd_abs_y": deepest_y,
         "ratio_trace_over_psd": None if _exact else ratio,
-        "log10_ratio": None if _exact else math.log10(ratio),
+        "log10_ratio": None if _exact else _mp.nstr(_mp.log10(ratio), 12),
         "separation_kind": "exact" if _exact else "finite_ratio",
         "separation_note": (
             "PSD-dominant y_lambda is identically 0 under convention D "
@@ -193,7 +192,7 @@ def main():
             "PSD-dominant y_lambda identically 0 under convention D — "
             "exact separation, which subsumes the >=1e8 threshold"
             if _exact
-            else f"max trace |y_λ| / deepest PSD |y_λ| = {float(ratio):.4e}"
+            else f"max trace |y_λ| / deepest PSD |y_λ| = {_mp.nstr(ratio, 5)}"
         ),
     )
 

@@ -41,7 +41,14 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - i + 1) // i
+    return res
 from pathlib import Path
 
 import mpmath as mp

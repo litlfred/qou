@@ -1,7 +1,6 @@
 {
  "engine": "mpmath",
  "scriptFile": "logsine_smooth_defect_constant.py",
- "commitSha": "dc8f6652b3702f968c80ae940d7dca95445692c6",
  "description": "L4-1 correction evidence: the antitone squeeze of LogSineSmoothPart.smooth_defect_squeeze brackets the scaled smooth defect but does NOT pin van der Veen's 1/2 constant \u2014 the true limit is the midpoint of the proved interval. Lemma 3's explicit -(1/2) log 2N therefore still needs the Riemann/mean-value refinement (bean qou-shrp).",
  "computation": "logsine_smooth_defect_constant",
  "audit_only": true,
@@ -37,5 +36,13 @@
  ],
  "squeeze_pins_the_half": false,
  "verdict_gap_is_factor_two": true,
- "timestamp": "2026-08-11T11:20:25+00:00"
+ "timestamp": "2026-12-30T17:29:22+00:00",
+ "scriptHash": "01f23c249c45",
+ "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+ "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+ "computedAt": "2026-12-30T17:29:22.884976+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -60,39 +60,39 @@
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/direct-limit-intro.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/direct-limit-lusztig.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/lifting-and-descent-chapter-thread.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-proof.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state-proof.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.lean"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state.lean"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/weak-equiv-gns-vectors.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/weak-equiv-gns-vectors.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md"
+      "ref": "folio/meqou-foundations/quantum-universes/frobenius-hopf-substrate.md"
     }
   ],
   "decidedAt": "2026-12-27",

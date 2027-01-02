@@ -40,7 +40,7 @@
             {
               "action": "compute-check",
               "rationale": "The corpus has a PSLQ independence probe for the same zeta_5 target; the paper's standard-relation count for weight 3, level 5 is an independent bound to check the probe's basis against. A bound to cross-check, not a value to adopt.",
-              "target": "folio/quantum-observable-universe/mass-theory/cl3-zeta5-pslq-independence.md",
+              "target": "folio/meqou-standard-model/mass-theory/cl3-zeta5-pslq-independence.md",
               "bean": "qou-cmjv"
             }
           ],

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:08:59.902399+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-01T18:08:24.499704+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "quadratic_relation_symbolic",
@@ -87,8 +87,8 @@
   "durationMs": 0,
   "computation": "qbeta-hecke-symbolic-seminormal",
   "scriptFile": "qbeta_hecke_symbolic_seminormal_probe.py",
-  "scriptHash": "4ca555fed78c",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "8125aba08aef",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

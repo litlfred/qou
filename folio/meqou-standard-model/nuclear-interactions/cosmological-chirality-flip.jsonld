@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-cosmological-chirality-flip",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cosmological-chirality-flip",
+  "kind": "remark",
+  "title": "Chirality reversal at cosmological extremes",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-cosmological-limits",
+    "papers/meqou-empirics/blocks/sec-cp-violation-evidence",
+    "papers/meqou-foundations/blocks/prop-u1-equivariant-reduction",
+    "papers/meqou-standard-model/blocks/rem-symmetry-preserving-leptons",
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+    "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-is-qou-passage"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "tags": [
+    "big-bang",
+    "heat-death",
+    "chirality",
+    "cosmological",
+    "observability",
+    "frobenius-degeneration",
+    "aeon"
+  ],
+  "text": "cosmological-chirality-flip.md",
+  "provenance": "authored"
+}

@@ -95,7 +95,7 @@ open Finset QOU.FluidDynamics QOU.FluidDynamics.QLegendreClassical
 
 section FieldLevel
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Net transfer into mode `j`**: what arrives from lower modes minus what
     leaves for higher modes, among the modes `0, …, N−1`. -/
@@ -188,7 +188,7 @@ end FieldLevel
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **One-way flux.** If every forward transfer is non-negative, so is the flux
     across every cut. -/
@@ -242,6 +242,7 @@ theorem flux_not_infinitesimal_window (N n : ℕ) (hn : n ≤ N) (τ : ℕ → �
     (e' : ℕ → K) {δ ν η : K} (u a : ℕ → K)
     (hrate : ∀ j, e' j = netTransfer N τ j - ν * lamz (1 + δ) (1 + u j) * a j ^ 2)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hνδ : ν ≤ δ)
+    (hδu : IsUnit δ) (hu1 : ∀ j ∈ range n, IsUnit (1 + u j))
     (hu : ∀ j ∈ range n, 0 ≤ u j)
     (hη : ∀ j ∈ range n, 4 * u j * (u j + δ) ≤ η * δ)
     (hηi : Infinitesimal η) (hE : IsFinite (∑ j ∈ range n, a j ^ 2))
@@ -249,7 +250,7 @@ theorem flux_not_infinitesimal_window (N n : ℕ) (hn : n ≤ N) (τ : ℕ → �
     (hL : ¬ Infinitesimal (-(∑ j ∈ range n, e' j))) :
     ¬ Infinitesimal (cutFlux N τ n) :=
   flux_not_infinitesimal N n hn τ e' (fun j => ν * lamz (1 + δ) (1 + u j) * a j ^ 2)
-    hrate (dissipation_le_of_shallow (range n) u a hδ hδ1 hνδ hu hη) hL0 hL
+    hrate (dissipation_le_of_shallow (range n) u a hδ hδ1 hνδ hδu hu1 hu hη) hL0 hL
     (hηi.mul_finite hE)
 
 /-- **The flux through a cut of a forward chain.**
@@ -265,17 +266,19 @@ theorem forward_chain_cut_flux (N n : ℕ) (hn : n ≤ N) (τ : ℕ → ℕ → 
       ∑ j ∈ range N, netTransfer N τ j = 0 ∧
       ((∀ i l, i < l → 0 ≤ τ i l) → 0 ≤ cutFlux N τ n)) ∧
     (∀ κ, ∑ j ∈ range n, d j ≤ κ → -(∑ j ∈ range n, e' j) - κ ≤ cutFlux N τ n) ∧
-    ∀ (δ ν η : K) (u a : ℕ → K), 0 < δ → δ ≤ 1 → ν ≤ δ → (∀ j ∈ range n, 0 ≤ u j) →
-      (∀ j, d j = ν * ((1 + δ) * u j * ((1 + δ) * (1 + u j) - 1) / (δ ^ 2 * (1 + u j)))
-        * a j ^ 2) →
+    ∀ (δ ν η : K) (u a : ℕ → K), 0 < δ → δ ≤ 1 → ν ≤ δ →
+      IsUnit δ → (∀ j ∈ range n, IsUnit (1 + u j)) → (∀ j ∈ range n, 0 ≤ u j) →
+      (∀ j, d j = ν * ((1 + δ) * u j * ((1 + δ) * (1 + u j) - 1) *
+          Ring.inverse (δ ^ 2 * (1 + u j))) * a j ^ 2) →
       (∀ j ∈ range n, 4 * u j * (u j + δ) ≤ η * δ) → Infinitesimal η →
       IsFinite (∑ j ∈ range n, a j ^ 2) → 0 < -(∑ j ∈ range n, e' j) →
       ¬ Infinitesimal (-(∑ j ∈ range n, e' j)) → ¬ Infinitesimal (cutFlux N τ n) := by
   refine ⟨⟨cut_balance N n hn τ, deep_balance N n hn τ, transfer_conserves N τ,
-    cutFlux_nonneg N n τ⟩, fun κ hκ => ?_, fun δ ν η u a hδ hδ1 hνδ hu hd hη hηi hE hL0 hL => ?_⟩
+    cutFlux_nonneg N n τ⟩, fun κ hκ => ?_,
+    fun δ ν η u a hδ hδ1 hνδ hδu hu1 hu hd hη hηi hE hL0 hL => ?_⟩
   · simpa using flux_ge_of_shallow_loss N n hn τ e' d hrate (η := κ) (E := 1) (by simpa using hκ)
-  · refine flux_not_infinitesimal_window N n hn τ e' u a (fun j => ?_) hδ hδ1 hνδ hu hη hηi hE
-      hL0 hL
+  · refine flux_not_infinitesimal_window N n hn τ e' u a (fun j => ?_) hδ hδ1 hνδ hδu hu1 hu hη
+      hηi hE hL0 hL
     rw [hrate j, hd j, lamz, add_sub_cancel_left, add_sub_cancel_left]
 
 end Ordered

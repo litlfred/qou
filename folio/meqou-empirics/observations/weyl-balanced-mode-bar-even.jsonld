@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-weyl-balanced-mode-bar-even",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weyl-balanced-mode-bar-even",
+  "kind": "proposition",
+  "title": "Each harmonic mode of the Weyl-balanced quantum dilogarithm is even under $q \\leftrightarrow q^{-1}$",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-weyl-balanced-mode-bar-even"
+  ],
+  "tags": [
+    "beta-decay",
+    "nine-strand",
+    "quantum-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NineStrandConditionalDischarge.weyl_balanced_gq_sinh_bar_even_commRing",
+  "text": "weyl-balanced-mode-bar-even.md",
+  "provenance": "authored"
+}

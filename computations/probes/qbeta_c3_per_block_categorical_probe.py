@@ -287,7 +287,18 @@ def _run_main() -> int:
         engine="sympy series + mpmath 65 dps",
         output_dir=HERE,
     )
-    _save_silent_witness(wb)
+    _save_silent_witness(
+        wb,
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": q_str,
+            "q0AnchorReason": (
+                "evaluates per-Wedderburn-block c_3 scaffold at canonical "
+                "proton pin q_parameter.Q_50_DIGIT_STR and proton-anchored "
+                "y-lambda-at-q0.witness.json"
+            ),
+        },
+    )
     elapsed = time.perf_counter() - t0
     print(f"\n  Elapsed: {elapsed:.1f} s")
     print(f"  Witness: qbeta-c3-per-block-categorical-probe.witness.json")
@@ -296,12 +307,14 @@ def _run_main() -> int:
     return 0
 
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

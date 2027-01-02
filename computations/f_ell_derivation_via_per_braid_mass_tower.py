@@ -42,6 +42,12 @@ Audit-only; no production wiring.
 """
 
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 
@@ -83,9 +89,9 @@ def main() -> int:
     z = q0 ** 3 / (q0 ** 2 + 1)
 
     print("=== Substrate at q_0 ===")
-    print(f"  q_0 = {float(q0):.15f}")
-    print(f"  h   = {float(h):.10f}")
-    print(f"  z   = {float(z):.10f}")
+    print(f"  q_0 = {_df(q0):.15f}")
+    print(f"  h   = {_df(h):.10f}")
+    print(f"  z   = {_df(z):.10f}")
     print()
 
     def q_int(n):
@@ -111,10 +117,10 @@ def main() -> int:
     V_e = mp.mpf("0.594")    # per mass-endomorphism-tower.md line 351
     m_electron = mp.fabs(V_e) - li2q(-mp.fabs(V_e))
     print(f"=== Electron (trefoil, 1 generator) ===")
-    print(f"  V̂_e = {float(V_e):.6f}  (from mass-endomorphism-tower.md)")
-    print(f"  m_e_dimensionless = |V̂_e| − Li_2^q(−|V̂_e|) = {float(m_electron):.6f}")
-    print(f"    breakdown: descended |V̂_e| = {float(V_e):.6f}")
-    print(f"              tower − Li_2^q(−{float(V_e):.4f}) = {float(-li2q(-V_e)):.6f}")
+    print(f"  V̂_e = {_df(V_e):.6f}  (from mass-endomorphism-tower.md)")
+    print(f"  m_e_dimensionless = |V̂_e| − Li_2^q(−|V̂_e|) = {_df(m_electron):.6f}")
+    print(f"    breakdown: descended |V̂_e| = {_df(V_e):.6f}")
+    print(f"              tower − Li_2^q(−{_df(V_e):.4f}) = {_df(-li2q(-V_e)):.6f}")
     print()
 
     # Muon scenario A: muon = 4_1 figure-eight (canonical paper, 2 generators)
@@ -126,17 +132,17 @@ def main() -> int:
                 - li2q(-mp.fabs(V_1_4_1))
                 - z**2 * li2q(-mp.fabs(V_01_4_1)))
     print(f"=== Muon scenario A: 4_1 figure-eight (canonical paper) ===")
-    print(f"  V̂_0 = {float(V_0_4_1):.6f}, V̂_1 = {float(V_1_4_1):.6f}, V̂_0·V̂_1 = {float(V_01_4_1):.6f}")
+    print(f"  V̂_0 = {_df(V_0_4_1):.6f}, V̂_1 = {_df(V_1_4_1):.6f}, V̂_0·V̂_1 = {_df(V_01_4_1):.6f}")
     print(f"  m_μ_dimensionless = |V̂_0V̂_1| − Li_2^q(−|V̂_0|) − Li_2^q(−|V̂_1|) − z²Li_2^q(−|V̂_0V̂_1|)")
     print(f"    breakdown:")
-    print(f"      descended |V̂_0V̂_1| = {float(V_01_4_1):.6f}")
-    print(f"      − Li_2^q(−|V̂_0|)  = {float(-li2q(-V_0_4_1)):.6f}")
-    print(f"      − Li_2^q(−|V̂_1|)  = {float(-li2q(-V_1_4_1)):.6f}")
-    print(f"      − z²Li_2^q(−|V̂_0V̂_1|) = {float(-z**2 * li2q(-V_01_4_1)):.6f}")
-    print(f"  m_μ_dimensionless = {float(m_muon_A):.6f}")
+    print(f"      descended |V̂_0V̂_1| = {_df(V_01_4_1):.6f}")
+    print(f"      − Li_2^q(−|V̂_0|)  = {_df(-li2q(-V_0_4_1)):.6f}")
+    print(f"      − Li_2^q(−|V̂_1|)  = {_df(-li2q(-V_1_4_1)):.6f}")
+    print(f"      − z²Li_2^q(−|V̂_0V̂_1|) = {_df(-z**2 * li2q(-V_01_4_1)):.6f}")
+    print(f"  m_μ_dimensionless = {_df(m_muon_A):.6f}")
     ratio_A = m_muon_A / m_electron
-    print(f"  RATIO m_μ/m_e = {float(ratio_A):.6f}  (CODATA: {float(cal2_target):.4f})")
-    print(f"  Relative error = {float((ratio_A - cal2_target) / cal2_target * 100):+.4f}%")
+    print(f"  RATIO m_μ/m_e = {_df(ratio_A):.6f}  (CODATA: {_df(cal2_target):.4f})")
+    print(f"  Relative error = {_df((ratio_A - cal2_target) / cal2_target * 100):+.4f}%")
     print()
 
     # Mass-formula breakdown for proton (cross-check vs paper "Application" section)
@@ -150,8 +156,8 @@ def main() -> int:
                 - z**2 * li2q(-mp.fabs(V_01_p)))
     ratio_p_e = m_proton / m_electron
     print(f"=== Cross-check: proton (also 4_1-like? V̂_0=0.989, V̂_1=0.971) ===")
-    print(f"  m_p_dim = {float(m_proton):.6f}")
-    print(f"  m_p/m_e = {float(ratio_p_e):.6f}  (CODATA: 1836.15)")
+    print(f"  m_p_dim = {_df(m_proton):.6f}")
+    print(f"  m_p/m_e = {_df(ratio_p_e):.6f}  (CODATA: 1836.15)")
     print(f"  Paper reports m_p/m_e ≈ 1870 from same per-braid mass tower (1.8% error)")
     print()
 
@@ -179,8 +185,8 @@ def main() -> int:
                         "or the per-braid mass tower needs different inputs for leptons.")
 
     print(f"=== Verdict ===")
-    print(f"  Computed m_μ/m_e = {float(ratio_A):.4f}")
-    print(f"  CODATA  m_μ/m_e = {float(cal2_target):.4f}")
+    print(f"  Computed m_μ/m_e = {_df(ratio_A):.4f}")
+    print(f"  CODATA  m_μ/m_e = {_df(cal2_target):.4f}")
     print(f"  Verdict: {verdict_text}")
     print()
 

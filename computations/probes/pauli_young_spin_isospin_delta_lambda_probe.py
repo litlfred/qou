@@ -104,11 +104,13 @@ def partitions(n, _max=None):
 def z_mu(mu):
     """Order of the centralizer of a permutation of cycle type mu in S_n."""
     from collections import Counter
-    import math
     c = Counter(mu)
     z = 1
     for part, mult in c.items():
-        z *= (part ** mult) * math.factorial(mult)
+        f = 1
+        for _i in range(2, mult + 1):
+            f *= _i
+        z *= (part ** mult) * f
     return z
 
 

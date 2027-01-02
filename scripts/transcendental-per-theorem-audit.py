@@ -84,6 +84,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "folio/quantum-observable-universe/lean"
 TRANS = LEAN / "QOU/Transcendental"
+# Analytic definitions of modules that moved to the MathlibContrib package of litlfred/mathlib4
+# (epic qou-tcvs): {module path in qou: [full names]}. The module left here is an import shim, so
+# the scan cannot see its definitions; without this list a statement about one reads as algebraic.
+MOVED_DEFS = ROOT / "scripts/data/mathlib-contrib-analytic-defs.json"
 BASELINE = ROOT / "docs/audits/transcendental-per-theorem-baseline.json"
 
 DEBT = {
@@ -333,6 +337,11 @@ def split_statement(body: str) -> tuple[str, str]:
     return body, ""
 
 
+@lru_cache(maxsize=None)
+def moved_defs() -> dict[str, list[str]]:
+    return json.loads(MOVED_DEFS.read_text(encoding="utf-8")) if MOVED_DEFS.exists() else {}
+
+
 def _defrx(names: set[str]) -> re.Pattern | None:
     return re.compile(r"(?<![\w.])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
                       + r")(?![\w'])") if names else None
@@ -379,8 +388,13 @@ def analytic_def_names() -> tuple[set[str], Resolver]:
     their modules, that the `Resolver` reads short names against."""
     files = sorted(TRANS.rglob("*.lean"))
     imports = import_closure(files)
-    names: set[str] = set()
-    full: dict[str, str] = {}
+    names = {n for full_list in moved_defs().values() for n in (f.split(".")[-1] for f in full_list) if _nameable(n)}
+    full: dict[str, str] = {
+        f: rel
+        for rel, full_list in moved_defs().items()
+        for f in full_list
+        if f and not f.endswith(".")
+    }
     while True:
         defrx, grown, grown_full = _defrx(names), set(names), dict(full)
         res = Resolver(full, imports)
@@ -441,6 +455,10 @@ def analytic_short_defs(defrx: re.Pattern | None, res: Resolver | None = None) -
             n = d["name"].split(".")[-1]
             if d["side"] == "def-analytic" and 2 <= len(n) < 4 and not _nameable(n):
                 short.setdefault(rel, set()).add(n)
+    for rel, full in moved_defs().items():
+        for n in (f.split(".")[-1] for f in full):
+            if 2 <= len(n) < 4 and not _nameable(n):
+                short.setdefault(rel, set()).add(n)
     return short
 
 
@@ -454,7 +472,7 @@ NAMESPACE = re.compile(r"^namespace\s+(\S+)", re.M)
 def analytic_full_names(defrx: re.Pattern | None, res: Resolver | None = None) -> set[str]:
     """Full names of the analytic definitions, of any length, for `notation "x" => Full.name`:
     a statement written with such a notation names the definition."""
-    out: set[str] = set()
+    out: set[str] = {f for full in moved_defs().values() for f in full}
     for p in sorted(TRANS.rglob("*.lean")):
         ns = NAMESPACE.search(p.read_text(encoding="utf-8", errors="replace"))
         for d in scan_module(p, defrx, None, res, p.relative_to(LEAN).as_posix())["decls"]:
@@ -787,6 +805,8 @@ def bridge_leaks() -> list[tuple[str, str]]:
     leaks = []
     rx = re.compile(r"^import\s+(QOU\.Transcendental\.Bridges\.[\w.']+)", re.M)
     for p in sorted(LEAN.rglob("*.lean")):
+        if not p.exists():
+            continue
         rel = p.relative_to(LEAN).as_posix()
         if rel.startswith(".lake/") or rel.startswith(BRIDGES) or rel == "QOU.lean":
             continue

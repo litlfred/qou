@@ -15,7 +15,7 @@ For a homomorphism `ψ : P →+* R` of commutative rings, `bcS ψ` maps pictures
 over `R`. It respects composition, and every map from the skein over `P` to an `R`-module that is linear through `ψ`
 factors through it (`facS`, `facS_bcS`). So a basis over `P` gives a basis over `R`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.OS

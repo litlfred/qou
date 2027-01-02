@@ -73,7 +73,7 @@ Precision: mpmath end to end at the repo compute dps; no float() anywhere on a
 computed path, per AGENTS.md NO-FLOAT64 (which binds probes as hard as
 producers).
 
--- Ref: [manuscript] folio/quantum-observable-universe/mass-archimedean-realisation/unified-iterative-correction.md
+-- Ref: [manuscript] folio/meqou-standard-model/mass-archimedean-realisation/unified-iterative-correction.md
 """
 from __future__ import annotations
 import sys as _sys_pb  # noqa: E402
