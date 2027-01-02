@@ -121,22 +121,6 @@ export default chapter({
             "lp-dual-stability-table-data",
           ],
         }),
-        section({
-          title: "Algebraic primality and two-row Markov bar parity",
-          label: "sec:algebraic-primality-qbeta-parity",
-          blocks: [
-            "algebraic-primality-qbeta-parity-intro",
-            "algebraic-primality",
-            "algebraic-primality-remark",
-            "n-equals-1-vacuous-magic",
-            "n-equals-1-vacuous-magic-proof",
-            "q-beta-cos-resummation",
-            "q-beta-cos-resummation-proof",
-            "q-beta-eigenphase-hecke-obstruction",
-            "q-beta-eigenphase-hecke-obstruction-proof",
-            "q-beta-transfer-eigenphase",
-          ],
-        }),
       ],
     }),
 

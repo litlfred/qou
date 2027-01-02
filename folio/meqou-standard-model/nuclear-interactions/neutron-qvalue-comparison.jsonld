@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-neutron-qvalue-symbolic",
     "papers/meqou-standard-model/blocks/def-sector-labelled-mass",
-    "papers/meqou-standard-model/blocks/prop-q-beta-cos-resummation",
     "papers/meqou-standard-model/blocks/rem-energy-scale-planck"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-neutron-qvalue-symbolic",

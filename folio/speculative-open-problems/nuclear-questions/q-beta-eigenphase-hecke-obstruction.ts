@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-beta-eigenphase-hecke-obstruction",
+  renamedFrom: ["meqou-standard-model:prop:q-beta-eigenphase-hecke-obstruction"],
   lean: {
     ref: "qou:QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq",
   },

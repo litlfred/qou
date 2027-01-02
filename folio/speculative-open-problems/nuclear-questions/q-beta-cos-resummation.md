@@ -1,4 +1,4 @@
-**$\mathfrak{Q}_\beta$ cos-resummation (the trace identity holds for any operator with the eigenphases $\pm\alpha$ on $V_{(2,1)}$; whether the $\beta$-decay :refterm[transfer matrix]{#transfer-matrix-operator} is one is open).**
+**$\mathfrak{Q}_\beta$ cos-resummation (the trace identity holds for any operator with the eigenphases $\pm\alpha$ on $V_{(2,1)}$; whether the $\beta$-decay :refterm[transfer matrix]{#meqou-standard-model:transfer-matrix-operator} is one is open).**
 *Let $z = q^3/(q^2+1)$ be the Markov parameter and $h = q - q^{-1}$. The cos-resummation dresses a $\mathfrak{Q}_\beta$ base by the classical cosine of the half eigenphase:*
 $$
   \mathfrak{Q}_\beta^{\mathrm{cos}}

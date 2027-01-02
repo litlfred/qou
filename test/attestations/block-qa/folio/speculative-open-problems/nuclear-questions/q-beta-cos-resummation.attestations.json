@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation",
-    "path": "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation"
+    "id": "folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation",
+    "path": "folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
