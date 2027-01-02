@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bernoulli1692",
+  "type": "article-journal",
+  "title": "Lineae cycloidales, evolutae, ant-evolutae, causticae, anti-causticae, peri-causticae. Earum usus et simplex relatio ad se invicem. Spira mirabilis. Aliaque",
+  "author": [
+    {
+      "family": "Bernoulli",
+      "given": "Jacob"
+    }
+  ],
+  "container-title": "Acta Eruditorum",
+  "issued": {
+    "date-parts": [
+      [
+        1692
+      ]
+    ]
+  },
+  "page": "207-213",
+  "note": "Acta Eruditorum, May 1692, pp. 207-213. Shows that the logarithmic spiral (spira mirabilis) is its own evolute, involute, caustic and pericaustic, up to similarity about the pole. Reprinted in Jacobi Bernoulli Opera, Geneva 1744, vol. 1, no. XLVIII. Bibliographic data from the Opera reprint; no DOI exists for this item."
+}
