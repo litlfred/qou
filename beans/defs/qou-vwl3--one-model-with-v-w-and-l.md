@@ -841,3 +841,7 @@ LANDED: #22926 (surface of the strands) at a781d28f4e. Torus-knot files passed a
 
 LANDED: #22940 (torus-knot operators) at eb3d2a0ec3, files equal to d6c93ec986. OWNER CARDS: T(3,5) is called the vertex of the weak interaction, not force or boson: "Yes, correct them (Recommended)"; which vertex: "Beta decay (Recommended)". Pages by session_01EucfRoDDZKZe7AcLxLm1US.
 NEW IDEA OF THE OWNER: "why not for L do non-abelian stokes calucation wtih vacuum loop / cup-mirrior? what gets pushed to the vacuum is the empty loop that is the complmenet in tetraehdeal of light/charge". Exact, NOT read: with U = q^(3/4), the sum over all charges m of a mirror-framed L loop linked once with charge n is U^(n^2) times a constant. First source of a term quadratic in the charge for L. With one loop per face: alpha = c ln q/(2 pi), 1/alpha = 80.29 (form A of #22905). Not 137. Open: the sign (the factor is > 1), one loop per face, electric or magnetic, the length. Test with session_01EucfRm6QEdDzqJjxFoTDu5. Nothing chosen.
+
+## 2027-01-02, about 23:50Z, swarm manager #2
+
+LANDED: #22941 (corrected start values) at eeda1acb9c, checker PASS, one note, no preflight for docs only. The bound 1/alpha(electron) < (41/19) x0 + 9 allows x0 = 80.3 (about 182), so the vacuum-loop value is not excluded as a start value.
