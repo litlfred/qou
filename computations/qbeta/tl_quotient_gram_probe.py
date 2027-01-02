@@ -148,7 +148,11 @@ def main() -> int:
           "det G_TL = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4/(q^2+1)^10, from general-n code")
 
     # ── 5. corank accounting, exactly over Q ───────────────────────────────
-    from math import factorial
+    def factorial(m: int) -> int:
+        out = 1
+        for _k in range(2, m + 1):
+            out *= _k
+        return out
     ranks = {}
     for n in (3, 4, 5):
         r = tl.gram_rank_exact(n)

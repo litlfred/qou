@@ -115,10 +115,15 @@ def main() -> None:
     h = q0 - qi
     z = q0 ** 3 / (q0 ** 2 + mp.mpf(1))
 
+    from decimal import Decimal as _Decimal
+
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
+
     print("=" * 70)
     print("H₂O BOND-ANGLE SHIFT FROM THE MARKOV TRACE (not |Φ₁|)")
     print("=" * 70)
-    print(f"q₀ = {float(q0):.10f}   z = {float(z):.10f}   h = {float(h):.10f}")
+    print(f"q₀ = {_dec(q0):.10f}   z = {_dec(z):.10f}   h = {_dec(h):.10f}")
     print()
 
     tr_lone = _tr_m_of_word_mp(LONE_WORD, z, h)   # h z² + z
@@ -134,21 +139,21 @@ def main() -> None:
     sign_ok = delta_tr > 0
     closed_ok = abs(delta_tr - closed_form) < tol
 
-    print(f"  tr_M(lone = e⁻ = σ₀σ₁σ₀) = {float(tr_lone):.10f}   (= h z² + z)")
-    print(f"  tr_M(bond = σ, O–H)      = {float(tr_bond):.10f}   (= z)")
-    print(f"  Δtr = tr_M(lone) − tr_M(bond) = {float(delta_tr):.10f}")
-    print(f"      closed form  h z²         = {float(closed_form):.10f}   "
+    print(f"  tr_M(lone = e⁻ = σ₀σ₁σ₀) = {_dec(tr_lone):.10f}   (= h z² + z)")
+    print(f"  tr_M(bond = σ, O–H)      = {_dec(tr_bond):.10f}   (= z)")
+    print(f"  Δtr = tr_M(lone) − tr_M(bond) = {_dec(delta_tr):.10f}")
+    print(f"      closed form  h z²         = {_dec(closed_form):.10f}   "
           f"(match < 1e-70: {closed_ok})")
     print()
     print(f"  SIGN: Δtr {'>' if sign_ok else '≤'} 0  ⇒  b "
           f"{'>' if sign_ok else '≤'} 0  ⇒  θ_min "
           f"{'<' if sign_ok else '≥'} θ₀  (angle "
           f"{'NARROWS' if sign_ok else 'does NOT narrow'})")
-    print(f"  observed: θ₀={float(theta0):.2f}° → θ_obs={float(theta_obs):.1f}°  (narrows ✓)")
+    print(f"  observed: θ₀={_dec(theta0):.2f}° → θ_obs={_dec(theta_obs):.1f}°  (narrows ✓)")
     print()
     print("  MAGNITUDE (order-of-magnitude, not fitted):")
-    print(f"    fractional trace excess  h z = {float(frac_excess):.4f}  ({100.0 * float(frac_excess):.1f} %)")
-    print(f"    observed angular shift       = {float(frac_shift_obs):.4f}  ({100.0 * float(frac_shift_obs):.1f} %)")
+    print(f"    fractional trace excess  h z = {_dec(frac_excess):.4f}  ({_dec(frac_excess * 100):.1f} %)")
+    print(f"    observed angular shift       = {_dec(frac_shift_obs):.4f}  ({_dec(frac_shift_obs * 100):.1f} %)")
     print("    → same sign, same order of magnitude; exact ° needs the")
     print("      geometric stiffness a (NOT a trace output) — left open.")
     print()

@@ -51,7 +51,17 @@ NO float64 anywhere: Fraction and int end to end.  float() appears only inside f
 """
 import sys
 from fractions import Fraction as F
-from math import factorial
+import mpmath as mp
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+
+def _fstr(fr, n=10):
+    return mp.nstr(mp.mpf(fr.numerator) / fr.denominator, n)
 
 
 def partitions(n, mx=None):
@@ -204,10 +214,10 @@ def main():
     scaled_drift = abs(ratios_s[-1] - ratios_s[0])
     checks.append(("FINDING 2: the n-drift in nonlinearity is the PARAMETERISATION, not the path",
                    scaled_drift < fixed_drift,
-                   f"fixed x = 1.1: ratio {float(ratios[0]):.4f} -> {float(ratios[-1]):.4f} "
-                   f"(drift {float(fixed_drift):.4f}); scale-consistent x_n = 1 + n^-3/2: "
-                   f"{float(ratios_s[0]):.4f} -> {float(ratios_s[-1]):.4f} "
-                   f"(drift {float(scaled_drift):.4f}). 1.0 = first order exact"))
+                   f"fixed x = 1.1: ratio {_fstr(ratios[0], 5)} -> {_fstr(ratios[-1], 5)} "
+                   f"(drift {_fstr(fixed_drift, 5)}); scale-consistent x_n = 1 + n^-3/2: "
+                   f"{_fstr(ratios_s[0], 5)} -> {_fstr(ratios_s[-1], 5)} "
+                   f"(drift {_fstr(scaled_drift, 5)}). 1.0 = first order exact"))
 
     # -- FINDING 3: and the sign of the drift REVERSES, which is the headline ---------------
     # Under the fixed-x reading the path looks like it is becoming MORE nonlinear with n.
@@ -228,7 +238,7 @@ def main():
     checks.append(("FINDING 3: first order becomes MORE exact with n over a measured tail",
                    end_to_end and all_above_one and len(tail) >= 3,
                    f"scale-consistent ratio is strictly decreasing from n = {tail[0][0]} to "
-                   f"n = {tail[-1][0]} ({float(tail[0][1]):.5f} -> {float(tail[-1][1]):.5f}), "
+                   f"n = {tail[-1][0]} ({_fstr(tail[0][1], 6)} -> {_fstr(tail[-1][1], 6)}), "
                    f"{len(tail)} of {len(seq)} points, staying above 1. It is NOT monotone "
                    f"before that: it wobbles up at n=6->7 and n=7->8, so the tail start is "
                    f"read off the data rather than assumed. Contrast the epic's own tilt "
@@ -245,17 +255,17 @@ def main():
         hdr += f"{'R(' + str(x) + ')':>16}"
     print(hdr)
     for n, m1, vals in rows:
-        line = f"  {n:>3} {float(m1):>16.8f}"
+        line = f"  {n:>3} {_fstr(m1, 10):>16}"
         for v in vals:
-            line += f"{float(v):>16.8f}"
+            line += f"{_fstr(v, 10):>16}"
         print(line)
     print()
     print("  nonlinearity: R(x) against its tangent M_1*(x-1), two parameterisations")
     print(f"  {'n':>3} | {'R(1.1)':>14} {'tangent':>14} {'ratio':>9} | "
           f"{'x_n':>10} {'R(x_n)':>14} {'tangent':>14} {'ratio':>9}")
     for n, a, t, r, xn, a_s, t_s, r_s in lin_rows:
-        print(f"  {n:>3} | {float(a):>14.8f} {float(t):>14.8f} {float(r):>9.5f} | "
-              f"{float(xn):>10.6f} {float(a_s):>14.8f} {float(t_s):>14.8f} {float(r_s):>9.5f}")
+        print(f"  {n:>3} | {_fstr(a, 10):>14} {_fstr(t, 10):>14} {_fstr(r, 6):>9} | "
+              f"{_fstr(xn, 7):>10} {_fstr(a_s, 10):>14} {_fstr(t_s, 10):>14} {_fstr(r_s, 6):>9}")
     print()
 
     for name, ok, detail in checks:

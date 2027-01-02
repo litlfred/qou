@@ -302,8 +302,8 @@ def main() -> int:
     w.add_assertion(
         "atlas |tr_M| cross-check (this compute vs Layer-1 table)",
         computed=rel_diff,
-        expected=0.0,
-        tolerance=1e-12,
+        expected="0",
+        tolerance="1e-12",
         unit="relative",
         source="markov_peel.tr_M_atomic vs canonical-mass-table-extended.witness.json",
     )
@@ -318,8 +318,8 @@ def main() -> int:
     w.add_assertion(
         "Family_A_m_p_gap_within_5pct_of_CODATA",
         computed=abs((m_p_pred_S0 - M_P_CODATA) / M_P_CODATA),
-        expected=0.0,
-        tolerance=5e-2,  # 5 % ceiling, matches m_p_borromean_verification
+        expected="0",
+        tolerance="5e-2",  # 5 % ceiling, matches m_p_borromean_verification
         unit="relative",
         source=(
             "Family A m_avg layer (S(p) = 0) vs CODATA m_p; the "

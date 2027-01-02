@@ -364,25 +364,30 @@ if "3He" in volume_scaled_results["rho_v2_mu_0"]["per_atom"]:
     )
 out_path = wb.save()
 
+from decimal import Decimal as _Decimal
+
+def _dec(x):
+    return _Decimal(mp.nstr(x, 20))
+
 print("=" * 72)
 print(" A≥3 binding — full-order θ_λ assembly")
 print("=" * 72)
-print(f"  q_0 = {float(q_0):.6f}")
-print(f"  ℏ_q = 1 − q⁻¹ = {float(hbar_q):.6f}")
-print(f"  m_e = {float(M_E_MEV):.6f} MeV")
-print(f"  μ₀  = m_e / (3·(q−q⁻¹)/2) = {float(mu_0):.6f} MeV")
+print(f"  q_0 = {_dec(q_0):.6f}")
+print(f"  ℏ_q = 1 − q⁻¹ = {_dec(hbar_q):.6f}")
+print(f"  m_e = {_dec(M_E_MEV):.6f} MeV")
+print(f"  μ₀  = m_e / (3·(q−q⁻¹)/2) = {_dec(mu_0):.6f} MeV")
 print()
 print("  Σ_λ y_λ · dim_λ · |Δθ_λ| per atom:")
 for atom, s in per_atom_sums.items():
-    print(f"    {atom:>4s}  sum_full = {float(mp.mpf(s['sum_y_dim_abs_dtheta'])):>9.4f}  "
-          f"rot = {float(mp.mpf(s['sum_rotation_only'])):>9.4f}  "
-          f"growth = {float(mp.mpf(s['sum_growth_only'])):>9.4f}")
+    print(f"    {atom:>4s}  sum_full = {_dec(mp.mpf(s['sum_y_dim_abs_dtheta'])):>9.4f}  "
+          f"rot = {_dec(mp.mpf(s['sum_rotation_only'])):>9.4f}  "
+          f"growth = {_dec(mp.mpf(s['sum_growth_only'])):>9.4f}")
 print()
 print("  ρ_need (audit doc / 2026-05-28) vs computed at this commit:")
 for atom, rep in rho_need_reproduced.items():
     print(f"    {atom:>4s}  audit = {rep['rho_need_audit']:>6s}  "
-          f"computed = {float(mp.mpf(rep['rho_need_computed'])):>9.4f}  "
-          f"(diff {float(mp.mpf(rep['diff_vs_audit'])):>+8.4f})")
+          f"computed = {_dec(mp.mpf(rep['rho_need_computed'])):>9.4f}  "
+          f"(diff {_dec(mp.mpf(rep['diff_vs_audit'])):>+8.4f})")
 print()
 print("  Substrate-derived ρ candidates vs B_AME:")
 print(f"    {'rho_name':<28s} {'ρ MeV':>10s}", end="")
@@ -390,12 +395,12 @@ for atom in ["D", "T", "3He", "4He"]:
     print(f"  {atom:>10s}", end="")
 print()
 for rho_name, rdata in results.items():
-    rho = float(mp.mpf(rdata["rho_value_MeV"]))
+    rho = _dec(mp.mpf(rdata["rho_value_MeV"]))
     print(f"    {rho_name:<28s} {rho:>10.4f}", end="")
     for atom in ["D", "T", "3He", "4He"]:
         atom_data = rdata["per_atom"].get(atom)
         if atom_data:
-            rel_err = float(mp.mpf(atom_data["rel_err"]))
+            rel_err = _dec(mp.mpf(atom_data["rel_err"]))
             print(f"  {rel_err*100:>+8.1f}%", end="")
         else:
             print(f"  {'n/a':>10s}", end="")
@@ -404,19 +409,19 @@ print()
 print("  ===== Volume-scaled: B_pred = ρ · Vol(K_bind) · Σ y_λ · dim_λ · |Δθ_λ| =====")
 print("  Vol per atom:")
 for atom, v in VOL_K.items():
-    print(f"    {atom:>4s}  Vol(K_bind) = {float(v):>8.4f}")
+    print(f"    {atom:>4s}  Vol(K_bind) = {_dec(v):>8.4f}")
 print()
 print(f"    {'rho_name':<28s} {'ρ MeV':>10s}", end="")
 for atom in ["D", "T", "3He", "4He"]:
     print(f"  {atom:>10s}", end="")
 print()
 for rho_name, rdata in volume_scaled_results.items():
-    rho = float(mp.mpf(rdata["rho_value_MeV"]))
+    rho = _dec(mp.mpf(rdata["rho_value_MeV"]))
     print(f"    {rho_name:<28s} {rho:>10.4f}", end="")
     for atom in ["D", "T", "3He", "4He"]:
         atom_data = rdata["per_atom"].get(atom)
         if atom_data:
-            rel_err = float(mp.mpf(atom_data["rel_err"]))
+            rel_err = _dec(mp.mpf(atom_data["rel_err"]))
             print(f"  {rel_err*100:>+8.1f}%", end="")
         else:
             print(f"  {'n/a':>10s}", end="")
