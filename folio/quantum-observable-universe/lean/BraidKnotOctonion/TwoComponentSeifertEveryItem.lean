@@ -74,9 +74,10 @@ theorem two_component_seifert_every_item {R : Type*} [CommRing R] (q : Rˣ) (v�
         (-1 : ℤ) ^ (18 : ℕ) = 1 ∧ (-1 : ℤ) ^ (36 : ℕ) = 1)) := by
   obtain ⟨h, hs⟩ := shell_surface_every_item
   obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7⟩, b1, b2, b3, b4, b5, b6⟩ := h n hn t
-  obtain ⟨⟨-, -, c, -⟩, ⟨-, -, -, d, -⟩, h3, h4⟩ := two_component_seifert_orbital_and_spin_stats_complete.{_, 0, 0} q v₀ k n hn t t.length
-  refine ⟨⟨a1, a2, a3, a4, a5, a6, c, a7⟩, ⟨b1, b2, b3, b4, b5, b6, ?_, d, hs⟩, h3, h4.1,
-    fun _ hq m bosons _ hj => BraidKnotOctonion.SpinTensorParity.twist_sign hq m bosons hj, h4.2⟩
+  obtain ⟨⟨-, -, -, c, -⟩, ⟨-, -, -, -, -, -, d, -⟩,
+    ⟨p1, p2, p3, -, p5, p6⟩, -, h4, -, -, -, h5⟩ := two_component_seifert_orbital_and_spin_stats_complete.{_, 0, 0} q v₀ k n hn t t.length
+  refine ⟨⟨a1, a2, a3, a4, a5, a6, c, a7⟩, ⟨b1, b2, b3, b4, b5, b6, ?_, d, hs⟩, ⟨p1, p2, p3, p5, p6⟩, h4,
+    fun _ hq m bosons _ hj => BraidKnotOctonion.SpinTensorParity.twist_sign hq m bosons hj, h5⟩
   rw [Int.card_Icc]
   omega
 
