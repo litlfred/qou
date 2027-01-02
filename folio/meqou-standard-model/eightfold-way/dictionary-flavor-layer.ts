@@ -23,6 +23,7 @@ export default remark({
     "prop:meson-octet-decomposition",
     "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "prop:color-su3-from-g2",
+    "prop:four-homogeneous-nearly-kahler-models",
   ],
   computation: {
     engine: "python+mpmath",

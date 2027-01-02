@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.MaurerCartanInstanton
 import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
@@ -3416,6 +3417,8 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
+import QOU.BringsSurface.TriangleSubgroups
+import QOU.BringsSurface.ThirtyStrands
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
@@ -4757,6 +4760,7 @@ import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
+import QOU.Electromagnetism.GenusFourRibbon
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.InducedLineStrength
@@ -5886,6 +5890,7 @@ import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondPairsStrands
+import QOU.Nuclear.BondsCountPairs
 import QOU.Nuclear.BondShareClosedStrands
 import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
@@ -5998,7 +6003,10 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.ExchangeGyrator
+import QOU.Nuclear.SpinIsospinBond
 import QOU.Nuclear.NetworkPrefersSwaps
+import QOU.Nuclear.OppositeCrossings
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
