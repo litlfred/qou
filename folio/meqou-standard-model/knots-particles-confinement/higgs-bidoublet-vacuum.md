@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of [the $G$-action conjecture](#conj:g-action-on-aether), and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \emptystrand \to A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to \emptystrand$ such that $\varepsilon \circ \eta = t \cdot \mathrm{id}_{\emptystrand}$ with $t \in K^{\times}$.
+Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of [the proposed $G$-action](#rem:g-action-on-aether), and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \emptystrand \to A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to \emptystrand$ such that $\varepsilon \circ \eta = t \cdot \mathrm{id}_{\emptystrand}$ with $t \in K^{\times}$.
 
 The :defterm[Higgs bidoublet vacuum]{#higgs-bidoublet-vacuum} is the point / copoint pair
 

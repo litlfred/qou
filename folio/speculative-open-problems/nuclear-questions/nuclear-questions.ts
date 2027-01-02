@@ -27,5 +27,13 @@ export default chapter({
         "q-beta-transfer-eigenphase",
       ],
     }),
+    section({
+      title: "Dipole resonances and neutron stars",
+      label: "sec:dipole-resonances-and-neutron-stars",
+      blocks: [
+        "giant-dipole-resonances",
+        "neutron-stars-five-equations",
+      ],
+    }),
   ],
 });

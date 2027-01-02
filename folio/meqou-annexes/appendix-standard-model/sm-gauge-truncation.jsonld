@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-foundations/blocks/thm-su2-emergence",
     "papers/meqou-foundations/blocks/def-writhe-character",
-    "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+    "papers/meqou-standard-model/blocks/rem-g-action-on-aether",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "cites": [

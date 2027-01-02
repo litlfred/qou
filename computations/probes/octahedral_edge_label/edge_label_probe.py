@@ -2,7 +2,7 @@
 committed before this ran. 6j code copied from ../octahedral_tv_weight (PR #11853). No AME value."""
 from __future__ import annotations
 import itertools, json, os, sys
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default, WitnessBuilder as _WB
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -103,6 +103,6 @@ def main():
     out["E5_bonded_octahedron"] = mp.nstr(tot, 25)
     out["E5_two_pow_12"] = mp.nstr(two ** 12, 25)
     out["E5_rel_diff"] = mp.nstr(tot / two ** 12 - 1, 5)
-    json.dump(q0_stamped(f64_repr_strings(out), "proton"), open(os.path.join(HERE, "edge-label.witness.json"), "w"), indent=1, default=_mpf_json_default)
+    json.dump(_WB.stamp_staleness_metadata(q0_stamped(f64_repr_strings(out), "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), open(os.path.join(HERE, "edge-label.witness.json"), "w"), indent=1, default=_mpf_json_default)
     print(json.dumps(out, indent=1, default=_mpf_json_default))
 main()

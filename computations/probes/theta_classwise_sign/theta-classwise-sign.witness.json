@@ -50,8 +50,10 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: pure combinatorial symmetric-group classwise sign checks",
   "engine": "python",
-  "computedAt": "2027-01-01T23:58:34.795494+00:00",
+  "computedAt": "2027-01-02T10:23:36.905644+00:00",
   "scriptFile": "theta_classwise_sign_probe.py",
-  "scriptHash": "124bd6d899c6",
-  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+  "scriptHash": "9e3e29f1378f",
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "durationMs": 0
 }

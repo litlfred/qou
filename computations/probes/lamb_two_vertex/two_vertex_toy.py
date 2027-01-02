@@ -5,6 +5,13 @@ Blocks n = 0, 1, 2 of sizes 2, 4, 4. H0 block diagonal, V couples n to n +- 1 on
 Compressed resolvent P (z - H0 - tV)^-1 P expanded in t to order 6: odd coefficients must
 vanish, and the t^2 coefficient must equal G0 V01 G1 V10 G0 (G_n = (z - H0_n)^-1).
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import random
 from pathlib import Path
@@ -42,4 +49,4 @@ out = {"preregistration": "computations/probes/lamb_two_vertex/PREREGISTRATION.m
        "t4_nonzero": coef[4] != sp.zeros(2)}
 print(json.dumps(out, indent=1))
 out.update({"q0Anchor": "independent", "q0AnchorReason": "exact sympy toy resolvent over Q; no q0"})
-(Path(__file__).with_name("two-vertex-toy.witness.json")).write_text(json.dumps(out, indent=1) + "\n")
+(Path(__file__).with_name("two-vertex-toy.witness.json")).write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1) + "\n")

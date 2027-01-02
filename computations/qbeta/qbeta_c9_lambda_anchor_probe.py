@@ -22,7 +22,7 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations")
 from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 
 DPS = 60
 
@@ -181,5 +181,5 @@ def _run() -> dict:
 
 if __name__ == "__main__":
     res = run()
-    atomic_write_json(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"), res, indent=1)
+    atomic_write_json(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"), _WB.stamp_staleness_metadata(res, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1)
     print(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"))

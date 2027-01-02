@@ -1,5 +1,9 @@
 {
- "scriptFile": "pmns_charged_lepton_z3_equivariance_probe.py",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "computedAt": "2027-01-02T10:10:37.161527+00:00",
+ "durationMs": 0,
+ "engine": "mpmath",
+ "engineVersion": "mpmath 1.4.1",
  "generator_independent": false,
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P5",
  "q0": "1.10997858275138080759166909561",
@@ -39,6 +43,9 @@
    ]
   }
  ],
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptFile": "pmns_charged_lepton_z3_equivariance_probe.py",
+ "scriptHash": "17a05e7946a1",
  "subgroups": [
   {
    "fixed_strand": 1,

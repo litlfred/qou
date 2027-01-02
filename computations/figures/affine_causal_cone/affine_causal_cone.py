@@ -9,6 +9,13 @@ illustrative q the fibres reached after t ticks are |x| <= c_q t, so their numbe
     python3 computations/figures/affine_causal_cone/affine_causal_cone.py              # witness
     python3 computations/figures/affine_causal_cone/affine_causal_cone.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -39,7 +46,7 @@ def main():
          "q0AnchorReason": "illustrative q = 3/2, 2, 3 only; q0 is not read", "figure": "fig:affine-causal-cone",
          "generator": "computations/figures/affine_causal_cone/affine_causal_cone.py",
          "illustrative": "q = 3/2, 2, 3 are illustrative; q0 is not used", "panels": panels}
-    (HERE / "affine-causal-cone.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "affine-causal-cone.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(w, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; c_q = 1/(q - 1) verified")
 
 

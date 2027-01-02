@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-giant-dipole-resonances",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:giant-dipole-resonances",
+  "kind": "remark",
+  "title": "Giant dipole resonances from the symmetry energy",
+  "interprets": "papers/meqou-standard-model/blocks/chap-nuclear-interactions",
+  "cites": [
+    "references/myers1977",
+    "references/rocamaza2013",
+    "references/danos1958",
+    "references/okamoto1958",
+    "references/berman1975",
+    "references/birkhan2017",
+    "references/tamii2011",
+    "references/rocamaza2015"
+  ],
+  "tags": [
+    "giant-dipole-resonance",
+    "polarizability",
+    "symmetry-energy",
+    "comparison"
+  ],
+  "text": "giant-dipole-resonances.md",
+  "provenance": "authored"
+}

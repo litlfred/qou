@@ -1,5 +1,4 @@
 {
- "scriptFile": "boundary_probe.py",
  "20": {
   "GN": {
    "n_e": 63,
@@ -101,5 +100,13 @@
   }
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "boundary-condition algebra from the complex; never reads q0"
+ "q0AnchorReason": "boundary-condition algebra from the complex; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:10:27.464950+00:00",
+ "scriptFile": "boundary_probe.py",
+ "scriptHash": "9513aefd2b7c",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
